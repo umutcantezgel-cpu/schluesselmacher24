@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import lexikonRoh from '../../content/lexikon.json';
 import normenRoh from '../../content/normen.json';
 import seitenRoh from '../../content/service-pages.json';
 import { branchen, brancheVon, prueflistePfad } from './branchen';
@@ -17,6 +18,7 @@ import { objektAusAdresse } from './projektanfrage/zutritt';
 
 const SITE = join(process.cwd(), 'src/app/(site)');
 const NORMEN = new Set((normenRoh as Array<{ id: string }>).map((n) => n.id));
+const LEXIKON = new Set((lexikonRoh as Array<{ id: string }>).map((e) => e.id));
 const LEISTUNGEN = new Set((seitenRoh as Array<{ slug: string; area: string; active: boolean }>).filter((s) => s.active).map((s) => `/${s.area}/${s.slug}`));
 const QUELLEN = ['www.gesetze-im-internet.de', 'www.baua.de', 'www.bauministerkonferenz.de', 'www.is-argebau.de', 'is-argebau.de', 'eur-lex.europa.eu', 'www.bfarm.de', 'publikationen.dguv.de'];
 
@@ -56,6 +58,7 @@ describe('Branchendaten', () => {
   it('Normen stehen im Verzeichnis, Lösungen auf vorhandenen Seiten', () => {
     for (const branche of alle) {
       for (const id of branche.normen) expect(NORMEN.has(id), `${branche.slug}: ${id}`).toBe(true);
+      for (const id of branche.begriffe) expect(LEXIKON.has(id), `${branche.slug}: ${id}`).toBe(true);
       for (const loesung of branche.loesungen) expect(seiteVorhanden(loesung.href), `${branche.slug}: ${loesung.href}`).toBe(true);
     }
   });

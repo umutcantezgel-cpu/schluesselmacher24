@@ -134,6 +134,10 @@
       "Der Schließbart gehört zum Zylinder. Er ist nicht dasselbe wie der Bart am Schlüssel, also der Teil mit den Einschnitten.",
       "Zum Aus- und Einbau eines Zylinders muss der Schließbart so stehen, dass er nicht übersteht. Dafür drehen Sie den Schlüssel ein kleines Stück."
     ],
+    "mehr": {
+      "href": "/tutorials/profilzylinder-messen",
+      "label": "Profilzylinder messen"
+    },
     "siehe": [
       "profilzylinder",
       "stulpschraube",
@@ -272,6 +276,10 @@
       "Ein Wendeschlüssel lässt sich in beiden Lagen in den Zylinder stecken. Es ist also gleich, wie herum Sie ihn halten.",
       "Dafür ist die Codierung auf beiden Seiten gleich angelegt. Bei vielen Wendeschlüsseln sitzt sie als Bohrmulden auf den flachen Seiten, bei anderen als Einschnitte an beiden Kanten."
     ],
+    "mehr": {
+      "href": "/schluessel-nach-vorlage",
+      "label": "Schlüssel nach Vorlage"
+    },
     "siehe": [
       "schluesselprofil",
       "profilzylinder",
@@ -306,6 +314,10 @@
       "Dazu gehört auch, ob ein Schlüssel mit anderer Schließung den Zylinder schließen kann. Den Widerstand gegen Gewalt wie Aufbohren oder Ziehen bewertet die Norm getrennt davon als Angriffswiderstand.",
       "Die Norm ist eine Prüfgrundlage und kein Gesetz. Welche Klassen ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen."
     ],
+    "mehr": {
+      "href": "/informationsportal/normen",
+      "label": "Normen und Regeln"
+    },
     "siehe": [
       "bohrschutz",
       "ziehschutz",
@@ -1134,6 +1146,1599 @@
       "vorgangsnummer",
       "schluesselcode",
       "mass-a-und-b"
+    ]
+  },
+  {
+    "id": "zylinderkern",
+    "begriff": "Zylinderkern",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Der Zylinderkern ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich im Zylinder drehen.",
+      "Beim Drehen nimmt der Kern den Schließbart mit. Der Schließbart bewegt im Schloss den Riegel.",
+      "Ziehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen. Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/schutzbeschlaege",
+      "label": "Schutzbeschläge und Kernziehschutz"
+    },
+    "siehe": [
+      "schliessbart",
+      "ziehschutz"
+    ],
+    "quelle": [
+      "content/lexikon.json#profilzylinder",
+      "content/lexikon.json#schliessbart",
+      "content/lexikon.json#ziehschutz",
+      "content/lexikon.json#zylinderabdeckung"
+    ]
+  },
+  {
+    "id": "schluesselkanal",
+    "begriff": "Schlüsselkanal",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Der Schlüsselkanal ist die Öffnung im Zylinder, in die der Schlüssel gesteckt wird. Das Schlüsselprofil muss zum Schlüsselkanal passen.",
+      "Ein Halbzylinder hat nur einen Schlüsselkanal und wird nur von einer Seite bedient. Ein Doppelzylinder hat auf beiden Seiten einen Schlüsselkanal.",
+      "Eine Zylinderabdeckung deckt die Stirnseite bis auf den Schlüsselkanal ab. Dann lässt sich der Kern von außen kaum greifen."
+    ],
+    "mehr": {
+      "href": "/ratgeber/zylinder-richtig-ausmessen",
+      "label": "Zylinder richtig ausmessen"
+    },
+    "siehe": [
+      "halbzylinder",
+      "doppelzylinder",
+      "schluesselprofil"
+    ],
+    "quelle": [
+      "content/lexikon.json#halbzylinder",
+      "content/lexikon.json#doppelzylinder",
+      "content/lexikon.json#schluesselprofil",
+      "content/lexikon.json#zylinderabdeckung"
+    ]
+  },
+  {
+    "id": "zylinderueberstand",
+    "begriff": "Zylinderüberstand",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Der Zylinderüberstand ist der Teil des Zylinders, der außen über den Beschlag hinaussteht.",
+      "Als Richtwert gilt: Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche.",
+      "Ob der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab. Deshalb messen Sie Maß A und Maß B vor der Bestellung."
+    ],
+    "mehr": {
+      "href": "/ratgeber/zylinder-richtig-ausmessen",
+      "label": "Zylinder richtig ausmessen"
+    },
+    "siehe": [
+      "ziehschutz",
+      "schutzbeschlag",
+      "mass-a-und-b"
+    ],
+    "quelle": [
+      "content/ratgeber-vertiefung.json",
+      "content/lexikon.json#ziehschutz",
+      "content/lexikon.json#schutzbeschlag",
+      "content/lexikon.json#zylinderabdeckung"
+    ]
+  },
+  {
+    "id": "schliesszylinder",
+    "begriff": "Schließzylinder",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Der Schließzylinder ist ein Zylinder, der mit einem Schlüssel oder einem anderen Medium bedient wird. Ein Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt.",
+      "Mit dem passenden Schlüssel dreht man den Kern, und der Riegel im Schloss bewegt sich. Profilzylinder gibt es als Doppelzylinder, Knaufzylinder oder Halbzylinder.",
+      "Elektronische Schließzylinder haben die Bauform eines Profilzylinders und ersetzen den mechanischen Zylinder im vorhandenen Einsteckschloss. Statt eines Schlüssels prüfen sie ein Medium, etwa eine Karte oder einen Transponder."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/profilzylinder-und-spezialzylinder",
+      "label": "Profilzylinder und Spezialzylinder"
+    },
+    "siehe": [
+      "profilzylinder",
+      "elektronischer-zylinder",
+      "einsteckschloss"
+    ],
+    "quelle": [
+      "content/lexikon.json#profilzylinder",
+      "content/lexikon.json#schliessbart",
+      "content/lexikon.json#elektronischer-zylinder"
+    ]
+  },
+  {
+    "id": "bartschluessel",
+    "begriff": "Bartschlüssel",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder.",
+      "Als Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten. Bei Autoschlüsseln fräsen wir den Bart nach Vorlage oder nach Fahrzeugdaten. Die Elektronik im Schlüssel ist davon unabhängig."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/schluesselbart-fraesen",
+      "label": "Schlüsselbart fräsen"
+    },
+    "siehe": [
+      "schliessbart",
+      "schluesselprofil"
+    ],
+    "quelle": [
+      "content/seo.json",
+      "content/lexikon.json#schliessbart",
+      "content/car-key-services.json"
+    ]
+  },
+  {
+    "id": "buntbartschluessel",
+    "begriff": "Buntbartschlüssel",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ein Buntbartschlüssel bewegt den Riegel direkt, ohne Profilzylinder. Bei anderen Schlössern übernimmt ein Profilzylinder diese Aufgabe.",
+      "Für die Bestellung zählen deshalb die Maße des Schlosses: Dornmaß, Entfernung und Stulpmaß. Ein Ersatzschloss wählen Sie nach diesen Maßen.",
+      "Passt eines davon nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/einsteckschloesser",
+      "label": "Einsteckschlösser"
+    },
+    "siehe": [
+      "einsteckschloss",
+      "dornmass",
+      "entfernung"
+    ],
+    "quelle": [
+      "content/lexikon.json#einsteckschloss",
+      "content/lexikon.json#dornmass",
+      "content/lexikon.json#entfernung",
+      "content/service-pages.json"
+    ]
+  },
+  {
+    "id": "schluessel-nach-vorlage",
+    "begriff": "Schlüssel nach Vorlage",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Schlüssel nach Vorlage heißt: Wir fertigen einen Schlüssel an, wenn kein Code vorliegt. Als Vorlage dient dann ein vorhandener Schlüssel.",
+      "Für die Anfrage genügen drei Fotos, Ihr Schlüssel bleibt bei Ihnen. Entscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart.",
+      "Ist eine sichere Fertigung nur am Original möglich, bitten wir um die Einsendung. Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur eingeschränkt nach."
+    ],
+    "mehr": {
+      "href": "/schluessel-nach-vorlage",
+      "label": "Schlüssel nach Vorlage anfragen"
+    },
+    "siehe": [
+      "schluesselcode",
+      "sicherungskarte",
+      "geschuetztes-profil"
+    ],
+    "quelle": [
+      "content/berater/themen/schluessel-nach-vorlage.md",
+      "content/code-lines.json",
+      "content/lexikon.json#geschuetztes-profil"
+    ]
+  },
+  {
+    "id": "einzelschliessung",
+    "begriff": "Einzelschließung",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung. Die Bürotür öffnet dann nicht mit dem Kellerschlüssel.",
+      "In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel. Das ist das Gegenstück zur Einzelschließung.",
+      "Bei BKS PZ 88 gibt es den Weg Einzelschließung mit BKS-Servicezylindern, unter anderem für Knaufzylinder und Halbzylinder."
+    ],
+    "mehr": {
+      "href": "/bks-pz-88/einzelschliessung",
+      "label": "BKS PZ 88 Einzelschließung"
+    },
+    "siehe": [
+      "gleichschliessend",
+      "schliessanlage"
+    ],
+    "quelle": [
+      "content/berater/themen/abus-magtec.md",
+      "content/berater/themen/bks-pz88.md",
+      "src/lib/abus-magtec/fragen.ts"
+    ]
+  },
+  {
+    "id": "ersatzschluessel",
+    "begriff": "Ersatzschlüssel",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an.",
+      "Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.",
+      "Bei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/schluesselverlust",
+      "label": "Ersatzschlüssel bei Verlust"
+    },
+    "siehe": [
+      "schluesselrohling",
+      "schliessanlage"
+    ],
+    "quelle": [
+      "content/car-key-services.json",
+      "content/seo.json",
+      "content/guides.json",
+      "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+    ]
+  },
+  {
+    "id": "schluesselkopie",
+    "begriff": "Schlüsselkopie",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling, also einen noch ungefrästen Schlüssel.",
+      "Beim Autoschlüssel arbeitet die Kopie mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht.",
+      "Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/kopieren",
+      "label": "Autoschlüssel kopieren"
+    },
+    "siehe": [
+      "wegfahrsperre",
+      "schluesselrohling"
+    ],
+    "quelle": [
+      "content/berater/themen/autoschluessel-leistungen.md"
+    ]
+  },
+  {
+    "id": "bauform",
+    "begriff": "Bauform",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Die Bauform ist die Art des Zylinders, etwa als Doppelzylinder, Knaufzylinder oder Halbzylinder.",
+      "Bevor Sie messen, sehen Sie nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen.",
+      "Für die Bestellung zählen Bauform, Maß A und Maß B und die gewünschten Funktionen."
+    ],
+    "mehr": {
+      "href": "/ratgeber/zylinder-richtig-ausmessen",
+      "label": "Zylinder richtig ausmessen"
+    },
+    "siehe": [
+      "doppelzylinder",
+      "knaufzylinder",
+      "mass-a-und-b"
+    ],
+    "quelle": [
+      "content/ratgeber-vertiefung.json",
+      "content/lexikon.json#profilzylinder"
+    ]
+  },
+  {
+    "id": "sicherheitsrosette",
+    "begriff": "Sicherheitsrosette",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Eine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder. Sie erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen.",
+      "Ziehschutz wirkt nur zusammen mit der ganzen Tür. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig.",
+      "Den Ziehschutz erreicht man über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/schutzbeschlaege",
+      "label": "Schutzbeschläge ansehen"
+    },
+    "siehe": [
+      "ziehschutz",
+      "schutzbeschlag"
+    ],
+    "quelle": [
+      "content/lexikon.json#ziehschutz",
+      "src/app/(site)/tuer-und-schliesstechnik/page.tsx"
+    ]
+  },
+  {
+    "id": "buntbartschloss",
+    "begriff": "Buntbartschloss",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Buntbartschloss ist ein Einsteckschloss, bei dem der Schlüssel den Riegel direkt bewegt. Ein Profilzylinder wird dafür nicht gebraucht.",
+      "Wie jedes Einsteckschloss wählen wir es nach Dornmaß, Entfernung und Stulpmaß Ihrer Tür aus.",
+      "Für Zimmertüren mit Buntbartschloss gibt es Nachschlüssel, die nach dem aufgedruckten Code gefertigt werden. Dafür müssen Sie Ihren Originalschlüssel nicht einsenden."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/einsteckschloesser",
+      "label": "Einsteckschlösser"
+    },
+    "siehe": [
+      "einsteckschloss",
+      "schluesselcode"
+    ],
+    "quelle": [
+      "content/festartikel.json#einsteckschloss-fuer-buntbartschluessel",
+      "content/code-lines.json",
+      "content/service-pages.json#einsteckschloesser"
+    ]
+  },
+  {
+    "id": "querriegelschloss",
+    "begriff": "Querriegelschloss",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Querriegelschloss ist ein Zusatzschloss. Es verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss.",
+      "Beim Querriegelschloss läuft der Riegel quer über das Türblatt. Ob es zu Ihrer Tür passt, prüfen wir vor Ort.",
+      "Der Riegel reicht über die ganze Türbreite. Preis und Lieferzeit nennen wir Ihnen auf Anfrage."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/tuerzusatzschloesser",
+      "label": "Türzusatzschlösser"
+    },
+    "siehe": [
+      "zusatzschloss",
+      "kastenzusatzschloss",
+      "bandseitensicherung"
+    ],
+    "quelle": [
+      "content/festartikel.json#querriegelschloss",
+      "src/payload/seed.ts"
+    ]
+  },
+  {
+    "id": "kastenzusatzschloss",
+    "begriff": "Kastenzusatzschloss",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal.",
+      "Die Tür selbst bleibt, wie sie ist. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage.",
+      "Die Bauart ist ein Kastenschloss, innen aufgesetzt, für Wohnungstüren und Nebentüren vorgesehen. Als Norm ist DIN EN 12209 für mechanische Schlösser angegeben."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/tuerzusatzschloesser",
+      "label": "Türzusatzschlösser"
+    },
+    "siehe": [
+      "zusatzschloss",
+      "querriegelschloss"
+    ],
+    "quelle": [
+      "content/festartikel.json#kastenzusatzschloss",
+      "content/normen.json#din-en-12209"
+    ]
+  },
+  {
+    "id": "zusatzschloss",
+    "begriff": "Zusatzschloss",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Zusatzschloss verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss.",
+      "Es gibt Zusatzschlösser auch für Fenster und Fenstertüren, etwa an der Griffseite mit Drehknauf und Schlüssel.",
+      "An Ladeneingängen mit Glastür finden Sie oft einen Zylinder und ein Zusatzschloss. Ein Schutzbeschlag deckt den Zylinder gegen Ziehen und Abbrechen ab."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/tuerzusatzschloesser",
+      "label": "Türzusatzschlösser"
+    },
+    "siehe": [
+      "kastenzusatzschloss",
+      "querriegelschloss",
+      "bandseitensicherung"
+    ],
+    "quelle": [
+      "content/festartikel.json#querriegelschloss",
+      "content/festartikel.json#abus-fts96",
+      "content/branchen.json"
+    ]
+  },
+  {
+    "id": "bandseitensicherung",
+    "begriff": "Bandseitensicherung",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Die Bandseitensicherung sichert die Bandseite der Tür zusätzlich. Gemeint ist die Seite mit den Türbändern.",
+      "Sie zählt zu den Zusatzsicherungen an der Tür. Sie ergänzt Schloss und Zusatzschloss auf der anderen Seite, also der Seite ohne Türbänder.",
+      "Welche Ausführung passt, klären wir an Ihrer Tür. Preis und Lieferzeit nennen wir Ihnen auf Anfrage."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/tuerzusatzschloesser",
+      "label": "Türzusatzschlösser"
+    },
+    "siehe": [
+      "zusatzschloss",
+      "querriegelschloss"
+    ],
+    "quelle": [
+      "content/festartikel.json#bandseitensicherung"
+    ]
+  },
+  {
+    "id": "drueckergarnitur",
+    "begriff": "Drückergarnitur",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Eine Drückergarnitur hat Drücker für innen und außen. Sie gibt es mit Rosetten oder Schildern, für Haustüren und Zimmertüren.",
+      "Die Garnitur braucht dieselbe Entfernung wie das Schloss. Sonst passt sie nicht über Drücker und Zylinder.",
+      "Die Klassen nach DIN EN 1906 zeigen unter anderem, für wie viele Betätigungen ein Drücker geprüft ist. Für Feuerschutztüren und Rauchschutztüren gibt es Garnituren, die dafür geprüft und gekennzeichnet sind."
+    ],
+    "mehr": {
+      "href": "/informationsportal/normen",
+      "label": "Normen im Überblick"
+    },
+    "siehe": [
+      "wechselgarnitur",
+      "einsteckschloss"
+    ],
+    "quelle": [
+      "content/festartikel.json#drueckergarnitur",
+      "content/festartikel.json#feuerschutz-drueckergarnitur",
+      "content/normen.json#din-en-1906"
+    ]
+  },
+  {
+    "id": "wechselgarnitur",
+    "begriff": "Wechselgarnitur",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Eine Wechselgarnitur hat außen einen festen Knauf und innen einen Drücker. Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker.",
+      "Die Garnitur muss zum Schloss und zu seiner Entfernung passen. Ausgewählt wird sie nach Schloss, Entfernung und Türstärke.",
+      "Die Garnitur gibt es für Haustüren. Ausführung und Preis nennen wir Ihnen auf Anfrage."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/einsteckschloesser",
+      "label": "Einsteckschlösser"
+    },
+    "siehe": [
+      "drueckergarnitur",
+      "einsteckschloss"
+    ],
+    "quelle": [
+      "content/festartikel.json#wechselgarnitur",
+      "content/service-pages.json#einsteckschloesser"
+    ]
+  },
+  {
+    "id": "elektronischer-tuerbeschlag",
+    "begriff": "Elektronischer Türbeschlag",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein elektronischer Türbeschlag gibt das Öffnen über eine elektronische Berechtigung frei. Das kann eine Karte, ein Code oder ein biometrisches Merkmal sein.",
+      "DIN EN 16867 beschreibt Anforderungen an solche mechatronischen Beschläge. Sie lassen sich mit passenden Schlössern kombinieren.",
+      "Für Feuerschutztüren und Rauchschutztüren sind zusätzliche Prüfungen nötig. Preis und Lieferzeit nennen wir Ihnen auf Anfrage."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "elektronischer-zylinder",
+      "transponder",
+      "zutrittskontrolle"
+    ],
+    "quelle": [
+      "content/festartikel.json#elektronischer-tuerbeschlag",
+      "content/normen.json#din-en-16867"
+    ]
+  },
+  {
+    "id": "widerstandsklasse",
+    "begriff": "Widerstandsklasse",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Die Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.",
+      "Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert.",
+      "Je nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse."
+    ],
+    "mehr": {
+      "href": "/ratgeber/einbruchschutz-wo-anfangen",
+      "label": "Ratgeber zum Einbruchschutz"
+    },
+    "siehe": [
+      "schutzbeschlag",
+      "einbruchhemmende-tuer"
+    ],
+    "quelle": [
+      "content/normen.json#din-en-1627",
+      "content/ratgeber-vertiefung.json"
+    ]
+  },
+  {
+    "id": "einbruchhemmende-tuer",
+    "begriff": "Einbruchhemmende Tür",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Eine einbruchhemmende Tür wird nach DIN EN 1627 klassifiziert. Die Norm legt Anforderungen und eine Klassifizierung für die Einbruchhemmung von Türen fest.",
+      "Die Klasse gilt für die Tür als Ganzes, mit Rahmen und Beschlägen. Ein Schutzbeschlag allein ergibt keine RC-Klasse.",
+      "An Feuerschutztüren und Rauchschutztüren kommen weitere Anforderungen hinzu. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse."
+    ],
+    "mehr": {
+      "href": "/ratgeber/einbruchschutz-wo-anfangen",
+      "label": "Ratgeber zum Einbruchschutz"
+    },
+    "siehe": [
+      "widerstandsklasse",
+      "schutzbeschlag"
+    ],
+    "quelle": [
+      "content/normen.json#din-en-1627",
+      "content/normen.json#din-18257",
+      "content/ratgeber-vertiefung.json"
+    ]
+  },
+  {
+    "id": "bodentuerschliesser",
+    "begriff": "Bodentürschließer",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Bodentürschließer sitzt im Boden unter der Tür. Er schließt die Tür kontrolliert.",
+      "Welcher Schließer passt, hängt von der Tür ab, etwa von Breite und Gewicht des Türflügels. Für Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu.",
+      "Welche Ausführung zu Ihrer Tür passt, klären wir vorab. Preis und Lieferzeit nennen wir Ihnen auf Anfrage."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/tuerschliesser",
+      "label": "Türschließer"
+    },
+    "siehe": [
+      "tuerschliesser",
+      "obentuerschliesser"
+    ],
+    "quelle": [
+      "content/festartikel.json#bodentuerschliesser",
+      "content/service-pages.json#tuerschliesser"
+    ]
+  },
+  {
+    "id": "obentuerschliesser",
+    "begriff": "Obentürschließer",
+    "auch": [
+      "Obenliegender Türschließer"
+    ],
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Obentürschließer sitzt oben am Türblatt oder am Rahmen. Er schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung.",
+      "Die Größe richtet sich nach Breite und Gewicht des Türflügels. Schließgeschwindigkeit und Endschlag stellen wir ein.",
+      "Die Produktangaben nennen DIN EN 1154 als Norm. Preis und Lieferzeit nennen wir Ihnen auf Anfrage."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/tuerschliesser",
+      "label": "Türschließer"
+    },
+    "siehe": [
+      "tuerschliesser",
+      "bodentuerschliesser"
+    ],
+    "quelle": [
+      "content/festartikel.json#obenliegender-tuerschliesser",
+      "content/service-pages.json#tuerschliesser",
+      "content/normen.json#din-en-1154"
+    ]
+  },
+  {
+    "id": "fluchttuer",
+    "begriff": "Fluchttür",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Eine Fluchttür liegt in einem Fluchtweg oder Rettungsweg. Sie muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist.",
+      "Für Arbeitsstätten gilt die Arbeitsstättenverordnung: Solange Beschäftigte da sind, muss sich eine Fluchttür von innen ohne besondere Hilfsmittel leicht öffnen lassen.",
+      "Welche Technik sie braucht, hängt vom Gebäude ab. Wir prüfen Ihre Tür vor Ort und stimmen die Technik darauf ab."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+      "label": "Panik- und Fluchttürtechnik"
+    },
+    "siehe": [
+      "panikschloss",
+      "notausgangsverschluss",
+      "paniktuerverschluss"
+    ],
+    "quelle": [
+      "content/service-pages.json#panik-und-fluchttuertechnik",
+      "content/branchen.json",
+      "src/app/(site)/tuer-und-schliesstechnik/page.tsx",
+      "content/lexikon.json#panikschloss"
+    ]
+  },
+  {
+    "id": "notausgang",
+    "begriff": "Notausgang",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Ein Notausgang ist eine Tür, durch die Menschen im Gefahrfall ins Freie gelangen. Sie geht nach außen auf und lässt sich von innen ohne Schlüssel öffnen, auch wenn der Laden geschlossen und noch Personal da ist.",
+      "Solange Beschäftigte im Haus sind, verlangt die Arbeitsstättenverordnung, dass sich der Notausgang von innen ohne besondere Hilfsmittel öffnen lässt. Ein Panikschloss verbindet beides: außen verschlossen, innen jederzeit zu öffnen."
+    ],
+    "mehr": {
+      "href": "/branchen/einzelhandel",
+      "label": "Einzelhandel im Überblick"
+    },
+    "siehe": [
+      "notausgangsverschluss",
+      "fluchttuer",
+      "panikschloss"
+    ],
+    "quelle": [
+      "content/branchen.json"
+    ]
+  },
+  {
+    "id": "rettungsweg",
+    "begriff": "Rettungsweg",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Ein Rettungsweg führt Menschen im Gefahrfall ins Freie. Er ist baulich so gesichert, dass sich Menschen selbst in Sicherheit bringen können.",
+      "Türen im Zuge eines Rettungswegs schlagen in Fluchtrichtung auf, außer Türen von Unterrichtsräumen und Lernbereichen. Sie lassen sich von innen leicht in voller Breite öffnen, und ihr Öffnungsradius darf die nutzbare Breite des Rettungswegs nicht einengen.",
+      "Wohnungen, Praxen und andere Nutzungseinheiten mit Aufenthaltsräumen haben in jedem Geschoss mindestens zwei voneinander unabhängige Rettungswege ins Freie."
+    ],
+    "mehr": {
+      "href": "/branchen/schulen",
+      "label": "Schulen im Überblick"
+    },
+    "siehe": [
+      "fluchttuer",
+      "notausgang",
+      "rauchabschnitt"
+    ],
+    "quelle": [
+      "content/branchen.json"
+    ]
+  },
+  {
+    "id": "elektrisch-gesteuerte-fluchttueranlage",
+    "begriff": "Elektrisch gesteuerte Fluchttüranlage",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Eine elektrisch gesteuerte Fluchttüranlage hält eine Fluchttür im Alltag elektrisch verriegelt. Im Notfall gibt ein Auslöseelement die Tür frei.",
+      "Die Anlage besteht mindestens aus dem Auslöseelement, einem elektrischen Verriegelungselement und einer Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.",
+      "Nach der ASR A2.3 lässt sich eine elektrisch verriegelte Fluchttür über einen Notöffnungstaster sicher freigeben und gibt bei Stromausfall von selbst frei. Für solche Anlagen gibt es die Norm DIN EN 13637."
+    ],
+    "mehr": {
+      "href": "/branchen/kliniken",
+      "label": "Kliniken im Überblick"
+    },
+    "siehe": [
+      "fluchttuer",
+      "notoeffnungstaster",
+      "panikschloss"
+    ],
+    "quelle": [
+      "content/festartikel.json#elektrisch-gesteuerte-fluchttueranlage",
+      "content/normen.json",
+      "content/branchen.json"
+    ]
+  },
+  {
+    "id": "rauchschutztuer",
+    "begriff": "Rauchschutztür",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Eine Rauchschutztür teilt einen langen Flur in Abschnitte. Sie schließt von selbst und ist nicht abschließbar.",
+      "Die Musterbauordnung verlangt für solche Türen nicht abschließbare Abschlüsse. Im Brandfall muss jeder sie öffnen können.",
+      "Eine Feststellanlage kann eine solche Tür offen halten. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus."
+    ],
+    "mehr": {
+      "href": "/branchen/schulen",
+      "label": "Schulen im Überblick"
+    },
+    "siehe": [
+      "rauchabschnitt",
+      "feststellanlage",
+      "selbstschliessend"
+    ],
+    "quelle": [
+      "content/branchen.json",
+      "content/lexikon.json#feststellanlage"
+    ]
+  },
+  {
+    "id": "rauchabschnitt",
+    "begriff": "Rauchabschnitt",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Notwendige Flure werden durch Türen, die nicht abschließbar, rauchdicht und selbstschließend sind, in Rauchabschnitte geteilt. Ein Rauchabschnitt soll nicht länger als 30 m sein. Maßgeblich ist das Landesrecht.",
+      "Die Musterbauordnung verlangt für Türen, die notwendige Flure in Rauchabschnitte teilen, nicht abschließbare Abschlüsse. Im Brandfall muss jeder sie öffnen können.",
+      "Bei der Planung gehören Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen zu den Unterlagen."
+    ],
+    "mehr": {
+      "href": "/branchen/kliniken",
+      "label": "Kliniken im Überblick"
+    },
+    "siehe": [
+      "rauchschutztuer",
+      "selbstschliessend"
+    ],
+    "quelle": [
+      "content/branchen.json"
+    ]
+  },
+  {
+    "id": "notoeffnungstaster",
+    "begriff": "Notöffnungstaster",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Ein Notöffnungstaster dient dazu, eine elektrische Verriegelung an einer Fluchttür sicher freizugeben. Nach der ASR A2.3 lassen sich elektrisch verriegelte Fluchttüren auf diese Weise freigeben.",
+      "Fällt der Strom aus, gibt die elektrische Verriegelung die Tür von selbst frei.",
+      "Wir prüfen Ihre Tür vor Ort und stimmen die Technik darauf ab."
+    ],
+    "mehr": {
+      "href": "/branchen/kliniken",
+      "label": "Kliniken im Überblick"
+    },
+    "siehe": [
+      "elektrisch-gesteuerte-fluchttueranlage",
+      "fluchttuer"
+    ],
+    "quelle": [
+      "content/branchen.json",
+      "content/service-pages.json#panik-und-fluchttuertechnik"
+    ]
+  },
+  {
+    "id": "selbstschliessend",
+    "begriff": "Selbstschließend",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Selbstschließend nennt man eine Tür, die von selbst zufällt. Ein Keil im Spalt verhindert das. Ein Türschließer schließt die Tür kontrolliert von selbst.",
+      "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen selbstschließend. Türen zu notwendigen Fluren sind rauchdicht und selbstschließend.",
+      "Eine Vorrichtung, die eine solche Tür offen hält, gehört zu einer Feststellanlage. Sie gibt die Tür etwa bei Brandalarm frei. Ob und wie die Tür offen stehen darf, klärt die Bauaufsicht."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik/tuerschliesser",
+      "label": "Türschließer"
+    },
+    "siehe": [
+      "feststellvorrichtung",
+      "rauchschutztuer",
+      "tuerschliesser"
+    ],
+    "quelle": [
+      "content/branchen.json",
+      "content/service-pages.json#tuerschliesser",
+      "content/lexikon.json#tuerschliesser"
+    ]
+  },
+  {
+    "id": "feststellvorrichtung",
+    "begriff": "Feststellvorrichtung",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Eine Feststellvorrichtung hält eine Drehflügeltür in geöffneter Stellung, bis die Feststellung aufgehoben wird. Die Norm für elektrisch betriebene Feststellvorrichtungen beschreibt Anforderungen und Prüfverfahren dafür.",
+      "An Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Die Anlage hebt die Feststellung aus, etwa bei Brandalarm oder Störung, oder wenn sie von Hand ausgelöst wird, damit die Tür schließt.",
+      "Welche Anlage an Ihrer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage."
+    ],
+    "mehr": {
+      "href": "/branchen/wohnungswirtschaft",
+      "label": "Wohnungswirtschaft im Überblick"
+    },
+    "siehe": [
+      "feststellanlage",
+      "selbstschliessend",
+      "tuerschliesser"
+    ],
+    "quelle": [
+      "content/normen.json#din-en-1155",
+      "content/festartikel.json#feststellanlage"
+    ]
+  },
+  {
+    "id": "bauaufsichtliche-zulassung",
+    "begriff": "Bauaufsichtliche Zulassung",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Wird dort etwa eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen.",
+      "Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile und lassen Sie die Arbeit fachgerecht ausführen. Sonst kann die Zulassung der Tür verloren gehen.",
+      "Welche Anlage an einer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "feststellanlage",
+      "paniktuerverschluss",
+      "mehrfachverriegelung"
+    ],
+    "quelle": [
+      "src/app/(site)/tuer-und-schliesstechnik/page.tsx",
+      "content/lexikon.json#paniktuerverschluss",
+      "content/festartikel.json#feststellanlage"
+    ]
+  },
+  {
+    "id": "einzelschluessel",
+    "begriff": "Einzelschlüssel",
+    "bereich": "schliessanlage",
+    "text": [
+      "Ein Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind.",
+      "Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.",
+      "Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Eine Gleichschließung unterscheidet dagegen nicht zwischen Personen."
+    ],
+    "mehr": {
+      "href": "/tutorials/hs-und-ghs",
+      "label": "HS und GHS erklärt"
+    },
+    "siehe": [
+      "hauptschluessel",
+      "gleichschliessend"
+    ],
+    "quelle": [
+      "content/lexikon.json#hauptschluessel",
+      "content/lexikon.json#gleichschliessend",
+      "content/tutorials.json#hs-und-ghs"
+    ]
+  },
+  {
+    "id": "nachbestellung",
+    "begriff": "Nachbestellung",
+    "bereich": "schliessanlage",
+    "text": [
+      "Eine Nachbestellung ist ein Nachschlüssel oder ein weiterer Zylinder, den Sie zu einer vorhandenen Anlage bestellen.",
+      "Die Sicherungskarte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.",
+      "Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf. Wir bearbeiten sie nur nach Prüfung Ihrer Berechtigung."
+    ],
+    "mehr": {
+      "href": "/abus-magtec",
+      "label": "Sicherungskarte und Nachbestellung"
+    },
+    "siehe": [
+      "sicherungskarte",
+      "berechtigungsnachweis",
+      "codekarte"
+    ],
+    "quelle": [
+      "content/lexikon.json#sicherungskarte",
+      "content/berater/themen/berechtigungsnachweis.md",
+      "content/abus-magtec.json"
+    ]
+  },
+  {
+    "id": "erweiterbarkeit",
+    "begriff": "Erweiterbarkeit",
+    "bereich": "schliessanlage",
+    "text": [
+      "Erweiterbarkeit heißt, dass eine Schließanlage später um Türen und Schließungen wachsen kann. Dafür bleiben im Schließplan Plätze frei.",
+      "Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.",
+      "Bei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist."
+    ],
+    "mehr": {
+      "href": "/schliessanlagen",
+      "label": "Schließanlagen planen"
+    },
+    "siehe": [
+      "schliessplan",
+      "schliessanlage",
+      "gleichschliessend"
+    ],
+    "quelle": [
+      "content/systemerklaerungen.json#schliesssysteme",
+      "content/seo.json",
+      "content/lexikon.json#gleichschliessend",
+      "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+    ]
+  },
+  {
+    "id": "tuerliste",
+    "begriff": "Türliste",
+    "bereich": "schliessanlage",
+    "text": [
+      "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.",
+      "Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt im Schließplan selbst Türen und Schlüssel an und kreuzt an, wer welche Tür schließt."
+    ],
+    "mehr": {
+      "href": "/schliessanlagen/konfigurator",
+      "label": "Schließanlage konfigurieren"
+    },
+    "siehe": [
+      "schliessplan",
+      "schliessanlage"
+    ],
+    "quelle": [
+      "content/berater/themen/schliessanlagen-konfigurator.md",
+      "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+    ]
+  },
+  {
+    "id": "zutrittsmedium",
+    "begriff": "Zutrittsmedium",
+    "bereich": "elektronik",
+    "text": [
+      "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.",
+      "Als Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.",
+      "Geht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "transponder",
+      "wandleser"
+    ],
+    "quelle": [
+      "content/festartikel.json",
+      "content/berater/themen/zutritt-konfigurator.md",
+      "content/systemerklaerungen.json#zutrittsbausteine"
+    ]
+  },
+  {
+    "id": "zeitprofil",
+    "begriff": "Zeitprofil",
+    "bereich": "elektronik",
+    "text": [
+      "Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Sie bestimmen damit nicht nur, wer eine Tür öffnen darf, sondern auch wann.",
+      "Zum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen. Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen.",
+      "Feiertage und Ausnahmen sind je nach System gesondert zu pflegen."
+    ],
+    "mehr": {
+      "href": "/ratgeber/mechanisch-oder-elektronisch",
+      "label": "Rechte nach Gruppe und Zeit"
+    },
+    "siehe": [
+      "zutrittskontrolle",
+      "transponder"
+    ],
+    "quelle": [
+      "content/berater/themen/zutritt-bausteine.md",
+      "content/systemerklaerungen.json#zutrittsbausteine",
+      "content/ratgeber-vertiefung.json#mechanisch-oder-elektronisch"
+    ]
+  },
+  {
+    "id": "medium-sperren",
+    "begriff": "Medium sperren",
+    "bereich": "elektronik",
+    "text": [
+      "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben.",
+      "Bei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür.",
+      "Die Zylinder bleiben dabei, wie sie sind. Ganze Schließungen müssen Sie nicht austauschen."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Verlorene Karte sperren"
+    },
+    "siehe": [
+      "transponder",
+      "zutrittsmedium"
+    ],
+    "quelle": [
+      "content/berater/themen/elektronische-zutrittsloesungen.md",
+      "content/systemerklaerungen.json#zutrittsbausteine",
+      "content/ratgeber-vertiefung.json#mechanisch-oder-elektronisch"
+    ]
+  },
+  {
+    "id": "programmiergeraet",
+    "begriff": "Programmiergerät",
+    "bereich": "elektronik",
+    "text": [
+      "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.",
+      "Statt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.",
+      "Je nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden."
+    ],
+    "mehr": {
+      "href": "/ratgeber/mechanisch-oder-elektronisch",
+      "label": "Lokal oder online verwalten"
+    },
+    "siehe": [
+      "online-offline-system",
+      "wandleser",
+      "zutrittskontrolle"
+    ],
+    "quelle": [
+      "content/lexikon.json#online-offline-system",
+      "content/lexikon.json#wandleser",
+      "content/festartikel.json"
+    ]
+  },
+  {
+    "id": "berechtigungsgruppe",
+    "begriff": "Berechtigungsgruppe",
+    "bereich": "elektronik",
+    "text": [
+      "Eine Berechtigungsgruppe fasst Nutzer zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.",
+      "Neue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig.",
+      "Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "zutrittskontrolle",
+      "zeitprofil"
+    ],
+    "quelle": [
+      "content/berater/themen/zutritt-bausteine.md",
+      "content/berater/themen/zutritt-konfigurator.md"
+    ]
+  },
+  {
+    "id": "ereignisprotokoll",
+    "begriff": "Ereignisprotokoll",
+    "bereich": "elektronik",
+    "text": [
+      "Ein Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Es ist eine optionale Funktion, die sich nicht in jedem System und nicht in jedem Einsatzbereich rechtmäßig nutzen lässt.",
+      "Damit entstehen personenbezogene Daten. Für ihre zulässige Nutzung ist der Betreiber der Anlage verantwortlich.",
+      "Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird."
+    ],
+    "mehr": {
+      "href": "/ratgeber/mechanisch-oder-elektronisch",
+      "label": "Protokoll und Verantwortung"
+    },
+    "siehe": [
+      "zutrittskontrolle",
+      "wandleser"
+    ],
+    "quelle": [
+      "content/lexikon.json#zutrittskontrolle",
+      "content/berater/themen/elektronische-zutrittsloesungen.md",
+      "content/ratgeber-vertiefung.json#mechanisch-oder-elektronisch"
+    ]
+  },
+  {
+    "id": "smart-lock",
+    "begriff": "Smart Lock",
+    "bereich": "elektronik",
+    "text": [
+      "Smart Locks sind elektronische Beschläge. Bei ihnen wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich.",
+      "Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen. Leser und Griff bilden eine Einheit.",
+      "Ob der Beschlag passt, hängt von Türstärke, Schlossart und Dornmaß ab. Bei Brandschutztüren und Fluchttüren gelten besondere Anforderungen an die Ausführung."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "dornmass",
+      "schutzbeschlag",
+      "elektronischer-zylinder"
+    ],
+    "quelle": [
+      "content/berater/themen/zutritt-bausteine.md",
+      "content/systemerklaerungen.json#zutrittsbausteine"
+    ]
+  },
+  {
+    "id": "smartphone-als-schluessel",
+    "begriff": "Smartphone als Schlüssel",
+    "bereich": "elektronik",
+    "text": [
+      "Ein Smartphone kann als Medium dienen. Die Berechtigung liegt dann in einer App auf dem Smartphone.",
+      "Das ist praktisch, wenn jemand kurzfristig hinein muss und Sie keine Karte übergeben können. Es setzt voraus, dass alle ein geeignetes Gerät haben.",
+      "Sinnvoll ist es als Ergänzung, selten als einziges Medium. Neben dem Smartphone stehen Zutrittskarte, Transponder oder PIN-Code zur Wahl."
+    ],
+    "mehr": {
+      "href": "/ratgeber/mechanisch-oder-elektronisch",
+      "label": "Karte, Transponder, Smartphone oder PIN"
+    },
+    "siehe": [
+      "transponder",
+      "zutrittskontrolle"
+    ],
+    "quelle": [
+      "content/systemerklaerungen.json",
+      "content/berater/themen/elektronische-zutrittsloesungen.md",
+      "content/berater/themen/zutritt-konfigurator.md",
+      "content/ratgeber-vertiefung.json#mechanisch-oder-elektronisch"
+    ]
+  },
+  {
+    "id": "codetastatur",
+    "begriff": "Codetastatur",
+    "bereich": "elektronik",
+    "text": [
+      "Eine Codetastatur ist eine Tastatur, an der Sie eine Zahlenfolge eintippen. Mitnehmen müssen Sie nichts. Dafür muss der Code bekannt sein und geheim bleiben.",
+      "Bei einem Funksystem wird mit einem Funkhandsender oder einer Codetastatur geöffnet.",
+      "Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Die Codetastatur im Funksystem gibt es für bis zu 999 Nutzercodes, innen wie außen."
+    ],
+    "mehr": {
+      "href": "/ratgeber/mechanisch-oder-elektronisch",
+      "label": "Karte, Transponder, Smartphone oder PIN"
+    },
+    "siehe": [
+      "smartphone-als-schluessel",
+      "zutrittsmedium"
+    ],
+    "quelle": [
+      "content/systemerklaerungen.json#zutrittsbausteine",
+      "content/ratgeber-vertiefung.json#mechanisch-oder-elektronisch",
+      "src/components/zutritt/systeme.ts"
+    ]
+  },
+  {
+    "id": "schluesselanhaenger",
+    "begriff": "Schlüsselanhänger",
+    "bereich": "elektronik",
+    "text": [
+      "Ein Schlüsselanhänger ist eines der Zutrittsmedien für elektronische Zutrittsanlagen. Sie halten ihn vor den Leser, der prüft, ob Sie hinein dürfen.",
+      "Ein Transponder sitzt unter anderem in einem Schlüsselanhänger. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers, aktive haben eine eigene Batterie.",
+      "Geht ein Schlüsselanhänger verloren, wird er gesperrt. Der Zylinder muss dafür nicht getauscht werden."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "transponder",
+      "zutrittsmedium"
+    ],
+    "quelle": [
+      "content/festartikel.json",
+      "content/lexikon.json#transponder",
+      "content/lexikon.json#elektronischer-zylinder",
+      "content/ratgeber-vertiefung.json#mechanisch-oder-elektronisch"
+    ]
+  },
+  {
+    "id": "anlernen",
+    "begriff": "Anlernen",
+    "auch": [
+      "Programmieren"
+    ],
+    "bereich": "fahrzeug",
+    "text": [
+      "Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt diesen Vorgang auch Programmieren.",
+      "Bei Funk und Wegfahrsperre geht es um zwei getrennte Dinge. Die Funktasten öffnen und schließen die Türen. Die Wegfahrsperre gibt den Motor frei.",
+      "Dafür muss das Fahrzeug bei uns stehen. Rein mechanische Arbeiten am Bart sind davon nicht betroffen. Bei manchen Fahrzeugen müssen beim Anlernen alle vorhandenen Schlüssel neu eingetragen werden."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/programmieren",
+      "label": "Autoschlüssel programmieren"
+    },
+    "siehe": [
+      "wegfahrsperre",
+      "diagnoseschnittstelle",
+      "transponder"
+    ],
+    "quelle": [
+      "src/app/(site)/autoschluessel/programmieren/page.tsx",
+      "content/berater/themen/autoschluessel-marken-und-modelle.md",
+      "content/berater/themen/selbst-gemacht.md",
+      "content/lexikon.json#wegfahrsperre"
+    ]
+  },
+  {
+    "id": "zweitschluessel",
+    "begriff": "Zweitschlüssel",
+    "auch": [
+      "Ersatzschlüssel"
+    ],
+    "bereich": "fahrzeug",
+    "text": [
+      "Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug an. Solange noch ein Schlüssel funktioniert, ist ein neuer Schlüssel am günstigsten.",
+      "Ist kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln. Der Aufwand ist dann deutlich höher.",
+      "Ist der Schlüssel verloren, brauchen Sie zum Weiterfahren einen Ersatzschlüssel. Ohne den Nachweis, dass Sie über das Fahrzeug verfügen dürfen, fertigen wir keinen Fahrzeugschlüssel an."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/nachmachen",
+      "label": "Autoschlüssel nachmachen"
+    },
+    "siehe": [
+      "fahrzeughalter",
+      "berechtigungsnachweis"
+    ],
+    "quelle": [
+      "content/seo.json",
+      "content/berater/themen/notoeffnung-und-service.md",
+      "content/berater/themen/autoschluessel.md"
+    ]
+  },
+  {
+    "id": "steuergeraet",
+    "begriff": "Steuergerät",
+    "bereich": "fahrzeug",
+    "text": [
+      "Das Steuergerät ist der Rechner im Fahrzeug. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Wir tragen den Schlüssel im Steuergerät ein.",
+      "Wird ein Steuergerät getauscht, müssen die vorhandenen Schlüssel oft neu angelernt werden.",
+      "Bei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/programmieren",
+      "label": "Autoschlüssel programmieren"
+    },
+    "siehe": [
+      "anlernen",
+      "diagnoseschnittstelle"
+    ],
+    "quelle": [
+      "src/app/(site)/autoschluessel/programmieren/page.tsx"
+    ]
+  },
+  {
+    "id": "diagnoseschnittstelle",
+    "begriff": "Diagnoseschnittstelle",
+    "bereich": "fahrzeug",
+    "text": [
+      "Die Diagnoseschnittstelle ist ein Anschluss im Fahrzeug. Über ihn wird der Schlüssel dem Fahrzeug bekannt gemacht.",
+      "An diesen Anschluss wird das Diagnosegerät gesteckt. Was für Ihr Fahrzeug gilt, sagen wir Ihnen vorab.",
+      "Das Fahrzeug muss für diesen Schritt bei uns stehen. Rein mechanische Arbeiten am Bart brauchen keinen Anschluss."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/programmieren",
+      "label": "Autoschlüssel programmieren"
+    },
+    "siehe": [
+      "anlernen",
+      "steuergeraet"
+    ],
+    "quelle": [
+      "src/app/(site)/autoschluessel/programmieren/page.tsx",
+      "content/berater/themen/autoschluessel-marken-und-modelle.md"
+    ]
+  },
+  {
+    "id": "fahrzeughalter",
+    "begriff": "Fahrzeughalter",
+    "bereich": "fahrzeug",
+    "text": [
+      "Im Fahrzeugschein steht der Halter. Der Fahrzeugschein ist die Zulassungsbescheinigung Teil I.",
+      "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge.",
+      "Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an. Zeigen Sie uns dafür Ausweis und Fahrzeugschein."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/nachmachen",
+      "label": "Autoschlüssel nachmachen"
+    },
+    "siehe": [
+      "berechtigungsnachweis",
+      "fahrzeugschein",
+      "vollmacht"
+    ],
+    "quelle": [
+      "content/berater/themen/berechtigungsnachweis.md",
+      "content/berater/themen/autoschluessel-marken-und-modelle.md",
+      "content/berater/themen/autoschluessel.md",
+      "content/lexikon.json#fahrzeugschein"
+    ]
+  },
+  {
+    "id": "motorradschluessel",
+    "begriff": "Motorradschlüssel",
+    "bereich": "fahrzeug",
+    "text": [
+      "Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein. Dazu kommen drei Fotos Ihres Schlüssels.",
+      "Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie nicht, ob ein Chip darin steckt, wählen Sie in der Anfrage „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.",
+      "Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein ist dafür Pflicht."
+    ],
+    "mehr": {
+      "href": "/motorradschluessel",
+      "label": "Motorradschlüssel"
+    },
+    "siehe": [
+      "wegfahrsperre",
+      "fahrzeugschein",
+      "transponder"
+    ],
+    "quelle": [
+      "content/berater/themen/zweirad-und-kleinfahrzeuge.md",
+      "src/app/(site)/motorradschluessel/page.tsx"
+    ]
+  },
+  {
+    "id": "rollerschluessel",
+    "begriff": "Rollerschlüssel",
+    "auch": [
+      "Mopedschlüssel"
+    ],
+    "bereich": "fahrzeug",
+    "text": [
+      "Für Roller, Mofa und Moped gibt es eine eigene Anfrage. Viele dieser Fahrzeuge fahren mit einem Versicherungskennzeichen und haben keinen Fahrzeugschein.",
+      "In der Anfrage wählen Sie, was auf Ihr Fahrzeug zutrifft. Die Anfrage für Roller hat sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden.",
+      "Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung. Mit der Anfrage entsteht noch kein Vertrag."
+    ],
+    "mehr": {
+      "href": "/roller-und-kleinstfahrzeuge",
+      "label": "Roller und Kleinstfahrzeuge"
+    },
+    "siehe": [
+      "fahrzeugschein",
+      "motorradschluessel"
+    ],
+    "quelle": [
+      "content/berater/themen/zweirad-und-kleinfahrzeuge.md",
+      "content/seo.json"
+    ]
+  },
+  {
+    "id": "knopfzelle",
+    "begriff": "Knopfzelle",
+    "bereich": "fahrzeug",
+    "text": [
+      "Bei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen. Im Gehäuse liegen eine Platine mit Sender und eine Batterie.",
+      "Welche Batterie passt und wie sich das Gehäuse öffnen lässt, steht in der Betriebsanleitung Ihres Fahrzeugs.",
+      "Reagiert das Fahrzeug nach dem Tausch nicht auf die Tasten, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden."
+    ],
+    "mehr": {
+      "href": "/informationsportal/selbst-gemacht",
+      "label": "Selbst gemacht"
+    },
+    "siehe": [
+      "funkfernbedienung",
+      "transponder"
+    ],
+    "quelle": [
+      "content/berater/themen/selbst-gemacht.md",
+      "src/app/(site)/informationsportal/selbst-gemacht/page.tsx",
+      "content/berater/themen/autoschluessel-leistungen.md",
+      "content/lexikon.json#funkfernbedienung"
+    ]
+  },
+  {
+    "id": "customizing",
+    "begriff": "Customizing",
+    "bereich": "fahrzeug",
+    "text": [
+      "Beim Customizing bekommt Ihr Autoschlüssel eine neue Optik oder eine neuere Gehäuseform. Ob das bei Ihrem Schlüssel geht, prüfen wir vorher anhand Ihrer Fotos.",
+      "Optische Umbauten bieten wir nur dort an, wo Elektronik, Transponder, Tasten und Bart technisch passend übernommen werden können.",
+      "Der Transponder muss beim Umbau mit umziehen, sonst startet das Fahrzeug nicht."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/customizing",
+      "label": "Customizing am Autoschlüssel"
+    },
+    "siehe": [
+      "gehaeuseumbau",
+      "transponder"
+    ],
+    "quelle": [
+      "src/app/(site)/autoschluessel/customizing/texte.ts",
+      "content/berater/themen/autoschluessel-leistungen.md"
+    ]
+  },
+  {
+    "id": "gehaeuseumbau",
+    "begriff": "Gehäuseumbau",
+    "bereich": "fahrzeug",
+    "text": [
+      "Beim Gehäuseumbau setzen wir die Technik Ihres Schlüssels in ein anderes, etwa neueres Gehäuse um. Das geht nur, wenn die Technik passend übernommen werden kann.",
+      "Die Platine muss in das neue Gehäuse passen und dort sicher sitzen. Der Bart muss passen oder neu gefräst werden können.",
+      "Den Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben. Den Schlüssel schicken Sie erst nach unserer Rückmeldung."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/gehaeuse",
+      "label": "Autoschlüssel Gehäuse"
+    },
+    "siehe": [
+      "customizing",
+      "funkfernbedienung"
+    ],
+    "quelle": [
+      "content/berater/themen/autoschluessel-leistungen.md",
+      "content/tutorials.json#gehaeuseumbau"
+    ]
+  },
+  {
+    "id": "fahrzeugoeffnung",
+    "begriff": "Fahrzeugöffnung",
+    "bereich": "fahrzeug",
+    "text": [
+      "Eine Fahrzeugöffnung ist das zerstörungsfreie Öffnen Ihres Fahrzeugs, wenn Sie ausgesperrt sind.",
+      "Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Diese Prüfung findet vor Beginn der Arbeit statt.",
+      "Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/fahrzeugoeffnung",
+      "label": "Zur Fahrzeugöffnung"
+    },
+    "siehe": [
+      "fahrzeugschein",
+      "berechtigungsnachweis"
+    ],
+    "quelle": [
+      "content/berater/themen/notoeffnung-und-service.md",
+      "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx"
+    ]
+  },
+  {
+    "id": "begleitschein",
+    "begriff": "Begleitschein",
+    "bereich": "auftrag",
+    "text": [
+      "Der Begleitschein ist das Dokument, das Sie bei einer Einsendung zu einem Schlüssel mitschicken. Sie melden die Einsendung online an und laden den Begleitschein danach als PDF herunter.",
+      "Auf dem Begleitschein stehen Ihre Vorgangsnummer und Ihre Rücksendeanschrift. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.",
+      "Legen Sie den Begleitschein in die Sendung. Den Stand Ihrer Einsendung sehen Sie unter Stand Ihres Auftrags."
+    ],
+    "mehr": {
+      "href": "/schluessel-einschicken/anmelden",
+      "label": "Einsendung online anmelden"
+    },
+    "siehe": [
+      "vorgangsnummer",
+      "berechtigungsnachweis"
+    ],
+    "quelle": [
+      "content/berater/themen/schluessel-einschicken.md",
+      "src/app/(site)/schluessel-einschicken/anmelden/einsende-formular.tsx",
+      "src/app/(site)/schluessel-einschicken/page.tsx",
+      "src/app/(site)/service-und-termin/terminstatus/page.tsx"
+    ]
+  },
+  {
+    "id": "schluessel-einschicken",
+    "begriff": "Schlüssel einschicken",
+    "bereich": "auftrag",
+    "text": [
+      "Mit Schlüssel einschicken geben Sie uns ein Original, von dem wir Kopien anfertigen. Nach der Anfertigung erhalten Sie es zusammen mit den Kopien zurück.",
+      "Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Verpacken Sie sie gepolstert beziehungsweise stabil und legen Sie den Begleitschein bei.",
+      "Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur gegen die Karte. Dafür laden Sie bei der Anmeldung ein Foto der Sicherungskarte hoch."
+    ],
+    "mehr": {
+      "href": "/schluessel-einschicken",
+      "label": "Schlüssel einschicken"
+    },
+    "siehe": [
+      "begleitschein",
+      "vorgangsnummer",
+      "berechtigungsnachweis"
+    ],
+    "quelle": [
+      "content/berater/themen/schluessel-einschicken.md",
+      "src/app/(site)/schluessel-einschicken/page.tsx",
+      "src/app/(site)/schluessel-einschicken/anmelden/einsende-formular.tsx"
+    ]
+  },
+  {
+    "id": "ruecksendung",
+    "begriff": "Rücksendung",
+    "bereich": "auftrag",
+    "text": [
+      "Mit einer Rücksendung schicken Sie uns eine Ware zurück. Das kann ein Kauf sein, den Sie widerrufen, oder eine Ware mit einem Mangel.",
+      "Legen Sie Ihre Vorgangsnummer der Rücksendung bei, damit wir sie zuordnen können. Eine vorherige Ankündigung hilft uns, ist aber keine Voraussetzung für Ihren Widerruf.",
+      "Nach einer Anfertigung kommt Ihr Original mit den Kopien zurück, auf Wunsch getrennt voneinander. Die Rücksendung geht an eine Anschrift in Deutschland, und die Versandart stimmen wir vorher mit Ihnen ab."
+    ],
+    "mehr": {
+      "href": "/kundenservice/widerruf-und-ruecksendung",
+      "label": "Widerruf und Rücksendung"
+    },
+    "siehe": [
+      "widerruf",
+      "vorgangsnummer",
+      "schluessel-einschicken"
+    ],
+    "quelle": [
+      "src/app/(site)/kundenservice/widerruf-und-ruecksendung/page.tsx",
+      "src/app/(site)/kundenservice/reklamation-und-maengel/page.tsx",
+      "content/berater/themen/schluessel-einschicken.md"
+    ]
+  },
+  {
+    "id": "widerruf",
+    "begriff": "Widerruf",
+    "bereich": "auftrag",
+    "text": [
+      "Der Widerruf ist Ihr gesetzliches Recht, einen Vertrag rückgängig zu machen. Verbraucherinnen und Verbrauchern steht es zu, und die Frist beträgt vierzehn Tage.",
+      "Es gibt zwei Belehrungen. Bei Käufen im Shop beginnt die Frist, wenn Sie die Ware in Besitz genommen haben. Bei Dienstleistungen beginnt sie mit dem Vertragsschluss.",
+      "Den Widerruf erklären Sie online mit dem Formular Vertrag widerrufen. Für Waren, die wir nach Ihren Angaben anfertigen, etwa Schlüssel nach Code, besteht kein Widerrufsrecht."
+    ],
+    "mehr": {
+      "href": "/rechtliches/widerruf",
+      "label": "Widerruf und Rückgabe"
+    },
+    "siehe": [
+      "ruecksendung",
+      "vorgangsnummer"
+    ],
+    "quelle": [
+      "src/app/(site)/kundenservice/widerruf-und-ruecksendung/page.tsx",
+      "src/app/(site)/rechtliches/widerruf/page.tsx",
+      "src/lib/kundenservice/seiten.ts"
+    ]
+  },
+  {
+    "id": "reklamation",
+    "begriff": "Reklamation",
+    "bereich": "auftrag",
+    "text": [
+      "Eine Reklamation ist Ihre Meldung, dass ein Schlüssel nicht passt, etwas nicht funktioniert oder ein Teil beschädigt ist. Es gelten die gesetzlichen Mängelrechte.",
+      "Halten Sie Ihre Vorgangsnummer bereit. Beschreiben Sie, was nicht passt, und schreiben Sie uns über das Kontaktformular.",
+      "Melden Sie offensichtliche Transportschäden möglichst sofort dem Zusteller und uns. Ihre gesetzlichen Rechte hängen davon nicht ab."
+    ],
+    "mehr": {
+      "href": "/kundenservice/reklamation-und-maengel",
+      "label": "Reklamation und Mängel"
+    },
+    "siehe": [
+      "vorgangsnummer",
+      "widerruf"
+    ],
+    "quelle": [
+      "src/app/(site)/kundenservice/reklamation-und-maengel/page.tsx",
+      "src/lib/kundenservice/seiten.ts"
+    ]
+  },
+  {
+    "id": "arbeiten-vor-ort",
+    "begriff": "Arbeiten vor Ort",
+    "bereich": "auftrag",
+    "text": [
+      "Bei Arbeiten vor Ort kommen wir zu Ihnen ins Objekt. Wir tauschen Zylinder und Schlösser aus, montieren Schließanlagen und elektronische Zutrittslösungen oder installieren Sicherheitstechnik.",
+      "Bei Schließanlagen brauchen wir Zugang zu allen Türen der Anlage, eine verantwortliche Person vor Ort und den Schließplan.",
+      "Bevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen. Welche Nachweise wir benötigen, sagen wir Ihnen bei der Terminbestätigung."
+    ],
+    "mehr": {
+      "href": "/service-und-termin/vor-ort",
+      "label": "Arbeiten vor Ort und in unserer Werkstatt"
+    },
+    "siehe": [
+      "berechtigungsnachweis",
+      "schliessanlage"
+    ],
+    "quelle": [
+      "content/berater/themen/vor-ort-und-termin.md",
+      "src/app/(site)/service-und-termin/vor-ort/page.tsx"
+    ]
+  },
+  {
+    "id": "stand-des-auftrags",
+    "begriff": "Stand des Auftrags",
+    "bereich": "auftrag",
+    "text": [
+      "Mit dem Stand des Auftrags sehen Sie, wie weit Ihr Auftrag oder Ihre Anfrage ist. Die Seite finden Sie unter Stand Ihres Auftrags im Bereich Service und Termin.",
+      "Dafür geben Sie Ihre Vorgangsnummer und Ihre E-Mail ein. Die Vorgangsnummer steht auf der Bestätigung nach dem Absenden und in unseren E-Mails zu Ihrem Auftrag."
+    ],
+    "mehr": {
+      "href": "/service-und-termin/terminstatus",
+      "label": "Stand Ihres Auftrags"
+    },
+    "siehe": [
+      "vorgangsnummer"
+    ],
+    "quelle": [
+      "src/app/(site)/service-und-termin/terminstatus/page.tsx",
+      "src/app/(site)/kundenservice/reklamation-und-maengel/page.tsx"
+    ]
+  },
+  {
+    "id": "unterlagen-hochladen",
+    "begriff": "Unterlagen hochladen",
+    "bereich": "auftrag",
+    "text": [
+      "Beim Hochladen übertragen Sie Fotos, Nachweise oder Dokumente direkt aus dem Formular an uns. Gute Fotos sparen Rückfragen.",
+      "Dateien werden schon beim Auswählen im Formular an uns übertragen. Senden Sie den Vorgang nicht ab, werden sie nach 24 Stunden automatisch gelöscht.",
+      "Welche Dateien ein Weg beim Absenden verlangt, zeigt die Seite Unterlagen und Datenschutz."
+    ],
+    "mehr": {
+      "href": "/kundenservice/unterlagen-und-datenschutz",
+      "label": "Unterlagen und Datenschutz"
+    },
+    "siehe": [
+      "sicherungskarte",
+      "berechtigungsnachweis"
+    ],
+    "quelle": [
+      "src/app/(site)/kundenservice/unterlagen-und-datenschutz/page.tsx"
+    ]
+  },
+  {
+    "id": "datenschutz-bei-unterlagen",
+    "begriff": "Datenschutz bei Unterlagen",
+    "bereich": "auftrag",
+    "text": [
+      "Für Ihren Auftrag brauchen wir Unterlagen. Fahrzeugschein und Sicherungskarte dienen zusätzlich als Nachweis, dass Sie berechtigt sind.",
+      "Intern sehen die Dateien nur die dafür berechtigten Personen. Die Dateien löschen wir nach festen Fristen, die ab dem Hochladen gelten.",
+      "Die einzelnen Fristen stehen auf der Seite Unterlagen und Datenschutz."
+    ],
+    "mehr": {
+      "href": "/kundenservice/unterlagen-und-datenschutz",
+      "label": "Unterlagen und Datenschutz"
+    },
+    "siehe": [
+      "unterlagen-hochladen",
+      "berechtigungsnachweis"
+    ],
+    "quelle": [
+      "src/app/(site)/kundenservice/unterlagen-und-datenschutz/page.tsx",
+      "src/lib/kundenservice/seiten.ts"
+    ]
+  },
+  {
+    "id": "auftragsbestaetigung",
+    "begriff": "Auftragsbestätigung",
+    "bereich": "auftrag",
+    "text": [
+      "Mit der Auftragsbestätigung nehmen wir Ihre Bestellung an. Die Eingangsbestätigung per E-Mail ist dagegen noch keine Annahme.",
+      "Angenommen ist Ihre Bestellung mit unserer Auftragsbestätigung per E-Mail oder sobald wir die Ware versenden oder zur Abholung bereitstellen. Erst dann kommt der Vertrag zustande.",
+      "Verbindlich bestellen Sie erst mit dem Klick auf „Zahlungspflichtig bestellen“. Vorher sehen Sie alle Angaben in einer Übersicht und können Eingabefehler berichtigen."
+    ],
+    "mehr": {
+      "href": "/kundenservice/bestellung-und-lieferung",
+      "label": "Bestellung und Lieferung"
+    },
+    "siehe": [
+      "widerruf"
+    ],
+    "quelle": [
+      "src/app/(site)/kundenservice/bestellung-und-lieferung/page.tsx",
+      "src/lib/rechtliches/texte.ts"
     ]
   }
 ]

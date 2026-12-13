@@ -1,5 +1,6 @@
 import { lexikon, lexikonAnker, type LexikonEintrag } from '@/lib/portal/lexikon';
 import { normAnker, normen, type NormEintrag } from '@/lib/portal/normen';
+import type { KeyKind } from '@/lib/types';
 
 /*
  * Normen und Fachbegriffe je Leistungsseite (M2-T05, A-145). Die Zuordnung steht im Code, weil die
@@ -74,6 +75,39 @@ export interface WissenBegriff {
 export interface WissenZuordnung {
   normen: readonly string[];
   begriffe: readonly string[];
+}
+
+/** Fachbegriffe der Objektseiten für elektronischen Zutritt (M6-T09): nur Begriffe, die der Text der Seite verwendet. */
+export const ZUTRITT_OBJEKT_BEGRIFFE: Readonly<Record<string, readonly string[]>> = {
+  hotels: ['zutrittskontrolle', 'zutrittsmedium', 'transponder', 'wandleser', 'schutzbeschlag', 'knaufzylinder'],
+  'klinik-und-pflege': ['zutrittskontrolle', 'zutrittsmedium', 'medium-sperren', 'wandleser', 'ereignisprotokoll', 'rauchschutztuer'],
+  'behoerden-und-verwaltung': ['zutrittskontrolle', 'berechtigungsgruppe', 'online-offline-system', 'wandleser', 'ereignisprotokoll', 'transponder'],
+  'gewerbe-und-betriebe': ['zutrittskontrolle', 'zutrittsmedium', 'transponder', 'wandleser', 'elektronischer-zylinder', 'elektrischer-tueroeffner'],
+};
+
+/** Lexikonbegriffe je Schlüsselart, die ein Fahrzeugdatensatz nennt (M6-T09). */
+const SCHLUESSELART_BEGRIFFE: Readonly<Record<KeyKind, readonly string[]>> = {
+  mechanisch: ['bartschluessel'],
+  funk: ['funkfernbedienung'],
+  klappschluessel: ['klappschluessel', 'funkfernbedienung'],
+  'smart-key': ['notschluessel'],
+  keyless: ['keyless'],
+};
+
+/**
+ * Fachbegriffe für Marken- und Modellseiten der Autoschlüssel: die Schlüsselarten des Datensatzes, die Wegfahrsperre nur
+ * bei elektronischen Schlüsseln, das Anlernen nur, wenn das Fahrzeug vor Ort sein muss, und immer der Nachweis (R13).
+ */
+export function fahrzeugWissen(arten: readonly KeyKind[], anlernenVorOrt: boolean): { normen: WissenNorm[]; begriffe: WissenBegriff[] } | null {
+  const elektronisch = arten.some((art) => art !== 'mechanisch');
+  const begriffe = [
+    ...arten.flatMap((art) => SCHLUESSELART_BEGRIFFE[art] ?? []),
+    ...(elektronisch ? ['wegfahrsperre'] : []),
+    ...(anlernenVorOrt ? ['anlernen'] : []),
+    'berechtigungsnachweis',
+    'fahrzeugschein',
+  ];
+  return wissenAus({ normen: [], begriffe: [...new Set(begriffe)] });
 }
 
 /** Normen und Begriffe einer Leistung in der Reihenfolge der Zuordnung; ohne Eintrag `null`. */

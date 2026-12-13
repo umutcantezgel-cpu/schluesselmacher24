@@ -63,6 +63,8 @@ const brancheSchema = z.object({
   pflichten: z.array(pflichtSchema).min(1),
   /** Kennungen aus `content/normen.json`. */
   normen: z.array(slug).min(1),
+  /** Kennungen aus `content/lexikon.json`: Begriffe, die der Text der Branche selbst verwendet (M6-T09). */
+  begriffe: z.array(slug).default([]),
   loesungen: z.array(titelText.extend({ href: pfad })).min(2),
   ablauf: z.array(titelText).min(3),
   unterlagen: z.array(z.string().min(1)).min(2),

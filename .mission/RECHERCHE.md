@@ -34,3 +34,10 @@
   - Nicht übernommen: Motor- und Schaltschlösser als eigene Reihe (nur als Option genannt), der Panikkatalog (Abruf 404), Serienangaben nur aus Suchtreffern.
 - Rubrikenbreite: drei deutsche Fachhändler für Schließ- und Türtechnik, nur Kategorienamen gelesen. Bei allen drei: Schließzylinder, elektronische Zylinder und Zutritt, Beschläge. Bei zwei: Einsteckschlösser, Rohrrahmenschlösser, Schließbleche, elektrische Türöffner. Einzeln: Türschließer, Fluchttür- und Panikschlösser, Zusatzsicherungen für Tür und Fenster, Schlüsselkästen, Transponder.
 - Folgerung für den Rubrikenbaum: die Liste aus MISSION.md (Zylinder, Schließanlagen, Panik- und Fluchttürtechnik, Beschläge, Zusatzschlösser, Schlüsseltresore, Vorhangschlösser, elektronische Zylinder und Leser, Türschließer und Feststellanlagen) deckt die Breite ab; dazu Einsteckschlösser und Türöffner. Rohrrahmenschloss und Schließblech bleiben ohne eigenen Artikel, weil der Bestand im Repo sie nicht beschreibt (R4).
+
+## M6-T01 · Ausgangswert Portaltiefe (13.12., Onpage-Lauf lokal auf dem Stand von Livegang 44)
+- Onpage über 204 Sitemap-Seiten: Median 664 Wörter im Hauptinhalt; 53 Seiten unter 300, 153 unter 800. Größte Gruppen: Autoschlüssel-Modellseiten 75 (Median 793), Artikel 26 (Median 181), Ratgeber 9 (Median 490), Anleitungen 7 (Median 221).
+- Lexikon 57 Begriffe in sieben Bereichen, 54 mit Verweis auf eine Fachseite. Ziel 120.
+- Normen 18 Einträge; die acht Pflichtnormen aus MISSION.md (DIN EN 1303, DIN 18252, DIN EN 179, DIN EN 1125, DIN EN 1627, DIN EN 12209, DIN EN 15684, DIN 14677) stehen bis auf DIN 14677 darin.
+- Ratgeber 8 (Backend, dazu Vertiefung aus dem Repo). Ziel 40. Produktion liest Ratgeber aus Payload; neue Beiträge brauchen deshalb einen Ort im Repo, ohne die Datenbank zu ändern (G3).
+- Dokumente als PDF: 9 Prüflisten der Branchen; Anleitungen (10) ohne PDF. Ziel 12 mit HTML-Seite.

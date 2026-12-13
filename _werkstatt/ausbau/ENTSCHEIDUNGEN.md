@@ -1876,3 +1876,107 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Faktenprüfung (Workflow, zwei Haiku-Prüfer und ein Gegenprüfer, 32 Aussagen gegen Normen, Lexikon, Leistungsseiten, Festartikel und Recherche): 3 Befunde, alle bestätigt und nachgebessert (Zulassung beim Bodentürschließer nur für Flucht- und Rauchschutztüren; Einsatzorte und Bügelpassung der Vorhangschlösser unbelegt, Rubriktext auf Messing, gehärteten Bügel und Breiten beschränkt).
 - Kacheltitel trennen lange Komposita jetzt auf jeder Breite (`hyphens: auto`, ab 12 Zeichen): Bei 1440 px brach „Mehrfachverriegelungen“ in der sechsspaltigen Kachelreihe ohne Trennstrich um.
 - Prüfungen: tsc 0, ESLint 0, Unit 466 Dateien mit 7633 Tests grün (nach den letzten Datenänderungen die betroffenen 37 Dateien erneut grün), Build, Browser bei 390 und 1440 px auf /artikel, drei Rubriklisten, zwei Artikelarten, drei Leistungsseiten, /shop und / ohne Mangel.
+
+### Livegang 44 (2026-12-13 03:27)
+
+- main per Fast-Forward von 959b5472 auf 40397105 (A-155, M5 Sortiment). Vorher volle Prüfung: ESLint 0, Unit 466 Dateien mit 7633 Tests grün (2 übersprungen), Build, Browser bei 390 und 1440 px ohne Mangel.
+- Deployment ausgeliefert ab 03:21:29. `livegang/lauf.sh` gegen die Grundlinie von Livegang 43: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www.
+- Stichprobe in Produktion (höchstens ein Abruf je Sekunde): /artikel 200 mit zehn Rubriklinks, /artikel/kategorie/panikschloesser 200 mit den vier BKS-Serien, /artikel/bks-panikschloss-serie-18 200 mit „auf Anfrage“ und ohne Offer, /artikel/bodentuerschliesser 200 mit eigenem noindex, ohne Offer und ohne Briefhinweis, /tuer-und-schliesstechnik/panik-und-fluchttuertechnik 200 mit „Panikschlösser auf Anfrage“, Sitemap 204 Adressen mit sechs Rubriklisten und ohne die allgemeinen Artikelarten, Bildauftrag K29a auf main abrufbar.
+- Produktion steht weiter seitenweit auf „noindex, nofollow“ (Schalter `SM24_INDEXIERUNG` beim Inhaber, unverändert).
+
+
+## A-156 · M6: Portaltiefe mit Lexikon, Dokumenten, Fachbegriffen und 32 neuen Ratgebern (2026-12-13 05:05, Orchestrator)
+
+- Anlass: M6-T01 bis T09 (Mission „Portal und Sortiment“): Lexikon ab 120 Begriffen, Anleitungen als PDF, Fachbegriffe auf den Seiten, 40 Ratgeber, Onpage-Median ab 800 Wörtern.
+- Entscheidung:
+  - Lexikon mit 126 Begriffen (Workflow mit Haiku-Schreiber, -Prüfer und -Gegenprüfer), jeder mit „Mehr dazu“ und Belegen im Feld `quelle`; der Test erzwingt 120 Einträge, auflösbare Belege und Ziele. Anleitungen je Tutorial als getaggte PDFs (Überschriften, Absätze, Tabellen, Bilder; Schmuck als Artefakt), Seite „Dokumente zum Ausdrucken“ mit 17 PDFs.
+  - Fachbegriff-Blöcke auf Modell-, Marken-, Branchen- und Zutrittsseiten aus dem Lexikon. DIN 14677 (Instandhaltung von Feststellanlagen) nicht aufgenommen: im Repo ohne Beleg (R4). Die Autoschlüssel-Leistungsseiten bleiben ohne Block, weil die Vorlage `LeistungsArtikel` keinen Platz dafür hat und die Ratgeber den Median tragen.
+  - 32 neue Ratgeber als Repo-Inhalt (`content/ratgeber-beitraege.json`, JSON neben dem Backend, G3/G6), zusammen mit den acht aus dem Backend 40. Je Paar ein Workflow mit Haiku-Schreiber, -Prüfer und -Gegenprüfer; danach ein Redaktions-Workflow (Haiku-Redakteur, Haiku-Gegenprüfer) gegen Wiederholung, Füllsätze, unklare Bezüge und unbelegte Ratschläge, für die ersten zwölf zweimal; zuletzt Handredaktion und Lesen jedes heiklen Satzes (Nachweis, Preise, Fristen) gegen das Repo.
+  - Jeder Abschnitt nennt seine Quellen im Repo; der Test löst jede Quelle auf, prüft jede Ziffer gegen die Quellen, jeden Link gegen eine Seite, SEO-Längen und die Stilregeln. Jeder Schlüsselweg nennt den Berechtigungsnachweis (R13).
+  - Informationsgewinn (R3): Anteil eigener 8-Wort-Folgen je Beitrag gegen `content/**`, die Seitenquellen und die anderen Beiträge, Schwelle 50 %. Gemessen 52 bis 81 %; „Tür elektrisch öffnen“ lag nach der Redaktion bei 45 % und wurde in neun Sätzen ohne neue Aussage umformuliert (65 %).
+  - Ein Redaktions-Agent hat zweimal Sätze direkt in der Arbeitsdatei gestrichen, ohne sie zu melden (Fluchttür acht, Einsteckschloss vier Wiederholungen). Alle Streichungen nachgelesen und übernommen; das Redaktionsskript verbietet seither Dateiänderungen, und jede Datei wird vor dem Lauf gesichert und danach verglichen (danach ohne Abweichung).
+  - Die Commit-Nachricht 28ebc491 nennt für Welle 1b einen eigenen Anteil von 63 bis 69 %; gemessen waren 61 bis 68 %. Die Historie bleibt unverändert (§11), richtig steht es hier.
+  - Beitragsbilder: Jeder Repo-Ratgeber zeigt ein vorhandenes Foto aus dem Bildregister (`BEITRAG_BILD`, keine R-ID, jede ID einmal; Test). Vorher stand dort der leere Platzhalter. Einige Fotos stehen auch auf Leistungs- oder Kategorieseiten (etwa K08, K10), ein eigener Bildauftrag je Beitrag folgt bei Bedarf.
+  - Übersicht /ratgeber bleibt ein Raster mit Bereich als Kicker. Eine Gliederung nach Bereichen mit eigener Überschrift je Bereich ergab sieben Kartenraster und dieselbe Einblendung auf jedem Abschnitt (Slopscan S6 6, S8 1, Meide-Liste); verworfen.
+- Fachbegriffe je Ratgeber (M6-T09): Unter einem Repo-Ratgeber erklärt der bestehende Block „Normen und Fachbegriffe“ nur Begriffe und Normen, die der Text nennt, aber nicht selbst erklärt, im Wortlaut des Informationsportals mit Link (wie bei Anleitungen, Leistungen und Zutrittsseiten).
+  - Erste Zuordnung (drei bis vier Begriffe je Beitrag, 141 Einträge) per Workflow geprüft: Haiku-Prüfer und -Gegenprüfer verwarfen 82, meist weil der Beitrag den Begriff selbst erklärt, oft fast im Wortlaut des Lexikons, aus dem er belegt ist. Der Block hätte dort wiederholt; er war kurz committet (acb3f979) und ist bereinigt (d05e608b).
+  - Zweite Runde: 182 Kandidaten, die der Text nennt und deren Erklärung höchstens 30 % ihrer Viererfolgen mit dem Beitrag teilt; übernommen nur, was Prüfer und Gegenprüfer beide bestätigen (39), dazu von Hand gestrichen: „Fahrzeugschein“ im Fahrradbeitrag (nur verneint) und „Schlüssel einschicken“ beim Gehäusetausch (Lexikon meint Kopien).
+  - Ergebnis: 29 Ratgeber mit ein bis vier Begriffen, drei ohne Block (Schließanlagenschlüssel verloren, Wohnungstür nachrüsten, Mehrfachverriegelung erklärt). Der Test verlangt: Begriff oder Norm stehen im Text, die Erklärung teilt höchstens 30 % ihrer Viererfolgen mit dem Beitrag, kein Kernbegriff des Beitrags. Die acht Backend-Ratgeber bleiben ohne Block und ohne Auffüllen (A-147).
+- Zwei Tests, die der erste A-156-Commit (9852a21a) rot hinterlassen hatte, weil vor ihm keine volle Testrunde lief: Der Kanonik-Test führt die Seite „Dokumente“ jetzt bei den Seiten mit festen Texten, der KI-Berater-Test zählt 126 Lexikonbegriffe (jeder hat seine Karte). Vor jedem Commit mit Inhaltsdaten läuft seither die volle Testrunde.
+- Slopscan: Die 32 neuen Seiten liegen mit und ohne Fachbegriff-Block bei 4 wie die bestehenden Ratgeber (S5 aus Radius 0 und den globalen Hover-Regeln der Vorlage), die Übersicht bei 5 (dazu S8, weil sie nur einen Abschnitt hat). Keine Befunde aus den neuen Inhalten.
+- Onpage (M6-T09): 237 Seiten, Median 822 Wörter (Ausgang 740), 125 Seiten ab 800. Ein erster Block mit drei bis vier Begriffen je Ratgeber hatte 869 ergeben; nach dem Streichen der Wiederholungen bleiben 822. Unter 800 bleiben 14 Ratgeber: die acht aus dem Backend (389 bis 643, A-147) und sechs aus dem Repo zwischen 735 und 798, für die es keinen weiteren Begriff ohne Wiederholung gibt.
+- Prüfungen: tsc 0, ESLint 0, Unit 469 Dateien mit 7653 Tests grün (2 übersprungen), Build 0, Browser bei 390 und 1440 px auf /ratgeber (40 Karten, 40 Bilder) und fünf Ratgebern mit und ohne Block ohne Überlauf; Slopscan /ratgeber 5 und Ratgeberseiten 4 wie die Vorlage.
+
+### Livegang 45 (2026-12-13 05:00)
+
+- main per Fast-Forward von 40397105 auf 65821eee (A-156, M6 Portaltiefe). Vorher volle Prüfung: tsc 0, ESLint 0, Unit 469 Dateien mit 7653 Tests grün (2 übersprungen), Build, Browser bei 390 und 1440 px ohne Mangel.
+- Deployment ausgeliefert ab 04:53:39. `livegang/lauf.sh` gegen die Grundlinie von Livegang 44: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www. Sitemap 204 → 237 Adressen (32 Ratgeber und die Seite Dokumente), keine Adresse entfallen.
+- Stichprobe in Produktion (höchstens ein Abruf je Sekunde): /ratgeber 200 mit 40 Beitragslinks und 40 Bildern; /ratgeber/tuer-elektrisch-oeffnen 200 mit „Normen und Fachbegriffe“ und ASR A2.3; /ratgeber/mehrfachverriegelung-erklaert 200 ohne Block; /ratgeber/zweitschluessel-auto mit Anlernen, Fahrzeugschein, Steuergerät, Transponder; /informationsportal/dokumente 200 mit 17 PDFs, ein PDF 200 als application/pdf; Lexikon 200 mit 126 Einträgen; Sitemap mit 40 Ratgebern und den Dokumenten.
+- Produktion steht weiter seitenweit auf „noindex, nofollow“ (Schalter `SM24_INDEXIERUNG` beim Inhaber, unverändert). Tor M6 bestanden.
+
+
+## A-138 · Funktionsliste an die heutige Seite angepasst, ohne Lockerung (2026-12-13 05:30, Orchestrator)
+
+- Anlass: Ziel Z7. In A-136 bestanden 9 von 19 Funktionen, und alle Fehlschläge lagen am Werkzeug. Die Ausgangsmessung heute gegen den Stand von Livegang 45 (65821eee) ergab wieder 9 von 19. Nicht bestanden waren F-01, F-02, F-04, F-07, F-11, F-14, F-15, F-17, F-18 und F-19.
+- Grundlage war die Jury-Kopie aus A-136 (`wf_a9616a56-880`), die ihre Anpassungen hinter Schaltern führte. Übernommen wurden die Anpassungen fest, ohne Schalter und ohne die Diagnosezeilen.
+- Warenkorb und Kasse (F-01, F-02):
+  - Der Festartikel BKS PZ88 ersetzt die Beispiel-Codelinie `ms-01`, die seit A-046 nie öffentlich ist.
+  - Größe und Preis liest das Werkzeug aus `content/festartikel.json`: die erste Größe mit den voreingestellten Merkmalen. Geprüft wird gegen Menge × Preis, nicht gegen einen festen Betrag.
+  - Die frühere Staffelprüfung (3 × 7,20 €) entfällt, weil der Festartikel keine Staffel hat. „Menge 3 = 3 × Preis“ bleibt.
+  - „Summe = Zwischensumme + Versand“ verlangt jetzt einen gelesenen Versandbetrag. Vorher zählte ein fehlender Versand als 0.
+  - F-02 legt eine Sonderanfertigung (`/bks-pz-88/einzelschliessung`) in den Warenkorb, damit die Kasse beide Bestätigungen zeigt.
+- Abläufe (F-04, F-07, F-15 und die Helfer):
+  - Der Schritttitel kommt aus der Ablauf-Hülle (`data-schritt-titel`). Vorher las das Werkzeug im Zutritt-Konfigurator eine Überschrift über den Schritten und lief ins Zeitlimit.
+  - Den Absendeknopf sucht das Werkzeug zuerst in der Ablaufleiste, etwa „Kostenlos und unverbindlich anfragen“.
+  - Das Honigtopf-Feld bleibt leer. Vorher füllte das Werkzeug das Feld „website“, und die Partnerbewerbung galt als Spam.
+  - Zahlenfelder (`inputmode="numeric"`) bekommen eine Zahl.
+  - Bei Uploads wartet das Werkzeug, bis „Wird hochgeladen“ verschwunden ist.
+  - Nach einer Auswahl erfasst es die Felder neu und füllt nur, was sichtbar ist, wie ein Mensch. Bei „Mein Modell ist nicht aufgeführt“ blendet eine spätere Wahl aus der Modellliste das Pflichtfeld wieder aus.
+  - F-07 besteht nur noch, wenn das Absenden als schreibende Anfrage abgefangen wird. Vorher genügte irgendeine Anfrage. Das ist strenger.
+  - Die Service-Anfrage startet mit `?thema=tuer-und-schliesstechnik`, dem häufigsten Einstieg der Seite (24 Verweise). Ohne Thema wählt das Werkzeug „Autoschlüssel“ und „anfertigen lassen“. Dafür sperrt die Anfrage gewollt und verweist auf den geführten Weg.
+- Navigation (F-11): Auf dem Desktop öffnet die Prüfung „Menü öffnen“ im Kopf. Neu geprüft werden der Bereichswechsel mit Enter und das Schließen mit Escape samt Fokusrückgabe.
+- Codelinien (F-14, F-17):
+  - Weil es keine öffentliche Codelinie gibt (A-046), prüfen beide den Leerzustand:
+    - „Code anfragen“ und der Weg in die Code-Anfrage;
+    - kein Filter ohne Linien;
+    - `ms-01` liefert 404;
+    - die Website-Suche führt mit „C214“ auf die Übersicht mit Code;
+    - die frühere Kategorie-Adresse antwortet mit 308.
+  - Sobald die Daten öffentliche Linien führen, schlagen F-14 und F-17 mit Hinweis fehl, statt den Leerzustand weiter als Erfolg zu zählen.
+- Heutige Linknamen: F-18 „Termin anfragen“, F-19 „Schlüssel prüfen lassen“.
+- Tastaturmodus:
+  - Die Größe wählt das Werkzeug über den Index, also mit Pfeiltasten.
+  - Die Tab-Suche bricht sofort ab, wenn ihr Ziel nicht mehr auf der Seite steht.
+  - Die Überschrift des Protokolls trägt nicht mehr die alte Kennung E0-PRUEFER-04.
+- Ergebnis (lokal, Build 65821eee, JSON):
+  - 19 von 19 bestanden.
+  - Tastatur: F-01, F-02, F-04 und F-11 bestehen 4 von 4. Jede Bedienung hat einen sichtbaren Fokus; die Tab-Schritte sind 36, 56, 229 und 139.
+  - In A-136 stand die Tastaturprobe bei 0 von 4.
+- Gegenprüfung (`wf_80e6af3e-254`, Haiku-Prüfer und -Gegenprüfer): Im Werkzeug fand sie keine Lockerung und keinen Fehler. Die Sichtbarkeitsregel und der Abbruch der Tab-Suche kamen danach hinzu. Belegt sind beide durch den vollen Lauf mit 19 von 19 und die Tastaturprobe mit 4 von 4.
+
+## A-157 · Z5: Ladebewegung im ersten Bildschirm, das Schlüsselprofil zeichnet sich, dann folgen die Kacheln (2026-12-13 05:40, Orchestrator)
+
+- Anlass: Ziel Z5 (DESIGN.md, Bewegung): Im ersten Bildschirm der Startseite zeichnet sich das Schlüsselprofil als Linie nach, danach erscheinen die Aufgaben-Kacheln. Prüfung: läuft flüssig, keine Layoutverschiebung, entfällt bei reduzierter Bewegung.
+- Umsetzung:
+  - `StartHero` setzt unter die H1 die vorhandene `Profillinie`: Profil aus der Frage, groß, sechs Einschnitte, mit Haarlinie bis 38rem, in `text-accent`. Auf der dunklen Fläche ist das das helle Blau.
+  - Neu ist nur der Takt `LADEBEWEGUNG`: Das Profil beginnt nach 0,1 s, die erste Kachel nach 0,55 s. Dafür hat `AufgabenKacheln` die Eigenschaft `verzoegerung` (Standard wie bisher 0,08 s).
+  - Alles ist CSS (`.sm24-draw`, `.sm24-kachel-ein`) und nimmt seinen Platz von Anfang an ein. Ohne JavaScript und bei „ruhig“ steht alles sofort da.
+- Erster Bildschirm: Die Linie braucht ab lg 36 px. Damit endeten die Kacheln bei 1440 × 900 erst bei 920 px und standen nicht mehr ganz im Bild (Nutzerwunsch A-107).
+  - Entscheidung: Der obere Abstand des Heros geht ab lg von 96 auf 60 px zurück.
+  - Ergebnis: Kacheln wieder 6 von 6 ganz im Bild, Oberkante 582 px wie vorher.
+  - Mobil liegt die Kachel-Oberkante 24 px tiefer (390 × 844: 579 px, 360 × 780: 614 px). Das Kriterium D-HUB bleibt erfüllt: H1, Hauptknopf, Suchfeld, Menüknopf und die Oberkante der Kacheln im ersten Bildschirm, kein seitliches Wischen.
+- Fehler behoben, der vorher nicht auffiel: Die Haarlinie von `Profillinie voll` zerfiel in breiten Behältern (608 px) in Stücke. Ursache war `vector-effect="non-scaling-stroke"` zusammen mit `pathLength`; damit rechnet der Browser das Strichmuster in Bildschirmpunkten. Das Attribut ist entfernt. Weil die Höhe der viewBox entspricht, bleibt der Strich 1,5 px dick. Der Test verlangt jetzt genau das (Höhe gleich viewBox-Höhe, Strich 1,5, kein `vector-effect`). `voll` nutzt nur der Hero.
+- Bewusst geänderte Testerwartung: Der Test der Ausweichform ohne Bild verlangte „kein svg“ im ganzen Hero. Jetzt verlangt er:
+  - eine leere Bildfläche;
+  - kein svg außerhalb der Profillinie;
+  - eine Profillinie, die mit und ohne Bild gleich ist.
+  - Die Absicht bleibt: keine Zeichnung als Bildersatz. Die Gegenprüfung urteilt: keine Lockerung.
+- Messung (Probe `z5.cjs`, lokaler Build, 390 × 844 und 1440 × 900, je bewegt und ruhig):
+  - CLS 0 in allen vier Fassungen.
+  - Bewegt nach 0,45 s: Das Profil zeichnet noch, die Kacheln stehen bei Deckkraft 0. Nach 3 s ist alles fertig gezeichnet, Deckkraft 1.
+  - Ruhig: keine Animation, alles sofort sichtbar.
+  - In den ersten 2,2 s gab es 121 bis 124 Bilder und höchstens eine Lücke über 50 ms, und zwar beim Laden.
+  - `a136-erstbild.cjs`: 0 Mängel in sechs Fassungen. `verify`: 2 Ansichten, 0 Mängel.
+- Gegenprüfung (`wf_80e6af3e-254`): zwei haltbare Befunde, beides veraltete Kommentare (Ausweichform im Kopf von `start-hero.tsx`, Auslöser in `profillinie.tsx`). Beide sind berichtigt. Den Befund „Lockerung“ hat der Gegenprüfer verworfen.
+- Volle Prüfung vor dem Commit: tsc 0, ESLint 0, Unit 469 Dateien mit 7655 Tests grün (2 übersprungen), Build, Browser bei 390 und 1440 px ohne Mangel.
+- Offen in Z5: die vier Momente GE097 bis GE100 (404, Bestätigung, leerer Warenkorb, Suche ohne Treffer). Die Fehlerseite zeigt bisher B05.

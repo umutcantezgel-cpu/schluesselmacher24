@@ -62,8 +62,9 @@
         "Z-07",
         "Z-08"
       ],
-      "status": "open",
-      "gate": ""
+      "status": "done",
+      "gate": "2026-12-13 02:27 UTC · Z-07/Z-08: 19 Rubriken, 26 Artikelarten auf Anfrage ohne Offer, eBay-Importbeweis, Bildaufträge Runde 8; Livegang 44 geprüft",
+      "gate_ts": 1797128854.1870246
     },
     {
       "id": "M6",
@@ -74,8 +75,9 @@
         "Z-10",
         "Z-11"
       ],
-      "status": "open",
-      "gate": ""
+      "status": "done",
+      "gate": "2026-12-13 03:59 UTC · Livegang 45 (65821eee) live und geprüft: Lexikon 126, Dokumente 17 PDFs, 40 Ratgeber, Onpage-Median 822 (125 von 237 ab 800), Prüfkette grün",
+      "gate_ts": 1797134398.8183305
     },
     {
       "id": "M7",
@@ -625,7 +627,7 @@
         "M5-T02"
       ],
       "parallel": false,
-      "size": "L",
+      "size": "M",
       "status": "done",
       "evidence": "26 Artikelarten auf Anfrage, 22 noindex, kein Offer; Faktenprüfung 3 Befunde nachgebessert",
       "notes": "",
@@ -691,9 +693,225 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "in_progress",
-      "evidence": "",
-      "notes": "2026-12-13 02:15 UTC in_progress: Prüfkette grün, Livegang 44 folgt"
+      "status": "done",
+      "evidence": "Livegang 44: main 40397105, lauf.sh 0 Abweichungen, Stichprobe Produktion (ENTSCHEIDUNGEN A-155)",
+      "notes": "2026-12-13 02:15 UTC in_progress: Prüfkette grün, Livegang 44 folgt",
+      "done_at": "2026-12-13 02:27 UTC",
+      "done_ts": 1797128854.1291344
+    },
+    {
+      "id": "M6-T01",
+      "milestone": "M6",
+      "title": "Ausgangswert erheben: Wörter je Seite, Lexikon, Normen, Ratgeber, Dokumente",
+      "dod": "RECHERCHE.md M6-T01 mit Onpage-Median, Seiten unter 300 und 800, Bestand je Portalbereich",
+      "verify": "Onpage-Lauf über die Sitemap",
+      "model": "opus",
+      "serves": [
+        "Z-04",
+        "Z-10",
+        "Z-11"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "size": "S",
+      "status": "done",
+      "evidence": "RECHERCHE.md M6-T01: Median 664, 53 unter 300, Lexikon 57, Normen 18 ohne DIN 14677, Ratgeber 8, PDFs 9",
+      "notes": "2026-12-13 02:27 UTC in_progress: Ausgangswert",
+      "done_at": "2026-12-13 02:27 UTC",
+      "done_ts": 1797128858.698411
+    },
+    {
+      "id": "M6-T02",
+      "milestone": "M6",
+      "title": "Lexikon Teil 1: Zylinder, Schloss, Tür, Flucht- und Brandschutz (mindestens 32 neue Begriffe)",
+      "dod": "neue Einträge in content/lexikon.json, jeder mit mehr.href auf eine vorhandene Seite; jede Aussage im Repo belegt",
+      "verify": "portal.test.ts, Workflow Prüfer und Gegenprüfer",
+      "model": "haiku",
+      "serves": [
+        "Z-11"
+      ],
+      "depends_on": [
+        "M6-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "content/lexikon.json +34 Begriffe Zylinder/Schloss/Flucht (Workflow wf_8203c3bd-c58: Haiku schreiben, prüfen, gegenprüfen), Belege je Eintrag in quelle, Test löst sie auf",
+      "notes": "",
+      "done_at": "2026-12-13 02:40 UTC",
+      "done_ts": 1797129650.3398147
+    },
+    {
+      "id": "M6-T03",
+      "milestone": "M6",
+      "title": "Lexikon Teil 2: Schließanlage, Elektronik, Fahrzeug, Auftrag; zusammen mindestens 120 Begriffe",
+      "dod": "content/lexikon.json ≥120 Einträge; Test erzwingt 120 und mehr.href bei jedem Eintrag; 0 tote Links",
+      "verify": "portal.test.ts, Workflow Prüfer und Gegenprüfer",
+      "model": "haiku",
+      "serves": [
+        "Z-11"
+      ],
+      "depends_on": [
+        "M6-T02"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "content/lexikon.json 126 Einträge (+35 Teil 2, wf_30d8c84b-4f7); portal.test.ts erzwingt ≥120, mehr bei jedem Eintrag, zielVorhanden, Stilregeln; 74 Tests grün",
+      "notes": "",
+      "done_at": "2026-12-13 02:40 UTC",
+      "done_ts": 1797129650.3978322
+    },
+    {
+      "id": "M6-T04",
+      "milestone": "M6",
+      "title": "Dokumente: Anleitungen als PDF, Seite /informationsportal/dokumente mit mindestens 12 PDFs",
+      "dod": "PDF je Anleitung mit Titel, Sprache und Tags; Seite Dokumente mit allen PDFs; verlinkt aus Portal und den Anleitungen; Test auf Titel und Sprache",
+      "verify": "Unit-Tests der PDF-Blätter, Browser",
+      "model": "opus",
+      "serves": [
+        "Z-10"
+      ],
+      "depends_on": [
+        "M6-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "Seite /informationsportal/dokumente (17 PDFs: 8 Anleitungen, 9 Prüflisten), /tutorials/<slug>/anleitung.pdf getaggt (H1, H2, Table/TR/TH/TD, P, Figure; Kopf, Fuß, Linien als Artefakt), Lang de-DE, Titel; anleitung.test.ts prüft Titel, Sprache, Tags, Determinismus; Build grün, Browser 390/1440 ohne Mängel",
+      "notes": "",
+      "done_at": "2026-12-13 02:43 UTC",
+      "done_ts": 1797129805.9148176
+    },
+    {
+      "id": "M6-T05",
+      "milestone": "M6",
+      "title": "Ratgeber Welle 1: acht neue Beiträge nach den gesammelten Fragen",
+      "dod": "acht neue Ratgeber in eigenen Worten mit Substanz für die Suchabsicht; jede Aussage belegt; Informationsgewinn-Probe; slopscan 0",
+      "verify": "Workflow Schreiber, Prüfer, Gegenprüfer; Onpage",
+      "model": "haiku",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M6-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "7c477acc/28ebc491 u.a.: Wellen 1a/1b, 8 Beiträge, Haiku-Schreiber/Prüfer/Gegenprüfer, zwei Redaktionsläufe, eigener Anteil 54–68 %",
+      "notes": "",
+      "done_at": "2026-12-13 03:30 UTC",
+      "done_ts": 1797132647.1289053
+    },
+    {
+      "id": "M6-T06",
+      "milestone": "M6",
+      "title": "Ratgeber Welle 2: acht neue Beiträge nach den gesammelten Fragen",
+      "dod": "acht neue Ratgeber in eigenen Worten mit Substanz für die Suchabsicht; jede Aussage belegt; Informationsgewinn-Probe; slopscan 0",
+      "verify": "Workflow Schreiber, Prüfer, Gegenprüfer; Onpage",
+      "model": "haiku",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M6-T05"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "7c477acc u.a.: Wellen 2a/2b, 8 Beiträge, Redaktion zweifach, eigener Anteil 52–81 %",
+      "notes": "",
+      "done_at": "2026-12-13 03:30 UTC",
+      "done_ts": 1797132647.1858366
+    },
+    {
+      "id": "M6-T07",
+      "milestone": "M6",
+      "title": "Ratgeber Welle 3: acht neue Beiträge nach den gesammelten Fragen",
+      "dod": "acht neue Ratgeber in eigenen Worten mit Substanz für die Suchabsicht; jede Aussage belegt; Informationsgewinn-Probe; slopscan 0",
+      "verify": "Workflow Schreiber, Prüfer, Gegenprüfer; Onpage",
+      "model": "haiku",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M6-T06"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "dc58a033: Wellen 3a/3b, 8 Beiträge, Redaktion, eigener Anteil 53–79 %",
+      "notes": "",
+      "done_at": "2026-12-13 03:30 UTC",
+      "done_ts": 1797132647.2351108
+    },
+    {
+      "id": "M6-T08",
+      "milestone": "M6",
+      "title": "Ratgeber Welle 4: acht neue Beiträge nach den gesammelten Fragen",
+      "dod": "acht neue Ratgeber in eigenen Worten mit Substanz für die Suchabsicht; jede Aussage belegt; Informationsgewinn-Probe; slopscan 0",
+      "verify": "Workflow Schreiber, Prüfer, Gegenprüfer; Onpage",
+      "model": "haiku",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M6-T07"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "dc58a033: Wellen 4a/4b, 8 Beiträge, Redaktion, eigener Anteil 60–81 %; zusammen 40 Ratgeber, Test aktiv",
+      "notes": "",
+      "done_at": "2026-12-13 03:30 UTC",
+      "done_ts": 1797132647.2861974
+    },
+    {
+      "id": "M6-T09",
+      "milestone": "M6",
+      "title": "Median ab 800 Wörtern: Nachmessung und gezielte Vertiefung ohne Füllstoff",
+      "dod": "Onpage-Median ≥800 über alle indexierbaren Seiten oder begründeter Rest unter „Für dich“",
+      "verify": "Onpage-Lauf, slopscan",
+      "model": "opus",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M6-T03",
+        "M6-T04",
+        "M6-T08"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "acb3f979, d05e608b, c17585d3, 1160c03c: Fachbegriffe je Ratgeber nach zwei Haiku-Prüfrunden ohne Wiederholung; Onpage-Median 822, 125 von 237 Seiten ab 800",
+      "notes": "",
+      "done_at": "2026-12-13 03:50 UTC",
+      "done_ts": 1797133823.8687413
+    },
+    {
+      "id": "M6-T10",
+      "milestone": "M6",
+      "title": "Prüfkette und Livegang 45",
+      "dod": "tsc, ESLint, Unit, Build, Browser 390 und 1440 px; Fast-Forward main; Produktion geprüft",
+      "verify": "Prüfkette und Livegang-Werkzeuge",
+      "model": "opus",
+      "serves": [
+        "Z-04",
+        "Z-10",
+        "Z-11"
+      ],
+      "depends_on": [
+        "M6-T09"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "Livegang 45: main 40397105→65821eee, lauf.sh gegen LG44 0/0/0, robots gleich, 5 Domains 308; Stichprobe 8 von 8 (Ratgeber 40 Karten/40 Bilder, Block, Lexikon 126, Dokumente 17 PDFs, Sitemap 237 mit 40 Ratgebern)",
+      "notes": "",
+      "done_at": "2026-12-13 03:59 UTC",
+      "done_ts": 1797134396.8568225
     }
   ]
 }

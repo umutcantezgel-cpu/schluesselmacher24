@@ -11,8 +11,10 @@ import { PageHeader } from '@/components/layout/page-header';
 import { JsonLd, articleSchema } from '@/components/seo/json-ld';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { Profillinie } from '@/components/visual/profillinie';
-import { RATGEBER_BILD } from '@/lib/ratgeber-bilder';
+import { ratgeberBild } from '@/lib/ratgeber-bilder';
 import { vertiefungFuer } from '@/lib/ratgeber/vertiefung';
+import { ratgeberWissen } from '@/lib/ratgeber/wissen';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 
 /**
@@ -150,7 +152,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         lead={guide.excerpt}
         crumbs={crumbs}
         /* Kopfbild: das Foto der Bildstelle; ohne Foto zeigt der Rahmen seinen ruhigen Platzhalter. */
-        bild={{ foto: fotoDerStelle(guide.image), bildId: RATGEBER_BILD[guide.slug], ratio: '16/9' }}
+        bild={{ foto: fotoDerStelle(guide.image), bildId: ratgeberBild(guide.slug), ratio: '16/9' }}
       />
 
       {/* Raster: Text 8 Spalten, Seitenleiste 4. Der gemeinsame Vorfahr trägt den Lesefortschritt (B-24). */}
@@ -228,6 +230,9 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
           </div>
         </aside>
       </div>
+
+      {/* Normen und Begriffe, die der Beitrag nennt, im Wortlaut des Informationsportals (M6-T09) */}
+      <LeistungsWissen wissen={ratgeberWissen(guide.slug)} tone="muted" />
     </>
   );
 }

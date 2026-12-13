@@ -29,6 +29,8 @@ export interface TutorialInhaltProps {
   tutorial: Tutorial;
   /** Ratgeber, der das Thema vollständig erklärt (nur, wenn es ihn öffentlich gibt). */
   ratgeber?: { href: string; label: string } | null;
+  /** Adresse des PDFs zum Ausdrucken (M6); ohne Angabe kein Kasten. */
+  pdf?: string;
   /** Einbettung der Videos freigeschaltet (Schalter `SM24_VIDEOS`, auf dem Server gelesen; FA-INHALT-01B). */
   videosFrei?: boolean;
 }
@@ -38,7 +40,7 @@ export interface TutorialInhaltProps {
  * Hinweis ohne Adresse, mit Freigabe die Einbettung, die erst nach dem Klick lädt), darunter die nummerierten Schritte mit Bildern. Die Seite ist auch ohne Video
  * vollständig. Weiter führen der Ratgeber, falls er das Thema ausführlich trägt, und die gepflegten Links.
  */
-export function TutorialInhalt({ tutorial, ratgeber, videosFrei = false }: TutorialInhaltProps) {
+export function TutorialInhalt({ tutorial, ratgeber, pdf, videosFrei = false }: TutorialInhaltProps) {
   const schritte = belegteSchritte(tutorial);
   const weiter = tutorial.seo.internalLinks.filter(
     (link, index, alle) => link.label.trim() && link.href !== ratgeber?.href && alle.findIndex((l) => l.href === link.href) === index,
@@ -80,9 +82,27 @@ export function TutorialInhalt({ tutorial, ratgeber, videosFrei = false }: Tutor
         )}
       </div>
 
-      {(ratgeber || weiter.length > 0) && (
+      {(ratgeber || pdf || weiter.length > 0) && (
         <aside className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <div className="space-y-8">
+            {pdf && (
+              <div className="rounded-karte border border-border bg-surface p-5 sm:p-6">
+                <p className="text-caption font-semibold text-foreground-muted">Zum Ausdrucken</p>
+                <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+                  Alle Schritte auf A4, mit einer Spalte zum Abhaken.
+                </p>
+                <a
+                  href={pdf}
+                  className="group mt-2 flex min-h-touch items-center justify-between gap-3 text-small font-semibold text-accent"
+                >
+                  <span>Anleitung als PDF</span>
+                  <GlyphPfeilRechts
+                    size={16}
+                    className="shrink-0 transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
+                  />
+                </a>
+              </div>
+            )}
             {ratgeber && (
               <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
                 <p className="text-caption font-semibold text-foreground-muted">Ausführlich im Ratgeber</p>

@@ -15,6 +15,7 @@ import {
 } from './payload-mapping';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { FESTARTIKEL, mitFestartikeln } from '@/lib/festartikel';
+import { RATGEBER_BEITRAEGE } from '@/lib/ratgeber/beitraege';
 import { buildRecordId, buildReference, counterKey, nextSequenceFromExisting } from '@/lib/reference';
 import { bauformenSortiert, fahrzeugteile, umbauBeispieleFuer, type Fahrzeugartikel } from './fahrzeugteile';
 import { herstellerSortiert, kategorieAufloesen, kategorienSortiert, sichtbareKategorien, type KategorieTreffer } from './shop';
@@ -66,6 +67,10 @@ export async function getCollection<K extends CollectionName>(name: K): Promise<
     // Festartikel (A-124) gelten auch ohne Datenbank; ein gepflegter Artikel gleicher Kennung geht vor.
     const gepflegt = oeffentlicheEintraege(inhalt as Collections['standardArticles']);
     return mitFestartikeln(gepflegt, FESTARTIKEL) as Collections[K];
+  }
+  if (name === 'guides') {
+    // Ratgeber aus dem Repo (M6) gelten auch ohne Datenbank; ein gepflegter Ratgeber gleicher Kennung geht vor.
+    return mitFestartikeln(inhalt as Collections['guides'], RATGEBER_BEITRAEGE) as Collections[K];
   }
   if (name === 'codeLines') {
     return oeffentlicheEintraege(inhalt as Array<{ example?: boolean }>) as Collections[K];

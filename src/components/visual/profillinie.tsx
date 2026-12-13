@@ -10,9 +10,9 @@ import { DRAW_DASHARRAY, motionStyle } from './motion/motion-style';
  *
  * Mit `voll` läuft danach eine Haarlinie bis zum Rand des Elternelements.
  * Farbe über `currentColor` (z. B. `text-area` oder `text-accent`).
- * Dekorativ, deshalb `aria-hidden`. Die Linie zeichnet sich einmal (`sm24-draw`),
- * sobald ein Vorfahr `InView` den Bereich sichtbar meldet; ohne JavaScript oder
- * bei „Bewegung reduzieren“ steht sie sofort vollständig da.
+ * Dekorativ, deshalb `aria-hidden`. Die Linie zeichnet sich einmal (`sm24-draw`) beim Laden;
+ * steht sie in einem `InView`, wartet sie, bis der Bereich sichtbar ist (`data-zustand="wait"`).
+ * Ohne JavaScript oder bei „Bewegung reduzieren“ steht sie sofort vollständig da.
  */
 export interface ProfillinieProps {
   /** Text, aus dem das Profil entsteht (etwa die Überschrift). */
@@ -113,7 +113,9 @@ export function Profillinie({
             className={cn('stroke-current', zeichnen && 'sm24-draw')}
             pathLength={zeichnen ? 1 : undefined}
             strokeWidth={STRICH}
-            vectorEffect="non-scaling-stroke"
+            /* Kein non-scaling-stroke: Mit ihm rechnet der Browser das Strichmuster in Bildschirmpunkten, und die
+               Haarlinie zerfällt in breiten Behältern in Stücke. Die Höhe gleicht der viewBox, gestreckt wird nur
+               waagerecht, der Strich bleibt also 1,5 px dick. */
             style={zeichnen ? motionStyle(delay + 0.45, 0.6, { strokeDasharray: DRAW_DASHARRAY }) : undefined}
             d={`M0 ${r(hoehe - MASSE[groesse].rand)}H100`}
           />

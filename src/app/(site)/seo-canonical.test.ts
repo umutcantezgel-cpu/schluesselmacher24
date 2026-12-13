@@ -237,6 +237,8 @@ const OHNE_SAMMLUNGS_SEO = [
   'kundenservice/zahlung/page.tsx',
   // Informationsportal (M1-T03): feste Texte und Daten aus content/lexikon.json und content/normen.json, keine Sammlung.
   'informationsportal/page.tsx',
+  // Dokumente zum Ausdrucken (M6): feste Liste der PDFs aus src/lib/portal/dokumente, keine Sammlung.
+  'informationsportal/dokumente/page.tsx',
   'informationsportal/lexikon/page.tsx',
   'informationsportal/normen/page.tsx',
   'informationsportal/selbst-gemacht/page.tsx',
@@ -272,7 +274,7 @@ describe('Eine Stelle für die Entscheidung', () => {
     // Keine Seite setzt canonical daneben noch einmal von Hand.
     const doppelt = mitCanonical.filter(({ quelle }) => /\.\.\.seoAdresse\(/.test(quelle) && /alternates:\s*\{\s*canonical/.test(quelle));
     expect(doppelt.map(({ datei }) => datei)).toEqual([]);
-    // Umgestellt: 69 Seitenvorlagen (schluessel-nach-code/page.tsx zweimal), 29 bleiben (seit A-125 mit dem KI-Berater, seit M1-T02 mit den neun Kundenservice-Seiten, seit M1-T03 mit den vier Seiten des Informationsportals, seit M4 mit den zwei Vorlagen der Branchen).
+    // Umgestellt: 69 Seitenvorlagen (schluessel-nach-code/page.tsx zweimal), 30 bleiben (seit A-125 mit dem KI-Berater, seit M1-T02 mit den neun Kundenservice-Seiten, seit M1-T03 mit den vier Seiten des Informationsportals, seit M4 mit den zwei Vorlagen der Branchen, seit M6 mit den Dokumenten).
     expect(alle.filter(({ quelle }) => /\.\.\.seoAdresse\(/.test(quelle))).toHaveLength(69);
   });
 

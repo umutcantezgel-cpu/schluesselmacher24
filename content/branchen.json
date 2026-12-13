@@ -61,6 +61,14 @@
       "din-en-1155",
       "din-18273"
     ],
+    "begriffe": [
+      "hauptschluessel",
+      "schliessplan",
+      "sicherungskarte",
+      "selbstschliessend",
+      "tuerschliesser",
+      "feststellanlage"
+    ],
     "loesungen": [
       {
         "titel": "Schließanlage planen",
@@ -220,6 +228,14 @@
       "din-en-1303",
       "asr-a2-3"
     ],
+    "begriffe": [
+      "rettungsweg",
+      "rauchabschnitt",
+      "rauchschutztuer",
+      "fluchttuer",
+      "hauptschluessel",
+      "schliessplan"
+    ],
     "loesungen": [
       {
         "titel": "Schließanlage planen",
@@ -370,6 +386,13 @@
       "din-en-13637",
       "din-en-1303",
       "asr-a2-3"
+    ],
+    "begriffe": [
+      "fluchttuer",
+      "hauptschluessel",
+      "schliessplan",
+      "transponder",
+      "schliessanlage"
     ],
     "loesungen": [
       {
@@ -528,6 +551,14 @@
       "din-en-16867",
       "din-en-15684",
       "din-en-1154"
+    ],
+    "begriffe": [
+      "rettungsweg",
+      "notausgang",
+      "fluchttuer",
+      "zutrittskontrolle",
+      "hauptschluessel",
+      "tuerschliesser"
     ],
     "loesungen": [
       {
@@ -688,6 +719,14 @@
       "din-en-1155",
       "din-en-1154",
       "asr-a2-3"
+    ],
+    "begriffe": [
+      "rauchschutztuer",
+      "rauchabschnitt",
+      "notoeffnungstaster",
+      "fluchttuer",
+      "transponder",
+      "hauptschluessel"
     ],
     "loesungen": [
       {
@@ -851,6 +890,14 @@
       "din-en-14846",
       "asr-a2-3"
     ],
+    "begriffe": [
+      "fluchttuer",
+      "rauchabschnitt",
+      "notoeffnungstaster",
+      "panikschloss",
+      "rauchschutztuer",
+      "transponder"
+    ],
     "loesungen": [
       {
         "titel": "Zutritt für Klinik und Pflege",
@@ -1005,6 +1052,14 @@
       "din-18257",
       "din-en-1303",
       "asr-a2-3"
+    ],
+    "begriffe": [
+      "notausgang",
+      "panikschloss",
+      "schutzbeschlag",
+      "zusatzschloss",
+      "hauptschluessel",
+      "schliessplan"
     ],
     "loesungen": [
       {
@@ -1171,6 +1226,12 @@
       "din-18257",
       "din-en-179"
     ],
+    "begriffe": [
+      "rettungsweg",
+      "hauptschluessel",
+      "schliessplan",
+      "schliessanlage"
+    ],
     "loesungen": [
       {
         "titel": "Schließanlage planen",
@@ -1329,6 +1390,14 @@
       "din-en-1303",
       "asr-a1-7",
       "asr-a2-3"
+    ],
+    "begriffe": [
+      "fluchttuer",
+      "panikschloss",
+      "notoeffnungstaster",
+      "transponder",
+      "zutrittskontrolle",
+      "hauptschluessel"
     ],
     "loesungen": [
       {

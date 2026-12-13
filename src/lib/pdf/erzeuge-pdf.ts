@@ -6,7 +6,8 @@ import { SCHRIFTEN, laeufe, schriftDaten, type Schnitt } from './schriften';
 /*
  * Renderer für Blätter als PDF (A-004): die einzige Stelle, die pdfkit kennt. Ein Wechsel der
  * Bibliothek betrifft nur diese Datei. A4 hoch, IBM Plex Sans, Farben aus den Tokens
- * (`PDF_FARBEN`, geprüft gegen globals.css), Fußzeile mit Seitenzahl auf jeder Seite.
+ * (`PDF_FARBEN`, geprüft gegen globals.css), Fußzeile mit Seitenzahl auf jeder Seite. Getaggt (M6): Überschriften,
+ * Absätze, Tabellen und Bilder stehen im Strukturbaum; Linien, Flächen, Kopf und Fuß sind Artefakte.
  */
 
 /** Hex-Werte der Tokens --foreground, --foreground-muted, --border, --primary, --surface-muted und der Grafikfarbe des Markenblaus. */
@@ -27,6 +28,7 @@ const ZEILENABSTAND = 1.6;
 const ADRESSFELD_BREITE = 260;
 
 type Dokument = InstanceType<typeof PDFDocument>;
+type Struktur = ReturnType<Dokument['struct']>;
 interface Fontkit {
   hasGlyphForCodePoint(cp: number): boolean;
   glyphForCodePoint(cp: number): { advanceWidth: number; bbox: unknown };
@@ -69,12 +71,14 @@ export async function erzeugePdf(blatt: Blatt, { komprimieren = true }: PdfOptio
     margins: { top: SEITE.oben, bottom: SEITE.unten, left: SEITE.rand, right: SEITE.rand },
     bufferPages: true,
     compress: komprimieren,
+    pdfVersion: '1.7',
+    tagged: true,
     lang: 'de-DE',
     displayTitle: true,
     info: {
       Title: blatt.titel,
       Author: 'SCHLÜSSELMACHER24',
-      Subject: 'Vorgangsblatt',
+      Subject: blatt.betreff ?? 'Vorgangsblatt',
       Creator: 'SCHLÜSSELMACHER24',
       Producer: 'SCHLÜSSELMACHER24',
       CreationDate: blatt.stand,
@@ -109,10 +113,13 @@ export async function erzeugePdf(blatt: Blatt, { komprimieren = true }: PdfOptio
     return ja;
   };
 
-  const r = new Zeichner(doc, hat);
+  const wurzel = doc.struct('Document');
+  doc.addStructure(wurzel);
+  const r = new Zeichner(doc, hat, wurzel);
   r.kopf(blatt);
   r.zeilen(blatt.kopf);
   for (const abschnitt of blatt.abschnitte) r.abschnitt(abschnitt);
+  wurzel.end();
   r.fuss(blatt.fuss);
   doc.end();
   return fertig;
@@ -130,7 +137,30 @@ class Zeichner {
   constructor(
     private readonly doc: Dokument,
     private readonly hat: (schrift: string, cp: number) => boolean,
+    private readonly wurzel: Struktur,
   ) {}
+
+  /** Neues Strukturelement unter `eltern`, etwa eine Tabelle oder Tabellenzeile. */
+  private gruppe(typ: string, eltern: Struktur = this.wurzel): Struktur {
+    const element = this.doc.struct(typ);
+    eltern.add(element);
+    return element;
+  }
+
+  /** Was `malen` zeichnet, wird Inhalt eines Strukturelements (Tag) unter `eltern`. */
+  private tag(typ: string, malen: () => void, eltern: Struktur = this.wurzel, alt?: string): void {
+    const element = this.doc.struct(typ, alt ? { alt } : {});
+    eltern.add(element);
+    element.add(malen);
+    element.end();
+  }
+
+  /** Schmuck ohne eigenen Inhalt; Vorleseprogramme überspringen ihn. Nie innerhalb von `tag` aufrufen. */
+  private artefakt(malen: () => void): void {
+    this.doc.markContent('Artifact');
+    malen();
+    this.doc.endMarkedContent();
+  }
 
   private unten(): number {
     return SEITE.hoehe - SEITE.unten;
@@ -171,22 +201,26 @@ class Zeichner {
   }
 
   private linie(y: number, farbe: string = PDF_FARBEN.linie, staerke = 0.75): void {
-    this.doc.moveTo(SEITE.rand, y).lineTo(SEITE.rand + INHALT, y).lineWidth(staerke).strokeColor(farbe).stroke();
+    this.artefakt(() => this.doc.moveTo(SEITE.rand, y).lineTo(SEITE.rand + INHALT, y).lineWidth(staerke).strokeColor(farbe).stroke());
   }
 
   kopf(blatt: Blatt): void {
     const y = SEITE.oben;
-    this.doc.font(this.teile('fett')[0]).fontSize(12).fillColor(PDF_FARBEN.text);
-    this.doc.text('SCHLÜSSELMACHER', SEITE.rand, y, { continued: true, lineBreak: false });
-    this.doc.fillColor(PDF_FARBEN.marke).text('24', { continued: false, lineBreak: false });
     const stand = blatt.standOhneZeit
       ? `Stand ${blatt.stand.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'medium' })}`
       : `Stand ${blatt.stand.toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' })} Uhr`;
-    this.schreibe(stand, SEITE.rand, y + 2, { groesse: 8.5, farbe: PDF_FARBEN.leise, ausrichtung: 'right' });
+    this.artefakt(() => {
+      this.doc.font(this.teile('fett')[0]).fontSize(12).fillColor(PDF_FARBEN.text);
+      this.doc.text('SCHLÜSSELMACHER', SEITE.rand, y, { continued: true, lineBreak: false });
+      this.doc.fillColor(PDF_FARBEN.marke).text('24', { continued: false, lineBreak: false });
+    });
+    this.tag('P', () => this.schreibe(stand, SEITE.rand, y + 2, { groesse: 8.5, farbe: PDF_FARBEN.leise, ausrichtung: 'right' }));
     this.linie(y + 22, PDF_FARBEN.primaer, 1.5);
-    this.schreibe(blatt.titel.replace(blatt.nummer, '').trim() || 'Vorgangsblatt', SEITE.rand, y + 34, { schnitt: 'fett', groesse: 9, farbe: PDF_FARBEN.leise });
-    this.schreibe(blatt.nummer, SEITE.rand, y + 47, { schnitt: 'mono', groesse: 17 });
-    this.doc.y = y + 78;
+    const art = blatt.titel.replace(blatt.nummer, '').trim() || 'Vorgangsblatt';
+    this.tag('P', () => this.schreibe(art, SEITE.rand, y + 34, { schnitt: 'fett', groesse: 9, farbe: PDF_FARBEN.leise }));
+    this.tag('H1', () => this.schreibe(blatt.nummer, SEITE.rand, y + 47, { schnitt: 'mono', groesse: 17 }));
+    // Eine lange Nummer (etwa der Titel einer Anleitung) bricht um und schiebt den Rest nach unten.
+    this.doc.y = Math.max(y + 78, y + 47 + this.hoehe(blatt.nummer, { schnitt: 'mono', groesse: 17 }) + 4);
   }
 
   zeilen(zeilen: BlattZeile[], { breiteName = 0.32 }: { breiteName?: number } = {}): void {
@@ -197,8 +231,10 @@ class Zeichner {
       const h = Math.max(this.hoehe(zeile.name, { groesse: 8.5, breite: nameBreite }), this.hoehe(zeile.wert, { schnitt, breite: wertBreite }));
       this.platz(h + 6);
       const y = this.doc.y;
-      this.schreibe(zeile.name, SEITE.rand, y + 1, { groesse: 8.5, farbe: PDF_FARBEN.leise, breite: nameBreite });
-      this.schreibe(zeile.wert, SEITE.rand + nameBreite + 8, y, { schnitt, breite: wertBreite });
+      this.tag('P', () => {
+        this.schreibe(zeile.name, SEITE.rand, y + 1, { groesse: 8.5, farbe: PDF_FARBEN.leise, breite: nameBreite });
+        this.schreibe(zeile.wert, SEITE.rand + nameBreite + 8, y, { schnitt, breite: wertBreite });
+      });
       this.doc.y = y + h + 3;
       this.linie(this.doc.y);
       this.doc.y += 3;
@@ -222,7 +258,8 @@ class Zeichner {
   private titel(titel: string, folgt = 0): void {
     this.platz(30 + folgt);
     this.doc.y += 10;
-    this.schreibe(titel, SEITE.rand, this.doc.y, { schnitt: 'fett', groesse: 11.5 });
+    const y = this.doc.y;
+    this.tag('H2', () => this.schreibe(titel, SEITE.rand, y, { schnitt: 'fett', groesse: 11.5 }));
     this.doc.y += 4;
     this.linie(this.doc.y, PDF_FARBEN.text, 0.75);
     this.doc.y += 6;
@@ -235,8 +272,9 @@ class Zeichner {
     if (abschnitt.text) {
       const h = this.hoehe(abschnitt.text);
       this.platz(h + 4);
-      this.schreibe(abschnitt.text, SEITE.rand, this.doc.y, { farbe: PDF_FARBEN.leise });
-      this.doc.y += h + 4;
+      const y = this.doc.y;
+      this.tag('P', () => this.schreibe(abschnitt.text ?? '', SEITE.rand, y, { farbe: PDF_FARBEN.leise }));
+      this.doc.y = y + h + 4;
     }
     if (abschnitt.bilder?.length) this.bilder(abschnitt.bilder);
     if (abschnitt.adressfeld?.length) this.adressfeld(abschnitt.adressfeld);
@@ -256,14 +294,18 @@ class Zeichner {
     const { stile, abstaende, hoehe } = this.adresszeilen(zeilen);
     this.platz(hoehe + 10);
     const y = this.doc.y + 4;
-    this.doc.save();
-    this.doc.rect(SEITE.rand, y, ADRESSFELD_BREITE, hoehe).dash(4, { space: 3 }).lineWidth(1).strokeColor(PDF_FARBEN.leise).stroke();
-    this.doc.restore();
-    let zeileY = y + 12;
-    zeilen.forEach((zeile, i) => {
-      this.schreibe(zeile, SEITE.rand + 14, zeileY, stile[i]);
-      zeileY += abstaende[i];
+    this.artefakt(() => {
+      this.doc.save();
+      this.doc.rect(SEITE.rand, y, ADRESSFELD_BREITE, hoehe).dash(4, { space: 3 }).lineWidth(1).strokeColor(PDF_FARBEN.leise).stroke();
+      this.doc.restore();
     });
+    let zeileY = y + 12;
+    this.tag('P', () =>
+      zeilen.forEach((zeile, i) => {
+        this.schreibe(zeile, SEITE.rand + 14, zeileY, stile[i]);
+        zeileY += abstaende[i];
+      }),
+    );
     this.doc.y = y + hoehe + 8;
   }
 
@@ -273,10 +315,18 @@ class Zeichner {
     const zelle = (text: string, i: number, y: number, stil: Stil) =>
       this.schreibe(text, xs[i], y, { ...stil, breite: breiten[i] - 6, ausrichtung: t.rechts?.includes(i) ? 'right' : 'left' });
     const ersteZeile = Math.max(16, ...(t.zeilen[0] ?? []).map((text, i) => this.hoehe(text, { breite: breiten[i] - 6 })));
-    const kopf = () => {
+    const tabelle = this.gruppe('Table');
+    /** Der Kopf steht einmal im Strukturbaum; auf Folgeseiten wiederholt er sich als Artefakt. */
+    const kopf = (wiederholt = false) => {
       this.platz(18 + ersteZeile + 6);
       const y = this.doc.y;
-      t.kopf.forEach((text, i) => zelle(text, i, y, { schnitt: 'fett', groesse: 8.5, farbe: PDF_FARBEN.leise }));
+      const kopfStil: Stil = { schnitt: 'fett', groesse: 8.5, farbe: PDF_FARBEN.leise };
+      if (wiederholt) this.artefakt(() => t.kopf.forEach((text, i) => zelle(text, i, y, kopfStil)));
+      else {
+        const reihe = this.gruppe('TR', tabelle);
+        t.kopf.forEach((text, i) => this.tag('TH', () => zelle(text, i, y, kopfStil), reihe));
+        reihe.end();
+      }
       this.doc.y = y + 14;
       this.linie(this.doc.y);
       this.doc.y += 3;
@@ -287,20 +337,26 @@ class Zeichner {
       if (this.doc.y + h + 6 > this.unten()) {
         this.doc.addPage();
         this.doc.y = SEITE.oben;
-        kopf();
+        kopf(true);
       }
       const y = this.doc.y;
-      zeile.forEach((text, i) => zelle(text, i, y, {}));
+      const reihe = this.gruppe('TR', tabelle);
+      zeile.forEach((text, i) => this.tag('TD', () => zelle(text, i, y, {}), reihe));
+      reihe.end();
       this.doc.y = y + h + 3;
       this.linie(this.doc.y);
       this.doc.y += 3;
     }
+    tabelle.end();
     if (t.summen?.length) {
       for (const summe of t.summen) {
         this.platz(18);
         const y = this.doc.y;
-        this.schreibe(summe.name, SEITE.rand, y, { schnitt: summe.betont ? 'fett' : 'normal', breite: INHALT - 110 });
-        this.schreibe(summe.wert, SEITE.rand + INHALT - 110, y, { schnitt: summe.betont ? 'fett' : 'normal', breite: 110 - 6, ausrichtung: 'right' });
+        const schnitt: Schnitt = summe.betont ? 'fett' : 'normal';
+        this.tag('P', () => {
+          this.schreibe(summe.name, SEITE.rand, y, { schnitt, breite: INHALT - 110 });
+          this.schreibe(summe.wert, SEITE.rand + INHALT - 110, y, { schnitt, breite: 110 - 6, ausrichtung: 'right' });
+        });
         this.doc.y = y + 16;
       }
     }
@@ -316,13 +372,20 @@ class Zeichner {
       const y = this.doc.y + 4;
       bilder.slice(i, i + spalten).forEach((bild, j) => {
         const x = SEITE.rand + j * (w + abstand);
-        this.doc.rect(x, y, w, h).fillColor(PDF_FARBEN.flaeche).fill();
-        try {
-          this.doc.image(Buffer.from(bild.daten), x, y, { fit: [w, h], align: 'center', valign: 'center' });
-        } catch {
-          this.schreibe('Vorschau nicht lesbar', x + 8, y + h / 2 - 6, { groesse: 8.5, farbe: PDF_FARBEN.leise, breite: w - 16 });
-        }
-        this.schreibe(bild.name, x, y + h + 4, { groesse: 8, farbe: PDF_FARBEN.leise, breite: w });
+        this.artefakt(() => this.doc.rect(x, y, w, h).fillColor(PDF_FARBEN.flaeche).fill());
+        this.tag(
+          'Figure',
+          () => {
+            try {
+              this.doc.image(Buffer.from(bild.daten), x, y, { fit: [w, h], align: 'center', valign: 'center' });
+            } catch {
+              this.schreibe('Vorschau nicht lesbar', x + 8, y + h / 2 - 6, { groesse: 8.5, farbe: PDF_FARBEN.leise, breite: w - 16 });
+            }
+          },
+          this.wurzel,
+          `Foto ${bild.name}`,
+        );
+        this.tag('P', () => this.schreibe(bild.name, x, y + h + 4, { groesse: 8, farbe: PDF_FARBEN.leise, breite: w }));
       });
       this.doc.y = y + h + 22;
     }
@@ -337,8 +400,10 @@ class Zeichner {
       this.doc.page.margins.bottom = 0;
       const y = SEITE.hoehe - SEITE.unten + 22;
       this.linie(y - 6);
-      this.schreibe(text, SEITE.rand, y, { groesse: 7.5, farbe: PDF_FARBEN.leise, breite: INHALT - 80 });
-      this.schreibe(`Seite ${i + 1} von ${bereich.count}`, SEITE.rand + INHALT - 80, y, { groesse: 7.5, farbe: PDF_FARBEN.leise, breite: 80, ausrichtung: 'right' });
+      this.artefakt(() => {
+        this.schreibe(text, SEITE.rand, y, { groesse: 7.5, farbe: PDF_FARBEN.leise, breite: INHALT - 80 });
+        this.schreibe(`Seite ${i + 1} von ${bereich.count}`, SEITE.rand + INHALT - 80, y, { groesse: 7.5, farbe: PDF_FARBEN.leise, breite: 80, ausrichtung: 'right' });
+      });
       this.doc.page.margins.bottom = rand;
     }
   }

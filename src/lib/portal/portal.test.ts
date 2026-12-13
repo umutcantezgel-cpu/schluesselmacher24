@@ -1,10 +1,12 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { LEXIKON_BEREICHE, lexikon, lexikonAnker, lexikonBuchstabe, lexikonNachBuchstaben } from '@/lib/portal/lexikon';
 import { NORMEN_THEMEN, normAnker, normen, normenNachThema, normTitel } from '@/lib/portal/normen';
 import { PORTAL_BEREICHE, PORTAL_BESCHREIBUNG, PORTAL_PFAD, portalBereich } from '@/lib/portal/seiten';
+import { stilBefunde } from '@/lib/portal/stil';
+import { quellText, zielVorhanden } from '@/lib/portal/ziele-testhilfe';
 
 /*
  * Informationsportal (M1-T03): Lexikon und Normen sind Daten (content/lexikon.json, content/normen.json). Die Tests
@@ -14,51 +16,6 @@ import { PORTAL_BEREICHE, PORTAL_BESCHREIBUNG, PORTAL_PFAD, portalBereich } from
 
 const WURZEL = path.resolve(__dirname, '../../..');
 const SEITEN = path.join(WURZEL, 'src/app/(site)');
-
-const guides = JSON.parse(readFileSync(path.join(WURZEL, 'content/guides.json'), 'utf8')) as Array<{ slug: string }>;
-const tutorials = JSON.parse(readFileSync(path.join(WURZEL, 'content/tutorials.json'), 'utf8')) as Array<{ slug: string; published?: boolean }>;
-
-/** Alle Seitenvorlagen als Adressmuster; feste Routen vor dynamischen. */
-const ROUTEN = (readdirSync(SEITEN, { recursive: true, encoding: 'utf8' }) as string[])
-  .map((name) => path.join(SEITEN, name))
-  .filter((datei) => datei.endsWith(`${path.sep}page.tsx`) && statSync(datei).isFile())
-  .map((datei) => {
-    const teile = path.relative(SEITEN, path.dirname(datei)).split(path.sep).filter(Boolean);
-    return { teile, dynamisch: teile.some((teil) => teil.startsWith('[')) };
-  });
-
-/**
- * Hat die interne Adresse eine Seite? Feste Routen genügen; bei Ratgeber und Anleitungen muss der Eintrag
- * existieren (Anleitungen nur veröffentlicht), andere dynamische Ziele sind in diesen Daten nicht vorgesehen.
- */
-function zielVorhanden(href: string): boolean {
-  const pfad = href.split('#')[0];
-  if (!pfad.startsWith('/')) return false;
-  const teile = pfad.split('/').filter(Boolean);
-  if (teile.length === 0) return true;
-  if (teile.length === 2 && teile[0] === 'ratgeber') return guides.some((guide) => guide.slug === teile[1]);
-  if (teile.length === 2 && teile[0] === 'tutorials') return tutorials.some((tutorial) => tutorial.slug === teile[1] && tutorial.published !== false);
-  return ROUTEN.some((route) => !route.dynamisch && route.teile.join('/') === teile.join('/'));
-}
-
-/** Stilregeln für Fließtext (werkzeuge/stil.mjs, Auftrag 14), soweit sie sich an Daten prüfen lassen. */
-function stilBefunde(text: string): string[] {
-  const befunde: string[] = [];
-  if (/[–—]/.test(text) || /\p{L} - \p{L}/u.test(text)) befunde.push('Gedankenstrich');
-  if (/!/.test(text)) befunde.push('Ausrufezeichen');
-  if (/\?/.test(text)) befunde.push('Fragezeichen');
-  if (/\b(?:TODO|TBD|Lorem|XXX)\b|\[\s*\]/i.test(text)) befunde.push('Platzhalter');
-  if (/\p{Extended_Pictographic}/u.test(text)) befunde.push('Emoji');
-  // Bindestrich zwischen Buchstaben nur nach einer Abkürzung in Großbuchstaben (E-Mail, DIN-Norm) oder mit Ziffern.
-  for (const treffer of text.matchAll(/([\p{L}\d]+)-(?=\p{L})/gu)) {
-    const vorne = treffer[1];
-    if (!/\d/.test(vorne) && !/^\p{Lu}{1,6}\d*$/u.test(vorne)) befunde.push(`Bindestrich: ${vorne}-`);
-  }
-  for (const floskel of ['Willkommen', 'Entdecken Sie', 'maßgeschneidert', 'innovativ', 'nahtlos', 'Mehrwert']) {
-    if (text.includes(floskel)) befunde.push(`Floskel: ${floskel}`);
-  }
-  return befunde;
-}
 
 describe('Bereiche des Informationsportals', () => {
   it('Kennungen sind eindeutig, eigene Bereiche liegen unter /informationsportal und haben eine Seite mit canonical', () => {
@@ -88,7 +45,7 @@ describe('Bereiche des Informationsportals', () => {
   });
 
   it('keine Strukturdaten für Fragen und Antworten (R8)', () => {
-    for (const datei of ['page.tsx', 'lexikon/page.tsx', 'normen/page.tsx', 'selbst-gemacht/page.tsx']) {
+    for (const datei of ['page.tsx', 'lexikon/page.tsx', 'normen/page.tsx', 'selbst-gemacht/page.tsx', 'dokumente/page.tsx']) {
       expect(readFileSync(path.join(SEITEN, 'informationsportal', datei), 'utf8'), datei).not.toMatch(/FAQPage|DefinedTermSet|faqSchema/);
     }
   });
@@ -98,8 +55,8 @@ describe('Lexikon', () => {
   const eintraege = lexikon();
   const ids = new Set(eintraege.map((eintrag) => eintrag.id));
 
-  it('hat mindestens 40 Einträge mit eindeutigen Kennungen und Begriffen', () => {
-    expect(eintraege.length).toBeGreaterThanOrEqual(40);
+  it('hat mindestens 120 Einträge mit eindeutigen Kennungen und Begriffen', () => {
+    expect(eintraege.length).toBeGreaterThanOrEqual(120);
     expect(ids.size).toBe(eintraege.length);
     const begriffe = eintraege.map((eintrag) => eintrag.begriff.toLocaleLowerCase('de'));
     expect(new Set(begriffe).size).toBe(begriffe.length);
@@ -128,11 +85,18 @@ describe('Lexikon', () => {
     }
   });
 
-  it('„Mehr dazu“ führt auf eine vorhandene Seite', () => {
+  it('jeder Eintrag führt mit „Mehr dazu“ auf eine vorhandene Seite', () => {
     for (const eintrag of eintraege) {
+      expect(eintrag.mehr, eintrag.id).toBeDefined();
       if (!eintrag.mehr) continue;
       expect(zielVorhanden(eintrag.mehr.href), `${eintrag.id}: ${eintrag.mehr.href}`).toBe(true);
       expect(eintrag.mehr.label.trim().length, eintrag.id).toBeGreaterThan(3);
+    }
+  });
+
+  it('angegebene Belege lassen sich im Repo auflösen', () => {
+    for (const eintrag of eintraege) {
+      for (const quelle of eintrag.quelle ?? []) expect(() => quellText(quelle), `${eintrag.id}: ${quelle}`).not.toThrow();
     }
   });
 
