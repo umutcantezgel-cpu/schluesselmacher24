@@ -42,7 +42,9 @@ describe('Humanizer der KI-Antwort (A-167)', () => {
   it('wartet beim Schreiben auf das Satzende', () => {
     expect(bisSatzende('Ein Satz. Ein zweiter, noch nicht fer')).toBe('Ein Satz.');
     expect(bisSatzende('Noch nichts fertig')).toBe('');
-    expect(bisSatzende('Zeile eins\nZeile zwei')).toBe('Zeile eins\n');
+    // Ein einfacher Zeilenumbruch kann mitten im Satz stehen; erst ein Absatz zählt als fertig (A-169).
+    expect(bisSatzende('Zeile eins\nZeile zwei')).toBe('');
+    expect(bisSatzende('Absatz eins\n\nAbsatz zwei')).toBe('Absatz eins\n\n');
   });
 });
 
@@ -60,7 +62,8 @@ describe('Aufbereiten: Humanizer und Quellenprüfung je Absatz (A-167)', () => {
     const roh = 'Gut zu wissen:\n- wir sind rund um die Uhr da\n- der Versand dauert 2 Tage';
     const a = aufbereiten(roh, belege, { quellen: 1, fertig: true, wortlaut: ['Werkstatt nach Terminvereinbarung'] });
     expect(a.text).toBe('');
-    expect(a.entfernt).toHaveLength(1);
+    // Der Punkt mit Zahl bleibt ein eigener Satz (A-169); beide fallen weg.
+    expect(a.entfernt).toHaveLength(2);
   });
 
   it('zeigt während des Schreibens nur fertige, geprüfte Sätze', () => {
@@ -73,6 +76,20 @@ describe('Aufbereiten: Humanizer und Quellenprüfung je Absatz (A-167)', () => {
     expect(aufbereiten(schleife, belege, { quellen: 1, fertig: true }).text).toBe('Wir helfen gern.\n\nRufen Sie uns an.');
     const echo = 'Der BKS PZ88 in 31/40 kostet 25,90 € [1].\n\n[1] BKS PZ88 31/40 mm: ohne Gefahrenfunktion 25,90 €';
     expect(aufbereiten(echo, belege, { quellen: 1, fertig: true }).text).toBe('Der BKS PZ88 in 31/40 kostet 25,90 € [1].');
+    // Gegenprüfung A-169: Zeilenumbruch mitten im Satz und Gedankenstrich hebeln die Prüfung nicht aus.
+    for (const roh of ['Ich\nrufe Sie gern an, damit wir den Termin klären.', 'Ich - buche Ihnen gern einen Termin.', 'Wir sind Tag und\nNacht für Sie da.', 'Wir sind Tag – und Nacht für Sie da.', 'Der Versand dauert zwei\nWerktage.']) {
+      expect(aufbereiten(roh, belege, { quellen: 1, fertig: true }).text, roh).toBe('');
+    }
+    // Listenpunkte mit Zahlen bleiben eigene Sätze und werden einzeln geprüft.
+    const liste = 'Ihre Optionen:\n- Schlüssel 31/40 kostet 39,90 €\n- Zylinder 40 mm';
+    expect(aufbereiten(liste, ['Schlüssel 31/40 kostet 39,90 €.', 'Zylinder 40 mm lang.'], { quellen: 2, fertig: true }).text).toBe(
+      'Ihre Optionen: Schlüssel 31/40 kostet 39,90 €. Zylinder 40 mm.',
+    );
+    // Lauf 3: Die Quelle als Subjekt („[1] betont, dass …“) ist Gerede über die Quelle; der Satz davor bleibt.
+    const subjekt = 'Eine Schließanlage lohnt sich bei gemeinsamen Türen. [1] zeigt an, dass das wichtig ist.\n\n[1] betont, dass Sie je Partei zählen. Fragen Sie uns gern.';
+    expect(aufbereiten(subjekt, belege, { quellen: 1, fertig: true }).text).toBe(
+      'Eine Schließanlage lohnt sich bei gemeinsamen Türen.\n\nFragen Sie uns gern.',
+    );
   });
 });
 

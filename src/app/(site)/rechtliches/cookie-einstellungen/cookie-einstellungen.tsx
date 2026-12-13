@@ -99,6 +99,10 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
         if (key?.startsWith('sm24')) keys.push(key);
       }
       for (const key of keys) removeStoredValue(key);
+      // Auch die Einwilligung ist damit gelöscht: gilt als Widerruf, eine laufende Messung endet. Gleich hier, damit
+      // ein Fehler weiter unten die Messung nicht weiterlaufen lässt.
+      einwilligungEntfernen();
+      setEntwurf(null);
       // A-168: auch Einträge dieser Sitzung und die Dateien des KI-Beraters („webllm/…“ in der Cache Storage).
       const sitzung: string[] = [];
       for (let i = 0; i < window.sessionStorage.length; i += 1) {
@@ -108,9 +112,6 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
       for (const key of sitzung) window.sessionStorage.removeItem(key);
       const ablagen = 'caches' in window ? (await caches.keys()).filter((name) => name.startsWith('webllm/')) : [];
       for (const name of ablagen) await caches.delete(name);
-      // Auch die Einwilligung ist damit gelöscht: gilt als Widerruf, eine laufende Messung endet.
-      einwilligungEntfernen();
-      setEntwurf(null);
       setMessage(
         `${keys.length + sitzung.length + ablagen.length} gespeicherte Einträge wurden gelöscht. Warenkorb und `
         + 'Zwischenstände sind zurückgesetzt.',

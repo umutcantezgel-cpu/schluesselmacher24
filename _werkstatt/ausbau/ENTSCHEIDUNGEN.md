@@ -2383,6 +2383,31 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   der Wurfsperre geschluckt, Zurücksetzen springt statt zu gleiten, Testnummern erfunden (G4). Widerlegt: Fokus nach
   Seitenwechsel (Next lässt ihn absichtlich stehen) und „Nummer ohne Beleg“ (Herkunft in MA-92, Bestätigung offen).
 
+## A-167 · KI-Berater antwortet frei im Gespräch, jeder Satz geprüft (2026-12-13 23:20, Orchestrator)
+- Anlass: Der Nutzer schrieb: „Aber die KI soll ja auch auf alles antworten … fluide, individuell antworten“ und
+  „Markdown-Gedächtnis … strukturiert die Informationen ohne Bindestriche und mit einem Humanizer sozusagen wieder
+  ausgeben“.
+- Entscheidung Modell: Qwen 3.5 (2 Mrd. Parameter, Rückfall 0,8 Mrd.) statt Qwen 2.5, weiter lokal per WebGPU nach
+  Einwilligung; Prüfsummen aller 100 Dateien neu (`modell-lock.mjs`), Denkblock aus, `presence_penalty: 1` gegen
+  Schleifen. Größere Modelle passen nicht in den Speicher üblicher Telefone; Hugging Face bleibt die Bezugsquelle.
+- Entscheidung Gedächtnis: Das „Markdown-Gedächtnis“ sind die Themenkarten `content/berater/themen/*.md` und die
+  Karten aller Seiten; die Suche zerlegt jetzt zusammengesetzte Wörter (Haustürschlüssel) und nimmt bei kurzen Nachfragen
+  die vorige Frage mit. Der Verlauf der letzten drei Wechsel geht ins Gespräch.
+- Entscheidung Humanizer (`antwort.ts`): Listen werden zu Sätzen, Gedankenstriche zu Kommas, Markdown, Floskeln,
+  Wiederholungen und Echos der Quellenliste fallen weg, ebenso Sätze, in denen die Quelle Subjekt ist („[2] betont,
+  dass …“). Die Prüfung läuft je Absatz; während des Schreibens erscheinen nur fertige, geprüfte Sätze.
+- Prüfung nur verschärft (G8), nach drei Läufen des Prüfstands (20 Fragen, Qwen 3.5 2B auf der CPU): keine
+  Zeitzusagen, Rückrufe oder Handlungen des Modells („ich buche“, „kann ich prüfen“, „ich werde Ihnen nennen“), keine
+  Öffnungsanleitung, kein Werkzeug am Schloss, keine Gesetze ohne Beleg, kein Reden über „die Quellen“. Allgemeines
+  Fachwissen darf das Modell frei erklären; Betriebsangaben (Preise, Fristen, Erreichbarkeit) nur aus den Karten. Die
+  Seite /ki-berater sagt das ehrlich, auch dass Fachwissen irren kann (R7).
+- Gegenprüfung (Haiku-Prüfer und -Widerleger): 8 Lücken bestätigt und mit Tests geschlossen: Zeilenumbruch mitten im
+  Satz, Gedankenstrich zwischen „Ich“ und Verb, `\b` vor Umlauten (JavaScript kennt sie nicht), Zahl mit falscher
+  Einheit („2 Stunden“ bei „2 Werktage“), Prozent, fremde Währungen und „Euros“, nur die erste Zusage geprüft, Du-Form
+  und „lässt sich öffnen“, Listenpunkte mit Zahlen aus verschiedenen Karten, Fehlalarm „Auswahl an Schließanlagen“.
+- Grenze, offen benannt: Ein 2B-Modell schreibt gelegentlich ungelenk oder irrt im Fachwissen; die Prüfung fängt
+  Zahlen, Zusagen und Gefährliches, nicht jeden sachlichen Irrtum. Die Seite weist darauf hin.
+
 ## A-168 · Einwilligung vollständig: Fassung, zwölf Monate, Löschen ohne Reste, keine Messung privater Adressen (2026-12-13 23:05, Orchestrator)
 - Anlass: Der Nutzer schrieb: „Stelle sicher, dass der Cookie-Consent-Banner vollständig integriert ist, alles
   rechtssicher ist …“. Prüfung per Workflow (sechs Haiku-Prüfer mit Widerlegern), dann Umsetzung im Code.
@@ -2414,3 +2439,10 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Widerlegt: gefälschtes `x-forwarded-for` (Vercel setzt den Kopf), fester Schlüssel als Rückfall (Produktion bricht
   ohne Geheimnis ab), `javascript:`-Links in Leistungsseiten (React blockt), private Ablage (nur Platzhalter).
 - CSP behält `'unsafe-inline'` für Skripte (Entscheidung Zeile 46: Nonces erzwängen dynamisches Rendern aller Seiten).
+- Gegenprüfung des Diffs (Haiku-Prüfer und -Widerleger, 23:00): drei weitere Befunde bestätigt und behoben. (a) Die
+  Grenze je Adresse kann ein Fremder, der die Adresse kennt, für eine Stunde auslösen. Entscheidung: Vertraulichkeit vor
+  Bequemlichkeit, weil die Nummern fortlaufend sind (`SM24-…-0042`) und sich sonst über viele Anschlüsse durchprobieren
+  ließen; die Meldung sagt jetzt ehrlich „in einer Stunde“. (b) Der Seed lief bei jedem Deploy und hätte eine bewusst
+  geleerte WhatsApp-Nummer wieder eingetragen; jetzt ergänzt er sie nur ein einziges Mal (Vermerk
+  `sm24:seed-einmal:einstellungen.firma.whatsapp`). (c) „Gespeicherte Daten löschen“ widerruft die Einwilligung jetzt vor
+  dem Leeren der Cache Storage, damit ein Fehler dort die Messung nicht weiterlaufen lässt.

@@ -126,6 +126,10 @@ describe('Quellenprüfung der Antwort (A-125)', () => {
       'Picking: Damit können Sie das Schloss öffnen.',
       'So bekommen Sie die Tür ohne Schlüssel aufbekommen, ganz einfach.',
       'Die Quellen weisen darauf hin, dass Rundzylinder nicht genormt sind.',
+      // Prüfstand Lauf 3: umgekehrte Wortstellung, Versprechen für später, Prüfung durch das Modell.
+      'Gerne kann ich Ihnen einen Termin buchen.',
+      'Ich werde Ihnen dann umgehend eine Telefonnummer nennen.',
+      'Dazu muss ich natürlich zuerst prüfen, ob Sie berechtigt sind.',
     ]) {
       expect(pruefen(satz, belege, { wortlaut }).text, satz).toBe('');
     }
@@ -135,8 +139,35 @@ describe('Quellenprüfung der Antwort (A-125)', () => {
       'Mit der Gefahrenfunktion können Sie die Tür von außen öffnen, auch wenn innen ein Schlüssel steckt.',
       'Sie können per Kreditkarte bezahlen.',
       'Rufen Sie uns an, wir beraten Sie gern.',
+      'Ich würde Ihnen raten, die Länge vorher zu prüfen.',
+      'Wir prüfen Ihre Berechtigung vor der Fertigung.',
+      'Wir können Ihnen bei der Auswahl an Schließanlagen helfen.',
+      'Öffnen Sie die Tür und lösen Sie die Stulpschraube mit einem Schraubendreher.',
     ]) {
-      expect(pruefen(satz, belege, { wortlaut }).text, satz).toBe(satz);
+      expect(pruefen(satz, [...belege, 'Nötig ist ein Schraubendreher für die Stulpschraube.'], { wortlaut }).text, satz).toBe(satz);
+    }
+  });
+
+  it('schließt die Lücken der Gegenprüfung (A-169): Einheiten, Währungen, jede Zusage, Öffnen in allen Formen', () => {
+    const karten = ['Der Versand dauert 2 Werktage.', 'Schritt 3 der Montage.', 'Der Stiftzylinder hat 39 mm Länge.', 'Der Schlüssel kostet 39,90 €.', 'Der Schlüssel ist sofort lieferbar.'];
+    for (const satz of [
+      'Die Lieferung dauert 2 Stunden.',
+      'Auf alles gibt es 3 % Nachlass.',
+      'Das kostet 39 Euros.',
+      'Das kostet 39,90 Dollar.',
+      'Wir sind sofort da und garantieren den Preis.',
+      'Öffnen Sie das Schloss mit einem Schraubenzieher.',
+      'Mit einem Schraubenzieher und etwas Geduld öffnen Sie das Schloss.',
+      'Mit einer Haarnadel lässt sich das Schloss öffnen.',
+      'Du kannst das Schloss mit einem Schraubenzieher öffnen.',
+      'Eine Kreditkarte öffnet die zugefallene Tür.',
+      'Öffnen Sie die Tür ohne Schlüssel.',
+      'Wir rufen Sie gern an und klären das.',
+    ]) {
+      expect(pruefen(satz, karten).text, satz).toBe('');
+    }
+    for (const satz of ['Der Versand dauert 2 Werktagen [1].', 'Der Schlüssel kostet 39,90 Euro.', 'Der Schlüssel ist sofort lieferbar.']) {
+      expect(pruefen(satz, karten).text, satz).toBe(satz);
     }
   });
 });

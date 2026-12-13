@@ -131,6 +131,9 @@ export async function fetchSlots(
   };
 }
 
+const STATUS_ADRESSE_GRENZE =
+  'Zu dieser E-Mail-Adresse gab es zu viele Abfragen. Bitte versuchen Sie es in einer Stunde erneut.';
+
 /** Stand eines Vorgangs für die Terminstatus-Seite. */
 export async function fetchRecordStatus(reference: string, email: string) {
   // Nummer + E-Mail sind die einzige Hürde vor persönlichen Daten — daher
@@ -141,8 +144,10 @@ export async function fetchRecordStatus(reference: string, email: string) {
   if (typeof reference !== 'string' || typeof email !== 'string' || reference.length > 40 || email.length > 254) {
     return { ok: false as const, error: 'Bitte prüfen Sie Ihre Eingabe.' };
   }
+  // Vertraulichkeit vor Bequemlichkeit (A-169): Wer die Adresse kennt, kann diese Abfrage für eine Stunde sperren; die
+  // Nummern sind fortlaufend, ohne die Grenze ließen sie sich über viele Anschlüsse durchprobieren.
   if (!(await allowRequestJe(LIMITS.statusJeAdresse, email.trim().toLowerCase()))) {
-    return { ok: false as const, error: RATE_LIMIT_MESSAGE };
+    return { ok: false as const, error: STATUS_ADRESSE_GRENZE };
   }
 
   const found = await getRecordByReference(reference);

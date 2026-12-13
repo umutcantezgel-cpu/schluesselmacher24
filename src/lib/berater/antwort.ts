@@ -16,6 +16,8 @@ const LISTENPUNKT = /^\s*(?:[-*•–—+]|\d{1,2}[.)]|[a-h][)])\s+/u;
 const FLOSKEL =
   /^(?:(?:gute|tolle|sehr gute|interessante) frage|als (?:ki|künstliche intelligenz|sprachmodell|ki-assistent)\b|ich hoffe,? (?:das|dies|diese informationen?|meine antwort)\b|zögern sie nicht\b|lassen sie (?:mich|es mich) wissen\b|natürlich[!.]$|gerne?[!.]$|selbstverständlich[!.]$|kurz gesagt[!.:]$)/i;
 const SATZENDE = /[.!?:]["“”»)]*$/;
+/** „[2] betont, dass …“: Das Modell redet über seine Quelle statt zu antworten (A-167). */
+const QUELLE_ALS_SUBJEKT = /^(?:\[\d+\]\s*)+\p{Ll}/u;
 
 function inlineMarkdown(zeile: string): string {
   return zeile
@@ -51,7 +53,8 @@ function mitPunkt(text: string): string {
 /** Listenpunkte, die einen Doppelpunkt fortsetzen, zu einer Aufzählung im Satz; sonst je Punkt ein Satz. */
 function listeAlsSatz(einleitung: string | null, punkte: string[]): string {
   const kurz = punkte.map((p) => p.replace(/[.;,]+$/, '').trim()).filter(Boolean);
-  if (einleitung?.trim().endsWith(':') && kurz.length > 1 && kurz.every((p) => p.length <= 80 && !/[.!?]/.test(p))) {
+  // Punkte mit Zahlen bleiben eigene Sätze: Stammen sie aus verschiedenen Karten, fiele der ganze Satz weg (A-169).
+  if (einleitung?.trim().endsWith(':') && kurz.length > 1 && kurz.every((p) => p.length <= 80 && !/[.!?\d]/.test(p))) {
     const liste = `${kurz.slice(0, -1).join(', ')} und ${kurz[kurz.length - 1]}`;
     return `${einleitung.trim()} ${liste}.`;
   }
@@ -68,8 +71,14 @@ function absatzGlaetten(zeilen: string[]): string {
     einleitung = null;
     punkte = [];
   };
+  const offen = (zeile: string) => !SATZENDE.test(zeile.trim().replace(/(?:\s*\[\d+\])+$/, ''));
   for (const zeile of zeilen) {
     if (LISTENPUNKT.test(zeile)) punkte.push(zeile.replace(LISTENPUNKT, ''));
+    // Ein Zeilenumbruch mitten im Satz („Ich⏎rufe Sie an“) ist kein Satzende; sonst prüfte die Quellenprüfung zwei
+    // Bruchstücke, und „Ich rufe Sie an“ bliebe stehen (A-169, Gegenprüfung).
+    else if (punkte.length && offen(punkte[punkte.length - 1]) && /^\s*\p{Ll}/u.test(zeile)) {
+      punkte[punkte.length - 1] = `${punkte[punkte.length - 1].trim()} ${zeile.trim()}`;
+    } else if (!punkte.length && einleitung !== null && offen(einleitung)) einleitung = `${einleitung.trim()} ${zeile.trim()}`;
     else {
       abschliessen();
       einleitung = zeile;
@@ -87,8 +96,9 @@ function verweise(text: string, quellen: number): string {
     .replace(/\[(\d+(?:\s*(?:,|und)\s*\d+)+)\]/g, (_, n: string) => `[${n.match(/\d+/g)?.join('] [') ?? ''}]`)
     .replace(/\](?=\[)/g, '] ')
     .replace(/\s*\[(\d+)\]/g, (_, n: string) => (gueltig(n) ? ` [${n}]` : ''))
-    // „… so. [1]“ → „… so [1].“: Der Verweis gehört in den Satz, den er belegt.
-    .replace(/([.!?])((?: \[\d+\])+)(?=\s|$)/g, '$2$1');
+    // „… so. [1]“ → „… so [1].“: Der Verweis gehört in den Satz, den er belegt. Folgt ein klein geschriebenes
+    // Wort („[1] betont, dass …“), ist die Quelle Subjekt des nächsten Satzes; der fällt in `menschlich` weg.
+    .replace(/([.!?])((?: \[\d+\])+)(?=\s+[^\s\p{Ll}]|\s*$)/gu, '$2$1');
 }
 
 /**
@@ -114,7 +124,7 @@ export function menschlich(roh: string, quellen: number): string {
     .map((zeilen) => {
       const glatt = striche(verweise(absatzGlaetten(zeilen), quellen));
       return saetze(glatt)
-        .filter((s) => !FLOSKEL.test(s.replace(/\s*\[\d+\]/g, '').trim()))
+        .filter((s) => !QUELLE_ALS_SUBJEKT.test(s) && !FLOSKEL.test(s.replace(/\s*\[\d+\]/g, '').trim()))
         .join(' ');
     })
     .filter(Boolean)
@@ -150,10 +160,13 @@ function ohneWiederholung(absaetze: string[]): string[] {
     .filter(Boolean);
 }
 
-/** Bis zum letzten fertigen Satz oder Zeilenende; der angefangene Rest wartet auf mehr Text. */
+/**
+ * Bis zum letzten fertigen Satz oder Absatz; der angefangene Rest wartet auf mehr Text. Ein einfacher Zeilenumbruch
+ * zählt nicht: Er kann mitten im Satz oder in einer Liste stehen, die erst vollständig zusammengefasst wird.
+ */
 export function bisSatzende(roh: string): string {
   let ende = -1;
-  for (const m of roh.matchAll(/[.!?]["“”»)\]]*(?=\s)|\n/g)) ende = (m.index ?? 0) + m[0].length;
+  for (const m of roh.matchAll(/[.!?]["“”»)\]]*(?=\s)|\n\s*\n/g)) ende = (m.index ?? 0) + m[0].length;
   return ende < 0 ? '' : roh.slice(0, ende);
 }
 

@@ -430,8 +430,12 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     }
     await payload.updateGlobal({ slug, data: (await daten()) as never, context });
     await payload.kv.set(vermerk(slug), { uebernommen: true });
+    for (const pfad of GLOBAL_EINMALIG[slug] ?? []) await payload.kv.set(einmalVermerk(slug, pfad), { uebernommen: true });
     console.log(`  ${slug}: übernommen`);
   }
+
+  /** Vermerk für Felder, die der Seed nur einmal ergänzt (`GLOBAL_EINMALIG`). */
+  const einmalVermerk = (slug: string, pfad: string) => `sm24:seed-einmal:${slug}.${pfad}`;
 
   /** Neue Felder eines schon übernommenen Globals: nur füllen, solange sie leer sind. */
   async function globalErgaenzen(
@@ -440,9 +444,18 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     daten: () => Promise<Record<string, unknown>>,
   ) {
     const pfade = GLOBAL_ERGAENZUNGEN[slug];
+    // Felder, die das Team bewusst leeren darf (A-166: leer = kein WhatsApp-Knopf), füllt der Seed nur ein einziges
+    // Mal. Der Vermerk entsteht auch, wenn das Feld schon gefüllt ist; danach bleibt ein Leeren beim nächsten Deploy.
+    const einmalig = new Set<string>(GLOBAL_EINMALIG[slug] ?? []);
+    const erledigt = new Set<string>();
+    for (const pfad of einmalig) if (await payload.kv.has(einmalVermerk(slug, pfad))) erledigt.add(pfad);
+    const vermerken = async () => {
+      for (const pfad of einmalig) if (!erledigt.has(pfad)) await payload.kv.set(einmalVermerk(slug, pfad), { ergaenzt: true });
+    };
     // Eine leere Liste (neue Array-Felder wie einsenden.varianten) zählt hier als leer.
-    const offen = pfade.filter((pfad) => leerOderLeereListe(lesen(doc, pfad)));
+    const offen = pfade.filter((pfad) => !erledigt.has(pfad) && leerOderLeereListe(lesen(doc, pfad)));
     if (!offen.length) {
+      await vermerken();
       console.log(`  ${slug}: bereits übernommen`);
       return;
     }
@@ -454,9 +467,11 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       if (pfad === 'einsenden.varianten') wert = mitAltAufpreis(wert, lesen(doc, 'einsenden'));
       if (!leerOderLeereListe(wert)) setzen(aenderung, pfad, wert);
     }
-    if (!Object.keys(aenderung).length) return;
-    await payload.updateGlobal({ slug, data: aenderung as never, context });
-    console.log(`  ${slug}: ergänzt (${Object.keys(aenderung).join(', ')})`);
+    if (Object.keys(aenderung).length) {
+      await payload.updateGlobal({ slug, data: aenderung as never, context });
+      console.log(`  ${slug}: ergänzt (${Object.keys(aenderung).join(', ')})`);
+    }
+    await vermerken();
   }
 
   /**
@@ -976,6 +991,9 @@ const GLOBAL_ERGAENZUNGEN = {
   zylindersysteme: [] as string[],
   richtwerte: [] as string[],
 } satisfies Record<'einstellungen' | 'zylinderkatalog' | 'zylindersysteme' | 'richtwerte', string[]>;
+
+/** Teilmenge von `GLOBAL_ERGAENZUNGEN`, die der Seed nur einmal füllt: Leer ist dort eine Entscheidung des Teams. */
+const GLOBAL_EINMALIG: Partial<Record<keyof typeof GLOBAL_ERGAENZUNGEN, string[]>> = { einstellungen: ['firma.whatsapp'] };
 
 /**
  * Frühere Startwerte des Schalters „Preise bestätigt (bestellbar)“ (A-121): ABUS Magtec.1500 stand vom ersten Bestand

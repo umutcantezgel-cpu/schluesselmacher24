@@ -31,6 +31,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Variablen gehören in das führende. Standardannahme: keine Änderung, die Domain bleibt, wie sie ist.
 - **Go-Live (A-164):** Was für den vollen Betrieb fehlt, steht in `docs/abnahme/GO-LIVE-10-10.md`: Echtfotos E01–E08,
   Codelinien oder eBay-Export, Variablen in Vercel, Freigaben, dann `SM24_SCHAUFENSTER=0` und neu deployen.
+- **Cookies und Sicherheit (A-168, A-169, MA-94, MA-95):** Die Einwilligung gilt jetzt zwölf Monate, danach fragt der
+  Hinweis neu. Für die Cookie-Seite liegen Textentwürfe in MA-94 (Liste der Speicher, Dauer, Schalter). Fragen in MA-95:
+  Soll das ganze Team Beträge in Vorgängen sehen, und wie viele Widerrufsbestätigungen je Empfänger und Tag? Hinweis:
+  Leerst du die WhatsApp-Nummer in der Verwaltung, bleibt der Knopf aus; der Seed trägt sie nur ein einziges Mal ein.
+  Standardannahme: zwölf Monate, Texte unverändert bis zu deiner Freigabe.
 - **MA-79 bis MA-90** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
   Datenschutzerklärung für Berater und Fristen, die Messregel, die Türöffnung, die PZ88-Zusatzschlüssel,
   den Schlüsseltresor, offene PRs, das Menü „Mehr“, Text für acht dünne Leistungsseiten, Praxisangaben für fünf Anleitungen und Datenblätter für sieben
@@ -57,6 +62,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-167 KI-Berater antwortet frei im Gespräch: Qwen 3.5 (2B, Rückfall 0,8B), Verlauf, bessere Suche,
+  Humanizer (Fließtext ohne Listen und Gedankenstriche) und Prüfung je Satz; drei Läufe des Prüfstands, Regeln nur
+  verschärft. A-168 Einwilligung mit Fassung und zwölf Monaten, Löschen ohne Reste. A-169 Passwortregel (12 Zeichen),
+  Statusabruf je Adresse begrenzt, kein Referer von Schlüsselseiten. Gegenprüfung: 11 Befunde bestätigt und behoben.
 - 2026-12-13 · A-166 KI-Berater auf jeder Seite rechts (Schublade mit `/berater-fenster` im iframe; ab 1024 px angedockt,
   Gespräch und Modell überstehen Seitenwechsel) und WhatsApp-Knopf der Schlüssel Schmiede (Wurf, Einrasten, Begrüßung je
   Thema). Neues Feld `firma.whatsapp` mit additiver Migration. Nummer und Datenschutz: MA-92; Stripe-Konto: MA-93.

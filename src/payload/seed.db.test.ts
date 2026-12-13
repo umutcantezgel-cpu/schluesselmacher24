@@ -146,13 +146,20 @@ describe('Startwert-Abgleich', () => {
     await db.execute(sql`UPDATE einstellungen SET buchung_erinnerung_tage_vorher = 1`);
   });
 
-  it('ergänzt die WhatsApp-Nummer in einer Datenbank, die vor dem Feld bestand (A-166)', async () => {
+  it('ergänzt die WhatsApp-Nummer einmal in einer Datenbank, die vor dem Feld bestand (A-166)', async () => {
     const db = payload.db.drizzle as unknown as { execute: (q: ReturnType<typeof sql>) => Promise<unknown> };
     const startwert = (await dateien.read('settings')).company.whatsapp;
     expect(startwert).toBeTruthy();
     await db.execute(sql`UPDATE einstellungen SET firma_whatsapp = NULL`);
+    await payload.kv.delete('sm24:seed-einmal:einstellungen.firma.whatsapp');
     await inhalteUebernehmen(payload, { startwerte: [] });
     expect((await payload.findGlobal({ slug: 'einstellungen', depth: 0 })).firma.whatsapp).toBe(startwert);
+
+    // Leert das Team das Feld danach (kein Knopf), bleibt es leer, auch nach dem nächsten Deploy.
+    await db.execute(sql`UPDATE einstellungen SET firma_whatsapp = NULL`);
+    await inhalteUebernehmen(payload, { startwerte: [] });
+    expect((await payload.findGlobal({ slug: 'einstellungen', depth: 0 })).firma.whatsapp ?? null).toBeNull();
+    await db.execute(sql`UPDATE einstellungen SET firma_whatsapp = ${startwert}`);
   });
 });
 
