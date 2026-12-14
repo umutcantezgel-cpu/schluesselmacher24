@@ -2567,3 +2567,19 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Prüfung: jede Seite ohne Überlauf in den Fuß gemessen, Vorschau aller Seiten angesehen. Haiku-Prüfung Inhalt gegen
   Dokument und Optik: 2 Befunde, beide in der Gegenprüfung widerlegt; die Kennzahl der Tests heißt trotzdem genauer
   „keiner fehlgeschlagen“ (2 übersprungen).
+
+## A-178: Roadmap mit MCP lesend durchgegangen (2026-12-14 22:48 MEZ, Orchestrator)
+
+- Anlass: Der Nutzer schrieb: „Alles, was in der Roadmap ist, möchte ich, dass du heute Abend auch noch mal durchnimmst
+  mit MCP und alles, was du machen kannst.“ Gelesen, nichts geändert (G3); Schreibendes nur mit OK.
+- Ergebnis: Livegang-Vorprüfung im Produktions-Build von 6406fe7f grün (keine Platzhalter, 26.782 Inhaltstexte ohne
+  Test- oder fremde Kontaktdaten), lokal ebenso. In Vercel keine Variablen `SM24_SCHAUFENSTER` oder `SM24_INDEXIERUNG`:
+  Am Freitag steuert allein `scripts/schaufenster.json`, und die Produktion wird danach ohne weiteren Schalter
+  indexierbar (`indexierungErlaubt`). Keine Laufzeitfehler in 24 h. Supabase: Frankfurt, nur Info-Hinweise, Bucket privat,
+  keine Zugriffsregel auf `storage.objects`. Resend bestätigt, keine Webhooks nötig.
+- Neu für den Inhaber (Roadmap-Dokument und PDF nachgeführt): (1) Vercel-Tarif Pro sicherstellen; per MCP nicht lesbar,
+  laut `docs/LIVEGANG.md` und M-29 steht das Team auf Hobby. (2) Das zweite, gleichnamige Projekt in einem fremden
+  Vercel-Team baut jeden Push mit; von GitHub lösen. (3) Stripe zusätzlich: Kontoauszugstext und Support-E-Mail fehlen,
+  Kartenzahlung erst nach Aktivierung; Testmodus und Webhooks im Testmodus sind über den MCP-Zugang nicht lesbar.
+- Gegenprüfung (Haiku-Prüfer und -Widerleger): 9 Lücken behauptet, 5 als echt bestätigt (Schalter-Variablen, Stripe-
+  Testmodus, Stripe-Einstellungen, Vercel-Tarif, Bucket), alle geschlossen oder als Inhaber-Punkt vermerkt; 4 widerlegt.
