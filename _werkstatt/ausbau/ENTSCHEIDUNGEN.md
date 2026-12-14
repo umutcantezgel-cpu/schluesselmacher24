@@ -2514,3 +2514,18 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Durchklicken nach `docs/LIVEGANG.md` Abschnitt 6) und Wechsel auf echte Zahlungen am Samstag (Abschnitt 7), weil
   Testbestellungen erst ohne Schaufenster-Schalter laufen. Festgehalten im Roadmap-Dokument für den Inhaber.
 
+## Livegang 58: Freiraum mobil und Cookie-Hinweis in der Produktion (2026-12-14 21:32 MEZ, Orchestrator, A-173)
+
+- main per Fast-Forward auf faef301a (A-171, A-172 und Akten), Auslieferung 21:18. `lauf.sh` gegen die Grundlinie
+  von 21:09: 244 Seiten 200, Messwerte ohne Abweichung (noindex, KI-Satz, Register-IDs, Beträge, Beispiele 404);
+  sichtbarer Text auf allen 245 Seiten gleich, Markup und Stile wie erwartet anders (Klassen `px-rand`, `gap-kachel`,
+  neue CSS-Datei mit `--rand-seite: 1.75rem`). robots.txt gleich, fünf Nebendomains 308. Vercel lesend: READY, keine
+  Laufzeitfehler in der letzten Stunde.
+- Produktion im Browser: Rundgang über acht Kernseiten und Browserblick über elf geänderte Seiten bei 390 und 1440 px,
+  zusammen 38 Ansichten ohne Fehler, Überlauf oder kaputtes Bild.
+- Gegenprüfung (Haiku, Prüfer und Gegenprüfer) an 24 Telefonausschnitten: ein Befund bestätigt (umbrechende Links im
+  Fuß ohne Luft, schon vorher so), einer widerlegt, aber berechtigt als Hinweis (Karten in Wischleisten noch 12 px).
+  Beides behebt A-174.
+- Der Cookie-Hinweis ist ausgeliefert und bleibt ohne Mess-ID unsichtbar, solange kein einwilligungspflichtiger Dienst
+  läuft. Die Mess-ID setzt der Inhaber oder der Lauf mit ausdrücklichem OK; danach `einwilligung.cjs` gegen die
+  Produktion.
