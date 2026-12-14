@@ -2652,3 +2652,13 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   ging an das Modell; Fragen während des KI-Starts bekommen jetzt den Hinweis „nur Angaben aus unserem Wissen“; der
   Statustext stand als zweite Live-Region in der Liste. Widerlegt: G7 ohne Akte (dieser Eintrag nennt die Pakete).
 
+
+## Livegang 61: KI-Berater mit LFM2.5 (A-179) in der Produktion (2026-12-14 23:59 MEZ, Orchestrator)
+
+- main per Fast-Forward von f38db286 auf 70847962, Auslieferung 23:48. `lauf.sh` gegen den Stand nach Livegang 60:
+  237 Sitemap-Pfade und 244 Seiten 200, sichtbarer Text auf allen 245 Seiten gleich, Skriptdateien auf 244 gleich
+  (neu nur der Berater), Stilblatt neu. robots.txt gleich, fünf Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: /ki-berater und die Schublade auf / antworten auf Smalltalk, sagen bei fremden
+  Türen ab und beantworten Fachfragen ohne Quellennummern; keine Abrufe zu fremden Adressen vor dem Klick, Konsole
+  leer; `ansehen.cjs` auf / und /ki-berater ohne Mängel. Das Prüfskript wartet jetzt auf die Hydrierung im Rahmen
+  (in der Produktion blieb „Fragen“ sonst gesperrt) und zählt die eigene Domain nicht als fremd.
