@@ -2663,7 +2663,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   leer; `ansehen.cjs` auf / und /ki-berater ohne Mängel. Das Prüfskript wartet jetzt auf die Hydrierung im Rahmen
   (in der Produktion blieb „Fragen“ sonst gesperrt) und zählt die eigene Domain nicht als fremd.
 
-## A-177: Mobile Aufräumrunde, erste Welle (2026-12-15 00:15 MEZ, Orchestrator)
+## A-177: Mobile Aufräumrunde, erste Welle (2026-12-15 00:10 MEZ, Orchestrator)
 
 - Anlass: Der Nutzer schrieb: „… dass man nicht zu viel auf einmal auf dem Bild hat, vor allem bei Mobil … erst mal
   ein klares Bild hat, klaren Hintergrund …“ Sichtung: 16 Hauptseiten bei 390 px, je vier Bildschirme, dazu eine
@@ -2685,3 +2685,13 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   aus dem Zugänglichkeitsbaum. Bewusst so gelassen: Trennung und Absätze wirken auch am Desktop (s. o., gemessen).
 - Nicht übernommen (Gegenprüfer widerlegt oder Geschmack): Umbruch „ABUS / Magtec.1500“ in schmaler Spalte, kurze
   Schlusszeile im Einleitungstext, drei Links „Kostenlos anfragen“ unter dem Karussell, „E-/Mail“ am Zeilenende.
+
+## Livegang 62: Mobile Aufräumrunde, erste Welle (A-177) in der Produktion (2026-12-15 00:35 MEZ, Orchestrator)
+
+- main per Fast-Forward von 70847962 auf 5bf7ac13, Auslieferung 00:16. `lauf.sh` gegen den Stand nach Livegang 61:
+  237 Sitemap-Pfade und 244 Seiten 200; sichtbarer Text auf 225 von 245 Seiten gleich, die 20 übrigen sind die
+  Rubrik- und Ablaufseiten mit den neuen Zahlkreisen (Ziffern 1 bis 5 und „Schritt n:“ für Screenreader), sonst kein
+  Wortlaut geändert. Stilblatt und ein Skript neu. robots.txt gleich, fünf Nebendomains 308. Vercel lesend: keine
+  Laufzeitfehler.
+- Produktion bei 390 und 1440 px: /, /schliessanlagen, /shop, /ki-berater ohne Mängel; Schwebeknöpfe treten am
+  Telefon beim Runterscrollen mit dem Kopf zurück und kehren beim Hochscrollen zurück, ab 1440 px unverändert.
