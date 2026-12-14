@@ -2662,3 +2662,26 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Türen ab und beantworten Fachfragen ohne Quellennummern; keine Abrufe zu fremden Adressen vor dem Klick, Konsole
   leer; `ansehen.cjs` auf / und /ki-berater ohne Mängel. Das Prüfskript wartet jetzt auf die Hydrierung im Rahmen
   (in der Produktion blieb „Fragen“ sonst gesperrt) und zählt die eigene Domain nicht als fremd.
+
+## A-177: Mobile Aufräumrunde, erste Welle (2026-12-15 00:15 MEZ, Orchestrator)
+
+- Anlass: Der Nutzer schrieb: „… dass man nicht zu viel auf einmal auf dem Bild hat, vor allem bei Mobil … erst mal
+  ein klares Bild hat, klaren Hintergrund …“ Sichtung: 16 Hauptseiten bei 390 px, je vier Bildschirme, dazu eine
+  Prüfung, ob Schwebeknöpfe Links oder Knöpfe verdecken; Haiku-Sichter mit Haiku-Gegenprüfer (13 Funde, 9 bestätigt).
+- Entscheidung Schwebeknöpfe: Am Telefon treten WhatsApp- und Berater-Knopf beim Lesen mit dem Kopf zurück
+  (`body:has([data-kopf='weg'])`) und kehren mit dem kompakten Kopf zurück. Vorher lagen sie beim Lesen über Text,
+  Pfeil-Links und auf /tuer-und-schliesstechnik über „Anfrage stellen“. Im Wurf und mit sichtbarem Fokus bleiben sie;
+  die Aktionsleiste (Anrufen, Termin) bleibt immer stehen. Ab 768 px unverändert.
+- Entscheidung Ablauf: Am Telefon keine Schrittpillen, wenn die Erklärung je Schritt folgt; die Liste trägt den
+  Zahlkreis, Titel über der Erklärung. Die Pillen brachen treppenartig um (1–1–2) und doppelten die Titel. Gilt über
+  `RubrikAblauf` für alle Rubrikseiten; /service-und-termin blendet seine Pillen am Telefon aus, weil die fünf Schritte
+  darunter ausführlich folgen. Der Doppelpunkt nach dem Titel ist dort nur unsichtbar (Screenreader lesen ihn).
+- Entscheidung Trennung: Kacheltitel (Start, Shop) trennen an der Wortfuge (`hyphenate-limit-chars: 12 5 7`) auf allen
+  Breiten, weil „Zutritts-lösungen“ und „Sperr-schließungen“ überall richtig sind; Messung: 148 Kacheltitel bei 1024
+  und 1440 px mit gleicher Zeilenzahl wie in der Produktion. Safari nutzt sein eigenes Wörterbuch (keine Verschlechterung).
+  Preishinweis „19&nbsp;% USt.“ mit geschütztem Leerzeichen, Wortlaut unverändert (G9).
+- /ki-berater: „So arbeitet der Berater“ in vier Absätze geteilt, Wortlaut unverändert; gilt auch am Desktop.
+- Gegenprüfung des Codes (Haiku, zwei Blickwinkel): 4 Funde bestätigt. Behoben: Doppelpunkt fiel mit `display:none`
+  aus dem Zugänglichkeitsbaum. Bewusst so gelassen: Trennung und Absätze wirken auch am Desktop (s. o., gemessen).
+- Nicht übernommen (Gegenprüfer widerlegt oder Geschmack): Umbruch „ABUS / Magtec.1500“ in schmaler Spalte, kurze
+  Schlusszeile im Einleitungstext, drei Links „Kostenlos anfragen“ unter dem Karussell, „E-/Mail“ am Zeilenende.

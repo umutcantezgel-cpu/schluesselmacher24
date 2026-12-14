@@ -70,6 +70,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177: Telefon aufgeräumt: WhatsApp- und Berater-Knopf treten beim Lesen mit dem Kopf zurück, Abläufe
+  stehen als nummerierte Liste statt als umbrechende Pillen, Kacheltitel trennen an der Wortfuge („Zutritts-lösungen“).
 - 2026-12-14 · A-179: KI-Berater mit dem kleinsten modernen Modell (LFM2.5, 1,2 Mrd. Parameter, etwa 670 MB statt
   bisher bis zu 1,3 GB) und mehr Persönlichkeit: antwortet immer, siezt, grüßt, bedankt und verabschiedet sich ohne
   Modell, sagt bei fremden Türen fest Nein und erzählt Fachwissen in eigenen Worten ohne Verweise.
