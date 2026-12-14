@@ -137,6 +137,18 @@ describe('Kopf: Aufbau (Dokument 07, Abschnitt 2)', () => {
     expect(zeile.hasAttribute('data-nicht-drucken')).toBe(true);
   });
 
+  it('auf /suche ohne eigene Suchzeile am Telefon, das Feld der Seite genügt (A-177)', () => {
+    nav.pfad = '/suche';
+    try {
+      zeichnen();
+      expect(document.querySelector('[data-kopf-suche]')).toBeNull();
+      // Ab 768 px bleibt das Feld im Kopf
+      expect(kopf().querySelector('form[role="search"]')?.getAttribute('data-variante')).toBe('kopf');
+    } finally {
+      nav.pfad = '/';
+    }
+  });
+
   it('drei beschriftete Symbolknöpfe ab 768 px: Anrufen, Termin, Warenkorb; Zielgrößen 44, 48 und 64 px', () => {
     zeichnen();
     const anrufen = benannt(`Anrufen: ${TELEFON.anzeige}`)!;

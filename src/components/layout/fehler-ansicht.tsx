@@ -32,10 +32,11 @@ export function FehlerAnsicht({ eyebrow, title, lead, aktionen, children }: Fehl
         </div>
 
         <div className="lg:col-span-6">
+          {/* Unter 1024 px steht das Bild an der Textkante statt mittig (A-177): eine Kante für Text und Bild. */}
           <MomentBild
             moment="nicht-gefunden"
             sizes="(min-width: 1024px) 420px, 280px"
-            className="mx-auto w-full max-w-[280px] lg:max-w-[420px]"
+            className="w-full max-w-[280px] lg:mx-auto lg:max-w-[420px]"
           />
         </div>
       </div>

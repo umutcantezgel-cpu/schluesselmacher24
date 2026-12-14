@@ -205,12 +205,16 @@ export function SiteHeader({ gruppen, telefon, erreichbarkeit, shop }: SiteHeade
         </div>
       </header>
 
-      {/* Suchzeile am Telefon: außerhalb des Kopfs im Fluss; im kompakten Kopf führt der Weg über das Menü. */}
-      <div data-kopf-suche="" data-nicht-drucken="" className="bg-surface md:hidden">
-        <div className="shell py-3 max-[359px]:px-4">
-          <Seitensuche variante="mobil" />
+      {/* Suchzeile am Telefon: außerhalb des Kopfs im Fluss; im kompakten Kopf führt der Weg über das Menü.
+          Auf /suche entfällt sie: Dort steht das Suchfeld der Seite gleich darunter, zwei Felder übereinander
+          wirkten doppelt (A-177). */}
+      {pathname !== '/suche' && (
+        <div data-kopf-suche="" data-nicht-drucken="" className="bg-surface md:hidden">
+          <div className="shell py-3 max-[359px]:px-4">
+            <Seitensuche variante="mobil" />
+          </div>
         </div>
-      </div>
+      )}
 
       <Menue
         offen={menueOffen}

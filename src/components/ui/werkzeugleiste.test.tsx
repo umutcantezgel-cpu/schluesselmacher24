@@ -30,6 +30,15 @@ describe('Werkzeugleiste (Dokument 04 Abschnitt 10.12)', () => {
     expect(form?.className).toContain('pb-4');
   });
 
+  it('teilt am Telefon die erste Zeile zwischen Trefferzahl und Sortierung (A-177)', () => {
+    const doc = markup();
+    const gruppe = doc.querySelector('select')?.parentElement;
+    expect(gruppe?.className).toContain('max-sm:contents');
+    // ab 640 px bleibt die Gruppe ein eigener Block rechts
+    expect(gruppe?.className).toMatch(/(^| )flex( |$)/);
+    expect(gruppe?.parentElement?.tagName).toBe('FORM');
+  });
+
   it('meldet die Trefferzahl als Statuszeile', () => {
     const status = markup().querySelector('[role="status"]');
     expect(status?.textContent).toBe('12 Artikel');

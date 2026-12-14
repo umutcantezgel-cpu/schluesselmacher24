@@ -44,6 +44,31 @@ export default async function KontaktPage() {
   const anbieter = anbieterZeilen(company).filter((zeile) => zeile !== company.country);
   const telefonHref = telefonLink(company.phone);
   const werkstatt = standort(company);
+  // Fotos des Betriebs liefert nur der Inhaber (R4). Ohne sie entfällt die Spalte ganz: Zwei leere Platzhalter
+  // füllten am Telefon einen ganzen Bildschirm (A-177).
+  const betriebsfotos = [
+    mitFoto(
+      {
+        stelle: 'kontakt-eingang',
+        motif: 'Foto des Betriebs: Eingang und Fassade mit Hausnummer',
+        ratio: '4/3',
+        note: 'Hilft Kundinnen und Kunden beim Wiederfinden vor Ort.',
+      },
+      fotos,
+    ),
+    mitFoto(
+      {
+        stelle: 'kontakt-anfahrt',
+        motif: 'Anfahrtsskizze: Lage, Parkmöglichkeiten und nächste Haltestelle',
+        ratio: '4/3',
+        note: 'Einfache Zeichnung oder Kartenausschnitt mit geklärten Nutzungsrechten.',
+      },
+      fotos,
+    ),
+  ]
+    .map(fotoDerStelle)
+    .filter((foto) => foto !== undefined);
+  const anfahrtHinweis = enthaeltPlatzhalter(ANFAHRT_HINWEIS) ? undefined : ANFAHRT_HINWEIS;
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
@@ -172,38 +197,14 @@ export default async function KontaktPage() {
             </Alert>
           </div>
 
-          <div className="lg:col-span-5">
-            <Bildrahmen
-              foto={fotoDerStelle(mitFoto(
-                {
-                  stelle: 'kontakt-eingang',
-                  motif: 'Foto des Betriebs: Eingang und Fassade mit Hausnummer',
-                  ratio: '4/3',
-                  note: 'Hilft Kundinnen und Kunden beim Wiederfinden vor Ort.',
-                },
-                fotos,
+          {(betriebsfotos.length > 0 || anfahrtHinweis) && (
+            <div className="space-y-4 lg:col-span-5">
+              {betriebsfotos.map((foto) => (
+                <Bildrahmen key={foto.url} foto={foto} ratio="4/3" sizes="(min-width: 1024px) 40vw, 100vw" />
               ))}
-              ratio="4/3"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-            />
-            <Bildrahmen
-              foto={fotoDerStelle(mitFoto(
-                {
-                  stelle: 'kontakt-anfahrt',
-                  motif: 'Anfahrtsskizze: Lage, Parkmöglichkeiten und nächste Haltestelle',
-                  ratio: '4/3',
-                  note: 'Einfache Zeichnung oder Kartenausschnitt mit geklärten Nutzungsrechten.',
-                },
-                fotos,
-              ))}
-              ratio="4/3"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="mt-4"
-            />
-            {!enthaeltPlatzhalter(ANFAHRT_HINWEIS) && (
-              <p className="mt-4 text-small text-foreground-muted">{ANFAHRT_HINWEIS}</p>
-            )}
-          </div>
+              {anfahrtHinweis && <p className="text-small text-foreground-muted">{anfahrtHinweis}</p>}
+            </div>
+          )}
         </div>
       </Section>
 

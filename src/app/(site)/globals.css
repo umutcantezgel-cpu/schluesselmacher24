@@ -411,7 +411,9 @@ header a[aria-label$='Startseite'] > span {
     }
   }
 
-  p {
+  /* Kein Einzelwort allein in der letzten Zeile, auch nicht in Listen („… gleichschließende / Zylinder“, A-177). */
+  p,
+  li {
     text-wrap: pretty;
   }
 

@@ -57,3 +57,29 @@ describe('Breadcrumbs im neuen Aussehen (Dokument 07, Abschnitt 23)', () => {
     expect(html).toContain('<span class="font-semibold text-foreground" aria-current="page">Autoschlüssel</span>');
   });
 });
+
+describe('Breadcrumbs am Telefon (A-177)', () => {
+  it('stehen als eine Wischzeile, die am Ende beginnt, ohne die Lesereihenfolge zu drehen', () => {
+    const html = renderToStaticMarkup(
+      <Breadcrumbs
+        crumbs={[
+          { href: '/shop', label: 'Shop' },
+          { href: '/artikel/kategorie/schliesszylinder', label: 'Schließzylinder' },
+        ]}
+      />,
+    );
+    const leiste = html.match(/<div class="([^"]*)"><ol class="([^"]*)"/);
+    expect(leiste).not.toBeNull();
+    const [, div, ol] = leiste!;
+    expect(div).toContain('max-md:overflow-x-auto');
+    expect(div).toContain('max-md:[direction:rtl]');
+    expect(ol).toContain('max-md:flex-nowrap');
+    expect(ol).toContain('max-md:[direction:ltr]');
+    // Ab 768 px unverändert: Umbruch statt Wischen
+    expect(ol).toMatch(/(^| )flex-wrap( |$)/);
+    expect(div).not.toMatch(/(^| )(overflow-x-auto|\[direction:rtl\])( |$)/);
+    // Reihenfolge im Dokument bleibt Startseite → Shop → aktuelle Seite
+    expect(html.indexOf('Startseite')).toBeLessThan(html.indexOf('>Shop<'));
+    expect(html.indexOf('>Shop<')).toBeLessThan(html.indexOf('aria-current="page"'));
+  });
+});

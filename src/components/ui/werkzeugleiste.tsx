@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn';
  * Links die Trefferzahl (vom Aufrufer), rechts Sortierung und Zusatz. Ohne `beiSortierung` ist alles ein GET-Formular:
  * ohne JavaScript steht der Knopf „Anwenden“; mit JavaScript sendet die Auswahl das Formular selbst.
  * Mit `beiSortierung` steuert der Aufrufer die Auswahl ohne Seitenwechsel; dann gibt es keinen Knopf und kein Absenden.
- * Mobil bricht die Leiste um. Mit `trefferRef` ist die Trefferzeile ein Fokusziel (tabIndex -1), z. B. nach einem
+ * Mobil bricht die Leiste um (Trefferzahl und Sortierung in einer Zeile). Mit `trefferRef` ist die Trefferzeile ein Fokusziel (tabIndex -1), z. B. nach einem
  * Seitenwechsel (A-110): Der Screenreader liest dann nur die Trefferzahl, nicht die ganze Leiste.
  */
 
@@ -73,7 +73,9 @@ export function Werkzeugleiste({ treffer, sortierung, beiSortierung, zusatz, tre
       >
         {treffer}
       </p>
-      <div className="flex flex-wrap items-center gap-3">
+      {/* Unter 640 px löst sich die Gruppe auf (`contents`): Trefferzahl und Sortierung teilen sich die erste Zeile,
+          der Zusatz folgt darunter (A-177). Vorher standen Trefferzahl, Sortierung und Zusatz auf drei Zeilen. */}
+      <div className="flex flex-wrap items-center gap-3 max-sm:contents">
         {sortierung ? (
           <>
             <label className="sr-only" htmlFor="werkzeugleiste-sortierung">

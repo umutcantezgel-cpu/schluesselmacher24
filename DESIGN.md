@@ -31,7 +31,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Überschriften.
 - Trennung: am Telefon trennen Überschriften lange Komposita (`hyphens: auto`); schmale Kacheltitel trennen an der
   Wortfuge (`hyphenate-limit-chars: 12 5 7`, „Zutritts-lösungen“). Zahl und Einheit hängen mit geschütztem
-  Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“).
+  Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“). Absätze und Listenpunkte enden nie mit einem Einzelwort
+  (`text-wrap: pretty`).
 
 ## Raster, Abstände, Radien
 - Shell 1280 px (Shop 1440 px), Rand 28 px (`--rand-seite`, Tailwind `px-rand`; Randläufer wie Wischleisten mit
@@ -51,6 +52,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Zylinder mit Maßen. Strich 1,75 px (`--icon-strich`), Blau auf Weiß.
 - Herstellerlogos nur auf der weißen Plakette, sachlich, ohne Bezug auf Partnerstatus.
 - Feste Seitenverhältnisse (4/3, 3/2, 16/10, 21/9), moderne Formate, nie Layoutverschiebung.
+- Bildstellen, die nur ein Foto des Inhabers füllen kann (Eingang, Anfahrt), entfallen ohne Foto ganz; kein leerer
+  Rahmen an ihrer Stelle.
 
 ## Bewegung
 - Dauern 120/200/300/400/600/900 ms; Kurven standard `cubic-bezier(0.2,0,0,1)`, enter `(0.16,1,0.3,1)`,
@@ -85,6 +88,10 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Erklärung je Schritt. Am Telefon entfallen die Pillen, wenn die Schritte darunter ausführlich folgen: Dann trägt die
   Liste den Zahlkreis, Titel und Erklärung stehen untereinander (keine treppenartig umbrechenden Pillen, keine
   doppelten Titel).
+- Brotkrumen (`layout/breadcrumbs.tsx`): ab 768 px umbrechend; am Telefon eine Zeile zum Wischen, die am Ende
+  beginnt (übergeordnete und aktuelle Seite sichtbar), nie mehrere 44-px-Zeilen über der Überschrift.
+- Suchzeile am Telefon (`layout/site-header.tsx`): unter dem Kopf auf jeder Seite außer /suche, wo das Feld der
+  Seite gleich darunter steht; nie zwei Suchfelder übereinander.
 - Schwebeknöpfe (`kontakt/schwebe-knoepfe.tsx`, `.sm24-schwebend`): rechts unten, höchstens zwei übereinander,
   je 52 px. Oben der KI-Berater (Fläche `surface-ink`, Glyphe Nachricht, `rounded-knopf`, nur Symbol mit Namen
   für Screenreader), darunter WhatsApp (kreisrund in der fremden Markenfarbe `whatsapp`, nur dort; lässt sich
