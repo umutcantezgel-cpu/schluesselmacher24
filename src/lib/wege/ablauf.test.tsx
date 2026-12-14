@@ -82,8 +82,8 @@ describe('Ablauf je Rubrik aus den Daten (G-10, G-11, E6-OPUS-01)', () => {
     for (const [index, s] of auto.ablauf.entries()) {
       expect(html).toContain(`<span class="sr-only">Schritt ${index + 1}: </span>${s.titel}`);
     }
-    // Die Erklärung trägt den Ablauf für Screenreader; die Pillen wiederholen ihn nur sichtbar.
-    expect(html).toMatch(/<div aria-hidden="true"><ol class="flex flex-wrap gap-2/);
+    // Die Erklärung trägt den Ablauf für Screenreader; die Pillen wiederholen ihn nur sichtbar, am Telefon gar nicht (A-177).
+    expect(html).toMatch(/<div aria-hidden="true" class="max-md:hidden"><ol class="flex flex-wrap gap-2/);
     const nurPillen = renderToStaticMarkup(<RubrikAblauf rubrik={auto} mitText={false} />);
     expect(nurPillen).not.toContain('<ul');
     expect(nurPillen).not.toContain('aria-hidden="true"><ol');
