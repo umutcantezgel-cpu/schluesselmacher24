@@ -2554,3 +2554,16 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Laufzeitfehler in der letzten Stunde.
 - Produktion gemessen: Kartenabstand 18 px bei 28 px Rand auf /service-und-termin, /tuer-und-schliesstechnik und im
   Systemvergleich; Fuß-Links 44 px, umbrechend 65 px. Browserblick über sechs Seiten bei 390 und 1440 px ohne Mangel.
+
+## A-175: Roadmap als PDF für den Inhaber (2026-12-14 22:33 MEZ, Orchestrator)
+
+- Entscheidung: Die Roadmap zum Livegang gibt es zusätzlich als PDF im Design der Seite (A4, 9 Seiten: Titel in
+  Tinte mit Aufnahmen der Live-Seite, Kurzfassung mit Kennzahlen, Wochenplan als Grafik mit Tor „Startfreigabe“,
+  technischer Stand, Konten mit Stripe-Abhakliste, Entscheidungen, Cookie-Hinweis, Ablauf am Livegang-Tag, Schluss).
+  Quelle ist das Roadmap-Dokument (Rev. 15) ohne inhaltliche Änderung; „Claude/ich“ heißt dort „wir“, Orange nur für
+  den kritischen Pfad. Kein Name des Nutzers im PDF.
+- Ablage: PDF, HTML-Quelle, Aufnahmen und Renderskript nur unter `_werkstatt/ausbau/daten/roadmap/` (ignoriert), nicht
+  im Repo, weil das Repo öffentlich ist.
+- Prüfung: jede Seite ohne Überlauf in den Fuß gemessen, Vorschau aller Seiten angesehen. Haiku-Prüfung Inhalt gegen
+  Dokument und Optik: 2 Befunde, beide in der Gegenprüfung widerlegt; die Kennzahl der Tests heißt trotzdem genauer
+  „keiner fehlgeschlagen“ (2 übersprungen).
