@@ -2487,7 +2487,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Korrektur: Die Zeitangaben 23:20, 23:25, 23:40, 23:50 und 23:52 der Einträge zu A-167 bis Livegang 56 waren im
   Voraus geschätzt. Sie stehen jetzt auf den Commit-Zeiten 23:14 und 23:31.
 
-## A-171 bis A-173: Freiraum mobil, Cookie-Hinweis final, Livegang am Wochenende (2026-12-14 21:40 MEZ)
+## A-171 bis A-173: Freiraum mobil, Cookie-Hinweis final, Livegang am Wochenende (2026-12-14 21:05 MEZ)
 
 - Auftrag des Nutzers vom 14.12.: Roadmap-Dokument für den Inhaber, Cookie-Hinweis live und gestalterisch final,
   mobil mehr Freiraum nach dem Vorbild einer Vergleichsseite, Livegang für Kunden am Wochenende 19./20.12.
