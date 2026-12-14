@@ -70,6 +70,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, zweite Welle: Brotkrumen am Telefon als eine Zeile zum Wischen, auf /suche nur ein Suchfeld,
+  Kontakt ohne leere Bildrahmen, Trefferzahl und Sortierung in einer Zeile, kein Einzelwort allein in der letzten Zeile.
 - 2026-12-15 · A-177: Telefon aufgeräumt: WhatsApp- und Berater-Knopf treten beim Lesen mit dem Kopf zurück, Abläufe
   stehen als nummerierte Liste statt als umbrechende Pillen, Kacheltitel trennen an der Wortfuge („Zutritts-lösungen“).
 - 2026-12-14 · A-179: KI-Berater mit dem kleinsten modernen Modell (LFM2.5, 1,2 Mrd. Parameter, etwa 670 MB statt

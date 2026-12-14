@@ -19,10 +19,13 @@ const linkKlasse =
  * 44-px-Zeilen über der Überschrift. Die Leiste läuft von rechts (`direction: rtl`), damit sie am Ende
  * beginnt: Sichtbar sind die übergeordnete und die aktuelle Seite; die Liste selbst bleibt linksläufig,
  * die Reihenfolge für Hilfstechnik also unverändert. Passt der Pfad, steht er wie bisher links.
+ * Ein langer Name der aktuellen Seite endet mit Auslassungspunkten (höchstens 60 % der Breite), sonst
+ * verdrängte er die übergeordnete Seite; die Überschrift darunter nennt ihn ganz.
  */
 const leisteTelefon =
   'max-md:-mx-rand max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-rand max-md:[direction:rtl] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden';
 const listeTelefon = 'max-md:w-max max-md:min-w-full max-md:flex-nowrap max-md:whitespace-nowrap max-md:[direction:ltr]';
+const aktuellTelefon = 'max-md:max-w-[60vw] max-md:truncate';
 
 /**
  * Brotkrumen. Die Links laden nicht beim Erscheinen vor, sondern erst nach dem großen Moment
@@ -56,7 +59,7 @@ export function Breadcrumbs({ crumbs, className }: { crumbs: Crumb[]; className?
               >
                 <GlyphWinkelRechts size={16} className="shrink-0 text-foreground-subtle" aria-hidden="true" />
                 {isLast ? (
-                  <span className="font-semibold text-foreground" aria-current="page">
+                  <span className={cn('font-semibold text-foreground', aktuellTelefon)} aria-current="page">
                     {crumb.label}
                   </span>
                 ) : (

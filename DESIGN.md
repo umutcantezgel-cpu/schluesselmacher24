@@ -89,7 +89,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Liste den Zahlkreis, Titel und Erklärung stehen untereinander (keine treppenartig umbrechenden Pillen, keine
   doppelten Titel).
 - Brotkrumen (`layout/breadcrumbs.tsx`): ab 768 px umbrechend; am Telefon eine Zeile zum Wischen, die am Ende
-  beginnt (übergeordnete und aktuelle Seite sichtbar), nie mehrere 44-px-Zeilen über der Überschrift.
+  beginnt (übergeordnete und aktuelle Seite sichtbar), nie mehrere 44-px-Zeilen über der Überschrift; ein langer
+  Name der aktuellen Seite endet dort mit Auslassungspunkten (höchstens 60 % der Breite).
 - Suchzeile am Telefon (`layout/site-header.tsx`): unter dem Kopf auf jeder Seite außer /suche, wo das Feld der
   Seite gleich darunter steht; nie zwei Suchfelder übereinander.
 - Schwebeknöpfe (`kontakt/schwebe-knoepfe.tsx`, `.sm24-schwebend`): rechts unten, höchstens zwei übereinander,

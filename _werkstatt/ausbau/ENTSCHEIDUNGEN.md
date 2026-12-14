@@ -2686,7 +2686,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Nicht übernommen (Gegenprüfer widerlegt oder Geschmack): Umbruch „ABUS / Magtec.1500“ in schmaler Spalte, kurze
   Schlusszeile im Einleitungstext, drei Links „Kostenlos anfragen“ unter dem Karussell, „E-/Mail“ am Zeilenende.
 
-## Livegang 62: Mobile Aufräumrunde, erste Welle (A-177) in der Produktion (2026-12-15 00:35 MEZ, Orchestrator)
+## Livegang 62: Mobile Aufräumrunde, erste Welle (A-177) in der Produktion (2026-12-15 00:30 MEZ, Orchestrator)
 
 - main per Fast-Forward von 70847962 auf 5bf7ac13, Auslieferung 00:16. `lauf.sh` gegen den Stand nach Livegang 61:
   237 Sitemap-Pfade und 244 Seiten 200; sichtbarer Text auf 225 von 245 Seiten gleich, die 20 übrigen sind die
@@ -2695,3 +2695,28 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Laufzeitfehler.
 - Produktion bei 390 und 1440 px: /, /schliessanlagen, /shop, /ki-berater ohne Mängel; Schwebeknöpfe treten am
   Telefon beim Runterscrollen mit dem Kopf zurück und kehren beim Hochscrollen zurück, ab 1440 px unverändert.
+
+## A-177: Mobile Aufräumrunde, zweite Welle (2026-12-15 00:45 MEZ, Orchestrator)
+
+- Anlass: wie die erste Welle. Sichtung: 20 Unterseiten bei 390 px (Shop, Artikel, Kategorien, Suche, Kontakt,
+  Warenkorb, Konfiguratoren, Ratgeber, Lexikon, Kundenservice, 404); Haiku-Sichter mit Haiku-Gegenprüfer
+  (23 Funde, 11 bestätigt), dazu zwei eigene Funde.
+- Entscheidung Brotkrumen: Am Telefon eine Zeile zum Wischen, die am Ende beginnt (`direction: rtl` am Rahmen, die
+  Liste bleibt linksläufig, Lesereihenfolge unverändert). Vorher stapelten sich bis zu vier 44-px-Zeilen über der
+  Überschrift. Ein langer Name der aktuellen Seite endet mit Auslassungspunkten (höchstens 60 % der Breite), sonst
+  verdrängte er die übergeordnete Seite (Fund der Code-Gegenprüfung, Artikel mit 56 Zeichen). Ab 768 px unverändert.
+- Entscheidung Suche: Auf /suche entfällt die Suchzeile unter dem Kopf; am Telefon standen zwei Suchfelder
+  übereinander. Das Feld der Seite bleibt auf allen Breiten, ein Test sichert das.
+- Entscheidung Kontakt: Die Bildstellen Eingang und Anfahrt zeigen nur ein Foto des Inhabers; ohne Foto entfällt
+  die Spalte ganz statt zweier leerer Rahmen. Der Anfahrtshinweis erscheint erst, wenn er gepflegt ist (R4).
+- 404: Das Bild steht am Telefon an der Textkante statt mittig. Werkzeugleiste im Sortiment: Trefferzahl und
+  Sortierung teilen sich am Telefon eine Zeile, der Filter „Nur sofort lieferbar“ folgt darunter.
+- Absätze und Listenpunkte mit `text-wrap: pretty`: kein Einzelwort allein in der letzten Zeile („Zylinder“).
+- Nicht übernommen: Umbruch „Mercedes-/Benz“ in der Markenkachel (ein geschützter Bindestrich liefe über, die
+  Kacheln sind gleich hoch), leerer Warenkorb mit vier Knöpfen und „Passend dazu“ (64 px Abstand und eigene
+  Überschrift trennen), Preiszeile 8 px unter dem Summenkasten (gleiches Muster in allen Konfiguratoren).
+- Code-Gegenprüfung (Haiku, zwei Blickwinkel, Gegenprüfer): 2 von 5 Funden bestätigt und behoben (lange aktuelle
+  Krume, Test für das Suchfeld der Seite). Widerlegt: Kopf-Festhalten auf /suche (vorher wie nachher gleich),
+  Klassentests (prüfen, was sie sagen), Strukturdaten der Krumen (alle gerendert und erreichbar, R8 gewahrt).
+- F01 in der Fahrzeugklassen-Reihe der Startseite bleibt Platzhalter, wie in A-164 entschieden (Bild folgt aus H1).
+

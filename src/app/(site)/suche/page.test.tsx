@@ -111,6 +111,17 @@ describe('Ergebnisseite /suche', () => {
     expect(html).toContain('action="/suche"');
   });
 
+  it('zeigt das Suchformular auch am Telefon, wo der Kopf auf /suche keine eigene Suchzeile hat (A-177)', async () => {
+    const html = await seite();
+    const start = html.indexOf('class="shell');
+    const ende = html.indexOf('>', html.indexOf('role="search"')) + 1;
+    expect(start).toBeGreaterThan(-1);
+    const bisFormular = html.slice(start, ende);
+    expect(bisFormular).toContain('<form');
+    // Weder ganz noch unter 768 px ausgeblendet
+    expect(bisFormular).not.toMatch(/class="[^"]*(?<![\w:-])(?:max-(?:sm|md):)?hidden(?![\w-])/);
+  });
+
   it('zeigt Anrufen mit tel-Link, wenn eine Telefonnummer gepflegt ist', async () => {
     steuer.telefon = '0641 000 0000';
     try {
