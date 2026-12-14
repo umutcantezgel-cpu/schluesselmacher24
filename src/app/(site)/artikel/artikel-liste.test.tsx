@@ -48,7 +48,7 @@ describe('Kaufkarte: Pflichtzusatz an jedem Preis (R9, A-110)', () => {
       const link = karte.querySelector('a[href="/rechtliches/versand-und-zahlung"]');
       expect(link?.textContent).toBe('Versandkosten');
       const hinweis = link?.closest('p');
-      expect(hinweis?.textContent).toContain('inkl. 19 % USt., zzgl.');
+      expect(hinweis?.textContent).toContain('inkl. 19\u00a0% USt., zzgl.');
       expect(hinweis?.className.split(' ')).toEqual(expect.arrayContaining(['relative', 'z-10']));
     }
     // Ohne Preis (nicht lieferbar) kein Pflichtzusatz in der Karte.

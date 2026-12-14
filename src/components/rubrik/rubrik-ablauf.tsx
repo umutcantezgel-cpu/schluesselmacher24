@@ -2,6 +2,7 @@ import { createElement, type ComponentType, type ReactNode } from 'react';
 
 import { Section, SectionHeading } from '@/components/layout/section';
 import { SchrittPillen } from '@/components/ui/schritt-pillen';
+import { Zahlkreis } from '@/components/ui/zahlkreis';
 import { fachIconKomponente } from '@/components/visual/fach-icon';
 import { GlyphDokument } from '@/components/visual/glyphen/dokument';
 import type { IconProps } from '@/components/visual/icons/icon-base';
@@ -84,19 +85,25 @@ export function RubrikAblauf({
   }
   return (
     <div className={className} data-ablauf={rubrik.id}>
-      {/* Mit Erklärung trägt die Liste darunter den Ablauf für Screenreader; die Pillen wiederholen ihn nur sichtbar. */}
-      <div aria-hidden={mitText ? true : undefined}>
+      {/* Mit Erklärung trägt die Liste darunter den Ablauf für Screenreader; die Pillen wiederholen ihn nur sichtbar.
+          Am Telefon entfallen sie dann: Dort brachen sie treppenartig um und doppelten die Titel der Liste. Die Liste
+          trägt stattdessen den Zahlkreis, Titel und Erklärung stehen untereinander (A-177). */}
+      <div aria-hidden={mitText ? true : undefined} className={mitText ? 'max-md:hidden' : undefined}>
         <SchrittPillen schritte={rubrik.ablauf.map((schritt) => schritt.titel)} />
       </div>
       {mitText && (
-        <ul className="mt-6 max-w-[797px] space-y-3">
+        <ul className="max-w-[797px] space-y-5 md:mt-6 md:space-y-3">
           {rubrik.ablauf.map((schritt, index) => (
-            <li key={`${index}-${schritt.titel}`} className="text-body text-foreground-muted">
-              <span className="font-semibold text-foreground">
-                <span className="sr-only">Schritt {index + 1}: </span>
-                {schritt.titel}:{' '}
-              </span>
-              {ablaufText(schritt.text, werte)}
+            <li key={`${index}-${schritt.titel}`} className="flex gap-3 text-body text-foreground-muted md:block">
+              <Zahlkreis n={index + 1} className="md:hidden" />
+              <div className="min-w-0 max-md:pt-px">
+                <span className="font-semibold text-foreground max-md:block">
+                  <span className="sr-only">Schritt {index + 1}: </span>
+                  {schritt.titel}
+                  <span className="max-md:hidden">:</span>{' '}
+                </span>
+                {ablaufText(schritt.text, werte)}
+              </div>
             </li>
           ))}
         </ul>

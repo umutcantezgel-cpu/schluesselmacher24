@@ -226,7 +226,8 @@ export default async function ServiceUndTerminPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <SchrittPillen schritte={PHASEN.map((phase) => phase.kurz)} className="mb-10" />
+            {/* Am Telefon ohne Pillen: Die Schritte folgen gleich darunter ausführlich (A-177). */}
+            <SchrittPillen schritte={PHASEN.map((phase) => phase.kurz)} className="mb-10 max-md:hidden" />
 
             <div className="prose-sm24">
               <p>

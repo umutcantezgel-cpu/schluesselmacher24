@@ -213,7 +213,7 @@ describe('Bestellbox: Sperrgrund, Nachweis und Reihenfolge (A-110, R13)', () => 
       (dt) => dt.textContent === 'Zwischensumme',
     );
     const liste = zwischensumme?.closest('dl');
-    expect(liste?.nextElementSibling?.textContent).toContain('19 % USt.');
+    expect(liste?.nextElementSibling?.textContent).toContain('19\u00a0% USt.');
   });
 
   it('Lieferzeit erscheint nur, wenn sie übergeben wird', () => {

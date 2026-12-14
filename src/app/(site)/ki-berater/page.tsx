@@ -39,16 +39,20 @@ export default async function KiBeraterPage() {
         <Berater wortlaut={[angabe.kernaussage, ...angabe.zeilen]} />
         <div className="mt-12 max-w-prose text-small leading-relaxed text-foreground-muted">
           <h2 className="text-body font-semibold text-foreground">So arbeitet der Berater</h2>
+          {/* Wortlaut unverändert, nur in kurze Absätze geteilt: Am Telefon stand er als ein Block von 17 Zeilen (A-177). */}
           <p className="mt-2">
             Grundlage sind unsere eigenen Texte in drei Stufen: das Wichtigste über den Betrieb, Themen zu Zylindern, Schlüsseln,
-            Bestellung und Berechtigung sowie die Inhalte unserer Seiten aus den gepflegten Daten. Dazu gehören Wege und Abläufe,
-            Einleitungen und häufige Fragen der Leistungsseiten, Leistungen, Ratgeber, Anleitungen, das Lexikon, Normen und Regeln, der
-            Kundenservice mit den häufigen Fragen, Automarken,
-            Preise und Versandarten. Angaben zum Betrieb nimmt die KI nur daraus; allgemeines Fachwissen über Schlüssel und Schlösser
-            erklärt sie frei und kann sich dabei irren. Jeder Satz mit einer Zahl, Zusage oder Zeitangabe, die dort nicht steht, wird
-            vor der Anzeige entfernt.
+            Bestellung und Berechtigung sowie die Inhalte unserer Seiten aus den gepflegten Daten.
           </p>
-          <p className="mt-2">
+          <p className="mt-3">
+            Dazu gehören Wege und Abläufe, Einleitungen und häufige Fragen der Leistungsseiten, Leistungen, Ratgeber, Anleitungen, das
+            Lexikon, Normen und Regeln, der Kundenservice mit den häufigen Fragen, Automarken, Preise und Versandarten.
+          </p>
+          <p className="mt-3">
+            Angaben zum Betrieb nimmt die KI nur daraus; allgemeines Fachwissen über Schlüssel und Schlösser erklärt sie frei und kann
+            sich dabei irren. Jeder Satz mit einer Zahl, Zusage oder Zeitangabe, die dort nicht steht, wird vor der Anzeige entfernt.
+          </p>
+          <p className="mt-3">
             Der Berater ersetzt keine Prüfung vor Ort und keine verbindliche Auskunft. Für einen Auftrag nutzen Sie den passenden Weg im
             Shop, die{' '}
             <Link href="/beratung" className="font-semibold text-accent hover:underline">

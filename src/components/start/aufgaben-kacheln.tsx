@@ -47,7 +47,8 @@ export function AufgabenKacheln({ kacheln, ueberlappend = true, verzoegerung = 0
                   radius="keiner"
                   className="w-[88px] shrink-0 lg:w-[112px]"
                 />
-                <h2 className="mt-4 text-lead leading-6 font-bold text-foreground hyphens-auto lg:text-title lg:leading-[26px]">
+                {/* Trennung an der Wortfuge („Zutritts-lösungen“ statt „Zutrittslö-sungen“): nach dem Strich mindestens 7 Zeichen (A-177). */}
+                <h2 className="mt-4 text-lead leading-6 font-bold text-foreground hyphens-auto [hyphenate-limit-chars:12_5_7] lg:text-title lg:leading-[26px]">
                   <Link href={kachel.href} className="after:absolute after:inset-0 focus-visible:outline-none">
                     {kachel.titel}
                   </Link>

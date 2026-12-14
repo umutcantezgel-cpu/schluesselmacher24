@@ -64,8 +64,10 @@ export function KategorieKachel({
         kaufweg={kaufweg}
         className="w-full transition-transform duration-[280ms] ease-enter bewegt:zeiger:group-hover:-translate-y-[5px] bewegt:zeiger:group-hover:scale-[1.06]"
       />
-      {/* Kacheln sind auch am Desktop schmal (sechs Spalten): lange Komposita wie „Mehrfachverriegelungen“ trennen immer. */}
-      <Titel className="mt-3 text-body leading-6 font-bold text-foreground hyphens-auto [hyphenate-limit-chars:12_5_5]">
+      {/* Kacheln sind auch am Desktop schmal (sechs Spalten): lange Komposita wie „Mehrfachverriegelungen“ trennen immer.
+          Nach der Trennung bleiben mindestens 7 Zeichen, so trennt Chromium an der Wortfuge („Sperr-schließungen“ statt
+          „Sperrschlie-ßungen“, A-177); Safari nutzt sein eigenes Wörterbuch. */}
+      <Titel className="mt-3 text-body leading-6 font-bold text-foreground hyphens-auto [hyphenate-limit-chars:12_5_7]">
         <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none zeiger:group-hover:underline">
           {titel}
         </Link>

@@ -8,9 +8,10 @@ import { Rechtstext } from './rechtstext';
 describe('PreisHinweis', () => {
   it('nennt USt. und Versandkosten mit Link auf Zahlung und Versand', () => {
     const html = renderToStaticMarkup(<PreisHinweis />);
-    expect(html).toContain('inkl. 19 % USt., zzgl.');
+    // Zahl und Prozentzeichen mit geschütztem Leerzeichen (A-177): Sie brechen nie getrennt um.
+    expect(html).toContain('inkl. 19\u00a0% USt., zzgl.');
     expect(html).toContain('href="/rechtliches/versand-und-zahlung"');
-    expect(renderToStaticMarkup(<PreisHinweis alle />)).toContain('Alle Preise inkl. 19 % USt.');
+    expect(renderToStaticMarkup(<PreisHinweis alle />)).toContain('Alle Preise inkl. 19\u00a0% USt.');
     expect(renderToStaticMarkup(<PreisHinweis variante="mit-versand" />)).toContain('Versandarten und Lieferzeiten');
   });
 });

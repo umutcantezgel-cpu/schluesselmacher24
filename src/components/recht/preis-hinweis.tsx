@@ -24,12 +24,13 @@ interface PreisHinweisProps {
  * größten Element.
  * Ohne Browser-Logik — nutzbar in Server- und Client-Komponenten.
  */
+/** „19&nbsp;%“: Zahl und Prozentzeichen brechen nie getrennt um (A-177, schmale Shop-Kacheln am Telefon). */
 export function PreisHinweis({ variante = 'zzgl-versand', alle = false, className }: PreisHinweisProps) {
   return (
     <p className={cn('text-caption leading-snug text-foreground-muted', className)}>
       {variante === 'mit-versand' ? (
         <>
-          Alle Preise inkl. 19 % USt. Versandarten und Lieferzeiten:{' '}
+          Alle Preise inkl. 19&nbsp;% USt. Versandarten und Lieferzeiten:{' '}
           <Link href={VERSAND_UND_ZAHLUNG_HREF} prefetch={false} className={linkKlasse}>
             Zahlung und Versand
           </Link>
@@ -37,7 +38,7 @@ export function PreisHinweis({ variante = 'zzgl-versand', alle = false, classNam
         </>
       ) : (
         <>
-          {alle ? 'Alle Preise inkl.' : 'inkl.'} 19 % USt., zzgl.{' '}
+          {alle ? 'Alle Preise inkl.' : 'inkl.'} 19&nbsp;% USt., zzgl.{' '}
           <Link href={VERSAND_UND_ZAHLUNG_HREF} prefetch={false} className={linkKlasse}>
             Versandkosten
           </Link>

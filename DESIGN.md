@@ -29,6 +29,9 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   body 17→18 · small 15 · caption 14 (Untergrenze).
 - Überschriften 700 mit enger Laufweite (−0,02 em), Text 400, Links 500, Knöpfe 600. Keine Kursiven in
   Überschriften.
+- Trennung: am Telefon trennen Überschriften lange Komposita (`hyphens: auto`); schmale Kacheltitel trennen an der
+  Wortfuge (`hyphenate-limit-chars: 12 5 7`, „Zutritts-lösungen“). Zahl und Einheit hängen mit geschütztem
+  Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“).
 
 ## Raster, Abstände, Radien
 - Shell 1280 px (Shop 1440 px), Rand 28 px (`--rand-seite`, Tailwind `px-rand`; Randläufer wie Wischleisten mit
@@ -78,6 +81,10 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Zustände: Hover, Fokus, Aktiv, Gesperrt, Laden, Leer und Fehler sind für jede Komponente gestaltet
   (`ui/leerzustand.tsx`, `ui/alert.tsx`).
 - Berechtigungsnachweis (R13) steht in jedem Schlüsselweg sichtbar in derselben Form (`nachweisInWorten`).
+- Ablauf (`rubrik/rubrik-ablauf.tsx`, `ui/schritt-pillen.tsx`): ab 768 px Schrittpillen mit Zahlkreis, darunter die
+  Erklärung je Schritt. Am Telefon entfallen die Pillen, wenn die Schritte darunter ausführlich folgen: Dann trägt die
+  Liste den Zahlkreis, Titel und Erklärung stehen untereinander (keine treppenartig umbrechenden Pillen, keine
+  doppelten Titel).
 - Schwebeknöpfe (`kontakt/schwebe-knoepfe.tsx`, `.sm24-schwebend`): rechts unten, höchstens zwei übereinander,
   je 52 px. Oben der KI-Berater (Fläche `surface-ink`, Glyphe Nachricht, `rounded-knopf`, nur Symbol mit Namen
   für Screenreader), darunter WhatsApp (kreisrund in der fremden Markenfarbe `whatsapp`, nur dort; lässt sich
