@@ -82,7 +82,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   je 52 px. Oben der KI-Berater (Fläche `surface-ink`, Glyphe Nachricht, `rounded-knopf`, nur Symbol mit Namen
   für Screenreader), darunter WhatsApp (kreisrund in der fremden Markenfarbe `whatsapp`, nur dort; lässt sich
   werfen und rastet am Rand ein, ruhig ohne Wurf). Ab 1024 px im Rand neben der Inhaltsspalte, am Telefon über der
-  unteren Leiste (`--untere-leiste`); im ersten Bildschirm langer Seiten und in Abläufen verborgen. Nie Orange:
+  unteren Leiste (`--untere-leiste`); im ersten Bildschirm langer Seiten und in Abläufen verborgen, beim Lesen
+  (Kopf beim Runterscrollen weg) treten sie mit dem Kopf zurück und kehren mit ihm zurück. Nie Orange:
   der Hauptknopf der Seite bleibt der einzige.
 - Berater-Leiste (`berater/berater-schublade.tsx`): ab 1024 px eine angedockte Karte rechts unten ohne Schleier,
   die Seite bleibt bedienbar und das Gespräch übersteht Seitenwechsel; darunter eine Schublade von rechts mit
