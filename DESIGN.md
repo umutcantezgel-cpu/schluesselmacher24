@@ -58,7 +58,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Schlüsselprofil, dann hebt sich die Fläche (gut 1,9 s); die Ladebewegung folgt darunter. Kein Speicher im Gerät,
   jede Berührung beendet ihn, bei „ruhig“ und ohne JavaScript fehlt er. Kein Ladebildschirm, der auf Daten wartet.
 - **Seitenwechsel (A-176):** Bei Navigation über Links blendet die Seite weich über (alt 200 ms aus, neu 400 ms mit
-  14 px Anstieg); Topbar, Kopf, Aktionsleiste und Schwebeknöpfe stehen fest.
+  14 px Anstieg); Topbar, Kopf, Aktionsleiste und Schwebeknöpfe stehen fest. Leisten einzelner Seiten (Kauf-,
+  Ablaufleiste) gehören zur Seite und blenden mit ihr über.
 - **Signaturmomente:** Linien zeichnen sich nach (Abläufe, Schließplan, Maße). Zahlen rollen nur bei echten,
   belegten Werten. Ein Bild öffnet sich wie eine Blende (Iris) nur im Seitenkopf.
 - Einblendungen hängen von der Art des Abschnitts ab: Überschrift mit Maske nur im ersten Abschnittskopf einer

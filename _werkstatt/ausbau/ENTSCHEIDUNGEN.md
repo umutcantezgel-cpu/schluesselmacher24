@@ -2601,3 +2601,9 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Vor im Browser bleiben ohne Übergang (Verhalten von React).
 - Prüfung: tsc 0, ESLint 0, volle Testreihe grün nach Anpassung der zwei Markup-Tests der Topbar (`data-topbar`),
   Build grün, Browser 390 und 1440 px ohne Überlauf und Konsolenfehler, Ablauf als Bildfolge angesehen.
+- Gegenprüfung (Haiku-Prüfer und -Widerleger, 2 Blickwinkel): 9 Punkte, 4 als echt bestätigt, alle nur Beschreibung:
+  „erster Aufruf“ heißt richtig „jeder Einstieg von außen“; Seiten mit Zugangsschlüssel senden keine Herkunft, ein
+  harter Sprung von dort zeigt den Vorhang; Zeitangabe im Kommentar; Kauf- und Ablaufleiste blenden mit der Seite über
+  (gewollt, sie gehören zur Seite). Kommentare und DESIGN.md berichtigt. Messläufe ohne Bewegungsschalter (Lighthouse)
+  sehen den Vorhang; gemessen bleibt die Überschrift das frühe LCP-Element. Widerlegt: Seitenwechsel bei „ruhig“ (die
+  Ruhig-Regel schaltet alle View-Transition-Animationen ab).

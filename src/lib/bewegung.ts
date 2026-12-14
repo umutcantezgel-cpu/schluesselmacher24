@@ -53,7 +53,8 @@ const INTRO_ABBRUCH = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
 
 /**
  * Eingangsvorhang (A-176): nur beim Aufruf der Startseite von außen, nur bei Bewegung „an“. Kein Speicher im Gerät:
- * Neu laden, Zurück und ein Sprung von einer eigenen Seite zeigen ihn nicht (Navigationsart und Herkunft). Jede
+ * Neu laden, Zurück und ein Sprung von einer eigenen Seite zeigen ihn nicht (Navigationsart und Herkunft; Seiten mit
+ * Zugangsschlüssel senden keine Herkunft, ein harter Sprung von dort zählt wie ein Einstieg von außen). Jede
  * Berührung, Taste oder jedes Scrollen nimmt ihn sofort weg, sonst endet er nach dem Zeitlimit. Läuft nach dem
  * STARTSKRIPT, das `data-bewegung` setzt; ein Fehler lässt ihn einfach aus.
  */
