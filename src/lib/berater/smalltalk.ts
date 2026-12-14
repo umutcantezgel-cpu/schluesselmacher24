@@ -32,7 +32,7 @@ const MUSTER: readonly Muster[] = [
     wendung:
       /\b(?:bist du|sind sie)\s+(?:ein(?:e)?\s+)?(?:echte[rn]?\s+)?(?:mensch|person|ki|bot|roboter|maschine|computer|programm|echt)\b|\bwer bist du\b|\bwer sind sie\b|\bmit wem (?:spreche|schreibe|rede) ich\b/giu,
   },
-  { art: 'befinden', wendung: /\bwie geht(?:'?s| es)(?: (?:dir|ihnen|euch))?(?: heute)?\b|\balles (?:gut|klar) bei (?:dir|ihnen)\b/giu },
+  { art: 'befinden', wendung: /\bwie geht(?:['’]?s| es)(?: (?:dir|ihnen|euch))?(?: heute)?\b|\balles (?:gut|klar) bei (?:dir|ihnen)\b/giu },
   { art: 'abschied', wendung: /\b(?:tschüss|tschüs|tschau|ciao|auf wiedersehen|bis bald|bis dann|schönen (?:tag|abend|feierabend|sonntag) noch)\b/giu },
   {
     art: 'dank',

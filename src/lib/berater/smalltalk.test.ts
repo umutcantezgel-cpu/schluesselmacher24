@@ -9,6 +9,7 @@ describe('Smalltalk ohne Sprachmodell (A-179)', () => {
     ['Moin', 'gruss'],
     ['Hallo, wie geht es dir?', 'befinden'],
     ["Wie geht's?", 'befinden'],
+    ['Wie geht’s Ihnen?', 'befinden'],
     ['Danke dir, du warst super!', 'dank'],
     ['Vielen Dank!', 'dank'],
     ['Danke, tschüss', 'abschied'],

@@ -138,9 +138,13 @@ export function menschlich(roh: string, quellen: number): string {
     )
     .filter((zeilen) => zeilen.length)
     .map((zeilen) => {
-      const glatt = striche(verweise(absatzGlaetten(zeilen), quellen));
+      // „[2] betont, dass …“ erst erkennen, dann Verweise entfernen: Ohne Nummern (quellen 0) wäre die Marke schon weg.
+      const ohneQuelleAlsSubjekt = saetze(absatzGlaetten(zeilen))
+        .filter((s) => !QUELLE_ALS_SUBJEKT.test(s))
+        .join(' ');
+      const glatt = striche(verweise(ohneQuelleAlsSubjekt, quellen));
       return saetze(glatt)
-        .filter((s) => !QUELLE_ALS_SUBJEKT.test(s) && !UEBER_DAS_WISSEN.test(s) && !FLOSKEL.test(s.replace(/\s*\[\d+\]/g, '').trim()))
+        .filter((s) => !UEBER_DAS_WISSEN.test(s) && !FLOSKEL.test(s.replace(/\s*\[\d+\]/g, '').trim()))
         .map(ohneVerweis)
         .filter(Boolean)
         .join(' ');

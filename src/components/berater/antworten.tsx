@@ -88,7 +88,8 @@ export function Antworten({ verlauf, startet, onAbbrechen }: { verlauf: readonly
                       <Absaetze text={w.ki.text} />
                     </div>
                   )}
-                  <p className="text-small text-foreground-muted" role="status">
+                  {/* Ohne eigenes role="status": Die Liste ist schon eine Live-Region (doppelte Ansage). */}
+                  <p className="text-small text-foreground-muted">
                     {w.ki.text
                       ? 'Die Antwort wird weiter geschrieben …'
                       : startet

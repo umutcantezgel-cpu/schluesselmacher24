@@ -50,6 +50,10 @@ describe('Humanizer der KI-Antwort (A-167)', () => {
     );
   });
 
+  it('streicht die Quelle als Subjekt auch ohne nummerierte Quellen (A-179, quellen 0)', () => {
+    expect(menschlich('[2] betont, dass der Zylinder geprüft wird. Gemessen wird ab der Mitte.', 0)).toBe('Gemessen wird ab der Mitte.');
+  });
+
   it('streicht leere Einleitungen, behält aber den Inhalt des Satzes (A-179)', () => {
     expect(menschlich('Sie haben recht, das ist ein wichtiger Punkt, bei Schlüsseln nach Code zählt der Code.', 0)).toBe(
       'Bei Schlüsseln nach Code zählt der Code.',

@@ -2646,4 +2646,9 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   dieses Gerät vollständig im Browser liegt.
 - Grenze: Fachantworten des 1,2-Mrd.-Modells bleiben oft allgemein, Preise aus dem Wissen nennt es selten; erfundene
   Zahlen entfernt die Prüfung. Die Links unter der Antwort führen zu den genauen Angaben.
+- Gegenprüfung (Haiku, Prüfer und Gegenprüfer): 6 Funde, 5 echt, alle behoben. Abbrechen während des KI-Starts ließ
+  den Platzhalter der wartenden Frage stehen; „[2] betont, dass …“ rutschte ohne Nummern durch den Humanizer, weil die
+  Marke schon vorher fiel (jetzt erst erkennen, dann Verweise entfernen); „Wie geht’s“ mit typografischem Apostroph
+  ging an das Modell; Fragen während des KI-Starts bekommen jetzt den Hinweis „nur Angaben aus unserem Wissen“; der
+  Statustext stand als zweite Live-Region in der Liste. Widerlegt: G7 ohne Akte (dieser Eintrag nennt die Pakete).
 

@@ -243,8 +243,9 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
     const treffer = suchen(suchindex, suchanfrage(text, verlauf.at(-1)?.frage), 3).map((t) => t.karte);
     const id = naechsteId.current++;
     const frueher = verlauf;
-    // Läuft noch eine KI-Antwort, bekommt die neue Frage ihre Karten trotzdem sofort, nur keine zweite KI-Antwort.
-    const ohneKi = phase === 'bereit' && laufend.current;
+    // Läuft noch eine KI-Antwort oder wartet eine Frage auf den Start der KI, bekommt die neue Frage ihre Karten
+    // sofort und den Hinweis dazu, nur keine zweite KI-Antwort.
+    const ohneKi = (phase === 'bereit' && laufend.current) || Boolean(wartend.current);
     // Modell schon auf dem Gerät, KI noch aus: Die Frage startet sie und wartet auf ihre Antwort (A-179).
     const starten = phase === 'aus' && aufGeraet && !wartend.current;
     setVerlauf((v) => [
@@ -300,7 +301,10 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
   /** Laufende KI-Antwort beenden; was bis dahin entstanden ist, geht durch die Quellenprüfung. */
   function antwortAbbrechen() {
     abbrechen.current = true;
+    // Wartet die Frage noch auf den Start der KI, fällt ihr Platzhalter weg; sie behält ihre Karten.
+    const w = wartend.current;
     wartend.current = null;
+    if (w) setVerlauf((v) => v.map((x) => (x.id === w.id ? { ...x, ki: undefined } : x)));
     try {
       motor.current?.interruptGenerate();
     } catch {
