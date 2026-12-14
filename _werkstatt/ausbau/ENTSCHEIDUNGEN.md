@@ -2696,7 +2696,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Produktion bei 390 und 1440 px: /, /schliessanlagen, /shop, /ki-berater ohne Mängel; Schwebeknöpfe treten am
   Telefon beim Runterscrollen mit dem Kopf zurück und kehren beim Hochscrollen zurück, ab 1440 px unverändert.
 
-## A-177: Mobile Aufräumrunde, zweite Welle (2026-12-15 00:45 MEZ, Orchestrator)
+## A-177: Mobile Aufräumrunde, zweite Welle (2026-12-15 00:35 MEZ, Orchestrator)
 
 - Anlass: wie die erste Welle. Sichtung: 20 Unterseiten bei 390 px (Shop, Artikel, Kategorien, Suche, Kontakt,
   Warenkorb, Konfiguratoren, Ratgeber, Lexikon, Kundenservice, 404); Haiku-Sichter mit Haiku-Gegenprüfer
@@ -2719,4 +2719,15 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Krume, Test für das Suchfeld der Seite). Widerlegt: Kopf-Festhalten auf /suche (vorher wie nachher gleich),
   Klassentests (prüfen, was sie sagen), Strukturdaten der Krumen (alle gerendert und erreichbar, R8 gewahrt).
 - F01 in der Fahrzeugklassen-Reihe der Startseite bleibt Platzhalter, wie in A-164 entschieden (Bild folgt aus H1).
+
+## Livegang 63: Mobile Aufräumrunde, zweite Welle (A-177) in der Produktion (2026-12-15 00:55 MEZ, Orchestrator)
+
+- main per Fast-Forward von 5bf7ac13 auf 097c7ed6, Auslieferung 00:42. `lauf.sh` gegen den Stand nach Livegang 62:
+  237 Sitemap-Pfade und 244 Seiten 200; sichtbarer Text auf 241 von 245 Seiten gleich, die vier übrigen sind
+  /suche mit und ohne Begriff: Es fehlt nur die Beschriftung „Website durchsuchen“ der entfallenen zweiten
+  Suchzeile. /service-und-termin/kontakt textgleich (die leeren Rahmen trugen keinen Text). Stilblatt neu.
+  robots.txt gleich, fünf Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: /artikel/mehrfachverriegelung, /suche?q=zylinder, /service-und-termin/kontakt,
+  /artikel/kategorie/schliesszylinder ohne Mängel; die lange Krume endet am Telefon mit Auslassungspunkten, ab
+  1440 px ungekürzt.
 
