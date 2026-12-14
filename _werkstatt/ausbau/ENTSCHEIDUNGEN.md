@@ -2487,3 +2487,30 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Korrektur: Die Zeitangaben 23:20, 23:25, 23:40, 23:50 und 23:52 der Einträge zu A-167 bis Livegang 56 waren im
   Voraus geschätzt. Sie stehen jetzt auf den Commit-Zeiten 23:14 und 23:31.
 
+## A-171 bis A-173: Freiraum mobil, Cookie-Hinweis final, Livegang am Wochenende (2026-12-14 21:40 MEZ)
+
+- Auftrag des Nutzers vom 14.12.: Roadmap-Dokument für den Inhaber, Cookie-Hinweis live und gestalterisch final,
+  mobil mehr Freiraum nach dem Vorbild einer Vergleichsseite, Livegang für Kunden am Wochenende 19./20.12.
+- Messung bei 390 px (nur lesend, 2 s Abstand): Vergleichsseite etwa 36 px Seitenrand, 25 px zwischen Kacheln und
+  rund 165 px zwischen Abschnitten; unsere Seite 24 px, 12 px und rund 103 px. Drei Varianten per eingespieltem CSS
+  auf der Produktion verglichen: 24/16 px, 28/18 px und 32/20 px Rand/Kachelabstand.
+- Entscheidung: Variante 28/18 px. Seitenrand als Token `--rand-seite` (1,75 rem, Tailwind `px-rand`/`-mx-rand`) auf
+  allen Breiten, Abschnitte oben 72→80 px und unten 48→56 px (1440 px unverändert), Kacheln am Telefon `gap-kachel`
+  (18 px). 32 px bricht Kacheltitel wie „Schließanlage“ und „Zutrittslösungen“ um und fällt weg.
+- Entscheidung: Alle Randläufer (Wischleisten, Klebeleisten, Planflächen, Tabellen) laufen über dasselbe Token statt
+  `-mx-5 … sm:-mx-6`; so reichen sie wieder genau bis an den Bildschirmrand (vorher 4 px zu kurz).
+- Entscheidung: Die Beispielkarten auf /schliessanlagen reichen am Telefon bis an den Bildschirmrand. In der
+  Inhaltsbreite (304 px bei 360 px) fiele die Planschrift auf 13,4 px unter die 14 px aus FA-QA-04D. Der Test prüft
+  das jetzt an den Klassen statt mit der veralteten Breite 318 px.
+- Gegenprüfung (Haiku, Prüfer und Gegenprüfer): 1 Befund bestätigt und behoben (Überschrift „Rechtliches“ blieb bei
+  `px-5`), 2 als bloß veraltete Kommentare eingestuft und mitkorrigiert.
+- Entscheidung: Cookie-Hinweis als helle Karte mit Rand und Schatten (`shadow-overlay`), Auftritt über `.sm24-reveal`,
+  bei wenig Höhe eigenes Scrollen. Texte, Reihenfolge und gleiche Gewichtung der Knöpfe unverändert (G9). Mit
+  erfundener Mess-ID erneut 46 von 46 Prüfpunkten. Er bleibt ohne Mess-ID unsichtbar: ohne einwilligungspflichtigen
+  Dienst kein Hinweis. Die Mess-ID setzt der Inhaber oder der Lauf mit ausdrücklichem OK.
+- Konten nur lesend geprüft: Vercel mit allen Pflichtvariablen und allen sechs Adressen, Resend-Domain bestätigt,
+  Stripe-Konto nicht aktiviert (Pflichtangaben offen, Zahlungen gesperrt). Stripe ist damit der kritische Pfad.
+- Entscheidung: Ablauf für den Livegang mit stillem Start am Freitagabend (Schalter aus, Stripe im Testmodus,
+  Durchklicken nach `docs/LIVEGANG.md` Abschnitt 6) und Wechsel auf echte Zahlungen am Samstag (Abschnitt 7), weil
+  Testbestellungen erst ohne Schaufenster-Schalter laufen. Festgehalten im Roadmap-Dokument für den Inhaber.
+

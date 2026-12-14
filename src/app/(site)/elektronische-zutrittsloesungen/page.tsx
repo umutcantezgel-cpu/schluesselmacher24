@@ -420,7 +420,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
             lead="Einzelne Teile mit Preis bestellen Sie direkt im Shop. Ein ganzes Projekt planen wir mit Ihnen. Dafür gibt es keinen Gesamtpreis vorab, sondern ein Angebot nach Ihrer Anfrage."
           />
           {/* Produktkarten wie in den Artikellisten (Dokument 10, Abschnitt 4.2). */}
-          <ul className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-1 gap-kachel md:grid-cols-2 md:gap-6 xl:grid-cols-4">
             {sichtbareProdukte.map((artikel) => (
               <li key={artikel.id}>
                 <ArtikelKachel article={zuListenArtikel(artikel)} />

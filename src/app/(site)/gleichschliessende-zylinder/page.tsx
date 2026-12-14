@@ -302,7 +302,7 @@ export default async function CylinderOverviewPage() {
 
             {/* Kür K-01 (B-25): Beim Scrollen fährt der Schlüssel ein, die Stifte richten sich an der Trennlinie aus.
                 Mobil der Ausschnitt mit Trennlinie und Stiften bis an den Rand, damit die Beschriftung lesbar bleibt (KERN 1.8). */}
-            <figure className="-mx-5 mt-10 sm:mx-0">
+            <figure className="-mx-rand mt-10 sm:mx-0">
               <ImagePlaceholder
                 frei
                 ausschnitt={STIFTZUHALTUNG_AUSSCHNITT}

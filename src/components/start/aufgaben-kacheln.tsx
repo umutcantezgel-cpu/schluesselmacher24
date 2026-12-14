@@ -28,7 +28,7 @@ export function AufgabenKacheln({ kacheln, ueberlappend = true, verzoegerung = 0
   return (
     <ul
       className={cn(
-        'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6 lg:gap-6',
+        'grid grid-cols-2 gap-kachel md:grid-cols-3 lg:grid-cols-6 lg:gap-6',
         ueberlappend && '-mt-14 lg:-mt-28',
         className,
       )}

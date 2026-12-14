@@ -373,7 +373,7 @@ export default async function TuerUndSchliesstechnikPage() {
           />
 
           {/* Mobil eine Leiste mit Anschnitt; ab md eine Liste mit Haarlinien über die volle Breite; ab lg 5/7 neben der Überschrift. */}
-          <ol className="-mx-5 flex gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:block md:overflow-visible md:border-t md:border-border md:px-0 md:pb-0 md:scroll-px-0 lg:col-span-7">
+          <ol className="-mx-rand flex gap-3 overflow-x-auto overscroll-x-contain px-rand pb-2 scroll-px-rand md:mx-0 md:block md:overflow-visible md:border-t md:border-border md:px-0 md:pb-0 md:scroll-px-0 lg:col-span-7">
             {RELATED_AREAS.map((item) => (
               <li
                 key={item.href}

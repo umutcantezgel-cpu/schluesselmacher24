@@ -11,12 +11,12 @@ export default function RechtlichesLayout({ children }: { children: ReactNode })
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
         <nav
           aria-label="Rechtliche Hinweise"
-          className="-mx-5 min-w-0 sm:-mx-6 lg:sticky lg:top-28 lg:col-span-3 lg:mx-0 lg:self-start"
+          className="-mx-rand min-w-0 lg:sticky lg:top-28 lg:col-span-3 lg:mx-0 lg:self-start"
         >
-          <p className="mb-3 px-5 text-caption font-semibold text-foreground-muted sm:px-6 lg:px-0">
+          <p className="mb-3 px-rand text-caption font-semibold text-foreground-muted lg:px-0">
             Rechtliches
           </p>
-          <ul className="flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-2 scroll-px-5 sm:px-6 sm:scroll-px-6 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:scroll-px-0">
+          <ul className="flex gap-2 overflow-x-auto overscroll-x-contain px-rand pb-2 scroll-px-rand lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:scroll-px-0">
             {FOOTER_LEGAL.map((link) => (
               <li key={link.href} className="shrink-0 snap-start">
                 <Link

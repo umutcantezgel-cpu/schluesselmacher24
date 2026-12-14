@@ -28,7 +28,7 @@ describe('Wischleiste (Dokument 07, Abschnitt 18)', () => {
 
   it('wischt unter 768 px mit 293 px breiten Karten, Abstand 24 px und angeschnittenem Rand', () => {
     const k = klassen(renderToStaticMarkup(<Wischleiste labelledBy="x">{karten}</Wischleiste>), 1);
-    expect(k).toEqual(expect.arrayContaining(['flex', 'gap-6', 'overflow-x-auto', 'overscroll-x-contain', 'scroll-px-6', 'px-6', '-mx-6']));
+    expect(k).toEqual(expect.arrayContaining(['flex', 'gap-6', 'overflow-x-auto', 'overscroll-x-contain', 'scroll-px-rand', 'px-rand', '-mx-rand']));
     // Kein Einrasten: gehaltene Wischbewegungen sprangen sonst zur vorigen Karte zurück (Querscroll-Befund).
     expect(k).not.toContain('snap-mandatory');
     expect(k).not.toContain('snap-x');

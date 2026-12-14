@@ -94,7 +94,7 @@ export function HerstellerKacheln({ hersteller, kategorien }: { hersteller: Hers
         lead="Für jeden Hersteller gibt es eine eigene Seite mit seinen Systemen und Codes."
       />
       {hersteller.length > 0 && (
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-2 gap-kachel sm:grid-cols-3 lg:grid-cols-4">
           {hersteller.map((eintrag) => (
             <Kachel key={eintrag.adresse} eintrag={eintrag} />
           ))}

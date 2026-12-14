@@ -439,9 +439,9 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
           {gruppen.length > 1 && (
             <nav
               aria-label="Hersteller"
-              className="sticky top-header z-sticky -mx-5 mb-8 border-b border-border bg-background sm:-mx-6 md:mx-0"
+              className="sticky top-header z-sticky -mx-rand mb-8 border-b border-border bg-background md:mx-0"
             >
-              <ul className="relative flex gap-1 overflow-x-auto overscroll-x-contain px-5 py-1 scroll-px-5 sm:px-6 sm:scroll-px-6 md:flex-wrap md:overflow-visible md:px-0 md:scroll-px-0">
+              <ul className="relative flex gap-1 overflow-x-auto overscroll-x-contain px-rand py-1 scroll-px-rand md:flex-wrap md:overflow-visible md:px-0 md:scroll-px-0">
                 {gruppen.map((gruppe) => (
                   <li key={gruppe.adresse ?? 'ohne'} className="shrink-0 snap-start">
                     <a

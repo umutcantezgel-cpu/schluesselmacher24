@@ -239,7 +239,7 @@ export function ArtikelListe({ articles, hinweis, className }: ArtikelListeProps
             // Raster in der Shop-Breite: neben der Seitenleiste 3 Spalten ab 1024 px, 4 ab 1536 px; sonst 4 ab 1280 px.
             <ul
               className={cn(
-                'grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6',
+                'grid grid-cols-1 gap-kachel md:grid-cols-2 md:gap-6',
                 zeigeFilter ? 'lg:grid-cols-3 2xl:grid-cols-4' : 'xl:grid-cols-4',
               )}
             >

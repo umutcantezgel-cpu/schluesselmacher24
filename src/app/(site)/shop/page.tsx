@@ -275,7 +275,7 @@ export default async function ShopSeite() {
             title="Direkt bestellen"
             lead={systeme.length > 0 ? 'Diese Kategorien und Systeme wählen Sie direkt im Shop aus.' : 'Diese Kategorien wählen Sie direkt im Shop aus.'}
           />
-          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-6">{kacheln}</ul>
+          <ul className="grid grid-cols-2 gap-kachel lg:grid-cols-4 lg:gap-6">{kacheln}</ul>
         </Section>
       )}
 

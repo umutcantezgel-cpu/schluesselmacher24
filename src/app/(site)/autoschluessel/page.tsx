@@ -506,7 +506,7 @@ export default async function AutoschluesselHubPage() {
           lead={`Für ${makes.length} Marken und ${modelCount} Modelle zeigen wir, welche Schlüsselarten es gibt. Sie sehen auch, ob das Fahrzeug zum Anlernen in die Werkstatt muss.`}
           link={{ href: '/autoschluessel/marken', label: 'Alle Marken' }}
         />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="grid grid-cols-2 gap-kachel sm:grid-cols-3 lg:grid-cols-6">
           {makes.slice(0, 12).map((make) => (
             <li key={make.id}>
               <Link
@@ -529,7 +529,7 @@ export default async function AutoschluesselHubPage() {
             <h3 id="andere-fahrzeuge" className="text-title font-bold text-foreground">
               Schlüssel für andere Fahrzeuge
             </h3>
-            <ul aria-labelledby="andere-fahrzeuge" className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+            <ul aria-labelledby="andere-fahrzeuge" className="mt-4 grid grid-cols-2 gap-kachel md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
               {andereFahrzeuge.map((f) => (
                 <li key={f.id}>
                   <KategorieKachel titel={f.titel} href={f.href} bildId={f.bildId} format="4/3" ueberschrift="h3" />

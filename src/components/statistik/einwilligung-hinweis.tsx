@@ -11,7 +11,9 @@ import { Button } from '@/components/ui/button';
 /**
  * Frage nach der Einwilligung in die Statistik — nur eingebunden, wenn eine Mess-ID gesetzt ist,
  * und nur solange keine Auswahl gespeichert ist. Beide Wege sind gleich gewichtet; ändern lässt
- * sich die Auswahl jederzeit auf der Seite Cookie-Einstellungen.
+ * sich die Auswahl jederzeit auf der Seite Cookie-Einstellungen. Gestaltung (A-172): helle Karte mit Rand und
+ * Schatten über jedem Hintergrund, Auftritt über `.sm24-reveal` (nur bei `data-bewegung="an"`), bei wenig Höhe
+ * scrollt die Karte selbst, damit beide Knöpfe immer erreichbar bleiben.
  */
 export function EinwilligungHinweis() {
   const hydriert = useHydrated();
@@ -30,7 +32,7 @@ export function EinwilligungHinweis() {
   return (
     <section
       aria-labelledby="einwilligung-titel"
-      className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-overlay rounded-karte bg-surface-muted p-5 sm:p-6 md:inset-x-auto md:bottom-4 md:right-4 md:max-w-md"
+      className="sm24-reveal fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-overlay max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-karte border border-border bg-surface p-5 shadow-overlay sm:p-6 md:inset-x-auto md:bottom-6 md:right-6 md:max-w-md"
     >
       <h2 id="einwilligung-titel" className="text-body font-semibold text-foreground">
         Statistik erlauben?

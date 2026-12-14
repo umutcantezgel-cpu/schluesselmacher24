@@ -13,7 +13,7 @@ import { LINIEN_KACHEL_KLASSE, LINIEN_ZEILE_KAUF_KLASSE, LinienKachelInhalt, Lin
 
 /** Klassen der Sammlung: Zeilen mit Haarlinie (Liste) oder ein Raster aus Kacheln (Galerie, M3-T02). */
 export function linienSammlungKlasse(ansicht: Ansicht): string {
-  return ansicht === 'galerie' ? 'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4' : 'border-t border-border';
+  return ansicht === 'galerie' ? 'grid grid-cols-2 gap-kachel sm:grid-cols-3 lg:grid-cols-4' : 'border-t border-border';
 }
 
 export interface LinienEintragProps {

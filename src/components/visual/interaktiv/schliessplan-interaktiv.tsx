@@ -146,7 +146,7 @@ export function SchliessplanInteraktiv({
         <div
           role="tablist"
           aria-label="Art der Schließanlage"
-          className="-mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 py-1 scroll-px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 sm:scroll-px-0"
+          className="-mx-rand flex gap-2 overflow-x-auto overscroll-x-contain px-rand py-1 scroll-px-rand sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 sm:scroll-px-0"
         >
           {systeme.map((s, index) => (
             <button
@@ -173,8 +173,8 @@ export function SchliessplanInteraktiv({
         aria-labelledby={mehrere ? `${id}-system-${system}` : undefined}
         className="grid gap-6"
       >
-        {/* Ohne Kartenrahmen: unter 640 px bis an den Rand (der Rand kommt von der Hülle `shell`, px-5; der einzige Aufrufer steht darin). */}
-        <div className="-mx-5 overflow-hidden bg-area-soft/40 sm:mx-0 sm:rounded-lg">
+        {/* Ohne Kartenrahmen: unter 640 px bis an den Rand (der Rand kommt von der Hülle `shell`, px-rand; der einzige Aufrufer steht darin). */}
+        <div className="-mx-rand overflow-hidden bg-area-soft/40 sm:mx-0 sm:rounded-lg">
           {/* Unter 640 px die schmale Fassung mit größerer Schrift, darüber die breite (Muster zylinder-mass-live). */}
           <div key={system}>
             <div className="sm:hidden">

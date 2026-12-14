@@ -158,6 +158,10 @@ const config = {
         'section-tight': 'var(--space-section-tight)',
         'kopf-kompakt': 'var(--kopf-kompakt)',
         gutter: 'var(--space-gutter)',
+        /* Seitenrand (A-171): .shell und Randläufer wie Wischleisten */
+        rand: 'var(--rand-seite)',
+        /* Abstand zwischen Kacheln am Telefon (A-171); ab lg meist gap-6 */
+        kachel: '1.125rem',
         header: 'var(--header-height)',
       },
       minHeight: {

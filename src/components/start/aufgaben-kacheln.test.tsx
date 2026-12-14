@@ -42,7 +42,7 @@ describe('AufgabenKacheln', () => {
     expect(html).toContain('grid-cols-2');
     expect(html).toContain('md:grid-cols-3');
     expect(html).toContain('lg:grid-cols-6');
-    expect(html).toContain('gap-3');
+    expect(html).toContain('gap-kachel');
     expect(html).toContain('lg:gap-6');
   });
 

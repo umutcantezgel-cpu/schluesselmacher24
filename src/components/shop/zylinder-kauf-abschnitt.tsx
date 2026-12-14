@@ -417,7 +417,7 @@ export function ZylinderKaufAbschnitt({
   const bksFoto = fotoDerStelle(mitFoto({ stelle: 'bks-pz-88-produkt', motif: BKS_MOTIV, ratio: '4/3' }, daten.fotos));
   const titelId = `${id}-titel`;
   const raster = (liste: Kaufkarte[]) => (
-    <ul className={cn('grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6', als === 'abschnitt' && liste.length > 2 && 'xl:grid-cols-3')}>
+    <ul className={cn('grid grid-cols-1 gap-kachel md:grid-cols-2 md:gap-6', als === 'abschnitt' && liste.length > 2 && 'xl:grid-cols-3')}>
       {liste.map((k) => (
         <li key={k.weg}>
           <ProduktKarte

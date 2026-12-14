@@ -46,7 +46,7 @@ export function KategorieArtikelAbschnitt({ treffer, id, titel, lead, tone }: Ka
   return (
     <Section tight tone={tone} id={id} labelledBy={titelId}>
       <SectionHeading id={titelId} title={titel ?? standardTitel} lead={lead} />
-      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-kachel md:grid-cols-2 md:gap-6 xl:grid-cols-4">
         {sichtbar.map((artikel) => (
           <li key={artikel.id}>
             <ArtikelKachel article={zuListenArtikel(artikel)} />

@@ -194,10 +194,12 @@ header a[aria-label$='Startseite'] > span {
     --text-seitentitel: clamp(2rem, 1.629rem + 1.524vw, 3rem);
     --text-display: clamp(2.375rem, 1.771rem + 2.476vw, 4rem);
 
-    /* Abstände der Abschnitte und Spalten: oben 80/48 px (Dokument 03, 2.2) */
-    --space-section: clamp(3rem, 2.257rem + 3.048vw, 5rem);
-    /* Sektion unten: 56 px Desktop, 24 px mobil (Dokument 03, 2.2; A-092-06) */
-    --space-section-unten: clamp(1.5rem, 0.757rem + 3.048vw, 3.5rem);
+    /* Abstände der Abschnitte: oben 72 px mobil bis 80 px Desktop, unten 48 bis 56 px.
+       Mobil mehr Luft (A-171); 1440 px unverändert. */
+    --space-section: clamp(4.5rem, 4.314rem + 0.762vw, 5rem);
+    --space-section-unten: clamp(3rem, 2.814rem + 0.762vw, 3.5rem);
+    /* Seitenrand der Shell und aller Randläufer (Wischleisten, Klebeleisten), 28 px (A-171) */
+    --rand-seite: 1.75rem;
     --space-section-tight: clamp(2.5rem, 2rem + 2vw, 4rem);
     --space-gutter: clamp(1.25rem, 0.95rem + 1.25vw, 2rem);
 
@@ -441,20 +443,20 @@ header a[aria-label$='Startseite'] > span {
 }
 
 @layer components {
-  /* Seitenbreite — 1280 px mit 24 px Rand auf allen Breiten (Grundregel des Fusionslaufs, A-092-05) */
+  /* Seitenbreite — 1280 px mit gleichem Rand auf allen Breiten (A-092-05, Rand 28 px seit A-171) */
   .shell {
-    @apply w-full mx-auto px-6;
+    @apply w-full mx-auto px-rand;
     max-width: var(--shell-max);
   }
 
   /* Shop-Listen 1440 px, gleicher Rand; `.shell-wide` bleibt als Alias für den Bestand */
   .shell-shop,
   .shell-wide {
-    @apply w-full mx-auto px-6;
+    @apply w-full mx-auto px-rand;
     max-width: var(--shell-max-shop);
   }
 
-  /* Vertikaler Rhythmus — oben 80/48 px, unten 56/24 px (Dokument 03, 2.2; A-092-06) */
+  /* Vertikaler Rhythmus — oben 80/72 px, unten 56/48 px (Dokument 03, 2.2; A-092-06, A-171) */
   .section {
     padding-top: var(--space-section);
     padding-bottom: var(--space-section-unten);
@@ -530,7 +532,7 @@ header a[aria-label$='Startseite'] > span {
 
   /* Tabellen auf schmalen Geräten horizontal scrollbar halten */
   .table-scroll {
-    @apply w-full overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0;
+    @apply w-full overflow-x-auto -mx-rand px-rand sm:mx-0 sm:px-0;
   }
 }
 

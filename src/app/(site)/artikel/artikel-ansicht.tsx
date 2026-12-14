@@ -73,7 +73,7 @@ export function UnterkategorienListe({ eintraege }: { eintraege: Array<{ kategor
       <h3 id="unterkategorien-titel" className="text-title-sm font-semibold text-foreground">
         Unterkategorien
       </h3>
-      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
+      <ul className="mt-4 grid grid-cols-2 gap-kachel sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
         {eintraege.map(({ kategorie, href, anzahl }) => (
           <li key={kategorie.id}>
             <KategorieKachel

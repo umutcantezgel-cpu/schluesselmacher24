@@ -575,12 +575,20 @@ describe('SchliessplanGrafik – Schrift auf dem Bildschirm (FA-QA-04D)', () => 
   ];
 
   it('erreicht bei 360 px Fensterbreite mindestens 14 px', () => {
-    // Schmal: Bildfläche mit Rahmen in der Inhaltsbreite, 318 px.
-    expect(bildschirmPx(SCHLIESSPLAN_SCHRIFT.schmal, 318, 360)).toBeGreaterThanOrEqual(14);
+    // Schmal: Am Telefon reichen die Planflächen bis an den Bildschirmrand (A-171). In der Inhaltsbreite
+    // (360 − 2 × 28 px Seitenrand − 2 px Rahmen) wären es nur 13,4 px; deshalb prüfen wir die Randläufer mit.
+    const beispiele = readFileSync('src/components/schliessanlagen/anlage-beispiele.tsx', 'utf8');
+    const karte = /className="(-mx-rand flex flex-col[^"]*)"/.exec(beispiele)?.[1] ?? '';
+    expect(karte.split(' ')).toEqual(expect.arrayContaining(['-mx-rand', 'px-rand', 'sm:mx-0']));
+    const planKasten = /className="(-mx-rand mt-4 border-y[^"]*)"/.exec(beispiele)?.[1] ?? '';
+    expect(planKasten.split(' ').filter((klasse) => /^p[xlr]?-/.test(klasse))).toEqual([]);
+    const interaktiv = readFileSync('src/components/visual/interaktiv/schliessplan-interaktiv.tsx', 'utf8');
+    expect(interaktiv).toMatch(/className="-mx-rand overflow-hidden bg-area-soft\/40 sm:mx-0/);
+    expect(bildschirmPx(SCHLIESSPLAN_SCHRIFT.schmal, 360, 360)).toBeGreaterThanOrEqual(14);
     // Projekt-Konfigurator auf dem Telefon: Der Kasten reicht bis an den Kartenrand (318 px) und hat links und
     // rechts keinen eigenen Innenabstand. Die Abnahme hat mit `px-2` 302 px und 13,4 px Schrift gemessen.
     const konfigurator = readFileSync('src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx', 'utf8');
-    const kasten = /className="(-mx-5 bg-surface-muted[^"]*lg:col-span-5)"/.exec(konfigurator)?.[1] ?? '';
+    const kasten = /className="(-mx-rand bg-surface-muted[^"]*lg:col-span-5)"/.exec(konfigurator)?.[1] ?? '';
     expect(kasten).toContain('sm:p-5');
     expect(kasten.split(' ').filter((klasse) => /^p[xlr]?-/.test(klasse))).toEqual([]);
     // Startseite: breiter Plan „haupt, 4 Türen“ als Ausschnitt im Kasten mit p-4 (286 px).

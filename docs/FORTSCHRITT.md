@@ -65,6 +65,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-14 · A-171 bis A-173: Mobil mehr Freiraum (Seitenrand 28 px als Token, Abschnitte 72/48 px, Kacheln
+  18 px, Randläufer bis an den Bildschirmrand), Cookie-Hinweis als Karte mit Rand und Schatten (46 von 46 Punkten mit
+  Test-ID), Roadmap für den Livegang am 19.12. als Dokument für den Inhaber; kritischer Pfad ist die Stripe-Aktivierung.
 - 2026-12-13 · A-170 Deploy-Bereitschaft: Livegang 56 und 57 geprüft (Seiten, Messwerte, Kopfzeilen, Vercel ohne
   Fehler). Cookie-Hinweis mit erfundener Mess-ID lokal belegt (46 von 46 Punkten); Prüfskript für die echte Mess-ID
   unter `_werkstatt/ausbau/werkzeuge/livegang/einwilligung.cjs`. Go-Live-Liste mit allen optionalen Variablen.

@@ -393,7 +393,7 @@ export function FlowShell<T extends object>({
       {/* Fortschritt: klebendes Band über die ganze Breite der Shell, auf allen Breiten gleich
           (eine Zeile „Schritt n von m · Name“, der Ablauftitel steht schon in der h1). Mit Etappen zählt
           das Band nur die Etappen; die Teilschritte zeigt die Liste daneben (E5-OPUS-05, ein Zähler). */}
-      <div className="sticky top-header z-sticky -mx-5 border-b border-border bg-background px-5 py-3 sm:-mx-6 sm:px-6">
+      <div className="sticky top-header z-sticky -mx-rand border-b border-border bg-background px-rand py-3">
         <div className="flex items-baseline justify-between gap-3">
           {/* Lesbar groß (FA-QA-02: Hilfetexte nicht unter 14 px). Vorleseprogramme hören den Wechsel mit der
               Überschrift des neuen Schritts, die auf diese Zeile verweist: eine Ansage mit Titel und Schrittzahl
@@ -467,7 +467,7 @@ export function FlowShell<T extends object>({
           {/* Schritt: Überschrift, Hinweis und Inhalt wechseln gemeinsam (B-11). Mobil schneidet die
               Hülle das Einschieben um 8 px ab, damit randlose Leisten nicht seitlich scrollen
               (`clip` ist kein Scrollcontainer, `sticky` darin bleibt intakt). */}
-          <div className="-mx-5 overflow-x-clip px-5 sm:-mx-6 sm:px-6 md:mx-0 md:overflow-x-visible md:px-0">
+          <div className="-mx-rand overflow-x-clip px-rand md:mx-0 md:overflow-x-visible md:px-0">
             <div
               key={flow.step?.id}
               className={cn(

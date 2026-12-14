@@ -182,7 +182,7 @@ describe('Shop „Direkt bestellen“ (A-110)', () => {
 
   it('die Kachelreihe hat 2 Spalten mobil und 4 ab 1024 px', async () => {
     const html = renderToStaticMarkup(await Seite());
-    expect(abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"')).toContain('grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-6');
+    expect(abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"')).toContain('grid grid-cols-2 gap-kachel lg:grid-cols-4 lg:gap-6');
   });
 
   it('BKS PZ 88 und ABUS Magtec (A-121) zeigen den Ab-Preis mit Pflichtzusatz, ohne Satz zur Abstimmung', async () => {

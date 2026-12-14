@@ -1666,7 +1666,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
                     <GlyphPfeilRechts size={15} />
                   </Link>
                 </div>
-                <div className="-mx-5 bg-surface-muted py-4 sm:mx-0 sm:rounded-karte sm:p-5 lg:col-span-5">
+                <div className="-mx-rand bg-surface-muted py-4 sm:mx-0 sm:rounded-karte sm:p-5 lg:col-span-5">
                   {/* Unter 640 px die schmale Fassung bis an den Kartenrand, ohne Innenabstand links und rechts: Bei 360 px Fensterbreite sind das 318 px und 14,1 px Schrift; mit 8 px Innenabstand waren es 302 px und 13,4 px (im Browser gemessen). Darüber die breite Fassung (FA-26-01, Rechnung in schliessplan.test.tsx) */}
                   <div className="sm:hidden">
                     <SchliessplanGrafik

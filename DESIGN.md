@@ -31,7 +31,9 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Überschriften.
 
 ## Raster, Abstände, Radien
-- Shell 1280 px (Shop 1440 px), Rand 24 px; Abschnitte `--space-section` 48→80 px oben, 24→56 px unten.
+- Shell 1280 px (Shop 1440 px), Rand 28 px (`--rand-seite`, Tailwind `px-rand`; Randläufer wie Wischleisten mit
+  `-mx-rand px-rand`); Abschnitte `--space-section` 72→80 px oben, 48→56 px unten; Kacheln am Telefon `gap-kachel`
+  (18 px), ab lg meist `gap-6`. Mobil mehr Luft (A-171).
 - Abstandsstufen 4/8/16/24/32/48; Kopf zu Inhalt 32 px; Textbreite höchstens 68ch.
 - Radien: Karte 16 · Bild 12 · Knopf 10 · Feld 8. Keine Pillenknöpfe; `rounded-full` nur für Zahlkreise, Symbolkreise
   und Fortschritt.
