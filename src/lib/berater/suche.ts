@@ -27,7 +27,10 @@ const FUELLWOERTER = new Set(
     'dauert dauern funktioniert funktionieren laeuft ' +
     // Fragegerüst im Gespräch (A-167): „Wofür brauche ich …“, „Was kann ich tun?“, „Was soll ich machen?“ zogen
     // Karten mit „Wofür ist …“ oder „Diese Angaben brauchen Sie“ vor die Karte zum Gegenstand der Frage.
-    'wofuer wozu wieso weshalb womit woran worauf wodurch brauche brauchst braucht brauchen tun mache machen soll sollte'
+    'wofuer wozu wieso weshalb womit woran worauf wodurch brauche brauchst braucht brauchen tun mache machen soll sollte ' +
+    // „Was ist der Unterschied zwischen … und …?“ (A-179): zog Karten mit „Wo ist der Unterschied?“ im Titel vor
+    // die Karten zu den beiden Gegenständen der Frage.
+    'unterschied unterschiede unterscheidet unterscheiden zwischen'
   ).split(' '),
 );
 

@@ -1,19 +1,20 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 
 import { Field } from '@/components/forms/field';
 import { TextArea } from '@/components/forms/controls';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { istInterneAdresse, kartenAusJson, WISSEN_ADRESSE, type Karte } from '@/lib/berater/karten';
+import { kartenAusJson, WISSEN_ADRESSE, type Karte } from '@/lib/berater/karten';
 import { modellPruefen, modellVollstaendig, WEBLLM_CACHES } from '@/lib/berater/integritaet';
-import { MODELLE, modellFuerGeraet, webLlmEintrag, type ModellGroesse } from '@/lib/berater/modelle';
+import { MODELL, modellFuerGeraet, webLlmEintrag } from '@/lib/berater/modelle';
 import { aufbereiten } from '@/lib/berater/antwort';
 import { FRAGE_MAX, frageSaeubern, nachrichtenBauen } from '@/lib/berater/prompt';
+import { smalltalk } from '@/lib/berater/smalltalk';
 import { indexBauen, suchanfrage, suchen, type Suchindex } from '@/lib/berater/suche';
 import { scrollVerhalten } from '@/lib/bewegung';
+import { Antworten, type Wechsel } from './antworten';
 import { useEinbettung } from './einbettung';
 
 /* ==========================================================================
@@ -27,25 +28,20 @@ import { useEinbettung } from './einbettung';
    Sichtbar wird nur, was Humanizer und Quellenprüfung durchlaufen hat (`antwort.ts`), Satz für Satz schon
    während des Schreibens. Fragen und Antworten gehen an keinen Server, auch nicht an uns, und werden nicht
    gespeichert: Mit dem Schließen der Seite ist das Gespräch weg.
+   A-179: ein kleines Modell (LFM2.5, `modelle.ts`), das frei und mit eigenem Ton antwortet, ohne Quellen zu nennen.
+   Begrüßung, Dank, Befinden, Abschied und die Frage nach Mensch oder Maschine beantwortet der Berater immer selbst
+   (`smalltalk.ts`). Liegt das Modell schon auf dem Gerät, startet die erste Frage die KI ohne weiteren Klick.
    ========================================================================== */
 
 type Phase = 'aus' | 'kein-webgpu' | 'einwilligung' | 'laedt' | 'prueft' | 'bereit' | 'fehler';
 
-interface Wechsel {
+
+/** Frage, die auf den Start der KI wartet (Modell liegt schon auf dem Gerät, A-179). */
+interface Wartend {
   id: number;
-  frage: string;
-  karten: Karte[];
-  ki?: {
-    status: 'laeuft' | 'fertig' | 'leer' | 'fehler';
-    /** Geprüfter Text; während des Schreibens die fertigen Sätze. */
-    text: string;
-    quellen: Karte[];
-    entfernt: number;
-    /** Auf „Antwort abbrechen“ beendet; der Text bis dahin ist geprüft wie jede Antwort. */
-    abgebrochen?: boolean;
-  };
-  /** Gestellt, während die KI noch eine frühere Frage beantwortete: nur Karten, keine zweite KI-Antwort. */
-  ohneKi?: boolean;
+  text: string;
+  quellen: Karte[];
+  frueher: Wechsel[];
 }
 
 interface Motor {
@@ -56,9 +52,8 @@ interface Motor {
         stream: true;
         temperature: number;
         top_p: number;
-        presence_penalty: number;
+        repetition_penalty: number;
         max_tokens: number;
-        extra_body?: { enable_thinking?: boolean };
       }): Promise<AsyncIterable<{ choices: Array<{ delta?: { content?: string | null } }> }>>;
     };
   };
@@ -99,11 +94,6 @@ function frageAusAdresse(): string {
   }
 }
 
-/** Antwort in Absätzen, wie Humanizer und Prüfung sie liefern (Leerzeile zwischen Absätzen). */
-function Absaetze({ text }: { text: string }) {
-  return text.split('\n\n').map((absatz, i) => <p key={i}>{absatz}</p>);
-}
-
 function mbText(mb: number): string {
   return mb >= 1000 ? `${(mb / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} GB` : `${mb} MB`;
 }
@@ -117,7 +107,6 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
   const [frage, setFrage] = useState('');
   const [verlauf, setVerlauf] = useState<Wechsel[]>([]);
   const [phase, setPhase] = useState<Phase>('aus');
-  const [groesse, setGroesse] = useState<ModellGroesse>('standard');
   const [kannF16, setKannF16] = useState(true);
   const [aufGeraet, setAufGeraet] = useState(false);
   const [fortschritt, setFortschritt] = useState<{ anteil: number; text: string }>({ anteil: 0, text: '' });
@@ -128,6 +117,7 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
   const abbrechen = useRef(false);
   const vorgabeGestellt = useRef(false);
   const naechsteId = useRef(1);
+  const wartend = useRef<Wartend | null>(null);
   const ende = useRef<HTMLDivElement>(null);
   // Fokus zurück ins Eingabefeld, wenn der bediente Knopf verschwindet (WCAG 2.4.3).
   const eingabe = useRef<HTMLTextAreaElement>(null);
@@ -135,8 +125,7 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
   const kiFeld = useRef<HTMLHeadingElement>(null);
   useEinbettung(wurzel, eingebettet);
 
-  const modellId = modellFuerGeraet(groesse, kannF16);
-  const modell = MODELLE[groesse];
+  const modellId = modellFuerGeraet(kannF16);
 
   useEffect(() => {
     let aktiv = true;
@@ -193,26 +182,25 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
       laufend.current = true;
       abbrechen.current = false;
       const setzeKi = (ki: Wechsel['ki']) => setVerlauf((v) => v.map((w) => (w.id === id ? { ...w, ki } : w)));
-      setzeKi({ status: 'laeuft', text: '', quellen, entfernt: 0 });
+      setzeKi({ status: 'laeuft', text: '', quellen });
       try {
         const bisher = frueher
           .filter((w) => w.ki?.status === 'fertig')
           .map((w) => ({ frage: w.frage, antwort: w.ki?.text ?? '' }));
         const nachrichten = nachrichtenBauen(kern, quellen, bisher, text);
-        // Freier im Ausdruck als zuvor (A-167); ohne Denkblock, damit die Antwort sofort beginnt (Qwen 3.5).
+        // Werte wie auf dem Prüfstand A-179 für LFM2.5: warm, aber nah am Wissen; leichte Strafe gegen Wiederholung.
         const strom = await m.chat.completions.create({
           messages: nachrichten,
           stream: true,
-          temperature: 0.5,
-          top_p: 0.8,
-          // Gegen Schleifen kleiner Modelle (Empfehlung für Qwen 3.5 ohne Denkblock: Präsenzstrafe).
-          presence_penalty: 1,
-          max_tokens: 480,
-          extra_body: { enable_thinking: false },
+          temperature: 0.4,
+          top_p: 0.9,
+          repetition_penalty: 1.05,
+          max_tokens: 400,
         });
         // Je Karte ein Beleg: Zahlen eines Satzes müssen in derselben Karte stehen.
         const belege = [...kern.map((k) => k.text), ...quellen.map((k) => `${k.titel}\n${k.text}`)];
-        const optionen = { wortlaut, quellen: quellen.length };
+        // Keine Quellennummern im Text (A-179): Der Humanizer entfernt jede Nummer, die Prüfung bleibt je Satz.
+        const optionen = { wortlaut, quellen: 0 };
         let roh = '';
         let gezeigt = '';
         for await (const teil of strom) {
@@ -221,7 +209,7 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
           const zwischen = aufbereiten(roh, belege, { ...optionen, fertig: false }).text;
           if (zwischen !== gezeigt) {
             gezeigt = zwischen;
-            setzeKi({ status: 'laeuft', text: zwischen, quellen, entfernt: 0 });
+            setzeKi({ status: 'laeuft', text: zwischen, quellen });
           }
         }
         const geprueft = aufbereiten(roh, belege, { ...optionen, fertig: true });
@@ -229,11 +217,10 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
           status: geprueft.text ? 'fertig' : 'leer',
           text: geprueft.text,
           quellen,
-          entfernt: geprueft.entfernt.length,
           abgebrochen: abbrechen.current,
         });
       } catch {
-        setzeKi({ status: 'fehler', text: '', quellen, entfernt: 0, abgebrochen: abbrechen.current });
+        setzeKi({ status: 'fehler', text: '', quellen, abgebrochen: abbrechen.current });
       } finally {
         laufend.current = false;
       }
@@ -244,17 +231,64 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
   /** Frage stellen: Karten sofort, KI-Antwort dazu, wenn das Modell bereit ist. */
   function stellen(text: string, suchindex: Suchindex) {
     if (!text) return;
+    const scrollen = () => requestAnimationFrame(() => ende.current?.scrollIntoView({ behavior: scrollVerhalten(), block: 'nearest' }));
+    const kurz = smalltalk(text, phase === 'bereit');
+    if (kurz) {
+      setVerlauf((v) => [...v, { id: naechsteId.current++, frage: text, karten: [], antwort: kurz.antwort }]);
+      setFrage('');
+      scrollen();
+      return;
+    }
     // Kurze Nachfragen („Und was kostet das?“) suchen mit der vorigen Frage (A-167).
     const treffer = suchen(suchindex, suchanfrage(text, verlauf.at(-1)?.frage), 3).map((t) => t.karte);
     const id = naechsteId.current++;
     const frueher = verlauf;
     // Läuft noch eine KI-Antwort, bekommt die neue Frage ihre Karten trotzdem sofort, nur keine zweite KI-Antwort.
     const ohneKi = phase === 'bereit' && laufend.current;
-    setVerlauf((v) => [...v, { id, frage: text, karten: treffer, ohneKi }]);
+    // Modell schon auf dem Gerät, KI noch aus: Die Frage startet sie und wartet auf ihre Antwort (A-179).
+    const starten = phase === 'aus' && aufGeraet && !wartend.current;
+    setVerlauf((v) => [
+      ...v,
+      { id, frage: text, karten: treffer, ohneKi, ...(starten ? { ki: { status: 'laeuft' as const, text: '', quellen: treffer } } : {}) },
+    ]);
     setFrage('');
     if (phase === 'bereit' && !ohneKi) void kiAntworten(id, text, treffer, frueher);
+    if (starten) {
+      wartend.current = { id, text, quellen: treffer, frueher };
+      void direktStarten();
+    }
     // Sanft nur bei „Bewegung an“; bei ruhiger Darstellung springt die Seite (A-165, bewegung.ts).
-    requestAnimationFrame(() => ende.current?.scrollIntoView({ behavior: scrollVerhalten(), block: 'nearest' }));
+    scrollen();
+  }
+
+  /** Die wartende Frage bekommt ihre KI-Antwort, sobald das Modell bereit ist; sonst fällt der Platzhalter weg. */
+  useEffect(() => {
+    const w = wartend.current;
+    if (!w || phase === 'aus' || phase === 'laedt' || phase === 'prueft') return;
+    wartend.current = null;
+    if (phase === 'bereit') void kiAntworten(w.id, w.text, w.quellen, w.frueher);
+    else setVerlauf((v) => v.map((x) => (x.id === w.id ? { ...x, ki: undefined } : x)));
+  }, [phase, kiAntworten]);
+
+  /**
+   * Startet die KI ohne Einwilligungsdialog, aber nur, wenn genau das Modell für dieses Gerät vollständig im
+   * Browser liegt (A-179): Dann lädt nichts aus dem Netz, und die Einwilligung von damals gilt weiter.
+   */
+  async function direktStarten() {
+    const nav = navigator as Navigator & GpuNavigator;
+    try {
+      const adapter = nav.gpu ? await nav.gpu.requestAdapter({ powerPreference: 'high-performance' }) : null;
+      const id = adapter ? modellFuerGeraet(adapter.features.has('shader-f16')) : null;
+      if (adapter && id && (await modellVollstaendig(id))) {
+        setKannF16(adapter.features.has('shader-f16'));
+        await laden(id);
+        return;
+      }
+    } catch {
+      // Dann bleibt es bei den Angaben aus dem Wissen.
+    }
+    setPhase(nav.gpu ? 'fehler' : 'kein-webgpu');
+    setFehler('Die KI konnte nicht gestartet werden. Die Angaben aus unserem Wissen gelten weiter.');
   }
 
   function absenden(e?: FormEvent, vorgabe?: string) {
@@ -266,6 +300,7 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
   /** Laufende KI-Antwort beenden; was bis dahin entstanden ist, geht durch die Quellenprüfung. */
   function antwortAbbrechen() {
     abbrechen.current = true;
+    wartend.current = null;
     try {
       motor.current?.interruptGenerate();
     } catch {
@@ -311,7 +346,7 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
     }
   }
 
-  async function laden() {
+  async function laden(id = modellId) {
     setPhase('laedt');
     setFehler('');
     setFortschritt({ anteil: 0, text: '' });
@@ -319,13 +354,13 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
       const webllm = await import('@mlc-ai/web-llm');
       const w = new Worker(new URL('./berater.worker.ts', import.meta.url), { type: 'module', name: 'sm24-berater' });
       worker.current = w;
-      const appConfig = { model_list: [webLlmEintrag(modellId)], cacheBackend: 'cache' as const };
-      const m = (await webllm.CreateWebWorkerMLCEngine(w, modellId, {
+      const appConfig = { model_list: [webLlmEintrag(id)], cacheBackend: 'cache' as const };
+      const m = (await webllm.CreateWebWorkerMLCEngine(w, id, {
         appConfig,
         initProgressCallback: (r: { progress: number; text: string }) => setFortschritt({ anteil: r.progress, text: r.text }),
       })) as unknown as Motor;
       setPhase('prueft');
-      await modellPruefen(modellId, {
+      await modellPruefen(id, {
         fortschritt: (fertig, gesamt) => setFortschritt({ anteil: gesamt ? fertig / gesamt : 1, text: `Datei ${fertig} von ${gesamt} geprüft` }),
       });
       motor.current = m;
@@ -357,13 +392,14 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
     motor.current = null;
     try {
       const webllm = await import('@mlc-ai/web-llm');
-      for (const id of [MODELLE.standard.f16, MODELLE.standard.f32, MODELLE.leicht.f16, MODELLE.leicht.f32]) {
+      for (const id of [MODELL.f16, MODELL.f32]) {
         await webllm.deleteModelAllInfoInCache(id, { model_list: [webLlmEintrag(id)], cacheBackend: 'cache' });
       }
     } catch {
-      // Notfalls die Caches von WebLLM ganz leeren.
-      for (const name of WEBLLM_CACHES) await caches.delete(name).catch(() => false);
+      // Die Caches werden gleich ohnehin geleert.
     }
+    // Immer auch die Caches von WebLLM ganz leeren: So gehen auch Dateien früherer Modelle (Qwen 3.5, A-167) mit.
+    for (const name of WEBLLM_CACHES) await caches.delete(name).catch(() => false);
     setAufGeraet(false);
     setPhase('aus');
   }
@@ -477,25 +513,16 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
 
           {phase === 'einwilligung' && (
             <div className="mt-4 grid gap-3">
-              <fieldset className="grid gap-2">
-                <legend className="text-small font-semibold text-foreground">Modellgröße</legend>
-                {(Object.keys(MODELLE) as ModellGroesse[]).map((g) => (
-                  <label key={g} className="flex min-h-touch items-start gap-3 text-small text-foreground">
-                    <input type="radio" name="modell" value={g} checked={groesse === g} onChange={() => setGroesse(g)} className="mt-1" />
-                    <span>
-                      <span className="font-semibold">{g === 'standard' ? 'Standard' : 'Leicht'}</span>: {MODELLE[g].bezeichnung}, Download etwa{' '}
-                      {mbText(MODELLE[g].downloadMB)}, Grafikspeicher etwa {mbText(MODELLE[g].grafikspeicherMB)}
-                      {g === 'standard' ? ', bessere Antworten' : ', für schwächere Geräte'}
-                    </span>
-                  </label>
-                ))}
-              </fieldset>
+              <p className="text-small text-foreground">
+                <span className="font-semibold">Modell:</span> {MODELL.bezeichnung}, Download etwa {mbText(MODELL.downloadMB)}, Grafikspeicher etwa{' '}
+                {mbText(MODELL.grafikspeicherMB)}
+              </p>
               {!aufGeraet && (
                 <div className="rounded-karte border border-border bg-muted p-4 text-small leading-relaxed text-foreground">
                   <p className="font-semibold">Bevor das Modell geladen wird</p>
                   <ul className="mt-2 list-disc space-y-1 pl-5">
                     <li>
-                      Das Modell ({mbText(modell.downloadMB)}) wird einmalig geladen: von Hugging Face (huggingface.co) und die
+                      Das Modell ({mbText(MODELL.downloadMB)}) wird einmalig geladen: von Hugging Face (huggingface.co) und die
                       Rechenbibliothek von GitHub (raw.githubusercontent.com). Wie bei jedem Abruf sehen diese Anbieter Ihre IP-Adresse
                       und Browserangaben. Beide Anbieter sitzen in den USA.
                     </li>
@@ -544,114 +571,14 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
 
       <div className={eingebettet ? 'min-w-0' : 'min-w-0 lg:col-span-8 lg:row-start-2'}>
         {verlauf.length > 0 && <h2 className="sr-only">Antworten</h2>}
-        <ol className="grid gap-8" aria-live="polite">
-          {verlauf.map((w) => (
-            <li key={w.id} className="grid gap-4">
-              <p className="justify-self-end rounded-karte bg-muted px-4 py-3 text-body text-foreground">
-                <span className="sr-only">Ihre Frage: </span>
-                {w.frage}
-              </p>
-
-              {w.ohneKi && (
-                <p className="text-small text-foreground-muted">
-                  Die KI beantwortet gerade noch die vorige Frage. Zu dieser Frage sehen Sie deshalb nur die Angaben aus unserem Wissen.
-                </p>
-              )}
-
-              {w.ki && (
-                <section aria-label="KI-Antwort" className="rounded-karte border border-border bg-surface p-4 sm:p-6">
-                  <h3 className="text-small font-semibold uppercase tracking-wide text-foreground-muted">KI-Antwort, auf Ihrem Gerät berechnet</h3>
-                  {w.ki.status === 'laeuft' && (
-                    <div className="mt-2 grid justify-items-start gap-3">
-                      {/* Wächst Satz für Satz; Screenreader hören die fertige Antwort einmal, nicht jeden Zwischenstand. */}
-                      {w.ki.text && (
-                        <div aria-hidden="true" className="grid gap-3 text-body leading-relaxed text-foreground">
-                          <Absaetze text={w.ki.text} />
-                        </div>
-                      )}
-                      <p className="text-small text-foreground-muted" role="status">
-                        {w.ki.text
-                          ? 'Die Antwort wird weiter geschrieben …'
-                          : 'Die Antwort entsteht. Jeder Satz wird vor der Anzeige mit unseren Angaben abgeglichen …'}
-                      </p>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => {
-                          antwortAbbrechen();
-                          eingabe.current?.focus();
-                        }}
-                      >
-                        Antwort abbrechen
-                      </Button>
-                    </div>
-                  )}
-                  {w.ki.status === 'fertig' && (
-                    <div className="mt-2 grid gap-3 text-body leading-relaxed text-foreground">
-                      <Absaetze text={w.ki.text} />
-                    </div>
-                  )}
-                  {w.ki.status === 'leer' && !w.ki.abgebrochen && (
-                    <p className="mt-2 text-body text-foreground">
-                      Die KI-Antwort enthielt Angaben, die nicht durch unsere Seiten gedeckt sind, und wird deshalb nicht angezeigt. Bitte
-                      nutzen Sie die Angaben unten oder fragen Sie uns direkt.
-                    </p>
-                  )}
-                  {w.ki.status === 'fehler' && !w.ki.abgebrochen && (
-                    <p className="mt-2 text-body text-foreground">Die KI-Antwort ist fehlgeschlagen. Die Angaben unten gelten weiter.</p>
-                  )}
-                  {w.ki.abgebrochen && w.ki.status !== 'laeuft' && (
-                    <p className="mt-3 text-small text-foreground-muted">
-                      {w.ki.text
-                        ? 'Sie haben die Antwort abgebrochen. Angezeigt ist der geprüfte Teil bis dahin.'
-                        : 'Sie haben die Antwort abgebrochen. Die Angaben unten gelten weiter.'}
-                    </p>
-                  )}
-                  {w.ki.status === 'fertig' && w.ki.entfernt > 0 && (
-                    <p className="mt-3 text-small text-foreground-muted">
-                      {w.ki.entfernt === 1 ? 'Ein Satz wurde' : `${w.ki.entfernt} Sätze wurden`} entfernt, weil {w.ki.entfernt === 1 ? 'er' : 'sie'} nicht durch
-                      unsere Angaben gedeckt {w.ki.entfernt === 1 ? 'war' : 'waren'}.
-                    </p>
-                  )}
-                  {w.ki.status === 'fertig' && (
-                    <p className="mt-3 text-small text-foreground-muted">
-                      KI-Antworten können Fehler enthalten. Verbindlich sind die Angaben auf den Produktseiten und unsere Antwort auf Ihre Anfrage.
-                    </p>
-                  )}
-                </section>
-              )}
-
-              <section aria-label="Aus unserem Wissen" className="grid gap-3">
-                <h3 className="text-small font-semibold uppercase tracking-wide text-foreground-muted">
-                  {w.karten.length ? 'Aus unserem Wissen' : 'Dazu haben wir keine passende Angabe'}
-                </h3>
-                {w.karten.length === 0 && (
-                  <p className="text-body text-foreground">
-                    Fragen Sie uns gern direkt über die{' '}
-                    <Link href="/service-und-termin/kontakt" className="font-semibold text-accent hover:underline">
-                      Kontaktseite
-                    </Link>
-                    .
-                  </p>
-                )}
-                {w.karten.map((k, i) => (
-                  <article key={k.id} className="rounded-karte border border-border bg-surface p-4">
-                    <h4 className="text-body font-semibold text-foreground">
-                      {w.ki ? `[${i + 1}] ` : ''}
-                      {k.titel}
-                    </h4>
-                    <p className="mt-1 whitespace-pre-line text-small leading-relaxed text-foreground-muted">{k.text}</p>
-                    {istInterneAdresse(k.link) && (
-                      <Link href={k.link} prefetch={false} className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
-                        Zur Seite
-                      </Link>
-                    )}
-                  </article>
-                ))}
-              </section>
-            </li>
-          ))}
-        </ol>
+        <Antworten
+          verlauf={verlauf}
+          startet={phase === 'laedt' || phase === 'prueft'}
+          onAbbrechen={() => {
+            antwortAbbrechen();
+            eingabe.current?.focus();
+          }}
+        />
         <div ref={ende} />
       </div>
     </div>

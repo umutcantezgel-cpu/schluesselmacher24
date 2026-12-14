@@ -39,6 +39,29 @@ describe('Humanizer der KI-Antwort (A-167)', () => {
     expect(menschlich('Ein Profilzylinder ist genormt.\n\n[3].\n\nMehr dazu gern.', 3)).toBe('Ein Profilzylinder ist genormt [3].\n\nMehr dazu gern.');
   });
 
+  it('streicht Sätze über das Wissen selbst und verweisende Einleitungen (A-179)', () => {
+    const roh = 'Im WISSEN steht dazu nichts. Laut unseren Angaben, misst man ab der Mitte. Die Quelle nennt das so. (Hinweis: Das ist eine Schätzung.)';
+    expect(menschlich(roh, 0)).toBe('Misst man ab der Mitte.');
+    expect(menschlich('Wie auf unserer Seite beschrieben wird der Code geprüft.', 0)).toBe('Wie auf unserer Seite beschrieben wird der Code geprüft.');
+    expect(menschlich('Gemäß den Informationen prüfen wir die Berechtigung.', 0)).toBe('Prüfen wir die Berechtigung.');
+    // Normale Wörter bleiben: „Kern“ und „Stromquelle“ sind keine Verweise.
+    expect(menschlich('Der Kern des Zylinders dreht sich. Die Stromquelle ist die Batterie.', 0)).toBe(
+      'Der Kern des Zylinders dreht sich. Die Stromquelle ist die Batterie.',
+    );
+  });
+
+  it('streicht leere Einleitungen, behält aber den Inhalt des Satzes (A-179)', () => {
+    expect(menschlich('Sie haben recht, das ist ein wichtiger Punkt, bei Schlüsseln nach Code zählt der Code.', 0)).toBe(
+      'Bei Schlüsseln nach Code zählt der Code.',
+    );
+    expect(menschlich('Das ist eine gute Frage, denn der Unterschied liegt im Verfahren.', 0)).toBe('Der Unterschied liegt im Verfahren.');
+    expect(menschlich('Sie haben völlig recht! Gemessen wird ab der Schraubenmitte.', 0)).toBe('Gemessen wird ab der Schraubenmitte.');
+    expect(menschlich('Sie haben eine interessante Frage, und der Schlüssel arbeitet per Funk.', 0)).toBe('Der Schlüssel arbeitet per Funk.');
+    expect(menschlich('Sie haben genau richtig gefragt, der Zylinder ist vorrätig.', 0)).toBe('Der Zylinder ist vorrätig.');
+    // „Das ist eine gute Wahl“ ist keine leere Einleitung.
+    expect(menschlich('Das ist eine gute Wahl für die Haustür.', 0)).toBe('Das ist eine gute Wahl für die Haustür.');
+  });
+
   it('wartet beim Schreiben auf das Satzende', () => {
     expect(bisSatzende('Ein Satz. Ein zweiter, noch nicht fer')).toBe('Ein Satz.');
     expect(bisSatzende('Noch nichts fertig')).toBe('');

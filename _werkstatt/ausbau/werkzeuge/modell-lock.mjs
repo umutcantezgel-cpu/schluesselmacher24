@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * Prüfsummen für den KI-Berater (A-167): lädt jede Datei, die WebLLM für ein Modell abruft, einmal vom Anbieter
- * und schreibt sha256 und Größe. Dateien wie in WebLLM 0.2.86: mlc-chat-config.json, tokenizer.json,
+ * und schreibt sha256 und Größe. Dateien wie in WebLLM 0.2.89: mlc-chat-config.json, tokenizer.json,
  * tensor-cache.json, alle Gewichtsteile aus tensor-cache.json und die Programmbibliothek (WebAssembly).
  *
  *   node _werkstatt/ausbau/werkzeuge/modell-lock.mjs <ausgabe.json> <Modellkennung> [weitere …]
@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 
 const HF = 'https://huggingface.co/mlc-ai/';
-const LIB = 'https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_86/base/';
+const LIB = 'https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/';
 const pause = () => new Promise((r) => setTimeout(r, 1100));
 
 function laden(url) {

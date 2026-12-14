@@ -18,6 +18,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 
 ## Für dich
+- **Lizenz des KI-Modells (A-179):** Der Berater nutzt jetzt LFM2.5 Instruct von Liquid AI. Die Lizenz (LFM Open
+  License v1.0) erlaubt gewerbliche Nutzung nur Unternehmen mit weniger als 10 Mio. US-Dollar Jahresumsatz. Frage:
+  Liegt SCHLÜSSELMACHER24 darunter? Standardannahme: ja; sonst zurück auf das frühere Modell (Apache-2.0).
+  Hinweis: Fachantworten des kleinen Modells bleiben oft allgemein, Preise nennt es selten; die Links „Mehr dazu“
+  unter jeder KI-Antwort führen zur Seite mit den genauen Angaben.
 - **WhatsApp und Stripe (A-166, MA-92, MA-93):** Der WhatsApp-Knopf nutzt die Nummer der Schlüssel Schmiede
   (+49 176 16310315). Frage: Gilt sie auch hier? Für die Datenschutzerklärung liegt ein Entwurf in MA-92 bereit.
   Stripe nimmt noch keine Zahlungen an, weil Pflichtangaben fehlen (MA-93); die fehlen nur im Dashboard, nicht im Code.
@@ -65,6 +70,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-14 · A-179: KI-Berater mit dem kleinsten modernen Modell (LFM2.5, 1,2 Mrd. Parameter, etwa 670 MB statt
+  bisher bis zu 1,3 GB) und mehr Persönlichkeit: antwortet immer, siezt, grüßt, bedankt und verabschiedet sich ohne
+  Modell, sagt bei fremden Türen fest Nein und erzählt Fachwissen in eigenen Worten ohne Verweise.
 - 2026-12-14 · A-176: Startseite am Telefon neu: die blaue Fläche füllt den ersten Bildschirm, Knöpfe unten in
   Daumenhöhe, beim ersten Aufruf hebt sich ein Vorhang mit der Wortmarke, Seitenwechsel blenden weich über.
 - 2026-12-14 · A-178: Roadmap mit MCP nur lesend durchgegangen. Livegang-Vorprüfung grün; neu für den Inhaber: Vercel-Tarif

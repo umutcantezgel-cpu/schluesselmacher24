@@ -18,6 +18,22 @@ const FLOSKEL =
 const SATZENDE = /[.!?:]["“”»)]*$/;
 /** „[2] betont, dass …“: Das Modell redet über seine Quelle statt zu antworten (A-167). */
 const QUELLE_ALS_SUBJEKT = /^(?:\[\d+\]\s*)+\p{Ll}/u;
+/** Sätze über das Wissen selbst statt über die Sache („im WISSEN steht …“, „(Hinweis: …)“) fallen weg (A-179). */
+const UEBER_DAS_WISSEN = /\bWISSEN\b|\bKERN\b|\bQuellen?\b|^\(?Hinweis:/u;
+/** Einleitungen, die auf Angaben verweisen, entfallen; der Rest des Satzes bleibt (A-179). */
+const VERWEIS_EINLEITUNG = /^(?:laut|gemäß|nach|wie in)\s+(?:unseren|den|meinen|unserer)\s+(?:angaben|informationen|unterlagen|seite|website)(?:\s+beschrieben)?\s*,?\s+/iu;
+
+/** Leere Einleitung kleiner Modelle („Sie haben recht, das ist eine gute Frage, …“); der Rest des Satzes bleibt (A-179). */
+const LOB_EINLEITUNG = [
+  /^sie haben (?:(?:völlig |genau |absolut |natürlich )?recht|(?:genau )?richtig gefragt|eine (?:sehr )?(?:gut|interessant|wichtig|berechtigt)e frage(?: gestellt)?)\s*[,!.]\s*(?:(?:und|denn)\s+)?/iu,
+  /^(?:das|es) ist (?:ja )?eine? (?:sehr )?(?:gut|wichtig|interessant|berechtigt|toll|spannend)er? (?:frage|punkt)\s*[,!.]\s*(?:(?:und|denn)\s+)?/iu,
+];
+
+/** Satz ohne verweisende oder leere Einleitung, mit großem Anfang; bleibt nichts übrig, ist er leer. */
+function ohneVerweis(satz: string): string {
+  const rest = [VERWEIS_EINLEITUNG, ...LOB_EINLEITUNG].reduce((s, muster) => s.replace(muster, ''), satz);
+  return rest === satz ? satz : rest.charAt(0).toLocaleUpperCase('de-DE') + rest.slice(1);
+}
 
 function inlineMarkdown(zeile: string): string {
   return zeile
@@ -124,7 +140,9 @@ export function menschlich(roh: string, quellen: number): string {
     .map((zeilen) => {
       const glatt = striche(verweise(absatzGlaetten(zeilen), quellen));
       return saetze(glatt)
-        .filter((s) => !QUELLE_ALS_SUBJEKT.test(s) && !FLOSKEL.test(s.replace(/\s*\[\d+\]/g, '').trim()))
+        .filter((s) => !QUELLE_ALS_SUBJEKT.test(s) && !UEBER_DAS_WISSEN.test(s) && !FLOSKEL.test(s.replace(/\s*\[\d+\]/g, '').trim()))
+        .map(ohneVerweis)
+        .filter(Boolean)
         .join(' ');
     })
     .filter(Boolean)

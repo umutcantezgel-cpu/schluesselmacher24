@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 
 import { IntegritaetsFehler, modellPruefen, modellVollstaendig, sha256Hex, type CacheSpeicher } from './integritaet';
-import { MODELLE, modellBasis, modellDateien } from './modelle';
+import { MODELL, modellBasis, modellDateien } from './modelle';
 
 /*
  * Prüfung der Modelldateien mit nachgestellter Cache Storage. Statt echter Gewichte (Hunderte MB) liefert der
@@ -11,7 +11,7 @@ import { MODELLE, modellBasis, modellDateien } from './modelle';
  * aus dem Lock nennt, solange der Inhalt nicht manipuliert ist.
  */
 
-const ID = MODELLE.leicht.f16;
+const ID = MODELL.f16;
 const MANIPULIERT = 0xee;
 
 function fakeCaches(dateien: Map<string, Map<string, ArrayBuffer>>) {
@@ -122,7 +122,7 @@ describe('Prüfung der Modelldateien (A-125)', () => {
   it('verlangt alle Gewichte und lässt Dateien anderer Modelle in Ruhe', async () => {
     const dateien = vollstaendig();
     dateien.get('webllm/model')!.delete(`${modellBasis(ID)}params_shard_0.bin`);
-    dateien.get('webllm/model')!.set(`${modellBasis(MODELLE.standard.f16)}params_shard_0.bin`, new ArrayBuffer(3));
+    dateien.get('webllm/model')!.set(`${modellBasis(MODELL.f32)}params_shard_0.bin`, new ArrayBuffer(3));
     const { speicher, geloescht } = fakeCaches(dateien);
     await expect(modellPruefen(ID, { caches: speicher, hash: hashNachGroesse().hash })).rejects.toThrow(/fehlt/);
     expect(geloescht).toEqual([]);

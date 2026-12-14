@@ -1,19 +1,18 @@
 import lock from './modell-lock.json';
 
 /* ==========================================================================
-   Berater (A-125, A-167): Modelle für WebGPU (WebLLM 0.2.86) und ihre Prüfsummen.
+   Berater (A-125, A-167, A-179): das Modell für WebGPU (WebLLM 0.2.89) und seine Prüfsummen.
 
-   Zwei Größen aus Qwen 3.5 (A-167): „Standard“ (2 Mrd. Parameter, etwa 1,1 GB) antwortet freier und auf Deutsch
-   besser, „Leicht“ (0,8 Mrd., etwa 440 MB) passt auf schwächere Geräte. Jede Größe gibt es mit 16-Bit-Gewichten
-   (braucht die WebGPU-Fähigkeit „shader-f16“) und mit 32-Bit als Rückfall. Alle Dateien sind in
-   `modell-lock.json` mit sha256 und Größe festgeschrieben: Konfiguration, Tokenizer und Programmbibliothek
-   prüft WebLLM selbst (SRI), die Gewichte prüft `integritaet.ts` nach dem Laden, bevor das Modell antwortet.
+   Ein Modell (A-179): LFM2.5 Instruct von Liquid AI mit 1,2 Mrd. Parametern. Im Vergleich auf dem Prüfstand
+   (LFM2.5 350M, Qwen 3.5 0,8B, LFM2.5 1,2B, gleiche Grundanweisung und Fragen) schrieb es das natürlichste
+   Deutsch und braucht mit etwa 1 GB Grafikspeicher weniger als das bisherige Qwen 3.5 (2,25 GB), läuft also auf
+   mehr Geräten. Es gibt das Modell mit 16-Bit-Gewichten (braucht die WebGPU-Fähigkeit „shader-f16“) und mit
+   32-Bit als Rückfall. Alle Dateien sind in `modell-lock.json` mit sha256 und Größe festgeschrieben:
+   Konfiguration, Tokenizer und Programmbibliothek prüft WebLLM selbst (SRI), die Gewichte prüft `integritaet.ts`
+   nach dem Laden, bevor das Modell antwortet.
    ========================================================================== */
 
-export type ModellGroesse = 'standard' | 'leicht';
-
 export interface ModellEintrag {
-  groesse: ModellGroesse;
   bezeichnung: string;
   /** Modellkennungen von WebLLM je Genauigkeit. */
   f16: string;
@@ -24,7 +23,7 @@ export interface ModellEintrag {
 }
 
 const HF = 'https://huggingface.co/mlc-ai/';
-const LIB = 'https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_86/base/';
+const LIB = 'https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/';
 
 type LockDatei = { sha256: string; size: number };
 const DATEIEN = lock.files as Record<string, LockDatei>;
@@ -34,9 +33,9 @@ export function modellBasis(modellId: string): string {
   return `${HF}${modellId}/resolve/main/`;
 }
 
-/** Programmbibliothek (WebAssembly) eines Modells, wie WebLLM 0.2.86 sie für Qwen 3.5 nennt. */
+/** Programmbibliothek (WebAssembly) eines Modells, wie WebLLM 0.2.89 sie für LFM2.5 nennt. */
 export function modellBibliothek(modellId: string): string {
-  const m = /^(Qwen3\.5-(?:0\.8|2)B-q4f(?:16|32)_1)-MLC$/.exec(modellId);
+  const m = /^(LFM2\.5-1\.2B-Instruct-q4f(?:16|32)_1)-MLC$/.exec(modellId);
   if (!m) throw new Error(`Unbekanntes Modell ${modellId}`);
   return `${LIB}${m[1]}_cs1k-webgpu.wasm`;
 }
@@ -54,28 +53,17 @@ function mb(modellId: string): number {
   return Math.round(modellDateien(modellId).reduce((n, d) => n + d.size, 0) / 1_000_000);
 }
 
-export const MODELLE: Readonly<Record<ModellGroesse, ModellEintrag>> = Object.freeze({
-  standard: {
-    groesse: 'standard',
-    bezeichnung: 'Qwen 3.5 (2 Mrd. Parameter)',
-    f16: 'Qwen3.5-2B-q4f16_1-MLC',
-    f32: 'Qwen3.5-2B-q4f32_1-MLC',
-    downloadMB: mb('Qwen3.5-2B-q4f16_1-MLC'),
-    grafikspeicherMB: 2250,
-  },
-  leicht: {
-    groesse: 'leicht',
-    bezeichnung: 'Qwen 3.5 (0,8 Mrd. Parameter)',
-    f16: 'Qwen3.5-0.8B-q4f16_1-MLC',
-    f32: 'Qwen3.5-0.8B-q4f32_1-MLC',
-    downloadMB: mb('Qwen3.5-0.8B-q4f16_1-MLC'),
-    grafikspeicherMB: 1630,
-  },
+export const MODELL: Readonly<ModellEintrag> = Object.freeze({
+  bezeichnung: 'LFM2.5 Instruct (1,2 Mrd. Parameter)',
+  f16: 'LFM2.5-1.2B-Instruct-q4f16_1-MLC',
+  f32: 'LFM2.5-1.2B-Instruct-q4f32_1-MLC',
+  downloadMB: mb('LFM2.5-1.2B-Instruct-q4f16_1-MLC'),
+  grafikspeicherMB: 1001,
 });
 
 /** Modellkennung für ein Gerät: 16 Bit, wenn der Grafikadapter „shader-f16“ kann, sonst 32 Bit. */
-export function modellFuerGeraet(groesse: ModellGroesse, kannF16: boolean): string {
-  return kannF16 ? MODELLE[groesse].f16 : MODELLE[groesse].f32;
+export function modellFuerGeraet(kannF16: boolean): string {
+  return kannF16 ? MODELL.f16 : MODELL.f32;
 }
 
 /** sha256 in Hex → Subresource-Integrity-Wert „sha256-…“ (Base64), wie WebLLM ihn prüft. */
@@ -92,7 +80,7 @@ export interface WebLlmModellEintrag {
   model: string;
   model_id: string;
   model_lib: string;
-  /** `max_history_size` 1 wie in WebLLMs eigener Liste: Qwen 3.5 hat einen rekurrenten Zustand (A-167). */
+  /** `max_history_size` 1 wie in WebLLMs eigener Liste: LFM2.5 trägt einen Zustand über die Faltungsschichten (A-179). */
   overrides: { context_window_size: number; max_history_size: number };
   integrity: { config: string; model_lib: string; tokenizer: Record<string, string>; onFailure: 'error' };
 }

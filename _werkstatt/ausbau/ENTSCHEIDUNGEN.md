@@ -2617,3 +2617,33 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Produktion bei 390 und 1440 px auf /, /schluessel-nach-code und /ki-berater: Status 200, kein seitliches Scrollen,
   Konsole leer; am Telefon füllt der blaue Hero den ersten Bildschirm, die Kacheln folgen darunter.
 
+## A-179: KI-Berater mit kleinstem modernem Modell und Persönlichkeit (2026-12-14 23:40 MEZ, Orchestrator)
+
+- Anlass: Der Nutzer schrieb: „Nimm das modernste KI-Modell das kleinste und modernste KI-Modell, sodass es direkt
+  lädt, und sorge dafür, dass es wirklich frei antworten kann … egal auf was geschrieben wird, er antwortet immer …
+  Ohne da irgendwas zu referenzieren, sondern einfach komplett wie ein normaler Mensch antworten würde.“
+- Entscheidung Modell: LFM2.5 Instruct mit 1,2 Mrd. Parametern (Liquid AI) über WebLLM, q4f16 mit Rückfall q4f32,
+  statt Qwen 3.5 2B/0,8B mit Größenwahl. Download etwa 670 MB, Grafikspeicher etwa 1 GB. Prüfstand auf der CPU
+  (GGUF, 14 Nachrichten, neun Läufe): LFM2.5 350M und Qwen 3.5 0,8B schwächer im Deutschen, LFM2.5 1,2B klar am
+  besten. Prüfsummen aller 62 Dateien beider Varianten neu und vollständig nachgerechnet (`modell-lock.mjs`).
+- Entscheidung Bibliothek (G7): `@mlc-ai/web-llm` 0.2.86 auf 0.2.89 (Patch, kennt LFM2.5), exakt gepinnt. Neu als
+  Abhängigkeiten: web-runtime, web-tokenizers, web-xgrammar (Apache-2.0), @types/chrome (MIT), @webgpu/types
+  (BSD-3-Clause). Der Teil mit WebLLM (6,1 MB, gzip 2,1 MB) lädt weiter erst nach der Einwilligung.
+- Lizenz: LFM Open License v1.0 (Modellkarte und LICENSE abgerufen am 14.12.): gewerbliche Nutzung nur unter
+  10 Mio. US-Dollar Jahresumsatz. Der Betrieb lädt das Modell nicht selbst aus, der Browser holt es nach Einwilligung
+  von Hugging Face. Frage an den Inhaber unter „Für dich“; Rückweg: das frühere Modell (Apache-2.0).
+- Entscheidung Smalltalk (`smalltalk.ts`): Gruß, Befinden, Dank, Abschied und „Bist du ein Mensch?“ beantwortet der
+  Berater fest und ohne Modell, mit und ohne KI; die Antwort auf die Mensch-Frage sagt offen, was antwortet (R7).
+  Das kleine Modell verlor sich dort im Wissen über den Betrieb. Wer eine fremde Tür öffnen will, bekommt fest eine
+  freundliche Absage mit dem Hinweis auf den Nachweis (R13); Fachfragen wie „Schutz vor Einbrechern“ gehen durch.
+- Entscheidung Gespräch (`prompt.ts`): neue Grundanweisung mit Art und Humor, Kern im System, die passenden Karten
+  ohne Nummern direkt vor der Nachricht, am Ende die kurze Erinnerung „(Bitte antworte mit „Sie“.)“; ohne sie duzte
+  das Modell in mehreren Antworten zurück (Läufe d und e). Eine längere Erinnerung tauchte in den Antworten wieder auf und fiel weg.
+- Entscheidung Darstellung: Antworten in `antworten.tsx` ausgelagert; KI-Antworten ohne Nummern, darunter „Mehr dazu
+  auf unseren Seiten“ mit internen Links; Kennzeichnung „KI-Antwort, auf Ihrem Gerät berechnet“ bleibt. Der
+  Humanizer streicht Sätze über das Wissen selbst und leere Einleitungen („Sie haben recht, …“), der Inhalt bleibt.
+  Die Prüfung (`pruefung.ts`) ist unverändert (G8). Die KI startet ohne neuen Dialog nur, wenn genau das Modell für
+  dieses Gerät vollständig im Browser liegt.
+- Grenze: Fachantworten des 1,2-Mrd.-Modells bleiben oft allgemein, Preise aus dem Wissen nennt es selten; erfundene
+  Zahlen entfernt die Prüfung. Die Links unter der Antwort führen zu den genauen Angaben.
+
