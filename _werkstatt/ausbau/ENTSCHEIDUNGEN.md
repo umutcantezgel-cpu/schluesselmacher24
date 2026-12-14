@@ -2545,3 +2545,12 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Prüfung: tsc 0, ESLint 0, Unit 8.404 (484 Dateien), Build 393 Seiten, Browser 12 Ansichten bei 390 und 1440 px ohne
   Mangel. Gemessen: Fuß-Links einzeilig 44 bzw. 32 px wie vorher, umbrechend 65 bzw. 53 px; Kartenabstand in allen
   vier Leisten 18 px bei 28 px Rand; Modellseite ab md weiter 24 px. Haiku-Prüfung des Diffs ohne Befund.
+
+## Livegang 59: Feinschliff A-174 in der Produktion (2026-12-14 21:49 MEZ, Orchestrator)
+
+- main per Fast-Forward auf 6406fe7f, Auslieferung 21:42. `lauf.sh` gegen den Stand nach Livegang 58: 244 Seiten 200,
+  Messwerte ohne Abweichung, sichtbarer Text und Skriptdateien auf allen 245 Seiten gleich, Markup wie erwartet anders
+  (Klassen im Fuß und an vier Wischleisten). robots.txt gleich, fünf Nebendomains 308. Vercel lesend: keine
+  Laufzeitfehler in der letzten Stunde.
+- Produktion gemessen: Kartenabstand 18 px bei 28 px Rand auf /service-und-termin, /tuer-und-schliesstechnik und im
+  Systemvergleich; Fuß-Links 44 px, umbrechend 65 px. Browserblick über sechs Seiten bei 390 und 1440 px ohne Mangel.
