@@ -45,9 +45,12 @@ const FOOTER_PARTNER: NavLink[] = [
 /** Spaltentitel: 15 / 22 px, 700, normale Schreibung (Dokument 07, Abschnitt 24). */
 const titelKlasse = 'mb-3 text-small font-bold text-foreground';
 
-/** Link im Fuß: 15 / 22 px, Zeile 32 px am Desktop, 44 px am Telefon; Hover unterstrichen. */
+/**
+ * Link im Fuß: 15 / 22 px, Zeile 32 px am Desktop, 44 px am Telefon; Hover unterstrichen. Das Polster (10 bzw. 4 px)
+ * bleibt innerhalb der Mindesthöhe und gibt einem umbrechenden Link fast dieselbe Luft wie einer einzeiligen Zeile (A-174).
+ */
 const linkKlasse =
-  'inline-flex min-h-touch items-center text-small text-foreground-muted underline-offset-[3px] transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8';
+  'inline-flex min-h-touch items-center py-2.5 text-small text-foreground-muted underline-offset-[3px] transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8 md:py-1';
 
 /**
  * Spalte des Fußes. Ab 768 px stehen alle Spalten offen; am Telefon sind die Spalten als

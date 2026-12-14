@@ -2529,3 +2529,19 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Der Cookie-Hinweis ist ausgeliefert und bleibt ohne Mess-ID unsichtbar, solange kein einwilligungspflichtiger Dienst
   läuft. Die Mess-ID setzt der Inhaber oder der Lauf mit ausdrücklichem OK; danach `einwilligung.cjs` gegen die
   Produktion.
+
+## A-174: Feinschliff nach der Gegenprüfung von Livegang 58 (2026-12-14 21:38 MEZ, Orchestrator)
+
+- Entscheidung: Links im Fuß tragen ein Polster von 10 px am Telefon und 4 px ab md (`py-2.5`, `md:py-1`). Es bleibt
+  innerhalb der Mindesthöhe, einzeilige Links bleiben also gleich hoch (44 bzw. 32 px); ein umbrechender Link wie
+  „Sperrschließungen und gleichschließende Zylinder“ bekommt fast dieselbe Luft wie eine einzeilige Zeile, statt ohne
+  Abstand an die Nachbarn zu stoßen.
+- Entscheidung: Karten in Wischleisten stehen am Telefon wie die Kachelraster 18 px auseinander (`gap-kachel`):
+  /service-und-termin, /tuer-und-schliesstechnik, Systemvergleich auf /schliessanlagen und die Schlüsselarten der
+  Modellseiten. Auf den Modellseiten gilt ab md weiter `md:gap-6` an der Einsatzstelle; Tablet und Desktop bleiben
+  unverändert.
+  Leisten aus Auswahlknöpfen (Termine, Schlüssel und Türen im Schließplan, Navigation der Rechtstexte) bleiben bei
+  8 px, weil sie zusammengehören.
+- Prüfung: tsc 0, ESLint 0, Unit 8.404 (484 Dateien), Build 393 Seiten, Browser 12 Ansichten bei 390 und 1440 px ohne
+  Mangel. Gemessen: Fuß-Links einzeilig 44 bzw. 32 px wie vorher, umbrechend 65 bzw. 53 px; Kartenabstand in allen
+  vier Leisten 18 px bei 28 px Rand; Modellseite ab md weiter 24 px. Haiku-Prüfung des Diffs ohne Befund.
