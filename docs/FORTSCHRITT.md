@@ -65,6 +65,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-14 · A-176: Startseite am Telefon neu: die blaue Fläche füllt den ersten Bildschirm, Knöpfe unten in
+  Daumenhöhe, beim ersten Aufruf hebt sich ein Vorhang mit der Wortmarke, Seitenwechsel blenden weich über.
 - 2026-12-14 · A-178: Roadmap mit MCP nur lesend durchgegangen. Livegang-Vorprüfung grün; neu für den Inhaber: Vercel-Tarif
   Pro, zweites Vercel-Projekt von GitHub lösen, bei Stripe Kontoauszugstext und Support-E-Mail.
 - 2026-12-14 · A-175: Roadmap zum Livegang zusätzlich als PDF im Design der Seite für den Inhaber (liegt nicht im

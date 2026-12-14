@@ -26,7 +26,7 @@ export function Topbar({ kernaussage, zeilen, telefon }: TopbarProps) {
   const anruf = telefon?.href ? { href: telefon.href, anzeige: telefon.anzeige } : null;
 
   return (
-    <div role="region" aria-label="Erreichbarkeit" data-nicht-drucken="" className="flaeche-dunkel pt-safe">
+    <div role="region" aria-label="Erreichbarkeit" data-nicht-drucken="" data-topbar="" className="flaeche-dunkel pt-safe">
       {/* Telefon und Tablet: Kernaussage und Telefonnummer, ohne Glyphen (Dokument 11, Abschnitt 2) */}
       <div className="shell flex h-11 items-center justify-between gap-4 text-caption font-semibold max-[359px]:px-4 lg:hidden">
         <p className="min-w-0 text-foreground">{kernaussage}</p>

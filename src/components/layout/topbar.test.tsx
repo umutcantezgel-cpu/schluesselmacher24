@@ -17,7 +17,7 @@ describe('Topbar (Dokument 07, Abschnitt 1; Dokument 11, Abschnitt 2)', () => {
   const html = renderToStaticMarkup(<Topbar kernaussage={kernaussage} zeilen={zeilen} telefon={TELEFON} />);
 
   it('ist ein benannter Bereich auf der dunklen Fläche und wird nicht gedruckt', () => {
-    expect(html).toMatch(/^<div role="region" aria-label="Erreichbarkeit" data-nicht-drucken="" class="flaeche-dunkel pt-safe">/);
+    expect(html).toMatch(/^<div role="region" aria-label="Erreichbarkeit" data-nicht-drucken="" data-topbar="" class="flaeche-dunkel pt-safe">/);
   });
 
   it('nennt Kernaussage und alle Zeilen ungekürzt im Wortlaut der Einstellungen', () => {

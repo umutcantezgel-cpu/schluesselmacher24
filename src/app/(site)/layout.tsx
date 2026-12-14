@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
 import { schriftKlassen } from '@/fonts/schriften';
-import { STARTSKRIPT } from '@/lib/bewegung';
+import { INTROSKRIPT, STARTSKRIPT } from '@/lib/bewegung';
 import { Topbar } from '@/components/layout/topbar';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
@@ -12,6 +12,7 @@ import { GoogleAnalytics } from '@/components/statistik/google-analytics';
 import { JsonLd, localBusinessSchema } from '@/components/seo/json-ld';
 import { WarenkorbSchublade } from '@/components/warenkorb/warenkorb-schublade';
 import { SchwebeKnoepfe } from '@/components/kontakt/schwebe-knoepfe';
+import { SeitenUebergang } from '@/components/visual/motion/seiten-uebergang';
 import { ladeKategorieKauf, ladeMenueKaufwege } from '@/components/shop/zylinder-kauf-abschnitt';
 import { getCodeLines, getCollection, getKategorien, getRubriken, getSettings, getShopKategorien } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
@@ -150,6 +151,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <head>
         {/* Bewegung an oder ruhig, vor dem ersten Rendern (A-007): setzt html[data-bewegung]. */}
         <script dangerouslySetInnerHTML={{ __html: STARTSKRIPT }} />
+        {/* Eingangsvorhang der Startseite (A-176): setzt html.sm24-intro nur beim Aufruf von außen. */}
+        <script dangerouslySetInnerHTML={{ __html: INTROSKRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
         {/* Der Betrieb als feste Kennung auf jeder Seite (FA-25-08); Seiten verweisen per @id darauf.
@@ -171,6 +174,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <main id="inhalt" className="flex-1">
             {children}
           </main>
+          {/* Weicher Seitenwechsel bei jeder Navigation über Links (A-176). */}
+          <SeitenUebergang />
 
           <SiteFooter />
           <MobileActionBar telefonHref={telefon?.href} />

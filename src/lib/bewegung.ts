@@ -43,6 +43,22 @@ export function bewegungAusWahl(gespeichert: string | null | undefined, systemRe
  */
 export const STARTSKRIPT = `(function(){var d=document.documentElement,w="ruhig";try{var g=localStorage.getItem("${BEWEGUNG_SCHLUESSEL}");w=g==="an"||g==="ruhig"?g:(window.matchMedia&&window.matchMedia("${ANFRAGE_REDUZIERT}").matches?"ruhig":"an")}catch(e){try{w=window.matchMedia("${ANFRAGE_REDUZIERT}").matches?"ruhig":"an"}catch(f){}}d.setAttribute("data-bewegung",w);if(w==="an"){d.classList.add("${START_KLASSE}");setTimeout(function(){d.classList.remove("${START_KLASSE}")},${START_ZEITLIMIT_MS})}})();`;
 
+/** Klasse für den Eingangsvorhang der Startseite (A-176). */
+export const INTRO_KLASSE = 'sm24-intro';
+
+/** Spätestens dann ist der Vorhang weg und jede verschobene Einblendung durch (A-176). */
+export const INTRO_ZEITLIMIT_MS = 4000;
+
+const INTRO_ABBRUCH = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+
+/**
+ * Eingangsvorhang (A-176): nur beim Aufruf der Startseite von außen, nur bei Bewegung „an“. Kein Speicher im Gerät:
+ * Neu laden, Zurück und ein Sprung von einer eigenen Seite zeigen ihn nicht (Navigationsart und Herkunft). Jede
+ * Berührung, Taste oder jedes Scrollen nimmt ihn sofort weg, sonst endet er nach dem Zeitlimit. Läuft nach dem
+ * STARTSKRIPT, das `data-bewegung` setzt; ein Fehler lässt ihn einfach aus.
+ */
+export const INTROSKRIPT = `(function(){var d=document.documentElement,k="${INTRO_KLASSE}";try{var n=performance.getEntriesByType("navigation")[0];if(d.getAttribute("data-bewegung")!=="an"||location.pathname!=="/"||(n&&n.type!=="navigate")||document.referrer.indexOf(location.origin+"/")===0)return;d.classList.add(k);var t=${JSON.stringify(INTRO_ABBRUCH)},e=function(){d.classList.remove(k);t.forEach(function(x){removeEventListener(x,e,true)})};t.forEach(function(x){addEventListener(x,e,{capture:true,passive:true})});setTimeout(e,${INTRO_ZEITLIMIT_MS})}catch(f){}})();`;
+
 function systemReduziert(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
   return window.matchMedia(ANFRAGE_REDUZIERT).matches;

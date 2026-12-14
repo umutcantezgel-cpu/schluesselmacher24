@@ -6,6 +6,9 @@ import { join } from 'node:path';
 
 import {
   BEWEGUNG_SCHLUESSEL,
+  INTRO_KLASSE,
+  INTRO_ZEITLIMIT_MS,
+  INTROSKRIPT,
   START_KLASSE,
   START_ZEITLIMIT_MS,
   STARTSKRIPT,
@@ -128,6 +131,74 @@ describe('STARTSKRIPT', () => {
     expect(STARTSKRIPT.length).toBeLessThan(700);
     const pruefsumme = createHash('sha256').update(STARTSKRIPT).digest('base64');
     expect(pruefsumme).toBe('qCEkOCiIvf9hq/BzIpAc0gRp+OahB7RC/laL4EU10ZA=');
+  });
+});
+
+/** Führt das Intro-Skript mit erfundenen Browser-Objekten aus (A-176). */
+function intro({
+  bewegung = 'an',
+  pfad = '/',
+  art = 'navigate',
+  herkunft = '',
+  fehler = false,
+}: { bewegung?: string; pfad?: string; art?: string | null; herkunft?: string; fehler?: boolean } = {}) {
+  const klassen = new Set<string>();
+  const hoerer = new Map<string, () => void>();
+  const zeitgeber: Array<{ fn: () => void; ms: number }> = [];
+  const dokument = {
+    documentElement: {
+      getAttribute: (n: string) => (n === 'data-bewegung' ? bewegung : null),
+      classList: { add: (k: string) => klassen.add(k), remove: (k: string) => klassen.delete(k) },
+    },
+    referrer: herkunft,
+  };
+  const leistung = {
+    getEntriesByType: () => {
+      if (fehler) throw new Error('keine Messung');
+      return art ? [{ type: art }] : [];
+    },
+  };
+  new Function('document', 'location', 'performance', 'addEventListener', 'removeEventListener', 'setTimeout', INTROSKRIPT)(
+    dokument,
+    { pathname: pfad, origin: 'https://www.schluesselmacher24.de' },
+    leistung,
+    (typ: string, fn: () => void) => hoerer.set(typ, fn),
+    (typ: string) => hoerer.delete(typ),
+    (fn: () => void, ms: number) => zeitgeber.push({ fn, ms }),
+  );
+  return { klassen, hoerer, zeitgeber };
+}
+
+describe('INTROSKRIPT (A-176)', () => {
+  it('zeigt den Vorhang beim Aufruf der Startseite von außen, nur bei Bewegung „an“', () => {
+    expect(intro().klassen.has(INTRO_KLASSE)).toBe(true);
+    expect(intro({ herkunft: 'https://www.google.de/' }).klassen.has(INTRO_KLASSE)).toBe(true);
+    expect(intro({ art: null }).klassen.has(INTRO_KLASSE)).toBe(true);
+    expect(intro({ bewegung: 'ruhig' }).klassen.size).toBe(0);
+  });
+
+  it('nicht auf anderen Seiten, nicht beim Neuladen oder Zurück, nicht von eigenen Seiten, nicht bei Fehlern', () => {
+    expect(intro({ pfad: '/autoschluessel' }).klassen.size).toBe(0);
+    expect(intro({ art: 'reload' }).klassen.size).toBe(0);
+    expect(intro({ art: 'back_forward' }).klassen.size).toBe(0);
+    expect(intro({ herkunft: 'https://www.schluesselmacher24.de/shop' }).klassen.size).toBe(0);
+    expect(intro({ fehler: true }).klassen.size).toBe(0);
+  });
+
+  it('jede Berührung, Taste oder Scrollbewegung nimmt den Vorhang weg, sonst das Zeitlimit', () => {
+    const lauf = intro();
+    expect([...lauf.hoerer.keys()].sort()).toEqual(['keydown', 'pointerdown', 'touchstart', 'wheel']);
+    lauf.hoerer.get('touchstart')?.();
+    expect(lauf.klassen.has(INTRO_KLASSE)).toBe(false);
+    expect(lauf.hoerer.size).toBe(0);
+    const still = intro();
+    expect(still.zeitgeber).toEqual([{ fn: expect.any(Function), ms: INTRO_ZEITLIMIT_MS }]);
+    still.zeitgeber[0].fn();
+    expect(still.klassen.has(INTRO_KLASSE)).toBe(false);
+  });
+
+  it('speichert nichts im Gerät', () => {
+    expect(INTROSKRIPT).not.toMatch(/Storage|cookie/);
   });
 });
 

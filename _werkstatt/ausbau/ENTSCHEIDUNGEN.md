@@ -2583,3 +2583,21 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Kartenzahlung erst nach Aktivierung; Testmodus und Webhooks im Testmodus sind über den MCP-Zugang nicht lesbar.
 - Gegenprüfung (Haiku-Prüfer und -Widerleger): 9 Lücken behauptet, 5 als echt bestätigt (Schalter-Variablen, Stripe-
   Testmodus, Stripe-Einstellungen, Vercel-Tarif, Bucket), alle geschlossen oder als Inhaber-Punkt vermerkt; 4 widerlegt.
+
+## A-176: Hero am Telefon bildschirmfüllend, Eingangsvorhang, weicher Seitenwechsel (2026-12-14 23:15 MEZ, Orchestrator)
+- Auftrag des Nutzers (14.12., Nacht): am Telefon ein klares erstes Bild, die blaue Fläche füllt den Bildschirm, beim
+  ersten Aufruf eine weiche Eingangsanimation, Seitenwechsel mit weichem Übergang.
+- Entscheidung: Der Hero füllt am Telefon den Bildschirm unter Topbar und Kopf (`100svh` minus Kopfhöhe), die Knöpfe
+  stehen unten in der Daumenzone, darunter ein Hinweis „Alle Anliegen ansehen“ mit Sprung zu den Kacheln. Die Kacheln
+  überlappen den Hero erst ab `md`; am Telefon beginnen sie im zweiten Bildschirm.
+- Entscheidung: Eingangsvorhang nur beim ersten Aufruf der Startseite (Navigationsart `navigate`, Herkunft nicht die
+  eigene Domain, Bewegung `an`), gesteuert über ein eigenes kleines Inline-Skript (`INTROSKRIPT`) ohne Speicher im
+  Gerät. Damit bleibt das Einwilligungs- und Speicherverhalten unverändert (G9). Der Vorhang endet nach 4 s oder bei
+  der ersten Eingabe; ohne JavaScript und bei ruhiger Darstellung erscheint er nicht. Gemessen: LCP-Zeitpunkt der
+  Überschrift bleibt vor dem Heben (Pixel 7, CPU ×4: Überschrift 280 ms, Bild 464 ms).
+- Entscheidung: Seitenwechsel über React `ViewTransition` mit einer leeren, nach Pfad geschlüsselten Grenze; der Browser
+  blendet die Seite über (alt 0,2 s aus, neu 0,4 s ein mit 14 px Hub). Topbar, Kopf, Aktionsleiste und die
+  Schwebeknöpfe stehen dabei still. Kein `template.tsx`, damit verschachtelte Layouts ihren Zustand behalten. Zurück und
+  Vor im Browser bleiben ohne Übergang (Verhalten von React).
+- Prüfung: tsc 0, ESLint 0, volle Testreihe grün nach Anpassung der zwei Markup-Tests der Topbar (`data-topbar`),
+  Build grün, Browser 390 und 1440 px ohne Überlauf und Konsolenfehler, Ablauf als Bildfolge angesehen.

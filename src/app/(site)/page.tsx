@@ -25,6 +25,7 @@ import { WerkstattZeile, werkstattAngaben } from '@/components/vertrauen/werksta
 import { Section, SectionHeading } from '@/components/layout/section';
 import { BandDunkel } from '@/components/layout/band-dunkel';
 import { LADEBEWEGUNG, StartHero } from '@/components/start/start-hero';
+import { EingangVorhang } from '@/components/start/eingang-vorhang';
 import { DirektBestellen } from '@/components/start/direkt-bestellen';
 import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
@@ -182,10 +183,14 @@ export default async function HomePage() {
       {/* Der Betrieb (Organisation, Website, Locksmith) steht im Root-Layout auf jeder Seite (FA-SEO-01C). */}
       <JsonLd data={pageGraphSchema({ path: '/', name: settings.company.brandName })} />
 
-      {/* Erster Bildschirm: Frage, Satz, Hauptknopf und Textlink; die Aufgaben-Kacheln ragen in den Hero (D-HUB, Dokument 08, 4 und 5) */}
+      {/* Erster Bildschirm: Frage, Satz, Hauptknopf und Textlink; die Aufgaben-Kacheln ragen ab 768 px in den Hero (D-HUB, Dokument 08, 4 und 5), am Telefon füllt der Hero den Bildschirm (A-176) */}
+      {/* Eingangsvorhang beim ersten Aufruf von außen (A-176); ohne die Klasse vom Startskript unsichtbar. */}
+      <EingangVorhang />
+
       <StartHero
         titel={HUB_FRAGE}
         lead={page?.subline}
+        weiter={{ href: '#anliegen', text: 'Alle Anliegen ansehen' }}
         aktionen={
           <>
             {/* Ziele des ersten Bildschirms spät vorladen (D-044) */}
@@ -207,7 +212,7 @@ export default async function HomePage() {
         }
       />
 
-      <section aria-label="Aufgaben" className="relative pb-12 lg:pb-14">
+      <section id="anliegen" aria-label="Aufgaben" className="sm24-nach-vorhang relative pb-12 pt-10 md:pt-0 lg:pb-14">
         <div className="shell">
           <AufgabenKacheln kacheln={AUFGABEN} verzoegerung={LADEBEWEGUNG.kacheln} />
         </div>

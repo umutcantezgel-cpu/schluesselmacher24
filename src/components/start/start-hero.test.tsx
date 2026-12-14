@@ -25,7 +25,7 @@ const aktionen = <Link href="/autoschluessel/anfrage">Termin anfragen</Link>;
 describe('StartHero (Dokument 08, Abschnitt 4; D-HERO)', () => {
   it('ist eine dunkle Sektion, benannt über die H1 mit der Hub-Frage', () => {
     const html = renderToStaticMarkup(<StartHero titel="Wobei können wir Ihnen helfen?" lead="Kurz gesagt." aktionen={aktionen} />);
-    expect(html).toMatch(/^<section aria-labelledby="start-titel" class="flaeche-dunkel relative isolate overflow-hidden">/);
+    expect(html).toMatch(/^<section aria-labelledby="start-titel" class="sm24-nach-vorhang flaeche-dunkel relative isolate overflow-hidden">/);
     // Motion-Paket M1: Die H1 steigt Wort für Wort aus der Maske; Text und Klassen bleiben gleich streng geprüft.
     const h1 = html.match(/<h1 id="start-titel" class="sm24-maske-text text-balance text-display font-bold text-foreground">(.*?)<\/h1>/)?.[1] ?? '';
     expect(h1.replace(/<[^>]+>/g, '')).toBe('Wobei können wir Ihnen helfen?');
@@ -49,10 +49,26 @@ describe('StartHero (Dokument 08, Abschnitt 4; D-HERO)', () => {
     expect(renderToStaticMarkup(<StartHero titel="Wobei können wir Ihnen helfen?" />)).toContain(html.slice(linie, html.indexOf('</svg>', linie)));
   });
 
-  it('lässt unten Platz für die überlappenden Aufgaben-Kacheln (80 px mobil, 168 px ab lg; Kacheln im ersten Bildschirm)', () => {
+  it('füllt am Telefon den Bildschirm, ab md Platz für die überlappenden Kacheln (80 px, ab lg 168 px)', () => {
     const html = renderToStaticMarkup(<StartHero titel="Titel" />);
+    // Unter 768 px (A-176): Bildschirmhöhe minus Topbar, Kopf und Suchzeile; unten frei über der Aktionsleiste.
     // Ab lg 60 px oben statt 96 px: Die Profillinie (Z5) braucht 36 px, die Kacheln bleiben bei 1440 × 900 ganz im Bild.
-    expect(html).toContain('class="shell pb-[80px] pt-10 lg:min-h-[560px] lg:pb-[168px] lg:pt-[60px]"');
+    expect(html).toContain(
+      'class="shell flex min-h-[calc(100svh-181px)] flex-col pb-[calc(5rem+env(safe-area-inset-bottom))] pt-10 md:block md:min-h-0 md:pb-[80px] lg:min-h-[560px] lg:pb-[168px] lg:pt-[60px]"',
+    );
+  });
+
+  it('stellt am Telefon die Aktionen in die Daumenzone und weist auf die Kacheln hin (A-176)', () => {
+    const html = renderToStaticMarkup(
+      <StartHero titel="Titel" aktionen={aktionen} weiter={{ href: '#anliegen', text: 'Alle Anliegen ansehen' }} />,
+    );
+    expect(html).toContain('sm24-reveal mt-auto flex flex-col');
+    expect(html).toContain('md:mt-6 md:pt-0 lg:mt-8');
+    const weiter = html.match(/<a href="#anliegen" class="([^"]*)"[^>]*>Alle Anliegen ansehen/);
+    expect(weiter?.[1]).toContain('md:hidden');
+    expect(weiter?.[1]).toContain('min-h-touch');
+    expect(html.indexOf('#anliegen')).toBeGreaterThan(html.indexOf('/autoschluessel/anfrage'));
+    expect(renderToStaticMarkup(<StartHero titel="Titel" />)).not.toContain('#anliegen');
   });
 
   it('zeigt mit Bild Art Direction: Desktopbild ab 768 px als source, Hochformat im img, nur dieses Bild sofort', () => {

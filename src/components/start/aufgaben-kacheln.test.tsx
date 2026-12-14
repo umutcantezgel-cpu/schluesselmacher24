@@ -46,10 +46,11 @@ describe('AufgabenKacheln', () => {
     expect(html).toContain('lg:gap-6');
   });
 
-  it('überlappt den Hero standardmäßig und ohne Überlappung ohne negative Margin', () => {
+  it('überlappt den Hero standardmäßig ab md, am Telefon nie (A-176), und ohne Überlappung ohne negative Margin', () => {
     const mit = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} />);
-    expect(mit).toContain('-mt-14');
+    expect(mit).toContain('md:-mt-14');
     expect(mit).toContain('lg:-mt-28');
+    expect(mit).not.toMatch(/[" ]-mt-14/);
     const ohne = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} ueberlappend={false} />);
     expect(ohne).not.toContain('-mt-14');
     expect(ohne).not.toContain('-mt-28');

@@ -9,7 +9,8 @@ import type { Aufgabe } from '@/lib/start/aufgaben';
 
 /*
  * Aufgaben-Kacheln (Dokument 07, Abschnitt 7; Dokument 08, Abschnitt 5; F3 Paket B2).
- * Sechs Kacheln, die überlappend in den Hero ragen. Die ganze Kachel ist der Link (Titel mit ::after).
+ * Sechs Kacheln, die ab 768 px überlappend in den Hero ragen; am Telefon folgen sie unter dem bildschirmfüllenden
+ * Hero (A-176). Die ganze Kachel ist der Link (Titel mit ::after).
  * Kachelpfeil in `primary` ist eine freigegebene Ausnahme (Handlungsfarbe der Kachel).
  * Motion-Paket M1: gestaffelter Einflug (CSS, `.sm24-kachel-ein`), 3D-Neigung mit feinem Zeiger
  * (`TiltCard`, ±3,5°), Abheben beim Darüberfahren und ein Pfeil, der mit Federrückstoß vorzieht.
@@ -17,7 +18,7 @@ import type { Aufgabe } from '@/lib/start/aufgaben';
 
 export interface AufgabenKachelnProps {
   kacheln: readonly Aufgabe[];
-  /** Ragt die Reihe in den Hero (`-mt-14`, ab lg `-mt-28`)? */
+  /** Ragt die Reihe ab 768 px in den Hero (`-mt-14`, ab lg `-mt-28`)? Am Telefon nie (A-176). */
   ueberlappend?: boolean;
   /** Beginn des gestaffelten Einflugs in Sekunden (Startseite: nach der Profillinie, `LADEBEWEGUNG`). */
   verzoegerung?: number;
@@ -29,7 +30,7 @@ export function AufgabenKacheln({ kacheln, ueberlappend = true, verzoegerung = 0
     <ul
       className={cn(
         'grid grid-cols-2 gap-kachel md:grid-cols-3 lg:grid-cols-6 lg:gap-6',
-        ueberlappend && '-mt-14 lg:-mt-28',
+        ueberlappend && 'md:-mt-14 lg:-mt-28',
         className,
       )}
     >

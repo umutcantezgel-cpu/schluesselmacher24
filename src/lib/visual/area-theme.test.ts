@@ -363,7 +363,7 @@ describe('Helle Seite: Die dunkle Fläche steht nur an dunklen Bändern (A-078, 
 
   it('dunkel sind im Kopfbereich nur die Topbar und Spalte 1 des Menüs (Dokument 07, Abschnitte 1 und 3)', () => {
     const topbar = quelle('src/components/layout/topbar.tsx');
-    expect(topbar).toContain('<div role="region" aria-label="Erreichbarkeit" data-nicht-drucken="" className="flaeche-dunkel pt-safe">');
+    expect(topbar).toContain('<div role="region" aria-label="Erreichbarkeit" data-nicht-drucken="" data-topbar="" className="flaeche-dunkel pt-safe">');
     expect(topbar.match(/\bflaeche-dunkel\b/g)).toHaveLength(1);
     const menue = quelle('src/components/layout/menue.tsx');
     expect(menue.match(/\bflaeche-dunkel\b/g)).toHaveLength(1);

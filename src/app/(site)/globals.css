@@ -993,6 +993,134 @@ header a[aria-label$='Startseite'] > span {
   pointer-events: none;
 }
 
+/* Weicher Seitenwechsel (A-176, `SeitenUebergang`): Die alte Seite blendet schnell aus, die neue steigt 14 px
+   weich ein. Topbar, Kopf, Aktionsleiste und Schwebeknöpfe stehen fest (Next-Doku „View transitions“,
+   „Anchoring the header“): ohne alte Aufnahme, ohne Animation, über dem Inhalt. */
+@keyframes sm24-seite-aus {
+  to { opacity: 0; }
+}
+
+@keyframes sm24-seite-ein {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+}
+
+::view-transition-old(root) {
+  animation: sm24-seite-aus var(--dauer-quick) var(--kurve-exit) both;
+}
+
+::view-transition-new(root) {
+  animation: sm24-seite-ein var(--dauer-slow) var(--kurve-enter) 90ms both;
+}
+
+[data-topbar] {
+  view-transition-name: topbar;
+}
+
+[data-kopf] {
+  view-transition-name: kopf;
+}
+
+[data-aktionsleiste] {
+  view-transition-name: aktionsleiste;
+}
+
+.sm24-whatsapp {
+  view-transition-name: whatsapp-knopf;
+}
+
+.sm24-schwebend:not(.sm24-whatsapp) {
+  view-transition-name: berater-knopf;
+}
+
+::view-transition-group(topbar),
+::view-transition-group(kopf),
+::view-transition-group(aktionsleiste),
+::view-transition-group(whatsapp-knopf),
+::view-transition-group(berater-knopf) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(topbar),
+::view-transition-old(kopf),
+::view-transition-old(aktionsleiste),
+::view-transition-old(whatsapp-knopf),
+::view-transition-old(berater-knopf) {
+  display: none;
+}
+
+::view-transition-new(topbar),
+::view-transition-new(kopf),
+::view-transition-new(aktionsleiste),
+::view-transition-new(whatsapp-knopf),
+::view-transition-new(berater-knopf) {
+  animation: none;
+}
+
+/* Eingangsvorhang der Startseite (A-176, `EingangVorhang`, `INTROSKRIPT`): Wortmarke steigt aus der Maske,
+   das Schlüsselprofil zeichnet sich, dann hebt sich die dunkle Fläche nach oben. Die Ladebewegung im Hero und
+   in den Kacheln (`.sm24-nach-vorhang`) und die Aktionsleiste warten so lange. Ohne `html.sm24-intro` ist der
+   Vorhang nicht da; jede Berührung nimmt die Klasse und damit den Vorhang sofort weg. */
+:root {
+  --vorhang-heben: 1.05s;
+  --vorhang-dauer: 850ms;
+  --vorhang-verzug: 1.3s;
+}
+
+.sm24-vorhang {
+  display: none;
+}
+
+:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid oklch(var(--accent));
+  animation: sm24-vorhang-heben var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;
+}
+
+.sm24-vorhang-marke {
+  font-size: clamp(1.5rem, 7vw, 2.5rem);
+  line-height: 1.1;
+}
+
+:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-marke {
+  animation: sm24-maske 700ms var(--kurve-enter) 100ms both;
+}
+
+:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-inhalt {
+  animation: sm24-vorhang-inhalt 450ms var(--kurve-exit) var(--vorhang-heben) both;
+}
+
+@keyframes sm24-vorhang-heben {
+  to { transform: translate3d(0, -100%, 0); visibility: hidden; }
+}
+
+@keyframes sm24-vorhang-inhalt {
+  to { opacity: 0; transform: translate3d(0, -48px, 0); }
+}
+
+:root.sm24-intro[data-bewegung='an'] .sm24-nach-vorhang :is(.sm24-reveal, .sm24-maske-wort, .sm24-draw, .sm24-kachel-ein) {
+  animation-delay: calc(var(--sm24-delay, 0s) + var(--vorhang-verzug));
+}
+
+:root.sm24-intro[data-bewegung='an'] .sm24-leiste-ein {
+  animation-delay: calc(250ms + var(--vorhang-verzug));
+}
+
+/* Hinweis auf die Kacheln am Fuß des Telefon-Heros (A-176): der Winkel wippt zweimal, dann ruht er. */
+@keyframes sm24-weiter-wippen {
+  0%, 40%, 100% { transform: none; }
+  20% { transform: translate3d(0, 4px, 0); }
+}
+
+:where(:root[data-bewegung='an']) .sm24-weiter-pfeil {
+  animation: sm24-weiter-wippen 1.6s var(--kurve-standard) 2.4s 2;
+}
+
 /* Bewegungsschalter (A-007, B-36): Angabe aus html[data-bewegung], ohne JavaScript ausgeblendet. */
 :root:not([data-bewegung]) .sm24-bewegung-schalter {
   display: none;

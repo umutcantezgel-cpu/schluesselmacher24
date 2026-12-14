@@ -5,6 +5,7 @@ import { bildAusRegister } from '@/bilder/register';
 import { KineticMaskText } from '@/components/visual/motion/kinetic-mask-text';
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import { StartHeroBuehne } from '@/components/visual/motion/spaet-buehnen';
+import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 import { Profillinie } from '@/components/visual/profillinie';
 
 /*
@@ -23,6 +24,11 @@ import { Profillinie } from '@/components/visual/profillinie';
  * Ladebewegung (DESIGN.md, Bewegung; Z5): Unter der H1 zeichnet sich das Schlüsselprofil der Frage als Linie,
  * danach steigen die Aufgaben-Kacheln ein (`LADEBEWEGUNG`). Beides ist CSS und hält seinen Platz von Anfang an,
  * also ohne Layoutverschiebung; bei „ruhig“ und ohne JavaScript steht alles sofort da.
+ * Telefon (A-176, unter 768 px): Die dunkle Fläche füllt den ersten Bildschirm unter Topbar, Kopf und Suchzeile
+ * (zusammen 181 px); die Kacheln ragen nicht mehr hinein, sondern folgen darunter. Oben stehen Frage, Profil und
+ * Satz, unten in der Daumenzone die Aktionen und der Hinweis `weiter` auf die Kacheln, frei über der
+ * Aktionsleiste. Ab 768 px bleibt alles wie zuvor. `sm24-nach-vorhang` verschiebt die Ladebewegung hinter den
+ * Eingangsvorhang, solange er läuft (globals.css).
  */
 
 /** Takt der Ladebewegung in Sekunden: Beginn der Profillinie und der ersten Aufgaben-Kachel. */
@@ -35,6 +41,8 @@ export interface StartHeroProps {
   aktionen?: ReactNode;
   bildId?: string;
   titelId?: string;
+  /** Hinweis am unteren Rand des Telefon-Heros auf den nächsten Abschnitt (A-176). */
+  weiter?: { href: string; text: string };
 }
 
 /** Bild der Hero-Familie mit Art Direction (Desktop ab 768 px, sonst Hochformat); auch für dunkle Themenwelt-Köpfe. */
@@ -61,16 +69,16 @@ export function HeroBild({ bildId }: { bildId: string }) {
   );
 }
 
-export function StartHero({ titel, lead, aktionen, bildId = 'H01', titelId = 'start-titel' }: StartHeroProps) {
+export function StartHero({ titel, lead, aktionen, bildId = 'H01', titelId = 'start-titel', weiter }: StartHeroProps) {
   const mitBild = Boolean(bildAusRegister(bildId));
   return (
-    <section aria-labelledby={titelId} className="flaeche-dunkel relative isolate overflow-hidden">
+    <section aria-labelledby={titelId} className="sm24-nach-vorhang flaeche-dunkel relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <HeroBild bildId={bildId} />
         {mitBild ? <StartHeroBuehne /> : null}
       </div>
-      <div className="shell pb-[80px] pt-10 lg:min-h-[560px] lg:pb-[168px] lg:pt-[60px]">
-        <div className="max-w-[695px]">
+      <div className="shell flex min-h-[calc(100svh-181px)] flex-col pb-[calc(5rem+env(safe-area-inset-bottom))] pt-10 md:block md:min-h-0 md:pb-[80px] lg:min-h-[560px] lg:pb-[168px] lg:pt-[60px]">
+        <div className="flex max-w-[695px] flex-1 flex-col md:block">
           <KineticMaskText
             as="h1"
             id={titelId}
@@ -96,11 +104,21 @@ export function StartHero({ titel, lead, aktionen, bildId = 'H01', titelId = 'st
           ) : null}
           {aktionen ? (
             <div
-              className="sm24-reveal mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-6 lg:mt-8"
+              className="sm24-reveal mt-auto flex flex-col items-stretch gap-3 pt-10 sm:flex-row sm:items-center sm:gap-6 md:mt-6 md:pt-0 lg:mt-8"
               style={motionStyle(0.28)}
             >
               {aktionen}
             </div>
+          ) : null}
+          {weiter ? (
+            <a
+              href={weiter.href}
+              className="sm24-reveal group mt-6 inline-flex min-h-touch items-center gap-2 self-start text-small font-semibold text-foreground-muted underline-offset-[3px] zeiger:hover:underline md:hidden"
+              style={motionStyle(0.4)}
+            >
+              {weiter.text}
+              <GlyphWinkelUnten size={18} aria-hidden="true" className="sm24-weiter-pfeil shrink-0" />
+            </a>
           ) : null}
         </div>
       </div>
