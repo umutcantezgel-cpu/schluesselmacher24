@@ -2607,3 +2607,13 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   (gewollt, sie gehören zur Seite). Kommentare und DESIGN.md berichtigt. Messläufe ohne Bewegungsschalter (Lighthouse)
   sehen den Vorhang; gemessen bleibt die Überschrift das frühe LCP-Element. Widerlegt: Seitenwechsel bei „ruhig“ (die
   Ruhig-Regel schaltet alle View-Transition-Animationen ab).
+
+## Livegang 60: Hero, Eingangsvorhang und Seitenwechsel (A-176) in der Produktion (2026-12-14 23:30 MEZ, Orchestrator)
+
+- main per Fast-Forward von 6406fe7f auf f38db286, Auslieferung 23:20. `lauf.sh` gegen den Stand nach Livegang 59:
+  237 Sitemap-Pfade und 244 Seiten 200, sichtbarer Text auf 244 von 245 Seiten gleich, anders nur die Startseite
+  (neuer Hero mit „Alle Anliegen ansehen“); Skriptdateien wie erwartet neu. robots.txt gleich, fünf Nebendomains 308.
+  Vercel lesend: keine Laufzeitfehler in der letzten Stunde.
+- Produktion bei 390 und 1440 px auf /, /schluessel-nach-code und /ki-berater: Status 200, kein seitliches Scrollen,
+  Konsole leer; am Telefon füllt der blaue Hero den ersten Bildschirm, die Kacheln folgen darunter.
+
