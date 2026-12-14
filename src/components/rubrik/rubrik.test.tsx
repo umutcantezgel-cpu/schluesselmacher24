@@ -42,8 +42,8 @@ describe('So läuft Ihr Auftrag ab (G-10)', () => {
     const html = renderToStaticMarkup(<RubrikAblauf rubrik={auto} werte={{ anzahlung: '69,90 €', vorlauf: '7 Tage' }} />);
     expect(html).toMatch(/<div aria-hidden="true" class="max-md:hidden"><ol/);
     expect(html.match(/rounded-full[^"]* md:hidden"/g)).toHaveLength(auto.ablauf.length);
-    // Der Doppelpunkt steht nur ab 768 px, der Text für Screenreader und Suchmaschinen bleibt „Titel: Erklärung“.
-    expect(html).toContain(`${auto.ablauf[0].titel}<span class="max-md:hidden">:</span> </span>`);
+    // Der Doppelpunkt ist am Telefon nur unsichtbar (sr-only, nicht display:none): Screenreader lesen „Titel: Erklärung“.
+    expect(html).toContain(`${auto.ablauf[0].titel}<span class="max-md:sr-only">:</span> </span>`);
     // Nur Pillen (ohne Erklärung): auf allen Breiten sichtbar, keine Liste.
     const nurPillen = renderToStaticMarkup(<RubrikAblauf rubrik={auto} mitText={false} />);
     expect(nurPillen).not.toContain('max-md:hidden');

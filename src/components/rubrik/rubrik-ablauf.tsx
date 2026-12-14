@@ -87,7 +87,8 @@ export function RubrikAblauf({
     <div className={className} data-ablauf={rubrik.id}>
       {/* Mit Erklärung trägt die Liste darunter den Ablauf für Screenreader; die Pillen wiederholen ihn nur sichtbar.
           Am Telefon entfallen sie dann: Dort brachen sie treppenartig um und doppelten die Titel der Liste. Die Liste
-          trägt stattdessen den Zahlkreis, Titel und Erklärung stehen untereinander (A-177). */}
+          trägt stattdessen den Zahlkreis, Titel und Erklärung stehen untereinander (A-177). Der Doppelpunkt nach dem Titel
+          ist dort nur unsichtbar (sr-only), Screenreader lesen weiter „Titel: Erklärung“. */}
       <div aria-hidden={mitText ? true : undefined} className={mitText ? 'max-md:hidden' : undefined}>
         <SchrittPillen schritte={rubrik.ablauf.map((schritt) => schritt.titel)} />
       </div>
@@ -100,7 +101,7 @@ export function RubrikAblauf({
                 <span className="font-semibold text-foreground max-md:block">
                   <span className="sr-only">Schritt {index + 1}: </span>
                   {schritt.titel}
-                  <span className="max-md:hidden">:</span>{' '}
+                  <span className="max-md:sr-only">:</span>{' '}
                 </span>
                 {ablaufText(schritt.text, werte)}
               </div>
