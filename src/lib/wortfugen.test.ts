@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { mitWortfugen, WEICHER_TRENNSTRICH } from './wortfugen';
+import { mitWortfugen, normenZusammen, WEICHER_TRENNSTRICH } from './wortfugen';
 
 const sichtbar = (text: string) => text.replaceAll(WEICHER_TRENNSTRICH, '|');
 
@@ -33,5 +33,15 @@ describe('Trennstellen an der Wortfuge (A-177)', () => {
   it('ändert den sichtbaren Text nicht', () => {
     const text = 'Türschließer und Feststellanlagen';
     expect(mitWortfugen(text).replaceAll(WEICHER_TRENNSTRICH, '')).toBe(text);
+  });
+
+  it('hält Normbezeichnungen mit geschützten Leerzeichen zusammen, sonst nichts', () => {
+    const nbsp = '\u00a0';
+    expect(normenZusammen('Elektrisch verriegelte Fluchttür nach DIN EN 13637')).toBe(`Elektrisch verriegelte Fluchttür nach DIN${nbsp}EN${nbsp}13637`);
+    expect(normenZusammen('Panikschloss nach EN 1125 und DIN 18257')).toBe(`Panikschloss nach EN${nbsp}1125 und DIN${nbsp}18257`);
+    expect(normenZusammen('DIN EN ISO 9001, VdS 2156 und ASR A2.3')).toBe(`DIN${nbsp}EN${nbsp}ISO${nbsp}9001, VdS${nbsp}2156 und ASR${nbsp}A2.3`);
+    expect(normenZusammen('nach DIN EN ISO/IEC 27001 und IEC 62443')).toBe(`nach DIN${nbsp}EN${nbsp}ISO/IEC${nbsp}27001 und IEC${nbsp}62443`);
+    expect(normenZusammen('Was die DIN verlangt')).toBe('Was die DIN verlangt');
+    expect(normenZusammen('Türen ohne Panik')).toBe('Türen ohne Panik');
   });
 });

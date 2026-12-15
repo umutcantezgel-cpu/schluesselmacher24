@@ -14,6 +14,7 @@ import { Profillinie } from '@/components/visual/profillinie';
 import { ratgeberBild } from '@/lib/ratgeber-bilder';
 import { vertiefungFuer } from '@/lib/ratgeber/vertiefung';
 import { ratgeberWissen } from '@/lib/ratgeber/wissen';
+import { normenZusammen } from '@/lib/wortfugen';
 import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 
@@ -134,7 +135,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
               data-zu={index < 6 ? index + 1 : undefined}
               className="sm24-lesen-eintrag flex min-h-touch w-full items-baseline py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
             >
-              {block.heading}
+              {normenZusammen(block.heading)}
             </a>
           </li>
         ))}
@@ -173,9 +174,9 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
                     {/* Trenner zwischen zwei Abschnitten: die Profillinie (B-02), gleicher Abstand oben und unten. Sie gehört zum Abschnitt, damit die Lesezeitleiste (B-24) lückenlos läuft. */}
                     {index > 0 && <Profillinie text={block.heading} className="my-12 text-accent" />}
                     <h2 id={ankerKennung(block.heading)} className="text-title font-bold text-foreground">
-                      {block.heading}
+                      {normenZusammen(block.heading)}
                     </h2>
-                    <p>{block.text}</p>
+                    <p>{normenZusammen(block.text)}</p>
                   </section>
                 );
               })}

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { Badge } from '@/components/ui/badge';
-import { Bildrahmen, hatBild, type BildrahmenProps } from '@/components/ui/bildrahmen';
+import { Bildrahmen, SZENENFOTOS, hatBild, type BildrahmenProps } from '@/components/ui/bildrahmen';
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { cn } from '@/lib/cn';
 import type { Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
@@ -78,7 +78,8 @@ export function ProduktKarte({
         foto={foto}
         ratio="1/1"
         sizes="(min-width: 1280px) 330px, (min-width: 768px) 45vw, 100vw"
-        einpassen="contain"
+        // Produktfotos stehen ganz im Rahmen; ein Szenenfoto aus dem Register füllt ihn ohne weiße Bänder (A-177).
+        einpassen={SZENENFOTOS.has(bildId ?? '') ? 'cover' : 'contain'}
         radius="bild"
         kaufweg
         // Ohne Foto und Registerbild am Telefon kein Bildfeld: In der einspaltigen Liste stand dort eine fast

@@ -37,3 +37,17 @@ export function mitWortfugen(text: string, abLaenge = 0): string {
     wort.length >= abLaenge ? wort.replace(MUSTER, `${WEICHER_TRENNSTRICH}$1`) : wort,
   );
 }
+
+/**
+ * Normbezeichnung mit Nummer: „DIN EN 13637“, „DIN 18257“, „EN 1125“, „DIN EN ISO 9001“, „DIN EN ISO/IEC 27001“,
+ * „VdS 2156“, „ASR A2.3“.
+ */
+const NORM = /\b(?:DIN|EN|ISO|IEC|VdS|ASR)(?:\/IEC)?(?:\s+(?:EN|ISO|IEC)(?:\/IEC)?)*\s+[A-Z]?\d[\d.:-]*/g;
+
+/**
+ * Hält Normbezeichnungen mit geschützten Leerzeichen zusammen, damit eine Zeile nicht „… nach DIN“ endet und die
+ * nächste mit „EN 13637“ beginnt (A-177). Nur für die Anzeige; Sprungmarken bilden sich weiter aus dem Rohtext.
+ */
+export function normenZusammen(text: string): string {
+  return text.replace(NORM, (norm) => norm.replace(/\s+/g, '\u00a0'));
+}

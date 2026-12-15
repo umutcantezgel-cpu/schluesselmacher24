@@ -2909,3 +2909,42 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Code-Gegenprüfung (zwei Haiku-Prüfer: Produktkarte, Markentitel und Liste, mit Haiku-Gegenprüfer): ein Fund
   (verrutschter Kommentar über `istFreisteller`), behoben; dazu der widerlegte, aber berechtigte Hinweis auf
   Wischleisten, in denen eine bildlose Karte die Titel versetzt hätte, vorsorglich behoben und belegt.
+
+## Livegang 68: Mobile Aufräumrunde, siebte Welle (A-177) in der Produktion (2026-12-15 03:30 MEZ, Orchestrator)
+
+- main per Fast-Forward von f2e008bf auf 3dc5d3dd um 03:16, Auslieferung 03:20. `lauf.sh` gegen den Stand nach
+  Livegang 67: 244 Seiten 200, Messwerte ohne Abweichung; sichtbarer Text auf 244 Seiten gleich, auf
+  /autoschluessel/marken/mercedes-benz nur der Wortverbinder in den vier Überschriften. robots.txt gleich, fünf
+  Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: /tuer-und-schliesstechnik/tuerschliesser, /autoschluessel/marken/mercedes-benz,
+  /kundenservice/unterlagen-und-datenschutz, /artikel, /shop ohne Mängel (10 Ansichten); die Karte
+  „Feststellanlage“ zeigt am Telefon kein Bildfeld, ab 768 px den Platzhalter.
+
+## A-177: Mobile Aufräumrunde, achte Welle (2026-12-15 03:30 MEZ, Orchestrator)
+
+- Anlass: wie die ersten Wellen. Sichtung: 20 weitere Seiten bei 390 px (Motorrad- und Roller-Anfrage, Zutritt
+  Gewerbe und Betriebe, Branchen Pflegeheime und Einzelhandel, Marken Audi und Škoda, Kategorie Vorhangschlösser,
+  drei Artikel, Türzusatzschlösser, Kombinierte Konzepte, vier Ratgeber, zwei Tutorials); Haiku-Sichter mit
+  Haiku-Gegenprüfer (14 Funde, 6 bestätigt, davon 2 von mir widerlegt, siehe unten).
+- Entscheidung Szenenfotos: Zehn Registerbilder der Familie K (K25, K28, K30, K32 bis K35, K37 bis K39) sind
+  Szenenfotos, keine Freisteller; ihr Rand ist zu höchstens 16 % weiß, bei allen übrigen 48 Bildern der Familien
+  A, K, F und DE zu 100 %. Eingepasst standen sie mit rund 40 px weißen Bändern im Quadrat der Produktkarte (Telefon
+  und Desktop). Sie füllen den Rahmen jetzt (`SZENENFOTOS`); ein Wächtertest misst den Rand jedes Familienbildes
+  mit sharp nach, damit neue Lieferungen richtig eingeordnet werden.
+- Entscheidung Normen: Normbezeichnungen halten mit geschützten Leerzeichen zusammen („nach DIN EN 13637“ statt
+  „nach DIN / EN 13637“); im Ratgeber für Inhaltsverzeichnis, Abschnittstitel und Abschnittstext. Sprungmarken
+  bilden sich weiter aus dem Rohtext.
+- Fahrzeuganfrage (Roller, Motorrad): Der Satz zum freiwilligen Baujahr im Sperrhinweis über „Weiter“ erscheint
+  erst, wenn ein Baujahr eingetragen ist. Die feste Leiste am Telefon wird damit eine Zeile niedriger; Wortlaut
+  unverändert.
+- Widerlegt: der abgeschnittene Platzhalter im Suchfeld („Produkt, Schlüsselcode oder L…“): Wortlaut aus dem
+  Auftrag (Test „Platzhalter aus dem Auftrag“), Auslassungszeichen am Telefon bewusst (A-111). Der unruhige rechte
+  Rand eines Tutorial-Absatzes folgt aus `text-wrap: pretty` (kein Einzelwort in der letzten Zeile, fünfte Welle);
+  ohne die Regel stünde „ausgeklappt.“ allein.
+- Code-Gegenprüfung (Haiku-Prüfer aus zwei Blickwinkeln, Haiku-Gegenprüfer): zwei bestätigte Funde. (1) Das Kopfbild
+  des Ratgebers „Tür elektrisch öffnen“ (K28) füllt jetzt auch den flachen 3:1-Kopf am Telefon und verliert dabei
+  den unteren Rand des Antriebs. Entscheidung: so lassen. Vorher stand das Foto als schmaler Streifen zwischen zwei
+  grauen Bändern (Produktion fotografiert, 390 und 1440 px); Drücker und Antrieb bleiben sichtbar, am Desktop zeigt
+  der 4:3-Kopf das ganze Motiv. (2) Normen mit „ISO/IEC“ hielt die neue Regel nicht zusammen; sie kennt jetzt auch
+  „ISO/IEC“ und „IEC“ (Testfall dazu, im heutigen Bestand ohne Vorkommen). Der Hinweis auf einen falschen Testpfad im
+  Kommentar zu `SZENENFOTOS` war vor der Prüfung berichtigt.

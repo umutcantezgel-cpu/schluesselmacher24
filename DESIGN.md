@@ -36,7 +36,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Telefon, die Einleitung im Seitenkopf trennt am Telefon wie Fließtext; Verweise im Fließtext trennen nie
   („Kontaktformular“ bleibt ganz); Markennamen mit Bindestrich halten in Überschriften mit Wortverbinder (U+2060)
   zusammen („Mercedes-Benz“). Werte in Kennzahlen-Tafeln stehen unten bündig. Zahl und Einheit hängen mit
-  geschütztem Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“). Absätze und Listenpunkte enden nie mit einem
+  geschütztem Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“), Normbezeichnungen ebenso („DIN&nbsp;EN&nbsp;13637“,
+  `normenZusammen()`). Absätze und Listenpunkte enden nie mit einem
   Einzelwort (`text-wrap: pretty`).
 
 ## Raster, Abstände, Radien
@@ -87,7 +88,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Karte (`ui/card.tsx`): default, muted, ink, outline; interaktive Karten heben sich durch Linie und Fläche, ohne
   Leuchten.
 - Produktkarte (`shop/produkt-karte.tsx`): ohne Foto und Registerbild am Telefon kein Bildfeld (einspaltige Liste; in der Wischleiste bleibt es für bündige Titel);
-  ab 768 px hält der ruhige Platzhalter die Karten im Raster bündig.
+  ab 768 px hält der ruhige Platzhalter die Karten im Raster bündig. Freisteller stehen ganz im Quadrat; Szenenfotos
+  (`SZENENFOTOS` im Bildrahmen, Rand nicht weiß, per Test nachgemessen) füllen es ohne weiße Bänder.
 - Abschnitt (`layout/section.tsx`): wechselnde Flächen (`wechselndeFlaechen`), nie zwei gleiche nebeneinander.
 - Formulare: Beschriftung über dem Feld, Fehler unter dem Feld mit Text und Symbol, Pflicht ausgeschrieben.
 - Zustände: Hover, Fokus, Aktiv, Gesperrt, Laden, Leer und Fehler sind für jede Komponente gestaltet

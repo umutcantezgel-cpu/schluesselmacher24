@@ -262,7 +262,9 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
   const blockedHints: Record<AnfrageSchritt, string> = {
     fahrzeug:
       fahrzeugSperrSatz(fahrzeugEintraege, klasse === 'roller')
-      + (formular.baujahr === 'freiwillig' ? ' Ein Baujahr hat vier Ziffern, wenn Sie es angeben.' : ''),
+      // Den Satz zum freiwilligen Baujahr braucht nur, wer eines eingetragen hat; sonst wird die feste Leiste am
+      // Telefon eine Zeile höher als nötig (A-177).
+      + (formular.baujahr === 'freiwillig' && data.baujahr.trim() ? ' Ein Baujahr hat vier Ziffern, wenn Sie es angeben.' : ''),
     schluessel: formular.chip ? 'Bitte sagen Sie uns, ob noch ein Schlüssel da ist und ob er einen Chip hat.' : 'Bitte sagen Sie uns, ob noch ein Schlüssel da ist.',
     // Ein gescheiterter Upload zählt nicht als Datei; der Hinweis sagt dann, warum (FA-QA-01-UPLOAD).
     unterlagen: mitUploadHinweis(fehltSatz(fehlt), uploadGescheitert),

@@ -51,9 +51,15 @@ export function hatBild({ bildId, foto }: Pick<BildrahmenProps, 'bildId' | 'foto
   return Boolean(foto) || Boolean(bildId && bildAusRegister(bildId));
 }
 
+/**
+ * Bilder der Familie K, die als Szenenfoto geliefert wurden: Ihr Rand ist nicht weiß (gemessen, A-177). Eingepasst
+ * stünden sie mit weißen Bändern im quadratischen Rahmen; sie füllen ihn deshalb. `src/bilder/register.test.ts` misst nach.
+ */
+export const SZENENFOTOS: ReadonlySet<string> = new Set(['K25', 'K28', 'K30', 'K32', 'K33', 'K34', 'K35', 'K37', 'K38', 'K39']);
+
 /** Freisteller nach Dokument 17 (Familien A, K, F und DE-01 bis DE-10): Motiv auf weißem Grund, wird eingepasst statt beschnitten. */
 export function istFreisteller(bildId?: string): boolean {
-  return bildId !== undefined && /^(?:[AKF]\d{2}|DE-(?:0[1-9]|10))$/.test(bildId);
+  return bildId !== undefined && !SZENENFOTOS.has(bildId) && /^(?:[AKF]\d{2}|DE-(?:0[1-9]|10))$/.test(bildId);
 }
 
 export function Bildrahmen({

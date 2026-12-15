@@ -1,8 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
 import { BILDREGISTER, bildAusRegister } from './register';
+import { SZENENFOTOS, istFreisteller } from '@/components/ui/bildrahmen';
 
 const WURZEL = fileURLToPath(new URL('../../', import.meta.url));
 const eintraege = Object.entries(BILDREGISTER);
@@ -50,5 +52,35 @@ describe('Bildregister', () => {
   it('die Datei exportiert den Typ BildEintrag', () => {
     const quelle = readFileSync(new URL('./register.ts', import.meta.url), 'utf8');
     expect(quelle).toMatch(/export interface BildEintrag\b/);
+  });
+});
+
+/** Anteil fast weißer Punkte an den drei äußersten Pixelreihen jeder Kante (jeder vierte Punkt). */
+async function weisserRand(pfad: string): Promise<number> {
+  const { data, info } = await sharp(pfad).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h, channels } = info;
+  let weiss = 0;
+  let alle = 0;
+  const punkt = (x: number, y: number) => {
+    alle += 1;
+    if (data[(y * w + x) * channels] >= 235) weiss += 1;
+  };
+  for (let x = 0; x < w; x += 4) for (const y of [0, 1, 2, h - 1, h - 2, h - 3]) punkt(x, y);
+  for (let y = 0; y < h; y += 4) for (const x of [0, 1, 2, w - 1, w - 2, w - 3]) punkt(x, y);
+  return weiss / alle;
+}
+
+describe('Freisteller und Szenenfotos (A-177)', () => {
+  const familie = eintraege.filter(([id]) => /^(?:[AKF]\d{2}|DE-(?:0[1-9]|10))$/.test(id));
+
+  it.each(familie)('%s: eingepasst nur mit weißem Rand, sonst als Szenenfoto füllend', async (id, eintrag) => {
+    // Gemessen: Freisteller 100 % weißer Rand, Szenenfotos höchstens 16 %; die Schwelle liegt weit dazwischen.
+    const anteil = await weisserRand(`${WURZEL}${eintrag.pfad}`);
+    expect(SZENENFOTOS.has(id), `${id}: weißer Rand ${(anteil * 100).toFixed(0)} %`).toBe(anteil < 0.5);
+    expect(istFreisteller(id)).toBe(anteil >= 0.5);
+  });
+
+  it('führt nur Bilder der Familien als Szenenfoto, die es im Register gibt', () => {
+    for (const id of SZENENFOTOS) expect(bildAusRegister(id), id).toBeDefined();
   });
 });
