@@ -3162,3 +3162,14 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   dauerhaft verborgen, kurze Seiten zeigten die Knöpfe erst nach dem Hydrieren; alle behoben. Unklar blieb der Kopf
   nach Neuladen mitten auf der Seite; vorsorglich behoben (Einstieg auch beim Laden). Widerlegt: Die Deckfläche
   würde bei spät gestreamtem Vorhang sichtbar; Layout und Startseite gehen in einem Zug hinaus.
+
+## Livegang 74: Mobile Aufräumrunde, dreizehnte Welle (A-177) in der Produktion (2026-12-15 06:57 MEZ, Orchestrator)
+
+- main per Fast-Forward von 42e59c7a auf 92e3f83f um 06:46, Auslieferung 06:49. `lauf.sh` gegen den Stand nach
+  Livegang 73: 244 Seiten 200, Sitemap 237 Pfade, sichtbarer Text auf allen 245 Seiten gleich (geändert haben sich nur
+  Stil- und Skriptdateien sowie das Knopf-Skript vor den Schwebeknöpfen). robots.txt gleich, fünf Nebendomains 308.
+  Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: Start, Autoschlüssel, Schließanlagen, Impressum, Schlüssel nach Vorlage ohne
+  Mängel (10 Ansichten). Proben in der Produktion: Nach Zurück springt die Seite in einem Bild an die alte Stelle
+  (10.418 px), der Kopf steht kompakt; nach Vor ebenso. Die Schwebeknöpfe bleiben beim Laden oben durchgehend
+  verborgen und stehen auf der neuen Seite ab dem ersten Bild im Wartezustand.
