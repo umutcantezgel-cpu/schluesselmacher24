@@ -133,8 +133,8 @@ describe('/schliessanlagen: Direkt bestellen mit ABUS Magtec (A-120)', () => {
     expect(bald).not.toMatch(/\d,\d{2}/);
     // Die Einzelschließung passt nicht zur Anlage mit einem Schlüssel für mehrere Türen.
     expect(teil).not.toContain('ABUS Magtec.1500 Einzelschließung');
-    // Die bestellbaren Wege stehen davor.
-    expect(teil.slice(0, start)).toContain('BKS PZ 88 Sperrschließung');
+    // Die bestellbaren Wege stehen davor (Produkttitel halten „PZ 88“ mit geschütztem Leerzeichen zusammen, A-177).
+    expect(teil.slice(0, start).replaceAll('\u00a0', ' ')).toContain('BKS PZ 88 Sperrschließung');
   });
 
   it('mit Freigabe (Daten seit A-121) wird daraus eine Kaufkarte mit Ab-Preis und Pflichtzusatz', async () => {

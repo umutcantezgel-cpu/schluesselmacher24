@@ -211,8 +211,10 @@ export default async function MakePage(props: PageProps) {
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <KeyKindBadges kinds={kinds} />
+            {/* Ohne Umbruch der Zeile: Die Chips brechen in ihrer Liste um, das Info-Zeichen bleibt rechts daneben
+                und steht am Telefon nicht allein unter den Chips (A-177). */}
+            <div className="mt-6 flex items-start gap-3">
+              <KeyKindBadges kinds={kinds} className="min-w-0" />
               <InfoTip hint={schluesselartenHinweis} />
             </div>
           </div>
@@ -366,7 +368,8 @@ export default async function MakePage(props: PageProps) {
           erreichbarkeit={erreichbarkeit(settings)}
           href={anfrageHref({ marke: make.name })}
           satz={`Die Liste zeigt nicht jede Baureihe und Ausstattung. Ist Ihr ${make.name} nicht dabei, senden Sie uns trotzdem eine Anfrage. Wir brauchen Fahrzeugdaten, Fahrzeugschein, drei Fotos Ihres Schlüssels und eine kurze Beschreibung. Sind alle Schlüssel verloren, entfallen die Fotos.`}
-          className="mt-6"
+          // Auf grauer Fläche wäre der graue Kasten unsichtbar und sein Innenabstand sähe wie ein verrutschter Rand aus.
+          className={cn('mt-6', toneModelle === 'muted' && 'bg-surface')}
         />
       </Section>
 

@@ -6,6 +6,7 @@ import { Bildrahmen, SZENENFOTOS, hatBild, type BildrahmenProps } from '@/compon
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { cn } from '@/lib/cn';
 import type { Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
+import { typenZusammen } from '@/lib/wortfugen';
 
 /*
  * Produktkarte für Produktlisten (Dokument 07, Abschnitt 11; Dokument 04, Abschnitt 10.2; F3 Paket B4).
@@ -104,7 +105,7 @@ export function ProduktKarte({
             href={href}
             className="karten-link text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none zeiger:group-hover:underline"
           >
-            {titel}
+            {typenZusammen(titel)}
           </Link>
         </h3>
 

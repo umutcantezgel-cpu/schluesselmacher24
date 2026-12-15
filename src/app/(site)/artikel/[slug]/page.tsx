@@ -48,6 +48,7 @@ import { VerfuegbarkeitHinweis } from '../../schluessel-nach-code/verfuegbarkeit
 import { GEHAEUSE_ANFRAGE_PFAD, TEILE_PFAD } from '../../autoschluessel/gehaeuse/teile/ansicht';
 
 import { artikelVerfuegbarkeit, hatVarianten, startVariante, variantenOhneBild, varianteVerfuegbarkeit } from '@/lib/varianten';
+import { typenZusammen } from '@/lib/wortfugen';
 
 import { WeiterLinks } from '../artikel-ansicht';
 import { ArtikelGalerie, FOTO_RAHMEN, HAUPTBILD_SIZES, type GalerieFoto } from './artikel-galerie';
@@ -254,7 +255,7 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
             <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
               {hersteller && <p className="text-small font-medium text-foreground-muted">{hersteller}</p>}
               <h1 className={cn('text-balance text-seitentitel font-bold text-foreground', hersteller && 'mt-1')}>
-                {article.name}
+                {typenZusammen(article.name)}
               </h1>
               {article.tags.length > 0 && (
                 <ul className="mt-4 flex flex-wrap gap-2" aria-label="Schlagworte">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { cn } from '@/lib/cn';
 import { getBildstellen, getFahrzeugkatalog, getPageContent, getRubrik, getSettings, getVehicleMakes } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
@@ -207,7 +208,12 @@ export default async function MarkenPage() {
         </ul>
 
         {/* Fester Block „Fahrzeug nicht gefunden?“ mit Telefon (FA-KERN-02B) */}
-        <FahrzeugNichtGefunden telefon={kontakt(settings.company).telefon} erreichbarkeit={erreichbarkeit(settings)} className="mt-8" />
+        {/* Auf grauer Fläche wäre der graue Kasten unsichtbar (A-177). */}
+        <FahrzeugNichtGefunden
+          telefon={kontakt(settings.company).telefon}
+          erreichbarkeit={erreichbarkeit(settings)}
+          className={cn('mt-8', toneHersteller === 'muted' && 'bg-surface')}
+        />
       </Section>
 
       {zeigtKatalog && (

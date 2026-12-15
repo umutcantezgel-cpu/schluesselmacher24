@@ -30,11 +30,13 @@ describe('EigenschaftenTabelle', () => {
     expect(kopf).toContain('font-semibold');
     expect(kopf).toContain('text-foreground');
     expect(kopf).toContain('w-2/5');
+    expect(kopf).toContain('hyphens-auto');
     const wert = klassen(html.match(/<td[^>]*>/)?.[0] ?? '');
     expect(wert).toContain('text-small');
     expect(wert).toContain('text-foreground-muted');
     expect(wert).toContain('px-4');
     expect(wert).toContain('py-3');
+    expect(wert).toContain('text-pretty');
   });
 
   it('färbt abwechselnde Zeilen mit odd:bg-surface-muted und rundet die Tabelle', () => {

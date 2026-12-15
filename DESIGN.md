@@ -12,7 +12,8 @@ Bei Abweichung gilt der Code; diese Datei beschreibt die Regeln.
 OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARIANTE`).
 - `--background` / `--surface` #FFFFFF: Seitengrund ist **reines Weiß**, nie Creme.
 - `--surface-muted` #F4F6F8 · `--surface-sunken` #EBEDF0 · `--border` #E3E5E9: Tiefe entsteht aus Flächenstufen
-  und Haarlinien, nicht aus Schatten.
+  und Haarlinien, nicht aus Schatten. Ein Kasten in `surface-muted` liegt auf grauer Fläche weiß, sonst wäre er
+  unsichtbar und sein Innenabstand sähe wie ein verrutschter Rand aus.
 - `--foreground` #192133 · `--foreground-muted` #4F5A6D: Text.
 - `--accent` #123780 (Markenblau 262°): Links, Auswahl, Linienzeichnungen, Wortmarke.
 - `--primary` #C04606, Hover #A33901: **Signal-Orange** für genau einen Hauptknopf je Gruppe. Weiße Schrift erreicht
@@ -37,7 +38,7 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   („Kontaktformular“ bleibt ganz); Markennamen mit Bindestrich halten in Überschriften mit Wortverbinder (U+2060)
   zusammen („Mercedes-Benz“). Werte in Kennzahlen-Tafeln stehen unten bündig. Zahl und Einheit hängen mit
   geschütztem Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“), Normbezeichnungen ebenso („DIN&nbsp;EN&nbsp;13637“,
-  `normenZusammen()`). Absätze und Listenpunkte enden nie mit einem
+  `normenZusammen()`), in Produkttiteln auch Typnummern („WS&nbsp;22“, `typenZusammen()`). Absätze und Listenpunkte enden nie mit einem
   Einzelwort (`text-wrap: pretty`).
 
 ## Raster, Abstände, Radien

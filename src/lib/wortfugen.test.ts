@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { mitWortfugen, normenZusammen, WEICHER_TRENNSTRICH } from './wortfugen';
+import { mitWortfugen, normenZusammen, typenZusammen, WEICHER_TRENNSTRICH } from './wortfugen';
 
 const sichtbar = (text: string) => text.replaceAll(WEICHER_TRENNSTRICH, '|');
 
@@ -14,6 +14,9 @@ describe('Trennstellen an der Wortfuge (A-177)', () => {
     );
     expect(sichtbar(mitWortfugen('Sperrschließungen'))).toBe('Sperr|schließungen');
     expect(sichtbar(mitWortfugen('Autoschlüsselgehäuse'))).toBe('Auto|schlüssel|gehäuse');
+    expect(sichtbar(mitWortfugen('Verschlusssicherheit, Angriffswiderstand und Gefahrenfunktion'))).toBe(
+      'Verschluss|sicherheit, Angriffs|widerstand und Gefahren|funktion',
+    );
   });
 
   it('lässt kurze Vorderglieder, Wortanfänge und fremde Wörter unberührt', () => {
@@ -43,5 +46,21 @@ describe('Trennstellen an der Wortfuge (A-177)', () => {
     expect(normenZusammen('nach DIN EN ISO/IEC 27001 und IEC 62443')).toBe(`nach DIN${nbsp}EN${nbsp}ISO/IEC${nbsp}27001 und IEC${nbsp}62443`);
     expect(normenZusammen('Was die DIN verlangt')).toBe('Was die DIN verlangt');
     expect(normenZusammen('Türen ohne Panik')).toBe('Türen ohne Panik');
+  });
+});
+
+describe('Typenbezeichnungen in Produktnamen (A-177)', () => {
+  const nbsp = '\u00a0';
+  it('hält die Nummer am Typkürzel', () => {
+    expect(typenZusammen('BURG-WÄCHTER WinSafe WS 22 Fenstersicherung')).toBe(`BURG-WÄCHTER WinSafe WS${nbsp}22 Fenstersicherung`);
+    expect(typenZusammen('BKS PZ 66 Profilzylinder')).toBe(`BKS PZ${nbsp}66 Profilzylinder`);
+    expect(typenZusammen('ABUS 65 Vorhangschloss aus Messing')).toBe(`ABUS${nbsp}65 Vorhangschloss aus Messing`);
+    expect(typenZusammen('Paniktürverschluss mit Stange nach DIN EN 1125')).toBe(`Paniktürverschluss mit Stange nach DIN${nbsp}EN${nbsp}1125`);
+  });
+  it('lässt Namen ohne Typkürzel unverändert', () => {
+    expect(typenZusammen('BKS Panikschloss Serie 18')).toBe('BKS Panikschloss Serie 18');
+    expect(typenZusammen('ABUS KeyGarage 787')).toBe('ABUS KeyGarage 787');
+    expect(typenZusammen('BURG-WÄCHTER 22')).toBe('BURG-WÄCHTER 22');
+    expect(typenZusammen('Profilzylinder PZ-88')).toBe('Profilzylinder PZ-88');
   });
 });

@@ -22,6 +22,10 @@ const GRUNDWOERTER = [
   'garnituren',
   'gehäuse',
   'lösungen',
+  // Bezeichnungen in Eigenschaften-Tabellen („Verschluss·sicherheit“, „Angriffs·widerstand“, „Gefahren·funktion“)
+  'sicherheit',
+  'widerstand',
+  'funktion',
 ];
 
 const MUSTER = new RegExp(`(?<=\\p{L}{4})(${GRUNDWOERTER.join('|')})`, 'gu');
@@ -50,4 +54,18 @@ const NORM = /\b(?:DIN|EN|ISO|IEC|VdS|ASR)(?:\/IEC)?(?:\s+(?:EN|ISO|IEC)(?:\/IEC
  */
 export function normenZusammen(text: string): string {
   return text.replace(NORM, (norm) => norm.replace(/\s+/g, '\u00a0'));
+}
+
+/**
+ * Typenbezeichnung aus Großbuchstaben und Nummer in Produktnamen: „WS 22“, „PZ 66“, „ABUS 65“. Die Grenzen zählen
+ * Umlaute als Buchstaben, damit „WÄCHTER 22“ nicht als „CHTER 22“ gilt.
+ */
+const TYP = /(?<![\p{L}\p{N}])(\p{Lu}{2,5})\s+(\d[\d/.-]*)(?![\p{L}\p{N}])/gu;
+
+/**
+ * Hält die Nummer an ihrem Typkürzel, damit ein Produkttitel nicht „WinSafe WS“ / „22 Fenstersicherung“ bricht, und
+ * Normen ganz zusammen („nach DIN EN 1125“, A-177).
+ */
+export function typenZusammen(text: string): string {
+  return normenZusammen(text).replace(TYP, '$1\u00a0$2');
 }

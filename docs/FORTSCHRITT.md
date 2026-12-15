@@ -70,6 +70,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, neunte Welle: Auf den Markenseiten ist der Kasten „Fahrzeug nicht gefunden?“ auf grauer Fläche
+  wieder sichtbar und das Info-Zeichen steht neben den Schlüsselarten; die Eigenschaften-Tabelle der Artikel lässt den
+  Werten mehr Platz; Typnummern wie „WS 22“ brechen im Produkttitel nicht mehr ab. Livegang 69 (achte Welle) geprüft.
 - 2026-12-15 · A-177, achte Welle: Produktbilder, die als Szenenfoto geliefert wurden, füllen ihre Karte ohne
   weiße Bänder; „DIN EN 13637“ und andere Normen brechen nicht mehr mitten in der Bezeichnung um; die feste Leiste
   der Roller- und Motorradanfrage ist eine Zeile niedriger. Livegang 68 (siebte Welle) geprüft.

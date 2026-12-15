@@ -2948,3 +2948,36 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   der 4:3-Kopf das ganze Motiv. (2) Normen mit „ISO/IEC“ hielt die neue Regel nicht zusammen; sie kennt jetzt auch
   „ISO/IEC“ und „IEC“ (Testfall dazu, im heutigen Bestand ohne Vorkommen). Der Hinweis auf einen falschen Testpfad im
   Kommentar zu `SZENENFOTOS` war vor der Prüfung berichtigt.
+
+## Livegang 69: Mobile Aufräumrunde, achte Welle (A-177) in der Produktion (2026-12-15 04:00 MEZ, Orchestrator)
+
+- main per Fast-Forward von 3dc5d3dd auf 61d38310 um 03:41, Auslieferung 03:44. `lauf.sh` gegen den Stand nach
+  Livegang 68: 244 Seiten 200, Sitemap 237 Pfade, Messwerte ohne Abweichung; sichtbarer Text auf 243 Seiten gleich
+  (geschützte Leerzeichen in Normen zählen als Leerzeichen), auf /roller-und-kleinstfahrzeuge/anfrage fehlt im
+  Sperrhinweis wie gewollt der Baujahr-Satz, solange kein Baujahr eingetragen ist. robots.txt gleich, fünf
+  Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: Türzusatzschlösser, Türschließer, Ratgeber „Fluchttür richtig ausstatten“ und „Tür
+  elektrisch öffnen“, Roller-Anfrage ohne Mängel (10 Ansichten).
+
+## A-177: Mobile Aufräumrunde, neunte Welle (2026-12-15 04:00 MEZ, Orchestrator)
+
+- Sichtung: 20 weitere Seiten bei 390 px in der Produktion (Branchen Kliniken und Büros, Marken Opel, Toyota und
+  Hyundai, zwei Kategorien, fünf Artikel, acht Ratgeber); Haiku-Sichter mit Haiku-Gegenprüfer: 12 Funde, 7 bestätigt
+  (drei davon derselbe Kasten auf drei Markenseiten). Nicht bestätigt: Silbentrennungen im Fließtext („Rauchab-
+  schnitte“, „Wandmon-tage“, „Vorhang-schloss“), ausgeglichene Überschriften und eine kurze Schlusszeile.
+- Entscheidung Kasten „Fahrzeug nicht gefunden?“: Auf grauer Fläche (Modellliste der Markenseite, Herstellerfläche
+  der Markenübersicht) war der graue Kasten unsichtbar, sein Innenabstand sah wie ein verrutschter Rand aus. Dort
+  steht er jetzt weiß auf grau.
+- Markenseite: Das Info-Zeichen zu den Schlüsselarten stand am Telefon allein unter den Chips; die Zeile bricht nicht
+  mehr um, die Chips brechen in ihrer Liste, das Zeichen bleibt rechts daneben.
+- Eigenschaften-Tabelle: Lange Bezeichnungen („Verschlusssicherheit“) dehnten die Kopfspalte am Telefon über 2/5 und
+  ließen den Werten rund 140 px; die Bezeichnungen trennen jetzt an der Wortfuge („Verschluss-/sicherheit“,
+  `mitWortfugen()` mit den neuen Grundwörtern „sicherheit“, „widerstand“, „funktion“), die Werte haben rund 170 px
+  und enden ohne einzelnes Wort in der letzten Zeile (`text-pretty`). Am Desktop unverändert.
+- Entscheidung Typnummern: `typenZusammen()` hält in Produkttiteln (Artikelseite, Produktkarte) die Nummer an ihrem
+  Kürzel („WinSafe WS 22“ statt „WinSafe WS“ / „22 Fenstersicherung“) und Normen ganz zusammen. Daten, Suche,
+  Strukturdaten und Metadaten behalten den Rohnamen; der Wortlaut bleibt gleich. Der Test der Schließanlagen-Seite
+  vergleicht den Kartentitel deshalb leerzeichen-normalisiert, wie bei Beträgen.
+- Code-Gegenprüfung (zwei Haiku-Prüfer, Haiku-Gegenprüfer): keine bestätigten Fehler. Übernommen als Verbesserung: die
+  Typenregel zählt Umlaute als Buchstaben (kein Treffer „CHTER 22“ in „WÄCHTER 22“) und hält auch „DIN EN 1125“ in
+  Produkttiteln ganz zusammen.
