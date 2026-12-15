@@ -69,3 +69,12 @@ const TYP = /(?<![\p{L}\p{N}])(\p{Lu}{2,5})\s+(\d[\d/.-]*)(?![\p{L}\p{N}])/gu;
 export function typenZusammen(text: string): string {
   return normenZusammen(text).replace(TYP, '$1\u00a0$2');
 }
+
+/**
+ * Hält Marken- und Modellnamen mit Bindestrich in Überschriften zusammen („Mercedes-Benz“, „A-Klasse“, „T-Roc“):
+ * Ein unsichtbarer Wortverbinder (U+2060) nach dem Bindestrich verhindert den Umbruch dort (A-177). Nur für die
+ * Anzeige; Strukturdaten und Metadaten nehmen den Rohnamen.
+ */
+export function namenZusammen(name: string): string {
+  return name.replaceAll('-', '-⁠');
+}

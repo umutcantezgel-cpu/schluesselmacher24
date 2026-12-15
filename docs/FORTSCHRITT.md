@@ -70,6 +70,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, zehnte Welle: Bei Textlinks mit Pfeil („Weiter im Shop“, „Alle …“) steht der Pfeil am Telefon
+  direkt hinter dem letzten Wort, auch wenn der Link zweizeilig wird, statt abgesetzt am rechten Rand; Normen in den
+  Eigenschaften der Artikel („DIN EN 1125“) brechen nicht mehr mitten im Namen; „Mercedes-Benz A-Klasse“ bricht in
+  Überschriften nicht mehr am Bindestrich; die Suche hat oben wieder Luft; „Vertrag widerrufen“ steht bündig wie die
+  übrigen Rechtsseiten. Livegang 70 (neunte Welle) geprüft.
 - 2026-12-15 · A-177, neunte Welle: Auf den Markenseiten ist der Kasten „Fahrzeug nicht gefunden?“ auf grauer Fläche
   wieder sichtbar und das Info-Zeichen steht neben den Schlüsselarten; die Eigenschaften-Tabelle der Artikel lässt den
   Werten mehr Platz; Typnummern wie „WS 22“ brechen im Produkttitel nicht mehr ab. Livegang 69 (achte Welle) geprüft.

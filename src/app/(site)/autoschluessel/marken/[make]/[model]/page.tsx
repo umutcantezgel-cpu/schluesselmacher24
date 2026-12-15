@@ -9,6 +9,7 @@ import type { ImageSlot, KeyKind } from '@/lib/types';
 import { anzahlungBeiBuchungText } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatDuration } from '@/lib/format';
 import { cn } from '@/lib/cn';
+import { namenZusammen } from '@/lib/wortfugen';
 import {
   aufzaehlung,
   eckdaten,
@@ -166,6 +167,9 @@ export default async function ModelPage(props: PageProps) {
   const hatZeichnung = gezeichnet.length > 0;
   const leiste = gezeichnet.length > 3;
   const pfad = `/autoschluessel/marken/${make.slug}/${model.slug}`;
+  // Sichtbare Überschriften halten Namen am Bindestrich zusammen („Mercedes-“ / „Benz A-Klasse“ am Telefon, A-177);
+  // Strukturdaten und Metadaten nehmen die Rohnamen.
+  const fahrzeugImTitel = `${namenZusammen(make.name)} ${namenZusammen(model.name)}`;
   const crumbs = [
     { href: '/autoschluessel', label: 'Autoschlüssel' },
     { href: '/autoschluessel/marken', label: 'Marken' },
@@ -271,7 +275,7 @@ export default async function ModelPage(props: PageProps) {
       />
       <PageHeader
         eyebrow={`${make.name} · Modell`}
-        title={`Autoschlüssel für ${make.name} ${model.name}`}
+        title={`Autoschlüssel für ${fahrzeugImTitel}`}
         lead={texte.einleitung}
         crumbs={crumbs}
         actions={
@@ -380,7 +384,7 @@ export default async function ModelPage(props: PageProps) {
       <Section id="preise" labelledBy="preise-titel">
         <SectionHeading
           id="preise-titel"
-          title={`Leistungen für ${make.name} ${model.name}`}
+          title={`Leistungen für ${fahrzeugImTitel}`}
           lead="Die Preise gelten, wenn Sie noch einen funktionierenden Schlüssel haben. Wo es ohne Schlüssel anders ist, steht das dabei. Es sind dieselben Preise wie bei der Terminanfrage."
         />
         {preise.length > 0 ? (
@@ -444,7 +448,7 @@ export default async function ModelPage(props: PageProps) {
         <Section id="schluesselarten-detail" labelledBy="bauformen-titel">
           <SectionHeading
             id="bauformen-titel"
-            title={`Diese Bauformen kommen beim ${make.name} ${model.name} vor`}
+            title={`Diese Bauformen kommen beim ${fahrzeugImTitel} vor`}
             lead="Welche davon Ihr Fahrzeug hat, erkennen wir an Ihren Schlüsselfotos."
           />
 
@@ -556,7 +560,7 @@ export default async function ModelPage(props: PageProps) {
       {/* Häufige Fragen: Antworten aus Fahrzeugdaten und Preisregeln dieses Modells */}
       {texte.faq.length > 0 && (
         <Section tone="muted" tight labelledBy="fragen-titel">
-          <SectionHeading id="fragen-titel" title={`Häufige Fragen zu ${make.name} ${model.name}`} />
+          <SectionHeading id="fragen-titel" title={`Häufige Fragen zu ${fahrzeugImTitel}`} />
           <Accordion items={texte.faq} className="mt-8 max-w-4xl" />
         </Section>
       )}

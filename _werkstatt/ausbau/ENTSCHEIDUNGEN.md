@@ -2981,3 +2981,38 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Code-Gegenprüfung (zwei Haiku-Prüfer, Haiku-Gegenprüfer): keine bestätigten Fehler. Übernommen als Verbesserung: die
   Typenregel zählt Umlaute als Buchstaben (kein Treffer „CHTER 22“ in „WÄCHTER 22“) und hält auch „DIN EN 1125“ in
   Produkttiteln ganz zusammen.
+
+## Livegang 70: Mobile Aufräumrunde, neunte Welle (A-177) in der Produktion (2026-12-15 04:30 MEZ, Orchestrator)
+
+- main per Fast-Forward von 61d38310 auf 8b175c0d um 04:01, Auslieferung 04:05. `lauf.sh` gegen den Stand nach
+  Livegang 69: 244 Seiten 200, Sitemap 237 Pfade, Messwerte ohne Abweichung; sichtbarer Text auf 233 Seiten gleich,
+  auf 11 Seiten nur um weiche Trennstriche verschieden (Tabellenköpfe der Eigenschaften und zwei Titel mit
+  „…funktion“), ohne sie gleich. robots.txt gleich, fünf Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: Markenseite Hyundai, Markenübersicht, BKS Nuvius, WinSafe, Schließanlagen ohne
+  Mängel (10 Ansichten).
+
+## A-177: Mobile Aufräumrunde, zehnte Welle (2026-12-15 04:45 MEZ, Orchestrator)
+
+- Sichtung: 40 weitere Seiten bei 390 px in der Produktion in zwei Läufen (Marken Ford, Renault, SEAT, Fiat, zehn
+  Modellseiten, fünf Artikel, neunzehn Ratgeber, Suche, unbekannter Code); Haiku-Sichter mit Haiku-Gegenprüfer:
+  25 Funde, 7 bestätigt. Nicht bestätigt: Silbentrennungen an Wortfugen, Chips mit einem Chip in der zweiten Zeile,
+  kurze Schlusszeilen in Metazeilen.
+- Entscheidung Pfeil-Link: Bei zweizeiligen Textlinks („Mehr aus Zusatzschlösser und Fenstersicherungen“) stand der
+  Pfeil als Flex-Kind abgesetzt am rechten Rand. Er steht jetzt im Textfluss hinter dem letzten Wort. Ein
+  Wortverbinder allein hält ihn dort nicht (Browser brechen vor einem eingebetteten SVG immer um; bei 390 px stand
+  „→“ unter „konfigurieren“); Wortverbinder und Pfeil stehen deshalb gemeinsam in einem nicht umbrechenden Span, in
+  Chromium für 200 bis 400 px Breite nachgemessen, mit Zählerspan und Vorlesetext. Die Bildkarte verlor dabei drei
+  wirkungslose Klassen für den Pfeil, der seine Bewegung selbst trägt.
+- Normen in den Eigenschaften der Artikel („DIN EN 1125“) bleiben zusammen (`normenZusammen` auch für Werte).
+- Modellseiten: „Mercedes-Benz“ brach im Titel und in den Abschnittsköpfen am Bindestrich („für Mercedes-“ /
+  „Benz A-Klasse“). `namenZusammen()` hält Marken- und Modellnamen dort zusammen (auch „A-Klasse“, „T-Roc“); die
+  Markenseite nutzt dieselbe Funktion. Strukturdaten, Metadaten und Fließtext behalten den Rohnamen.
+- Seitenkopf ohne Brotkrumen: Der Titel stand 8 px unter der Kopfzeile, auf /suche (ohne Suchzeile) wirkte er
+  angeklebt. Ohne Krumen hält der Kopf oben selbst 32 px, ab 1024 px 48 px.
+- Rechtsseiten: „Vertrag widerrufen“ und die Fassung für eigene Rechtstexte aus dem Backend steckten einen
+  Seitenkopf in das Rechts-Layout und rückten den Titel um einen zweiten Rand ein; beide setzen den Titel jetzt wie
+  die übrigen Rechtsseiten. Wortlaut unverändert.
+- Widerlegt: Brotkrume mit Auslassungspunkten (DESIGN.md sieht das am Telefon so vor); Bild der 404-Seite schmaler
+  als die Spalte (steht wie Knopf und Textlink an der linken Kante; volle Breite hieße ein 334-px-Quadrat in Schwarz
+  vor der Liste „Alle Bereiche“).
+- Code-Gegenprüfung des ersten Teils (zwei Haiku-Prüfer, Haiku-Gegenprüfer): keine Funde.

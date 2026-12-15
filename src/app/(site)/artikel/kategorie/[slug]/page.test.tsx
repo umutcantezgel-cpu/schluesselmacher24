@@ -145,8 +145,8 @@ describe('Artikelliste einer Kategorie', () => {
     const text = await html('test-unter');
     // Die übergeordnete Liste umfasst ihre eigenen Artikel und die der Unterkategorie: zwei.
     expect(text).toMatch(/Zurück zu Test Technik<span[^>]*> \(2\)<\/span>/);
-    // Der Weg zur Shop-Übersicht hat keine Artikelzahl.
-    expect(text).toContain('Alle Shop-Kategorien<svg');
+    // Der Weg zur Shop-Übersicht hat keine Artikelzahl; dem Text folgt direkt der Pfeil (A-177).
+    expect(text).toContain('Alle Shop-Kategorien<span class="whitespace-nowrap">\u2060<svg');
   });
 
   it('ohne Artikel: Kategorien ohne passenden Zylinder bekommen keine Karte und den Standardhinweis (R4)', async () => {

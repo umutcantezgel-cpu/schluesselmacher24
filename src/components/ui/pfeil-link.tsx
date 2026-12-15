@@ -31,17 +31,26 @@ export function PfeilLink({ href, children, variante = 'karte', flaeche = false,
     <Link
       href={href}
       className={cn(
-        'group inline-flex min-h-[44px] items-center gap-2 text-lead leading-7',
+        'group inline-flex min-h-[44px] items-center text-lead leading-7',
         varianten[variante],
         flaeche && 'after:absolute after:inset-0',
         className,
       )}
     >
-      {children}
-      <GlyphPfeilRechts
-        size={16}
-        className="shrink-0 text-accent transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
-      />
+      {/* Der Pfeil steht im Textfluss hinter dem letzten Wort, auch wenn der Text umbricht, statt als Flex-Kind am
+          rechten Rand (A-177). Vor einem eingebetteten SVG erlauben Browser immer einen Umbruch; erst Wortverbinder
+          und Pfeil gemeinsam in einem nicht umbrechenden Span halten ihn am Wort, sonst stünde er allein in der
+          nächsten Zeile („… konfigurieren“ bei 390 px). */}
+      <span>
+        {children}
+        <span className="whitespace-nowrap">
+          {'\u2060'}
+          <GlyphPfeilRechts
+            size={16}
+            className="ml-2 inline-block align-[-0.125em] text-accent transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
+          />
+        </span>
+      </span>
     </Link>
   );
 }

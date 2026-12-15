@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { mitWortfugen, normenZusammen, typenZusammen, WEICHER_TRENNSTRICH } from './wortfugen';
+import { mitWortfugen, namenZusammen, normenZusammen, typenZusammen, WEICHER_TRENNSTRICH } from './wortfugen';
 
 const sichtbar = (text: string) => text.replaceAll(WEICHER_TRENNSTRICH, '|');
 
@@ -62,5 +62,14 @@ describe('Typenbezeichnungen in Produktnamen (A-177)', () => {
     expect(typenZusammen('ABUS KeyGarage 787')).toBe('ABUS KeyGarage 787');
     expect(typenZusammen('BURG-WÄCHTER 22')).toBe('BURG-WÄCHTER 22');
     expect(typenZusammen('Profilzylinder PZ-88')).toBe('Profilzylinder PZ-88');
+  });
+});
+
+describe('Namen mit Bindestrich in Überschriften (A-177)', () => {
+  it('setzt nach jedem Bindestrich einen Wortverbinder und lässt den sichtbaren Namen gleich', () => {
+    expect(namenZusammen('Mercedes-Benz')).toBe('Mercedes-\u2060Benz');
+    expect(namenZusammen('A-Klasse')).toBe('A-\u2060Klasse');
+    expect(namenZusammen('Golf')).toBe('Golf');
+    expect(namenZusammen('Mercedes-Benz').replaceAll('\u2060', '')).toBe('Mercedes-Benz');
   });
 });

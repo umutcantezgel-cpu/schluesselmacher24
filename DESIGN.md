@@ -39,7 +39,10 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   zusammen („Mercedes-Benz“). Werte in Kennzahlen-Tafeln stehen unten bündig. Zahl und Einheit hängen mit
   geschütztem Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“), Normbezeichnungen ebenso („DIN&nbsp;EN&nbsp;13637“,
   `normenZusammen()`), in Produkttiteln auch Typnummern („WS&nbsp;22“, `typenZusammen()`). Absätze und Listenpunkte enden nie mit einem
-  Einzelwort (`text-wrap: pretty`).
+  Einzelwort (`text-wrap: pretty`). Der Pfeil eines Textlinks („… →“, `PfeilLink`) folgt dem letzten Wort im
+  Textfluss, auch wenn der Link umbricht; er steht nie allein in einer Zeile und nie abgesetzt am rechten Rand.
+  Marken- und Modellnamen mit Bindestrich halten in Überschriften zusammen (`namenZusammen()`: „Mercedes-Benz“,
+  „A-Klasse“).
 
 ## Raster, Abstände, Radien
 - Shell 1280 px (Shop 1440 px), Rand 28 px (`--rand-seite`, Tailwind `px-rand`; Randläufer wie Wischleisten mit
@@ -106,7 +109,9 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   ein Wort am Rand angeschnitten; ein langer Name endet mit Auslassungspunkten. Zwischenebenen bleiben im HTML.
 - Seitenkopf mit Bild (`layout/page-header.tsx`): am Telefon steht das Kopfbild 2:1, damit Überschrift, Einleitung und
   Hauptknopf in den ersten Bildschirm über der Aktionsleiste passen, bei langem Kopf (Titel und Einleitung ab 175
-  Zeichen) 3:1; ab 768 px im Format der Bildstelle.
+  Zeichen) 3:1; ab 768 px im Format der Bildstelle. Ohne Brotkrumen hält der Kopf oben selbst Abstand (32 px, ab
+  1024 px 48 px). Innerhalb eines Layouts, das Spalte und Rand schon mitbringt (Rechtsseiten), steht statt des
+  Seitenkopfs ein schlichter Titel.
 - Geführte Abläufe (`flow/flow-shell.tsx`): Am Telefon steht „Weiter“ fest unten mit dem Hinweis, was fehlt; der
   Hinweis nennt nur Fehlendes, keine Längengrenzen (die nennt das Feld). Den Platz für die Leiste hält das
   Seitenende frei (`--untere-leiste`), nie eine Lücke zwischen Formular und den Abschnitten danach.

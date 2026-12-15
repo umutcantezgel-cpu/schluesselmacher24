@@ -10,6 +10,7 @@ import type { KeyKind, VehicleMake } from '@/lib/types';
 import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
+import { namenZusammen } from '@/lib/wortfugen';
 import { aufzaehlung, eckdaten, leistungsPreise, markeIndexierbar, markenTexte, preisAb } from '@/lib/fahrzeug-texte';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { PageHeader } from '@/components/layout/page-header';
@@ -123,7 +124,7 @@ export default async function MakePage(props: PageProps) {
 
   // In Überschriften hält ein unsichtbarer Wortverbinder (U+2060) die Marke am Bindestrich zusammen
   // („Mercedes-“ / „Benz-Modelle“ am Telefon, A-177); sichtbar bleibt der Name gleich, Strukturdaten nehmen make.name.
-  const markeImTitel = make.name.replaceAll('-', '-\u2060');
+  const markeImTitel = namenZusammen(make.name);
 
   const modellSatz =
     `Zu ${make.name} haben wir ${formatNumber(models.length)} ${nomen(models.length, 'Modell', 'Modelle')} hinterlegt.`;

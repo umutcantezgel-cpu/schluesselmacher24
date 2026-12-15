@@ -1,8 +1,6 @@
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical';
 import { LinkJSXConverter, RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
 
-import { PageHeader } from '@/components/layout/page-header';
-import { Section } from '@/components/layout/section';
 import type { RichTextDocument } from '@/lib/types';
 
 /**
@@ -35,16 +33,15 @@ export function Eigentext({ dokument }: { dokument: RichTextDocument }) {
   );
 }
 
-/** Rechtsseite mit Eigentext: Seitentitel aus dem Code, Inhalt aus dem Backend. */
+/**
+ * Rechtsseite mit Eigentext: Seitentitel aus dem Code, Inhalt aus dem Backend. Aufbau wie der eingebaute Entwurf
+ * (schlichter Titel, dann Text); Spalte, Rand und `prose-sm24` bringt das Layout der Rechtsseiten mit (A-177).
+ */
 export function EigentextSeite({ titel, dokument }: { titel: string; dokument: RichTextDocument }) {
   return (
     <>
-      <PageHeader art="arbeit" title={titel} />
-      <Section>
-        <div className="max-w-[797px]">
-          <Eigentext dokument={dokument} />
-        </div>
-      </Section>
+      <h1 className="text-headline font-bold text-balance">{titel}</h1>
+      <Eigentext dokument={dokument} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/cn';
-import { mitWortfugen } from '@/lib/wortfugen';
+import { mitWortfugen, normenZusammen } from '@/lib/wortfugen';
 
 /*
  * Eigenschaften-Tabelle eines Artikels (Dokument 04, Abschnitt 10.10; Dokument 07 F3 Paket B4).
@@ -42,12 +42,13 @@ export function EigenschaftenTabelle({ zeilen, titel, titelVerborgen = false, cl
         {zeilen.map((zeile, index) => (
           <tr key={`${index}-${zeile.name}`} className="odd:bg-surface-muted">
             {/* Lange Bezeichnungen („Verschlusssicherheit“) trennen an der Wortfuge, sonst wächst die Kopfspalte am Telefon
-                über 2/5 und drückt die Werte zusammen; Werte ohne einzelnes Wort in der letzten Zeile (A-177). */}
+                über 2/5 und drückt die Werte zusammen; Werte ohne einzelnes Wort in der letzten Zeile und mit Normen in
+                einem Stück („DIN EN 1125“, A-177). */}
             <th scope="row" className="w-2/5 px-4 py-3 align-top text-small font-semibold text-foreground hyphens-auto">
               {mitWortfugen(zeile.name)}
             </th>
             <td className={cn('px-4 py-3 align-top text-pretty text-small tabular-nums text-foreground-muted', zeile.mono && 'font-mono')}>
-              {zeile.wert}
+              {normenZusammen(zeile.wert)}
             </td>
           </tr>
         ))}

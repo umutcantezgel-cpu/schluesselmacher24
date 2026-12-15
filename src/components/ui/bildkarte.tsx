@@ -171,7 +171,7 @@ export function Bildkarte({
                 href={href}
                 variante="karte"
                 flaeche
-                className="underline-offset-[3px] zeiger:group-hover:underline zeiger:group-hover:decoration-2 [&>svg]:transition-transform [&>svg]:duration-quick zeiger:group-hover:[&>svg]:translate-x-1"
+                className="underline-offset-[3px] zeiger:group-hover:underline zeiger:group-hover:decoration-2"
               >
                 {aktion}
               </PfeilLink>
