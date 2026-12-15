@@ -3217,3 +3217,11 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Entscheidung Weilburg: Betreiber MS Schlüsseldienst mit den Firmendaten aus A-180; Ortsseiten nur für Orte, die
   keine andere Seite des Inhabers abdeckt (keine Gemeinden der Limburger Seite, kein Lahn-Dill-Kreis). Die
   Limburger Seite /weilburg und die Ortsseite Weilburg der Schmiede bleiben bestehen und sind dem Inhaber gemeldet.
+- Nachtrag 22:55: Live-Abnahme der fünf Seiten des Inhabers (lesend). Herborn und Ehringshausen: alle Seiten 200,
+  indexierbar, Canonicals und Firmendaten stimmen. Startseiten-Titel und -Beschreibung jetzt kurz nach Limburger
+  Muster. Strukturdaten bleiben Organization mit Einsatzgebiet ohne Adresse: Ein Locksmith-Eintrag mit der Wetzlarer
+  Anschrift würde Wetzlar stärken, nicht Herborn oder Ehringshausen (R8, R4). Die zweistufigen Weiterleitungen der
+  Hauptdomain liegen in der Domain-Konfiguration (G3) und sind nur gemeldet. Limburg (geteilte Textblöcke der
+  Ortsseiten, Lücken der KI-Sitemap) und Schmiede (Sitemap mit Unicode-Host, Canonical mit Punycode-Host) sind nur
+  gemeldet, nicht geändert. Weilburg: Sitz Wetzlar auf allen Seiten, Widerruf nach § 356 Abs. 5 BGB mit Quelle,
+  Widerspruchsrecht als eigener Abschnitt, keine leeren Preistabellen. main wartet auf die Freigabe des Inhabers.
