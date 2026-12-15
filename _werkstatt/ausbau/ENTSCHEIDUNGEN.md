@@ -3200,3 +3200,20 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   ohne eigene Website, Weilburg (noch nicht online), historische Akten und Schnappschüsse
   (`content/startwerte/2026-10-25`). Nicht belegte Werbeaussagen der Limburger Seite und die Berufsbezeichnung der
   Schmiede nur gemeldet.
+
+## A-181: Stack-Stand aller Seiten, Ranking Herborn und Ehringshausen, Weilburg (2026-12-15 22:25 MEZ, Orchestrator)
+
+- Anlass: Nachrichten des Inhabers vom 15.12.2026 (21:15 und 22:00): Next.js und den übrigen Stack auf allen Seiten
+  auf den neuesten Stand bringen, Herborn und Ehringshausen sollen wie Limburg ranken (Limburg und Schmiede nicht
+  beschädigen), die selbst gesetzten Einschränkungen dieser beiden Seiten entfallen, Weilburg wird unter
+  MS Schlüsseldienst deploybar und rechtssicher; am Ende alles live. Das gilt als Freigabe des Livegangs.
+- Entscheidung Schlüsselmacher24: Next 16.5.1 → 16.5.2, eslint-config-next 16.5.2, Payload und alle
+  `@payloadcms/*` 3.94.2 → 3.96.0 (Patch und Minor nach G7). Der Lockfile-Abgleich löst nur die Einträge von
+  Payload und Next neu; alle übrigen Pakete bleiben auf ihrem Stand. Keine Major-Sprünge (Tailwind 4, TypeScript 7)
+  in diesem Auftrag.
+- Entscheidung Herborn und Ehringshausen: Die bisherigen Prüfregeln, die dort Titel, Ortsteilseiten und Hinweise
+  einschränkten, sind auf Wunsch des Inhabers entfernt; Titel und Aufbau folgen dem Muster der Limburger Seite. Eigene
+  Ortsteil- bzw. Stadtteilseiten mit ortseigenen Angaben statt Austauschtext (R2, R3 bleiben).
+- Entscheidung Weilburg: Betreiber MS Schlüsseldienst mit den Firmendaten aus A-180; Ortsseiten nur für Orte, die
+  keine andere Seite des Inhabers abdeckt (keine Gemeinden der Limburger Seite, kein Lahn-Dill-Kreis). Die
+  Limburger Seite /weilburg und die Ortsseite Weilburg der Schmiede bleiben bestehen und sind dem Inhaber gemeldet.

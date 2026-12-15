@@ -70,6 +70,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-181, Stack aktuell: Next 16.5.2 und Payload 3.96.0 (Patch und Minor). tsc, ESLint, 8564 Tests
+  und der Bau mit 393 Seiten sind grün. Auf Wunsch des Inhabers ranken Herborn und Ehringshausen nach dem Muster
+  der Limburger Seite (eigene Repos, live). Weilburg wird unter MS Schlüsseldienst veröffentlicht; Ortsseiten gibt
+  es nur für Orte, die keine andere Seite des Inhabers abdeckt (ENTSCHEIDUNGEN A-181).
 - 2026-12-15 · A-180, Firmendaten nach Vorgabe des Inhabers: USt-IdNr. jetzt ohne Leerzeichen (DE282140471),
   die Steuernummer 039/863/00160 steht auf Wunsch des Inhabers im Impressum (Block „Steuerliche Angaben“). Die
   Produktion liest die Firmendaten aus der Datenbank; dort gleicht der Seed beim Deploy die alten Startwerte an,
