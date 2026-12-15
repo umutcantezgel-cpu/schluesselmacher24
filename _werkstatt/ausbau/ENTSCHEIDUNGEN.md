@@ -3018,3 +3018,14 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Code-Gegenprüfung des ersten Teils (zwei Haiku-Prüfer, Haiku-Gegenprüfer): keine Funde.
 - Code-Gegenprüfung des zweiten Teils (Blicke „pfeil-recht“ und „namen-kopf“): 2 Funde bestätigt und behoben. Der Eigentext der Rechtsseiten bekommt unter dem schlichten Titel denselben Abstand wie der eingebaute Entwurf (`mt-3`). Die Längenschwelle des Seitenkopfs zählt nur sichtbare Zeichen, Wortverbinder und weiche Trennstriche nicht (`sichtbareLaenge`), damit lange Modellnamen nicht früher ins flache Kopfbild kippen.
 - Wortverbinder stehen im Quelltext nur als Escape `⁠`, nie als rohes Zeichen, damit sie in Prüfungen und Diffs sichtbar bleiben.
+
+## Livegang 71: Mobile Aufräumrunde, zehnte Welle (A-177) in der Produktion (2026-12-15 05:10 MEZ, Orchestrator)
+
+- main per Fast-Forward von 8b175c0d auf ec0727d4 um 04:52 (zehnte Welle samt Nachbesserung der Gegenprüfung),
+  Auslieferung 04:56. `lauf.sh` gegen den Stand nach Livegang 70: 244 Seiten 200, Sitemap 237 Pfade, Messwerte ohne
+  Abweichung. Sichtbarer Text auf 70 Seiten gleich. Auf 175 Seiten unterscheidet er sich nur um Wortverbinder (Pfeil
+  am letzten Wort, Namen mit Bindestrich in Überschriften) und geschützte Leerzeichen (Normen in den Eigenschaften);
+  ohne sie ist der Text auf allen Seiten gleich. robots.txt gleich, fünf Nebendomains 308. Vercel lesend: keine
+  Laufzeitfehler.
+- Produktion bei 390 und 1440 px: Schließanlagen, Mercedes-Benz A-Klasse, Suche „zylinder“, Widerruf erklären,
+  ABUS FTS96 ohne Mängel (10 Ansichten).
