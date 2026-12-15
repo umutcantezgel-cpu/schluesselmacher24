@@ -3016,3 +3016,5 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   als die Spalte (steht wie Knopf und Textlink an der linken Kante; volle Breite hieße ein 334-px-Quadrat in Schwarz
   vor der Liste „Alle Bereiche“).
 - Code-Gegenprüfung des ersten Teils (zwei Haiku-Prüfer, Haiku-Gegenprüfer): keine Funde.
+- Code-Gegenprüfung des zweiten Teils (Blicke „pfeil-recht“ und „namen-kopf“): 2 Funde bestätigt und behoben. Der Eigentext der Rechtsseiten bekommt unter dem schlichten Titel denselben Abstand wie der eingebaute Entwurf (`mt-3`). Die Längenschwelle des Seitenkopfs zählt nur sichtbare Zeichen, Wortverbinder und weiche Trennstriche nicht (`sichtbareLaenge`), damit lange Modellnamen nicht früher ins flache Kopfbild kippen.
+- Wortverbinder stehen im Quelltext nur als Escape `⁠`, nie als rohes Zeichen, damit sie in Prüfungen und Diffs sichtbar bleiben.

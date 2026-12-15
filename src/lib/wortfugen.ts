@@ -76,5 +76,5 @@ export function typenZusammen(text: string): string {
  * Anzeige; Strukturdaten und Metadaten nehmen den Rohnamen.
  */
 export function namenZusammen(name: string): string {
-  return name.replaceAll('-', '-⁠');
+  return name.replaceAll('-', '-\u2060');
 }

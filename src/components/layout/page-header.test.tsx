@@ -64,6 +64,8 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     expect(lang).toContain('max-md:aspect-[3/1]');
     expect(lang).not.toContain('max-md:aspect-[2/1]');
     expect(kopf('x'.repeat(130))).toContain('max-md:aspect-[2/1]');
+    // Unsichtbare Wortverbinder (namenZusammen) zählen nicht zur Länge: 130 sichtbare Zeichen bleiben 2:1.
+    expect(kopf('x-\u2060' + 'x'.repeat(128))).toContain('max-md:aspect-[2/1]');
   });
 
   it('setzt das Kopfbild ab lg rechts (609 und 503 px), mobil vor den Text; es lädt sofort mit Anzeigebreiten', () => {

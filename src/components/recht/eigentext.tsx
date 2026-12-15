@@ -41,7 +41,10 @@ export function EigentextSeite({ titel, dokument }: { titel: string; dokument: R
   return (
     <>
       <h1 className="text-headline font-bold text-balance">{titel}</h1>
-      <Eigentext dokument={dokument} />
+      {/* Abstand zum Titel wie im eingebauten Entwurf (erster Absatz mit mt-3). */}
+      <div className="mt-3">
+        <Eigentext dokument={dokument} />
+      </div>
     </>
   );
 }

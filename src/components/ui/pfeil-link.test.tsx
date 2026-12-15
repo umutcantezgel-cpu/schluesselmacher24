@@ -52,7 +52,7 @@ describe('PfeilLink', () => {
   it('hält den Pfeil am letzten Wort: Wortverbinder und Pfeil stehen gemeinsam in einem nicht umbrechenden Span (A-177)', () => {
     const html = renderToStaticMarkup(<PfeilLink href="/x">Trotzdem Schließanlage konfigurieren</PfeilLink>);
     // Der Wortverbinder allein reicht nicht: Vor einem eingebetteten SVG darf der Browser sonst umbrechen.
-    expect(html).toContain('konfigurieren<span class="whitespace-nowrap">⁠<svg');
+    expect(html).toContain('konfigurieren<span class="whitespace-nowrap">\u2060<svg');
   });
 
   it('macht mit flaeche die ganze Karte klickbar', () => {

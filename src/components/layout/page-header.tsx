@@ -90,6 +90,9 @@ const KOPFBILD_TELEFON = 'max-md:aspect-[2/1]';
 const KOPFBILD_TELEFON_FLACH = 'max-md:aspect-[3/1]';
 const LANGER_KOPF = 175;
 
+/** Sichtbare Länge: Wortverbinder und weiche Trennstriche (`namenZusammen`, `mitWortfugen`) zählen nicht mit. */
+const sichtbareLaenge = (text = '') => text.replace(/[\u00ad\u2060]/g, '').length;
+
 function Haken({ punkte }: { punkte: string[] }) {
   return (
     <ul className="mt-6 space-y-2">
@@ -198,7 +201,7 @@ export function PageHeader({
   }
 
   const mitBild = art === 'erzaehl' && Boolean(bild);
-  const kopfbildTelefon = title.length + (lead?.length ?? 0) >= LANGER_KOPF ? KOPFBILD_TELEFON_FLACH : KOPFBILD_TELEFON;
+  const kopfbildTelefon = sichtbareLaenge(title) + sichtbareLaenge(lead) >= LANGER_KOPF ? KOPFBILD_TELEFON_FLACH : KOPFBILD_TELEFON;
   const zeichnung = art === 'erzaehl' && !mitBild ? (funktion ?? visual) : null;
   const mitSpalte = mitBild || Boolean(zeichnung);
   const mitKrumen = crumbs !== undefined && crumbs.length > 0;
