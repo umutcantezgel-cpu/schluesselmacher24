@@ -260,7 +260,7 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
       {
         question: 'Können wir Rechte nur für bestimmte Zeiten vergeben?',
         answer:
-          'Je nach System ja. Bei ixalo | RFID lassen sich Berechtigungen auf Karten laut Hersteller zeitlich begrenzen, und '
+          'Je nach System ja. Bei ixalo\u00a0|\u00a0RFID lassen sich Berechtigungen auf Karten laut Hersteller zeitlich begrenzen, und '
           + 'der BKS KeyManager hat einen Terminkalender für befristet ausgegebene Schlüssel. Welche Zeiten Sie brauchen, '
           + 'nehmen wir in der Anfrage auf.',
         quellen: ['bks-ixalo-rfid', 'bks-keymanager'],
@@ -486,14 +486,14 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
       {
         question: 'Müssen wir alle Türen auf einmal umrüsten?',
         answer:
-          'Nein. ixalo | SE lässt sich laut Hersteller mit vorhandenen mechanischen Komponenten kombinieren und später '
+          'Nein. ixalo\u00a0|\u00a0SE lässt sich laut Hersteller mit vorhandenen mechanischen Komponenten kombinieren und später '
           + 'ausbauen. Oft werden zuerst die Türen elektronisch, an denen die Nutzer wechseln.',
         quellen: ['bks-ixalo-se'],
       },
       {
         question: 'Wie bekommt ein Dienstleister befristet Zutritt?',
         answer:
-          'Je nach System über eine zeitlich begrenzte Berechtigung. Bei ixalo | RFID nennt der Hersteller das für Karten; '
+          'Je nach System über eine zeitlich begrenzte Berechtigung. Bei ixalo\u00a0|\u00a0RFID nennt der Hersteller das für Karten; '
           + 'der BKS KeyManager hat einen Terminkalender für befristete Ausgaben.',
         quellen: ['bks-ixalo-rfid', 'bks-keymanager'],
       },

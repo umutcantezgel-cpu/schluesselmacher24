@@ -89,7 +89,7 @@ export function BueroBeispiel({ fotos }: { fotos?: Bildstellenfotos }) {
             <p className="text-caption font-semibold text-foreground-muted">Schritt 1</p>
             <h3 className="mt-2 text-title-sm font-semibold text-foreground">Türen festlegen</h3>
             <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-              Zum Beispiel mit ixalo | SE oder ixalo | RFID: Zylinder an den Innentüren, an der Haustür ein Zylinder
+              Zum Beispiel mit ixalo&nbsp;|&nbsp;SE oder ixalo&nbsp;|&nbsp;RFID: Zylinder an den Innentüren, an der Haustür ein Zylinder
               oder Beschlag und für jedes der beiden Garagentore ein eigener Wandleser. So lässt sich für jedes Tor
               getrennt festlegen, wer es öffnet.
             </p>

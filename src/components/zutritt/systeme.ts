@@ -102,7 +102,7 @@ export interface ZutrittSystem {
 export const SYSTEME: readonly ZutrittSystem[] = [
   {
     id: 'ixalo-se',
-    name: 'ixalo | SE',
+    name: 'ixalo\u00a0|\u00a0SE',
     art: 'Elektronisches Schließsystem',
     kurz:
       'Zylinder, Beschläge und Wandleser, die mit einem Transponder öffnen. Lässt sich laut Hersteller mit vorhandener '
@@ -116,7 +116,7 @@ export const SYSTEME: readonly ZutrittSystem[] = [
         text: 'Zum System gehören Zylinder, Schloss, Beschlag, Schutzbeschlag, Wandleser, Transponder und ein Programmiergerät.',
         quelle: 'bks-ixalo-se',
       },
-      { id: 'janus', text: 'Der janus-Zylinder SE verbindet das Wendeschlüsselsystem janus8000 mit ixalo | SE.', quelle: 'bks-ixalo-se' },
+      { id: 'janus', text: 'Der janus-Zylinder SE verbindet das Wendeschlüsselsystem janus8000 mit ixalo\u00a0|\u00a0SE.', quelle: 'bks-ixalo-se' },
       { id: 'zylinder', text: 'Zylinder gibt es auch mit Panikfunktion, beidseitig lesend und als Knaufhalbzylinder.', quelle: 'bks-ixalo-se' },
       { id: 'transponder', text: 'Der Transponder arbeitet aktiv; seinen Batterieverbrauch beschreibt der Hersteller als gering.', quelle: 'bks-ixalo-se' },
       {
@@ -137,7 +137,7 @@ export const SYSTEME: readonly ZutrittSystem[] = [
   },
   {
     id: 'ixalo-rfid',
-    name: 'ixalo | RFID',
+    name: 'ixalo\u00a0|\u00a0RFID',
     art: 'Elektronisches Schließsystem mit RFID',
     kurz:
       'Zylinder, Beschläge und Wandleser, die Karte, Schlüsselanhänger oder Transponder lesen, auf Wunsch auch das '
@@ -304,7 +304,7 @@ export const SYSTEME: readonly ZutrittSystem[] = [
   },
   {
     id: 'bks-hotel',
-    name: 'BKS | hotel',
+    name: 'BKS\u00a0|\u00a0hotel',
     art: 'Zutritt für Hotels',
     kurz: 'Hotellösung aus Hardware für die Zutrittspunkte und einer Hotelsoftware, die den Zugang zu Gästezimmern und weiteren Bereichen steuert.',
     geoeffnetMit: 'Gästekarte',
@@ -342,7 +342,7 @@ export const SYSTEME: readonly ZutrittSystem[] = [
     id: 'gemos-hotel',
     name: 'GEMOS hotel',
     art: 'Ausblick',
-    kurz: 'Eine eigene, weiterführende Lösung für Hotels. Sie ist nicht dasselbe wie BKS | hotel.',
+    kurz: 'Eine eigene, weiterführende Lösung für Hotels. Sie ist nicht dasselbe wie BKS\u00a0|\u00a0hotel.',
     // Einordnung als weiterführende Lösung laut Briefing der Inhaberin (S. 11 und 12), keine Herstellerangabe. Die
     // Erhebung (Abschnitt 6) führt GEMOS hotel nur mit Suchausschnitten, also „unklar“: darum keine Funktionen.
     aussagen: [],

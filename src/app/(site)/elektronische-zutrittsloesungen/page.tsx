@@ -216,8 +216,8 @@ const FALLBACK_FAQ = [
     // Systeme und Quellen: src/components/zutritt/systeme.ts (B28-OBJEKT-02); ixalo pro und BKS | smart bewusst nicht.
     question: 'Welche elektronischen Systeme planen Sie?',
     answer:
-      'Zum Beispiel ixalo | SE und ixalo | RFID von BKS als elektronische Schließsysteme, BKSremote zur Nachrüstung per Funk, '
-      + 'den BKS KeyManager zur Verwaltung, GEMOS access für größere Gebäude und BKS | hotel für Hotels. Welches System '
+      'Zum Beispiel ixalo\u00a0|\u00a0SE und ixalo\u00a0|\u00a0RFID von BKS als elektronische Schließsysteme, BKSremote zur Nachrüstung per Funk, '
+      + 'den BKS KeyManager zur Verwaltung, GEMOS access für größere Gebäude und BKS\u00a0|\u00a0hotel für Hotels. Welches System '
       + 'zu Ihrem Objekt passt, klären wir mit Ihren Angaben.',
   },
   {

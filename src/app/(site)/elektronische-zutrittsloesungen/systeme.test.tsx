@@ -55,7 +55,8 @@ const ALLE_AUSSAGEN = [...SYSTEME.flatMap((s) => s.aussagen), ...WANDLESER_AUSSA
 
 describe('Systeme auf /elektronische-zutrittsloesungen (B28-OBJEKT-02)', () => {
   it('führt je System einen Unterabschnitt mit Anker, in der Reihenfolge des Briefings', () => {
-    expect(SYSTEME.map((s) => s.name)).toEqual([
+    // Leerzeichen-normalisiert: Produktnamen mit Strich halten mit geschütztem Leerzeichen zusammen (A-177)
+    expect(SYSTEME.map((s) => s.name.replace(/\s+/g, ' '))).toEqual([
       'ixalo | SE',
       'ixalo | RFID',
       'BKSremote',
@@ -72,7 +73,7 @@ describe('Systeme auf /elektronische-zutrittsloesungen (B28-OBJEKT-02)', () => {
     const gemosHotel = SYSTEME.find((s) => s.id === 'gemos-hotel')!;
     expect(gemosHotel.ausblick).toBe(true);
     expect(gemosHotel.aussagen).toEqual([]);
-    expect(gemosHotel.kurz).toContain('nicht dasselbe wie BKS | hotel');
+    expect(gemosHotel.kurz.replace(/\s+/g, ' ')).toContain('nicht dasselbe wie BKS | hotel');
   });
 
   it('nennt nur belegte Angaben mit Quelle und Abrufdatum; die Herkunft steht sichtbar auf der Seite', () => {

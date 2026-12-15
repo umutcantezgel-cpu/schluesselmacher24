@@ -2775,7 +2775,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Baujahr … ein“) und ließ beim Roller „ob Ihr Fahrzeug einen Fahrzeugschein hat ein“ stehen; behoben in der
   vierten Welle.
 
-## A-177: Mobile Aufräumrunde, vierte Welle (2026-12-15 01:55 MEZ, Orchestrator)
+## A-177: Mobile Aufräumrunde, vierte Welle (2026-12-15 01:40 MEZ, Orchestrator)
 
 - Anlass: wie die ersten Wellen. Sichtung: 20 weitere Seiten bei 390 px (Markenübersicht, Marke, Modell, Anfrage
   nach Vorlage, Einschicken, zwei Seiten Tür- und Schließtechnik, Alarmtechnik, Zutritt Hotels, Anfrage, Service
@@ -2800,3 +2800,8 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Frage und Fortschritt stehen im ersten Bildschirm). Widerlegt: Knopf „Foto aufnehmen“ und Absatz am Rand der
   Leiste beim Scrollen (Augenblick, am Seitenende frei), Kasten „Unsicher bei den Fotos?“, Produktkarten mit
   „Symbolbild“, Umbrüche in Zwischenüberschriften der Anfrage.
+- Code-Gegenprüfung (5 von 7 Funden bestätigt): Produktnamen mit Strich (ixalo | SE, ixalo | RFID, BKS | hotel)
+  halten jetzt überall zusammen, auch in den Systemdaten, im Büro-Beispiel und in den Fragen der Übersicht; die
+  Beschreibung im Kopf der Suchtreffer bleibt mit normalem Leerzeichen. Der Brotkrumen-Test prüft die ganze Kette,
+  an der das Kürzen hängt. Bewusst so gelassen: der neue Wortlaut des Sperrhinweises (behebt einen Grammatikfehler,
+  Hinweistext, kein Inhalt des Inhabers) und die Kontaktspalte (wie in der dritten Welle festgehalten).

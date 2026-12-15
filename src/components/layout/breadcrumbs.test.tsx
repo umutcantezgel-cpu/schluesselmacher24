@@ -83,6 +83,10 @@ describe('Breadcrumbs am Telefon (A-177)', () => {
     const liste = punkte(html);
     expect(liste.map((p) => p.text)).toEqual(['Startseite', 'Autoschlüssel', 'Marken', 'Volkswagen', 'Golf']);
     expect(liste.map((p) => amTelefonVerborgen(p.klasse))).toEqual([false, true, true, false, true]);
+    // Kürzen braucht die ganze Kette: Listenpunkt, Verweis und Name dürfen schrumpfen, „Startseite“ nicht
+    expect(liste[0].klasse).toContain('max-md:shrink-0');
+    expect(liste[3].klasse).toContain('max-md:min-w-0');
+    expect(html).toMatch(/<a href="\/autoschluessel\/marken\/volkswagen" class="[^"]*max-md:min-w-0[^"]*"><span class="max-md:min-w-0 max-md:truncate">Volkswagen<\/span><\/a>/);
     // Ab 768 px verborgen ist nichts: kein „hidden“ ohne Präfix
     for (const p of liste) expect(p.klasse).not.toMatch(/(^| )hidden( |$)/);
     // Eine Zeile ohne Wischen: nichts läuft am Rand mitten im Wort aus
@@ -98,6 +102,7 @@ describe('Breadcrumbs am Telefon (A-177)', () => {
     const html = renderToStaticMarkup(<Breadcrumbs crumbs={[{ href: '/roller-und-kleinstfahrzeuge', label: name }]} />);
     const liste = punkte(html);
     expect(liste.map((p) => amTelefonVerborgen(p.klasse))).toEqual([false, false]);
+    expect(liste[1].klasse).toContain('max-md:min-w-0');
     const aktuell = html.match(/<span class="([^"]*)" aria-current="page">([^<]*)<\/span>/);
     expect(aktuell![1]).toContain('max-md:truncate');
     expect(aktuell![1]).toContain('max-md:min-w-0');
