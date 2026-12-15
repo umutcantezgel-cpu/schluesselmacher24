@@ -240,7 +240,8 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
               {Array.from({ length: zusatzDaten.max + 1 }, (_, n) => (
                 <option key={n} value={n}>
                   {n === 0
-                    ? `Keine (${formatNumber(zusatzDaten.inklusive)} Schlüssel inklusive)`
+                    ? // „inkl.“ statt „inklusive“: passt am Telefon (360 px) ganz ins geschlossene Feld (A-177).
+                      `Keine (${formatNumber(zusatzDaten.inklusive)} Schlüssel inkl.)`
                     : `${zusatzschluesselText(n)} (+${formatCents(n * zusatzDaten.priceCents)}) · ${formatNumber(zusatzDaten.inklusive + n)} Schlüssel je Zylinder`}
                 </option>
               ))}

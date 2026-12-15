@@ -18,7 +18,8 @@ describe('AufgabenKacheln', () => {
     for (const aufgabe of AUFGABEN) {
       expect(html).toContain(`<h2`);
       expect(html).toContain(`href="${aufgabe.href}"`);
-      expect(html).toContain(aufgabe.titel);
+      // Weiche Trennstriche an der Wortfuge („Auto·schlüssel“) sind unsichtbar; der Titel bleibt derselbe.
+      expect(html.replaceAll('\u00ad', '')).toContain(aufgabe.titel);
       expect(html).toContain(aufgabe.satz);
     }
     expect(html.match(/<h2/g)).toHaveLength(6);

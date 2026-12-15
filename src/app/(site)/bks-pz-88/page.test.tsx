@@ -108,7 +108,7 @@ describe('Produktseite /bks-pz-88 (Shopvorgabe 10.12.2026, A-124)', () => {
     const h = await html(Uebersicht);
     expect(h.indexOf('>4. Zusatzschlüssel<')).toBeGreaterThan(h.indexOf('>3. Gefahrenfunktion<'));
     expect(h.indexOf('>3. Gefahrenfunktion<')).toBeGreaterThan(-1);
-    expect(h).toContain('<option value="0" selected="">Keine (3 Schlüssel inklusive)</option>');
+    expect(h).toContain('<option value="0" selected="">Keine (3 Schlüssel inkl.)</option>');
     expect(t).toContain(`2 Zusatzschlüssel (+${euro(1580)}) · 5 Schlüssel je Zylinder`);
     expect(h).toContain('<option value="10">');
     expect(h).not.toContain('<option value="11">');

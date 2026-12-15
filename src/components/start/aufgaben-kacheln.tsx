@@ -6,6 +6,7 @@ import { motionStyle } from '@/components/visual/motion/motion-style';
 import { TiltCard } from '@/components/visual/motion/tilt-card';
 import { cn } from '@/lib/cn';
 import type { Aufgabe } from '@/lib/start/aufgaben';
+import { mitWortfugen } from '@/lib/wortfugen';
 
 /*
  * Aufgaben-Kacheln (Dokument 07, Abschnitt 7; Dokument 08, Abschnitt 5; F3 Paket B2).
@@ -47,10 +48,10 @@ export function AufgabenKacheln({ kacheln, ueberlappend = true, verzoegerung = 0
                   radius="keiner"
                   className="w-[88px] shrink-0 lg:w-[112px]"
                 />
-                {/* Trennung an der Wortfuge („Zutritts-lösungen“ statt „Zutrittslö-sungen“): nach dem Strich mindestens 7 Zeichen (A-177). */}
+                {/* Trennung an der Wortfuge („Zutritts-lösungen“, „Auto-schlüssel“ statt „Autoschlüss-el“): weiche Trennstriche aus mitWortfugen, sonst nach dem Strich mindestens 7 Zeichen (A-177). */}
                 <h2 className="mt-4 text-lead leading-6 font-bold text-foreground hyphens-auto [hyphenate-limit-chars:12_5_7] lg:text-title lg:leading-[26px]">
                   <Link href={kachel.href} className="after:absolute after:inset-0 focus-visible:outline-none">
-                    {kachel.titel}
+                    {mitWortfugen(kachel.titel)}
                   </Link>
                 </h2>
                 <p className="mt-1 text-small leading-[22px] text-foreground-muted">{kachel.satz}</p>

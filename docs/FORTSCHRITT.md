@@ -70,6 +70,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, elfte Welle: Bei 360 px (häufigste Android-Breite) brechen die Kacheltitel der Startseite an
+  der Wortfuge („Auto-schlüssel“, „Schließ-anlage“) statt mitten im Wort. Der Platzhalter der Suchzeile passt am
+  Telefon ganz ins Feld („Produkt, Code oder Leistung“). Berater- und WhatsApp-Knopf treten zurück, solange man ein
+  Feld ausfüllt. Die Zusatzschlüssel-Auswahl beim BKS PZ 88 wird nicht mehr abgeschnitten. Warenkorb und Kasse
+  mit Inhalt sind am Telefon gesichtet und ohne Befund.
 - 2026-12-15 · A-177, zehnte Welle: Bei Textlinks mit Pfeil („Weiter im Shop“, „Alle …“) steht der Pfeil am Telefon
   direkt hinter dem letzten Wort, auch wenn der Link zweizeilig wird, statt abgesetzt am rechten Rand; Normen in den
   Eigenschaften der Artikel („DIN EN 1125“) brechen nicht mehr mitten im Namen; „Mercedes-Benz A-Klasse“ bricht in

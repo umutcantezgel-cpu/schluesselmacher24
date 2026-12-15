@@ -213,4 +213,12 @@ describe('Platzhalter des Feldes', () => {
     expect(markup).toContain('placeholder="Produkt, Schlüsselcode oder Leistung suchen"');
     expect(markup).toContain('>Website durchsuchen</label>');
   });
+
+  it('nimmt am Telefon und im Menü die kurze Fassung, die ganz ins Feld passt (A-177)', () => {
+    for (const variante of ['mobil', 'menue'] as const) {
+      const markup = html(variante);
+      expect(markup).toContain('placeholder="Produkt, Code oder Leistung"');
+      expect(markup).toContain('>Website durchsuchen</label>');
+    }
+  });
 });

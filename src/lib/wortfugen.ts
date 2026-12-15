@@ -12,12 +12,15 @@ const GRUNDWOERTER = [
   'verriegelungen',
   'sicherungen',
   'schließungen',
+  'schließung',
+  'schließend',
   'schlösser',
   'schlüssel',
   'zylinder',
   'beschläge',
   'tresore',
   'anlagen',
+  'anlage',
   'technik',
   'garnituren',
   'gehäuse',
@@ -26,20 +29,29 @@ const GRUNDWOERTER = [
   'sicherheit',
   'widerstand',
   'funktion',
+  // Kacheltitel der Startseite am Telefon: „Schließ·anlage“, „Gleich·schließende“; Adjektive auf -nische sind keine
+  // Komposita, laufen aber in 101 px schmalen Kacheln über den Rand („Elektro·nische“, „Mecha·nische“).
+  'nische',
 ];
 
 const MUSTER = new RegExp(`(?<=\\p{L}{4})(${GRUNDWOERTER.join('|')})`, 'gu');
 
 export const WEICHER_TRENNSTRICH = '\u00ad';
 
+/** Feste Fugen für Wörter mit kurzem Vorderglied, die das Muster (mindestens vier Buchstaben davor) nicht erfasst. */
+const FESTE_FUGEN = new Map([['einschicken', 3]]);
+
 /**
  * Setzt weiche Trennstriche vor bekannte Grundwörter langer Komposita. `abLaenge` beschränkt das auf Wörter, die
  * mindestens so lang sind (Seitentitel: nur Wörter, die am Telefon nicht in eine Zeile passen).
  */
 export function mitWortfugen(text: string, abLaenge = 0): string {
-  return text.replace(/\p{L}+/gu, (wort) =>
-    wort.length >= abLaenge ? wort.replace(MUSTER, `${WEICHER_TRENNSTRICH}$1`) : wort,
-  );
+  return text.replace(/\p{L}+/gu, (wort) => {
+    if (wort.length < abLaenge) return wort;
+    const fuge = FESTE_FUGEN.get(wort.toLowerCase());
+    if (fuge) return wort.slice(0, fuge) + WEICHER_TRENNSTRICH + wort.slice(fuge);
+    return wort.replace(MUSTER, `${WEICHER_TRENNSTRICH}$1`);
+  });
 }
 
 /**

@@ -19,6 +19,17 @@ describe('Trennstellen an der Wortfuge (A-177)', () => {
     );
   });
 
+  it('trennt die Kacheltitel der Startseite und lange Seitentitel an der Fuge (A-177, 360 px)', () => {
+    expect(sichtbar(mitWortfugen('Autoschlüssel'))).toBe('Auto|schlüssel');
+    expect(sichtbar(mitWortfugen('Schließanlage'))).toBe('Schließ|anlage');
+    expect(sichtbar(mitWortfugen('Elektronische Zutrittslösungen'))).toBe('Elektro|nische Zutritts|lösungen');
+    expect(sichtbar(mitWortfugen('Gleichschließende Zylinder (Sperrschließung)', 16))).toBe(
+      'Gleich|schließende Zylinder (Sperrschließung)',
+    );
+    expect(sichtbar(mitWortfugen('Verschiedenschließend'))).toBe('Verschieden|schließend');
+    expect(sichtbar(mitWortfugen('Schlüssel einschicken'))).toBe('Schlüssel ein|schicken');
+  });
+
   it('lässt kurze Vorderglieder, Wortanfänge und fremde Wörter unberührt', () => {
     for (const text of ['Schlüssel nach Code', 'Zylinder', 'Panikschloss', 'Tür-Schlösser', 'Ihr Schlüssel']) {
       expect(sichtbar(mitWortfugen(text)), text).toBe(text);

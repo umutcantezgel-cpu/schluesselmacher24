@@ -1807,11 +1807,14 @@ header a[aria-label$='Startseite'] > span {
 /* Am Telefon warten die Knöpfe im ersten Bildschirm (Hauptknopf frei, wie in der Schmiede) und bleiben in
    Abläufen weg, wo auch die Aktionsleiste fehlt: Dort führt „Weiter“, und kein Eingabefeld liegt darunter.
    Beim Lesen (Kopf beim Runterscrollen weg, `data-kopf`) treten sie mit dem Kopf zurück und kehren mit ihm
-   zurück, sobald man hochscrollt (A-177): Text und Links darunter bleiben frei, die Aktionsleiste bleibt stehen. */
+   zurück, sobald man hochscrollt (A-177): Text und Links darunter bleiben frei, die Aktionsleiste bleibt stehen.
+   Solange ein Feld im Inhalt den Fokus hat (Eingabe, Auswahl, Fehlerhinweis nach „In den Warenkorb“), treten sie
+   ebenfalls zurück: Sie lägen sonst auf dem rechten Rand des Feldes (A-177). */
 @media (max-width: 767.98px) {
   html[data-schwebe-warten] .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet']),
   body:has([data-kopf='weg']) .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet'], :focus-visible),
-  body:has(.sm24-ablauf:not([data-eingebettet])) .sm24-schwebend {
+  body:has(.sm24-ablauf:not([data-eingebettet])) .sm24-schwebend,
+  body:has(main :is(input, select, textarea):focus) .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet']) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;

@@ -122,6 +122,13 @@ describe('Kopfverhalten: Darstellung im Kopf und in globals.css', () => {
     );
   });
 
+  it('nimmt am Telefon die Schwebeknöpfe zurück, solange ein Feld im Inhalt den Fokus hat (A-177)', () => {
+    const telefon = CSS.slice(CSS.indexOf('@media (max-width: 767.98px) {\n  html[data-schwebe-warten]'));
+    expect(telefon).toMatch(
+      /^@media \(max-width: 767\.98px\) \{[^}]*body:has\(main :is\(input, select, textarea\):focus\) \.sm24-schwebend:not\(\[data-wurf='gezogen'\], \[data-wurf='fliegt'\], \[data-wurf='rastet'\]\)[^}]*\{\s*opacity: 0;\s*visibility: hidden;\s*pointer-events: none;/,
+    );
+  });
+
   it('klebt in Abläufen nicht; Sprungabstände nach Dokument 06, 12.1', () => {
     expect(CSS).toMatch(/body:has\(\.sm24-ablauf:not\(\[data-eingebettet\]\)\) \[data-kopf\] \{\s*position: relative;\s*transform: none;/);
     expect(CSS).toMatch(/html:has\(\.sm24-ablauf:not\(\[data-eingebettet\]\)\) \{\s*--header-height: 0px;/);

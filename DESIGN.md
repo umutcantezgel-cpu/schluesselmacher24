@@ -32,8 +32,9 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Überschriften.
 - Trennung: am Telefon trennen Überschriften nur Wörter ab 14 Zeichen (`hyphenate-limit-chars: 14 5 5`, kein
   „mecha-nischer“); Fließtext erst ab 10 Zeichen mit je 4 (kein „Zy-linder“). Schmale Kacheltitel trennen an der
-  Wortfuge: `mitWortfugen()` setzt weiche Trennstriche vor bekannte Grundwörter („Mehrfach-verriegelungen“), sonst
-  `hyphenate-limit-chars: 12 5 7`. Seitentitel bekommen die Wortfugen nur in Wörtern ab 16 Zeichen und nur am
+  Wortfuge: `mitWortfugen()` setzt weiche Trennstriche vor bekannte Grundwörter („Mehrfach-verriegelungen“,
+  „Auto-schlüssel“, „Schließ-anlage“, „Elektro-nische“), sonst `hyphenate-limit-chars: 12 5 7`; nie ein Umbruch
+  mitten im Wort ohne Strich („Autoschlüss|el“), auch nicht bei 360 px. Seitentitel bekommen die Wortfugen nur in Wörtern ab 16 Zeichen und nur am
   Telefon, die Einleitung im Seitenkopf trennt am Telefon wie Fließtext; Verweise im Fließtext trennen nie
   („Kontaktformular“ bleibt ganz); Markennamen mit Bindestrich halten in Überschriften mit Wortverbinder (U+2060)
   zusammen („Mercedes-Benz“). Werte in Kennzahlen-Tafeln stehen unten bündig. Zahl und Einheit hängen mit
@@ -118,13 +119,15 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Verweise im Satz (Telefon, Rückruf): 44-px-Trefferfläche als Polster mit gleich großem Gegenrand
   (`-my-3 inline-block py-3`), damit die Zeile nicht höher steht als ihre Nachbarn.
 - Suchzeile am Telefon (`layout/site-header.tsx`): unter dem Kopf auf jeder Seite außer /suche, wo das Feld der
-  Seite gleich darunter steht; nie zwei Suchfelder übereinander.
+  Seite gleich darunter steht; nie zwei Suchfelder übereinander. Ihr Platzhalter passt ab 360 px ganz ins Feld
+  („Produkt, Code oder Leistung“); nur der breite Kopf am Desktop trägt die lange Fassung.
 - Schwebeknöpfe (`kontakt/schwebe-knoepfe.tsx`, `.sm24-schwebend`): rechts unten, höchstens zwei übereinander,
   je 52 px. Oben der KI-Berater (Fläche `surface-ink`, Glyphe Nachricht, `rounded-knopf`, nur Symbol mit Namen
   für Screenreader), darunter WhatsApp (kreisrund in der fremden Markenfarbe `whatsapp`, nur dort; lässt sich
   werfen und rastet am Rand ein, ruhig ohne Wurf). Ab 1024 px im Rand neben der Inhaltsspalte, am Telefon über der
   unteren Leiste (`--untere-leiste`); im ersten Bildschirm langer Seiten und in Abläufen verborgen, beim Lesen
-  (Kopf beim Runterscrollen weg) treten sie mit dem Kopf zurück und kehren mit ihm zurück. Nie Orange:
+  (Kopf beim Runterscrollen weg) treten sie mit dem Kopf zurück und kehren mit ihm zurück; solange ein Feld im
+  Inhalt den Fokus hat, ebenso (sie lägen sonst auf dem rechten Feldrand). Nie Orange:
   der Hauptknopf der Seite bleibt der einzige.
 - Berater-Leiste (`berater/berater-schublade.tsx`): ab 1024 px eine angedockte Karte rechts unten ohne Schleier,
   die Seite bleibt bedienbar und das Gespräch übersteht Seitenwechsel; darunter eine Schublade von rechts mit

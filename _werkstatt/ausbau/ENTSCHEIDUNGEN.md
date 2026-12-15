@@ -3029,3 +3029,35 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Laufzeitfehler.
 - Produktion bei 390 und 1440 px: Schließanlagen, Mercedes-Benz A-Klasse, Suche „zylinder“, Widerruf erklären,
   ABUS FTS96 ohne Mängel (10 Ansichten).
+
+## A-177: Mobile Aufräumrunde, elfte Welle (2026-12-15 05:20 MEZ, Orchestrator)
+
+- Zwei Sichtungen mit Haiku-Prüfer und Haiku-Gegenprüfer:
+  - Interaktive Zustände bei 390 px: Menü, Suchvorschläge, Berater, Anfrage- und Terminformular, Warenkorb und
+    Kasse mit Inhalt (BKS PZ 88, erfundene Auswahl, keine Sendung). 4 Funde bestätigt.
+  - 20 Hauptseiten bei 360 × 780 px (häufigste Android-Breite). 10 Funde bestätigt.
+- Entscheidung: Der Platzhalter der Suchzeile heißt am Telefon und im Menü „Produkt, Code oder Leistung“. Die lange
+  Fassung endete in „oder L…“ bzw. „od…“. Gemessen passt die kurze ab 360 px ganz ins Feld. Der Desktop-Kopf behält
+  „Produkt, Schlüsselcode oder Leistung suchen“. Beide sind eigene Entwürfe (R10), keine Vorgabe des Inhabers.
+- Entscheidung: Schwebeknöpfe treten am Telefon zurück, solange ein Feld im Inhalt den Fokus hat. Sie lagen nach
+  „In den Warenkorb“ ohne Größe auf dem rechten Rand des nächsten Auswahlfelds.
+- Entscheidung: Kacheltitel der Startseite laufen durch `mitWortfugen()`. Bei 360 px brachen „Autoschlüss|el“,
+  „Schließanla|ge“ und „Elektronisch|e“ ohne Strich um: Die Wörter sind 116 bis 122 px breit, die Kachel hat 101 px,
+  und `hyphenate-limit-chars: 12 5 7` ließ keine Trennstelle zu. Neue Grundwörter: „anlage“, „schließung“,
+  „schließend“, die Endung „nische“; feste Fuge „ein·schicken“ (Vorderglied unter vier Buchstaben, sonst bei 320 px
+  „einschick|en“). Damit trennt auch der Seitentitel „Gleich-schließende Zylinder“ an der Fuge statt
+  „Gleichschlie-ßende“.
+- Entscheidung: Die Zusatzschlüssel-Option „Keine (3 Schlüssel inkl.)“ statt „inklusive“, weil das geschlossene
+  Feld bei 360 px abschnitt. Anzahl und Preise unverändert.
+- Widerlegt bzw. bewusst so:
+  - Orange Hero-Knöpfe „Kontrast 2,6:1“: Die Schrift ist dunkel, nicht weiß; gemessen etwa 6:1.
+  - Shop-Karten am rechten Rand: Wischleiste.
+  - „Mercedes-/Benz“ in der Markenkachel des Terminformulars: Umbruch am Bindestrich ist dort richtig, zusammengehalten
+    liefe der Name über.
+  - Karte unter der festen Weiter-Leiste: normales Scrollen.
+  - Platzhalter-Funde auf Fotos vom Stand davor.
+- Bewusst offen: Bei 360 × 780 px liegt der Hauptknopf von „Schlüssel nach Vorlage“ an der Falz unter der unteren
+  Leiste. Auf echten Telefonen ist der erste Bildschirm mit Browserleisten noch kürzer. Die Hauptwege trägt dort
+  die Aktionsleiste. Ein flacheres Kopfbild bei geringer Höhe wäre die Abhilfe, ist aber eine Gestaltungsfrage über
+  alle Unterseiten und wird nicht nachts entschieden.
+- Code-Gegenprüfung (zwei Haiku-Prüfer, Blicke „wortfugen“ und „css-suche“): keine Funde.

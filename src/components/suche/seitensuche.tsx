@@ -288,7 +288,8 @@ export function Seitensuche({ variante, startwert = '', className }: Seitensuche
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        placeholder="Produkt, Schlüsselcode oder Leistung suchen"
+        // Am Telefon passt der lange Platzhalter nicht ins Feld und endete in „oder L…“; die kurze Fassung passt ab 360 px (A-177).
+        placeholder={variante === 'kopf' ? 'Produkt, Schlüsselcode oder Leistung suchen' : 'Produkt, Code oder Leistung'}
         className={cn(
           // Schmale Felder kürzen den Platzhalter mit Auslassungszeichen statt ihn hart abzuschneiden (A-111, Folgepaket).
           'w-full text-ellipsis rounded-feld border border-input bg-surface text-foreground placeholder:text-foreground-subtle zeiger:hover:border-foreground-muted focus-visible:border-ring',
