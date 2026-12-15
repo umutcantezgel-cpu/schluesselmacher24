@@ -11,6 +11,22 @@ const HILFE: HilfeKontakt = {
   erreichbarkeit: { kernaussage: 'Erreichbar nach Absprache', zeilen: ['Zeile des Inhabers'], rundUmDieUhr: false },
 };
 
+/**
+ * Verweise im Satz: 12 px Polster oben und unten (py-3) mit gleichem Gegenrand (-my-3) auf einer Zeile von
+ * mindestens 15 px × 1,5 = 22,5 px (text-small; nichts im Baustein verengt die Zeilenhöhe) ergeben 46,5 px.
+ */
+function pruefeZieleImSatz(html: string, anzahl: number) {
+  const ziele = html.match(/<a [^>]*class="([^"]*)"/g) ?? [];
+  expect(ziele).toHaveLength(anzahl);
+  for (const ziel of ziele) {
+    expect(ziel).toMatch(/(^|[" ])py-3( |")/);
+    expect(ziel).toMatch(/(^|[" ])-my-3( |")/);
+    expect(ziel).toMatch(/(^|[" ])inline-block( |")/);
+  }
+  expect(html).toContain('text-small');
+  expect(html).not.toMatch(/(^|[" ])(leading-(none|tight|snug|[0-4])|text-(xs|caption))( |")/);
+}
+
 describe('Hilfeblock in den Formularen (FA-QA-02)', () => {
   it('zeigt Telefon als Verweis, die Erreichbarkeit im Wortlaut der Einstellungen und den Rückruf', () => {
     const html = renderToStaticMarkup(<HilfeBlock hilfe={HILFE} stelle="masse" />);
@@ -50,17 +66,13 @@ describe('Hilfeblock in den Formularen (FA-QA-02)', () => {
 
   it('Verweise sind mindestens 44 px hoch, Texte nicht kleiner als 15 px', () => {
     const html = renderToStaticMarkup(<HilfeBlock hilfe={HILFE} spaeter />);
-    // Verweise im Satz (A-177): Zeile 15 px × 1,5 = 22,5 px plus 2 × 12 px Polster (py-3) = 46,5 px Trefferfläche;
-    // der Gegenrand (-my-3) hält die Zeile gleich hoch wie ihre Nachbarn.
-    const ziele = html.match(/<a [^>]*class="([^"]*)"/g) ?? [];
-    expect(ziele).toHaveLength(2);
-    for (const ziel of ziele) {
-      expect(ziel).toMatch(/(^|[" ])py-3( |")/);
-      expect(ziel).toMatch(/(^|[" ])-my-3( |")/);
-      expect(ziel).toMatch(/(^|[" ])inline-block( |")/);
-    }
-    expect(html).toContain('text-small');
+    pruefeZieleImSatz(html, 2);
     expect(html).not.toContain('text-caption');
+  });
+
+  it('auch im Hinweis nach einem Fehler beim Absenden sind beide Verweise mindestens 44 px hoch', () => {
+    pruefeZieleImSatz(renderToStaticMarkup(<AbsendeFehler fehler="x" hilfe={HILFE} />), 1);
+    pruefeZieleImSatz(renderToStaticMarkup(<AbsendeFehler fehler="x" />), 1);
   });
 
   it('kein eigener Satz zu Zeiten und keine Gedankenstriche', () => {

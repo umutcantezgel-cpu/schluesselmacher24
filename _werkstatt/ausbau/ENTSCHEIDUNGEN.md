@@ -2731,7 +2731,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   /artikel/kategorie/schliesszylinder ohne Mängel; die lange Krume endet am Telefon mit Auslassungspunkten, ab
   1440 px ungekürzt.
 
-## A-177: Mobile Aufräumrunde, dritte Welle (2026-12-15 01:30 MEZ, Orchestrator)
+## A-177: Mobile Aufräumrunde, dritte Welle (2026-12-15 01:10 MEZ, Orchestrator)
 
 - Anlass: wie die ersten Wellen. Sichtung: 20 weitere Seiten bei 390 px (BKS PZ88, ABUS Magtec, Einschicken,
   Motorrad, Roller, Fahrrad, Beratung, Partner, Informationsportal, Kundenservice, Ratgeber, Branchen,
@@ -2754,4 +2754,11 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Widerlegt oder bewusst so gelassen: Trennung „gleichschlie-ßende“ (richtige Silbe), fünfzeilige Überschrift
   ABUS Magtec (lesbar, Knopf jetzt frei), „MT-/07“ im Beispieltext, Preisleiste auf BKS PZ88, Kontrast des Knopfs
   auf Sicherheitstechnik (dunkle Schrift auf hellem Orange, kein Mangel).
+- Code-Gegenprüfung (Haiku aus zwei Blickwinkeln mit Gegenprüfern, 5 Funde, 4 bestätigt): Die Verweise im
+  Hinweis nach einem Fehler beim Absenden bekommen dieselbe 46,5-px-Trefferfläche wie im Hilfekasten (vorher
+  etwa 24 px). Der Test rechnet das Maß jetzt nach: Polster, Gegenrand, `text-small` und keine verengte
+  Zeilenhöhe im Baustein. Bewusst so gelassen: die Kontaktspalte ohne Foto entfällt auch am Desktop (zwei leere
+  Rahmen trugen dort ebenso wenig; Kopf und Inhalt stehen links wie auf jeder Seite) und der Sperrhinweis ohne
+  Längengrenzen (Hinweistext, kein Inhalt des Inhabers; die Felder nennen ihre Grenze weiter). Widerlegt: das
+  404-Bild an der Textkante unter 1024 px ist die gewollte Änderung der zweiten Welle.
 
