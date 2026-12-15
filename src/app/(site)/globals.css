@@ -1088,15 +1088,33 @@ header a[aria-label$='Startseite'] > span {
   display: none;
 }
 
-:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang {
+:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang,
+:where(:root.sm24-intro[data-bewegung='an']) body::before {
   position: fixed;
   inset: 0;
   z-index: 80;
+  /* Zwei Animationen (A-177): Das Heben ist reines transform und läuft auf dem Compositor, auch während die Seite
+     noch hydriert; `visibility` in denselben Keyframes zwang es auf den Hauptthread, gedrosselt stockte es um bis
+     zu 200 ms. Das Verbergen folgt als eigene Stufe am Ende. */
+  animation:
+    sm24-vorhang-heben var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both,
+    sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) both;
+}
+
+:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang {
   display: flex;
   align-items: center;
   justify-content: center;
   border-bottom: 2px solid oklch(var(--accent));
-  animation: sm24-vorhang-heben var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;
+}
+
+/* Deckung ab dem ersten Bild (A-177): Der Vorhang steht im HTML erst nach Topbar und Kopf; gedrosselt malte das
+   Telefon diese sonst kurz auf Weiß. Dieselbe Fläche hebt sich mit denselben Zeiten; da sie früher beginnt, liegt
+   sie danach ganz unter dem Vorhang. Das gilt, solange er binnen 1,05 s nach dem Body ankommt: Layout und Startseite
+   gehen in einem Zug hinaus (kein Suspense, keine loading.tsx). */
+:where(:root.sm24-intro[data-bewegung='an']) body::before {
+  content: '';
+  background-color: oklch(var(--surface-ink));
 }
 
 .sm24-vorhang-marke {
@@ -1113,7 +1131,11 @@ header a[aria-label$='Startseite'] > span {
 }
 
 @keyframes sm24-vorhang-heben {
-  to { transform: translate3d(0, -100%, 0); visibility: hidden; }
+  to { transform: translate3d(0, -100%, 0); }
+}
+
+@keyframes sm24-vorhang-weg {
+  to { visibility: hidden; }
 }
 
 @keyframes sm24-vorhang-inhalt {

@@ -3107,7 +3107,7 @@ Haiku-Prüfer und Haiku-Gegenprüfer; jeder bestätigte Fund am Foto und am Code
 - Code-Gegenprüfung (zwei Haiku-Prüfer, Blicke „css-raster“ und „schrittliste“, Haiku-Gegenprüfer): ein bestätigter
   Kleinfund, die ungenutzte Prop `className` der Schrittliste (toter Code), entfernt; sonst keine Funde.
 
-## Livegang 73: Mobile Aufräumrunde, zwölfte Welle (A-177) in der Produktion (2026-12-15 06:05 MEZ, Orchestrator)
+## Livegang 73: Mobile Aufräumrunde, zwölfte Welle (A-177) in der Produktion (2026-12-15 05:59 MEZ, Orchestrator)
 
 - main per Fast-Forward von 1ab73313 auf 42e59c7a um 05:49 (zwölfte Welle samt Nachbesserung), Auslieferung 05:52.
   `lauf.sh` gegen den Stand nach Livegang 72: 244 Seiten 200, Sitemap 237 Pfade, Messwerte ohne Abweichung. Sichtbarer
@@ -3117,3 +3117,48 @@ Haiku-Prüfer und Haiku-Gegenprüfer; jeder bestätigte Fund am Foto und am Code
   Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
 - Produktion bei 390 und 1440 px: Schlüssel nach Vorlage, Schließanlagen, Tür- und Schließtechnik, Branche Schulen,
   Schlüssel nach Code ohne Mängel (10 Ansichten).
+
+## A-177: Mobile Aufräumrunde, dreizehnte Welle (2026-12-15 06:46 MEZ, Orchestrator)
+
+Eingangsvorhang und Seitenwechsel auf einem gedrosselten Telefon (390 px, CPU vierfach gedrosselt) gemessen:
+Bildabstände, lange Aufgaben, Layoutsprünge, Zeiten des View Transition, Bildfolgen per Screencast und ein Trace der
+Animationen, die nicht auf dem Compositor laufen. Haiku-Sichter mit Gegenprüfer haben die Bildfolgen gesichtet;
+eigene Proben protokollieren Kopf, Scrollhöhe und Knöpfe je Bild bei Wechsel, Zurück und Vor.
+Prüfungen: tsc 0, ESLint 0, volle Testreihe (491 Dateien, 8.564 bestanden, 2 übersprungen), Build, Browser bei 390
+und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
+
+- Entscheidung: Nach einem Seitenwechsel steht der Kopf schon im Layout-Effekt voll da, bevor die neue Seite gemalt
+  oder für den Übergang aufgenommen wird. Vorher blieb er auf „weg“ (65 px über dem Rand), verdeckte die Topbar und
+  glitt nach gut 200 ms herunter.
+- Entscheidung: Nach dem Laden und nach jedem Wechsel zählt Scrollen wie ein Einstieg (oben voll, mitten auf der Seite
+  kompakt), bis man selbst scrollt (Finger bewegt, Mausrad, Taste; ein bloßer Tipp zählt nicht). Nach Zurück stand
+  der Kopf sonst auf „weg“, weil der Browser die Scrollhöhe erst danach und in Schritten wiederherstellt.
+- Entscheidung: Zurück und Vor springen sofort an die alte Stelle. Bei Bewegung „an“ gilt `scroll-behavior: smooth`,
+  Next schaltet es nur für eigene Sprünge ab; die Seite glitt nach Zurück sichtbar 1,5 s über ihre ganze Länge
+  (gemessen von 1.250 bis 10.415 px). Nach `popstate` gilt 1,5 s lang `auto` am Element; danach springt sie in einem
+  Bild.
+- Entscheidung: Der Vorhang hebt sich nur per `transform`; das Verbergen am Ende ist eine eigene Stufe. Mit
+  `visibility` in denselben Keyframes lief das Heben auf dem Hauptthread (Trace: compositeFailed) und stockte
+  gedrosselt bis zu 200 ms, während die Seite hydrierte.
+- Entscheidung: Die dunkle Fläche deckt ab dem ersten Bild (`body::before` mit denselben Zeiten). Das Vorhang-Element
+  steht im HTML erst nach Topbar und Kopf; gedrosselt malte das Telefon diese vorher kurz auf Weiß.
+- Entscheidung: Die Schwebeknöpfe (WhatsApp, Berater) kennen ihren Wartezustand im ersten Bildschirm vor dem ersten
+  Bild. Beim Laden entscheidet ein Skript direkt vor ihnen im HTML (`schwebe-start.ts`, dieselbe Regel samt
+  Seitenhöhe, eigener Scroll-Hörer für den Fall, dass das JavaScript der Seite nicht lädt), beim Seitenwechsel ein
+  Layout-Effekt. Vorher blinkten sie nach dem Eingang und nach jedem Wechsel kurz auf und blendeten wieder aus. Das
+  Skript liest die Seitenhöhe nur unter 1024 px; der erste Bildaufbau ändert sich dadurch nicht messbar (/autoschluessel,
+  14 Läufe je Fassung: im Mittel 485 zu 469 ms bei über 100 ms Streuung; Startseite mit Skript 320, ohne 368 ms).
+- DESIGN.md: neue Regeln „Compositor zuerst“ und „Vor dem ersten Bild entscheiden“, je ein Punkt in der Meide-Liste.
+- Widerlegt: Auf Formularseiten fehlt die Aktionsleiste nicht, sie ist durch die Ablaufleiste der Seite ersetzt
+  (DESIGN.md: Ablaufleisten gehören zur Seite).
+- Bewusst offen: Die Zeichenlinie (`stroke-dashoffset`) läuft auf dem Hauptthread; sie ist ein Signaturmoment mit 35
+  Verwendungen. Vom Tippen bis zum Start des Übergangs vergehen gedrosselt 220 bis 510 ms, ungedrosselt gut 100 ms;
+  das ist Render- und Commit-Zeit der neuen Seite, kein Laden (alle Seiten sind vorgeladen). Das Menü schließt beim
+  Tippen sofort, gedrosselt steht danach kurz die alte Seite. Scrollt ein Screenreader ohne Taste oder Berührung,
+  bleibt der Kopf kompakt statt wegzugleiten; er bleibt bedienbar.
+- Code-Gegenprüfung (zwei Läufe, je zwei Haiku-Prüfer und Haiku-Gegenprüfer): Im ersten Lauf drei bestätigte Funde
+  (Test belegte die Layout-Ebene nicht, Kopf nach Zurück, DESIGN-Regel zu breit), behoben. Im zweiten Lauf bestätigt:
+  ein Tipp beendete den Einstieg, Testlücken bei Mausrad, Taste und Abbau, Knöpfe ohne das JavaScript der Seite
+  dauerhaft verborgen, kurze Seiten zeigten die Knöpfe erst nach dem Hydrieren; alle behoben. Unklar blieb der Kopf
+  nach Neuladen mitten auf der Seite; vorsorglich behoben (Einstieg auch beim Laden). Widerlegt: Die Deckfläche
+  würde bei spät gestreamtem Vorhang sichtbar; Layout und Startseite gehen in einem Zug hinaus.

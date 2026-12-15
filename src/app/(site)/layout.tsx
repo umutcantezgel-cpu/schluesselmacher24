@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
 import { schriftKlassen } from '@/fonts/schriften';
+import { SCHWEBE_STARTSKRIPT } from '@/components/kontakt/schwebe-start';
 import { INTROSKRIPT, STARTSKRIPT } from '@/lib/bewegung';
 import { Topbar } from '@/components/layout/topbar';
 import { SiteHeader } from '@/components/layout/site-header';
@@ -182,7 +183,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <ScrollHud />
           {/* Einmal im Layout; der Warenkorbknopf im Kopf öffnet sie. */}
           <WarenkorbSchublade />
-          {/* KI-Berater rechts auf jeder Seite und WhatsApp darunter (A-166). */}
+          {/* KI-Berater rechts auf jeder Seite und WhatsApp darunter (A-166). Das Skript davor entscheidet, ob sie im
+              ersten Bildschirm warten, bevor der Browser sie malt (A-177). */}
+          <script dangerouslySetInnerHTML={{ __html: SCHWEBE_STARTSKRIPT }} />
           <SchwebeKnoepfe whatsapp={whatsapp} />
         </MotionProvider>
         {gaId && (

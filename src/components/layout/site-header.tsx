@@ -96,7 +96,7 @@ export function SiteHeader({ gruppen, telefon, erreichbarkeit, shop }: SiteHeade
   // Der Warenkorb liegt nur im Browser; vor dem Hydrieren zeigen wir keine Zahl.
   const mounted = useHydrated();
   const cartCount = useCartStore((state) => state.items.reduce((summe, item) => summe + item.qty, 0));
-  useKopfVerhalten(kopfRef, menueOffen);
+  useKopfVerhalten(kopfRef, menueOffen, pathname);
 
   // Menü bei jedem Seitenwechsel schließen. Der Vergleich beim Rendern ist der von React empfohlene Weg,
   // Zustand an eine geänderte Eingabe anzupassen; ein Effekt würde einen zusätzlichen Durchlauf auslösen.

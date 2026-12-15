@@ -76,9 +76,21 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - **Eingangsvorhang (A-176):** Nur beim Aufruf der Startseite von außen: dunkle Fläche, Wortmarke aus der Maske,
   Schlüsselprofil, dann hebt sich die Fläche (gut 1,9 s); die Ladebewegung folgt darunter. Kein Speicher im Gerät,
   jede Berührung beendet ihn, bei „ruhig“ und ohne JavaScript fehlt er. Kein Ladebildschirm, der auf Daten wartet.
+  Die Fläche deckt ab dem ersten Bild, auch bevor das Element im HTML ankommt (`body::before`, A-177).
 - **Seitenwechsel (A-176):** Bei Navigation über Links blendet die Seite weich über (alt 200 ms aus, neu 400 ms mit
   14 px Anstieg); Topbar, Kopf, Aktionsleiste und Schwebeknöpfe stehen fest. Leisten einzelner Seiten (Kauf-,
-  Ablaufleiste) gehören zur Seite und blenden mit ihr über.
+  Ablaufleiste) gehören zur Seite und blenden mit ihr über. Die neue Seite beginnt mit vollem Kopf, auch wenn er auf
+  der alten weggeglitten war; nach Zurück oder Neuladen mitten auf der Seite steht er kompakt, bis man selbst scrollt.
+  Zurück und Vor springen sofort an die alte Stelle, ohne über die Seite zu gleiten (A-177).
+- **Vor dem ersten Bild entscheiden (A-177):** Was vom Scrollstand oder von der Seite abhängt (Kopf, Schwebeknöpfe,
+  Vorhang), steht beim Laden per Startskript (im Kopf oder direkt vor dem Element) und beim Seitenwechsel per
+  Layout-Effekt fest, bevor das Bild gemalt oder für den Übergang aufgenommen wird. Die echte Lage prüft das nächste
+  Bild. Ohne das JavaScript der Seite bleibt nichts verborgen.
+- **Compositor zuerst (A-177):** Flächen, die beim Laden oder Seitenwechsel als Ganzes bewegt werden (Vorhang,
+  Seitenübergang, Leisten), ändern in ihren Keyframes nur `transform` und `opacity`; nur so laufen sie weiter, solange
+  die Seite hydriert. `visibility`, `display` oder Maße stehen in einer eigenen Stufe am Ende. Ausnahmen sind die
+  Signaturmomente: Linien, die sich zeichnen (`stroke-dashoffset`), die Iris im Seitenkopf und das Aufdecken
+  (`clip-path`).
 - **Signaturmomente:** Linien zeichnen sich nach (Abläufe, Schließplan, Maße). Zahlen rollen nur bei echten,
   belegten Werten. Ein Bild öffnet sich wie eine Blende (Iris) nur im Seitenkopf.
 - Einblendungen hängen von der Art des Abschnitts ab: Überschrift mit Maske nur im ersten Abschnittskopf einer
@@ -127,7 +139,7 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   für Screenreader), darunter WhatsApp (kreisrund in der fremden Markenfarbe `whatsapp`, nur dort; lässt sich
   werfen und rastet am Rand ein, ruhig ohne Wurf). Ab 1024 px im Rand neben der Inhaltsspalte, am Telefon über der
   unteren Leiste (`--untere-leiste`); unter 1024 px (Telefon, quer, Tablet) im ersten Bildschirm langer Seiten und in
-  Abläufen verborgen. Beim Lesen (Kopf beim Runterscrollen weg) treten sie mit dem Kopf zurück und kehren mit ihm
+  Abläufen verborgen, ohne vorher aufzublinken (`schwebe-start.ts`). Beim Lesen (Kopf beim Runterscrollen weg) treten sie mit dem Kopf zurück und kehren mit ihm
   zurück; solange ein Feld im Inhalt den Fokus hat, ebenso (sie lägen sonst auf dem rechten Feldrand). Nie Orange:
   der Hauptknopf der Seite bleibt der einzige.
 - Berater-Leiste (`berater/berater-schublade.tsx`): ab 1024 px eine angedockte Karte rechts unten ohne Schleier,
@@ -156,4 +168,8 @@ Ant Design und MUI für Zustände und Abstandsstufen. `docs/CREDITS.md` führt �
   Leuchten (`shadow-leuchten`) nur, wo es Bedienung anzeigt
 - gleichförmige Kartenraster aus Icon, Titel und Text · dieselbe Einblendung auf jedem Abschnitt
 - weitere schwebende Knöpfe oder Blasen (Rückruf, Gutschein, Chat-Teaser) neben den zwei Schwebeknöpfen
+- Zustände, die erst nach dem ersten Bild per `useEffect` umschalten (Knöpfe blinken auf und wieder weg, der Kopf
+  gleitet nach); sie gehören ins Startskript oder in einen Layout-Effekt
+- `visibility`, `top` oder `height` in denselben Keyframes wie eine bewegte Fläche (Vorhang, Leiste, Seitenübergang);
+  das zwingt sie auf den Hauptthread, gedrosselt stockt sie
 - Floskeln wie „nahtlos“, „innovativ“, „rund um die Uhr“ (Erreichbarkeit nur im Wortlaut des Inhabers)

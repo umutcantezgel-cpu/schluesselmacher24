@@ -70,6 +70,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, dreizehnte Welle: Eingang und Seitenwechsel auf einem gedrosselten Telefon gemessen und
+  geglättet. Der Kopf steht nach einem Wechsel sofort voll da, statt nachzugleiten; nach Zurück steht er kompakt.
+  Zurück und Vor springen sofort an die alte Stelle, statt über die ganze Seite zu gleiten. Der Eingangsvorhang hebt
+  sich ohne Stocken und deckt ab dem ersten Bild, ohne weißen Aufblitzer. WhatsApp- und Berater-Knopf blinken beim
+  Laden und Wechsel nicht mehr auf.
 - 2026-12-15 · A-177, zwölfte Welle: Telefon quer und Tablet. Berater- und WhatsApp-Knopf verhalten sich bis 1024 px
   wie am Telefon und liegen nicht mehr auf Text. Abläufe stehen auf jeder Breite als nummerierte Liste ohne doppelte
   Pillen darüber. Im Querformat steht das Kopfbild neben dem Titel statt den ersten Bildschirm zu füllen. Dazu ein

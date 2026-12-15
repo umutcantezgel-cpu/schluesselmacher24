@@ -1,9 +1,10 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 import { BeraterSchublade } from '@/components/berater/berater-schublade';
+import { schwebeWarten } from '@/components/kontakt/schwebe-start';
 import { WhatsAppKnopf } from '@/components/kontakt/whatsapp-knopf';
 import { useBeraterSchublade } from '@/lib/store/berater';
 
@@ -54,23 +55,29 @@ function useUntereLeiste(pfad: string) {
 
 /**
  * Unter 1024 px (Telefon, quer, Tablet) warten die Knöpfe, bis die Seite um einen halben Bildschirm gescrollt ist
- * (`data-schwebe-warten`, globals.css): Im ersten Bildschirm liegt der Hauptknopf der Seite frei. Kurze Seiten zeigen
- * sie sofort.
+ * (`data-schwebe-warten`, globals.css, `schwebeWarten`): Im ersten Bildschirm liegt der Hauptknopf der Seite frei.
+ * Kurze Seiten zeigen sie sofort. Beim ersten Laden entscheidet das Startskript vor den Knöpfen, bei Seitenwechseln
+ * der Layout-Effekt, beide vor dem ersten Bild (A-177): Die neue Seite gilt dort als oben (Next scrollt erst danach),
+ * das nächste Bild prüft mit der echten Lage, etwa nach Zurück.
  */
 function useErsterBildschirm(pfad: string) {
-  useEffect(() => {
+  const geladen = useRef(false);
+  useLayoutEffect(() => {
     const html = document.documentElement;
     let bild = 0;
-    const pruefen = () => {
+    const pruefen = (y: number) => {
       bild = 0;
-      const hoch = window.innerHeight;
-      const warten = window.innerWidth < 1024 && window.scrollY < hoch * 0.5 && html.scrollHeight > hoch * 1.5;
-      html.toggleAttribute('data-schwebe-warten', warten);
+      html.toggleAttribute(
+        'data-schwebe-warten',
+        schwebeWarten(window.innerWidth, window.innerHeight, y, html.scrollHeight),
+      );
     };
     const planen = () => {
-      if (!bild) bild = requestAnimationFrame(pruefen);
+      if (!bild) bild = requestAnimationFrame(() => pruefen(window.scrollY));
     };
-    pruefen();
+    pruefen(geladen.current ? 0 : window.scrollY);
+    geladen.current = true;
+    planen();
     window.addEventListener('scroll', planen, { passive: true });
     window.addEventListener('resize', planen);
     return () => {

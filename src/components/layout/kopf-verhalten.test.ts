@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { act, createElement, useRef } from 'react';
+import { act, createElement, Fragment, useLayoutEffect, useRef } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,6 +12,7 @@ import {
   KOPF_SCHWELLE,
   KOPF_SCHWELLE_HOCH,
   naechsterKopfStand,
+  SELBST_SCROLLEN,
   useKopfVerhalten,
   type KopfStand,
 } from './kopf-verhalten';
@@ -147,15 +148,16 @@ describe('useKopfVerhalten im Browser', () => {
   /** Angemeldete Bilder; `scrollen` spielt sie nach dem Ereignis ab wie der Browser im nächsten Bild. */
   let bilder: FrameRequestCallback[] = [];
 
-  function Probe({ halten }: { halten: boolean }) {
+  function Probe({ halten, pfad }: { halten: boolean; pfad: string }) {
     const ref = useRef<HTMLElement>(null);
-    useKopfVerhalten(ref, halten);
+    useKopfVerhalten(ref, halten, pfad);
     return createElement('header', { ref, 'data-kopf': 'voll' }, createElement('button', { type: 'button' }, 'Knopf'));
   }
 
-  const zeichnen = (halten = false) => act(() => wurzel.render(createElement(Probe, { halten })));
+  const zeichnen = (halten = false, pfad = '/a') => act(() => wurzel.render(createElement(Probe, { halten, pfad })));
 
-  function scrollen(y: number) {
+  /** Scrollen ohne eigene Bewegung: Der Browser stellt die Höhe wieder her oder fährt ein Sprungziel an. */
+  function wiederherstellen(y: number) {
     act(() => {
       (window as unknown as { scrollY: number }).scrollY = y;
       window.dispatchEvent(new Event('scroll'));
@@ -163,6 +165,12 @@ describe('useKopfVerhalten im Browser', () => {
       bilder = [];
       faellig.forEach((rueckruf) => rueckruf(0));
     });
+  }
+
+  /** Scrollen mit dem Finger: erst die Bewegung auf dem Bildschirm, dann das Scroll-Ereignis. */
+  function scrollen(y: number) {
+    act(() => window.dispatchEvent(new Event('touchmove')));
+    wiederherstellen(y);
   }
 
   const kopf = () => document.querySelector('header')!;
@@ -203,6 +211,105 @@ describe('useKopfVerhalten im Browser', () => {
     expect(kopf().dataset.kopf).toBe('kompakt');
     scrollen(0);
     expect(kopf().dataset.kopf).toBe('voll');
+  });
+
+  it('steht nach einem Seitenwechsel schon im Layout-Effekt voll da, ohne Gleiten (A-177)', () => {
+    // Ein Layout-Effekt hinter dem Kopf im selben Commit sieht ihn schon voll; so nimmt ihn der Seitenübergang auf.
+    // Liefe der Reset erst im passiven Effekt, sähe der Beobachter noch „weg“.
+    const gesehen: string[] = [];
+    function Beobachter({ pfad }: { pfad: string }) {
+      useLayoutEffect(() => {
+        gesehen.push(`${pfad} ${document.querySelector('header')?.dataset.kopf}`);
+      }, [pfad]);
+      return null;
+    }
+    const baum = (pfad: string) =>
+      act(() =>
+        wurzel.render(
+          createElement(Fragment, null, createElement(Probe, { halten: false, pfad }), createElement(Beobachter, { pfad })),
+        ),
+      );
+    baum('/a');
+    scrollen(600);
+    expect(kopf().dataset.kopf).toBe('weg');
+    // Beim erzwungenen Stilberechnen steht der Kopf schon voll und ohne Übergang; danach gilt die Klasse wieder.
+    const beimBerechnen: string[] = [];
+    vi.spyOn(kopf(), 'getBoundingClientRect').mockImplementation(() => {
+      beimBerechnen.push(`${kopf().dataset.kopf} ${kopf().style.transition}`);
+      return new DOMRect();
+    });
+    baum('/b');
+    expect(gesehen).toEqual(['/a voll', '/b voll']);
+    expect(beimBerechnen).toEqual(['voll none']);
+    expect(kopf().style.transition).toBe('');
+  });
+
+  it('wertet nach dem Wechsel wie beim Einstieg aus: oben voll, mitten auf der Seite kompakt (A-177)', () => {
+    zeichnen(false, '/a');
+    scrollen(600);
+    // Vorwärts: Next scrollt nach oben; erst eigenes Scrollen blendet den Kopf aus.
+    zeichnen(false, '/b');
+    wiederherstellen(0);
+    expect(kopf().dataset.kopf).toBe('voll');
+    scrollen(300);
+    expect(kopf().dataset.kopf).toBe('weg');
+    // Zurück: Der Browser stellt die Höhe erst nach dem ersten Bild wieder her, auch in Schritten; der Kopf kommt
+    // kompakt wie beim Einstieg mitten auf der Seite. Ein bloßer Tipp ändert daran nichts.
+    zeichnen(false, '/a');
+    wiederherstellen(0);
+    expect(kopf().dataset.kopf).toBe('voll');
+    wiederherstellen(900);
+    wiederherstellen(1500);
+    expect(kopf().dataset.kopf).toBe('kompakt');
+    act(() => {
+      window.dispatchEvent(new Event('touchstart'));
+      window.dispatchEvent(new Event('pointerdown'));
+    });
+    wiederherstellen(1900);
+    expect(kopf().dataset.kopf).toBe('kompakt');
+    scrollen(2000);
+    expect(kopf().dataset.kopf).toBe('weg');
+    // Gleicher Pfad: nichts zurücksetzen.
+    zeichnen(false, '/a');
+    wiederherstellen(2050);
+    expect(kopf().dataset.kopf).toBe('weg');
+    // Ohne Scroll-Ereignis nach dem Wechsel misst das nächste Bild trotzdem (Scrollhöhe schon vorher gesetzt).
+    zeichnen(false, '/c');
+    expect(kopf().dataset.kopf).toBe('voll');
+    act(() => {
+      const faellig = bilder;
+      bilder = [];
+      faellig.forEach((rueckruf) => rueckruf(0));
+    });
+    expect(kopf().dataset.kopf).toBe('kompakt');
+  });
+
+  it('Finger, Mausrad und Taste beenden den Einstieg; die Hörer gehen beim Abbau wieder weg (A-177)', () => {
+    expect(SELBST_SCROLLEN).toEqual(['touchmove', 'wheel', 'keydown']);
+    for (const art of SELBST_SCROLLEN) {
+      zeichnen(false, `/${art}`);
+      wiederherstellen(1500);
+      expect(kopf().dataset.kopf).toBe('kompakt');
+      act(() => window.dispatchEvent(new Event(art)));
+      wiederherstellen(1600);
+      expect(kopf().dataset.kopf).toBe('weg');
+      scrollen(0);
+    }
+    const weg = vi.spyOn(window, 'removeEventListener');
+    act(() => wurzel.render(createElement('div')));
+    for (const art of SELBST_SCROLLEN) {
+      expect(weg).toHaveBeenCalledWith(art, expect.any(Function), { capture: true });
+    }
+    expect(weg).toHaveBeenCalledWith('scroll', expect.any(Function));
+  });
+
+  it('steigt auch beim Laden so ein: Stellt der Browser die Höhe danach wieder her, kommt der Kopf kompakt (A-177)', () => {
+    zeichnen();
+    expect(kopf().dataset.kopf).toBe('voll');
+    wiederherstellen(900);
+    expect(kopf().dataset.kopf).toBe('kompakt');
+    scrollen(1000);
+    expect(kopf().dataset.kopf).toBe('weg');
   });
 
   it('wechselt nicht, solange der Fokus im Kopf liegt oder das Menü offen ist', () => {

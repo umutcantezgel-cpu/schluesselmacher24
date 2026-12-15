@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 
 /**
  * Verhalten des Kopfs (Dokument 07, Abschnitt 2; Dokument 11, Abschnitt 3.2; A-107): Der Kopf klebt auf allen
@@ -27,6 +27,12 @@ export const KOPF_SCHWELLE = 8;
  * hergleiten zu lassen.
  */
 export const KOPF_SCHWELLE_HOCH = 32;
+
+/**
+ * Eigenes Scrollen (Finger bewegt, Mausrad, Taste); erst danach zählt Scrollen nach dem Laden oder einem
+ * Seitenwechsel wieder normal. Ein bloßer Tipp zählt nicht.
+ */
+export const SELBST_SCROLLEN = ['touchmove', 'wheel', 'keydown'] as const;
 
 /** Ab dieser Breite gilt die Grenze der hohen Kopfzeile (Umbruchpunkt `md`). */
 export const KOPF_BREIT_AB = '(min-width: 768px)';
@@ -92,9 +98,18 @@ function fokusImKopf(kopf: HTMLElement): boolean {
 /**
  * Passiver Scroll-Listener mit `requestAnimationFrame`: liest nur `scrollY` und schreibt `data-kopf` nur bei
  * einer Änderung. Ohne JavaScript bleibt Zeile 1 klebend sichtbar (`data-kopf="voll"` aus dem Server-HTML).
+ * Wechselt `pfad`, steht der Kopf sofort und ohne Gleiten wieder voll da (A-177): Der Zustand der alten Seite
+ * („weg“ nach dem Runterscrollen) verdeckte sonst beim Seitenwechsel die Topbar und glitt erst nach dem ersten
+ * Scroll-Ereignis herunter. Das läuft im Layout-Effekt, also vor der Aufnahme der neuen Seite für den Seitenübergang.
+ * Nach dem Laden und nach jedem Wechsel zählt Scrollen wie ein Einstieg (`anfangsStand`: oben voll, mitten auf der
+ * Seite kompakt), bis man selbst scrollt (`SELBST_SCROLLEN`). So passt der Kopf auch, wenn der Browser die Scrollhöhe
+ * nach Neuladen oder Zurück erst später und in Schritten wiederherstellt oder ein Sprungziel anfährt.
  */
-export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhalten: boolean): void {
+export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhalten: boolean, pfad?: string): void {
   const festhaltenRef = useRef(festhalten);
+  /** Setzt den Kopf nach einem Seitenwechsel zurück; der Effekt unten füllt sie mit seinem Stand. */
+  const neuAnfangRef = useRef<() => void>(() => {});
+  const letzterPfadRef = useRef(pfad);
 
   useEffect(() => {
     festhaltenRef.current = festhalten;
@@ -107,6 +122,11 @@ export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhal
     const grenze = () => (breit.matches ? KOPF_GRENZE_BREIT : KOPF_GRENZE);
     let stand: KopfStand = anfangsStand(window.scrollY, grenze());
     let bild = 0;
+    /** Nach dem Laden und nach einem Seitenwechsel zählt Scrollen wie ein Einstieg, bis jemand selbst scrollt. */
+    let einstieg = true;
+    const selbst = () => {
+      einstieg = false;
+    };
 
     const schreiben = (zustand: KopfZustand) => {
       if (kopf.dataset.kopf !== zustand) kopf.dataset.kopf = zustand;
@@ -120,7 +140,11 @@ export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhal
 
     const messen = () => {
       bild = 0;
-      stand = naechsterKopfStand(stand, window.scrollY, festhaltenRef.current || fokusImKopf(kopf), grenze(), ende());
+      const halten = festhaltenRef.current || fokusImKopf(kopf);
+      stand =
+        einstieg && !halten
+          ? anfangsStand(window.scrollY, grenze())
+          : naechsterKopfStand(stand, window.scrollY, halten, grenze(), ende());
       schreiben(stand.zustand);
     };
 
@@ -128,13 +152,34 @@ export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhal
       if (!bild) bild = window.requestAnimationFrame(messen);
     };
 
+    neuAnfangRef.current = () => {
+      stand = { zustand: 'voll', bezug: 0 };
+      einstieg = true;
+      anstossen();
+      if (kopf.dataset.kopf === 'voll') return;
+      // Ohne Übergang setzen und den Stil sofort berechnen lassen, damit der Kopf nicht von oben hereingleitet.
+      kopf.style.transition = 'none';
+      schreiben('voll');
+      kopf.getBoundingClientRect();
+      kopf.style.transition = '';
+    };
+
     schreiben(stand.zustand);
     window.addEventListener('scroll', anstossen, { passive: true });
     breit.addEventListener('change', anstossen);
+    for (const art of SELBST_SCROLLEN) window.addEventListener(art, selbst, { capture: true, passive: true });
     return () => {
+      neuAnfangRef.current = () => {};
       window.removeEventListener('scroll', anstossen);
       breit.removeEventListener('change', anstossen);
+      for (const art of SELBST_SCROLLEN) window.removeEventListener(art, selbst, { capture: true });
       if (bild) window.cancelAnimationFrame(bild);
     };
   }, [kopfRef]);
+
+  useLayoutEffect(() => {
+    if (pfad === letzterPfadRef.current) return;
+    letzterPfadRef.current = pfad;
+    neuAnfangRef.current();
+  }, [pfad]);
 }

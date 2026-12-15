@@ -1,10 +1,15 @@
+// @vitest-environment happy-dom
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { act, createElement } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { SeitenUebergang } from './seiten-uebergang';
+import { SeitenUebergang, VERLAUF_SOFORT_MS } from './seiten-uebergang';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/shop' }));
 
@@ -22,6 +27,27 @@ describe('SeitenUebergang (A-176)', () => {
       expect(css).toContain(`view-transition-name: ${name};`);
       expect(css).toContain(`::view-transition-old(${name})`);
     }
+  });
+
+  it('springt bei Zurück und Vor sofort an die alte Stelle, ohne über die Seite zu gleiten (A-177)', () => {
+    vi.useFakeTimers();
+    const behaelter = document.createElement('div');
+    const wurzel = createRoot(behaelter);
+    act(() => wurzel.render(createElement(SeitenUebergang)));
+    const html = document.documentElement;
+    expect(html.style.scrollBehavior).toBe('');
+    act(() => window.dispatchEvent(new PopStateEvent('popstate')));
+    expect(html.style.scrollBehavior).toBe('auto');
+    act(() => vi.advanceTimersByTime(VERLAUF_SOFORT_MS - 1));
+    act(() => window.dispatchEvent(new PopStateEvent('popstate')));
+    act(() => vi.advanceTimersByTime(VERLAUF_SOFORT_MS - 1));
+    expect(html.style.scrollBehavior).toBe('auto');
+    act(() => vi.advanceTimersByTime(1));
+    expect(html.style.scrollBehavior).toBe('');
+    act(() => window.dispatchEvent(new PopStateEvent('popstate')));
+    act(() => wurzel.unmount());
+    expect(html.style.scrollBehavior).toBe('');
+    vi.useRealTimers();
   });
 
   it('steht bei ruhiger Darstellung still', () => {
