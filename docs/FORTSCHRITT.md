@@ -70,6 +70,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-180, Firmendaten nach Vorgabe des Inhabers: USt-IdNr. jetzt ohne Leerzeichen (DE282140471),
+  die Steuernummer 039/863/00160 steht auf Wunsch des Inhabers im Impressum (Block „Steuerliche Angaben“). Die
+  Produktion liest die Firmendaten aus der Datenbank; dort gleicht der Seed beim Deploy die alten Startwerte an,
+  im Backend gepflegte Werte bleiben. Dieselben Firmendaten auf der Schlüssel Schmiede, in Limburg, Ehringshausen
+  und Herborn (eigene Repos).
 - 2026-12-15 · A-177, dreizehnte Welle: Eingang und Seitenwechsel auf einem gedrosselten Telefon gemessen und
   geglättet. Der Kopf steht nach einem Wechsel sofort voll da, statt nachzugleiten; nach Zurück steht er kompakt.
   Zurück und Vor springen sofort an die alte Stelle, statt über die ganze Seite zu gleiten. Der Eingangsvorhang hebt

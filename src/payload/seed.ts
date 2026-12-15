@@ -426,6 +426,7 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Record<string, unknown>;
     if (await schonUebernommen(slug, async () => gefuellt(doc))) {
       await globalErgaenzen(slug, doc, daten);
+      await globalAbgleichen(slug, doc, daten);
       return;
     }
     await payload.updateGlobal({ slug, data: (await daten()) as never, context });
@@ -472,6 +473,33 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       console.log(`  ${slug}: ergänzt (${Object.keys(aenderung).join(', ')})`);
     }
     await vermerken();
+  }
+
+  /**
+   * Startwert-Abgleich einzelner Felder eines übernommenen Globals (`GLOBAL_ABGLEICH`): Steht noch ein früherer
+   * Startwert darin, folgt das Feld dem aktuellen Wert aus content/*.json. Was das Team gepflegt hat, bleibt.
+   */
+  async function globalAbgleichen(
+    slug: keyof typeof GLOBAL_ERGAENZUNGEN,
+    doc: Record<string, unknown>,
+    daten: () => Promise<Record<string, unknown>>,
+  ) {
+    const felder = Object.entries(GLOBAL_ABGLEICH[slug] ?? {});
+    if (!felder.length) return;
+    const neu = await daten();
+    const aenderung: Daten = {};
+    const pfade: string[] = [];
+    for (const [pfad, frueher] of felder) {
+      const bestand = lesen(doc, pfad);
+      const wert = lesen(neu, pfad);
+      if (typeof wert !== 'string' || !wert.trim() || bestand === wert) continue;
+      if (typeof bestand !== 'string' || !frueher.includes(bestand)) continue;
+      setzen(aenderung, pfad, wert);
+      pfade.push(pfad);
+    }
+    if (!pfade.length) return;
+    await payload.updateGlobal({ slug, data: aenderung as never, context });
+    console.log(`  ${slug}: abgeglichen (${pfade.join(', ')})`);
   }
 
   /**
@@ -994,6 +1022,18 @@ const GLOBAL_ERGAENZUNGEN = {
 
 /** Teilmenge von `GLOBAL_ERGAENZUNGEN`, die der Seed nur einmal füllt: Leer ist dort eine Entscheidung des Teams. */
 const GLOBAL_EINMALIG: Partial<Record<keyof typeof GLOBAL_ERGAENZUNGEN, string[]>> = { einstellungen: ['firma.whatsapp'] };
+
+/**
+ * Felder schon übernommener Globals mit Startwert-Abgleich: je Pfad die früheren Startwerte aus content/*.json.
+ * A-180: Steuerdaten nach Vorgabe des Inhabers vom 15.12.2026 (USt-IdNr. ohne Leerzeichen, Steuernummer mit
+ * Schrägstrichen); die Datenbank der Produktion trug noch die Werte vom ersten Livegang.
+ */
+const GLOBAL_ABGLEICH: Partial<Record<keyof typeof GLOBAL_ERGAENZUNGEN, Record<string, readonly string[]>>> = {
+  einstellungen: {
+    'firma.ustId': ['DE 282140471'],
+    'firma.steuernummer': ['03986300160'],
+  },
+};
 
 /**
  * Frühere Startwerte des Schalters „Preise bestätigt (bestellbar)“ (A-121): ABUS Magtec.1500 stand vom ersten Bestand

@@ -158,7 +158,7 @@ export interface CompanyProfile {
   chamber: string;
   /** Inhaltlich verantwortlich nach § 18 MStV. */
   contentResponsible?: string;
-  /** Steuernummer — nur intern, nie auf der Seite ausgeben. */
+  /** Steuernummer — erscheint nur im Impressum (Vorgabe des Inhabers vom 15.12.2026, A-180). */
   taxNumber?: string;
   /** Werkstatt oder Abholung, falls nicht am Firmensitz. */
   location?: CompanyLocation;

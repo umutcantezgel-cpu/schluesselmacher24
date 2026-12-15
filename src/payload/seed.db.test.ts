@@ -161,6 +161,20 @@ describe('Startwert-Abgleich', () => {
     expect((await payload.findGlobal({ slug: 'einstellungen', depth: 0 })).firma.whatsapp ?? null).toBeNull();
     await db.execute(sql`UPDATE einstellungen SET firma_whatsapp = ${startwert}`);
   });
+
+  it('gleicht die Steuerdaten an, solange noch der frühere Startwert darin steht (A-180)', async () => {
+    const db = payload.db.drizzle as unknown as { execute: (q: ReturnType<typeof sql>) => Promise<unknown> };
+    const firma = async () => (await payload.findGlobal({ slug: 'einstellungen', depth: 0 })).firma;
+    await db.execute(sql`UPDATE einstellungen SET firma_ust_id = 'DE 282140471', firma_steuernummer = '03986300160'`);
+    await inhalteUebernehmen(payload, { startwerte: [] });
+    expect(await firma()).toMatchObject({ ustId: 'DE282140471', steuernummer: '039/863/00160' });
+
+    // Was das Team im Backend pflegt, bleibt.
+    await db.execute(sql`UPDATE einstellungen SET firma_ust_id = 'DE 999999999', firma_steuernummer = '12/345/67890'`);
+    await inhalteUebernehmen(payload, { startwerte: [] });
+    expect(await firma()).toMatchObject({ ustId: 'DE 999999999', steuernummer: '12/345/67890' });
+    await db.execute(sql`UPDATE einstellungen SET firma_ust_id = 'DE282140471', firma_steuernummer = '039/863/00160'`);
+  });
 });
 
 describe('Beispiel-Einträge (A-046)', () => {

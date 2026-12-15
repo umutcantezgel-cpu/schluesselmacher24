@@ -9,6 +9,7 @@ import {
   registereintrag,
   sitzZeilen,
   standort,
+  steuernummer,
   ustId,
   angabe,
 } from '@/lib/rechtliches/firma';
@@ -30,8 +31,8 @@ function Zeilen({ zeilen }: { zeilen: readonly string[] }) {
 
 /**
  * Impressum aus den Firmendaten (Gliederung wie bei der Schlüssel Schmiede):
- * Jeder Abschnitt erscheint nur mit gepflegten Angaben. Die Steuernummer ist
- * intern und steht hier nie.
+ * Jeder Abschnitt erscheint nur mit gepflegten Angaben. Die Steuernummer steht
+ * auf Wunsch des Inhabers hier (15.12.2026, A-180), sonst nirgends.
  */
 export function ImpressumInhalt({ company, hinweis }: { company: CompanyProfile; hinweis?: ReactNode }) {
   const veroeffentlichbar = firmaVeroeffentlichbar(company);
@@ -40,6 +41,7 @@ export function ImpressumInhalt({ company, hinweis }: { company: CompanyProfile;
   const telefonHref = telefonLink(telefon);
   const werkstatt = standort(company);
   const ust = ustId(company);
+  const steuer = steuernummer(company);
   const register = registereintrag(company);
   const beruf = veroeffentlichbar ? angabe(company.profession) : undefined;
   const kammer = veroeffentlichbar ? angabe(company.chamber) : undefined;
@@ -86,12 +88,22 @@ export function ImpressumInhalt({ company, hinweis }: { company: CompanyProfile;
         </>
       )}
 
-      {ust && (
+      {(ust || steuer) && (
         <>
-          <h2 className="text-title font-bold">Umsatzsteuer-Identifikationsnummer</h2>
+          <h2 className="text-title font-bold">Steuerliche Angaben</h2>
           <p>
-            Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:{' '}
-            <span className="tabular-nums">{ust}</span>
+            {ust && (
+              <>
+                Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:{' '}
+                <span className="tabular-nums">{ust}</span>
+              </>
+            )}
+            {ust && steuer && <br />}
+            {steuer && (
+              <>
+                Steuernummer: <span className="tabular-nums">{steuer}</span>
+              </>
+            )}
           </p>
         </>
       )}

@@ -116,7 +116,7 @@ Reihenfolge: **1 Postfach → 2 Supabase → 3 Resend → 4 Stripe (Testmodus) �
 
 1. Konto anlegen und aktivieren:
    - Einzelunternehmen, Inhaber Mina Saad, Langgasse 61, 35576 Wetzlar
-   - USt-IdNr. DE 282140471, Bankkonto für Auszahlungen
+   - USt-IdNr. DE282140471, Bankkonto für Auszahlungen
 2. **Settings → Business → Public details**:
    - Öffentlicher Name `SCHLÜSSELMACHER24`
    - Kontoauszugstext `SCHLUESSELMACHER24`

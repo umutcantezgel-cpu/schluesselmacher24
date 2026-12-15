@@ -22,7 +22,7 @@ describe('localBusinessSchema', () => {
     expect(betrieb.address).toMatchObject({ streetAddress: 'Werkstattweg 7', postalCode: '35576', addressLocality: 'Wetzlar' });
     expect(betrieb.telephone).toBe('+4964418056279');
     expect(betrieb.email).toBe('info@schluesselmacher24.de');
-    expect(betrieb.vatID).toBe('DE 282140471');
+    expect(betrieb.vatID).toBe('DE282140471');
     expect(JSON.stringify(localBusinessSchema(settings))).not.toContain(settings.company.taxNumber!);
   });
 

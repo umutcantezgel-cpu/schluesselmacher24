@@ -3173,3 +3173,30 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Mängel (10 Ansichten). Proben in der Produktion: Nach Zurück springt die Seite in einem Bild an die alte Stelle
   (10.418 px), der Kopf steht kompakt; nach Vor ebenso. Die Schwebeknöpfe bleiben beim Laden oben durchgehend
   verborgen und stehen auf der neuen Seite ab dem ersten Bild im Wartezustand.
+
+## A-180: Firmendaten nach Vorgabe des Inhabers auf allen Seiten (2026-12-15 08:45 MEZ, Orchestrator)
+
+- Anlass: Nachricht des Inhabers vom 15.12.2026: neuer Geschäftssitz Langgasse 61, 35576 Wetzlar; die alte Anschrift
+  überall entfernen; Schlüssel Schmiede: Laden Langgasse 70, Hauptsitz Langgasse 61; eine E-Mail-Adresse für die
+  normalen Seiten (info@schluesseldienst-wetzlar.de), bei Schlüsselmacher24 info@schluesselmacher24.de; USt-IdNr.
+  DE282140471 und Steuernummer 039/863/00160 in allen Impressen; heute ändern und danach kontrollieren. Die
+  Nachricht gilt als Vorgabe des Inhabers zu Firmendaten (G9) und als Freigabe für den Livegang dieser Änderung.
+- Entscheidung Steuernummer: Sie steht auf Wunsch des Inhabers im Impressum, in Schlüsselmacher24 nur dort (nicht in
+  Mails, nicht im JSON-LD). Bisher galt sie hier als intern. Hinweis an den Inhaber: Nach § 5 DDG ist sie keine
+  Pflichtangabe, wenn eine USt-IdNr. vorhanden ist.
+- Entscheidung Datenbank: Die Produktion liest die Firmendaten aus Payload. Dort standen noch die Startwerte vom
+  ersten Livegang („DE 282140471“, Steuernummer ohne Schrägstriche; nur gelesen, nichts an Supabase geändert). Der
+  Seed bekommt einen Startwert-Abgleich für einzelne Global-Felder (`GLOBAL_ABGLEICH`): Steht noch ein früherer
+  Startwert darin, folgt das Feld beim nächsten Deploy dem Wert aus `content/settings.json`. Gepflegte Werte bleiben.
+  Datenbanktest in `src/payload/seed.db.test.ts`.
+- Entscheidung Limburg: Impressum und Datenschutz nennen den Geschäftssitz Langgasse 61. Die Anschrift
+  Dr.-Wolff-Straße 2 bleibt als „Standort Limburg“, Aussagen zu einem Firmensitz oder einer Zentrale in Limburg sind
+  berichtigt. Offen beim Inhaber: Gibt es diesen Standort noch?
+- Entscheidung Ehringshausen und Herborn: Die dortige Prüfung verbietet jede Nennung der Betreiber-Domains (Kein
+  Link-Netzwerk, Owner 20.10.2026). Einzige Ausnahme ist jetzt genau die vorgegebene Kontaktadresse; Links und andere
+  Nennungen bleiben verboten. Fahrzeiten ab Langgasse 61 neu berechnet (Ehringshausen: Hohenahr 20–30 statt 15–30
+  Min.; Herborn: Eschenburg 35–55 statt 40–55 Min.).
+- Nicht geändert: Kontaktformular-Empfänger in den Umgebungsvariablen der Seiten (G3), Spiegel-Repo der Schmiede
+  ohne eigene Website, Weilburg (noch nicht online), historische Akten und Schnappschüsse
+  (`content/startwerte/2026-10-25`). Nicht belegte Werbeaussagen der Limburger Seite und die Berufsbezeichnung der
+  Schmiede nur gemeldet.

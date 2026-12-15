@@ -8,6 +8,7 @@ import {
   kontakt,
   registereintrag,
   standort,
+  steuernummer,
   ustId,
 } from './firma';
 import { echteEinstellungen, einstellungenMitWerkstatt, platzhalterEinstellungen } from './test-hilfen';
@@ -25,7 +26,8 @@ describe('Firmendaten für Pflichtangaben', () => {
     ]);
     expect(anbieterEinzeilig(firma)).toBe('SCHLÜSSELMACHER24 – Inhaber Mina Saad, Langgasse 61, 35576 Wetzlar');
     expect(kontakt(firma)).toEqual({ telefon: '06441 8056279', email: 'info@schluesselmacher24.de' });
-    expect(ustId(firma)).toBe('DE 282140471');
+    expect(ustId(firma)).toBe('DE282140471');
+    expect(steuernummer(firma)).toBe('039/863/00160');
   });
 
   it('nennt die Werkstatt nur, wenn sie vom Sitz abweicht', () => {
@@ -71,12 +73,13 @@ describe('Firmendaten für Pflichtangaben', () => {
     expect(anbieterZeilen(platzhalter)).toEqual(['SCHLÜSSELMACHER24']);
     expect(kontakt(platzhalter)).toEqual({});
     expect(ustId(platzhalter)).toBeUndefined();
+    expect(steuernummer(platzhalter)).toBeUndefined();
     expect(inhaltlichVerantwortlich(platzhalter)).toEqual([]);
     // Auch einzelne Platzhalter in sonst echten Daten erscheinen nicht.
     expect(kontakt({ ...firma, phone: '[Platzhalter: Telefonnummer]' })).toEqual({ email: 'info@schluesselmacher24.de' });
   });
 
-  it('gibt die Steuernummer nirgends aus', () => {
+  it('gibt die Steuernummer nur über steuernummer() aus (Impressum, A-180)', () => {
     const alles = JSON.stringify([
       anbieterZeilen(firma),
       kontakt(firma),

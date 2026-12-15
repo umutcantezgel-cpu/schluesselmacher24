@@ -251,7 +251,7 @@ export const Einstellungen: GlobalConfig = {
                 name: 'steuernummer',
                 type: 'text',
                 label: 'Steuernummer',
-                admin: { width: '50%', description: 'intern, wird nicht veröffentlicht' },
+                admin: { width: '50%', description: 'erscheint im Impressum' },
               },
             ] },
             { type: 'row', fields: [

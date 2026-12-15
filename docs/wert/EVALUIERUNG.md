@@ -432,7 +432,7 @@ Diese Strecke hatte keine der Analysen geprüft. Gemessen wurde sie in der Volls
 - Die Bestätigung sagt: „den Ort stimmen wir mit Ihnen ab“.
 - Der Terminstatus zeigt „vor Ort“ ohne Adresse (status-formular.tsx:184).
 - Die Kundenseite zeigt bei jedem Autoschlüssel-Termin „Vor Ort bei Ihnen“ (bestellung/[id]/page.tsx:251-253).
-- Die einzige Adresse in den Mails ist der Firmensitz Gloelstraße 11 (src/lib/mail/html.ts:100-110). Die Werkstatt liegt in der Langgasse 70 (content/settings.json:21-25).
+- Die einzige Adresse in den Mails ist der damalige Firmensitz (src/lib/mail/html.ts:100-110; seit 15.12.2026 Langgasse 61). Die Werkstatt liegt in der Langgasse 70 (content/settings.json:21-25).
 - Eine Mitbringliste fehlt in den Mails (grep „mitbring|ausweis“ in src/lib/mail: 0 Treffer).
 - Scheitert die Anzahlung, wird der Termin still storniert (src/lib/zahlung/uebergaenge.ts:190-195). Das Team erfährt davon nichts (src/lib/server/benachrichtigungen.ts:185-194). Der Kunde muss 13 Schritte und 4 Uploads neu eingeben.
 
@@ -723,7 +723,7 @@ I-09, I-14, I-25, I-30, I-32, I-34, I-36, K-06, K-07. Jede hat einen kleinen Nut
 - **Öffnungszeiten:** SCHLÜSSELMACHER24 nennt Mo–Do 9–13 und 14–17 Uhr, Fr 9–13 Uhr. Schmiede und Gelbe Seiten nennen Mo–Sa 10–18 Uhr (F-13).
 - **Preise:** Die Schmiede wirbt mit „Ersatzschlüssel ab 45 €“ und „Gehäusetausch ab 15“. SCHLÜSSELMACHER24 nennt Zweitschlüssel ab 149 € (Gruppe A, keinem Fahrzeug zugeordnet) bzw. 249 € und Gehäuse 59 € (F-14).
 - **Terminort:** Ablauf und Bestätigung sagen „Ort stimmen wir ab“, die Kundenseite „Vor Ort bei Ihnen“, die Schmiede „Fahrzeug zwingend bei uns am Laden“ (F-10).
-- **Firmensitz und Werkstatt:** In den Mails steht die Gloelstraße 11, die Werkstatt liegt in der Langgasse 70.
+- **Firmensitz und Werkstatt:** In den Mails stand der damalige Firmensitz (seit 15.12.2026 Langgasse 61), die Werkstatt liegt in der Langgasse 70.
 - **Noindex-Abwägungen:** I-22 gegen sichtbare Modellseiten, I-41 gegen indexierte Code-Produktseiten bis zur Herstellerpflege.
 
 **Grenzen dieser Bewertung**

@@ -5,8 +5,8 @@ import type { CompanyLocation, CompanyProfile } from '../types';
    Firmendaten für Rechtstexte und Pflichtangaben
    Ein Ort für die Frage, welche Angabe öffentlich erscheinen darf. Solange
    die Firmendaten als Platzhalter markiert sind, erscheint nichts davon —
-   auch kein „[Platzhalter …]“. Die Steuernummer gibt es hier bewusst nicht:
-   Sie ist intern und wird nie veröffentlicht.
+   auch kein „[Platzhalter …]“. Die Steuernummer erscheint nur im Impressum
+   (Vorgabe des Inhabers vom 15.12.2026, A-180), nicht in Mails oder JSON-LD.
    Nur relative Importe: Mailvorlagen und Backend-Endpunkte (Payload) laden
    diese Datei ebenfalls.
    ========================================================================== */
@@ -94,6 +94,11 @@ export function standort(company: CompanyProfile): CompanyLocation | undefined {
 /** Umsatzsteuer-Identifikationsnummer, nur wenn gepflegt. */
 export function ustId(company: CompanyProfile): string | undefined {
   return firmaVeroeffentlichbar(company) ? angabe(company.vatId) : undefined;
+}
+
+/** Steuernummer — nur für das Impressum (A-180). */
+export function steuernummer(company: CompanyProfile): string | undefined {
+  return firmaVeroeffentlichbar(company) ? angabe(company.taxNumber) : undefined;
 }
 
 /** Registereintrag nur mit Registergericht und -nummer. */
