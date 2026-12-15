@@ -412,11 +412,12 @@ header a[aria-label$='Startseite'] > span {
   }
 
   /* Lange Komposita in Überschriften („Mehrfachverriegelungen“, „Versicherungskennzeichen“) sind bei 360 px
-     breiter als die Spalte: Am Telefon trennen (nur Wörter ab 12 Zeichen, je Teil mindestens 5), am Desktop nicht. */
+     breiter als die Spalte: Am Telefon trennen (nur Wörter ab 14 Zeichen, je Teil mindestens 5), am Desktop nicht.
+     Kürzere Wörter passen in jede Zeile und brechen ganz um („mechanischer“ statt „mecha-nischer“, A-177). */
   @media (max-width: 47.99rem) {
     h1, h2, h3 {
       hyphens: auto;
-      hyphenate-limit-chars: 12 5 5;
+      hyphenate-limit-chars: 14 5 5;
     }
   }
 
@@ -491,12 +492,15 @@ header a[aria-label$='Startseite'] > span {
   .prose-sm24 {
     @apply max-w-measure text-body text-foreground-muted;
     hyphens: auto;
+    /* Erst Wörter ab 10 Zeichen, je Teil mindestens 4: „Milli-meter“, aber kein „Zy-linders“ oder „Rat-geber“ (A-177). */
+    hyphenate-limit-chars: 10 4 4;
     /* Lange Adressen in Rechtstexten (etwa der Link zur Widerrufsbelehrung) brechen am Telefon um,
        statt die Seite zu verbreitern; normale Wörter trennt weiter `hyphens`. */
     overflow-wrap: anywhere;
   }
 
-  .prose-sm24 p + p {
+  .prose-sm24 p + p,
+  .prose-sm24 :is(ul, ol) + p {
     @apply mt-4;
   }
 

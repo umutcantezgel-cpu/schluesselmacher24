@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { cn } from '@/lib/cn';
+import { mitWortfugen } from '@/lib/wortfugen';
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import type { KachelFormat } from '@/lib/start/aufgaben';
 
@@ -65,11 +66,11 @@ export function KategorieKachel({
         className="w-full transition-transform duration-[280ms] ease-enter bewegt:zeiger:group-hover:-translate-y-[5px] bewegt:zeiger:group-hover:scale-[1.06]"
       />
       {/* Kacheln sind auch am Desktop schmal (sechs Spalten): lange Komposita wie „Mehrfachverriegelungen“ trennen immer.
-          Nach der Trennung bleiben mindestens 7 Zeichen, so trennt Chromium an der Wortfuge („Sperr-schließungen“ statt
-          „Sperrschlie-ßungen“, A-177); Safari nutzt sein eigenes Wörterbuch. */}
+          Bekannte Komposita tragen einen weichen Trennstrich an der Wortfuge („Mehrfach-verriegelungen“ statt
+          „Mehrfachverrie-gelungen“, A-177); alle anderen trennt der Browser mit mindestens 7 Zeichen nach der Trennung. */}
       <Titel className="mt-3 text-body leading-6 font-bold text-foreground hyphens-auto [hyphenate-limit-chars:12_5_7]">
         <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none zeiger:group-hover:underline">
-          {titel}
+          {mitWortfugen(titel)}
         </Link>
       </Titel>
       {hinweis ? <p className="mt-1 text-caption leading-5 text-foreground-muted">{hinweis}</p> : null}

@@ -70,6 +70,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, fünfte Welle: Am Telefon keine doppelten Abstände mehr unter Abschnittsüberschriften (192
+  Stellen), Wörter werden nur noch an sinnvollen Stellen getrennt („Mehrfach-verriegelungen“), Kennzahlen stehen
+  auf einer Linie, nach Listen wieder Abstand.
 - 2026-12-15 · A-177, vierte Welle: Brotkrumen am Telefon nur noch „Startseite › Ebene darüber“, nie ein Wort am
   Rand angeschnitten; „BKS | hotel“ bricht nicht mehr um; Sperrhinweise der Fahrzeuganfragen als richtiger Satz.
 - 2026-12-15 · A-177, dritte Welle: Auf dem Telefon steht der Hauptknopf jetzt auf fast allen Seiten im ersten

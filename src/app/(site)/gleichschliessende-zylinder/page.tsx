@@ -158,13 +158,14 @@ export default async function CylinderOverviewPage() {
           </ButtonLink>
         }
       >
-        {/* Eckdaten: die Werte stehen in einer ruhigen Reihe, mobil zweispaltig */}
+        {/* Eckdaten: die Werte stehen in einer ruhigen Reihe, mobil zweispaltig. Bricht ein Begriff um, bleiben
+            die Werte einer Reihe trotzdem auf einer Linie (unten bündig, A-177). */}
         <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
           {facts.map((fact, index) => (
             <div
               key={fact.label}
               className={cn(
-                'py-4 pr-3 sm:pr-4',
+                'flex flex-col py-4 pr-3 sm:pr-4',
                 index % 2 === 1 && 'border-l border-border pl-3 sm:pl-4',
                 index >= 2 && 'border-t border-border sm:border-t-0',
                 index === 2 && 'sm:border-l sm:border-border sm:pl-4',
@@ -173,7 +174,7 @@ export default async function CylinderOverviewPage() {
               <dt className="text-caption font-semibold text-foreground-muted">
                 {fact.label}
               </dt>
-              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-auto pt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {fact.value}
               </dd>
             </div>
@@ -488,7 +489,7 @@ export default async function CylinderOverviewPage() {
               <KleineZeichnung bildId="DE-06" groesse={112} className="ml-auto" />
             </div>
 
-            <ol className="mt-7 list-decimal border-t border-border pl-6 marker:font-semibold marker:text-foreground-muted">
+            <ol className="mt-4 list-decimal border-t border-border pl-6 marker:font-semibold marker:text-foreground-muted">
               {[
                 {
                   title: 'Stulpschraube suchen',

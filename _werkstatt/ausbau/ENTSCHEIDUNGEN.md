@@ -2805,3 +2805,39 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Beschreibung im Kopf der Suchtreffer bleibt mit normalem Leerzeichen. Der Brotkrumen-Test prüft die ganze Kette,
   an der das Kürzen hängt. Bewusst so gelassen: der neue Wortlaut des Sperrhinweises (behebt einen Grammatikfehler,
   Hinweistext, kein Inhalt des Inhabers) und die Kontaktspalte (wie in der dritten Welle festgehalten).
+
+## Livegang 65: Mobile Aufräumrunde, vierte Welle (A-177) in der Produktion (2026-12-15 02:10 MEZ, Orchestrator)
+
+- main per Fast-Forward von ebee650e auf 44662082 um 01:52, Auslieferung 01:56. `lauf.sh` gegen den Stand nach
+  Livegang 64: 244 Seiten 200, Messwerte ohne Abweichung; sichtbarer Text gleich außer dem Sperrhinweis auf den
+  Anfragen für Motorrad und Roller (neuer Satz mit „und“, wie entschieden). Die geschützten Leerzeichen in
+  „BKS | hotel“ und „ixalo | …“ ändern den normalisierten Text nicht. robots.txt gleich, fünf Nebendomains 308.
+  Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: /autoschluessel/marken/volkswagen/golf, /elektronische-zutrittsloesungen/hotels,
+  /motorradschluessel/anfrage, /tuer-und-schliesstechnik/profilzylinder-und-spezialzylinder, /tutorials ohne
+  Mängel (10 Ansichten).
+
+## A-177: Mobile Aufräumrunde, fünfte Welle (2026-12-15 02:20 MEZ, Orchestrator)
+
+- Anlass: wie die ersten Wellen. Sichtung: 20 weitere Seiten bei 390 px (Magtec gleichschließend, Artikel und zwei
+  Artikel, Customizing, Fahrzeugöffnung, Funkschlüssel, PZ 88 Einzelschließung, Branche Hotels, Gleichschließende
+  Zylinder, Selbst gemacht, Formulare, Zahlung, Partnernetz Deutschland, zwei Ratgeber, Schließanlagen-Konfigurator
+  und Schließplan, Smarte Funktionen, Technische Beratung); Haiku-Sichter mit Haiku-Gegenprüfer (18 Funde,
+  9 bestätigt, davon 2 von mir am Foto widerlegt: Kontrast des Kopfknopfs, Knopf über der Leiste).
+- Entscheidung Abstand unter dem Sektionskopf: Steht `SectionHeading` als Rasterzelle oder als Letztes in einer
+  (Kopf links, Inhalt rechts ab 1024 px), entfällt sein `mb-8`; am Telefon trennt dann nur der Rasterabstand.
+  Vorher kamen beide zusammen (72 px, auf der Partnerseite unter einer Überschrift ohne Einleitung wie ein Loch).
+  Gemessen über alle 237 Seiten bei 390 px ohne Bewegung: 192 Köpfe mit 56 bis 89 px behoben, keiner neu zu eng.
+  Bewusst gelassen: Listen mit Trennlinie 48 px unter dem Kopf (Informationsportal, Kundenservice), Karten mit
+  Innenabstand, die 16 px kurzen Köpfe der Artikelseiten (schon vorher so).
+- Trennung: Überschriften am Telefon trennen erst Wörter ab 14 Zeichen („mechanischer“ bricht ganz um statt
+  „mecha-nischer“); Fließtext erst ab 10 Zeichen mit je 4 Buchstaben (kein „Zy-linders“, „Rat-geber“). Kacheltitel
+  bekommen weiche Trennstriche an der Wortfuge (`mitWortfugen`, „Mehrfach-verriegelungen“, „Fenster-sicherungen“
+  statt „Mehrfachverrie-gelungen“, „Fenstersi-cherungen“); der sichtbare Text bleibt gleich, Tests vergleichen
+  ohne den Trennstrich.
+- Kennzahlen-Tafel der Gleichschließung: Werte stehen unten bündig, auch wenn ein Begriff zweizeilig ist.
+  Absatz nach einer Liste in Fließtext mit 16 px Abstand. Messhilfe-Liste 48 px unter dem Kopf wie die übrigen
+  Listen mit Linie.
+- Bewusst so gelassen: „5-/mm-Schritten“ bei janus8000 (Herstellerangabe, Umbruch am Bindestrich ist zulässig).
+- Code-Gegenprüfung (zwei Haiku-Prüfer: Technik und Wirkung auf andere Seiten, mit Haiku-Gegenprüfer): kein Fund.
+  Der Shop-Test zur Magtec-Verlinkung vergleicht den Kacheltitel ohne weichen Trennstrich (sichtbarer Text).

@@ -121,7 +121,8 @@ export interface SectionHeadingProps {
 
 /**
  * Sektionskopf: links Überschrift (H2) und Unterzeile, rechts optional der Sektionslink.
- * Kopf zu Inhalt 32 px (`mb-8`).
+ * Kopf zu Inhalt 32 px (`mb-8`). Ist der Kopf selbst eine Rasterzelle oder steht er als Letztes in einer (Kopf links,
+ * Inhalt rechts ab 1024 px), trennt darunter schon der Rasterabstand; am Telefon kämen sonst beide zusammen (72 px, A-177).
  */
 export function SectionHeading({ title, lead, align = 'left', className, id, link }: SectionHeadingProps) {
   // Motion-Paket M6: Titel steigt hinter einer Maske auf, Einleitung und Rechts-Link folgen um 90 ms versetzt
@@ -131,7 +132,7 @@ export function SectionHeading({ title, lead, align = 'left', className, id, lin
       data-ein="wait"
       data-ein-art="titel"
       className={cn(
-        'mb-8',
+        'mb-8 [.grid>&]:mb-0 [.grid>*>&:last-child]:mb-0',
         link ? 'md:flex md:items-end md:justify-between md:gap-8' : 'max-w-2xl',
         align === 'center' && 'mx-auto text-center',
         className,

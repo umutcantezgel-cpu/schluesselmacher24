@@ -29,8 +29,10 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   body 17→18 · small 15 · caption 14 (Untergrenze).
 - Überschriften 700 mit enger Laufweite (−0,02 em), Text 400, Links 500, Knöpfe 600. Keine Kursiven in
   Überschriften.
-- Trennung: am Telefon trennen Überschriften lange Komposita (`hyphens: auto`); schmale Kacheltitel trennen an der
-  Wortfuge (`hyphenate-limit-chars: 12 5 7`, „Zutritts-lösungen“). Zahl und Einheit hängen mit geschütztem
+- Trennung: am Telefon trennen Überschriften nur Wörter ab 14 Zeichen (`hyphenate-limit-chars: 14 5 5`, kein
+  „mecha-nischer“); Fließtext erst ab 10 Zeichen mit je 4 (kein „Zy-linder“). Schmale Kacheltitel trennen an der
+  Wortfuge: `mitWortfugen()` setzt weiche Trennstriche vor bekannte Grundwörter („Mehrfach-verriegelungen“), sonst
+  `hyphenate-limit-chars: 12 5 7`. Werte in Kennzahlen-Tafeln stehen unten bündig. Zahl und Einheit hängen mit geschütztem
   Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“). Absätze und Listenpunkte enden nie mit einem Einzelwort
   (`text-wrap: pretty`).
 
@@ -38,7 +40,9 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Shell 1280 px (Shop 1440 px), Rand 28 px (`--rand-seite`, Tailwind `px-rand`; Randläufer wie Wischleisten mit
   `-mx-rand px-rand`); Abschnitte `--space-section` 72→80 px oben, 48→56 px unten; Kacheln am Telefon `gap-kachel`
   (18 px), ebenso Karten in Wischleisten; ab lg meist `gap-6`. Mobil mehr Luft (A-171, A-174).
-- Abstandsstufen 4/8/16/24/32/48; Kopf zu Inhalt 32 px; Textbreite höchstens 68ch.
+- Abstandsstufen 4/8/16/24/32/48; Kopf zu Inhalt 32 px; Textbreite höchstens 68ch. Steht der Sektionskopf in
+  einer Rasterzelle (Kopf links, Inhalt rechts ab 1024 px), gilt am Telefon nur der Rasterabstand, nie beide.
+  Absatz nach einer Liste 16 px wie zwischen Absätzen.
 - Radien: Karte 16 · Bild 12 · Knopf 10 · Feld 8. Keine Pillenknöpfe; `rounded-full` nur für Zahlkreise, Symbolkreise
   und Fortschritt.
 - Zielgrößen mindestens 44 px (`touch`), am Telefon Eingaben 16 px.

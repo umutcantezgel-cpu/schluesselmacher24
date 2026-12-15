@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
+import { WEICHER_TRENNSTRICH } from '@/lib/wortfugen';
+
 /*
  * Verlinkung ABUS Magtec.1500 (Paket B28-MAGTEC-01): auf der Rubrikseite der gleichschließenden Zylinder neben
  * BKS PZ 88, in der Shop-Kategorie „Gleichschließende Zylinder und Sperrschließungen“ als eigene Einstiege und
@@ -64,7 +66,8 @@ describe('Verlinkung ABUS Magtec.1500', () => {
   });
 
   it('Shop: eigene Einstiege in der Kategorie der gleichschließenden Zylinder', async () => {
-    const html = renderToStaticMarkup(await Shop());
+    // Kacheltitel tragen weiche Trennstriche an der Wortfuge (A-177); verglichen wird der sichtbare Text.
+    const html = renderToStaticMarkup(await Shop()).replaceAll(WEICHER_TRENNSTRICH, '');
     const start = html.indexOf('Gleichschließende Zylinder und Sperrschließungen');
     expect(start).toBeGreaterThan(-1);
     const zeile = html.slice(start, html.indexOf('</li></ul>', html.indexOf('href="/abus-magtec/gleichschliessend"')));

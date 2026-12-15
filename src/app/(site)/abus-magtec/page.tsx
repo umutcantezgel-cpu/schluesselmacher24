@@ -331,7 +331,7 @@ export default async function AbusMagtecSeite() {
               <SectionHeading id="messen-titel" title={katalog.measuringInfo.title} lead={katalog.measuringInfo.body} />
               <KleineZeichnung bildId="DE-06" groesse={112} className="ml-auto" />
             </div>
-            <ol className="mt-7 border-t border-border">
+            <ol className="mt-4 border-t border-border">
               {SCHRITTE.map((schritt) => (
                 <li key={schritt.title} className="border-b border-border py-5">
                   <p className="text-title-sm font-semibold text-foreground">{schritt.title}</p>
