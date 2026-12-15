@@ -70,7 +70,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
-- 2026-12-15 · A-181, Stack aktuell: Next 16.5.2 und Payload 3.96.0 (Patch und Minor). tsc, ESLint, 8564 Tests
+- 2026-12-15 · A-181, Stack aktuell: Next 16.5.2 und Payload 3.96.0 (Patch und Minor), live seit Livegang 76 (244 Seiten 200, Text unverändert). tsc, ESLint, 8564 Tests
   und der Bau mit 393 Seiten sind grün. Auf Wunsch des Inhabers ranken Herborn und Ehringshausen nach dem Muster
   der Limburger Seite (eigene Repos, live). Weilburg wird unter MS Schlüsseldienst veröffentlicht; Ortsseiten gibt
   es nur für Orte, die keine andere Seite des Inhabers abdeckt (ENTSCHEIDUNGEN A-181).
