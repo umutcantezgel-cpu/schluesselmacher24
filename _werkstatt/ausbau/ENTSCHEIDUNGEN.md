@@ -2875,3 +2875,37 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   390 × 844 px (DESIGN.md).
 - Code-Gegenprüfung (zwei Haiku-Prüfer: Technik und Wirkung auf andere Seiten, mit Haiku-Gegenprüfer): ein Fund
   (Wortfugen auch am Desktop wirksam), behoben mit `md:hyphens-none` und Test.
+
+## Livegang 67: Mobile Aufräumrunde, sechste Welle (A-177) in der Produktion (2026-12-15 03:15 MEZ, Orchestrator)
+
+- main per Fast-Forward von 82dd8913 auf f2e008bf um 02:57, Auslieferung 03:01. `lauf.sh` lief versehentlich gegen
+  einen leeren Grundlinienordner; Vergleich, Tiefenvergleich und robots.txt danach von Hand gegen den Stand nach
+  Livegang 66 nachgeholt: 244 Seiten 200, Messwerte ohne Abweichung; sichtbarer Text auf 221 Seiten gleich, auf
+  24 Seiten nur weiche Trennstriche im Seitentitel (Wörter ab 16 Zeichen, z. B. „Mehrfach·verriegelungen“,
+  „Zutritts·lösungen“). robots.txt gleich, fünf Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: /tuer-und-schliesstechnik/mehrfachverriegelungen,
+  /elektronische-zutrittsloesungen/hotels, /kundenservice/widerruf-und-ruecksendung,
+  /sicherheitstechnik/smarte-funktionen, /tuer-und-schliesstechnik/reparatur-und-austausch ohne Mängel
+  (10 Ansichten); flaches Kopfbild bei langem Kopf, Hauptknopf frei über der Aktionsleiste.
+
+## A-177: Mobile Aufräumrunde, siebte Welle (2026-12-15 03:15 MEZ, Orchestrator)
+
+- Anlass: wie die ersten Wellen. Sichtung: 20 weitere Seiten bei 390 px (Autoschlüssel kopieren, Schlüsselbart
+  fräsen, Zutritt Behörden und Verwaltung, Aufträge für Partner, Branchen Wohnungswirtschaft sowie Praxen und
+  Apotheken, Bestellung und Lieferung, Unterlagen und Datenschutz, Marke Mercedes-Benz, Kategorie Panikschlösser,
+  zwei Artikel, Schutzbeschläge, Türschließer, Mechanischer Schutz, drei Ratgeber, Tutorial Not- und
+  Gefahrenfunktion, BMW 3er); Haiku-Sichter mit Haiku-Gegenprüfer (8 Funde, 3 bestätigt, alle behoben; widerlegt
+  u. a. Umbrüche, die an der Wortfuge oder vor einem Wort liegen).
+- Entscheidung Produktkarte: Ohne Foto und Registerbild hat die Karte am Telefon kein Bildfeld mehr (Feststellanlage
+  auf /tuer-und-schliesstechnik/tuerschliesser zeigte eine fast bildschirmbreite leere Fläche). Ab 768 px und in der
+  Wischleiste bleibt der Platzhalter, damit Karten nebeneinander bündige Titel haben (Merkmal `data-wischleiste`).
+  Über alle 237 Seiten zeigt am Telefon nur noch die Startseite einen Platzhalter (F01 in der Kachel „Auto“,
+  bewusst, bis H1 liefert; A-164); vorher waren es fünf Seiten.
+- Entscheidung Markenname: Markennamen mit Bindestrich halten in sichtbaren Überschriften mit Wortverbinder
+  (U+2060) zusammen („Alle erfassten / Mercedes-Benz-Modelle“ statt „Mercedes- / Benz-Modelle“); Metadaten und
+  Strukturdaten behalten den Namen ohne Zeichen.
+- Liste „Welche Unterlagen die Wege verlangen“: Bezeichnung fett als eigene Zeile, Verweise in normaler Stärke statt
+  einer fetten Linkwand.
+- Code-Gegenprüfung (zwei Haiku-Prüfer: Produktkarte, Markentitel und Liste, mit Haiku-Gegenprüfer): ein Fund
+  (verrutschter Kommentar über `istFreisteller`), behoben; dazu der widerlegte, aber berechtigte Hinweis auf
+  Wischleisten, in denen eine bildlose Karte die Titel versetzt hätte, vorsorglich behoben und belegt.

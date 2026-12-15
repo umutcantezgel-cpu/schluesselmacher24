@@ -70,6 +70,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, siebte Welle: Produktkarten ohne Bild zeigen am Telefon kein leeres Bildfeld mehr,
+  „Mercedes-Benz“ bricht in Überschriften nicht mehr am Strich um, die Unterlagenliste im Kundenservice liest
+  sich ruhiger. Livegang 67 (sechste Welle) geprüft.
 - 2026-12-15 · A-177, sechste Welle: Lange Wörter in Seitentiteln trennen am Telefon an der Wortfuge
   („Mehrfach-verriegelungen“), die Einleitung lässt keine halbe Zeile mehr leer, Verweise im Text bleiben ganze
   Wörter. Bei langen Köpfen steht das Kopfbild am Telefon flacher; der Hauptknopf steht bei 390 × 844 px auf allen

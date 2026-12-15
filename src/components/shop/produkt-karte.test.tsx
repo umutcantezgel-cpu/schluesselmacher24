@@ -69,6 +69,15 @@ describe('ProduktKarte', () => {
     expect(html).toMatch(/<div class="border-t border-border pt-4">/);
   });
 
+  it('blendet das leere Bildfeld am Telefon aus (nicht in der Wischleiste), ein Foto bleibt in jeder Breite (A-177)', () => {
+    const ohne = renderToStaticMarkup(<ProduktKarte {...basis} />);
+    expect(ohne).toMatch(/<div aria-hidden="true" class="[^"]*max-md:hidden[^"]*"/);
+    // In der Wischleiste stehen Karten nebeneinander: dort bleibt das Feld, damit die Titel bündig stehen.
+    expect(ohne).toContain('max-md:[[data-wischleiste]_&amp;]:block');
+    const mit = renderToStaticMarkup(<ProduktKarte {...basis} foto={{ url: '/test.jpg', alt: 'Testschloss' }} />);
+    expect(mit).not.toContain('max-md:hidden');
+  });
+
   it('nennt keine Bewertungen, Siegel oder Sterne', () => {
     const html = renderToStaticMarkup(<ProduktKarte {...basis} />);
     expect(html).not.toMatch(/Bestseller|Topseller|Sterne|Bewertung/i);

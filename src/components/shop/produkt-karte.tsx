@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { Badge } from '@/components/ui/badge';
-import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
+import { Bildrahmen, hatBild, type BildrahmenProps } from '@/components/ui/bildrahmen';
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { cn } from '@/lib/cn';
 import type { Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
@@ -81,7 +81,13 @@ export function ProduktKarte({
         einpassen="contain"
         radius="bild"
         kaufweg
-        className="sm24-foto-zoom overflow-hidden bg-surface"
+        // Ohne Foto und Registerbild am Telefon kein Bildfeld: In der einspaltigen Liste stand dort eine fast
+        // bildschirmbreite leere Fläche (A-177). In der Wischleiste (Karten nebeneinander) und ab md hält der
+        // Platzhalter die Titel bündig.
+        className={cn(
+          'sm24-foto-zoom overflow-hidden bg-surface',
+          !hatBild({ bildId, foto }) && 'max-md:hidden max-md:[[data-wischleiste]_&]:block',
+        )}
       />
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">

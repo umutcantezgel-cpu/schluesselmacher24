@@ -52,10 +52,12 @@ export default async function UnterlagenUndDatenschutzPage() {
         Unterlagen brauchen wir für die Prüfung und Ausführung Ihres Auftrags, Fahrzeugschein und Sicherungskarte
         zusätzlich als Nachweis, dass Sie berechtigt sind. Diese Wege verlangen beim Absenden bestimmte Dateien:
       </p>
-      <ul>
+      {/* Bis zu neun Wege je Unterlage: die Unterlage als eigene Zeile, die Wege als normale statt fette Verweise,
+          sonst stand am Telefon eine Wand aus fetten Links (A-177). */}
+      <ul className="[&_a]:font-normal">
         {unterlagen.map(({ kategorie, wege }) => (
           <li key={kategorie}>
-            <strong>{UNTERLAGE[kategorie]}:</strong>{' '}
+            <strong className="block">{UNTERLAGE[kategorie]}:</strong>{' '}
             {wege.map((weg, index) => (
               <span key={weg.id}>
                 {index > 0 && ', '}

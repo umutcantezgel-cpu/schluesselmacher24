@@ -84,6 +84,16 @@ describe('/autoschluessel/marken: Autoschlüssel-Finder', () => {
   });
 });
 
+describe('/autoschluessel/marken/[make]: Überschriften', () => {
+  it('hält Marken mit Bindestrich in Überschriften zusammen, ohne den sichtbaren Namen zu ändern (A-177)', async () => {
+    const seite = renderToStaticMarkup(await Marke({ params: Promise.resolve({ make: 'mercedes-benz' }) }));
+    expect(seite).toContain('Alle erfassten Mercedes-\u2060Benz-Modelle');
+    expect(text(seite).replaceAll('\u2060', '')).toContain('Alle erfassten Mercedes-Benz-Modelle');
+    const strukturdaten = [...seite.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('');
+    expect(strukturdaten).not.toContain('\u2060');
+  });
+});
+
 describe('/autoschluessel/marken/[make]: Alle Modellreihen', () => {
   it('listet alle Reihen der Marke, gepflegte zuerst, mit Bestand, Generationen und Ziel', async () => {
     const seite = renderToStaticMarkup(await Marke({ params: Promise.resolve({ make: 'volkswagen' }) }));

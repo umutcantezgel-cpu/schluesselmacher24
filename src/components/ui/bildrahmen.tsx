@@ -46,6 +46,11 @@ const VERHAELTNIS: Record<Bildverhaeltnis, string> = {
   '15/26': 'aspect-15/26',
 };
 
+/** Zeigt der Rahmen ein Bild (Foto oder Register) oder nur den Platzhalter? Für Karten, die am Telefon ohne Bild auskommen. */
+export function hatBild({ bildId, foto }: Pick<BildrahmenProps, 'bildId' | 'foto'>): boolean {
+  return Boolean(foto) || Boolean(bildId && bildAusRegister(bildId));
+}
+
 /** Freisteller nach Dokument 17 (Familien A, K, F und DE-01 bis DE-10): Motiv auf weißem Grund, wird eingepasst statt beschnitten. */
 export function istFreisteller(bildId?: string): boolean {
   return bildId !== undefined && /^(?:[AKF]\d{2}|DE-(?:0[1-9]|10))$/.test(bildId);

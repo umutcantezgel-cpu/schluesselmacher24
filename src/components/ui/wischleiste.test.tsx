@@ -19,7 +19,7 @@ describe('Wischleiste (Dokument 07, Abschnitt 18)', () => {
 
   it('legt jede Karte in ein Listenelement der Liste', () => {
     const html = renderToStaticMarkup(<Wischleiste labelledBy="x">{karten}</Wischleiste>);
-    expect(html).toMatch(/^<div[^>]*><ul class="[^"]*">/);
+    expect(html).toMatch(/^<div[^>]*><ul class="[^"]*" data-wischleiste="">/);
     expect((html.match(/<li /g) ?? []).length).toBe(4);
     // Motion-Paket M2: Jede Karte blendet gestaffelt ein (data-ein, Verzögerung je Position).
     expect(html).toContain('<li class="w-[293px] shrink-0 snap-start md:w-auto" data-ein="wait" style="--sm24-delay:0s"><span>Karte 1</span></li>');

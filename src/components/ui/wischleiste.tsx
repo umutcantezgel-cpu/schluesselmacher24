@@ -49,6 +49,8 @@ export function Wischleiste({ labelledBy, spalten = 3, children, className }: Wi
           'md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0',
           RASTER[spalten],
         )}
+        // Merkmal für Karten, die sich in der Leiste anders verhalten (Produktkarte behält ihr Bildfeld, A-177).
+        data-wischleiste=""
       >
         {karten.map((karte, index) => (
           <li

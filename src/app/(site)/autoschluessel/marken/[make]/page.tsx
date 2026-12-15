@@ -121,6 +121,10 @@ export default async function MakePage(props: PageProps) {
     { href: `/autoschluessel/marken/${make.slug}`, label: make.name },
   ];
 
+  // In Überschriften hält ein unsichtbarer Wortverbinder (U+2060) die Marke am Bindestrich zusammen
+  // („Mercedes-“ / „Benz-Modelle“ am Telefon, A-177); sichtbar bleibt der Name gleich, Strukturdaten nehmen make.name.
+  const markeImTitel = make.name.replaceAll('-', '-\u2060');
+
   const modellSatz =
     `Zu ${make.name} haben wir ${formatNumber(models.length)} ${nomen(models.length, 'Modell', 'Modelle')} hinterlegt.`;
 
@@ -143,7 +147,7 @@ export default async function MakePage(props: PageProps) {
       <PageHeader
         art="erzaehl"
         eyebrow="Fahrzeugmarke"
-        title={`Autoschlüssel für ${make.name}`}
+        title={`Autoschlüssel für ${markeImTitel}`}
         lead={`Für ${aufzaehlung(models.map((m) => m.name))} sehen Sie Baujahre, Schlüsselarten und Preise. Es sind dieselben Preise wie bei der Terminanfrage.`}
         crumbs={crumbs}
         actions={
@@ -179,7 +183,7 @@ export default async function MakePage(props: PageProps) {
       <Section tone={toneEinordnung} labelledBy="make-einordnung">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading id="make-einordnung" title={`Diese Schlüssel gibt es für ${make.name}`} />
+            <SectionHeading id="make-einordnung" title={`Diese Schlüssel gibt es für ${markeImTitel}`} />
 
             <div className="prose-sm24 mt-5">
               {make.intro ? (
@@ -225,7 +229,7 @@ export default async function MakePage(props: PageProps) {
       <Section tone={toneModelle} id="modelle" labelledBy="make-modelle">
         <SectionHeading
           id="make-modelle"
-          title={`Alle erfassten ${make.name}-Modelle`}
+          title={`Alle erfassten ${markeImTitel}-Modelle`}
           lead="Zu jedem Modell stehen Baujahre, Schlüsselarten und der niedrigste Preis. Sie sehen auch, ob das Fahrzeug zum Anlernen bei uns sein muss."
         />
 
@@ -371,7 +375,7 @@ export default async function MakePage(props: PageProps) {
         <Section tone={toneReihen} id="modellreihen" labelledBy="make-reihen">
           <SectionHeading
             id="make-reihen"
-            title={`Alle Modellreihen von ${make.name}`}
+            title={`Alle Modellreihen von ${markeImTitel}`}
             lead={`${formatNumber(modellreihen.length)} ${nomen(modellreihen.length, 'Modellreihe', 'Modellreihen')} aus der Statistik des Kraftfahrt-Bundesamts. Modelle mit eigener Seite stehen oben. Für alle anderen nennen wir den Preis nach Prüfung Ihrer Angaben.`}
           />
           <ModellreihenListe reihen={modellreihen} marke={make.name} />
