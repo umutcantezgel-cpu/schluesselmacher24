@@ -116,16 +116,16 @@ describe('Kopfverhalten: Darstellung im Kopf und in globals.css', () => {
   });
 
   it('nimmt am Telefon die Schwebeknöpfe beim Lesen mit (A-177), außer im Wurf oder mit sichtbarem Fokus', () => {
-    const telefon = CSS.slice(CSS.indexOf('@media (max-width: 767.98px) {\n  html[data-schwebe-warten]'));
+    const telefon = CSS.slice(CSS.indexOf('@media (max-width: 1023.98px) {\n  html[data-schwebe-warten]'));
     expect(telefon).toMatch(
-      /^@media \(max-width: 767\.98px\) \{[^}]*body:has\(\[data-kopf='weg'\]\) \.sm24-schwebend:not\(\[data-wurf='gezogen'\], \[data-wurf='fliegt'\], \[data-wurf='rastet'\], :focus-visible\)[^}]*\{\s*opacity: 0;\s*visibility: hidden;\s*pointer-events: none;/,
+      /^@media \(max-width: 1023\.98px\) \{[^}]*body:has\(\[data-kopf='weg'\]\) \.sm24-schwebend:not\(\[data-wurf='gezogen'\], \[data-wurf='fliegt'\], \[data-wurf='rastet'\], :focus-visible\)[^}]*\{\s*opacity: 0;\s*visibility: hidden;\s*pointer-events: none;/,
     );
   });
 
   it('nimmt am Telefon die Schwebeknöpfe zurück, solange ein Feld im Inhalt den Fokus hat (A-177)', () => {
-    const telefon = CSS.slice(CSS.indexOf('@media (max-width: 767.98px) {\n  html[data-schwebe-warten]'));
+    const telefon = CSS.slice(CSS.indexOf('@media (max-width: 1023.98px) {\n  html[data-schwebe-warten]'));
     expect(telefon).toMatch(
-      /^@media \(max-width: 767\.98px\) \{[^}]*body:has\(main :is\(input, select, textarea\):focus\) \.sm24-schwebend:not\(\[data-wurf='gezogen'\], \[data-wurf='fliegt'\], \[data-wurf='rastet'\]\)[^}]*\{\s*opacity: 0;\s*visibility: hidden;\s*pointer-events: none;/,
+      /^@media \(max-width: 1023\.98px\) \{[^}]*body:has\(main :is\(input, select, textarea\):focus\) \.sm24-schwebend:not\(\[data-wurf='gezogen'\], \[data-wurf='fliegt'\], \[data-wurf='rastet'\]\)[^}]*\{\s*opacity: 0;\s*visibility: hidden;\s*pointer-events: none;/,
     );
   });
 

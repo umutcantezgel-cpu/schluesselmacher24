@@ -100,19 +100,20 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Zustände: Hover, Fokus, Aktiv, Gesperrt, Laden, Leer und Fehler sind für jede Komponente gestaltet
   (`ui/leerzustand.tsx`, `ui/alert.tsx`).
 - Berechtigungsnachweis (R13) steht in jedem Schlüsselweg sichtbar in derselben Form (`nachweisInWorten`).
-- Ablauf (`rubrik/rubrik-ablauf.tsx`, `ui/schritt-pillen.tsx`): ab 768 px Schrittpillen mit Zahlkreis, darunter die
-  Erklärung je Schritt. Am Telefon entfallen die Pillen, wenn die Schritte darunter ausführlich folgen: Dann trägt die
-  Liste den Zahlkreis, Titel und Erklärung stehen untereinander (keine treppenartig umbrechenden Pillen, keine
-  doppelten Titel).
+- Ablauf (`ui/schritt-liste.tsx`, `ui/schritt-pillen.tsx`): Folgt je Schritt eine Erklärung, trägt die Schrittliste
+  den Ablauf auf jeder Breite allein: Zahlkreis, darunter Titel und Erklärung (Rubrik-Ablauf, Leistungsvorlage,
+  Branchen). Keine Pillen darüber: Sie doppelten die Titel und brachen bei vier Schritten 3 + 1 um, am Telefon
+  treppenartig. Schrittpillen mit Zahlkreis nur für Abläufe ohne Erklärung.
 - Brotkrumen (`layout/breadcrumbs.tsx`): ab 768 px der ganze Pfad, umbrechend. Am Telefon eine Zeile
   „Startseite › Ebene darüber“ (Muster „collapse on mobile“): die aktuelle Seite nennt die Überschrift darunter und
   steht nur dort in der Zeile, wo es keine Ebene darüber gibt. Nie mehrere 44-px-Zeilen über der Überschrift, nie
   ein Wort am Rand angeschnitten; ein langer Name endet mit Auslassungspunkten. Zwischenebenen bleiben im HTML.
 - Seitenkopf mit Bild (`layout/page-header.tsx`): am Telefon steht das Kopfbild 2:1, damit Überschrift, Einleitung und
   Hauptknopf in den ersten Bildschirm über der Aktionsleiste passen, bei langem Kopf (Titel und Einleitung ab 175
-  Zeichen) 3:1; ab 768 px im Format der Bildstelle. Ohne Brotkrumen hält der Kopf oben selbst Abstand (32 px, ab
-  1024 px 48 px). Innerhalb eines Layouts, das Spalte und Rand schon mitbringt (Rechtsseiten), steht statt des
-  Seitenkopfs ein schlichter Titel.
+  Zeichen) 3:1; ab 768 px im Format der Bildstelle. Telefon quer (640 bis 1023 px breit, höchstens 500 px hoch): Bild
+  rechts neben dem Text wie am Desktop, sonst füllte es den ersten Bildschirm. Ohne Brotkrumen hält der Kopf oben
+  selbst Abstand (32 px, ab 1024 px 48 px). Innerhalb eines Layouts, das Spalte und Rand schon mitbringt
+  (Rechtsseiten), steht statt des Seitenkopfs ein schlichter Titel.
 - Geführte Abläufe (`flow/flow-shell.tsx`): Am Telefon steht „Weiter“ fest unten mit dem Hinweis, was fehlt; der
   Hinweis nennt nur Fehlendes, keine Längengrenzen (die nennt das Feld). Den Platz für die Leiste hält das
   Seitenende frei (`--untere-leiste`), nie eine Lücke zwischen Formular und den Abschnitten danach.
@@ -125,9 +126,9 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   je 52 px. Oben der KI-Berater (Fläche `surface-ink`, Glyphe Nachricht, `rounded-knopf`, nur Symbol mit Namen
   für Screenreader), darunter WhatsApp (kreisrund in der fremden Markenfarbe `whatsapp`, nur dort; lässt sich
   werfen und rastet am Rand ein, ruhig ohne Wurf). Ab 1024 px im Rand neben der Inhaltsspalte, am Telefon über der
-  unteren Leiste (`--untere-leiste`); im ersten Bildschirm langer Seiten und in Abläufen verborgen, beim Lesen
-  (Kopf beim Runterscrollen weg) treten sie mit dem Kopf zurück und kehren mit ihm zurück; solange ein Feld im
-  Inhalt den Fokus hat, ebenso (sie lägen sonst auf dem rechten Feldrand). Nie Orange:
+  unteren Leiste (`--untere-leiste`); unter 1024 px (Telefon, quer, Tablet) im ersten Bildschirm langer Seiten und in
+  Abläufen verborgen. Beim Lesen (Kopf beim Runterscrollen weg) treten sie mit dem Kopf zurück und kehren mit ihm
+  zurück; solange ein Feld im Inhalt den Fokus hat, ebenso (sie lägen sonst auf dem rechten Feldrand). Nie Orange:
   der Hauptknopf der Seite bleibt der einzige.
 - Berater-Leiste (`berater/berater-schublade.tsx`): ab 1024 px eine angedockte Karte rechts unten ohne Schleier,
   die Seite bleibt bedienbar und das Gespräch übersteht Seitenwechsel; darunter eine Schublade von rechts mit

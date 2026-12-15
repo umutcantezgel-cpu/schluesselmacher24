@@ -226,14 +226,15 @@ export default async function TuerUndSchliesstechnikPage() {
               </p>
             </div>
 
-            {/* Haarlinienliste: die drei Schutzpunkte als Stückliste */}
+            {/* Haarlinienliste: die drei Schutzpunkte als Stückliste. Die letzte Zeile ohne Unterlinie: Darunter beginnt
+                das Schriftfeld mit eigener Linie; zwei Linien mit leerem Streifen dazwischen wirkten wie eine Lücke (A-177). */}
             <ul className="grid border-t border-border">
               {[
                 { title: 'Schloss und Schließblech', desc: 'Das Schloss muss beim Hebeln halten. Das Schließblech muss fest im Rahmen sitzen.' },
                 { title: 'Ziehschutz', desc: 'Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung erschweren es, den Zylinderkern mit Gewalt herauszuziehen.' },
                 { title: 'Mehrfachverriegelung', desc: 'Die Tür schließt an mehreren Punkten über ihre ganze Höhe. Das macht das Aufhebeln deutlich schwerer.' }
               ].map((item, idx) => (
-                <li key={idx} className="flex gap-4 border-b border-border py-6">
+                <li key={idx} className="flex gap-4 border-b border-border py-6 last:border-b-0">
                   <GlyphHakenKreis size={22} className="mt-0.5 shrink-0 text-accent" />
                   <div className="min-w-0">
                     <strong className="block text-title-sm font-semibold text-foreground">{item.title}</strong>

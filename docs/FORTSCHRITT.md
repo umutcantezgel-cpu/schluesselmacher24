@@ -70,6 +70,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, zwölfte Welle: Telefon quer und Tablet. Berater- und WhatsApp-Knopf verhalten sich bis 1024 px
+  wie am Telefon und liegen nicht mehr auf Text. Abläufe stehen auf jeder Breite als nummerierte Liste ohne doppelte
+  Pillen darüber. Im Querformat steht das Kopfbild neben dem Titel statt den ersten Bildschirm zu füllen. Dazu ein
+  ruhigerer Fuß auf dem Tablet, keine doppelte Linie auf „Türen und Schließtechnik“ und keine einzelne Zeichnung mehr
+  auf „Schlüssel nach Vorlage“.
 - 2026-12-15 · A-177, elfte Welle: Bei 360 px (häufigste Android-Breite) brechen die Kacheltitel der Startseite an
   der Wortfuge („Auto-schlüssel“, „Schließ-anlage“) statt mitten im Wort. Der Platzhalter der Suchzeile passt am
   Telefon ganz ins Feld („Produkt, Code oder Leistung“). Berater- und WhatsApp-Knopf treten zurück, solange man ein

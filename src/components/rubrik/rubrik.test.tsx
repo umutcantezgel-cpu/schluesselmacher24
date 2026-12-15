@@ -23,31 +23,30 @@ describe('So läuft Ihr Auftrag ab (G-10)', () => {
     expect(ablaufText('Standard {anzahlung}. Der Betrag wird angerechnet.', {})).toBe('Der Betrag wird angerechnet.');
   });
 
-  it('zeigt jeden Schritt als Pille mit Zahlkreis und darunter mit Titel und Text aus den Daten', () => {
-    const html = renderToStaticMarkup(<RubrikAblauf rubrik={auto} werte={{ anzahlung: '69,90 €', vorlauf: '7 Tage' }} />);
-    // Je Schritt eine Pille und eine Erklärzeile.
-    expect(html.match(/<li\b/g)).toHaveLength(2 * auto.ablauf.length);
+  it('zeigt jeden Schritt mit Zahlkreis, Titel und Text aus den Daten, ohne Pillen darüber (A-177)', () => {
+    const html = renderToStaticMarkup(<RubrikAblauf rubrik={auto} werte={{ anzahlung: '69,90 €', vorlauf: '7 Tage' }} />);
+    // Je Schritt genau eine Zeile; die Pillen doppelten die Titel und brachen 3 + 1 um.
+    expect(html.match(/<li\b/g)).toHaveLength(auto.ablauf.length);
+    expect(html).not.toContain('aria-hidden="true" class="max-md:hidden"');
+    expect(html.match(/rounded-full[^"]*"/g)).toHaveLength(auto.ablauf.length);
     auto.ablauf.forEach((schritt, index) => {
-      expect(html).toContain(`>${index + 1}</span><span class="text-caption font-semibold leading-5 text-foreground">${schritt.titel}</span>`);
-      expect(html).toContain(`<span class="sr-only">Schritt ${index + 1}: </span>${schritt.titel}`);
+      expect(html).toContain(`>${index + 1}</span><div class="min-w-0 pt-px">`);
+      // Der Doppelpunkt ist nur unsichtbar (sr-only, nicht display:none): Screenreader lesen „Titel: Erklärung“.
+      expect(html).toContain(`<span class="sr-only">Schritt ${index + 1}: </span>${schritt.titel}<span class="sr-only">:</span> </span>`);
     });
     expect(html).toContain('69,90 €');
     expect(html).not.toMatch(/\{[a-z]+\}/);
     // Die Stückliste trägt je Schritt das Fach-Icon aus den Daten.
-    const liste = renderToStaticMarkup(<RubrikAblauf rubrik={auto} variante="liste" werte={{ anzahlung: '69,90 €', vorlauf: '7 Tage' }} />);
+    const liste = renderToStaticMarkup(<RubrikAblauf rubrik={auto} variante="liste" werte={{ anzahlung: '69,90 €', vorlauf: '7 Tage' }} />);
     expect(liste.match(/<svg\b/g)?.length).toBe(auto.ablauf.length);
   });
 
-  it('zeigt am Telefon statt der Pillen eine nummerierte Liste mit Titel über der Erklärung (A-177)', () => {
-    const html = renderToStaticMarkup(<RubrikAblauf rubrik={auto} werte={{ anzahlung: '69,90 €', vorlauf: '7 Tage' }} />);
-    expect(html).toMatch(/<div aria-hidden="true" class="max-md:hidden"><ol/);
-    expect(html.match(/rounded-full[^"]* md:hidden"/g)).toHaveLength(auto.ablauf.length);
-    // Der Doppelpunkt ist am Telefon nur unsichtbar (sr-only, nicht display:none): Screenreader lesen „Titel: Erklärung“.
-    expect(html).toContain(`${auto.ablauf[0].titel}<span class="max-md:sr-only">:</span> </span>`);
-    // Nur Pillen (ohne Erklärung): auf allen Breiten sichtbar, keine Liste.
+  it('zeigt ohne Erklärung nur die Pillen mit Zahlkreis', () => {
     const nurPillen = renderToStaticMarkup(<RubrikAblauf rubrik={auto} mitText={false} />);
-    expect(nurPillen).not.toContain('max-md:hidden');
     expect(nurPillen.match(/<li\b/g)).toHaveLength(auto.ablauf.length);
+    auto.ablauf.forEach((schritt, index) => {
+      expect(nurPillen).toContain(`>${index + 1}</span><span class="text-caption font-semibold leading-5 text-foreground">${schritt.titel}</span>`);
+    });
   });
 
   it('zeigt ohne Schritte nichts', () => {

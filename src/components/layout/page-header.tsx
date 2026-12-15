@@ -213,10 +213,11 @@ export function PageHeader({
       <div className={cn('shell', mitKrumen ? 'pt-2' : 'pt-8 lg:pt-12', art === 'arbeit' ? 'pb-6 lg:pb-10' : 'pb-6 lg:pb-14')}>
         {mitKrumen && <Breadcrumbs crumbs={crumbs} className="mb-2 lg:mb-4" />}
         {mitSpalte ? (
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,609px)_minmax(0,503px)] lg:items-center lg:justify-between lg:gap-x-16">
+          // `sm24-kopf-raster`: Telefon quer stellt das Bild neben den Text (globals.css, A-177).
+          <div className="sm24-kopf-raster grid gap-6 lg:grid-cols-[minmax(0,609px)_minmax(0,503px)] lg:items-center lg:justify-between lg:gap-x-16">
             {mitBild && bild ? (
               bildAuftritt === 'iris' ? (
-                <IrisReveal sofort className="lg:order-2">
+                <IrisReveal sofort className="sm24-kopf-bild lg:order-2">
                   <Bildrahmen
                     bildId={bild.bildId}
                     foto={bild.foto}
@@ -227,7 +228,7 @@ export function PageHeader({
                   />
                 </IrisReveal>
               ) : (
-                <div className="lg:order-2">
+                <div className="sm24-kopf-bild lg:order-2">
                   <Bildrahmen
                     bildId={bild.bildId}
                     foto={bild.foto}

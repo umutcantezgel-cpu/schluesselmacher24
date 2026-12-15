@@ -225,9 +225,11 @@ export async function SiteFooter() {
         {/* Großstädte nach Bundesland, aufklappbar (L-063, Auftrag „Lokal“). */}
         <GrossstaedteFuss />
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-small text-foreground-muted sm:flex-row sm:items-center sm:justify-between">
+        {/* Nebeneinander erst ab lg: Bei 768 px brachen Jahr und Name, Steuerhinweis und „Bewegung: an“ je zweizeilig um
+            (Tablet, A-177). Darunter stehen sie wie am Telefon untereinander. */}
+        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-small text-foreground-muted lg:flex-row lg:items-center lg:justify-between">
           <p>© {jahrInBerlin()} SCHLÜSSELMACHER24</p>
-          <BewegungSchalter className="-ml-2 self-start sm:order-last sm:ml-0 sm:self-auto" />
+          <BewegungSchalter className="-ml-2 self-start lg:order-last lg:ml-0 lg:self-auto" />
           <p>Preise inklusive gesetzlicher Umsatzsteuer, zuzüglich Versandkosten.</p>
         </div>
         {kiSatzNoetig() && <p className="mt-4 text-small text-foreground-muted">{KI_SATZ}</p>}

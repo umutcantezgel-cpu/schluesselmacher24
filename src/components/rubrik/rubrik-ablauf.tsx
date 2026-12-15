@@ -1,8 +1,8 @@
 import { createElement, type ComponentType, type ReactNode } from 'react';
 
 import { Section, SectionHeading } from '@/components/layout/section';
+import { SchrittListe } from '@/components/ui/schritt-liste';
 import { SchrittPillen } from '@/components/ui/schritt-pillen';
-import { Zahlkreis } from '@/components/ui/zahlkreis';
 import { fachIconKomponente } from '@/components/visual/fach-icon';
 import { GlyphDokument } from '@/components/visual/glyphen/dokument';
 import type { IconProps } from '@/components/visual/icons/icon-base';
@@ -42,8 +42,8 @@ export function ablaufText(text: string, werte: AblaufWerte = {}): string {
  * „So läuft Ihr Auftrag ab“ (G-10) aus den Rubrikdaten (`rubrik.ablauf`). Eine neue Rubrik bekommt ihren
  * Ablauf ohne Umbau (G-11).
  *
- * - `pillen` (Standard, Fusionslauf; Dokument 09, Abschnitt 2.5): Schrittpillen mit Zahlkreis, darunter die
- *   Erklärung je Schritt als einfache Liste ohne Ziffern. `mitText={false}` zeigt nur die Pillen.
+ * - `pillen` (Standard, Fusionslauf; Dokument 09, Abschnitt 2.5): je Schritt Zahlkreis, Titel und Erklärung;
+ *   `mitText={false}` zeigt nur die Schrittpillen mit Zahlkreis.
  * - `liste`: Stückliste mit Haarlinien, Nummer, großem Icon und Zwischenüberschrift je Schritt; steht nur
  *   noch, bis die letzten Seiten auf die Pillen umgestellt sind.
  */
@@ -58,7 +58,7 @@ export function RubrikAblauf({
   werte?: AblaufWerte;
   className?: string;
   variante?: 'pillen' | 'liste';
-  /** Nur `pillen`: Erklärung je Schritt unter den Pillen. */
+  /** Nur `pillen`: Erklärung je Schritt; ohne sie stehen nur die Pillen. */
   mitText?: boolean;
 }) {
   if (!rubrik.ablauf.length) return null;
@@ -83,39 +83,24 @@ export function RubrikAblauf({
       </ol>
     );
   }
-  return (
-    <div className={className} data-ablauf={rubrik.id}>
-      {/* Mit Erklärung trägt die Liste darunter den Ablauf für Screenreader; die Pillen wiederholen ihn nur sichtbar.
-          Am Telefon entfallen sie dann: Dort brachen sie treppenartig um und doppelten die Titel der Liste. Die Liste
-          trägt stattdessen den Zahlkreis, Titel und Erklärung stehen untereinander (A-177). Der Doppelpunkt nach dem Titel
-          ist dort nur unsichtbar (sr-only), Screenreader lesen weiter „Titel: Erklärung“. */}
-      <div aria-hidden={mitText ? true : undefined} className={mitText ? 'max-md:hidden' : undefined}>
+  if (!mitText) {
+    return (
+      <div className={className} data-ablauf={rubrik.id}>
         <SchrittPillen schritte={rubrik.ablauf.map((schritt) => schritt.titel)} />
       </div>
-      {mitText && (
-        <ul className="max-w-[797px] space-y-5 md:mt-6 md:space-y-3">
-          {rubrik.ablauf.map((schritt, index) => (
-            <li key={`${index}-${schritt.titel}`} className="flex gap-3 text-body text-foreground-muted md:block">
-              <Zahlkreis n={index + 1} className="md:hidden" />
-              <div className="min-w-0 max-md:pt-px">
-                <span className="font-semibold text-foreground max-md:block">
-                  <span className="sr-only">Schritt {index + 1}: </span>
-                  {schritt.titel}
-                  <span className="max-md:sr-only">:</span>{' '}
-                </span>
-                {ablaufText(schritt.text, werte)}
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+    );
+  }
+  // Mit Erklärung trägt die Schrittliste den Ablauf allein; Pillen darüber doppelten die Titel (A-177).
+  return (
+    <div className={className} data-ablauf={rubrik.id}>
+      <SchrittListe schritte={rubrik.ablauf.map((schritt) => ({ titel: schritt.titel, text: ablaufText(schritt.text, werte) }))} />
     </div>
   );
 }
 
 /**
  * Ganzer Abschnitt „So läuft Ihr Auftrag ab“ für Rubrikseiten ohne eigenen Platz für den Ablauf (G-10):
- * Überschrift, Schrittpillen mit Erklärung, darunter die Aktion (Dokument 09, Abschnitt 2.5).
+ * Überschrift, nummerierte Schritte mit Erklärung, darunter die Aktion (Dokument 09, Abschnitt 2.5).
  */
 export function RubrikAblaufAbschnitt({
   rubrik,

@@ -9,12 +9,10 @@ import { Bildkarte } from '@/components/ui/bildkarte';
 import { ButtonLink } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
 import { PfeilLink } from '@/components/ui/pfeil-link';
-import { SchrittPillen } from '@/components/ui/schritt-pillen';
+import { SchrittListe } from '@/components/ui/schritt-liste';
 import { Wischleiste } from '@/components/ui/wischleiste';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphMinus } from '@/components/visual/glyphen/minus';
-import { motionStyle } from '@/components/visual/motion/motion-style';
-import { SM24_CADENCE } from '@/components/visual/motion/springs';
 import { cn } from '@/lib/cn';
 import type { RatgeberKarte } from '@/lib/ratgeber/karten';
 import type { ImageSlot, InfoHint, PageContent, RubrikSchritt } from '@/lib/types';
@@ -220,24 +218,11 @@ export function LeistungsVorlage({
         </div>
       </Section>
 
-      {/* Ablauf als Schrittpillen, nur aus der Rubrik (Dokument 09, Abschnitt 2.5) */}
+      {/* Ablauf als Schrittliste, nur aus der Rubrik (Dokument 09, Abschnitt 2.5; Pillen darüber doppelten die Titel, A-177) */}
       {schritte.length > 0 && (
         <Section tone={ton()} id="ablauf" labelledBy="ablauf-titel">
           <SectionHeading id="ablauf-titel" title={ablaufTitel} />
-          <SchrittPillen schritte={schritte.map((schritt) => schritt.titel)} />
-          <ul className="mt-8 grid max-w-[797px] gap-4">
-            {schritte.map((schritt, index) => (
-              <li
-                key={schritt.titel}
-                className="text-body text-foreground-muted"
-                data-ein="wait"
-                style={motionStyle(0.1 + Math.min(index, 8) * SM24_CADENCE.card)}
-              >
-                <span className="font-semibold text-foreground">{schritt.titel}: </span>
-                {schritt.text}
-              </li>
-            ))}
-          </ul>
+          <SchrittListe schritte={schritte} />
           {eckdaten && eckdaten.length > 0 && <Eckdaten daten={eckdaten} className="mt-10" />}
         </Section>
       )}

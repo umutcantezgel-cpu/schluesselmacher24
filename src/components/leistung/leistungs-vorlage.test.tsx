@@ -118,14 +118,15 @@ describe('LeistungsVorlage (Fusionslauf T3; Dokument 09, Abschnitte 2.2 bis 2.7)
     expect(markup).toContain(NACHWEIS_TEXT);
   });
 
-  it('zeigt den Ablauf nur aus der Rubrik als Schrittpillen; ohne Ablauf keine Pillen (R4)', () => {
+  it('zeigt den Ablauf nur aus der Rubrik als Schrittliste ohne Pillen darüber; ohne Ablauf keine Liste (R4, A-177)', () => {
     const mit = html({ ablauf });
     expect(mit).toContain('id="ablauf"');
-    expect(mit).toMatch(/<ol class="flex flex-wrap gap-2[^"]*">/);
-    expect(mit).toContain('Fahrzeug wählen');
+    expect(mit).toMatch(/<ul class="max-w-\[797px\] space-y-5">/);
+    expect(mit).not.toMatch(/<ol class="flex flex-wrap gap-2/);
+    expect(mit).toContain('<span class="sr-only">Schritt 1: </span>Fahrzeug wählen');
     const ohne = html();
     expect(ohne).not.toContain('id="ablauf"');
-    expect(ohne).not.toMatch(/<ol class="flex flex-wrap gap-2/);
+    expect(ohne).not.toMatch(/<ul class="max-w-\[797px\] space-y-5">/);
   });
 
   it('wechselt die Flächen je Sektion; zwei gleiche Flächen stehen nie nebeneinander', () => {

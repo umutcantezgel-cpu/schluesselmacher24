@@ -319,8 +319,9 @@ export default async function SchluesselNachVorlagePage() {
                 Schlüssel prüfen lassen
               </PfeilLink>
             </div>
-            {/* Fertigung als kleine Zeichnung (DE-02, Runde 5); ohne Bild im Register steht nichts */}
-            <KleineZeichnung bildId="DE-02" groesse={144} className="mt-8" />
+            {/* Fertigung als kleine Zeichnung (DE-02, Runde 5); ohne Bild im Register steht nichts. Nur in der Spalte
+                neben dem Ablauf (ab lg): Gestapelt stand sie allein mit leerer Fläche daneben (Tablet, A-177). */}
+            <KleineZeichnung bildId="DE-02" groesse={144} className="mt-8 sm:hidden lg:block" />
           </div>
 
           {/* Ablauf aus den Rubrikdaten (G-10, G-11): dieselben Schritte wie überall, wo die Rubrik erscheint */}

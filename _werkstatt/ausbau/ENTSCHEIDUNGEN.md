@@ -3062,7 +3062,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   alle Unterseiten und wird nicht nachts entschieden.
 - Code-Gegenprüfung (zwei Haiku-Prüfer, Blicke „wortfugen“ und „css-suche“): keine Funde.
 
-## Livegang 72: Mobile Aufräumrunde, elfte Welle (A-177) in der Produktion (2026-12-15 05:40 MEZ, Orchestrator)
+## Livegang 72: Mobile Aufräumrunde, elfte Welle (A-177) in der Produktion (2026-12-15 05:31 MEZ, Orchestrator)
 
 - main per Fast-Forward von ec0727d4 auf 1ab73313 um 05:19 (elfte Welle), Auslieferung 05:23. `lauf.sh` gegen den
   Stand nach Livegang 71: 244 Seiten 200, Sitemap 237 Pfade, Messwerte ohne Abweichung. Sichtbarer Text auf 234
@@ -3072,3 +3072,35 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   lesend: keine Laufzeitfehler.
 - Produktion bei 390 und 1440 px: Startseite, Gleichschließende Zylinder, BKS PZ 88, Schließanlagen, Kundenservice
   ohne Mängel (10 Ansichten).
+
+## A-177: Mobile Aufräumrunde, zwölfte Welle (2026-12-15 05:50 MEZ, Orchestrator)
+
+Sichtungen: Querformat 844 × 390 (8 Seiten, wf_1e69a6d6) und Tablet 768 × 1024 (12 Seiten, wf_b38fe9c9), je mit
+Haiku-Prüfer und Haiku-Gegenprüfer; jeder bestätigte Fund am Foto und am Code nachgeprüft.
+
+- Entscheidung: Die Telefonregeln der Schwebeknöpfe (warten im ersten Bildschirm, zurück beim Lesen mit dem Kopf, in
+  Abläufen, bei Fokus) gelten unter 1024 px statt unter 768 px. Erst ab 1024 px stehen die Knöpfe im Rand neben der
+  Inhaltsspalte; dazwischen lagen sie quer und auf dem Tablet auf Hero-Text, Fließtext, Preiszeilen, FAQ-Antworten
+  und Pfeilen (13 bestätigte Funde). Nachmessung im neuen Stand: 15 Seiten in beiden Formaten, keine Überdeckung.
+- Entscheidung: Folgt je Schritt eine Erklärung, trägt eine Schrittliste (`ui/schritt-liste.tsx`: Zahlkreis, Titel,
+  Erklärung) den Ablauf auf jeder Breite allein; die Schrittpillen darüber entfallen in Rubrik-Ablauf,
+  Leistungsvorlage und Branchenseiten. Grund: Sie doppelten die fett gesetzten Titel direkt darunter und brachen bei
+  vier Schritten bei 768, 1024, 1280 und 1440 px 3 + 1 um (gemessen), am Telefon treppenartig. Pillen bleiben für
+  Abläufe ohne Erklärung. Die Zeilen fahren gestaffelt ein wie vorher die Pillen.
+- Entscheidung: Telefon quer (640 bis 1023 px breit, höchstens 500 px hoch) stellt das Kopfbild rechts neben den
+  Text (`sm24-kopf-raster`, Bildspalte 36 %). Vorher füllte es bei 844 × 390 den ersten Bildschirm, der Titel lag
+  darunter. Tablet hochkant bleibt unverändert (Bild über dem Text, Titel und Knopf im ersten Bildschirm).
+- Fuß: Copyright, Bewegungsschalter und Steuerhinweis stehen erst ab 1024 px nebeneinander; bei 768 px brachen alle
+  drei zweizeilig um („Bewegung: / an“).
+- „Türen und Schließtechnik“: Die letzte Zeile der Schutzpunkte trägt keine Unterlinie mehr; mit der Oberlinie des
+  Schriftfelds standen zwei Linien mit leerem Streifen dazwischen.
+- „Schlüssel nach Vorlage“: Die kleine Zeichnung DE-02 steht nur noch ab 1024 px in der Spalte neben dem Ablauf;
+  gestapelt stand sie allein mit leerer Fläche daneben.
+- Widerlegt oder bewusst so: vier Kacheln je Reihe auf dem Tablet (Titel trennen an der Wortfuge), Kartenhöhen mit
+  verschieden langen Beschreibungen, Witwen am Absatzende, Brotkrumen-Umbruch, Kennzahlenkasten mit Maximalbreite,
+  Suchfeld mit begrenzter Breite.
+- Bewusst offen: Startseite quer zeigt im ersten Bildschirm Titel und Einleitung, aber noch keinen Weg; der Hero füllt
+  den Bildschirm, wie für das Telefon gewünscht (A-176). BKS PZ 88 quer zeigt das Produktbild nur als Streifen über
+  der Kaufleiste. Der lange Platzhalter im Kopf endet zwischen 768 und 1023 px mit Auslassungspunkten. Eine
+  verwaiste fünfte Zelle in der Linkliste von „Schlüssel nach Code“ (Tablet) und die Ausrichtung zweier Links in
+  „Weiter im Shop“ sind gering.

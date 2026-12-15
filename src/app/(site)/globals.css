@@ -1804,13 +1804,15 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
-/* Am Telefon warten die Knöpfe im ersten Bildschirm (Hauptknopf frei, wie in der Schmiede) und bleiben in
+/* Unter 1024 px (Telefon, Telefon quer, Tablet), wo die Knöpfe noch nicht im Rand neben der Inhaltsspalte stehen,
+   warten sie im ersten Bildschirm (Hauptknopf frei, wie in der Schmiede) und bleiben in
    Abläufen weg, wo auch die Aktionsleiste fehlt: Dort führt „Weiter“, und kein Eingabefeld liegt darunter.
    Beim Lesen (Kopf beim Runterscrollen weg, `data-kopf`) treten sie mit dem Kopf zurück und kehren mit ihm
    zurück, sobald man hochscrollt (A-177): Text und Links darunter bleiben frei, die Aktionsleiste bleibt stehen.
    Solange ein Feld im Inhalt den Fokus hat (Eingabe, Auswahl, Fehlerhinweis nach „In den Warenkorb“), treten sie
-   ebenfalls zurück: Sie lägen sonst auf dem rechten Rand des Feldes (A-177). */
-@media (max-width: 767.98px) {
+   ebenfalls zurück: Sie lägen sonst auf dem rechten Rand des Feldes (A-177). Quer (844 px) und auf dem Tablet
+   lagen sie sonst auf dem Hero-Text und auf Fließtext (A-177). */
+@media (max-width: 1023.98px) {
   html[data-schwebe-warten] .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet']),
   body:has([data-kopf='weg']) .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet'], :focus-visible),
   body:has(.sm24-ablauf:not([data-eingebettet])) .sm24-schwebend,
@@ -1851,6 +1853,23 @@ html[data-bewegung='an'] .sm24-whatsapp {
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-position: right 0.75rem center;
   background-repeat: no-repeat;
+}
+
+/* ==========================================================================
+   Seitenkopf mit Bild, Telefon quer (A-177): Ab 640 px stand das Kopfbild über die ganze Breite über dem Text und
+   füllte bei 844 × 390 px den ersten Bildschirm; Titel und Hauptknopf lagen darunter. Bei geringer Höhe steht
+   das Bild deshalb wie am Desktop rechts neben dem Text (ab 1024 px übernimmt das Raster im Seitenkopf).
+   ========================================================================== */
+@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) {
+  .sm24-kopf-raster {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+    align-items: start;
+    column-gap: 2rem;
+  }
+
+  .sm24-kopf-raster > .sm24-kopf-bild {
+    order: 2;
+  }
 }
 
 /* ==========================================================================

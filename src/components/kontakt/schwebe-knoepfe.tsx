@@ -53,8 +53,9 @@ function useUntereLeiste(pfad: string) {
 }
 
 /**
- * Am Telefon warten die Knöpfe, bis die Seite um einen halben Bildschirm gescrollt ist (`data-schwebe-warten`,
- * globals.css): Im ersten Bildschirm liegt der Hauptknopf der Seite frei. Kurze Seiten zeigen sie sofort.
+ * Unter 1024 px (Telefon, quer, Tablet) warten die Knöpfe, bis die Seite um einen halben Bildschirm gescrollt ist
+ * (`data-schwebe-warten`, globals.css): Im ersten Bildschirm liegt der Hauptknopf der Seite frei. Kurze Seiten zeigen
+ * sie sofort.
  */
 function useErsterBildschirm(pfad: string) {
   useEffect(() => {
@@ -63,7 +64,7 @@ function useErsterBildschirm(pfad: string) {
     const pruefen = () => {
       bild = 0;
       const hoch = window.innerHeight;
-      const warten = window.innerWidth < 768 && window.scrollY < hoch * 0.5 && html.scrollHeight > hoch * 1.5;
+      const warten = window.innerWidth < 1024 && window.scrollY < hoch * 0.5 && html.scrollHeight > hoch * 1.5;
       html.toggleAttribute('data-schwebe-warten', warten);
     };
     const planen = () => {

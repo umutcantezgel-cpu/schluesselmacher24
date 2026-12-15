@@ -6,7 +6,7 @@ import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { Accordion } from '@/components/ui/accordion';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
-import { SchrittPillen } from '@/components/ui/schritt-pillen';
+import { SchrittListe } from '@/components/ui/schritt-liste';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { BRANCHEN_PFAD, anfrageHref, branchePfad, branchen, prueflistePfad, type Branche } from '@/lib/branchen';
@@ -113,15 +113,7 @@ export function BrancheSeite({ branche }: { branche: Branche }) {
 
       <Section id="ablauf" labelledBy="ablauf-titel">
         <SectionHeading id="ablauf-titel" title="So läuft Ihr Projekt ab" />
-        <SchrittPillen schritte={branche.ablauf.map((schritt) => schritt.titel)} />
-        <ul className="mt-8 grid max-w-measure gap-4">
-          {branche.ablauf.map((schritt) => (
-            <li key={schritt.titel} className="text-body text-foreground-muted">
-              <span className="font-semibold text-foreground">{schritt.titel}: </span>
-              {schritt.text}
-            </li>
-          ))}
-        </ul>
+        <SchrittListe schritte={branche.ablauf} />
       </Section>
 
       <Section id="pruefliste" labelledBy="pruefliste-titel" tone="muted">
