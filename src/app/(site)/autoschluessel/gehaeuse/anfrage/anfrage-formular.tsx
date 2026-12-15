@@ -208,7 +208,8 @@ function GehaeuseFormular({ hilfe, vorbelegung, reihe }: { hilfe?: HilfeKontakt;
   /* ---------- Ablauf ----------------------------------------------------- */
 
   const blockedHints: Record<string, string> = {
-    fahrzeug: `Bitte wählen Sie, was wir für Sie tun sollen, und tragen Sie Marke (höchstens ${MAX_MARKE} Zeichen), Modell (höchstens ${MAX_MODELL} Zeichen) und ein Baujahr mit vier Ziffern ein.`,
+    // Ohne Längenangaben: Die Felder begrenzen selbst und nennen ihre Grenze; vier Zeilen Hinweis drängten am Telefon (A-177).
+    fahrzeug: 'Bitte wählen Sie, was wir für Sie tun sollen, und tragen Sie Marke, Modell und ein Baujahr mit vier Ziffern ein.',
     tasten: 'Bitte wählen Sie, wie viele Tasten der Schlüssel hat.',
     unterlagen: mitUploadHinweis(
       'Bitte fügen Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels und ein Foto oder PDF Ihres Fahrzeugscheins hinzu.',

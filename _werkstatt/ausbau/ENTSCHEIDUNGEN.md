@@ -2720,7 +2720,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Klassentests (prüfen, was sie sagen), Strukturdaten der Krumen (alle gerendert und erreichbar, R8 gewahrt).
 - F01 in der Fahrzeugklassen-Reihe der Startseite bleibt Platzhalter, wie in A-164 entschieden (Bild folgt aus H1).
 
-## Livegang 63: Mobile Aufräumrunde, zweite Welle (A-177) in der Produktion (2026-12-15 00:55 MEZ, Orchestrator)
+## Livegang 63: Mobile Aufräumrunde, zweite Welle (A-177) in der Produktion (2026-12-15 00:50 MEZ, Orchestrator)
 
 - main per Fast-Forward von 5bf7ac13 auf 097c7ed6, Auslieferung 00:42. `lauf.sh` gegen den Stand nach Livegang 62:
   237 Sitemap-Pfade und 244 Seiten 200; sichtbarer Text auf 241 von 245 Seiten gleich, die vier übrigen sind
@@ -2730,4 +2730,28 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Produktion bei 390 und 1440 px: /artikel/mehrfachverriegelung, /suche?q=zylinder, /service-und-termin/kontakt,
   /artikel/kategorie/schliesszylinder ohne Mängel; die lange Krume endet am Telefon mit Auslassungspunkten, ab
   1440 px ungekürzt.
+
+## A-177: Mobile Aufräumrunde, dritte Welle (2026-12-15 01:30 MEZ, Orchestrator)
+
+- Anlass: wie die ersten Wellen. Sichtung: 20 weitere Seiten bei 390 px (BKS PZ88, ABUS Magtec, Einschicken,
+  Motorrad, Roller, Fahrrad, Beratung, Partner, Informationsportal, Kundenservice, Ratgeber, Branchen,
+  Sicherheitstechnik mit Check, Montage, Gehäuse- und Fahrrad-Anfrage, Impressum); Haiku-Sichter mit
+  Haiku-Gegenprüfer (25 Funde, 17 bestätigt).
+- Entscheidung Brotkrumen: Die Wischzeile beginnt wie jede Wischleiste an der Seitenkante mit „Startseite“ und ist
+  rechts angeschnitten. Am Ende begonnen (zweite Welle) stand auf neun Seiten links ein halbes Wort („rtseite“)
+  neben dem Rand; das las sich als Fehler. Am Telefon nur 4 px Innenabstand, die 44-px-Trefferfläche genügt als Luft.
+- Entscheidung Kopfbild: Am Telefon steht das Kopfbild 2:1, im dunklen Themenkopf rückt der Abstand unter den
+  Brotkrumen enger. Gemessen über alle 123 Seiten mit Hauptknopf im Kopf: bei 390 × 844 px vorher 90 frei,
+  17 halb unter der Aktionsleiste, 16 darunter; nachher 116 frei, 7 halb, 0 darunter. Bei 360 × 800 px vorher
+  83/13/27, nachher 100/18/5. Ein Rest bleibt, weil Textlängen den Knopf auf jede Höhe legen können; die
+  Aktionsleiste bleibt stehen (erste Welle).
+- Entscheidung Abläufe: Die 160 px für die feste „Weiter“-Leiste standen unter dem Formular und rissen eine Lücke
+  vor „So läuft Ihre Anfrage ab“ und „Passende Seiten“. Jetzt hält das Seitenende den Platz frei, gemessen als
+  `--untere-leiste` plus 1,5 rem. Der Sperrhinweis wiederholt keine Längengrenzen mehr (die Felder begrenzen
+  selbst und nennen ihre Grenze): in der Gehäuse-Anfrage drei statt vier Zeilen.
+- Hilfekasten der Formulare: Telefon und „Rückruf erbitten“ behalten 46,5 px Trefferfläche als Polster mit
+  Gegenrand; vorher dehnte `inline-flex min-h-touch` die Zeile um 20 px. Der Test prüft jetzt dieses Maß.
+- Widerlegt oder bewusst so gelassen: Trennung „gleichschlie-ßende“ (richtige Silbe), fünfzeilige Überschrift
+  ABUS Magtec (lesbar, Knopf jetzt frei), „MT-/07“ im Beispieltext, Preisleiste auf BKS PZ88, Kontrast des Knopfs
+  auf Sicherheitstechnik (dunkle Schrift auf hellem Orange, kein Mangel).
 

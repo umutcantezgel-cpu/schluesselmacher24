@@ -24,6 +24,12 @@ export const HILFE_BLOCK = 'hilfe';
  */
 export const RUECKRUF_HREF = '/beratung#rueckruf';
 
+/**
+ * Verweis im Satz mit 44-px-Trefferfläche, ohne die Zeile zu dehnen: Polster und gleich großer Gegenrand
+ * heben sich im Zeilenkasten auf (mit `inline-flex min-h-touch` stand die Zeile 20 px höher als ihre Nachbarn, A-177).
+ */
+const ZIEL_IM_SATZ = '-my-3 inline-block py-3';
+
 /** Telefonnummer als Verweis, darunter die Erreichbarkeit; ohne Nummer nichts. */
 export function TelefonHilfe({ telefon, erreichbarkeit, className }: HilfeKontakt & { className?: string }) {
   if (!telefon) return null;
@@ -33,7 +39,7 @@ export function TelefonHilfe({ telefon, erreichbarkeit, className }: HilfeKontak
       <p className="text-small text-foreground-muted">
         Rufen Sie uns an:{' '}
         {href ? (
-          <a href={href} className="inline-flex min-h-touch items-center whitespace-nowrap font-semibold tabular-nums text-accent underline">
+          <a href={href} className={cn(ZIEL_IM_SATZ, 'whitespace-nowrap font-semibold tabular-nums text-accent underline')}>
             {telefon}
           </a>
         ) : (
@@ -92,7 +98,7 @@ export function HilfeBlock({
           {rueckruf && (
             <li>
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- bewusst volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF, verlassen-warnung.ts) */}
-              <a href={RUECKRUF_HREF} className="inline-flex min-h-touch items-center font-semibold text-accent underline">
+              <a href={RUECKRUF_HREF} className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
                 Rückruf erbitten
               </a>
               : Wir rufen Sie an und klären Ihre Fragen.

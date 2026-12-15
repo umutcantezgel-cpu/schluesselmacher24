@@ -16,15 +16,15 @@ const linkKlasse =
 
 /**
  * Am Telefon eine Zeile zum Wischen statt Umbruch (A-177): Umgebrochen stapelten sich bis zu vier
- * 44-px-Zeilen über der Überschrift. Die Leiste läuft von rechts (`direction: rtl`), damit sie am Ende
- * beginnt: Sichtbar sind die übergeordnete und die aktuelle Seite; die Liste selbst bleibt linksläufig,
- * die Reihenfolge für Hilfstechnik also unverändert. Passt der Pfad, steht er wie bisher links.
- * Ein langer Name der aktuellen Seite endet mit Auslassungspunkten (höchstens 60 % der Breite), sonst
- * verdrängte er die übergeordnete Seite; die Überschrift darunter nennt ihn ganz.
+ * 44-px-Zeilen über der Überschrift. Wie jede Wischleiste beginnt sie an der Seitenkante mit „Startseite“
+ * und ist rechts angeschnitten, wenn der Pfad länger ist; am Ende begonnen stand links ein halbes Wort
+ * („rtseite“) neben dem Rand. Ein langer Name der aktuellen Seite endet mit Auslassungspunkten
+ * (höchstens 60 % der Breite); die Überschrift darunter nennt ihn ganz. Die 44-px-Trefferfläche genügt
+ * als Luft, darum am Telefon kaum Innenabstand: Der Hauptknopf im Kopf rückt über die Aktionsleiste.
  */
 const leisteTelefon =
-  'max-md:-mx-rand max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-rand max-md:[direction:rtl] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden';
-const listeTelefon = 'max-md:w-max max-md:min-w-full max-md:flex-nowrap max-md:whitespace-nowrap max-md:[direction:ltr]';
+  'max-md:-mx-rand max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-rand max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden';
+const listeTelefon = 'max-md:w-max max-md:flex-nowrap max-md:whitespace-nowrap max-md:py-1';
 const aktuellTelefon = 'max-md:max-w-[60vw] max-md:truncate';
 
 /**

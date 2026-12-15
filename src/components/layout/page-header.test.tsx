@@ -64,6 +64,8 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     expect(bild).toBeGreaterThan(-1);
     expect(bild).toBeLessThan(h1);
     expect(html).toMatch(/<div class="lg:order-2"><div class="[^"]*aspect-\[4\/3\][^"]*"><img /);
+    // Am Telefon flach (2:1), damit der Hauptknopf über der Aktionsleiste im ersten Bildschirm steht (A-177)
+    expect(html).toMatch(/<div class="lg:order-2"><div class="[^"]*max-md:aspect-\[2\/1\][^"]*"><img /);
     expect(html).toContain('<div class="min-w-0 lg:order-1"><h1');
     const img = html.match(/<img [^>]*>/g) ?? [];
     expect(img).toHaveLength(1);

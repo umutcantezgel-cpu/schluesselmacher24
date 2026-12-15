@@ -88,9 +88,17 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Erklärung je Schritt. Am Telefon entfallen die Pillen, wenn die Schritte darunter ausführlich folgen: Dann trägt die
   Liste den Zahlkreis, Titel und Erklärung stehen untereinander (keine treppenartig umbrechenden Pillen, keine
   doppelten Titel).
-- Brotkrumen (`layout/breadcrumbs.tsx`): ab 768 px umbrechend; am Telefon eine Zeile zum Wischen, die am Ende
-  beginnt (übergeordnete und aktuelle Seite sichtbar), nie mehrere 44-px-Zeilen über der Überschrift; ein langer
-  Name der aktuellen Seite endet dort mit Auslassungspunkten (höchstens 60 % der Breite).
+- Brotkrumen (`layout/breadcrumbs.tsx`): ab 768 px umbrechend; am Telefon eine Zeile zum Wischen, die wie jede
+  Wischleiste an der Seitenkante mit „Startseite“ beginnt und rechts angeschnitten ist, wenn der Pfad länger ist;
+  nie mehrere 44-px-Zeilen über der Überschrift, nie ein halbes Wort am linken Rand. Ein langer Name der aktuellen
+  Seite endet mit Auslassungspunkten (höchstens 60 % der Breite).
+- Seitenkopf mit Bild (`layout/page-header.tsx`): am Telefon steht das Kopfbild 2:1, damit Überschrift, Einleitung und
+  Hauptknopf in den ersten Bildschirm über der Aktionsleiste passen; ab 768 px im Format der Bildstelle.
+- Geführte Abläufe (`flow/flow-shell.tsx`): Am Telefon steht „Weiter“ fest unten mit dem Hinweis, was fehlt; der
+  Hinweis nennt nur Fehlendes, keine Längengrenzen (die nennt das Feld). Den Platz für die Leiste hält das
+  Seitenende frei (`--untere-leiste`), nie eine Lücke zwischen Formular und den Abschnitten danach.
+- Verweise im Satz (Telefon, Rückruf): 44-px-Trefferfläche als Polster mit gleich großem Gegenrand
+  (`-my-3 inline-block py-3`), damit die Zeile nicht höher steht als ihre Nachbarn.
 - Suchzeile am Telefon (`layout/site-header.tsx`): unter dem Kopf auf jeder Seite außer /suche, wo das Feld der
   Seite gleich darunter steht; nie zwei Suchfelder übereinander.
 - Schwebeknöpfe (`kontakt/schwebe-knoepfe.tsx`, `.sm24-schwebend`): rechts unten, höchstens zwei übereinander,

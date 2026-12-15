@@ -70,6 +70,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, dritte Welle: Auf dem Telefon steht der Hauptknopf jetzt auf fast allen Seiten im ersten
+  Bildschirm (Kopfbild flacher), Brotkrumen beginnen an der Seitenkante, Anfragen ohne Lücke unter dem Formular.
 - 2026-12-15 · A-177, zweite Welle: Brotkrumen am Telefon als eine Zeile zum Wischen, auf /suche nur ein Suchfeld,
   Kontakt ohne leere Bildrahmen, Trefferzahl und Sortierung in einer Zeile, kein Einzelwort allein in der letzten Zeile.
 - 2026-12-15 · A-177: Telefon aufgeräumt: WhatsApp- und Berater-Knopf treten beim Lesen mit dem Kopf zurück, Abläufe

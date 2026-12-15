@@ -75,6 +75,12 @@ export interface PageHeaderProps {
 /** Anzeigebreiten des Kopfbilds (Dokument 09, Abschnitt 2.3). */
 const KOPFBILD_SIZES = '(min-width: 1024px) 503px, 100vw';
 
+/**
+ * Am Telefon steht das Kopfbild flach (2:1), damit Überschrift, Einleitung und Hauptknopf in den ersten
+ * Bildschirm passen: In 4:3 stand der Knopf bei 390 × 844 px auf 20 Seiten an oder unter der Aktionsleiste (A-177).
+ */
+const KOPFBILD_TELEFON = 'max-md:aspect-[2/1]';
+
 function Haken({ punkte }: { punkte: string[] }) {
   return (
     <ul className="mt-6 space-y-2">
@@ -170,7 +176,7 @@ export function PageHeader({
           </div>
         ) : null}
         <div className="shell pb-12 pt-2 lg:min-h-[520px] lg:pb-20">
-          {crumbs && crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} className="mb-6 lg:mb-12" />}
+          {crumbs && crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} className="mb-2 md:mb-6 lg:mb-12" />}
           <div className="max-w-[695px]">{text}</div>
         </div>
       </header>
@@ -190,7 +196,14 @@ export function PageHeader({
             {mitBild && bild ? (
               bildAuftritt === 'iris' ? (
                 <IrisReveal sofort className="lg:order-2">
-                  <Bildrahmen bildId={bild.bildId} foto={bild.foto} ratio={bild.ratio ?? '4/3'} sizes={KOPFBILD_SIZES} lcp />
+                  <Bildrahmen
+                    bildId={bild.bildId}
+                    foto={bild.foto}
+                    ratio={bild.ratio ?? '4/3'}
+                    sizes={KOPFBILD_SIZES}
+                    lcp
+                    className={KOPFBILD_TELEFON}
+                  />
                 </IrisReveal>
               ) : (
                 <div className="lg:order-2">
@@ -200,6 +213,7 @@ export function PageHeader({
                     ratio={bild.ratio ?? '4/3'}
                     sizes={KOPFBILD_SIZES}
                     lcp
+                    className={KOPFBILD_TELEFON}
                   />
                 </div>
               )

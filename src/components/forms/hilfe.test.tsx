@@ -50,7 +50,16 @@ describe('Hilfeblock in den Formularen (FA-QA-02)', () => {
 
   it('Verweise sind mindestens 44 px hoch, Texte nicht kleiner als 15 px', () => {
     const html = renderToStaticMarkup(<HilfeBlock hilfe={HILFE} spaeter />);
-    expect(html.match(/<a [^>]*class="[^"]*min-h-touch/g)).toHaveLength(2);
+    // Verweise im Satz (A-177): Zeile 15 px × 1,5 = 22,5 px plus 2 × 12 px Polster (py-3) = 46,5 px Trefferfläche;
+    // der Gegenrand (-my-3) hält die Zeile gleich hoch wie ihre Nachbarn.
+    const ziele = html.match(/<a [^>]*class="([^"]*)"/g) ?? [];
+    expect(ziele).toHaveLength(2);
+    for (const ziel of ziele) {
+      expect(ziel).toMatch(/(^|[" ])py-3( |")/);
+      expect(ziel).toMatch(/(^|[" ])-my-3( |")/);
+      expect(ziel).toMatch(/(^|[" ])inline-block( |")/);
+    }
+    expect(html).toContain('text-small');
     expect(html).not.toContain('text-caption');
   });
 

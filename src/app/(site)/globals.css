@@ -365,6 +365,15 @@ header a[aria-label$='Startseite'] > span {
     display: none;
   }
 
+  /* Die feste Leiste des Ablaufs (Hinweis und „Weiter“) ist am Telefon höher als die Aktionsleiste. Den Platz
+     dafür hält das Seitenende frei, gemessen als `--untere-leiste`; unter dem Formular riss er eine Lücke vor die
+     Abschnitte danach (A-177). */
+  @media (max-width: 767.98px) {
+    body:has(.sm24-ablauf:not([data-eingebettet])) .pb-safe-nav {
+      padding-bottom: calc(var(--untere-leiste) + 1.5rem);
+    }
+  }
+
   /* Im laufenden Ablauf bleibt „Weiter“ die einzige Hauptaktion; der Kopfknopf kehrt auf der
      Bestätigung zurück (dort fehlt `.sm24-ablauf`). Spezifität schlägt `md:inline-flex`. */
   body:has(.sm24-ablauf:not([data-eingebettet])) [data-kopfknopf] {

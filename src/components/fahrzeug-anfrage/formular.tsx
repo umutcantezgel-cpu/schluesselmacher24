@@ -252,8 +252,9 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
   /* ---------- Ablauf ------------------------------------------------------ */
 
   const fahrzeugHinweis = [
-    formular.hersteller?.pflicht && `${formular.hersteller.label} (höchstens ${formular.hersteller.max} Zeichen)`,
-    formular.modell?.pflicht && `${formular.modell.label} (höchstens ${formular.modell.max} Zeichen)`,
+    // Ohne Längenangaben: Die Felder begrenzen selbst und nennen ihre Grenze (A-177).
+    formular.hersteller?.pflicht && formular.hersteller.label,
+    formular.modell?.pflicht && formular.modell.label,
     formular.baujahr === 'pflicht' && 'ein Baujahr mit vier Ziffern',
     klasse === 'roller' && 'ob Ihr Fahrzeug einen Fahrzeugschein hat',
     klassenDaten.schloss && 'Hersteller und Schlüsselnummer des Schlosses',

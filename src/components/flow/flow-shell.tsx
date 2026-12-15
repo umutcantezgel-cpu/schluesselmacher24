@@ -383,7 +383,7 @@ export function FlowShell<T extends object>({
     <div
       data-ablauf
       data-eingebettet={eingebettet ? 'ja' : undefined}
-      className={cn('sm24-ablauf relative', eingebettet ? 'pb-8' : 'pb-40 md:pb-8')}
+      className="sm24-ablauf relative pb-8"
       onClickCapture={merkeKlick}
       onKeyDownCapture={merkeTaste}
     >

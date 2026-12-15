@@ -59,7 +59,7 @@ describe('Breadcrumbs im neuen Aussehen (Dokument 07, Abschnitt 23)', () => {
 });
 
 describe('Breadcrumbs am Telefon (A-177)', () => {
-  it('stehen als eine Wischzeile, die am Ende beginnt, ohne die Lesereihenfolge zu drehen', () => {
+  it('stehen als eine Wischzeile, die wie jede Wischleiste an der Seitenkante beginnt', () => {
     const html = renderToStaticMarkup(
       <Breadcrumbs
         crumbs={[
@@ -72,12 +72,13 @@ describe('Breadcrumbs am Telefon (A-177)', () => {
     expect(leiste).not.toBeNull();
     const [, div, ol] = leiste!;
     expect(div).toContain('max-md:overflow-x-auto');
-    expect(div).toContain('max-md:[direction:rtl]');
     expect(ol).toContain('max-md:flex-nowrap');
-    expect(ol).toContain('max-md:[direction:ltr]');
+    // Kein Lauf von rechts: Am Ende begonnen stand links ein halbes Wort am Rand
+    expect(html).not.toContain('direction:rtl');
     // Ab 768 px unverändert: Umbruch statt Wischen
     expect(ol).toMatch(/(^| )flex-wrap( |$)/);
-    expect(div).not.toMatch(/(^| )(overflow-x-auto|\[direction:rtl\])( |$)/);
+    expect(div).not.toMatch(/(^| )overflow-x-auto( |$)/);
+    expect(ol).toMatch(/(^| )py-4( |$)/);
     // Reihenfolge im Dokument bleibt Startseite → Shop → aktuelle Seite
     expect(html.indexOf('Startseite')).toBeLessThan(html.indexOf('>Shop<'));
     expect(html.indexOf('>Shop<')).toBeLessThan(html.indexOf('aria-current="page"'));
