@@ -2841,3 +2841,12 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Bewusst so gelassen: „5-/mm-Schritten“ bei janus8000 (Herstellerangabe, Umbruch am Bindestrich ist zulässig).
 - Code-Gegenprüfung (zwei Haiku-Prüfer: Technik und Wirkung auf andere Seiten, mit Haiku-Gegenprüfer): kein Fund.
   Der Shop-Test zur Magtec-Verlinkung vergleicht den Kacheltitel ohne weichen Trennstrich (sichtbarer Text).
+
+## Livegang 66: Mobile Aufräumrunde, fünfte Welle (A-177) in der Produktion (2026-12-15 02:40 MEZ, Orchestrator)
+
+- main per Fast-Forward von 44662082 auf 82dd8913 um 02:23, Auslieferung 02:27. `lauf.sh` gegen den Stand nach
+  Livegang 65: 244 Seiten 200, Messwerte ohne Abweichung; sichtbarer Text gleich bis auf die weichen Trennstriche
+  in den Kacheltiteln (Startseite, Shop, Artikel), die nur die Trennstelle festlegen. robots.txt gleich, fünf
+  Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: /gleichschliessende-zylinder, /artikel, /partner-werden/netzwerk-deutschland,
+  /informationsportal/selbst-gemacht, / ohne Mängel (10 Ansichten); Kennzahlen am Desktop unten bündig.
