@@ -74,7 +74,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   die Steuernummer 039/863/00160 steht auf Wunsch des Inhabers im Impressum (Block „Steuerliche Angaben“). Die
   Produktion liest die Firmendaten aus der Datenbank; dort gleicht der Seed beim Deploy die alten Startwerte an,
   im Backend gepflegte Werte bleiben. Dieselben Firmendaten auf der Schlüssel Schmiede, in Limburg, Ehringshausen
-  und Herborn (eigene Repos).
+  und Herborn (eigene Repos). Livegang 75: Alle fünf Seiten sind live; die Impressen zeigen die neuen Werte, in der
+  Produktion steht kein alter Wert mehr (Seed-Abgleich in der Datenbank belegt).
 - 2026-12-15 · A-177, dreizehnte Welle: Eingang und Seitenwechsel auf einem gedrosselten Telefon gemessen und
   geglättet. Der Kopf steht nach einem Wechsel sofort voll da, statt nachzugleiten; nach Zurück steht er kompakt.
   Zurück und Vor springen sofort an die alte Stelle, statt über die ganze Seite zu gleiten. Der Eingangsvorhang hebt
