@@ -2762,3 +2762,41 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Längengrenzen (Hinweistext, kein Inhalt des Inhabers; die Felder nennen ihre Grenze weiter). Widerlegt: das
   404-Bild an der Textkante unter 1024 px ist die gewollte Änderung der zweiten Welle.
 
+
+## Livegang 64: Mobile Aufräumrunde, dritte Welle (A-177) in der Produktion (2026-12-15 01:35 MEZ, Orchestrator)
+
+- main per Fast-Forward von 097c7ed6 auf ebee650e, Auslieferung 01:24. `lauf.sh` gegen den Stand nach Livegang 63:
+  244 Seiten 200, Messwerte ohne Abweichung; sichtbarer Text gleich außer auf den Anfragen für Gehäuse, Motorrad
+  und Roller: Dort nennt der Sperrhinweis keine Längengrenzen mehr (wie entschieden). robots.txt gleich, fünf
+  Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: /fahrradschluessel, /abus-magtec, /autoschluessel/gehaeuse/anfrage,
+  /informationsportal/normen, /autoschluessel/nachmachen ohne Mängel (10 Ansichten).
+- Dabei gefunden: Der Sperrhinweis der Fahrzeuganfragen zählte ohne „und“ auf („Hersteller, Modell oder Typ, ein
+  Baujahr … ein“) und ließ beim Roller „ob Ihr Fahrzeug einen Fahrzeugschein hat ein“ stehen; behoben in der
+  vierten Welle.
+
+## A-177: Mobile Aufräumrunde, vierte Welle (2026-12-15 01:55 MEZ, Orchestrator)
+
+- Anlass: wie die ersten Wellen. Sichtung: 20 weitere Seiten bei 390 px (Markenübersicht, Marke, Modell, Anfrage
+  nach Vorlage, Einschicken, zwei Seiten Tür- und Schließtechnik, Alarmtechnik, Zutritt Hotels, Anfrage, Service
+  vor Ort, Tutorials und ein Tutorial, Kfz-Partner, Häufige Fragen, Berechtigungsnachweis, Versand und Zahlung,
+  Branche Schulen, Dokumente, Kasse); Haiku-Sichter mit Haiku-Gegenprüfer (22 Funde, 13 bestätigt).
+- Entscheidung Brotkrumen: Am Telefon steht nur noch „Startseite › Ebene darüber“, die aktuelle Seite nur dort, wo
+  es keine Ebene darüber gibt (Muster „collapse on mobile“ von GOV.UK). Zehn der 13 Funde waren dasselbe: Die
+  Wischzeile endete am rechten Rand mitten im Wort („Profilzylind“, „Berechtigungsnachw“), weil die Kürzung auf
+  60 % hinter dem Rand lag. Gemessen über alle 237 Seiten bei 360 px: Auch wenn die aktuelle Krume den Rest der
+  Zeile füllt, liefen 104 Seiten über (Marke › Modell, „Elektronische Zutrittslösungen“). Die Überschrift direkt
+  darunter nennt die aktuelle Seite ohnehin; die Zeile hat jetzt nie mehr als zwei Glieder, nichts wird gewischt.
+  Nachher bei 360 px: 0 von 237 Seiten laufen über, drei lange Namen enden mit Auslassungspunkten.
+  Zwischenebenen und aktuelle Seite bleiben im HTML, ab 768 px sichtbar und für Hilfstechnik markiert; die
+  Strukturdaten folgen dem HTML (eine Fassung, R1/R8).
+- Produktname „BKS | hotel“ mit geschützten Leerzeichen: Am Telefon brach er vor dem Strich um, eine Zeile begann
+  mit „| hotel.“. Der Test vergleicht leerzeichen-normalisiert wie bei den Aussagen der Systeme.
+- Sperrhinweis der Fahrzeuganfragen als ein Satz mit „und“ vor dem letzten Glied; der Fahrzeugschein beim Roller
+  bekommt ein eigenes Verb („… und sagen Sie uns, ob Ihr Fahrzeug einen Fahrzeugschein hat“). Eine geprüfte
+  Funktion bildet den Satz.
+- Bewusst so gelassen: Platzhalter der Suchzeile am Telefon mit Auslassungspunkten (das Feld nennt die Suche, die
+  Punkte sind gewollt), erste Auswahlkarte der Einsendung unter der „Weiter“-Leiste (sichtbar nach kurzem Wischen;
+  Frage und Fortschritt stehen im ersten Bildschirm). Widerlegt: Knopf „Foto aufnehmen“ und Absatz am Rand der
+  Leiste beim Scrollen (Augenblick, am Seitenende frei), Kasten „Unsicher bei den Fotos?“, Produktkarten mit
+  „Symbolbild“, Umbrüche in Zwischenüberschriften der Anfrage.

@@ -12,6 +12,7 @@ import {
   datenAusAngabe,
   ersterOffenerSchritt,
   fehltImUnterlagenschritt,
+  fahrzeugSperrSatz,
   fehltSatz,
   finGueltig,
   kontaktAus,
@@ -378,5 +379,24 @@ describe('Fahrzeugwähler in den Anfragen (A-119)', () => {
     expect(pflichtFuer(tabelle, gewaehlt)).toEqual(pflichtFuer(tabelle, MOTORRAD));
     expect(pflichtFuer(tabelle, frei)).toEqual(pflichtFuer(tabelle, MOTORRAD));
     expect(pflichtFuer(tabelle, gewaehlt)).toContain('fahrzeugschein');
+  });
+});
+
+describe('Sperrhinweis im Fahrzeugschritt (A-177)', () => {
+  it('zählt mit „und“ vor dem letzten Glied auf und nennt keine Längengrenzen', () => {
+    expect(fahrzeugSperrSatz(['Hersteller', 'Modell oder Typ', 'ein Baujahr mit vier Ziffern'], false)).toBe(
+      'Bitte tragen Sie Hersteller, Modell oder Typ und ein Baujahr mit vier Ziffern ein.',
+    );
+    expect(fahrzeugSperrSatz(['Hersteller und Schlüsselnummer des Schlosses'], false)).toBe(
+      'Bitte tragen Sie Hersteller und Schlüsselnummer des Schlosses ein.',
+    );
+  });
+
+  it('fragt den Fahrzeugschein mit eigenem Verb ab, nicht als Eintrag', () => {
+    expect(fahrzeugSperrSatz(['Hersteller', 'Modell oder Typ'], true)).toBe(
+      'Bitte tragen Sie Hersteller und Modell oder Typ ein und sagen Sie uns, ob Ihr Fahrzeug einen Fahrzeugschein hat.',
+    );
+    expect(fahrzeugSperrSatz([], true)).toBe('Bitte sagen Sie uns, ob Ihr Fahrzeug einen Fahrzeugschein hat.');
+    expect(fahrzeugSperrSatz([], false)).toBe('');
   });
 });

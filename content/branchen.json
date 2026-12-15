@@ -563,7 +563,7 @@
     "loesungen": [
       {
         "titel": "Zutrittslösungen für Hotels",
-        "text": "Gästezimmer, Sonderbereiche, Personal und Lieferanteneingang mit Karte, etwa mit BKS | hotel.",
+        "text": "Gästezimmer, Sonderbereiche, Personal und Lieferanteneingang mit Karte, etwa mit BKS\u00a0|\u00a0hotel.",
         "href": "/elektronische-zutrittsloesungen/hotels"
       },
       {
@@ -618,7 +618,7 @@
       },
       {
         "question": "Können Gäste mit der Zimmerkarte auch Parkplatz oder Wellness öffnen?",
-        "answer": "Ja, je nach System und Einstellung. Wie das bei BKS | hotel aussieht, zeigt unsere Seite zu Hotels."
+        "answer": "Ja, je nach System und Einstellung. Wie das bei BKS\u00a0|\u00a0hotel aussieht, zeigt unsere Seite zu Hotels."
       },
       {
         "question": "Was gilt für Notausgänge im Hotel?",

@@ -246,12 +246,27 @@ export const FEHLT_IM_FORMULAR: Record<FehlendeUnterlage, string> = {
   beschreibung: `eine kurze Beschreibung (mindestens ${BESCHREIBUNG_MIN} Zeichen)`,
 };
 
+/** „a“, „a und b“, „a, b und c“. */
+function undListe(teile: readonly string[]): string {
+  return teile.length <= 1 ? (teile[0] ?? '') : `${teile.slice(0, -1).join(', ')} und ${teile.at(-1)}`;
+}
+
 /** Ein Satz, der sagt, was fehlt. */
 export function fehltSatz(fehlt: readonly FehlendeUnterlage[]): string {
-  const teile = fehlt.map((eintrag) => FEHLT_IM_FORMULAR[eintrag]);
-  if (teile.length === 0) return '';
-  const liste = teile.length === 1 ? teile[0] : `${teile.slice(0, -1).join(', ')} und ${teile.at(-1)}`;
-  return `Es fehlt noch ${liste}.`;
+  if (fehlt.length === 0) return '';
+  return `Es fehlt noch ${undListe(fehlt.map((eintrag) => FEHLT_IM_FORMULAR[eintrag]))}.`;
+}
+
+/**
+ * Sperrhinweis im Fahrzeugschritt als ein Satz. Ohne Längengrenzen, die Felder nennen sie selbst (A-177);
+ * der Fahrzeugschein ist eine Wahl, kein Eintrag, und bekommt daher sein eigenes Verb.
+ */
+export function fahrzeugSperrSatz(eintragen: readonly string[], fahrzeugschein: boolean): string {
+  const teile = [
+    eintragen.length > 0 && `tragen Sie ${undListe(eintragen)} ein`,
+    fahrzeugschein && 'sagen Sie uns, ob Ihr Fahrzeug einen Fahrzeugschein hat',
+  ].filter(Boolean);
+  return teile.length > 0 ? `Bitte ${teile.join(' und ')}.` : '';
 }
 
 /* ---------- Schritte ----------------------------------------------------- */

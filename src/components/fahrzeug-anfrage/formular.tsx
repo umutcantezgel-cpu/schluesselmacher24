@@ -39,6 +39,7 @@ import {
   TRANSPONDER_OPTIONEN,
   angabeAusDaten,
   datenAusAngabe,
+  fahrzeugSperrSatz,
   fehltImUnterlagenschritt,
   fehltSatz,
   finGueltig,
@@ -251,18 +252,16 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
 
   /* ---------- Ablauf ------------------------------------------------------ */
 
-  const fahrzeugHinweis = [
-    // Ohne Längenangaben: Die Felder begrenzen selbst und nennen ihre Grenze (A-177).
+  const fahrzeugEintraege = [
     formular.hersteller?.pflicht && formular.hersteller.label,
     formular.modell?.pflicht && formular.modell.label,
     formular.baujahr === 'pflicht' && 'ein Baujahr mit vier Ziffern',
-    klasse === 'roller' && 'ob Ihr Fahrzeug einen Fahrzeugschein hat',
     klassenDaten.schloss && 'Hersteller und Schlüsselnummer des Schlosses',
   ].filter(Boolean) as string[];
 
   const blockedHints: Record<AnfrageSchritt, string> = {
     fahrzeug:
-      (fahrzeugHinweis.length ? `Bitte tragen Sie ${fahrzeugHinweis.join(', ')} ein.` : '')
+      fahrzeugSperrSatz(fahrzeugEintraege, klasse === 'roller')
       + (formular.baujahr === 'freiwillig' ? ' Ein Baujahr hat vier Ziffern, wenn Sie es angeben.' : ''),
     schluessel: formular.chip ? 'Bitte sagen Sie uns, ob noch ein Schlüssel da ist und ob er einen Chip hat.' : 'Bitte sagen Sie uns, ob noch ein Schlüssel da ist.',
     // Ein gescheiterter Upload zählt nicht als Datei; der Hinweis sagt dann, warum (FA-QA-01-UPLOAD).

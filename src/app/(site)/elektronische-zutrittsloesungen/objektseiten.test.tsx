@@ -111,7 +111,8 @@ describe('Objektseiten der elektronischen Zutrittslösungen (B28-OBJEKT-02)', ()
     }
     expect(text).toMatch(/Angaben laut Hersteller \((bks\.de|g-u\.com)(, (bks\.de|g-u\.com))?\), abgerufen am 28\.11\.2026\./);
     for (const punkt of objekt.planung) expect(text).toContain(punkt);
-    for (const frage of objekt.fragen) expect(text).toContain(frage.question);
+    // Leerzeichen-normalisiert wie die Aussagen: Produktnamen halten mit geschütztem Leerzeichen zusammen (A-177)
+    for (const frage of objekt.fragen) expect(text).toContain(frage.question.replace(/\s+/g, ' '));
     // Bildplatz mit Motivbeschreibung in den Daten; gezeigt wird eine Zeichnung, kein vorgetäuschtes Produktfoto.
     expect(objekt.bild.motif.length).toBeGreaterThan(10);
     expect(objekt.bild.bild).toBeUndefined();
@@ -180,7 +181,7 @@ describe('Objektseiten der elektronischen Zutrittslösungen (B28-OBJEKT-02)', ()
     expect(seite.name).toBe(objekt.titel);
     const leistung = graph.find((t) => t['@type'] === 'Service') as { name: string; description: string };
     expect(leistung.name).toBe(objekt.titel);
-    expect(text).toContain(leistung.description);
+    expect(text).toContain(leistung.description.replace(/\s+/g, ' '));
     const faq = graph.find((t) => t['@type'] === 'FAQPage') as { mainEntity: Array<{ name: string }> };
     expect(faq.mainEntity.map((q) => q.name)).toEqual(objekt.fragen.map((f) => f.question));
     const krumen = graph.find((t) => t['@type'] === 'BreadcrumbList') as { itemListElement: Array<{ name: string }> };

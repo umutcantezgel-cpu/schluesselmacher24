@@ -74,13 +74,13 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
     titel: 'Zutrittslösungen für Hotels',
     lead:
       'Gäste öffnen mit ihrer Karte das eigene Zimmer und die Bereiche, die für sie freigegeben sind. Personal und '
-      + 'Technik bekommen eigene Rechte. Wir planen das mit Ihnen, zum Beispiel mit BKS | hotel.',
-    karte: 'Gästezimmer, Sonderbereiche wie Wellness oder Parkplatz, Personal und Lieferanteneingang. Mit BKS | hotel und GEMOS hotel als Ausblick.',
+      + 'Technik bekommen eigene Rechte. Wir planen das mit Ihnen, zum Beispiel mit BKS\u00a0|\u00a0hotel.',
+    karte: 'Gästezimmer, Sonderbereiche wie Wellness oder Parkplatz, Personal und Lieferanteneingang. Mit BKS\u00a0|\u00a0hotel und GEMOS hotel als Ausblick.',
     medium: 'karte',
     bereiche: [
       {
         titel: 'Gästezimmer',
-        text: 'Die Karte öffnet das gebuchte Zimmer. Bei BKS | hotel hat der Zimmerbeschlag innen einen Schalter für „Bitte nicht stören“.',
+        text: 'Die Karte öffnet das gebuchte Zimmer. Bei BKS\u00a0|\u00a0hotel hat der Zimmerbeschlag innen einen Schalter für „Bitte nicht stören“.',
       },
       {
         titel: 'Sonderbereiche',
@@ -92,7 +92,7 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
       },
       {
         titel: 'Neben- und Lieferanteneingang',
-        text: 'Hier sieht BKS | hotel einen Schutzbeschlag vor. Wer liefert, bekommt nur diesen Eingang.',
+        text: 'Hier sieht BKS\u00a0|\u00a0hotel einen Schutzbeschlag vor. Wer liefert, bekommt nur diesen Eingang.',
       },
     ],
     bild: {
@@ -116,7 +116,7 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
         { name: 'Lieferdienst', tueren: ['Lieferanteneingang'] },
       ],
     },
-    schemaHinweis: 'Welche Sonderbereiche ein Gast nutzen darf, legen Sie fest. Bei BKS | hotel geschieht das je nach Konfiguration über die Hotelsoftware.',
+    schemaHinweis: 'Welche Sonderbereiche ein Gast nutzen darf, legen Sie fest. Bei BKS\u00a0|\u00a0hotel geschieht das je nach Konfiguration über die Hotelsoftware.',
     systeme: [
       {
         id: 'bks-hotel',
@@ -155,16 +155,16 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
     },
     fragen: [
       {
-        question: 'Arbeitet BKS | hotel mit unserer Reservierungssoftware zusammen?',
+        question: 'Arbeitet BKS\u00a0|\u00a0hotel mit unserer Reservierungssoftware zusammen?',
         answer:
           'Der Hersteller nennt eine Schnittstelle zur Reservierungssoftware, über die die Gästekarten entstehen, aber keine '
           + 'einzelnen Systeme. Ob Ihr System angebunden werden kann, prüfen wir im Einzelfall, bevor Sie ein Angebot bekommen.',
         quellen: ['bks-hotel'],
       },
       {
-        question: 'Was unterscheidet BKS | hotel von GEMOS hotel?',
+        question: 'Was unterscheidet BKS\u00a0|\u00a0hotel von GEMOS hotel?',
         answer:
-          'BKS | hotel ist die Zutrittslösung für Gästezimmer und Sonderbereiche. GEMOS hotel ist eine eigene, weiterführende '
+          'BKS\u00a0|\u00a0hotel ist die Zutrittslösung für Gästezimmer und Sonderbereiche. GEMOS hotel ist eine eigene, weiterführende '
           + 'Lösung und nicht dasselbe. Ob sie für Ihr Haus in Frage kommt, besprechen wir mit Ihnen.',
         quellen: ['bks-hotel'],
       },

@@ -15,17 +15,22 @@ const linkKlasse =
   'inline-flex min-h-[44px] items-center text-foreground-muted underline-offset-[3px] transition-colors duration-quick hover:text-foreground hover:underline';
 
 /**
- * Am Telefon eine Zeile zum Wischen statt Umbruch (A-177): Umgebrochen stapelten sich bis zu vier
- * 44-px-Zeilen über der Überschrift. Wie jede Wischleiste beginnt sie an der Seitenkante mit „Startseite“
- * und ist rechts angeschnitten, wenn der Pfad länger ist; am Ende begonnen stand links ein halbes Wort
- * („rtseite“) neben dem Rand. Ein langer Name der aktuellen Seite endet mit Auslassungspunkten
- * (höchstens 60 % der Breite); die Überschrift darunter nennt ihn ganz. Die 44-px-Trefferfläche genügt
- * als Luft, darum am Telefon kaum Innenabstand: Der Hauptknopf im Kopf rückt über die Aktionsleiste.
+ * Am Telefon nur „Startseite › Ebene darüber“ (A-177, Muster „collapse on mobile“ von GOV.UK): Umgebrochen
+ * stapelten sich bis zu vier 44-px-Zeilen über der Überschrift, als Wischzeile endeten 104 von 237 Seiten bei
+ * 360 px mitten im Wort am Rand (Marken › Volkswagen › Golf, „Elektronische Zutrittslösungen“). Die aktuelle
+ * Seite nennt die Überschrift direkt darunter; sie steht nur dort in der Zeile, wo es keine Ebene darüber
+ * gibt. Zwischenebenen bleiben im HTML und sind ab 768 px zu sehen, die Strukturdaten folgen dem HTML (R1).
+ * Ein langer Name endet mit Auslassungspunkten. Die 44-px-Trefferfläche genügt als Luft, darum am Telefon
+ * kaum Innenabstand: Der Hauptknopf im Kopf rückt über die Aktionsleiste.
  */
-const leisteTelefon =
-  'max-md:-mx-rand max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-rand max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden';
-const listeTelefon = 'max-md:w-max max-md:flex-nowrap max-md:whitespace-nowrap max-md:py-1';
-const aktuellTelefon = 'max-md:max-w-[60vw] max-md:truncate';
+const listeTelefon = 'max-md:flex-nowrap max-md:whitespace-nowrap max-md:py-1';
+const sichtbarTelefon = 'max-md:min-w-0';
+const kuerzenTelefon = 'max-md:min-w-0 max-md:truncate';
+
+/** Am Telefon zu sehen: die Ebene über der aktuellen Seite, ohne eine solche die aktuelle Seite selbst. */
+function amTelefon(index: number, anzahl: number): boolean {
+  return anzahl === 1 || index === anzahl - 2;
+}
 
 /**
  * Brotkrumen. Die Links laden nicht beim Erscheinen vor, sondern erst nach dem großen Moment
@@ -36,42 +41,40 @@ export function Breadcrumbs({ crumbs, className }: { crumbs: Crumb[]; className?
   const ziele = ['/', ...crumbs.slice(0, -1).map((crumb) => crumb.href)];
   return (
     <nav aria-label="Brotkrumennavigation" className={cn('min-w-0', className)}>
-      <div className={leisteTelefon}>
-        <ol
-          className={cn(
-            'flex flex-wrap items-center gap-x-1.5 gap-y-1 py-4 text-small text-foreground-muted',
-            listeTelefon,
-          )}
-        >
-          <li className="sm24-krume">
-            {/* „Startseite“ statt „Start“: Lighthouse wertet „Start“ als nichtssagenden Linktext (E5-PRUEFER-02) */}
-            <Link href="/" prefetch={false} className={linkKlasse}>
-              Startseite
-            </Link>
-          </li>
-          {crumbs.map((crumb, index) => {
-            const isLast = index === crumbs.length - 1;
-            return (
-              <li
-                key={crumb.href}
-                className="sm24-krume flex items-center gap-1.5"
-                style={motionStyle(Math.min(index + 1, 6) * SM24_CADENCE.micro)}
-              >
-                <GlyphWinkelRechts size={16} className="shrink-0 text-foreground-subtle" aria-hidden="true" />
-                {isLast ? (
-                  <span className={cn('font-semibold text-foreground', aktuellTelefon)} aria-current="page">
-                    {crumb.label}
-                  </span>
-                ) : (
-                  <Link href={crumb.href} prefetch={false} className={linkKlasse}>
-                    {crumb.label}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </div>
+      <ol
+        className={cn('flex flex-wrap items-center gap-x-1.5 gap-y-1 py-4 text-small text-foreground-muted', listeTelefon)}
+      >
+        <li className="sm24-krume max-md:shrink-0">
+          {/* „Startseite“ statt „Start“: Lighthouse wertet „Start“ als nichtssagenden Linktext (E5-PRUEFER-02) */}
+          <Link href="/" prefetch={false} className={linkKlasse}>
+            Startseite
+          </Link>
+        </li>
+        {crumbs.map((crumb, index) => {
+          const isLast = index === crumbs.length - 1;
+          return (
+            <li
+              key={crumb.href}
+              className={cn(
+                'sm24-krume flex items-center gap-1.5',
+                amTelefon(index, crumbs.length) ? sichtbarTelefon : 'max-md:hidden',
+              )}
+              style={motionStyle(Math.min(index + 1, 6) * SM24_CADENCE.micro)}
+            >
+              <GlyphWinkelRechts size={16} className="shrink-0 text-foreground-subtle" aria-hidden="true" />
+              {isLast ? (
+                <span className={cn('font-semibold text-foreground', kuerzenTelefon)} aria-current="page">
+                  {crumb.label}
+                </span>
+              ) : (
+                <Link href={crumb.href} prefetch={false} className={cn(linkKlasse, sichtbarTelefon)}>
+                  <span className={kuerzenTelefon}>{crumb.label}</span>
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
       <SpaetVorladen ziele={ziele} />
     </nav>
   );
