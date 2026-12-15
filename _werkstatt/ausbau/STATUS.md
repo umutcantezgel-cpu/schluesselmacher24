@@ -384,3 +384,4 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
 - 2026-12-15 22:25 · A-181: Next 16.5.2, Payload 3.96.0; tsc 0 · ESLint 0 · Tests 8564 grün · Build 393 Seiten; Livegang folgt.
 - 2026-12-15 22:37 · Livegang 76: main auf 075be651 (A-181, Next 16.5.2, Payload 3.96.0); 244 Seiten 200, Markup und sichtbarer Text auf allen Seiten gleich (nur Skriptnamen des neuen Baus), Messwerte 0 Abweichungen, robots gleich, Nebendomains 308, /admin 200.
 - 2026-12-15 22:55 · A-181 Nachtrag: Herborn 79c6189 und Ehringshausen 658133b auf main (kürzere Startseiten-Titel); Weilburg 4fcad13 auf dem Livegang-Branch, main wartet auf Freigabe.
+- 2026-12-15 22:58 · Weilburg live: main 807d851 → 4fcad13 per Fast-Forward nach Freigabe des Inhabers; Produktion READY, Kernseiten 200 und indexierbar, Firmendaten MS Schlüsseldienst, Widerruf nach § 356 Abs. 5 BGB sichtbar, unbekannte Pfade 404.
