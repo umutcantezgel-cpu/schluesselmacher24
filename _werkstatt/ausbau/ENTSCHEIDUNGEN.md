@@ -3104,3 +3104,5 @@ Haiku-Prüfer und Haiku-Gegenprüfer; jeder bestätigte Fund am Foto und am Code
   der Kaufleiste. Der lange Platzhalter im Kopf endet zwischen 768 und 1023 px mit Auslassungspunkten. Eine
   verwaiste fünfte Zelle in der Linkliste von „Schlüssel nach Code“ (Tablet) und die Ausrichtung zweier Links in
   „Weiter im Shop“ sind gering.
+- Code-Gegenprüfung (zwei Haiku-Prüfer, Blicke „css-raster“ und „schrittliste“, Haiku-Gegenprüfer): ein bestätigter
+  Kleinfund, die ungenutzte Prop `className` der Schrittliste (toter Code), entfernt; sonst keine Funde.

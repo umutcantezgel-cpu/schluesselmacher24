@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import { SM24_CADENCE } from '@/components/visual/motion/springs';
-import { cn } from '@/lib/cn';
 
 import { Zahlkreis } from './zahlkreis';
 
@@ -17,12 +16,11 @@ import { Zahlkreis } from './zahlkreis';
 export interface SchrittListeProps {
   /** Die Schritte in Reihenfolge, nur aus dem tatsächlichen Ablauf. */
   schritte: { titel: string; text: ReactNode }[];
-  className?: string;
 }
 
-export function SchrittListe({ schritte, className }: SchrittListeProps) {
+export function SchrittListe({ schritte }: SchrittListeProps) {
   return (
-    <ul className={cn('max-w-[797px] space-y-5', className)}>
+    <ul className="max-w-[797px] space-y-5">
       {schritte.map((schritt, index) => (
         <li
           key={`${index}-${schritt.titel}`}
