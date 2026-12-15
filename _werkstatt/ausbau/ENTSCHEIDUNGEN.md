@@ -3061,3 +3061,14 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   die Aktionsleiste. Ein flacheres Kopfbild bei geringer Höhe wäre die Abhilfe, ist aber eine Gestaltungsfrage über
   alle Unterseiten und wird nicht nachts entschieden.
 - Code-Gegenprüfung (zwei Haiku-Prüfer, Blicke „wortfugen“ und „css-suche“): keine Funde.
+
+## Livegang 72: Mobile Aufräumrunde, elfte Welle (A-177) in der Produktion (2026-12-15 05:40 MEZ, Orchestrator)
+
+- main per Fast-Forward von ec0727d4 auf 1ab73313 um 05:19 (elfte Welle), Auslieferung 05:23. `lauf.sh` gegen den
+  Stand nach Livegang 71: 244 Seiten 200, Sitemap 237 Pfade, Messwerte ohne Abweichung. Sichtbarer Text auf 234
+  Seiten gleich. Auf 11 Seiten unterscheidet er sich nur um weiche Trennstriche an der Wortfuge (Kacheltitel der
+  Startseite, „Gleichschließende“ in Titeln) und auf /bks-pz-88 um die gekürzte Option „Keine (3 Schlüssel inkl.)“;
+  ohne weiche Trennstriche ist der Text sonst überall gleich. robots.txt gleich, fünf Nebendomains 308. Vercel
+  lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: Startseite, Gleichschließende Zylinder, BKS PZ 88, Schließanlagen, Kundenservice
+  ohne Mängel (10 Ansichten).
