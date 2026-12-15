@@ -32,9 +32,11 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Trennung: am Telefon trennen Überschriften nur Wörter ab 14 Zeichen (`hyphenate-limit-chars: 14 5 5`, kein
   „mecha-nischer“); Fließtext erst ab 10 Zeichen mit je 4 (kein „Zy-linder“). Schmale Kacheltitel trennen an der
   Wortfuge: `mitWortfugen()` setzt weiche Trennstriche vor bekannte Grundwörter („Mehrfach-verriegelungen“), sonst
-  `hyphenate-limit-chars: 12 5 7`. Werte in Kennzahlen-Tafeln stehen unten bündig. Zahl und Einheit hängen mit geschütztem
-  Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“). Absätze und Listenpunkte enden nie mit einem Einzelwort
-  (`text-wrap: pretty`).
+  `hyphenate-limit-chars: 12 5 7`. Seitentitel bekommen die Wortfugen nur in Wörtern ab 16 Zeichen und nur am
+  Telefon, die Einleitung im Seitenkopf trennt am Telefon wie Fließtext; Verweise im Fließtext trennen nie
+  („Kontaktformular“ bleibt ganz). Werte in Kennzahlen-Tafeln stehen unten bündig. Zahl und Einheit hängen mit
+  geschütztem Leerzeichen zusammen („19&nbsp;%“, „7&nbsp;Tage“). Absätze und Listenpunkte enden nie mit einem
+  Einzelwort (`text-wrap: pretty`).
 
 ## Raster, Abstände, Radien
 - Shell 1280 px (Shop 1440 px), Rand 28 px (`--rand-seite`, Tailwind `px-rand`; Randläufer wie Wischleisten mit
@@ -97,7 +99,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   steht nur dort in der Zeile, wo es keine Ebene darüber gibt. Nie mehrere 44-px-Zeilen über der Überschrift, nie
   ein Wort am Rand angeschnitten; ein langer Name endet mit Auslassungspunkten. Zwischenebenen bleiben im HTML.
 - Seitenkopf mit Bild (`layout/page-header.tsx`): am Telefon steht das Kopfbild 2:1, damit Überschrift, Einleitung und
-  Hauptknopf in den ersten Bildschirm über der Aktionsleiste passen; ab 768 px im Format der Bildstelle.
+  Hauptknopf in den ersten Bildschirm über der Aktionsleiste passen, bei langem Kopf (Titel und Einleitung ab 175
+  Zeichen) 3:1; ab 768 px im Format der Bildstelle.
 - Geführte Abläufe (`flow/flow-shell.tsx`): Am Telefon steht „Weiter“ fest unten mit dem Hinweis, was fehlt; der
   Hinweis nennt nur Fehlendes, keine Längengrenzen (die nennt das Feld). Den Platz für die Leiste hält das
   Seitenende frei (`--untere-leiste`), nie eine Lücke zwischen Formular und den Abschnitten danach.

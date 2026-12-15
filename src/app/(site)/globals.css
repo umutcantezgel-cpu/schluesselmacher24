@@ -539,6 +539,8 @@ header a[aria-label$='Startseite'] > span {
 
   .prose-sm24 a {
     @apply font-semibold text-accent underline decoration-accent/40 underline-offset-2 transition-colors duration-quick hover:decoration-accent;
+    /* Verweise bleiben ganze Wörter („Kontaktformular“ statt „Kontaktfor-mular“); lange Adressen bricht overflow-wrap. */
+    hyphens: manual;
   }
 
   .prose-sm24 strong {

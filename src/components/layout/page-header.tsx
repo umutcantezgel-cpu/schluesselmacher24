@@ -8,6 +8,7 @@ import { IrisReveal } from '@/components/visual/motion/iris-reveal';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import type { AreaKey, Rubrik } from '@/lib/types';
 import { cn } from '@/lib/cn';
+import { mitWortfugen } from '@/lib/wortfugen';
 import { Breadcrumbs, type Crumb } from './breadcrumbs';
 
 /*
@@ -81,6 +82,14 @@ const KOPFBILD_SIZES = '(min-width: 1024px) 503px, 100vw';
  */
 const KOPFBILD_TELEFON = 'max-md:aspect-[2/1]';
 
+/**
+ * Lange Köpfe (Titel und Einleitung zusammen ab 175 Zeichen, auch nach Pflege im Admin) schoben den Knopf trotzdem
+ * halb unter die Leiste: 6 von 44 Seiten mit Kopfbild, alle ab 179 Zeichen; bis 167 Zeichen blieben mindestens 27 px
+ * Luft. Dort steht das Bild am Telefon 3:1, 56 px flacher (A-177).
+ */
+const KOPFBILD_TELEFON_FLACH = 'max-md:aspect-[3/1]';
+const LANGER_KOPF = 175;
+
 function Haken({ punkte }: { punkte: string[] }) {
   return (
     <ul className="mt-6 space-y-2">
@@ -120,15 +129,20 @@ export function PageHeader({
       <h1
         id={ankunft ? 'seiten-titel' : undefined}
         tabIndex={ankunft ? -1 : undefined}
-        className={cn('text-balance font-bold text-foreground focus:outline-none', titelGroesse)}
+        className={cn('text-balance font-bold text-foreground focus:outline-none md:hyphens-none', titelGroesse)}
       >
-        {title}
+        {/* Wörter ab 16 Zeichen passen am Telefon nicht in eine Titelzeile; sie trennen an der Wortfuge
+            („Mehrfach-verriegelungen“ statt „Mehrfachver-riegelungen“, A-177). Kürzere bleiben unverändert. Ab md
+            schaltet hyphens: none die Fugen ab, dort rutscht ein langes Wort wie bisher ganz in die nächste Zeile. */}
+        {mitWortfugen(title, 16)}
       </h1>
       {ankunft && <RubrikAnkunft rubrikId={ankunft.id} titelId="seiten-titel" />}
       {lead && (
+        // Am Telefon trennt die Einleitung lange Wörter („Wohnungseingangstüren“), sonst bleibt am Zeilenende ein
+        // Loch von einer halben Zeile (A-177); ab md reicht die Breite.
         <p
           className={cn(
-            'mt-4 max-w-[38rem] text-pretty text-foreground-muted',
+            'mt-4 max-w-[38rem] text-pretty text-foreground-muted max-md:hyphens-auto max-md:[hyphenate-limit-chars:10_4_4]',
             art === 'arbeit' ? 'text-body' : 'text-lead',
             leadClassName,
           )}
@@ -184,6 +198,7 @@ export function PageHeader({
   }
 
   const mitBild = art === 'erzaehl' && Boolean(bild);
+  const kopfbildTelefon = title.length + (lead?.length ?? 0) >= LANGER_KOPF ? KOPFBILD_TELEFON_FLACH : KOPFBILD_TELEFON;
   const zeichnung = art === 'erzaehl' && !mitBild ? (funktion ?? visual) : null;
   const mitSpalte = mitBild || Boolean(zeichnung);
 
@@ -202,7 +217,7 @@ export function PageHeader({
                     ratio={bild.ratio ?? '4/3'}
                     sizes={KOPFBILD_SIZES}
                     lcp
-                    className={KOPFBILD_TELEFON}
+                    className={kopfbildTelefon}
                   />
                 </IrisReveal>
               ) : (
@@ -213,7 +228,7 @@ export function PageHeader({
                     ratio={bild.ratio ?? '4/3'}
                     sizes={KOPFBILD_SIZES}
                     lcp
-                    className={KOPFBILD_TELEFON}
+                    className={kopfbildTelefon}
                   />
                 </div>
               )

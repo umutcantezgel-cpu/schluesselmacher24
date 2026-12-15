@@ -43,9 +43,26 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     expect(html).not.toContain('<svg');
     expect(html).toContain('<p class="mb-3 text-caption font-semibold text-accent">Bereich</p>');
     expect(html).not.toMatch(/font-mono|uppercase|tracking-\[/);
-    expect(html).toContain('<h1 class="text-balance font-bold text-foreground focus:outline-none text-seitentitel">Autoschlüssel</h1>');
+    expect(html).toContain('<h1 class="text-balance font-bold text-foreground focus:outline-none md:hyphens-none text-seitentitel">Autoschlüssel</h1>');
     expect(html).toMatch(/^<header class="bg-surface"><div class="shell pt-2 pb-6 lg:pb-14"><div class="max-w-\[797px\]">/);
     expect(html).not.toContain('lg:grid-cols-');
+  });
+
+  it('trennt lange Wörter im Titel nur am Telefon an der Wortfuge, kürzere bleiben unverändert', () => {
+    const lang = renderToStaticMarkup(<PageHeader title="Mehrfachverriegelungen" />);
+    expect(lang).toMatch(/<h1 class="[^"]*md:hyphens-none[^"]*">Mehrfach\u00adverriegelungen<\/h1>/);
+    // „Schließtechnik“ hat 14 Zeichen: keine Fuge (A-177)
+    expect(renderToStaticMarkup(<PageHeader title="Schließtechnik in Wetzlar" />)).toContain('>Schließtechnik in Wetzlar</h1>');
+  });
+
+  it('stellt das Kopfbild am Telefon bei langem Titel mit Einleitung flacher (3:1), damit der Hauptknopf frei bleibt', () => {
+    const kopf = (lead: string) =>
+      renderToStaticMarkup(<PageHeader title="Zutrittslösungen für Behörden und Verwaltung" lead={lead} bild={{ bildId: 'L01' }} />);
+    // 44 + 131 = 175 Zeichen: flach; ein Zeichen weniger: 2:1 wie sonst (A-177)
+    const lang = kopf('x'.repeat(131));
+    expect(lang).toContain('max-md:aspect-[3/1]');
+    expect(lang).not.toContain('max-md:aspect-[2/1]');
+    expect(kopf('x'.repeat(130))).toContain('max-md:aspect-[2/1]');
   });
 
   it('setzt das Kopfbild ab lg rechts (609 und 503 px), mobil vor den Text; es lädt sofort mit Anzeigebreiten', () => {

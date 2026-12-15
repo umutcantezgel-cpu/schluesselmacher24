@@ -2850,3 +2850,28 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
 - Produktion bei 390 und 1440 px: /gleichschliessende-zylinder, /artikel, /partner-werden/netzwerk-deutschland,
   /informationsportal/selbst-gemacht, / ohne Mängel (10 Ansichten); Kennzahlen am Desktop unten bündig.
+
+## A-177: Mobile Aufräumrunde, sechste Welle (2026-12-15 02:55 MEZ, Orchestrator)
+
+- Anlass: wie die ersten Wellen. Sichtung: 20 weitere Seiten bei 390 px (Smart-Key, Schlüsselverlust, Gehäuse,
+  PZ 88 Sperrschließung, Magtec Einzelschließung, Zutritt Klinik und Pflege, Kooperation, Branche Kitas, Widerruf,
+  Reklamation, Marke BMW, Mehrfachverriegelungen, Reparatur und Austausch, Außenhautsicherung, Panik- und
+  Alarmtaster, Tutorial Schlüssel nach Code, zwei Ratgeber, Kategorie Schlüsseltresore, BKS Detect 3000);
+  Haiku-Sichter mit Haiku-Gegenprüfer (10 Funde, 5 bestätigt, davon 2 von mir am Foto widerlegt: „Schließ-technik“
+  trennt an der Wortfuge, „Wo / fängt man …“ ist Geschmack). Dazu ein eigener Fund: Verweise im Fließtext trennten
+  mitten im Wort („Kontaktfor-mular“, „wider-rufen“).
+- Entscheidung Seitentitel: Wörter ab 16 Zeichen bekommen am Telefon weiche Trennstriche an der Wortfuge
+  (`mitWortfugen(title, 16)`, „Mehrfach-verriegelungen“ statt „Mehrfachver-riegelungen“). Kürzere Wörter bleiben
+  unberührt, damit Titel wie „Schließtechnik“ ganz bleiben. Ab 768 px schaltet `hyphens: none` die Fugen ab; dort
+  rutscht ein langes Wort wie bisher ganz in die nächste Zeile (Fund der Code-Gegenprüfung, behoben).
+- Einleitung im Seitenkopf trennt am Telefon wie Fließtext (ab 10 Zeichen, je 4): Bei
+  „Wohnungseingangstüren“ blieb vorher eine halbe Zeile leer. Verweise in `.prose-sm24` trennen nie.
+- Entscheidung Kopfbild: Bei langem Kopf (Titel und Einleitung zusammen ab 175 Zeichen, auch nach Pflege im Admin)
+  steht das Kopfbild am Telefon 3:1 statt 2:1, 56 px flacher. Gemessen über die 44 Seiten mit Kopfbild und
+  Hauptknopf bei 390 × 844 px: vorher lag der Knopf auf 6 Seiten halb unter der Aktionsleiste (alle ab 179 Zeichen;
+  bis 167 Zeichen mindestens 27 px Luft), nachher auf allen 123 Seiten mit Hauptknopf frei. Bei 360 × 800 px
+  103 frei, 19 halb, 1 darunter (dritte Welle 100/18/5). Bewusst gelassen: Auf kleinen Telefonen und mit
+  Browserleisten schwankt die sichtbare Höhe um rund 100 px; das kann kein Bild ausgleichen. Bezug bleibt
+  390 × 844 px (DESIGN.md).
+- Code-Gegenprüfung (zwei Haiku-Prüfer: Technik und Wirkung auf andere Seiten, mit Haiku-Gegenprüfer): ein Fund
+  (Wortfugen auch am Desktop wirksam), behoben mit `md:hyphens-none` und Test.

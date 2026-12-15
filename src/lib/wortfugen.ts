@@ -26,9 +26,14 @@ const GRUNDWOERTER = [
 
 const MUSTER = new RegExp(`(?<=\\p{L}{4})(${GRUNDWOERTER.join('|')})`, 'gu');
 
-export const WEICHER_TRENNSTRICH = '­';
+export const WEICHER_TRENNSTRICH = '\u00ad';
 
-/** Setzt weiche Trennstriche vor bekannte Grundwörter langer Komposita. */
-export function mitWortfugen(text: string): string {
-  return text.replace(MUSTER, `${WEICHER_TRENNSTRICH}$1`);
+/**
+ * Setzt weiche Trennstriche vor bekannte Grundwörter langer Komposita. `abLaenge` beschränkt das auf Wörter, die
+ * mindestens so lang sind (Seitentitel: nur Wörter, die am Telefon nicht in eine Zeile passen).
+ */
+export function mitWortfugen(text: string, abLaenge = 0): string {
+  return text.replace(/\p{L}+/gu, (wort) =>
+    wort.length >= abLaenge ? wort.replace(MUSTER, `${WEICHER_TRENNSTRICH}$1`) : wort,
+  );
 }

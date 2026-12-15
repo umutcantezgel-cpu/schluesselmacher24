@@ -70,6 +70,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-15 · A-177, sechste Welle: Lange Wörter in Seitentiteln trennen am Telefon an der Wortfuge
+  („Mehrfach-verriegelungen“), die Einleitung lässt keine halbe Zeile mehr leer, Verweise im Text bleiben ganze
+  Wörter. Bei langen Köpfen steht das Kopfbild am Telefon flacher; der Hauptknopf steht bei 390 × 844 px auf allen
+  123 Seiten frei über der Aktionsleiste.
 - 2026-12-15 · A-177, fünfte Welle: Am Telefon keine doppelten Abstände mehr unter Abschnittsüberschriften (192
   Stellen), Wörter werden nur noch an sinnvollen Stellen getrennt („Mehrfach-verriegelungen“), Kennzahlen stehen
   auf einer Linie, nach Listen wieder Abstand.

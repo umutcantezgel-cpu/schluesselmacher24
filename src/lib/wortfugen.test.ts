@@ -22,6 +22,14 @@ describe('Trennstellen an der Wortfuge (A-177)', () => {
     }
   });
 
+  it('setzt mit Mindestlänge nur in langen Wörtern Trennstellen (Seitentitel)', () => {
+    expect(sichtbar(mitWortfugen('Mehrfachverriegelungen', 16))).toBe('Mehrfach|verriegelungen');
+    expect(sichtbar(mitWortfugen('Schlüssel- und Schließtechnik in Wetzlar', 16))).toBe(
+      'Schlüssel- und Schließtechnik in Wetzlar',
+    );
+    expect(sichtbar(mitWortfugen('Sicherheitstechnik für Kitas', 16))).toBe('Sicherheits|technik für Kitas');
+  });
+
   it('ändert den sichtbaren Text nicht', () => {
     const text = 'Türschließer und Feststellanlagen';
     expect(mitWortfugen(text).replaceAll(WEICHER_TRENNSTRICH, '')).toBe(text);
