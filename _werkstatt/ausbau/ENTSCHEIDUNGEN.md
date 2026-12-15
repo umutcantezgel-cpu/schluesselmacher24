@@ -3106,3 +3106,14 @@ Haiku-Prüfer und Haiku-Gegenprüfer; jeder bestätigte Fund am Foto und am Code
   „Weiter im Shop“ sind gering.
 - Code-Gegenprüfung (zwei Haiku-Prüfer, Blicke „css-raster“ und „schrittliste“, Haiku-Gegenprüfer): ein bestätigter
   Kleinfund, die ungenutzte Prop `className` der Schrittliste (toter Code), entfernt; sonst keine Funde.
+
+## Livegang 73: Mobile Aufräumrunde, zwölfte Welle (A-177) in der Produktion (2026-12-15 06:05 MEZ, Orchestrator)
+
+- main per Fast-Forward von 1ab73313 auf 42e59c7a um 05:49 (zwölfte Welle samt Nachbesserung), Auslieferung 05:52.
+  `lauf.sh` gegen den Stand nach Livegang 72: 244 Seiten 200, Sitemap 237 Pfade, Messwerte ohne Abweichung. Sichtbarer
+  Text auf 208 Seiten gleich. Auf 37 Seiten mit Ablauf weicht er wie erwartet ab: Die Schrittpillen über der
+  Erklärliste sind weg (ihre Titel standen doppelt), die Schrittliste trägt für Screenreader „Schritt n:“. Titel und
+  Erklärungen stehen weiter im Text (gezählt auf /shop, /beratung, /autoschluessel/kopieren). robots.txt gleich, fünf
+  Nebendomains 308. Vercel lesend: keine Laufzeitfehler.
+- Produktion bei 390 und 1440 px: Schlüssel nach Vorlage, Schließanlagen, Tür- und Schließtechnik, Branche Schulen,
+  Schlüssel nach Code ohne Mängel (10 Ansichten).
