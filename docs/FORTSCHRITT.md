@@ -72,7 +72,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 ## Logbuch
 - 2026-12-16 · Live-Abnahme aller sechs Seiten: Sitemaps vollständig erreichbar, Weilburg mit Karte erst nach
   Zustimmung live. Alte Reflow-Mängel der Nebenseiten bei 320 und 390 px behoben und live (Ehringshausen, Schmiede,
-  Limburg, Herborn); offen sind drei Überschriften der Schmiede, die nur der Inhaber freigeben kann (ENTSCHEIDUNGEN A-182).
+  Limburg, Herborn); offen sind drei Überschriften der Schmiede, die nur der Inhaber freigeben kann. main ist mit dem
+  Arbeitsbranch gleichgezogen (Livegang 78, Text aller Seiten gleich); ältere Branches enthalten nichts, was live fehlt
+  (ENTSCHEIDUNGEN A-182).
 - 2026-12-16 · A-182, modernster Stack ohne sichtbare Änderung: Tailwind 4.3, TypeScript 7, Vitest 5, ESLint 10,
   framer-motion 15, Node 26. Die Tokens stehen jetzt in `src/app/(site)/tailwind-theme.css` (`@theme`), Kaskade,
   Grundwerte und `space-y`/`divide` wirken wie unter Tailwind 3; der Stilvergleich von 36 Seiten gegen die Produktion

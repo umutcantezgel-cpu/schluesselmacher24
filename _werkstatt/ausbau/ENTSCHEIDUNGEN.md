@@ -3288,3 +3288,14 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Einwilligungsverhalten nur nach Inhaber), Limburg `/noise.png` 404 und 18 ESLint-Altfehler, Erreichbarkeitsangaben auf
   Herborn, Ehringshausen, Schmiede und Limburg nicht im Wortlaut der FA-23, Schmiede-Beschreibung mit Betrag und
   `/api/health` ohne Mailschlüssel.
+- Livegang 78 (16.12. 03:24): main 944b2063 → 20840c22 per Fast-Forward, nur Akten der Live-Abnahme, damit main und
+  Arbeitsbranch gleich sind. Grundlinie vorher, Prüflauf nachher (`livegang/lauf.sh`): 244 Seiten, sichtbarer Text,
+  Markup ohne Skripte, Skriptdateien und RSC-Zeilen auf allen 245 Abrufen gleich, 225 bytegleich; Messwerte (Register-IDs,
+  1075 Beträge, noindex, 404-Beispiele) ohne Abweichung, robots.txt gleich, Nebendomains 308, keine Laufzeitfehler bei
+  sm24, Schmiede, Limburg und Weilburg.
+- Sichtung älterer `claude/`-Branches (Workflow, je Repo ein Prüfer und ein Gegenprüfer): Die Logo-Entwürfe vom 06.12.
+  (sm24) bleiben zurückgehalten, bis der Inhaber ein Logo wählt (A-107, A-163, G9). Die Schmiede-Branches tragen alte
+  Stände (Gloelstraße statt Langgasse 61, ohne Punycode-Basis und Reflow-Korrekturen) oder nur Werkstatt-Material
+  (Aktionsplan, Dominanz-Akten) und gehen nicht live; das Kontaktformular-Format steht schon auf main. Der
+  Ehringshausen-Branch mit der Domain ohne www ist durch die www-Fassung überholt, die Doku-Branches sind auf main.
+  Nicht inhaltlich geprüft: fünf sm24-Branches vom 20.10. bis 10.11. (416 bis 787 Commits, Stand vor der FA).
