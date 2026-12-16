@@ -3299,3 +3299,33 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   (Aktionsplan, Dominanz-Akten) und gehen nicht live; das Kontaktformular-Format steht schon auf main. Der
   Ehringshausen-Branch mit der Domain ohne www ist durch die www-Fassung überholt, die Doku-Branches sind auf main.
   Nicht inhaltlich geprüft: fünf sm24-Branches vom 20.10. bis 10.11. (416 bis 787 Commits, Stand vor der FA).
+
+## A-183: Ranking Herborn und Ehringshausen belegt, Startseiten verlinken die Ortsseiten, Weilburg deploybar (2026-12-16 11:25 MEZ, Orchestrator)
+
+- Anlass: Der Inhaber meldet am 16.12., dass Limburg und Wetzlar gut ranken, Herborn und Ehringshausen nicht, und will
+  Weilburg heute deployen können. Analyse per Workflow in vier Bereichen (Sichtbarkeit, Netz der fünf Domains, Technik,
+  Weilburg), je ein Messer und ein unabhängiger Gegenprüfer, nur lesend.
+- Technik ohne Rückstand: alle Sitemap-URLs 200 (Herborn 30, Ehringshausen 25), Canonical gleich URL, index/follow, keine
+  Waisen, JSON-LD gültig, Host-Weiterleitungen 308, echtes 404, Hauptinhalt im rohen HTML.
+- Belegte Ursachen außerhalb der Technik: (1) Konkurrenz im eigenen Netz: Die Schmiede-Domain führt Ortsseiten für Herborn
+  (von 184 Seiten verlinkt), Ehringshausen und Weilburg und steht in der Websuche für „Schlüsseldienst Ehringshausen“ auf
+  Platz 1 und 2; die ältere Seite schluesseldienst-wetzlar.de (Gloelstraße 11, andere Rufnummer, Mail-Domain des Betriebs)
+  steht für Herborn auf Platz 3; Limburg hat /weilburg. Vier Domains tragen dieselbe Rufnummer. (2) Alter: Nameserver von
+  Herborn, Ehringshausen und Weilburg am 15.11.2026 gemeinsam geändert; Limburg und Schmiede haben Zertifikate seit
+  Frühjahr 2026; ein Registrierungsdatum ist nicht messbar. (3) Ortssignale: Limburg zeigt eine Anschrift im Ort und eine
+  eigene Nummer, Herborn und Ehringshausen nur den Betriebssitz Wetzlar; die Anschrift ist im Netz uneinheitlich
+  (Langgasse 61, Langgasse 70 im Schmiede-Schema, Dr.-Wolff-Straße 2, Gloelstraße 11). (4) Search Console: Für Herborn
+  und Ehringshausen gab es Properties (Sitemap-Fehler vom 17.10.), die Ehringshausen-Property steht auf der Apex-Domain,
+  die Seite auf www. Die Websuche ist nicht Google; Ränge sind nur Hinweise.
+- Umgesetzt, weil ohne neue Angaben möglich: Die Startseiten nannten den Ort drei- bis viermal und verlinkten keine
+  Ortsseite (Limburg verlinkt seine Ortsseiten direkt). Herborn 15caf39 und Ehringshausen 3d23641 zeigen jetzt einen
+  Abschnitt mit der Ortsteilliste der Gebietsseite und Links auf alle Ortsseiten. `check:ci` beider Repos grün; Produktion:
+  55 Sitemap-URLs 200, Canonical gleich URL, Startseiten ohne Querscrollen und ohne abgeschnittenen Text bei 320 und 390 px.
+- Beim Inhaber: Entscheidung über die Ortsseiten der Schmiede und die alte Seite schluesseldienst-wetzlar.de (Mail hängt an
+  der Domain), Unternehmensprofil und Verzeichnisse je Ort, Search Console (Domain-Property, Sitemap neu einreichen),
+  Hausnummer im Schmiede-Schema, sichtbare Platzhalter „[Angabe folgt]“, Wortlaut der Erreichbarkeit.
+- Weilburg: Produktion READY auf 82ca6da, keine Laufzeitfehler, 183 Sitemap-URLs 200, Einwilligung ohne fremde Anfragen vor
+  der Wahl, Prüfung und Release-Bau mit dem Vercel-Befehl grün. Die leere Karte im Test liegt an der Sandbox (Kacheln 403,
+  auch für Berlin). Offen beim Inhaber: Vercel-Projekt steht auf Node 24.x, das Repo auf 26.x (baut mit beiden); 119
+  Ortsseiten mit Vorlagenanteil im Median 0,56 (Schmiede 0,26, Limburg 0,32).
+

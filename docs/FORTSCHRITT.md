@@ -70,6 +70,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-16 · A-183, Ranking Herborn und Ehringshausen: Technisch ohne Rückstand; die Lücke zu Limburg und Wetzlar
+  entsteht durch Konkurrenz im eigenen Netz (Ortsseiten der Schmiede, alte Wetzlarer Seite), das junge Alter der Domains
+  und fehlende Ortssignale. Beide Startseiten verlinken jetzt alle Ortsseiten (live). Weilburg ist deploybar und live
+  geprüft. Inhaberpunkte in ENTSCHEIDUNGEN A-183.
 - 2026-12-16 · Live-Abnahme aller sechs Seiten: Sitemaps vollständig erreichbar, Weilburg mit Karte erst nach
   Zustimmung live. Alte Reflow-Mängel der Nebenseiten bei 320 und 390 px behoben und live (Ehringshausen, Schmiede,
   Limburg, Herborn); offen sind drei Überschriften der Schmiede, die nur der Inhaber freigeben kann. main ist mit dem
