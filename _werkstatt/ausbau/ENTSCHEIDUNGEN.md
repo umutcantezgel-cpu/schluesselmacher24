@@ -3266,3 +3266,25 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Markup ist ohne Inline-CSS und Skriptverweise gleich, einzige Klassenänderung `outline-none` → `outline-hidden`.
   Messwerte (noindex, Register-IDs, Beträge, 404-Beispiele), robots.txt und Nebendomains wie vorher. Die berechneten
   Stile der Produktion gleichen dem geprüften Bau (16 Seiten, 390 und 1440 px).
+- Live-Abnahme aller Seiten (16.12. 01:30 bis 03:20, Auftrag „Stell am Ende alles live“): Sitemaps aller fünf
+  Nebenseiten einzeln abgerufen (Herborn 30, Limburg 31, Ehringshausen 25, Weilburg 183, Schmiede 185), alle 200.
+  Weilburg 82ca6da live geprüft: Karte von Google Maps lädt erst nach Zustimmung.
+- Neue Prüfung neben dem seitlichen Scrollen: abgeschnittener Text, also sichtbarer Text rechts außerhalb des
+  Bildschirms, auch wenn ein Elternelement mit `overflow: hidden` ihn abschneidet und die Seite deshalb nicht seitlich
+  scrollt. Ausgenommen sind Scrollbereiche, bewusste Kürzung mit Auslassungspunkten, Laufbänder, fixierte Elemente und
+  versteckter Text. Häufigste Ursache: eine implizite Gitterspalte (`auto`) wächst über `min-width: auto` auf die
+  Mindestbreite des Inhalts; Abhilfe `grid-cols-1` bzw. `min-width: 0` unter der Desktop-Breite.
+- Behoben (alt, je mit Vorher-Beleg aus der Produktion), live und gemessen: Ehringshausen 29c8db3 (Ortszeile,
+  Notfallkarte, Anrufleiste, Preiskarten), Schmiede 87557a1 (Basisadresse über `new URL(…).origin` in Punycode für
+  Sitemap, Canonical und JSON-LD; /anfrage) und 5f181bf (Karte und Fahrstrecken der Startseite), Limburg f90dd2e
+  (Kontakt, Rechtsseiten, Einbruchschutz, Ortsseiten, Schließanlagen; Desktop auf allen 31 Seiten pixelgleich),
+  Herborn d8d4de4 (Wertzellen der schmalen Vergleichstabellen trennen wie der Fließtext). Danach bei 320 px auf keiner
+  Seite seitliches Scrollen; Herborn, Limburg, Ehringshausen und Weilburg ohne abgeschnittenen Text.
+- Bewusst nicht geändert: Bei der Schmiede ragen die H1 von /bewertungen und der beiden Standortseiten zum
+  Universitätsklinikum bei 320 px 3 bis 6 px über den Rand. Die Schmiede trennt Überschriften auf Anweisung des
+  Inhabers vom 04.11.2026 nie; abhelfen ließe sich nur mit einer kleineren H1 unter 360 px auf allen Leistungsseiten.
+  Das entscheidet der Inhaber.
+- Gemeldet, ohne Änderung (Inhaber): Die Karte der Schmiede lädt Google Maps ohne Zustimmung (MENSCHEN M-20, M-70;
+  Einwilligungsverhalten nur nach Inhaber), Limburg `/noise.png` 404 und 18 ESLint-Altfehler, Erreichbarkeitsangaben auf
+  Herborn, Ehringshausen, Schmiede und Limburg nicht im Wortlaut der FA-23, Schmiede-Beschreibung mit Betrag und
+  `/api/health` ohne Mailschlüssel.
