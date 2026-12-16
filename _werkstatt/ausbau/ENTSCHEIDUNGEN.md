@@ -3261,3 +3261,8 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   übrigen (0,44 % und 0,09 %) sind das bekannte Rauschen derselben Stellen aus früheren Läufen.
 - Fremde Bereiche (`src/components/lokal`, `src/lib/lokal`, `standorte`) unverändert; ihre Tabellen sehen aus wie
   vorher, weil die Ursache global lag (Zellabstand).
+- Livegang 77 (16.12. 01:15): main 075be651 → f2ecceca per Fast-Forward nach grünen Prüfungen (Live-Regel des
+  Inhabers). CI auf main grün, keine Laufzeitfehler. 244 Seiten 200, sichtbarer Text auf allen Seiten gleich; das
+  Markup ist ohne Inline-CSS und Skriptverweise gleich, einzige Klassenänderung `outline-none` → `outline-hidden`.
+  Messwerte (noindex, Register-IDs, Beträge, 404-Beispiele), robots.txt und Nebendomains wie vorher. Die berechneten
+  Stile der Produktion gleichen dem geprüften Bau (16 Seiten, 390 und 1440 px).
