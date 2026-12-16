@@ -39,7 +39,7 @@ export interface WerkzeugleisteProps {
   className?: string;
 }
 
-const SCHALTER = 'inline-flex h-11 min-w-11 items-center justify-center rounded-knopf px-3 text-small font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none';
+const SCHALTER = 'inline-flex h-11 min-w-11 items-center justify-center rounded-knopf px-3 text-small font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden';
 
 export function Werkzeugleiste({ treffer, sortierung, beiSortierung, zusatz, trefferRef, ansicht, versteckt, action, className }: WerkzeugleisteProps) {
   // Vor dem Hydrieren steht der Knopf „Anwenden“ (ohne JavaScript); danach sendet die Auswahl selbst.
@@ -69,7 +69,7 @@ export function Werkzeugleiste({ treffer, sortierung, beiSortierung, zusatz, tre
         role="status"
         aria-live="polite"
         tabIndex={trefferRef ? -1 : undefined}
-        className="text-body text-foreground-muted tabular-nums outline-none"
+        className="text-body text-foreground-muted tabular-nums outline-hidden"
       >
         {treffer}
       </p>
@@ -87,7 +87,7 @@ export function Werkzeugleiste({ treffer, sortierung, beiSortierung, zusatz, tre
               value={gesteuert ? sortierung.aktuell : undefined}
               defaultValue={gesteuert ? undefined : sortierung.aktuell}
               onChange={beiAuswahl}
-              className="h-12 rounded-feld border border-input bg-surface px-3.5 text-eingabe text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className="h-12 rounded-feld border border-input bg-surface px-3.5 text-eingabe text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
             >
               {sortierung.optionen.map((option) => (
                 <option key={option.wert} value={option.wert}>

@@ -370,7 +370,7 @@ export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, 
         // wäre das Panel im ersten Bild noch unsichtbar, und der Fokus auf „Menü schließen“ ginge ins Leere
         // (Browserprüfung A-131, Folgepaket A-111).
         className={cn(
-          'fixed inset-y-0 right-0 z-drawer flex w-full flex-col bg-surface pt-safe outline-none md:w-[28rem] lg:w-[820px]',
+          'fixed inset-y-0 right-0 z-drawer flex w-full flex-col bg-surface pt-safe outline-hidden md:w-[28rem] lg:w-[820px]',
           'duration-base ease-standard ruhig:transition-none',
           offen ? 'visible translate-x-0 shadow-overlay transition-transform' : 'invisible translate-x-full transition-[transform,visibility]',
         )}

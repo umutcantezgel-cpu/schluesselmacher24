@@ -53,7 +53,7 @@ function Kachel({ eintrag }: { eintrag: Hersteller }) {
         <Link
           href={herstellerPfad(eintrag.adresse)}
           prefetch={false}
-          className="break-words after:absolute after:inset-0 focus-visible:outline-none zeiger:group-hover:text-accent"
+          className="break-words after:absolute after:inset-0 focus-visible:outline-hidden zeiger:group-hover:text-accent"
         >
           {eintrag.name}
         </Link>

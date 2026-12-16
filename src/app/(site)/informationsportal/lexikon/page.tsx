@@ -52,7 +52,7 @@ export default async function LexikonPage() {
             <li key={gruppe.buchstabe}>
               <a
                 href={`#buchstabe-${gruppe.buchstabe}`}
-                className="flex min-h-touch min-w-touch items-center justify-center rounded-feld font-semibold text-foreground underline-offset-[3px] hover:bg-surface hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="flex min-h-touch min-w-touch items-center justify-center rounded-feld font-semibold text-foreground underline-offset-[3px] hover:bg-surface hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
               >
                 {gruppe.buchstabe}
               </a>

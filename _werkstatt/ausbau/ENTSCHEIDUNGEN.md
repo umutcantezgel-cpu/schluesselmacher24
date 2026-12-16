@@ -3225,3 +3225,39 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Ortsseiten, Lücken der KI-Sitemap) und Schmiede (Sitemap mit Unicode-Host, Canonical mit Punycode-Host) sind nur
   gemeldet, nicht geändert. Weilburg: Sitz Wetzlar auf allen Seiten, Widerruf nach § 356 Abs. 5 BGB mit Quelle,
   Widerspruchsrecht als eigener Abschnitt, keine leeren Preistabellen. main wartet auf die Freigabe des Inhabers.
+
+## A-182: Stack der Schlüsselmacher24 auf Tailwind 4, TypeScript 7, Vitest 5, ESLint 10, framer-motion 15 und Node 26 (2026-12-16 01:15 MEZ, Orchestrator)
+
+- Anlass: Nachricht des Inhabers vom 15.12.2026 (23:05): alle Seiten auf den modernsten möglichen Stack, ohne
+  Einbußen im Ranking. Das gilt als Freigabe der Major-Sprünge, die A-181 noch ausnahm; dieses Denkprotokoll ersetzt
+  die Einzelprüfung nach G7. Sichtbar ändert sich nichts.
+- Denkprotokoll (G7): Nutzen: gepflegte Hauptversionen (Sicherheitskorrekturen kommen nur noch dort), schnellere
+  Typprüfung mit TypeScript 7, Node 26 wie auf den übrigen Seiten des Inhabers. Risiko: sichtbare Änderungen durch
+  Tailwind 4 (Kaskadenebenen, Preflight, `space-y`/`divide`), Brüche in Tests und Werkzeugen. Umkehrprobe: alles
+  steht in einem Commit, `git revert` stellt den alten Stand her.
+- Tailwind 4.3.5: `tailwind.config.ts` entfällt; die Tokens stehen als `@theme inline reference` in
+  `src/app/(site)/tailwind-theme.css` (Klassen tragen `oklch(var(--x))` direkt, damit Bereichsfarben je `[data-area]`
+  wirken), Varianten als `@custom-variant`, die Bereichsfarben als Plugin `src/lib/visual/bereichsfarben-plugin.ts`.
+  Kaskade wie unter Tailwind 3: alles in einer Ebene in der alten Reihenfolge (Preflight, Grundstil, Bausteine,
+  erzeugte Klassen, eigene Klassen), sonst verlöre der Grundstil immer gegen Klassen. Grundwerte von Preflight 3
+  (Rahmen- und Platzhalterfarbe, Zeigerhand, Suchfeld, 1 px Zellabstand in Tabellen, Abstand in Auswahloptionen,
+  Hintergrund und Rundung von Eingabefeldern) und `space-y`/`divide` mit der Wirkung von Tailwind 3 (Test
+  `tailwind3-abstaende.test.ts`). `outline-none` heißt jetzt `outline-hidden` (33 Dateien). Überschriften behalten
+  den Zeichenabstand der Schriftstufen. PostCSS nur noch mit `@tailwindcss/postcss` (autoprefixer entfällt).
+- Übrige Pakete: TypeScript 7.0.2 als `tsc` (Alias `@typescript/native`), TypeScript 6.0.2 unter dem Namen
+  `typescript` für eslint-config-next (verlangt < 6.1); Vitest 5.1.2, ESLint 10.17, framer-motion 15.0.3,
+  @types/node 26, Node 26.x (engines, CI). Minor: postcss, react-hook-form, zustand, sharp, @types/react,
+  @fontsource/ibm-plex-sans, @hookform/resolvers 7 (im Code nicht genutzt). npm 11 führt Installationsskripte nur
+  nach Freigabe aus: `allowScripts` gibt esbuild und das eingebettete Postgres frei. Die Werkzeuge laufen weiter auch
+  unter Node 22.23 (Angaben der Pakete), die Datenweiche bleibt unverändert.
+- Bewusst nicht gehoben: stripe 23 (Zahlverhalten, G9), graphql 17 (Payload verlangt 16), embedded-postgres 19 (nur
+  Testdatenbank, Vorabversion), pdfkit (fest 0.20.2 nach Entscheidung zum Vorgangsblatt).
+- Belege: tsc mit TypeScript 7 und 6 je 0 Fehler, ESLint 0, 8584 Tests grün (2 übersprungen), 251 Datenbanktests
+  grün, Bau 393 Seiten, alles unter Node 26. Berechnete Stile aller Elemente von 36 Seiten bei 390 und 1440 px gegen
+  die Produktion (Tailwind 3): Es bleiben nur gleichwertige Schreibweisen (Transform als `translate`/`scale`, Radius
+  `calc(infinity)`, Nullschicht im Schatten) und Unterschiede der Umgebung (Hinweis „noch nicht freigeschaltet“ und
+  Prüfhinweise der Datenschutzerklärung nur im Sichtprüfungsmodus der Produktion, Zahlungstexte mit Stripe).
+  Ganzseitige Fotos derselben 36 Seiten gegen den lokalen Stand mit Tailwind 3: 70 von 72 pixelgleich, die zwei
+  übrigen (0,44 % und 0,09 %) sind das bekannte Rauschen derselben Stellen aus früheren Läufen.
+- Fremde Bereiche (`src/components/lokal`, `src/lib/lokal`, `standorte`) unverändert; ihre Tabellen sehen aus wie
+  vorher, weil die Ursache global lag (Zellabstand).

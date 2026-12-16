@@ -89,7 +89,7 @@ export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: Artik
                     onClick={() => setManuell({ schluessel: eintrag.schluessel, variante: wahl?.variantId })}
                     className={cn(
                       'block size-20 overflow-hidden rounded-feld bg-surface p-1 transition-colors duration-quick',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                      'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                       gewaehlt ? 'border-2 border-accent' : 'border border-border hover:border-border-strong',
                     )}
                   >

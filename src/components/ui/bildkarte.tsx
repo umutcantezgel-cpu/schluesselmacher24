@@ -125,7 +125,7 @@ export function Bildkarte({
       {aktion && !istRatgeber ? (
         titel
       ) : (
-        <Link href={href} className={cn('focus-visible:outline-none zeiger:group-hover:underline', 'after:absolute after:inset-0')}>
+        <Link href={href} className={cn('focus-visible:outline-hidden zeiger:group-hover:underline', 'after:absolute after:inset-0')}>
           {titel}
         </Link>
       )}

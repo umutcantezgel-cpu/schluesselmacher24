@@ -144,7 +144,8 @@ describe('Umrechnung', () => {
 });
 
 const CSS = readFileSync(path.join(process.cwd(), 'src/app/(site)/globals.css'), 'utf8');
-const TAILWIND = readFileSync(path.join(process.cwd(), 'tailwind.config.ts'), 'utf8');
+/** Tailwind-Namen der Tokens (Tailwind 4, `@theme` statt tailwind.config.ts, A-182). */
+const TAILWIND = readFileSync(path.join(process.cwd(), 'src/app/(site)/tailwind-theme.css'), 'utf8');
 /** Erste Belegung eines Tokens: der helle Satz in `:root` (Variante B). */
 const token = (name: string) => {
   const match = CSS.match(new RegExp(`--${name}:\\s*([^;]+);`));
@@ -262,7 +263,7 @@ describe('Grundfarben in globals.css', () => {
     }
   });
 
-  it('kein Farbwert in globals.css und tailwind.config.ts gleicht einem Tailwind-Standardton', async () => {
+  it('kein Farbwert in globals.css und tailwind-theme.css gleicht einem Tailwind-Standardton', async () => {
     const { default: palette } = (await import('tailwindcss/colors')) as unknown as { default: Record<string, unknown> };
     const VERALTET = new Set(['lightBlue', 'warmGray', 'trueGray', 'coolGray', 'blueGray']);
     const standard = new Set<string>();
@@ -381,19 +382,21 @@ describe('Helle Seite: Die dunkle Fläche steht nur an dunklen Bändern (A-078, 
     expect(token('accent')).toBe(MARKENBLAU.strong);
     /* --text-wortmarke gleicht dem früheren Wert von --text-title: Größe der Wortmarke unverändert */
     expect(token('text-wortmarke')).toBe('clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem)');
-    expect(TAILWIND).toMatch(/wortmarke:\s*\[\s*'var\(--text-wortmarke\)'/);
-    expect(TAILWIND).toMatch(/'wortmarke-24':\s*'oklch\(var\(--wortmarke-24\) \/ <alpha-value>\)'/);
+    expect(TAILWIND).toMatch(/--text-wortmarke:\s*var\(--text-wortmarke\);/);
+    expect(TAILWIND).toMatch(/--color-wortmarke-24:\s*oklch\(var\(--wortmarke-24\)\);/);
     for (const variante of ['A', 'B'] as const) {
       expect(contrastRatio(HELL_JE[variante].get('wortmarke-24')!, token('foreground')), variante).toBeGreaterThanOrEqual(2.5);
       expect(contrastRatio(HELL_JE[variante].get('wortmarke-24')!, token('surface')), variante).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it('die dunkle Fläche ist ein Baustein der Schicht „components“, nur am Bildschirm', () => {
+  it('die dunkle Fläche ist ein Baustein (vor den erzeugten Klassen, wie „components“ unter Tailwind 3), nur am Bildschirm', () => {
     const start = CSS.indexOf('    .flaeche-dunkel {');
     expect(start).toBeGreaterThan(0);
     const davor = CSS.slice(0, start);
-    expect(davor.slice(davor.lastIndexOf('@layer'))).toMatch(/^@layer components \{\s+@media screen \{\s+$/);
+    expect(davor.slice(davor.lastIndexOf('@layer'))).toMatch(/^@layer utilities \{ \/\* Bausteine \(unter Tailwind 3 die Ebene components\) \*\/\s+@media screen \{\s+$/);
+    /* Klassen wie `bg-surface` an derselben Fläche gehen ihr weiter vor (A-182) */
+    expect(CSS.indexOf('@tailwind utilities')).toBeGreaterThan(start);
     expect(quelle('src/components/layout/section.tsx')).toMatch(/tone === 'ink' && 'flaeche-dunkel'/);
     expect(quelle('src/components/ui/card.tsx')).toMatch(/ink: 'flaeche-dunkel border border-border'/);
     expect(CSS).not.toMatch(/\.buehne/);

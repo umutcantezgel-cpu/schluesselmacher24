@@ -18,7 +18,7 @@ const knopf =
   'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-knopf border border-input bg-surface ' +
   'text-foreground transition-[color,background-color,border-color,transform] duration-quick ease-standard ' +
   'zeiger:hover:bg-surface-muted bewegt:active:scale-[0.92] ' +
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ' +
+  'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ' +
   'disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-foreground-subtle ' +
   'lg:h-12 lg:w-12';
 
@@ -108,7 +108,7 @@ export function MengenWaehler({
         onBlur={() => setEntwurf(null)}
         className={cn(
           'h-11 w-14 rounded-feld border border-input bg-surface text-center text-eingabe font-semibold tabular-nums text-foreground',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+          'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           'lg:h-12',
         )}
       />

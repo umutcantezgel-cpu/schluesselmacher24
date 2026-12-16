@@ -427,7 +427,7 @@ export function BestellFormular({
                   id={nachweisBereichId}
                   tabIndex={-1}
                   aria-labelledby={nachweisId}
-                  className="scroll-mt-28 rounded-karte bg-info-soft p-4 focus:outline-none sm:p-5"
+                  className="scroll-mt-28 rounded-karte bg-info-soft p-4 focus:outline-hidden sm:p-5"
                 >
                   <h3 id={nachweisId} className="text-small font-semibold text-foreground">
                     Berechtigungsnachweis

@@ -50,13 +50,13 @@ SM24_DATA=json npx next build
 
 ## Technischer Aufbau
 
-- **Next.js 16** (App Router, `^16.3.5`), **React 19** (`19.2.4`), **TypeScript** (`^5.9.3`, `strict` in `tsconfig.json`).
-- **Tailwind CSS 3** (`^3.4.19`). Werte liegen als Tokens in `src/app/(site)/globals.css` (nicht in `src/app/globals.css`) und in `tailwind.config.ts`.
+- **Next.js 16** (App Router, `^16.5.2`), **React 19** (`19.3.1`), **TypeScript 7** (`tsc` aus `@typescript/native` 7.0.2, `strict` in `tsconfig.json`; TypeScript 6 unter dem Namen `typescript` nur für ESLint), **Node 26**.
+- **Tailwind CSS 4** (`^4.3.5`, über `@tailwindcss/postcss`). Werte liegen als Tokens in `src/app/(site)/globals.css` (nicht in `src/app/globals.css`); die Tailwind-Namen dazu stehen in `src/app/(site)/tailwind-theme.css` (`@theme`, seit A-182 statt `tailwind.config.ts`).
 - **Payload 3** (`^3.90.2`) mit Postgres-Adapter (`src/payload.config.ts`). Sammlungen unter `src/payload/collections/`, Globals unter `src/payload/globals/`.
 - **Datenschicht** (`src/lib/data/index.ts`): Payload-Adapter oder JSON-Adapter (`json-adapter.ts`) auf `content/`. Fehlt eine Datei, greifen die Standardwerte aus `src/lib/data/defaults/`.
 - **Formulare:** zod (`^4.4.3`) wird in drei Quelldateien importiert. `react-hook-form` steht in `package.json`, wird aber nicht importiert.
 - **Schriften:** IBM Plex Sans, Inter und IBM Plex Mono über `next/font/google` (`src/app/(site)/layout.tsx`, Variablen `--font-display`, `--font-body`, `--font-mono`).
-  - Während die Schriften laden, stehen maßgleiche lokale Ersatzschriften dahinter (`SM24 Ersatz …` in `src/app/(site)/globals.css`, Stapel in `tailwind.config.ts`); so verrutscht beim Schrifttausch nichts.
+  - Während die Schriften laden, stehen maßgleiche lokale Ersatzschriften dahinter (`SM24 Ersatz …` in `src/app/(site)/globals.css`, Stapel in `src/app/(site)/tailwind-theme.css`); so verrutscht beim Schrifttausch nichts.
 - **CSS im Dokument:** `experimental.inlineCss` in `next.config.ts` schreibt das CSS als `<style>` in jede Seite und spart auf langsamen Leitungen eine Anfrage vor dem ersten Zeichnen. Die Option ist noch experimentell: bei jedem Next-Update prüfen, ob sie bleiben soll; abschalten durch Entfernen der Zeile.
 - **Zwischenstände** der Abläufe liegen im Browser (`src/lib/flow/use-flow.ts`, `src/lib/client-state.ts`). Der Warenkorb ist ein Zustand-Store (`src/lib/store/cart.ts`).
 - **Verzeichnisse:** `src/app/(site)/` (Website), `src/app/(payload)/` (Backend), `src/components/<bereich>/`, `src/components/visual/` (Formsystem), `src/lib/` (`pricing.ts`, `scheduling.ts`, `actions/`, `integrations/`).
@@ -65,7 +65,7 @@ SM24_DATA=json npx next build
 
 - **Leitidee** (K-001 in `docs/gestaltung/KERN.md`): „SCHLÜSSELMACHER24 sieht aus wie eine saubere Werkstattzeichnung: helles Papier, stahlblaue Linien, bemaßte Details in Mono-Schrift – und an den entscheidenden Stellen fräst eine Linie sichtbar das Profil, damit man Genauigkeit sieht, bevor man sie liest.“
 - **Regeln:** Prinzipien in K-003 und Typografie in K-006 (`docs/gestaltung/KERN.md`). Das Designsystem beschreibt `src/components/visual/README.md`.
-- **Tokens** (`src/app/(site)/globals.css`, `tailwind.config.ts`):
+- **Tokens** (`src/app/(site)/globals.css`, `src/app/(site)/tailwind-theme.css`):
   - Schrift: `--text-caption` bis `--text-display`, fließend zwischen 390 und 1440 px.
   - Abstände: `--space-section`, `--space-gutter`.
   - Dauern: `--dauer-instant` (120 ms) bis `--dauer-scene` (900 ms). Kurven: `--kurve-standard`, `--kurve-enter`, `--kurve-exit`, `--kurve-draw`.

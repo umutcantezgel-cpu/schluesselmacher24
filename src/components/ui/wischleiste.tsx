@@ -35,7 +35,7 @@ export function Wischleiste({ labelledBy, spalten = 3, children, className }: Wi
       role="region"
       aria-labelledby={labelledBy}
       tabIndex={0}
-      className={cn('rounded-karte focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}
+      className={cn('rounded-karte focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring', className)}
     >
       <ul
         className={cn(

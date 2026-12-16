@@ -60,7 +60,7 @@ export function Seitenzahlen({ aktuell, gesamt, hrefFuer, beiSeite, className }:
               href={hrefFuer(seite - 1)}
               onClick={klick(seite - 1)}
               aria-label="Vorherige Seite"
-              className={cn(KNOPF, 'w-11 px-0 text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
+              className={cn(KNOPF, 'w-11 px-0 text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden')}
             >
               <GlyphPfeilLinks size={20} />
             </Link>
@@ -82,7 +82,7 @@ export function Seitenzahlen({ aktuell, gesamt, hrefFuer, beiSeite, className }:
               <Link
                 href={hrefFuer(eintrag)}
                 onClick={klick(eintrag)}
-                className={cn(KNOPF, 'border-2 border-transparent text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
+                className={cn(KNOPF, 'border-2 border-transparent text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden')}
               >
                 {eintrag}
               </Link>
@@ -95,7 +95,7 @@ export function Seitenzahlen({ aktuell, gesamt, hrefFuer, beiSeite, className }:
               href={hrefFuer(seite + 1)}
               onClick={klick(seite + 1)}
               aria-label="Nächste Seite"
-              className={cn(KNOPF, 'w-11 px-0 text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
+              className={cn(KNOPF, 'w-11 px-0 text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden')}
             >
               <GlyphPfeilRechts size={20} />
             </Link>

@@ -49,7 +49,7 @@ export interface FilterLeisteProps {
   className?: string;
 }
 
-const TEXTLINK = 'inline-flex min-h-touch items-center justify-center text-body font-medium text-accent underline decoration-1 underline-offset-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none';
+const TEXTLINK = 'inline-flex min-h-touch items-center justify-center text-body font-medium text-accent underline decoration-1 underline-offset-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden';
 
 interface FilterFormularProps {
   gruppen: FilterGruppe[];
@@ -75,7 +75,7 @@ function FilterFormular({ gruppen, zuruecksetzenHref, action, kopf, beiWahl, bei
       {kopf}
       {gruppen.map((gruppe) => (
         <details key={gruppe.id} open className="group border-b border-border pb-5 last:border-b-0">
-          <summary className="flex min-h-12 w-full cursor-pointer list-none items-center justify-between gap-3 text-body font-bold leading-6 text-foreground [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+          <summary className="flex min-h-12 w-full cursor-pointer list-none items-center justify-between gap-3 text-body font-bold leading-6 text-foreground [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
             {gruppe.titel}
             <GlyphWinkelUnten size={18} className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard group-open:rotate-180" />
           </summary>

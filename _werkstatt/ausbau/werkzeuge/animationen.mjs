@@ -3,8 +3,8 @@
 // Aufruf: node _werkstatt/ausbau/werkzeuge/animationen.mjs [--routen p,p] [--geraet mobil|desktop] [--json <datei>] [--bedienen]
 // Erfasst ab dem Laden über Ereignisse (animationstart, transitionstart) und über Element.animate (WAAPI):
 //   CSS-Animationen nach Keyframe-Name, Übergänge nach Eigenschaft, WAAPI-Animationen nach Element.
-// Bekannte Keyframes: @keyframes in src/app/(site)/globals.css, die keyframes in tailwind.config.ts und die
-// vier Standard-Keyframes von Tailwind (spin, ping, pulse, bounce).
+// Bekannte Keyframes: @keyframes in src/app/(site)/globals.css und im @theme von src/app/(site)/tailwind-theme.css
+// (Tailwind 4, A-182) und die vier Standard-Keyframes von Tailwind (spin, ping, pulse, bounce).
 // Ein Keyframe-Name, der dort nicht steht, ist ein Befund. Die Zuordnung zu B-01 … B-26 macht der Prüfer.
 // --bedienen: nach Laden und Durchscrollen bedient das Werkzeug, was es findet; nach jeder Bedienung 600 ms Wartezeit.
 //   Schmal (unter 1.024 px, mobil): Knopf aria-controls="hauptmenue-mobil" (Schublade), darin der erste Knopf
@@ -26,12 +26,9 @@ const bedienfehler = (text) => { console.error(`Bedienfehler: ${text}`); process
 const zelle = (v) => String(v ?? '–').replace(/\|/g, '\\|').replace(/\s+/g, ' ');
 
 function bekannteKeyframes() {
-  const css = readFileSync(path.join(REPO, 'src', 'app', '(site)', 'globals.css'), 'utf8');
-  const tw = readFileSync(path.join(REPO, 'tailwind.config.ts'), 'utf8');
+  const css = ['globals.css', 'tailwind-theme.css'].map((d) => readFileSync(path.join(REPO, 'src', 'app', '(site)', d), 'utf8')).join('\n');
   // Tailwind bringt spin, ping, pulse und bounce mit (animate-spin = Kreisel, Register B-19).
   const namen = new Set(['spin', 'ping', 'pulse', 'bounce', ...[...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1])]);
-  const block = tw.match(/keyframes:\s*\{([\s\S]*?)\n\s{6}\},/);
-  if (block) for (const m of block[1].matchAll(/^\s{8}'?([\w-]+)'?:\s*\{/gm)) namen.add(m[1]);
   return namen;
 }
 

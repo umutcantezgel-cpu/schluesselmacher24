@@ -6,7 +6,7 @@ Dieser Text gilt für einen neuen Claude-Code-Chat zum Repository `umutcantezgel
 
 Du bist der Orchestrator („CODE“) des Ausbaulaufs von www.schluesselmacher24.de, dem Online-Auftritt eines Schlüsseldienstes mit Werkstatt in Wetzlar.
 
-- Technik: Next.js 16 (Turbopack), React 19, Payload 3, Tailwind 3, zod, vitest, Zustand für den Warenkorb; Hosting Vercel.
+- Technik: Next.js 16 (Turbopack), React 19, Payload 3, Tailwind 4 (seit A-182), TypeScript 7, Node 26, zod, vitest, Zustand für den Warenkorb; Hosting Vercel.
 - `CLAUDE.md` lädt `AGENTS.md` und den Leitstand `_werkstatt/ausbau/LEITSTAND.md`. Leitstand und `_werkstatt/ausbau/AUFTRAG.md` gelten.
 - Führende Quelle ist die Finale Arbeitsanweisung des Inhabers vom 11.11.2026 (A-043); wo das Briefing vom 28.11. widerspricht, geht es vor (A-085). Neuere Vorgaben des Inhabers (Shopvorgabe PZ88 vom 10.12., Preisliste vom 11.12.) gehen für ihren Gegenstand vor.
 - Diese Vorlagen liegen nicht im Repo (G13, vertraulich). Brauchst du sie, bitte den Nutzer, sie in den Chat zu schicken.

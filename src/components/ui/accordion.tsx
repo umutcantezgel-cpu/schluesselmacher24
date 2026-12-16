@@ -45,7 +45,7 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
                 className={cn(
                   'group relative flex min-h-12 w-full items-center text-left text-foreground',
                   'rounded-feld py-[18px] pr-[52px] lg:py-[22px] lg:pr-14',
-                  'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                  'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden',
                 )}
               >
                 <span className="text-body leading-6 font-bold text-foreground zeiger:group-hover:underline">

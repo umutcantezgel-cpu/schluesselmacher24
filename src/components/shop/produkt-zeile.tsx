@@ -68,7 +68,7 @@ export function ProduktZeile({
         <h3 className="text-body font-semibold leading-snug text-foreground">
           <Link
             href={href}
-            className="text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none zeiger:group-hover:underline"
+            className="text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-hidden zeiger:group-hover:underline"
           >
             {titel}
           </Link>

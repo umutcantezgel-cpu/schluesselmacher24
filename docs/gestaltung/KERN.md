@@ -67,7 +67,7 @@ SCHLÜSSELMACHER24 ist Website und Shop eines Fachbetriebs für Autoschlüssel, 
 - **Prüfweg:** Build-Gate `SM24_DATA=json npx next build`, Server `_werkstatt/werkzeuge/server.sh start` (D-001).
 
 ## K-005 Designsystem mit Erweiterungen
-Werte als CSS-Variablen in `src/app/(site)/globals.css`, als Tailwind-Klassen in `tailwind.config.ts`. **Nie Einzelwerte im Code** (keine `text-[13px]`, `min-h-[44px]`, `#hex`).
+Werte als CSS-Variablen in `src/app/(site)/globals.css`, als Tailwind-Klassen über `@theme` in `src/app/(site)/tailwind-theme.css` (seit A-182, Tailwind 4). **Nie Einzelwerte im Code** (keine `text-[13px]`, `min-h-[44px]`, `#hex`).
 
 - **Farben (Bestand, bleiben):**
   - Flächen: `background`, `surface`, `surface-muted`, `surface-sunken`, `surface-ink`.
@@ -192,7 +192,7 @@ Für jeden Wert ohne passenden Token gilt: ins Feld GEMEINSAME DATEIEN schreiben
   - Scroll-Szenen über CSS `animation-timeline: view()` in `@supports`, mit nativem Scrollen und rückwärts stimmig; ohne Unterstützung zeigen sie den Endzustand.
   - Nichts startet automatisch und läuft länger als 5 s; `sm24-dash` läuft höchstens 3 Durchgänge.
 - **Reduzierte Bewegung:** Bewegungen werden zu Sofortzuständen; die globale Regel in `globals.css` verkürzt jede Animation und jeden Übergang auf 0,01 ms. Die Spalte „Reduziert“ nennt das Höchstmaß, „sofort“ ist immer zulässig. Inhalte sind immer sichtbar. JavaScript-Scrollen nutzt `scrollVerhalten()` aus `src/lib/bewegung.ts`.
-- **Bausteine in `globals.css` und `tailwind.config.ts`:** `sm24-draw`, `sm24-reveal`, `sm24-fade`, `sm24-pop`, `sm24-dash`, `sm24-aufdecken` (Fläche deckt sich von links auf, `clip-path`), `sm24-scrub-*`, `sm24-schritt-vor`/`-zurueck` (B-11), `.sm24-ruhig` (keine Einstiegsbewegung nach dem ersten Wechsel), `animate-spin` mit `--dauer-scene` (B-19). Varianten: `hover:`/`group-hover:` wirken projektweit nur bei feinem Zeiger (`future.hoverOnlyWhenSupported`), `zeiger:` für übrige Zeiger-Effekte, `fokus-innen:` (enthält sichtbaren Tastaturfokus). Hilfsklasse `zahl-ohne-pfeile` für Zahlenfelder mit eigenen Knöpfen.
+- **Bausteine in `globals.css` und `tailwind-theme.css`:** `sm24-draw`, `sm24-reveal`, `sm24-fade`, `sm24-pop`, `sm24-dash`, `sm24-aufdecken` (Fläche deckt sich von links auf, `clip-path`), `sm24-scrub-*`, `sm24-schritt-vor`/`-zurueck` (B-11), `.sm24-ruhig` (keine Einstiegsbewegung nach dem ersten Wechsel), `animate-spin` mit `--dauer-scene` (B-19). Varianten: `hover:`/`group-hover:` wirken projektweit nur bei Geräten mit Hover (Standard von Tailwind 4), `zeiger:` für übrige Zeiger-Effekte, `fokus-innen:` (enthält sichtbaren Tastaturfokus). Hilfsklasse `zahl-ohne-pfeile` für Zahlenfelder mit eigenen Knöpfen.
 - **Ohne JavaScript:** Alle Einstiegsbewegungen spielen sofort ab oder entfallen; nichts bleibt unsichtbar.
 
 | ID | Bewegung | Zweck | Auslöser | Stufen | Reduziert |

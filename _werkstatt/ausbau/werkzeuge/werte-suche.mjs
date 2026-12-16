@@ -5,7 +5,7 @@
 // (git diff --name-only). Gesucht wird je Zeile (Kommentare vorher ausgeblendet):
 //   - Tailwind-Klassen mit eckigen Klammern (auch mit Präfixen wie md: oder hover:)
 //   - Hex-Farben #rgb bis #rrggbbaa
-//   - rgb(, rgba(, hsl(, oklch( außerhalb von src/app/(site)/globals.css und tailwind.config.ts
+//   - rgb(, rgba(, hsl(, oklch( außerhalb von src/app/(site)/globals.css und src/app/(site)/tailwind-theme.css
 //   - style={{ … }} mit Zahl plus px oder rem
 // Ausnahmen (mitgezählt, getrennt ausgewiesen): src/components/visual/generators/ und src/components/visual/icons/,
 // dazu einzelne benannte Funde mit Entscheidung (EINZELNE_AUSNAHMEN, Datei und genauer Fund).
@@ -18,7 +18,7 @@ import { REPO, PROTOKOLLE, argumente, zeitstempel, ordner } from './lib.mjs';
 
 const BASIS_COMMIT = '063b752';
 const AUSNAHMEN = ['src/components/visual/generators/', 'src/components/visual/icons/'];
-const FARB_FUNKTIONEN_ERLAUBT = ['src/app/(site)/globals.css', 'tailwind.config.ts'];
+const FARB_FUNKTIONEN_ERLAUBT = ['src/app/(site)/globals.css', 'src/app/(site)/tailwind-theme.css'];
 /** Einzelne Funde, die kein Gestaltungswert sind; jeder mit Entscheidung in ENTSCHEIDUNGEN.md. */
 const EINZELNE_AUSNAHMEN = [
   { datei: 'src/app/(site)/layout.tsx', fund: '#fafbfd', grund: 'viewport.themeColor verlangt einen Farbwert; entspricht --background seit A-013 (D-015)' },

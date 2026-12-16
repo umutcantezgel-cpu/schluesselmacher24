@@ -103,7 +103,7 @@ export function ProduktKarte({
         <h3 className="mt-1 text-lead font-bold leading-7 text-foreground">
           <Link
             href={href}
-            className="karten-link text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none zeiger:group-hover:underline"
+            className="karten-link text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-hidden zeiger:group-hover:underline"
           >
             {typenZusammen(titel)}
           </Link>

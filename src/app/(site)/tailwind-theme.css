@@ -1,0 +1,241 @@
+/* ==========================================================================
+   SCHLÜSSELMACHER24 — Tailwind-Gestaltungssystem (Tailwind 4, ersetzt tailwind.config.ts, A-182)
+   Die Werte selbst stehen als CSS-Variablen in `globals.css`; hier bekommen sie nur ihre
+   Tailwind-Namen (`bg-surface`, `text-caption`, `rounded-karte` …). Farben lesen die
+   OKLCH-Tripel (`oklch(var(--x))`); Deckkraft-Stufen wie `bg-accent/10` rechnet Tailwind selbst.
+   `inline`: Klassen tragen den Wert direkt, damit `--area*` je `[data-area]` und die neu belegten
+   Tokens der dunklen Fläche am Element wirken. `reference`: Tailwind legt keine eigenen
+   Variablen an; sie trügen dieselben Namen wie die Tokens in `globals.css` (`--text-caption` …).
+   ========================================================================== */
+
+@theme inline reference {
+  --font-sans: var(--font-sans), 'SM24 Ersatz Plex Sans', system-ui, sans-serif;
+  --font-display:
+    var(--font-sans), 'SM24 Ersatz Plex Sans', system-ui, sans-serif;
+  --font-mono:
+    var(--font-mono), 'SM24 Ersatz Plex Mono', ui-monospace, monospace;
+
+  --color-whatsapp: #128c7e;
+  --color-background: oklch(var(--background));
+
+  --color-surface: oklch(var(--surface));
+  --color-surface-muted: oklch(var(--surface-muted));
+  --color-surface-sunken: oklch(var(--surface-sunken));
+  --color-surface-ink: oklch(var(--surface-ink));
+
+  --color-plakette: oklch(var(--plakette));
+
+  --color-foreground: oklch(var(--foreground));
+  --color-foreground-muted: oklch(var(--foreground-muted));
+  --color-foreground-subtle: oklch(var(--foreground-subtle));
+  --color-foreground-inverse: oklch(var(--foreground-inverse));
+
+  --color-border: oklch(var(--border));
+  --color-border-strong: oklch(var(--border-strong));
+
+  --color-input: oklch(var(--input));
+  --color-ring: oklch(var(--ring));
+
+  --color-primary: oklch(var(--primary));
+  --color-primary-hover: oklch(var(--primary-hover));
+  --color-primary-soft: oklch(var(--primary-soft));
+  --color-primary-foreground: oklch(var(--primary-foreground));
+
+  --color-secondary: oklch(var(--secondary));
+  --color-secondary-foreground: oklch(var(--secondary-foreground));
+
+  --color-accent: oklch(var(--accent));
+  --color-accent-soft: oklch(var(--accent-soft));
+  --color-accent-foreground: oklch(var(--accent-foreground));
+
+  --color-success: oklch(var(--success));
+  --color-success-soft: oklch(var(--success-soft));
+
+  --color-warning: oklch(var(--warning));
+  --color-warning-soft: oklch(var(--warning-soft));
+
+  --color-danger: oklch(var(--danger));
+  --color-danger-soft: oklch(var(--danger-soft));
+
+  --color-info: oklch(var(--info));
+  --color-info-soft: oklch(var(--info-soft));
+
+  --color-card: oklch(var(--card));
+  --color-card-foreground: oklch(var(--card-foreground));
+
+  --color-popover: oklch(var(--popover));
+  --color-popover-foreground: oklch(var(--popover-foreground));
+
+  --color-muted: oklch(var(--muted));
+  --color-muted-foreground: oklch(var(--muted-foreground));
+
+  --color-destructive: oklch(var(--destructive));
+  --color-destructive-foreground: oklch(var(--destructive-foreground));
+
+  --color-wortmarke-24: oklch(var(--wortmarke-24));
+
+  --color-area: oklch(var(--area));
+  --color-area-strong: oklch(var(--area-strong));
+  --color-area-soft: oklch(var(--area-soft));
+  --color-area-muted: oklch(var(--area-muted));
+  --color-area-foreground: oklch(var(--area-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-karte: var(--radius-karte);
+  --radius-bild: var(--radius-bild);
+  --radius-knopf: var(--radius-knopf);
+  --radius-feld: var(--radius-feld);
+
+  --aspect-4\/3: 4 / 3;
+  --aspect-3\/2: 3 / 2;
+  --aspect-21\/9: 21 / 9;
+  --aspect-8\/3: 8 / 3;
+  --aspect-16\/10: 16 / 10;
+  --aspect-15\/26: 15 / 26;
+
+  --text-caption: var(--text-caption);
+  --text-caption--line-height: 1.4;
+  --text-small: var(--text-small);
+  --text-small--line-height: 1.5;
+  --text-body: var(--text-body);
+  --text-body--line-height: 1.6;
+  --text-eingabe: var(--text-eingabe);
+  --text-eingabe--line-height: 1.5;
+  --text-lead: var(--text-lead);
+  --text-lead--line-height: 1.6;
+  --text-title-sm: var(--text-title-sm);
+  --text-title-sm--line-height: 1.35;
+  --text-title: var(--text-title);
+  --text-title--line-height: 1.3;
+  --text-title--letter-spacing: -0.01em;
+  --text-headline: var(--text-headline);
+  --text-headline--line-height: 1.15;
+  --text-headline--letter-spacing: -0.02em;
+  --text-seitentitel: var(--text-seitentitel);
+  --text-seitentitel--line-height: 1.17;
+  --text-seitentitel--letter-spacing: -0.02em;
+  --text-display: var(--text-display);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+  --text-wortmarke: var(--text-wortmarke);
+  --text-wortmarke--line-height: 1.3;
+
+  --border-width-strich: var(--strich);
+
+  --tracking-label: 0.12em;
+  --tracking-label-eng: 0.06em;
+
+  --spacing-section: var(--space-section);
+  --spacing-section-unten: var(--space-section-unten);
+  --spacing-section-tight: var(--space-section-tight);
+  --spacing-kopf-kompakt: var(--kopf-kompakt);
+  --spacing-gutter: var(--space-gutter);
+  --spacing-rand: var(--rand-seite);
+  --spacing-kachel: 1.125rem;
+  --spacing-header: var(--header-height);
+
+  --min-height-touch-sm: 2.5rem;
+  --min-height-touch: 2.75rem;
+  --min-height-touch-lg: 3.25rem;
+
+  --min-width-touch: 2.75rem;
+  --min-width-zeichnung: 35rem;
+
+  --grid-template-columns-kacheln: repeat(
+    auto-fit,
+    minmax(min(100%, 15rem), 1fr)
+  );
+
+  --grid-template-rows-kopf: min-content 1fr;
+
+  --width-tipp: min(20rem, calc(100vw - 3rem));
+
+  --container-shell: var(--shell-max);
+  --container-shell-shop: var(--shell-max-shop);
+  --container-measure: 68ch;
+
+  --shadow-karte: var(--schatten-karte);
+  --shadow-raised:
+    0 1px 2px oklch(var(--shadow-color) / 0.06),
+    0 10px 24px -12px oklch(var(--shadow-color) / 0.22);
+  --shadow-overlay:
+    0 2px 6px oklch(var(--shadow-color) / 0.08),
+    0 20px 44px -14px oklch(var(--shadow-color) / 0.3);
+  --shadow-leuchten: var(--leuchten);
+  --shadow-leuchten-druck: var(--leuchten-druck);
+
+  --z-index-raised: 10;
+  --z-index-sticky: 30;
+  --z-index-header: 40;
+  --z-index-overlay: 50;
+  --z-index-drawer: 60;
+  --z-index-skip: 70;
+
+  --transition-duration-instant: var(--dauer-instant);
+  --transition-duration-quick: var(--dauer-quick);
+  --transition-duration-base: var(--dauer-base);
+  --transition-duration-slow: var(--dauer-slow);
+  --transition-duration-enter: var(--dauer-enter);
+  --transition-duration-scene: var(--dauer-scene);
+
+  --scale-druck: 0.98;
+  --scale-kachel: 0.97;
+
+  --animate-menue-ein: menue-ein var(--dauer-base) var(--kurve-enter) both;
+  --animate-schublade-ein: schublade-ein var(--dauer-base) var(--kurve-enter)
+    both;
+  --animate-schleier-ein: schleier-ein var(--dauer-quick) var(--kurve-standard)
+    both;
+  --animate-spin: spin var(--dauer-scene) linear infinite;
+
+  --ease-standard: var(--kurve-standard);
+  --ease-enter: var(--kurve-enter);
+  --ease-exit: var(--kurve-exit);
+  --ease-draw: var(--kurve-draw);
+
+  @keyframes menue-ein {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes schublade-ein {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes schleier-ein {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Bewegungsschalter (A-007, E3-OPUS-03): `bewegt:` und `ruhig:` folgen html[data-bewegung]
+   (Startskript und Schalter) statt nur der Systemeinstellung; ohne JavaScript fehlt das
+   Attribut, dann gilt die ruhige Fassung. Tailwinds Varianten `motion-safe` und `motion-reduce` lassen
+   sich nicht umlenken und sind im Projekt gesperrt (bewegung-schalter.test.tsx). */
+@custom-variant bewegt (:where(:root[data-bewegung='an']) &);
+@custom-variant ruhig (:where(:root:not([data-bewegung='an'])) &);
+/* Zeiger-Details nur bei feinen Zeigegeräten (KERN K-007, B-06): `zeiger:group-hover:…`.
+   `hover:` und `group-hover:` wirken in Tailwind 4 von sich aus nur bei Zeigern mit Hover. */
+@custom-variant zeiger (@media (hover: hover) and (pointer: fine));
+/* Sichtbarer Tastaturfokus für Karten mit verstecktem Eingabefeld (KERN K-009) */
+@custom-variant fokus-innen (&:has(:focus-visible));
+/* Warenkorb-Seite: Geschwister der Leerkarte, solange der Korb leer ist (Gruppe `group/warenkorb`) */
+@custom-variant korb-leer (.group\/warenkorb:has(.sm24-leerzustand) &);
+
+/* Bereichsfarben `--area*` für `:root` und je `[data-area]` aus src/lib/visual/area-theme.ts */
+@plugin '../../lib/visual/bereichsfarben-plugin.ts';

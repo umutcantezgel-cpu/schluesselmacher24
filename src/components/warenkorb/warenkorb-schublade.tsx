@@ -215,7 +215,7 @@ export function WarenkorbSchublade() {
         // Ein Klick auf eine freie Stelle setzt den Fokus aufs Panel statt auf die Seite dahinter.
         tabIndex={-1}
         className={cn(
-          'fixed inset-y-0 right-0 z-drawer flex w-[min(440px,100vw)] flex-col bg-surface outline-none',
+          'fixed inset-y-0 right-0 z-drawer flex w-[min(440px,100vw)] flex-col bg-surface outline-hidden',
           'transition-transform ruhig:transition-none',
           offen ? 'translate-x-0 shadow-overlay duration-slow ease-enter' : 'translate-x-full duration-base ease-standard',
         )}

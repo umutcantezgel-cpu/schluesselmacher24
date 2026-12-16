@@ -1,7 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import config from '../../tailwind.config';
 
 /**
  * Tailwind erzeugt für `text-<name>` sowohl Schriftgröße als auch Farbe, wenn
@@ -10,9 +9,11 @@ import config from '../../tailwind.config';
  * getrennt.
  */
 describe('Design-Tokens', () => {
-  const erweiterung = config.theme?.extend ?? {};
-  const groessen = Object.keys((erweiterung.fontSize ?? {}) as Record<string, unknown>);
-  const farben = Object.keys((erweiterung.colors ?? {}) as Record<string, unknown>);
+  /* Tailwind 4: Namen aus dem `@theme` (`--text-<name>` ohne `--line-height` usw., `--color-<name>`), A-182 */
+  const theme = readFileSync(path.resolve(__dirname, '../app/(site)/tailwind-theme.css'), 'utf8');
+  const namen = (raum: string) => [...theme.matchAll(new RegExp(`^\\s*--${raum}-([a-z0-9-]+?):`, 'gm'))].map((m) => m[1]).filter((n) => !n.includes('--'));
+  const groessen = namen('text');
+  const farben = namen('color');
 
   it('hat Schriftgrößen und Farben', () => {
     expect(groessen.length).toBeGreaterThan(5);

@@ -75,7 +75,7 @@ export function Dialog({ offen, beiSchliessen, titel, children, aktionen, classN
           type="button"
           aria-label="Schließen"
           onClick={beiSchliessen}
-          className="-mt-2 -mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-knopf text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="-mt-2 -mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-knopf text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
         >
           <GlyphKreuz size={20} />
         </button>

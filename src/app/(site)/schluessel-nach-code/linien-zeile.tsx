@@ -191,7 +191,7 @@ export function LinienKaufInhalt({ line, zusatz }: { line: CodeLine; zusatz?: Re
 
 /** Klassen der Galeriekachel (M3-T02): die ganze Kachel ist der Link, Rand wie die Herstellerkacheln. */
 export const LINIEN_KACHEL_KLASSE =
-  'group flex h-full flex-col gap-3 rounded-karte border border-border bg-surface p-3 transition-colors duration-quick ease-standard zeiger:hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-4';
+  'group flex h-full flex-col gap-3 rounded-karte border border-border bg-surface p-3 transition-colors duration-quick ease-standard zeiger:hover:border-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:p-4';
 
 /**
  * Inhalt einer Galeriekachel (M3-T02): Produktfoto oder ruhige Fläche mit dem Fach-Glyphen, Hersteller und

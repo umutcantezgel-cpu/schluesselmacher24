@@ -35,7 +35,7 @@ export function Bereichskachel({ titel, text, href, glyph: Glyphe, ueberschrift 
       </span>
       <div className="min-w-0 flex-1">
         <Titel className="text-body leading-6 font-bold text-foreground">
-          <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none">
+          <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-hidden">
             {titel}
           </Link>
         </Titel>

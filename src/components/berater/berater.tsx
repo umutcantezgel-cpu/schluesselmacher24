@@ -491,7 +491,7 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
         aria-labelledby="ki-titel"
       >
         <div className={eingebettet ? 'rounded-karte border border-border bg-surface p-4' : 'rounded-karte border border-border bg-surface p-4 sm:p-6 lg:sticky lg:top-28'}>
-          <h2 id="ki-titel" ref={kiFeld} tabIndex={-1} className="text-title-sm font-semibold text-foreground focus:outline-none">
+          <h2 id="ki-titel" ref={kiFeld} tabIndex={-1} className="text-title-sm font-semibold text-foreground focus:outline-hidden">
             KI auf Ihrem Gerät
           </h2>
           <p className="mt-2 text-small leading-relaxed text-foreground-muted">

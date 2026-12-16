@@ -11,7 +11,8 @@ import { describe, expect, it } from 'vitest';
 
 const WURZEL = path.resolve(__dirname, '../../..');
 const CSS = readFileSync(path.join(WURZEL, 'src/app/(site)/globals.css'), 'utf8');
-const TAILWIND = readFileSync(path.join(WURZEL, 'tailwind.config.ts'), 'utf8');
+/** Tailwind-Namen der Tokens (Tailwind 4, `@theme` statt tailwind.config.ts, A-182). */
+const TAILWIND = readFileSync(path.join(WURZEL, 'src/app/(site)/tailwind-theme.css'), 'utf8');
 
 const UNTERGRENZE_PX = 14;
 const REM_PX = 16;
@@ -50,8 +51,8 @@ describe('Schriftstufen der Website (FA-26-01)', () => {
   });
 
   it('text-caption und text-small kommen aus den Stufen (eine Stelle)', () => {
-    expect(TAILWIND).toMatch(/caption:\s*\[\s*'var\(--text-caption\)'/);
-    expect(TAILWIND).toMatch(/small:\s*\[\s*'var\(--text-small\)'/);
+    expect(TAILWIND).toMatch(/--text-caption:\s*var\(--text-caption\);/);
+    expect(TAILWIND).toMatch(/--text-small:\s*var\(--text-small\);/);
   });
 
   it('der Kicker nutzt die Beschriftungsstufe text-caption (Dokument 06, Abschnitt 14)', () => {

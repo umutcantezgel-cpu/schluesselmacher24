@@ -14,8 +14,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Schließanlagen, elektronische Zutrittslösungen und Sicherheitstechnik (schluesselmacher24.de). Stand, Auftrag
 und offene Punkte: **`docs/FORTSCHRITT.md`** (zuerst lesen). Gestaltung: **`DESIGN.md`**.
 
-**Stack:** Next.js 16 (App Router), React 19, Payload 3 mit JSON-Rückfall (`content/*.json`), Tailwind 3.4,
-framer-motion, Vitest, Node 22. Schriften IBM Plex Sans/Mono lokal.
+**Stack:** Next.js 16 (App Router), React 19, Payload 3 mit JSON-Rückfall (`content/*.json`), Tailwind 4.3
+(`@theme` in `src/app/(site)/tailwind-theme.css`), TypeScript 7, framer-motion, Vitest 5, Node 26. Schriften IBM
+Plex Sans/Mono lokal.
 
 ## Befehle (immer über die Datenweiche)
 

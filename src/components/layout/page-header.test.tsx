@@ -46,7 +46,7 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     expect(html).not.toContain('<svg');
     expect(html).toContain('<p class="mb-3 text-caption font-semibold text-accent">Bereich</p>');
     expect(html).not.toMatch(/font-mono|uppercase|tracking-\[/);
-    expect(html).toContain('<h1 class="text-balance font-bold text-foreground focus:outline-none md:hyphens-none text-seitentitel">Autoschlüssel</h1>');
+    expect(html).toContain('<h1 class="text-balance font-bold text-foreground focus:outline-hidden md:hyphens-none text-seitentitel">Autoschlüssel</h1>');
     // Ohne Brotkrumen hält der Kopf oben selbst Abstand (A-177).
     expect(html).toMatch(/^<header class="bg-surface"><div class="shell pt-8 lg:pt-12 pb-6 lg:pb-14"><div class="max-w-\[797px\]">/);
     expect(html).not.toContain('lg:grid-cols-');

@@ -2,7 +2,7 @@ import { type ClassValue, clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
 /**
- * tailwind-merge kennt die eigenen Skalen aus `tailwind.config.ts` nicht von
+ * tailwind-merge kennt die eigenen Skalen aus `src/app/(site)/tailwind-theme.css` nicht von
  * selbst: Eine unbekannte `text-<wort>`-Klasse hielte es für eine Textfarbe und
  * würde sie neben `text-foreground-muted` stillschweigend verwerfen. Deshalb
  * sind hier alle eigenen Werte eingetragen (KERN K-005, K-007). Nur `extend`,

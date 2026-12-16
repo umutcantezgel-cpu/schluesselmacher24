@@ -66,7 +66,7 @@ export default async function InformationsportalPage() {
           {PORTAL_BEREICHE.map((bereich) => {
             const zahl = anzahl[bereich.id];
             const linkKlasse =
-              'after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring group-hover:text-accent';
+              'after:absolute after:inset-0 focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring group-hover:text-accent';
             return (
               <li key={bereich.id} className="group relative flex flex-col gap-3 bg-background p-5 transition-colors duration-quick hover:bg-surface sm:p-6">
                 <FachIcon name={bereich.icon} size={28} className="text-accent" aria-hidden="true" />

@@ -3,7 +3,7 @@ import type { AreaKey } from '@/lib/types';
 /**
  * Bereichsfarben — einzige Quelle für die Akzentfarbe je Leistungsbereich.
  *
- * Tailwind liest diese Werte in `tailwind.config.ts` und legt daraus die
+ * Das Tailwind-Plugin `bereichsfarben-plugin.ts` liest diese Werte und legt daraus die
  * Variablen `--area*` für `[data-area="…"]` an. Seiten, Icons und Grafiken
  * verwenden nur `text-area-strong`, `bg-area-soft`, `fill-area` usw. — nie
  * einen festen Farbwert.

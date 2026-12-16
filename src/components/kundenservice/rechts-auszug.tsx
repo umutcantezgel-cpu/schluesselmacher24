@@ -23,7 +23,7 @@ interface AuszugsRahmenProps {
 function AuszugsRahmen({ titel, aus, quelle, children }: AuszugsRahmenProps) {
   return (
     <details className="group mt-6 border-y border-border">
-      <summary className="flex min-h-12 cursor-pointer items-center gap-3 py-3 font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+      <summary className="flex min-h-12 cursor-pointer items-center gap-3 py-3 font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
         <span aria-hidden="true" className="inline-block w-4 text-center text-accent transition-transform group-open:rotate-90">
           ›
         </span>

@@ -77,7 +77,7 @@ export function Kaufbox({
       id={id}
       tabIndex={-1}
       className={cn(
-        'scroll-mt-28 flex flex-col gap-4 rounded-karte border border-border p-6 focus:outline-none',
+        'scroll-mt-28 flex flex-col gap-4 rounded-karte border border-border p-6 focus:outline-hidden',
         className,
       )}
     >

@@ -86,7 +86,7 @@ export function WegBestaetigung({
       </div>
 
       {/* Beim Fokus sagen Hilfsmittel mit der Überschrift auch die Vorgangsnummer an */}
-      <h2 ref={ueberschrift} tabIndex={-1} aria-describedby={nummerId} className="mt-5 text-headline font-bold text-foreground focus:outline-none">
+      <h2 ref={ueberschrift} tabIndex={-1} aria-describedby={nummerId} className="mt-5 text-headline font-bold text-foreground focus:outline-hidden">
         {titel}
       </h2>
       <div className="mt-3 max-w-measure text-body leading-relaxed text-foreground-muted">{text}</div>

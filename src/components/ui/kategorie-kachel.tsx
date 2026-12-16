@@ -69,7 +69,7 @@ export function KategorieKachel({
           Bekannte Komposita tragen einen weichen Trennstrich an der Wortfuge („Mehrfach-verriegelungen“ statt
           „Mehrfachverrie-gelungen“, A-177); alle anderen trennt der Browser mit mindestens 7 Zeichen nach der Trennung. */}
       <Titel className="mt-3 text-body leading-6 font-bold text-foreground hyphens-auto [hyphenate-limit-chars:12_5_7]">
-        <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none zeiger:group-hover:underline">
+        <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-hidden zeiger:group-hover:underline">
           {mitWortfugen(titel)}
         </Link>
       </Titel>

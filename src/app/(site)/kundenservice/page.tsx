@@ -93,7 +93,7 @@ export default async function KundenservicePage() {
                 {/* Der Link deckt die ganze Kachel ab; sein Name ist der Titel. */}
                 <Link
                   href={`/kundenservice/${seite.slug}`}
-                  className="after:absolute after:inset-0 after:rounded-none focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring group-hover:text-accent"
+                  className="after:absolute after:inset-0 after:rounded-none focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring group-hover:text-accent"
                 >
                   {seite.titel}
                 </Link>
@@ -113,7 +113,7 @@ export default async function KundenservicePage() {
         <ul className="mt-12 border-t border-border">
           {schnell.map((weg) => (
             <li key={weg.href} className="group relative border-b border-border">
-              <Link href={weg.href} className="absolute inset-0 rounded-feld focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+              <Link href={weg.href} className="absolute inset-0 rounded-feld focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
                 <span className="sr-only">{weg.titel}</span>
               </Link>
               <div className="pointer-events-none flex items-center gap-5 py-6 sm:gap-8">

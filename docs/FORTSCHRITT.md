@@ -70,6 +70,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-16 · A-182, modernster Stack ohne sichtbare Änderung: Tailwind 4.3, TypeScript 7, Vitest 5, ESLint 10,
+  framer-motion 15, Node 26. Die Tokens stehen jetzt in `src/app/(site)/tailwind-theme.css` (`@theme`), Kaskade,
+  Grundwerte und `space-y`/`divide` wirken wie unter Tailwind 3; der Stilvergleich von 36 Seiten gegen die Produktion
+  zeigt nur gleichwertige Schreibweisen und Umgebungsunterschiede. tsc, ESLint, 8584 Tests, 251 Datenbanktests und
+  der Bau mit 393 Seiten sind grün (ENTSCHEIDUNGEN A-182).
 - 2026-12-15 · A-181, Stack aktuell: Next 16.5.2 und Payload 3.96.0 (Patch und Minor), live seit Livegang 76 (244 Seiten 200, Text unverändert). tsc, ESLint, 8564 Tests
   und der Bau mit 393 Seiten sind grün. Auf Wunsch des Inhabers ranken Herborn und Ehringshausen nach dem Muster
   der Limburger Seite (eigene Repos, live). Weilburg wird unter MS Schlüsseldienst veröffentlicht; Ortsseiten gibt

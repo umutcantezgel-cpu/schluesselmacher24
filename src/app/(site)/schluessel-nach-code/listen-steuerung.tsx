@@ -54,7 +54,7 @@ export function ListenSteuerung({
               aria-pressed={aktiv}
               onClick={() => onAnsicht(wert)}
               className={cn(
-                'inline-flex min-h-touch items-center gap-2 rounded-feld px-3 text-small font-semibold transition-colors duration-quick ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'inline-flex min-h-touch items-center gap-2 rounded-feld px-3 text-small font-semibold transition-colors duration-quick ease-standard focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
                 aktiv ? 'bg-accent-soft text-accent' : 'text-foreground-muted hover:text-foreground',
               )}
             >

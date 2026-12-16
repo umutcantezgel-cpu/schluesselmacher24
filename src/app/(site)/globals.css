@@ -1,6 +1,63 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Kaskade wie unter Tailwind 3 (A-182): Tailwind 4 legt Grundstil, Bausteine und Klassen in getrennte
+   CSS-Ebenen; eine Regel im Grundstil verlöre dann immer gegen eine Klasse, auch mit höherer Spezifität
+   (etwa `body:has(.sm24-ablauf) .pb-safe-nav`). Deshalb liegt alles in einer Ebene `utilities`, in der
+   Reihenfolge von Tailwind 3: Preflight, Grundstil, Bausteine, erzeugte Klassen, eigene Klassen, übrige
+   Regeln. Es entscheiden Spezifität und Reihenfolge wie bisher. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(utilities);
+@import './tailwind-theme.css';
+
+/* Klassen nur aus dem Quelltext unter src/ (wie bisher `content` der Tailwind-Konfiguration) */
+@source '../../**/*.{ts,tsx}';
+
+/* Grundwerte wie unter Tailwind 3 (A-182), die Tailwind 4 geändert hat: Rahmen von ::before, ::after
+   und Dateiknopf in gray-200 statt `currentcolor` (`* { border-border }` unten gilt nur für Elemente),
+   Platzhalter in gray-400 statt halber Schriftfarbe, Zeigerhand auf Knöpfen, die Suchfeld-Darstellung und
+   Grundwerte des Browsers, die Tailwind 3 stehen ließ: Abstand in Tabellenzellen und Auswahloptionen
+   (Tailwind 4 setzt ihn mit `* { padding: 0 }` zurück), Hintergrund und Rundung von Eingabefeldern. */
+@layer utilities { /* Grundwerte von Preflight 3 */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: rgb(229 231 235);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(156 163 175);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* 1px ist die Vorgabe der Tabelle (`cellpadding`), kein Wert des Browser-Stilblatts; `revert` träfe ihn nicht */
+  td,
+  th {
+    padding: 1px;
+  }
+
+  option {
+    padding: revert;
+  }
+
+  input:where(:not([type='button'], [type='reset'], [type='submit'])),
+  select,
+  optgroup,
+  textarea {
+    background-color: revert;
+    border-radius: revert;
+  }
+
+  [type='search'] {
+    -webkit-appearance: textfield;
+    outline-offset: -2px;
+  }
+}
 
 /*
  * Ersatz für die Webschriften, solange sie laden (E7-L-43). next/font legt je Schrift einen
@@ -85,7 +142,7 @@ header a[aria-label$='Startseite'] > span {
    Regel prüft `src/lib/visual/area-theme.test.ts` (auch für die dunkle Fläche).
    ========================================================================== */
 
-@layer base {
+@layer utilities { /* Grundstil (unter Tailwind 3 die Ebene base) */
   :root {
     /* Flächen */
     --background: 1 0 0;
@@ -243,7 +300,7 @@ header a[aria-label$='Startseite'] > span {
    `.flaeche-dunkel [data-area]` schlagen sie über die Spezifität. Nur am Bildschirm: Gedruckt gilt
    der helle Satz (`@media screen`). Kontraste prüft `src/lib/visual/area-theme.test.ts`.
    ========================================================================== */
-@layer components {
+@layer utilities { /* Bausteine (unter Tailwind 3 die Ebene components) */
   @media screen {
     .flaeche-dunkel {
       /* Flächen */
@@ -326,7 +383,7 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
-@layer base {
+@layer utilities { /* Grundstil (unter Tailwind 3 die Ebene base) */
   * {
     @apply border-border;
   }
@@ -405,7 +462,10 @@ header a[aria-label$='Startseite'] > span {
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight text-foreground;
+    @apply font-display text-foreground;
+    /* Grundabstand wie `tracking-tight`, aber ohne `--tw-tracking`: so behält eine Schriftstufe mit eigenem
+       Zeichenabstand (`text-seitentitel` …) Vorrang wie unter Tailwind 3 (A-182). */
+    letter-spacing: var(--tracking-tight);
     text-wrap: balance;
     /* Ein Wort, das allein nicht in die Zeile passt, bricht um, statt die Seite zu verbreitern. */
     overflow-wrap: break-word;
@@ -429,7 +489,7 @@ header a[aria-label$='Startseite'] > span {
 
   /* Sichtbarer Fokus — Pflicht für Tastaturbedienung */
   :focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    @apply outline-hidden ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 
   /* Überschrift eines Ablaufschritts als Fokusziel nach dem Schrittwechsel (FA-QA-04E): Ring nur bei
@@ -454,7 +514,7 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
-@layer components {
+@layer utilities { /* Bausteine (unter Tailwind 3 die Ebene components) */
   /* Seitenbreite — 1280 px mit gleichem Rand auf allen Breiten (A-092-05, Rand 28 px seit A-171) */
   .shell {
     @apply w-full mx-auto px-rand;
@@ -506,7 +566,13 @@ header a[aria-label$='Startseite'] > span {
 
   .prose-sm24 ul,
   .prose-sm24 ol {
-    @apply mt-4 space-y-2 pl-5;
+    @apply mt-4 pl-5;
+  }
+
+  /* Listenabstand wie `space-y-2` unter Tailwind 3 (A-182, siehe die Regeln nach den erzeugten Klassen) */
+  .prose-sm24 :is(ul, ol) > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
   }
 
   .prose-sm24 ul {
@@ -553,7 +619,7 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
-@layer base {
+@layer utilities { /* Grundstil (unter Tailwind 3 die Ebene base) */
   /*
    * Formsystem (KERN K-008): Fach-Icons und Glyphen zeichnen in jeder Größe mit
    * derselben Strichstärke am Bildschirm. `vector-effect` vererbt sich nicht,
@@ -565,6 +631,126 @@ header a[aria-label$='Startseite'] > span {
 
   [data-sm24-icon] :is(path, circle, ellipse, line, polyline, polygon, rect) {
     vector-effect: non-scaling-stroke;
+  }
+}
+
+/* Von Tailwind erzeugte Klassen: nach Grundstil und Bausteinen, vor den eigenen Klassen (wie Tailwind 3) */
+@layer utilities {
+  @tailwind utilities source(none);
+}
+
+/* `space-y-*` und `divide-*` wie unter Tailwind 3 (A-182). Tailwind 4 setzt Abstand und Trennlinie unten an jedes
+   Kind außer dem letzten (Spezifität 0), Tailwind 3 oben an jedes sichtbare Kind nach dem ersten (Spezifität
+   0,3,0). Mit Kindern, die per Klasse ausgeblendet sind (`hidden lg:block`), oder mit eigenem Abstand ergäbe das
+   andere Abstände. Die `:where`-Regeln heben die Fassung von Tailwind 4 auf (eigene Klassen der Kinder gehen
+   weiter vor), die übrigen stellen die von Tailwind 3 her. Jeder Wert im Quelltext braucht hier seine Regel
+   (`tailwind3-abstaende.test.ts`). */
+@layer utilities {
+  :where([class*='space-y-'] > *) {
+    margin-block: 0;
+  }
+
+  :where(.divide-y > *) {
+    border-block-width: 0;
+  }
+
+  :where(.divide-x > *) {
+    border-inline-width: 0;
+  }
+
+  :where(.divide-border-strong > *) {
+    border-color: oklch(var(--border));
+  }
+
+  .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.125rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-1 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.375rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.625rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.25rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-7 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.75rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 2rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-10 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 2.5rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-12 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 3rem;
+    margin-bottom: 0;
+  }
+
+  .space-y-14 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 3.5rem;
+    margin-bottom: 0;
+  }
+
+  @media (width >= 48rem) {
+    .md\:space-y-1 > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 0.25rem;
+      margin-bottom: 0;
+    }
+  }
+
+  .divide-y > :not([hidden]) ~ :not([hidden]) {
+    border-top-width: 1px;
+    border-bottom-width: 0;
+  }
+
+  .divide-x > :not([hidden]) ~ :not([hidden]) {
+    border-right-width: 0;
+    border-left-width: 1px;
+  }
+
+  .divide-border-strong > :not([hidden]) ~ :not([hidden]) {
+    border-color: oklch(var(--border-strong));
   }
 }
 
@@ -621,6 +807,10 @@ header a[aria-label$='Startseite'] > span {
     margin: 0;
   }
 }
+
+/* Übrige Regeln: in derselben Ebene nach den Klassen, wie unter Tailwind 3 ohne Ebene nach ihnen.
+   Ohne Einrückung, damit die Geschichte der Datei lesbar bleibt; die Klammer schließt am Dateiende. */
+@layer utilities {
 
 /* ==========================================================================
    Bewegungssystem (KERN K-007) — nur CSS, kein SMIL.
@@ -1953,4 +2143,5 @@ html[data-bewegung='an'] .sm24-whatsapp {
   h3 {
     break-after: avoid;
   }
+}
 }

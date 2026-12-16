@@ -132,7 +132,7 @@ export function PageHeader({
       <h1
         id={ankunft ? 'seiten-titel' : undefined}
         tabIndex={ankunft ? -1 : undefined}
-        className={cn('text-balance font-bold text-foreground focus:outline-none md:hyphens-none', titelGroesse)}
+        className={cn('text-balance font-bold text-foreground focus:outline-hidden md:hyphens-none', titelGroesse)}
       >
         {/* Wörter ab 16 Zeichen passen am Telefon nicht in eine Titelzeile; sie trennen an der Wortfuge
             („Mehrfach-verriegelungen“ statt „Mehrfachver-riegelungen“, A-177). Kürzere bleiben unverändert. Ab md

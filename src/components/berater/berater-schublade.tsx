@@ -143,7 +143,7 @@ export function BeraterSchublade({ ueberWhatsApp }: { ueberWhatsApp: boolean }) 
         tabIndex={-1}
         data-nicht-drucken
         className={cn(
-          'fixed inset-y-0 right-0 z-drawer flex w-[min(440px,100vw)] flex-col bg-surface outline-none ruhig:transition-none',
+          'fixed inset-y-0 right-0 z-drawer flex w-[min(440px,100vw)] flex-col bg-surface outline-hidden ruhig:transition-none',
           'lg:inset-auto lg:bottom-6 lg:right-6 lg:h-[min(44rem,calc(100dvh-9rem))] lg:w-[26rem] lg:overflow-hidden lg:rounded-karte lg:border lg:border-border',
           // Sichtbar sofort beim Öffnen (sonst nimmt „Schließen“ den Fokus nicht an), unsichtbar erst nach dem Ausfahren.
           offen

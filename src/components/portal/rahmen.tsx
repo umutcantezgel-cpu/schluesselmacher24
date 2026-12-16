@@ -78,7 +78,7 @@ export function PortalListe({ aktiv, className }: { aktiv?: string; className?: 
               ) : (
                 <Link
                   href={bereich.href}
-                  className="flex min-h-12 items-center gap-3 py-3 text-foreground-muted underline-offset-[3px] hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  className="flex min-h-12 items-center gap-3 py-3 text-foreground-muted underline-offset-[3px] hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
                 >
                   <FachIcon name={bereich.icon} size={20} className="shrink-0" aria-hidden="true" />
                   {bereich.titel}
