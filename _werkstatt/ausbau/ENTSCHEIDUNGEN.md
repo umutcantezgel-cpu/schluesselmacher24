@@ -3329,3 +3329,23 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   auch für Berlin). Offen beim Inhaber: Vercel-Projekt steht auf Node 24.x, das Repo auf 26.x (baut mit beiden); 119
   Ortsseiten mit Vorlagenanteil im Median 0,56 (Schmiede 0,26, Limburg 0,32).
 
+## A-184: Social-Media-Paket Schlüssel Schmiede Wetzlar, 270 Posts für Q1 2027 mit Gemini-Prompts und Chrome-Startprompt (2026-12-17 15:13 MEZ, Orchestrator)
+
+- Anlass: Der Inhaber will mit mehreren Gemini-Pro-Konten hochwertige Posts für Instagram, Facebook, LinkedIn und Google
+  erzeugen lassen; geplant sind drei Posts am Tag, zunächst vom 01.01. bis 31.03.2027.
+- Umsetzung: Kalender mit 270 Plätzen, Texte nur aus belegtem Bestand (sm24 content/, Schmiede-Seiten), Belege je Post,
+  Gemini-Prompts als JSON (300 bis 750 Zeilen, nur ASCII, ohne Kennung), Lose L01 bis L09, Chrome-Hauptprompt
+  START-CHROME.md, Annahme- und Kompositionswerkzeug. Bilder kommen später in den Branch claude/social-posts.
+- Prüfungen: drei Prüfrunden mit Korrektoren und Gegenlesern, dazu 54 Stichproben bei zwei Jurys. Die Jury-Noten lagen
+  vorher bei 4 bis 7 und nach der Nachbesserung bei 7 bis 9. Jedes systematische Jury-Muster ist eine Regel des Prüfwerkzeugs.
+  Runde 3 wurde auf Wunsch des Nutzers vorzeitig beendet. Stand: 253 von 270 Posts ohne Befund; 17 stehen in den Losen als
+  „offen“ und werden übersprungen.
+- Entscheidungen: Die ruhige Zone ist überall eine Bildhälfte, weil der Textblock im Baukasten etwa die halbe Fläche belegt.
+  Festpreis-Satz nur für Türöffnung, Autoöffnung, Sicherheitstechnik und Einbruchschutz. Nachweis je Thema aus den FAKTEN
+  (Öffnung allgemein nach AGB 2.4 der Schmiede). Der Nachweis richtet sich nach dem Thema und nicht mehr nach Wörtern im
+  Quelltext; Wortgrenzen bei „gestern“ und „nachts“. Das kleine Gemini-Zeichen bleibt als bewusste Ausnahme im Bild, die
+  Posts tragen den KI-Hinweis.
+  Kein Posten ohne ausdrückliches OK.
+- Beim Inhaber: Erreichbarkeit, Hausnummer, Google-Profil, Gründungsjahr, Logo, LinkedIn-Takt, Tresor-Nachweis,
+  Nachweis für Zutrittsmedien, Roller und E-Scooter, Rechtsaussagen (MBO, ASR, Denkmalschutz) vor Veröffentlichung
+  prüfen (Spalte vorab_pruefen).

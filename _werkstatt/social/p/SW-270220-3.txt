@@ -17,12 +17,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "a brass cylinder core with a single cut key inserted into its keyway, lying on an old oak workbench",
     "details": [
-      "The cylinder core is round with a flat front plate and a single keyway slot in the centre",
+      "The cylinder core is round with a flat front plate, a profile shaped opening and a narrow profiled keyway in the centre",
       "The key sits fully in the keyway with its bow pointing up and out of the frame",
-      "The cuts of the key point towards the viewer and follow the pin profile of the core",
+      "The cuts on the key's blade point towards the viewer and follow the pin profile of the core",
       "The cam at the back of the core is not visible",
-      "Tiny brass filings lie in a pale heap on the wooden bench next to the core",
-      "A fine metal file rests diagonally at the lower left edge of the frame",
+      "Tiny brass filings lie in a pale heap on the wooden bench beside the core, in the upper half of the frame",
+      "A fine metal file rests diagonally at the upper right edge of the frame",
       "The wood grain of the bench runs horizontally across the whole image"
     ],
     "exact_counts": [
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
     "distance": "very close, the subject fills about half of the frame",
     "height": "at subject height or slightly above",
-    "angle": "straight on from slightly above, the brass core fills most of the frame width",
+    "angle": "straight on from slightly above, the brass core sits in the upper half of the frame and fills most of its width; the lower part of the frame stays calm",
     "focus_point": "the key sitting in the keyway",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -168,22 +168,24 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Profile cylinders in brushed nickel or satin brass; the front face shows fine concentric machining marks.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
+    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
+    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
+    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
+    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
     "A profile cylinder is about 6 to 10 cm long and about 1.7 cm wide.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

@@ -15,13 +15,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a single satin nickel euro profile double cylinder lying on a light grey steel workbench, one key inserted, a second identical key lying beside it",
+    "main": "a single satin nickel euro profile cylinder lying on a light grey steel workbench, one key inserted, a second identical key lying beside it",
     "details": [
-      "The cylinder body has the classic euro profile shape with a round top and a narrower lower web, and a threaded fixing hole in the middle of the web",
-      "The inserted key sits fully in the keyway, its bow pointing towards the camera",
-      "The second key lies flat on the bench with its cuts facing the cylinder, parallel to the cylinder body",
+      "The cylinder body has the classic euro profile shape with a round top and a narrower lower web, and a threaded fixing hole in the middle of the web, and the front has a profile shaped opening",
+      "The inserted key sits fully in the narrow profiled keyway, its bow pointing towards the camera",
+      "The second key lies flat on the bench with its blade and cuts facing the cylinder, parallel to the cylinder body",
       "Both keys have a plain oval bow without any engraving and identical cut patterns",
-      "The cam in the middle of the cylinder is turned down into its resting position",
       "Fine machining marks are visible on the front surfaces of the cylinder"
     ],
     "exact_counts": [
@@ -32,7 +31,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a quality cylinder and its keys, examined carefully on a clean workbench"
   },
   "scene": {
-    "location": "a tidy workshop bench made of light grey steel inside a small workshop in winter",
+    "location": "a tidy workshop bench made of light grey steel inside a small workshop",
     "details": [
       "A folded dark grey cloth lies at the far edge of the bench",
       "A small set of precision files rests far out of focus in the background",
@@ -67,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "slightly elevated three quarter view from the front right, the cylinder fills about a third of the frame width",
+    "angle": "slightly elevated three quarter view from the front right, the cylinder fills a clear part of the frame width and sits in the right half of the frame, the left half stays calm and empty",
     "focus_point": "the key inserted in the keyway",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -170,7 +169,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",

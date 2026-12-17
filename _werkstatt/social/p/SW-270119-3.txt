@@ -35,7 +35,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "location": "an old hillside village in a low mountain region of central Hesse on a misty winter morning",
     "details": [
       "Soft misty winter light fills the sky in the upper half of the frame",
-      "The left third of the frame is a calm, misty area of plain sky, kept quiet",
+      "The left half of the frame is a calm, misty area of plain sky, kept quiet",
       "The roofs catch a faint pale light from the east",
       "Bare trees and dark woodland frame the lower edge of the scene"
     ],
@@ -73,8 +73,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,7 +92,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "elevated view from a hillside edge, looking down over the roof ridges of a small village, the roofs fill the right two thirds of the frame",
+    "angle": "elevated view from a hillside edge, looking down over the roof ridges of a small village, the roofs fill the right half of the frame",
     "focus_point": "the roof ridges of the village in morning mist",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

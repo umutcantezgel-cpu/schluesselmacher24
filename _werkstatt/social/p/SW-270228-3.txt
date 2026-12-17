@@ -17,7 +17,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "exactly three identical brass keys lying parallel side by side on a pale oak table, seen from directly above",
     "details": [
-      "Each key is a flat brass blade with a simple round bow and a standard bit with cuts",
+      "Each key is a slim brass blade with a row of cuts along one edge and a simple round bow",
       "The three keys lie parallel to each other with their bows aligned on one side",
       "The brass surface is smooth and shows only a faint wear shine",
       "The pale oak table has a fine horizontal grain across the whole frame",
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight top down view over a pale oak table, the three keys sit in the upper two thirds of the frame and the lower third stays empty",
+    "angle": "straight top down view over a pale oak table, the three keys sit in the upper half of the frame and the lower half stays empty",
     "focus_point": "the bows of the keys in a neat row",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -168,24 +168,19 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
-    "Key bows plain metal or with a plain matt plastic cap.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
     "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
     "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
     "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

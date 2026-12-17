@@ -12,13 +12,13 @@
       "text": "Neue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig."
     },
     {
-      "titel": "Unser Tipp vor dem Aufbau",
+      "titel": "Vor dem Aufbau",
       "text": "Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden."
     }
   ],
-  "caption_instagram": "Benutzergruppen statt Einzelrechte: Hier in Kürze, wie das in einem Schließ- oder Zutrittssystem funktioniert.\n\nSie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.\n\nNeue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.",
+  "caption_instagram": "Benutzergruppen statt Einzelrechte in einem Schließ- oder Zutrittssystem.\n\nSie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.\n\nNeue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.",
   "caption_facebook": "Benutzergruppen statt Einzelrechte: Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung.\n\nDie Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.",
-  "caption_linkedin": "Hier die Grundidee der Benutzerverwaltung für Hausverwaltungen und Betriebe, die eine elektronische Zutrittslösung planen.\n\nSie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.\n\nNeue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig, deshalb sollte die Gruppenstruktur sauber angelegt sein.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.",
+  "caption_linkedin": "Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.\n\nNeue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.\n\nFür Sicherheitstechnik gilt: Den Festpreis samt Anfahrt nennen wir Ihnen vorab am Telefon.\n\nUnser Laden ist in der Langgasse in Wetzlar und hat Mo–Sa 10–18 Uhr geöffnet.",
   "caption_google": "Benutzergruppen statt Einzelrechte: Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.",
   "story_text": "System erklärt: Benutzergruppen im Zutrittssystem",
   "hashtags_thema": [
@@ -26,7 +26,7 @@
     "Zutrittssystem",
     "Berechtigungen"
   ],
-  "alt_text": "KI-generierte Illustration: drei schlichte weiße Transponder-Anhänger liegen in einer Reihe auf einem hellen Holzbord neben einem kleinen schwarzen Leseterminal an einer grauen Wand.",
+  "alt_text": "KI-generierte Illustration: schlichte weiße Transponder-Anhänger liegen in einer Reihe auf einem hellen Holzbord neben einem kleinen schwarzen Leseterminal an einer grauen Wand.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -48,6 +48,18 @@
     {
       "aussage": "Gruppenstruktur vor dem Aufbau",
       "zitat": "Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden"
+    },
+    {
+      "aussage": "Festpreis bei Sicherheitstechnik",
+      "zitat": "Den Festpreis samt Anfahrt nennen wir Ihnen vorab am Telefon."
+    },
+    {
+      "aussage": "Laden in Wetzlar",
+      "zitat": "Laden in der Langgasse in Wetzlar"
+    },
+    {
+      "aussage": "Öffnungszeiten Laden",
+      "zitat": "Mo–Sa 10–18 Uhr"
     }
   ],
   "motiv": {
@@ -56,7 +68,7 @@
       "gebaeude"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level view along a pale wooden shelf from the left, the three tags fill the lower centre of the frame, the upper third stays calm and plain",
+    "camera_angle": "close eye level view along a pale wooden shelf from the left, the subject sits in the lower half of the frame, the upper half stays calm and plain",
     "subject_main": "three plain white plastic transponder tags lying in a row on a pale wooden shelf, next to a small black access reader panel mounted on a grey wall",
     "subject_details": [
       "Each tag is a flat rounded white plastic disc with a small hole for a ring and no printed marks",
@@ -75,7 +87,7 @@
       "The grey wall is smooth and plain",
       "A pale wooden shelf runs along the wall in the lower half of the frame",
       "Soft daylight comes from the left side of the corridor, out of focus",
-      "The upper third of the frame stays plain grey wall, calm and empty"
+      "The upper half of the frame stays plain grey wall, calm and empty"
     ],
     "props_allowed": [
       "light wooden shelf"

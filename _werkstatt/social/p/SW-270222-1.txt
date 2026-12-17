@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a bare polished steel rod lying in a routed groove along the edge of an oak door, with a round headed metal bolt at one end",
+    "main": "a bare polished steel locking rod with a round headed metal bolt at one end, lying on a grey felt mat",
     "details": [
       "The steel rod is straight and round, with a finely brushed finish",
-      "The groove in the wood is clean and exactly as wide as the rod",
-      "The round headed bolt sits at the end of the rod and protrudes slightly from the door edge",
-      "A small brass guide block holds the rod inside the groove",
-      "The oak grain runs along the groove in long soft lines",
-      "The edge of the door is square and smooth"
+      "The round headed bolt sits at one end of the rod and catches the light",
+      "The felt mat under the rod is soft and plain grey",
+      "The rod's surface shows only faint fine brushing marks",
+      "Soft daylight from the side falls across the rod",
+      "The end of the rod opposite the bolt fades softly out of focus"
     ],
     "exact_counts": [
       "exactly one steel rod",
       "exactly one round headed bolt"
     ],
-    "emotional_intent": "clear technical detail; a multipoint lock rod set into the edge of a solid door",
-    "what_the_image_says": "a steel locking rod in the edge of an oak door, seen up close in a quiet workshop"
+    "emotional_intent": "clear technical detail; a multipoint lock rod seen close up",
+    "what_the_image_says": "a steel locking rod with a round bolt, seen close up on a grey felt mat"
   },
   "scene": {
     "location": "a grey felt mat on a plain bench in a quiet workshop in winter",
     "details": [
-      "The left third of the frame is an empty grey felt mat without objects",
+      "The left half of the frame is an empty grey felt mat without objects",
       "A folded cloth lies far out of focus at the top edge",
-      "Soft daylight from the side falls across the wood"
+      "Soft daylight from the side falls across the mat"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -68,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,8 +87,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
     "distance": "very close, the subject fills about half of the frame",
     "height": "at subject height or slightly above",
-    "angle": "extreme close up from the side, the steel rod runs horizontally across the frame along the edge of an oak door",
-    "focus_point": "the steel rod in its groove",
+    "angle": "extreme close up from the side at mat height, the steel rod runs horizontally in the right half of the frame, the left half stays calm",
+    "focus_point": "the steel rod and its round bolt",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -166,14 +166,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
-    "Escutcheons and handles in brushed stainless steel.",
     "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
   ],
   "hardware_rules": [
-    "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
-    "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
-    "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
     "No impossible shapes, no duplicated parts, no floating parts.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
@@ -181,7 +176,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
+    "All objects keep their real-world size relations."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

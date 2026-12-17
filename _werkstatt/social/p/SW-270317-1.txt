@@ -18,9 +18,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a steel cylinder, a round escutcheon and a small angled strike plate laid out in a row on a pale wooden board, seen from directly above",
     "details": [
       "The cylinder stands slightly proud of the escutcheon edge with a visible small step",
-      "The escutcheon is round and brushed steel with four screw holes",
-      "The strike plate is a flat angled piece with two screw holes and a narrow slot",
-      "A few short screws lie in a neat row beside the escutcheon",
+      "The escutcheon is round and brushed steel with a smooth, even surface",
+      "The strike plate is a flat angled piece with a narrow slot",
       "The wood grain of the board runs diagonally across the frame",
       "Only the parts are visible in the frame"
     ],
@@ -33,19 +32,19 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "the parts of a door lock laid out in a neat overview on a workbench"
   },
   "scene": {
-    "location": "a pale wooden board on a clean workbench in a small workshop in winter",
+    "location": "a pale wooden board filling the frame to its edges",
     "details": [
       "Diffuse daylight falls evenly from above",
       "The board has a light natural finish with faint grain lines",
-      "A folded dark cloth lies far out of focus at the lower edge"
+      "The board surface is even and free of marks",
+      "Light falls softly on the wood across the whole frame"
     ],
     "season": [
       "Season: late winter in central Germany (March, before the first day of spring).",
       "If outdoors or seen through a window: clear cold light, bare trees with first buds, no snow, damp pavement possible."
     ],
     "props_allowed": [
-      "short screws in a row",
-      "a folded dark cloth out of focus"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "packaging",
@@ -66,8 +65,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -166,27 +165,22 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "materials_and_surfaces": [
     "Profile cylinders in brushed nickel or satin brass; the front face shows fine concentric machining marks.",
     "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
-    "Escutcheons and handles in brushed stainless steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Escutcheons and handles in brushed stainless steel."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
     "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
     "A profile cylinder is about 6 to 10 cm long and about 1.7 cm wide.",
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

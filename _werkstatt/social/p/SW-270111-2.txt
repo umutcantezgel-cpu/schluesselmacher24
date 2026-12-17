@@ -21,7 +21,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The steel bolt is a flat bar with rounded ends, fixed with several plain screw heads along its length",
       "A brushed steel guard plate sits around the lock at a natural height, its edges neatly finished",
       "A steel keeper plate on the door frame takes the end of the bolt",
-      "A plain lever handle of brushed steel is mounted above the bolt",
       "The wood grain of the planks runs straight from the top edge to the bottom edge of the frame"
     ],
     "exact_counts": [
@@ -67,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
     "distance": "very close, the subject fills about half of the frame",
     "height": "at subject height or slightly above",
-    "angle": "close eye level view from the inner side of the door, the steel bolt runs horizontally across the left two thirds of the frame, the right third stays calm",
+    "angle": "close eye level view from the inner side of the door, the steel bolt runs horizontally across the left half of the frame, the right half stays calm",
     "focus_point": "the flat steel bolt and its plain keeper plate",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

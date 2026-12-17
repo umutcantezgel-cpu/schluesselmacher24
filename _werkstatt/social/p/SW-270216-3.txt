@@ -17,7 +17,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "the entrance of a modern apartment house with a clear glass front door in a grey aluminium frame, and a plain steel intercom panel on the wall beside it",
     "details": [
-      "The glass door is clear and has a long grey aluminium handle running vertically down its right side",
+      "The glass door is clear and has a long grey aluminium handle running vertically down its right side, fixed without visible screws",
       "The steel intercom panel sits at a natural height on the wall beside the door, with a brushed surface and rows of small round buttons without any markings",
       "The round speaker grille of the panel is a fine mesh and the buttons are plain and unlit",
       "The wall around the entrance is pale render with a clean finish",
@@ -75,8 +75,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -94,7 +94,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level from the pavement, slightly to the right of the entrance, the glass door and the panel fill the frame height",
+    "angle": "eye level from the pavement, slightly to the right of the entrance, the glass door and the panel sit in the right half of the frame and fill its height",
     "focus_point": "the glass door and the steel intercom panel side by side",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

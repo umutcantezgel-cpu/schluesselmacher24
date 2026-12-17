@@ -5,14 +5,14 @@
   "slides": [],
   "caption_instagram": "Gute Frage: Was ist der Unterschied zwischen einer Einzelschließung und einer gleichschließenden Gruppe?\n\nBei der Einzelschließung hat jeder Zylinder seine eigene Schließung, etwa die Bürotür, die nicht mit dem Kellerschlüssel öffnet. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel, etwa Haustür, Garage und Nebentür.\n\nMehrere voneinander getrennte Gruppen sind in einer Zusammenstellung möglich. Für gleichschließende Gruppen gibt es keinen pauschalen Gruppenaufschlag.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Zu jeder eigenständigen Schließung oder Gruppe gehört eine Sicherungskarte.\n\nDer ABUS Magtec ist ein mechanisches Profilschließsystem mit Magnettechnologie im Schlüssel. Es ist keine elektronische Schließanlage.",
   "caption_facebook": "Gute Frage: Was ist der Unterschied zwischen einer Einzelschließung und einer gleichschließenden Gruppe?\n\nBei der Einzelschließung hat jeder Zylinder seine eigene Schließung. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel, etwa Haustür, Garage und Nebentür.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
-  "caption_linkedin": "Gute Frage: Was unterscheidet eine Einzelschließung von einer gleichschließenden Gruppe?\n\nBei der Einzelschließung hat jeder Zylinder seine eigene Schließung, etwa bei einer Bürotür, die nicht mit dem Kellerschlüssel öffnet. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel, etwa Haustür, Garage und Nebentür.\n\nFür Hausverwaltungen und Betriebe ist wichtig: Mehrere voneinander getrennte Gruppen sind in einer Zusammenstellung möglich. Für gleichschließende Gruppen gibt es keinen pauschalen Gruppenaufschlag.\n\nDer ABUS Magtec ist ein mechanisches Profilschließsystem mit Magnettechnologie im Schlüssel. Die Profilzylinder sind modular aufgebaut. Es ist keine elektronische Schließanlage und vom Bereich BKS ixalo, RFID und den BKS-Hotelanwendungen getrennt.\n\nZu jeder eigenständigen Schließung oder Gruppe gehört eine Sicherungskarte. Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung.",
-  "caption_google": "Gute Frage: Was ist der Unterschied zwischen Einzelschließung und gleichschließender Gruppe? Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel. Zu jeder Schließung gehört eine Sicherungskarte.",
+  "caption_linkedin": "Gute Frage: Was unterscheidet eine Einzelschließung von einer gleichschließenden Gruppe?\n\nBei der Einzelschließung hat jeder Zylinder seine eigene Schließung, etwa bei einer Bürotür, die nicht mit dem Kellerschlüssel öffnet. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel, etwa Haustür, Garage und Nebentür.\n\nMehrere voneinander getrennte Gruppen sind in einer Zusammenstellung möglich. Für gleichschließende Gruppen gibt es keinen pauschalen Gruppenaufschlag.\n\nDer ABUS Magtec ist ein mechanisches Profilschließsystem mit Magnettechnologie im Schlüssel. Die Profilzylinder sind modular aufgebaut. Es ist keine elektronische Schließanlage und vom Bereich BKS ixalo, RFID und den BKS-Hotelanwendungen getrennt.\n\nZu jeder eigenständigen Schließung oder Gruppe gehört eine Sicherungskarte. Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung.",
+  "caption_google": "Gute Frage: Was ist der Unterschied zwischen Einzelschließung und gleichschließender Gruppe? Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel. Zu jeder eigenständigen Schließung oder Gruppe gehört eine Sicherungskarte.",
   "story_text": "Einzelschließung oder gleichschließende Gruppe?",
   "hashtags_thema": [
     "Profilzylinder",
     "Schließanlage"
   ],
-  "alt_text": "KI-generierte Illustration: drei Profilzylinder unterschiedlicher Länge liegen nebeneinander auf einem dunklen Schiefertisch, daneben ein Schlüssel, im Winter.",
+  "alt_text": "KI-generierte Illustration: Profilzylinder unterschiedlicher Länge liegen nebeneinander auf einem dunklen Schiefertisch, daneben ein Schlüssel.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -50,13 +50,13 @@
       "schluessel"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight down from above onto a dark slate table, the three cylinders lie in the upper two thirds of the frame and the lower third stays calm",
+    "camera_angle": "straight down from above onto a dark slate table, the three cylinders lie in the upper half of the frame and the lower half stays calm",
     "subject_main": "three satin steel cylinders of different lengths lying side by side on a dark slate table, seen from directly above, with one key lying in front of them",
     "subject_details": [
       "Each cylinder is a long body with a round cross section and a flat end cap at each side",
       "The cylinders differ in length, the shortest at the top and the longest at the bottom of the upper area of the frame",
-      "Each cylinder has a small round keyhole at one end",
-      "The key lies flat in front of the cylinders, its cuts facing up",
+      "Each cylinder has a small profile shaped opening with a narrow profiled keyway at one end",
+      "The key lies flat in front of the cylinders, the cuts of its blade facing up and its bow at the near end",
       "The slate table has a fine grain and a matt finish"
     ],
     "counts": [

@@ -3,10 +3,10 @@
   "headline": "Nimmt jedes Fahrzeug jeden Schlüssel an?",
   "unterzeile": "Ein Blick auf das Steuergerät, den Rechner im Fahrzeug",
   "slides": [],
-  "caption_instagram": "Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Doch nimmt jedes Fahrzeug jeden Schlüssel an?\n\nDas Steuergerät ist der Rechner im Fahrzeug. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Wir tragen den Schlüssel im Steuergerät ein.\n\nBei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nAuflösung: Nein. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Das Steuergerät ist der Rechner im Fahrzeug, und wir tragen den Schlüssel dort ein.",
-  "caption_facebook": "Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Doch nimmt jedes Fahrzeug jeden Schlüssel an?\n\nDas Steuergerät ist der Rechner im Fahrzeug. Wir tragen den Schlüssel im Steuergerät ein. Bei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nAuflösung: Nein. Ein Fahrzeug nimmt nicht jeden Schlüssel an.",
-  "caption_linkedin": "Ein Hinweis für alle, die Fahrzeuge im Betrieb haben: Nicht jedes Fahrzeug nimmt jeden Schlüssel an.\n\nDas Steuergerät ist der Rechner im Fahrzeug. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Wir tragen den Schlüssel im Steuergerät ein.\n\nWird ein Steuergerät getauscht, müssen die vorhandenen Schlüssel oft neu angelernt werden. Das gehört bei der Planung deshalb mit in den Blick.\n\nBei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
-  "caption_google": "Ein Fahrzeug nimmt nicht jeden Schlüssel an. Das Steuergerät ist der Rechner im Fahrzeug, und wir tragen den Schlüssel dort ein. Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Solche Fälle prüfen wir vorab.",
+  "caption_instagram": "Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Doch nimmt jedes Fahrzeug jeden Schlüssel an?\n\nDas Steuergerät ist der Rechner im Fahrzeug. Wir tragen den Schlüssel im Steuergerät ein.\n\nBei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Nein. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Das Steuergerät ist der Rechner im Fahrzeug, und wir tragen den Schlüssel dort ein.",
+  "caption_facebook": "Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Doch nimmt jedes Fahrzeug jeden Schlüssel an?\n\nDas Steuergerät ist der Rechner im Fahrzeug. Wir tragen den Schlüssel im Steuergerät ein. Bei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Nein. Ein Fahrzeug nimmt nicht jeden Schlüssel an.",
+  "caption_linkedin": "Für Betriebe mit Fahrzeugen im Bestand: eine Frage zum Steuergerät, dem Rechner im Fahrzeug. Nimmt jedes Fahrzeug jeden Schlüssel an?\n\nWird ein Steuergerät getauscht, müssen die vorhandenen Schlüssel oft neu angelernt werden. Das Steuergerät ist der Rechner im Fahrzeug, und wir tragen den Schlüssel im Steuergerät ein.\n\nBei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Nein. Ein Fahrzeug nimmt nicht jeden Schlüssel an.",
+  "caption_google": "Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Nimmt jedes Fahrzeug jeden Schlüssel an? Auflösung: Nein. Ein Fahrzeug nimmt nicht jeden Schlüssel an.",
   "story_text": "Quiz: Nimmt jedes Fahrzeug jeden Schlüssel an?",
   "hashtags_thema": [
     "Autoschlüssel",
@@ -43,10 +43,6 @@
     {
       "aussage": "Nachweis Fahrzeugschlüssel",
       "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
-    },
-    {
-      "aussage": "Nachweis geschützte Profile",
-      "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."
     }
   ],
   "motiv": {

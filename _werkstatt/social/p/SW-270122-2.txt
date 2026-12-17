@@ -21,7 +21,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The strike plate lies next to the lock body with a matching rectangular cut-out",
       "The latch bolt is visible at the narrow edge of the case and points towards the strike plate",
       "A single key lies at the edge of the bench with its cut facing the lock",
-      "The screw holes in the front plate are plain and empty",
       "Fine machining marks run across the brushed steel surface"
     ],
     "exact_counts": [
@@ -33,11 +32,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a mechanical lock body and its strike plate seen from above on a wooden bench"
   },
   "scene": {
-    "location": "a plain wooden workbench in a small repair room with whitewashed walls in winter",
+    "location": "a plain wooden workbench surface filling the frame up to the edges",
     "details": [
       "A dark grey cloth lies folded at the far corner of the bench",
-      "A small wooden drawer stands closed far out of focus",
-      "Light from a small window falls across the wood grain of the bench"
+      "The wood grain runs straight across the bench surface",
+      "Soft daylight falls evenly across the bench from one side"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -68,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -167,20 +166,22 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
     "No impossible shapes, no duplicated parts, no floating parts.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
+    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
+    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
+    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
+    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

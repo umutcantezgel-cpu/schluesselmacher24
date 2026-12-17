@@ -3,17 +3,17 @@
   "headline": "Schlüssel nachmachen: so läuft es ab",
   "unterzeile": "Original mitbringen, Kopie im Laden, zu Hause ausprobieren",
   "slides": [],
-  "caption_instagram": "Die Kopie entsteht nach Ihrem Original. Sie bringen das Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original.\n\nWollen Sie vorher wissen, ob der passende Rohling da ist, erfragen Sie ihn am besten vorab am Telefon.\n\nZu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_facebook": "Schlüssel nachmachen: Sie bringen Ihr Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original.\n\nWollen Sie vorher wissen, ob der passende Rohling da ist, fragen Sie am besten vorab am Telefon nach. Zu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe ein kurzer Blick auf den Ablauf, wenn ein Schlüssel nachgemacht werden soll.\n\nDer Ablauf ist überschaubar. Sie bringen das Original in den Laden in der Langgasse in Wetzlar. Wir machen die Kopie nach Ihrem Original. Ob der passende Rohling vorhanden ist, klären Sie vorab am Telefon.\n\nZu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_google": "Schlüssel nachmachen: Bringen Sie Ihr Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original. Ob der passende Rohling da ist, erfragen Sie vorab am Telefon. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
+  "caption_instagram": "Sie bringen das Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original.\n\nWollen Sie vorher wissen, ob der passende Rohling da ist, erfragen Sie ihn vorab am Telefon.\n\nZu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Schlüssel nachmachen: Sie bringen Ihr Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original.\n\nWollen Sie vorher wissen, ob der passende Rohling da ist, fragen Sie vorab am Telefon nach. Zu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "So läuft es ab: Sie bringen das Original in den Laden in der Langgasse in Wetzlar. Wir machen die Kopie nach Ihrem Original. Wollen Sie vorher wissen, ob der passende Rohling da ist, rufen Sie kurz an. Den Preis nennen wir am Telefon oder im Laden.\n\nZu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nFür Autoschlüssel gibt es eine eigene Leistung.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_google": "Schlüssel nachmachen: Bringen Sie Ihr Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original. Ob der passende Rohling da ist, erfragen Sie vorab am Telefon.",
   "story_text": "Schlüssel nachmachen: Original bringen, Kopie im Laden",
   "hashtags_thema": [
     "Schlüsselkopie",
     "Rohling",
     "Originalschlüssel"
   ],
-  "alt_text": "KI-generierte Illustration: zwei Hände in grauen Ärmeln legen einen alten Hausschlüssel neben einen ungefrästen Rohling auf eine helle Holztheke.",
+  "alt_text": "KI-generierte Illustration: Hände in grauen Ärmeln legen einen alten Hausschlüssel neben seine neu gefräste Kopie auf eine helle Holztheke.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -52,16 +52,15 @@
   "motiv": {
     "objektklassen": [
       "schluessel",
-      "haende",
-      "werkzeug"
+      "haende"
     ],
     "kamera": "haende",
-    "camera_angle": "close view from slightly above the counter, the hands enter from the bottom edge of the frame and are cut off at the wrists, the keys sit in the middle third",
-    "subject_main": "two hands in plain grey sleeves placing an old house key next to an unmilled blank key on a light wooden counter",
+    "camera_angle": "close view from slightly above the counter, the hands enter from the bottom edge of the frame and are cut off at the wrists, the keys sit in the lower half of the frame, the upper half stays calm",
+    "subject_main": "two hands in plain grey sleeves placing an old house key next to its newly cut copy on a light wooden counter",
     "subject_details": [
       "The hands are relaxed, with the fingers resting lightly on the sides of the keys",
       "The old house key has a plain steel bow and a row of cut notches along the blade",
-      "The blank key next to it has a smooth flat blade without notches and the same bow shape",
+      "The new copy has the same bow shape and matching cut notches along its blade",
       "The wooden counter shows a fine grain running diagonally across the frame",
       "The two keys lie parallel to each other with their blades pointing the same way",
       "A plain steel ring lies at the lower edge of the frame, out of focus"

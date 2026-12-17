@@ -20,14 +20,13 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The screw has a slotted flat head and a plain shank with a clean metal thread",
       "The thread is fine and evenly cut, with bright metal along the crest of each turn",
       "The cylinder beside it has a rounded top and a narrower lower web with a threaded hole in the middle",
-      "A small screwdriver with a worn wooden handle lies across the bench at the far edge",
       "A few fine metal filings lie in a small heap on the bench near the screw",
-      "The steel bench top shows faint traces of use but no dirt"
+      "The steel bench top shows faint traces of use but no dirt",
+      "The cylinder front shows a profile shaped opening with a narrow profiled keyway"
     ],
     "exact_counts": [
       "exactly one screw",
-      "exactly one cylinder",
-      "exactly one screwdriver"
+      "exactly one cylinder"
     ],
     "emotional_intent": "careful workshop detail; a small screw that holds a cylinder in place",
     "what_the_image_says": "a steel fixing screw and a profile cylinder laid out carefully on a clean bench"
@@ -69,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +87,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close view from the side at bench height, the screw lies in the middle third of the frame and the cylinder is blurred behind it, the lower third of the frame stays calm bench",
+    "angle": "close view from the side at bench height, the screw lies in the upper half of the frame and the cylinder is blurred behind it, the lower half of the frame stays calm and empty",
     "focus_point": "the threaded shank of the screw next to the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -167,14 +166,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used.",
     "Profile cylinders in brushed nickel or satin brass; the front face shows fine concentric machining marks."
   ],
   "hardware_rules": [
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
@@ -182,7 +177,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide.",
     "A profile cylinder is about 6 to 10 cm long and about 1.7 cm wide."
   ],
   "realism": [

@@ -15,7 +15,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "the open door of a small dark steel safe with a round dial and a steel handle, the door standing ajar",
+    "main": "the open door of a small dark steel safe with a round dial and a steel handle, the door standing ajar in the lower half of the frame",
     "details": [
       "The safe door is dark grey steel with a smooth matt surface and a thick edge",
       "A round dial with a brushed steel ring sits at the centre of the door, with no marks",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level, slightly to the right of the safe door, the door fills about half of the frame",
+    "angle": "eye level, slightly to the right of the safe door, the door fills the lower half of the frame and the upper part stays quiet",
     "focus_point": "the round dial on the steel door",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

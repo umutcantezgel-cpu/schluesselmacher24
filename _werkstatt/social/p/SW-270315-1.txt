@@ -18,10 +18,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a dark painted steel door with a round brushed steel escutcheon and a euro profile cylinder that stands only slightly proud of it",
     "details": [
       "The cylinder front sits almost flush with the edge of the escutcheon and only a very small step is visible",
-      "The escutcheon is screwed flat against the door with four simple screw heads",
+      "The round escutcheon sits flat against the door and shows no visible screws from outside",
       "Fine machining marks are visible on the cylinder front",
       "The door edge runs vertically on the right side of the frame",
-      "The keyway is closed and no key is inserted",
+      "The keyway is empty and no key is inserted",
       "The door surface shows a faint sheen but no scratches"
     ],
     "exact_counts": [
@@ -72,8 +72,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -91,7 +91,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level, slightly from the side, the cylinder occupies the right third of the frame",
+    "angle": "eye level, slightly from the side, the cylinder occupies the right half of the frame",
     "focus_point": "the cylinder front at the edge of the escutcheon",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -178,7 +178,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
     "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",

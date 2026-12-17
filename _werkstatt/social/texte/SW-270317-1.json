@@ -5,7 +5,7 @@
   "slides": [
     {
       "titel": "Vier Stellen an der Tür",
-      "text": "An einer Tür lohnt der Blick auf vier Stellen. Prüfen Sie diese Stellen zuerst, denn ein guter Zylinder hilft wenig, wenn etwas anderes nachgibt."
+      "text": "An einer Tür lohnt der Blick auf vier Stellen. Prüfen Sie diese Stellen zuerst. Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt oder sich der Beschlag abschrauben lässt."
     },
     {
       "titel": "Zylinder und Beschlag",
@@ -16,8 +16,8 @@
       "text": "Ein stabiles, gut befestigtes Schließblech ist wichtig. Eine Mehrfachverriegelung verteilt die Kraft über die ganze Türhöhe."
     },
     {
-      "titel": "Unser Tipp zur Prüfung",
-      "text": "Fragen Sie bei einem Angebot nach dem Nachweis für die Klasse. An Brandschutz- und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten."
+      "titel": "Vor dem Nachrüsten prüfen",
+      "text": "An Brandschutz-, Rauchschutz- und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten. Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab."
     }
   ],
   "caption_instagram": "An einer Tür lohnt der Blick auf vier Stellen. Der Zylinder steht außen zu weit über und lässt sich greifen. Der Beschlag lässt sich von außen abschrauben. Das Schließblech im Rahmen ist schwach befestigt. Und die Tür ist nur an einem Punkt verriegelt.\n\nEin guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt oder sich der Beschlag abschrauben lässt. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein Schutzbeschlag wird von innen durch die Tür verschraubt, damit sich das Außenschild nicht abschrauben lässt.\n\nEine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. So verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Bei Brandschutz-, Rauchschutz- und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.\n\nWischen Sie durch die Folien für die Kurzfassung.",
@@ -69,17 +69,15 @@
   "motiv": {
     "objektklassen": [
       "zylinder",
-      "tuer",
-      "werkzeug"
+      "tuer"
     ],
     "kamera": "draufsicht",
     "camera_angle": "straight from directly above, the parts lie in the lower half of the frame",
     "subject_main": "a steel cylinder, a round escutcheon and a small angled strike plate laid out in a row on a pale wooden board, seen from directly above",
     "subject_details": [
       "The cylinder stands slightly proud of the escutcheon edge with a visible small step",
-      "The escutcheon is round and brushed steel with four screw holes",
-      "The strike plate is a flat angled piece with two screw holes and a narrow slot",
-      "A few short screws lie in a neat row beside the escutcheon",
+      "The escutcheon is round and brushed steel with a smooth, even surface",
+      "The strike plate is a flat angled piece with a narrow slot",
       "The wood grain of the board runs diagonally across the frame",
       "Only the parts are visible in the frame"
     ],
@@ -88,16 +86,14 @@
       "exactly one escutcheon",
       "exactly one strike plate"
     ],
-    "scene_location": "a pale wooden board on a clean workbench in a small workshop in winter",
+    "scene_location": "a pale wooden board filling the frame to its edges",
     "scene_details": [
       "Diffuse daylight falls evenly from above",
       "The board has a light natural finish with faint grain lines",
-      "A folded dark cloth lies far out of focus at the lower edge"
+      "The board surface is even and free of marks",
+      "Light falls softly on the wood across the whole frame"
     ],
-    "props_allowed": [
-      "short screws in a row",
-      "a folded dark cloth out of focus"
-    ],
+    "props_allowed": [],
     "props_forbidden": [
       "packaging",
       "price tags",

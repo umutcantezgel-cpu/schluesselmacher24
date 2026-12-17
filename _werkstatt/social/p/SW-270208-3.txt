@@ -15,13 +15,13 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "two adult hands holding a satin steel profile cylinder with a key inserted, the cylinder held over the narrow edge of a wooden door",
+    "main": "two adult hands holding a satin steel profile cylinder with its key inserted, in front of the narrow edge of an open dark oak door with the steel faceplate of the mortise lock",
     "details": [
-      "The hands hold the cylinder by its body, with one thumb resting on the round end cap",
-      "The key is fully inserted in the keyway and its bow points upward",
+      "The hands hold the cylinder by its body, one thumb resting near the cam",
+      "The key sits fully in the narrow profiled keyway, its blade hidden inside and its plain bow standing upright",
       "The cam of the cylinder is turned down into its resting position",
-      "The door edge is a narrow dark oak edge with a round bore for the cylinder",
-      "A small fixing screw head sits at the edge of the cylinder body",
+      "The narrow door edge shows a long steel faceplate set flush into the oak, with the latch and a screw head below it",
+      "The cylinder has the typical profile shape, a round upper part and a narrower lower part",
       "The wrists are covered by plain dark grey sleeves"
     ],
     "exact_counts": [
@@ -30,13 +30,13 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "exactly one key"
     ],
     "emotional_intent": "calm reassurance; a household lock change done with care",
-    "what_the_image_says": "a profile cylinder checked by hand before it is fitted into a wooden door edge"
+    "what_the_image_says": "a profile cylinder held by hand in front of the lock edge of an open door before it is fitted"
   },
   "scene": {
-    "location": "a plain wooden door edge in a home hallway in winter, the background softly out of focus",
+    "location": "an open apartment door in a home hallway in winter, the background softly out of focus",
     "details": [
       "The background is a wall of pale plaster, out of focus",
-      "A folded dark grey cloth lies on a wooden shelf at the far edge, out of focus",
+      "The upper half of the frame shows only the calm, out of focus plaster wall",
       "The door edge shows faint traces of use but no dirt"
     ],
     "season": [
@@ -45,7 +45,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded cloth"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "packaging",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4",
     "distance": "close medium shot over the shoulder of the person working, only hands and forearms visible",
     "height": "slightly above and behind the hands",
-    "angle": "close eye level view from the front, two hands enter from the bottom edge, the cylinder sits in the middle of the frame and the upper third stays calm",
+    "angle": "close eye level view from the front, two hands enter from the bottom edge, hands and cylinder sit in the lower half of the frame, the upper half stays calm",
     "focus_point": "the key inserted in the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -175,7 +175,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Short, clean nails; no rings, no watch, no bracelet, no tattoos, no gloves unless stated.",
     "Only hands and forearms in plain dark work sleeves are visible; never a face, never a reflection of a face.",
     "The hands hold the object in a natural, functional grip that makes sense for the task.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",

@@ -5,7 +5,7 @@
   "slides": [],
   "caption_instagram": "Eine selbstschließende Brandschutztür soll im Ernstfall von selbst zufallen. Ein Keil im Spalt verhindert das. Keile und Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus.\n\nEine Feststellanlage ist genau dafür gebaut. Erkennt ein Rauchmelder Rauch, gibt sie die Tür frei, und der Türschließer schließt sie. Fällt der Strom aus, schließt die Tür ebenfalls.\n\nOb und wie eine Tür offen stehen darf, klärt die Bauaufsicht. Klären Sie diese Frage, bevor eine Anlage eingebaut wird, und nicht danach.\n\nUnser Tipp für das Wochenende: Prüfen Sie bei Ihrer Tür, welche Auslösung vorgesehen ist und wer sie auslöst.",
   "caption_facebook": "Ein Keil im Spalt verhindert, dass eine selbstschließende Tür zufällt. Keile und Haken ersetzen aber keine Feststellanlage, denn sie lösen bei Rauch nicht aus.\n\nEine Feststellanlage gibt die Tür bei Rauch frei, und der Türschließer schließt sie. Ob und wie eine Tür offen stehen darf, klärt die Bauaufsicht, bevor eine Anlage eingebaut wird.",
-  "caption_linkedin": "Keile oder Haken an einer Brandschutz- oder Rauchschutztür sind kein Ersatz für eine Feststellanlage. Der Grund ist einfach: Sie lösen bei Rauch nicht aus. Die Tür bliebe offen, obwohl sie sich schließen soll.\n\nEine Feststellanlage hält die Tür offen, etwa mit einem Haftmagneten oder einer Feststellung am Türschließer. Erkennt ein Rauchmelder Rauch, löst die Anlage aus, und der Türschließer schließt die Tür kontrolliert. Auch bei Stromausfall oder Brandalarm wird die Feststellung aufgehoben.\n\nFür Hausverwaltungen und Planer ist wichtig: Ob und wie eine Tür offen stehen darf, klärt die Bauaufsicht. Das geschieht vor dem Einbau, nicht danach. Welche Norm und welche Zulassung für Ihre Anlage gelten, fragen Sie bei jeder Tür nach. Eine Norm für die Vorrichtung ersetzt weder die Anforderungen an die Anlage noch die Zulassung der Tür.\n\nBei Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile.",
+  "caption_linkedin": "Keile oder Haken an einer Brandschutz- oder Rauchschutztür sind kein Ersatz für eine Feststellanlage. Der Grund ist einfach: Sie lösen bei Rauch nicht aus. Die Tür bliebe offen, obwohl sie sich schließen soll.\n\nEine Feststellanlage hält die Tür offen, etwa mit einem Haftmagneten oder einer Feststellung am Türschließer. Erkennt ein Rauchmelder Rauch, löst die Anlage aus, und der Türschließer schließt die Tür kontrolliert. Fällt der Strom aus, schließt die Tür ebenfalls. Auch Brandalarm oder eine Störung können die Feststellung aufheben.\n\nFür Hausverwaltungen und Planer ist wichtig: Ob und wie eine Tür offen stehen darf, klärt die Bauaufsicht. Das geschieht vor dem Einbau, nicht danach. Welche Norm und welche Zulassung für Ihre Anlage gelten, fragen Sie bei jeder Tür nach. Eine Norm für die Vorrichtung ersetzt weder die Anforderungen an die Anlage noch die Zulassung der Tür.\n\nBei Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile.",
   "caption_google": "Keile und Haken ersetzen an einer Brandschutztür keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Eine Feststellanlage gibt die Tür bei Rauch frei. Ob und wie eine Tür offen stehen darf, klärt die Bauaufsicht.",
   "story_text": "Keile ersetzen keine Feststellanlage an Brandschutztüren",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Feststellanlage",
     "Rauchschutztür"
   ],
-  "alt_text": "KI-generierte Illustration: nahe Ansicht der oberen Kante einer hellgrauen Brandschutztür in einem schlichten Flur, mit einem silbernen Türschließer am Türblatt.",
+  "alt_text": "KI-generierte Illustration: nahe Ansicht des oberen Teils einer hellgrauen Brandschutztür in einem schlichten Flur, mit einem silbernen Türschließer am Türblatt.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -71,21 +71,21 @@
       "gebaeude"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level view from the side of the corridor, the top edge of the door leaf and the closer fill the frame",
-    "subject_main": "the top edge of a light grey steel fire door in a plain apartment corridor, with a surface mounted door closer and its thin metal arm",
+    "camera_angle": "close eye level view from the side of the corridor, the upright door leaf with the closer sits in the upper half of the frame, the lower half is a calm plain door surface",
+    "subject_main": "the upper part of a light grey steel fire door standing upright in a plain apartment corridor, with a surface mounted door closer and its thin metal arm",
     "subject_details": [
       "The door leaf is a smooth light grey steel fire door with a flat surface and no glass",
-      "A surface mounted door closer sits on the top edge of the door leaf, its arm running along the frame towards the wall",
+      "A surface mounted door closer sits on the upper part of the door leaf, its arm running along the frame towards the wall",
       "The closer body is a slim silver housing with rounded edges",
       "The door frame is painted in the same light grey, with a small even gap between the leaf and the frame",
-      "The lever handle points towards the hinge side of the door and sits at a natural height",
+      "The lever handle is plain, with no visible screws, and sits at a natural height",
       "The wall beside the door is smooth white plaster with a faint shadow along the frame"
     ],
     "counts": [
       "exactly one door",
       "exactly one door closer"
     ],
-    "scene_location": "a plain quiet apartment corridor in an older building in a small town in central Hesse in winter",
+    "scene_location": "a plain quiet apartment corridor in winter",
     "scene_details": [
       "Pale winter light falls through a small frosted window far out of focus",
       "The floor is light grey wood laminate with a faint shine",
@@ -105,7 +105,7 @@
     "aussen": false,
     "intent_en": "calm practical reminder, a fire door that closes properly when it is needed",
     "story_en": "a light grey fire door with a door closer on a quiet corridor",
-    "focus_point_en": "the door closer on the top edge of the door",
+    "focus_point_en": "the door closer on the upper part of the door leaf",
     "pruefen_de": "Genau eine Tür, genau ein Türschließer, kein Keil, kein Schild, untere Bildhälfte ruhig für Text."
   }
 }

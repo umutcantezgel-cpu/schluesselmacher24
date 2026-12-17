@@ -18,7 +18,7 @@
   ],
   "caption_instagram": "Eine Berechtigung legt nicht nur fest, wer eine Tür öffnen darf, sondern auch wann.\n\nEin Medium öffnet dann nur in den hinterlegten Zeitfenstern. Zum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen. Zeitfenster sind je Tür und je Gruppe unterschiedlich möglich.\n\nAusnahmen sind je nach System gesondert zu pflegen.\n\nWischen Sie durch die Folien für die Kurzfassung.",
   "caption_facebook": "Eine Berechtigung legt nicht nur fest, wer eine Tür öffnen darf, sondern auch wann. Ein Medium öffnet dann nur in den hinterlegten Zeitfenstern.\n\nZum Beispiel Reinigung nur dienstags und donnerstags am Abend. Zeitfenster sind je Tür und je Gruppe unterschiedlich möglich.\n\nAusnahmen sind je nach System gesondert zu pflegen.",
-  "caption_linkedin": "Zutrittsberechtigungen sind mehr als eine Liste von Personen und Türen. Auch die Zeit gehört dazu.\n\nSie legen nicht nur fest, wer eine Tür öffnen darf, sondern auch wann. Ein Medium öffnet dann nur in den hinterlegten Zeitfenstern.\n\nZum Beispiel Reinigung nur dienstags und donnerstags am Abend. Zeitfenster sind je Tür und je Gruppe unterschiedlich möglich.\n\nFür Hausverwaltungen und Betriebe heißt das: Ausnahmen sind je nach System gesondert zu pflegen. Das sollte in der Planung von Anfang an mitgedacht werden.",
+  "caption_linkedin": "Zutrittsberechtigungen sind mehr als eine Liste von Personen und Türen. Auch die Zeit gehört dazu.\n\nSie legen nicht nur fest, wer eine Tür öffnen darf, sondern auch wann. Ein Medium öffnet dann nur in den hinterlegten Zeitfenstern. Das gilt für jede Tür, die in der Anlage liegt, und für jede Gruppe, die dort Rechte hat.\n\nZum Beispiel Reinigung nur dienstags und donnerstags am Abend. Zeitfenster sind je Tür und je Gruppe unterschiedlich möglich.\n\nAusnahmen sind je nach System gesondert zu pflegen.",
   "caption_google": "Eine Berechtigung legt fest, wer eine Tür öffnen darf, und auch wann. Ein Medium öffnet nur in den hinterlegten Zeitfenstern, zum Beispiel für die Reinigung nur dienstags und donnerstags am Abend. Zeitfenster sind je Tür und je Gruppe unterschiedlich möglich.",
   "story_text": "Zeitfenster: Berechtigungen nach Wochentag und Zeit",
   "hashtags_thema": [
@@ -56,7 +56,7 @@
       "tuer"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level view from the side, the reader fills about a third of the frame width beside the door frame",
+    "camera_angle": "close eye level view from the side, the reader fills about a third of the frame width beside the door frame and sits in the lower half of the frame, the upper half stays calm and empty",
     "subject_main": "a plain grey wall reader without any markings mounted on a pale wooden door frame beside a closed wooden door",
     "subject_details": [
       "The reader is a slim rectangular housing with rounded corners and a smooth matt finish",

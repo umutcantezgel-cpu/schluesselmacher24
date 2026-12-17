@@ -20,7 +20,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The cylinder has a brushed steel front with a round cover and a small dark sensor window",
       "The cylinder body is a plain steel profile with a threaded fixing hole in the middle of the web",
       "A small black key fob with a rounded plastic shell lies beside the cylinder, its edges clean",
-      "The cam of the cylinder is turned down into its resting position",
       "The light wood surface shows fine grain and no marks",
       "The steel surfaces show fine machining marks and no scratches"
     ],
@@ -67,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight top down view onto a light workbench, the cylinder lies diagonally across the centre of the frame",
+    "angle": "straight top down view onto a light workbench, the cylinder lies diagonally across the right half of the frame, the left half stays calm",
     "focus_point": "the round front cover of the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -169,7 +168,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Readers and keypads in matt anthracite or white plastic with a fine texture and a subtle glass front."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Electronic access readers, keypads and transponders are generic, plain and modern; keypad buttons are completely blank.",

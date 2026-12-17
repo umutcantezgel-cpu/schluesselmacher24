@@ -15,21 +15,20 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a black motorcycle key with a thick rubber head lying on a pale oak board, a small white transponder chip visible inside its head",
+    "main": "a black motorcycle key with a thick rubber head and a short steel blade lying on a pale oak board",
     "details": [
       "The rubber head is smooth and matt, with a slightly rounded outline",
       "The steel blade of the key is short and plain, with clean cuts",
-      "The small white transponder chip sits in a shallow recess inside the head",
+      "The key lies flat on the board with the blade pointing towards the right edge of the frame",
       "The oak board has a fine grain running horizontally across the frame",
       "A thin line of light reflects along the steel blade",
       "No markings or printing are visible on the rubber head"
     ],
     "exact_counts": [
-      "exactly one motorcycle key",
-      "exactly one small transponder chip"
+      "exactly one motorcycle key"
     ],
-    "emotional_intent": "clear preparation before a request; the key and its chip are the focus",
-    "what_the_image_says": "a motorcycle key with its chip ready for an exact check"
+    "emotional_intent": "clear preparation before a request; the key is the focus",
+    "what_the_image_says": "a motorcycle key with a thick rubber head lying ready on a pale oak board"
   },
   "scene": {
     "location": "a pale oak board on a plain wooden bench in a small workshop in late winter",
@@ -66,8 +65,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
     "angle": "close and slightly from above, the key lying in the lower half of the frame, pale oak board filling the rest",
-    "focus_point": "the small white chip inside the rubber head",
+    "focus_point": "the rubber head and the steel blade of the motorcycle key",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -164,21 +163,17 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Frames in matt dark paint, components in brushed aluminium and black rubber.",
-    "Readers and keypads in matt anthracite or white plastic with a fine texture and a subtle glass front."
+    "Frames in matt dark paint, components in brushed aluminium and black rubber."
   ],
   "hardware_rules": [
     "Bicycles, motorcycles and scooters are generic and resemble no real model; no logos, no lettering on frames or tanks.",
     "Locks on two-wheelers are mounted in a physically plausible way.",
-    "Electronic access readers, keypads and transponders are generic, plain and modern; keypad buttons are completely blank.",
-    "Screens are switched off or show only a plain, soft colour without any symbols or text.",
-    "Cables, if visible, are tidy and plausible.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A wall reader or keypad is about the size of a hand; a transponder fob about the size of a thumb."
+    "All objects keep their real-world size relations."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

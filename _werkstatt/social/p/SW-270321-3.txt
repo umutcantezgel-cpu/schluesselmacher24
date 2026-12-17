@@ -37,7 +37,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The slate table has fine grey veins and no dirt",
       "A small pale wooden tray is out of focus at the far lower edge",
       "Soft spring daylight comes from above",
-      "The lower third of the frame stays plain and calm"
+      "The lower half of the frame stays plain and calm"
     ],
     "season": [
       "Season: early spring in central Germany (the last days of March).",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight top down view onto a dark slate table, the steel bracket fills the upper centre of the frame, the lower third stays calm and plain",
+    "angle": "straight top down view onto a dark slate table, the subject sits in the upper half of the frame, the lower half stays calm and plain",
     "focus_point": "the round locking pin of the bracket",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -165,21 +165,17 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
   ],
   "hardware_rules": [
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
     "No impossible shapes, no duplicated parts, no floating parts.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "All objects keep their real-world size relations."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

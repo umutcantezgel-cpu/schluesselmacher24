@@ -20,7 +20,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The faceplate is a flat steel plate with rounded corners and a centred opening for the latch bolt",
       "The angled latch bolt sticks out of the plate with a smooth, rounded tip",
       "The straight deadbolt sits below the latch bolt in its own opening, fully closed",
-      "A square hole for the lever spindle sits in the middle of the lock case at the back",
       "The steel case shows a dull sheen and fine machining marks",
       "The grey cloth is folded under the lock and its edges are soft and slightly creased"
     ],
@@ -68,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "slightly elevated view from the front of the bench, the lock fills the upper middle of the frame",
+    "angle": "slightly elevated view from the front of the bench, the subject sits in the upper half of the frame, the lower half stays calm",
     "focus_point": "the angled latch bolt in the faceplate",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -166,21 +165,17 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
   ],
   "hardware_rules": [
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
     "No impossible shapes, no duplicated parts, no floating parts.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "All objects keep their real-world size relations."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

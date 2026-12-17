@@ -33,7 +33,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "location": "a light grey steel bench inside a small workshop in winter",
     "details": [
       "Cool winter daylight falls from the upper left across the bench",
-      "The upper third of the frame is a calm, dark grey background, kept plain",
+      "The upper half of the frame is a calm, dark grey background, kept plain",
       "The bench shows faint traces of use but no dirt",
       "The background is softly blurred, with no objects in view"
     ],
@@ -65,8 +65,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -84,7 +84,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close, from the side and slightly above, the cylinder fills the centre of the frame",
+    "angle": "close, from the side and slightly above, the cylinder lies in the lower half of the frame",
     "focus_point": "the open keyway and the cam at the far end of the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -167,7 +167,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",

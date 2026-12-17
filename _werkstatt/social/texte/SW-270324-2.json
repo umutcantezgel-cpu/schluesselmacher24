@@ -3,9 +3,9 @@
   "headline": "Widerstandsklasse einfach erklärt",
   "unterzeile": "Wie eine Einbruchhemmung für Bauteile in Stufen eingeordnet wird",
   "slides": [],
-  "caption_instagram": "Wenn es um Einbruchschutz geht, hilft ein Begriff beim Verstehen: die Widerstandsklasse.\n\nDie Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nEine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert.\n\nJe nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie deshalb nach dem Nachweis für die genannte Klasse.",
-  "caption_facebook": "Der Begriff aus unserem Lexikon: die Widerstandsklasse.\n\nSie ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nEine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Fragen Sie deshalb nach dem Nachweis für die genannte Klasse.",
-  "caption_linkedin": "Im Lexikon unserer Schlüssel Schmiede erklären wir Begriffe aus dem Einbruchschutz: die Widerstandsklasse.\n\nDie Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nWichtig für die Planung: Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert.\n\nJe nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie deshalb nach dem Nachweis für die genannte Klasse.",
+  "caption_instagram": "Ein Begriff aus dem Einbruchschutz in einfachen Worten: die Widerstandsklasse.\n\nDie Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nEine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert.\n\nJe nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
+  "caption_facebook": "Ein Begriff in einfachen Worten: die Widerstandsklasse.\n\nSie ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nEine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
+  "caption_linkedin": "Ein Begriff aus dem Einbruchschutz, in einfachen Worten: die Widerstandsklasse.\n\nDie Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nEine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert.\n\nJe nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
   "caption_google": "Die Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6. Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen.",
   "story_text": "Widerstandsklasse: Einbruchhemmung in Stufen",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Widerstandsklasse",
     "Sicherheitstechnik"
   ],
-  "alt_text": "KI-generierte Illustration: Nahaufnahme eines flachen Stahl-Schließblechs im Rand eines dunklen Holztürrahmens, mit einem Riegel im Frühlingslicht.",
+  "alt_text": "KI-generierte Illustration: Nahaufnahme eines flachen Stahl-Schließblechs im Rand eines dunklen Holztürrahmens, die quadratische Öffnung leer, im Frühlingslicht.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -47,11 +47,11 @@
       "schloss"
     ],
     "kamera": "makro",
-    "camera_angle": "macro view at the height of the lock, almost parallel to the door edge, the steel strike plate fills the upper half of the frame and the lower third stays dark and calm",
-    "subject_main": "a close macro view of a brushed steel strike plate set into the edge of a dark oak door frame, with a square bolt resting in its opening",
+    "camera_angle": "macro view at the height of the lock, almost parallel to the door edge, the steel strike plate fills the upper half of the frame and the lower half stays dark and calm",
+    "subject_main": "a close macro view of a brushed steel strike plate set into the edge of a dark oak door frame, the square opening of the plate is empty",
     "subject_details": [
       "The strike plate is a flat steel plate with two round recesses and a square opening for the bolt",
-      "The bolt is a solid steel bar with a rounded tip, resting in the opening without touching the edge",
+      "The square opening in the plate is empty and shows only the dark shadow of the frame behind it",
       "The screw heads around the plate are plain, round and slightly worn",
       "The oak frame shows fine grain and small dark grooves close to the plate",
       "Fine dust sits in the corner of one recess",
@@ -59,7 +59,7 @@
     ],
     "counts": [
       "exactly one strike plate",
-      "exactly one bolt"
+      "exactly one square opening"
     ],
     "scene_location": "the edge of an old oak door frame inside a house in early spring, a pale plain wall beside the frame",
     "scene_details": [
@@ -82,6 +82,6 @@
     "intent_en": "precise, technical calm; a steel strike plate and bolt in close detail",
     "story_en": "the steel strike plate and bolt of a sturdy oak door, examined in close detail",
     "focus_point_en": "the square opening of the steel strike plate",
-    "pruefen_de": "Genau ein Schließblech aus Stahl, genau ein Riegel, keine Schrift, keine Prägung, keine Zeichen, untere Bildhälfte ruhig für Text."
+    "pruefen_de": "Genau ein Schließblech aus Stahl mit leerer Öffnung, kein Riegel im Bild, keine Schrift, keine Prägung, keine Zeichen; untere Bildhälfte ruhig für Text."
   }
 }

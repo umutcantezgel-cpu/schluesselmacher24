@@ -15,43 +15,43 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a plain white card, a small black transponder and a grey key fob lying in a loose row on a pale wooden table",
+    "main": "a plain white plastic transponder key fob and a plain white access card lying side by side on a pale wooden table, seen from slightly above",
     "details": [
-      "The card is thin, plain white and shows no print or markings at all",
-      "The transponder is a small flat black housing with rounded edges",
-      "The key fob is a short plastic loop with a plain grey body",
-      "All three objects lie flat with their top sides up towards the lens",
-      "A blurred wooden door with a brass lever handle stands far behind them",
-      "Soft daylight shows the fine grain of the wood"
+      "The key fob is a rounded white plastic shape with a small loop",
+      "A small metal ring hangs from the loop of the fob",
+      "The access card is a thin flat white card with a smooth surface",
+      "Both items have a plain matt finish with no marks at all",
+      "The pale wood shows fine natural grain",
+      "Soft daylight from the left makes the plastic look matt"
     ],
     "exact_counts": [
-      "exactly one white card",
-      "exactly one transponder",
-      "exactly one key fob"
+      "exactly one key fob",
+      "exactly one access card"
     ],
-    "emotional_intent": "calm, modern access; simple media for an electronic door",
-    "what_the_image_says": "a white card and a black transponder laid out beside a quiet door"
+    "emotional_intent": "clear and calm; the access medium that opens an electronic door",
+    "what_the_image_says": "a plain white key fob and access card on a pale wooden table, the media for an electronic door"
   },
   "scene": {
-    "location": "a pale wooden table in the entrance area of a small office building, soft daylight from the side",
+    "location": "a pale wooden table in a small office in early spring, soft daylight from the left, a calm pale wall in the background",
     "details": [
-      "A blurred wooden door stands in the background",
-      "The table is clean and empty except for the objects",
-      "A soft shadow of a window frame falls across the pale wall",
-      "The room is calm and bright"
+      "The table is clean with faint traces of use",
+      "A folded dark grey cloth lies far out of focus at the right edge",
+      "The background wall is pale and calm"
     ],
     "season": [
       "Season: early spring in central Germany (the last days of March).",
       "If outdoors or seen through a window: fresh light, first green on hedges and trees, a few early flowers possible, no summer foliage."
     ],
     "props_allowed": [
-      "a soft shadow of a window frame"
+      "a folded dark grey cloth out of focus"
     ],
     "props_forbidden": [
       "packaging",
       "price tags",
       "paper documents",
-      "keys hanging on hooks",
+      "keys with logos",
+      "people",
+      "lettering",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,8 +86,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "half close view from slightly above, the objects sit in the left two thirds of the frame and the right third stays soft and empty",
-    "focus_point": "the white card and the black transponder",
+    "angle": "eye level close view across a pale wooden table, the key fob and the access card sit in the left half of the frame and the right half stays calm and empty",
+    "focus_point": "the key fob in front",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -166,20 +166,24 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Readers and keypads in matt anthracite or white plastic with a fine texture and a subtle glass front.",
-    "Letterboxes and lockers in powder-coated steel; cam lock faces in satin nickel."
+    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
     "Electronic access readers, keypads and transponders are generic, plain and modern; keypad buttons are completely blank.",
     "Screens are switched off or show only a plain, soft colour without any symbols or text.",
     "Cables, if visible, are tidy and plausible.",
-    "Furniture locks, letterbox locks and locker locks are small cam locks with a plain round face and a keyway.",
-    "Letterboxes and lockers have no name labels and no numbers.",
+    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
+    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
+    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
+    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A wall reader or keypad is about the size of a hand; a transponder fob about the size of a thumb."
+    "A wall reader or keypad is about the size of a hand; a transponder fob about the size of a thumb.",
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

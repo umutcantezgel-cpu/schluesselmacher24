@@ -3,9 +3,9 @@
   "headline": "Brauche ich eine Hauptschlüsselanlage?",
   "unterzeile": "Ein Schlüssel, der alle Türen der Anlage öffnet, oft bei Leitung oder Verwaltung",
   "slides": [],
-  "caption_instagram": "Eine Frage zur Planung einer Schließanlage: Brauche ich einen Schlüssel, der alle Türen öffnet?\n\nGemeint ist ein Schlüssel, der alle Türen der Anlage öffnet, oft bei Leitung, Haustechnik oder Verwaltung. Gibt es ihn, spricht man von einer Hauptschlüsselanlage (HS).\n\nGibt es ihn bewusst nicht, ist häufig eine Zentralschlossanlage (Z) die passende Form. Wenn jeder Schlüssel jede Tür öffnen darf, brauchen Sie keinen Schließplan mit Ebenen.\n\nDiese Angabe bestimmt, welche Fragen im Projekt folgen.",
-  "caption_facebook": "Eine Frage zur Planung einer Schließanlage: Brauche ich einen Schlüssel, der alle Türen öffnet?\n\nGemeint ist ein Schlüssel, der alle Türen der Anlage öffnet, oft bei Leitung, Haustechnik oder Verwaltung. Gibt es ihn, spricht man von einer Hauptschlüsselanlage (HS). Gibt es ihn bewusst nicht, ist häufig eine Zentralschlossanlage (Z) die passende Form.",
-  "caption_linkedin": "Eine Frage zur Planung einer Schließanlage: Brauche ich einen Schlüssel, der alle Türen der Anlage öffnet?\n\nGemeint ist ein Schlüssel, der alle Türen der Anlage öffnet, oft bei Leitung, Haustechnik oder Verwaltung. Gibt es ihn, spricht man von einer Hauptschlüsselanlage (HS). Gibt es ihn bewusst nicht, ist häufig eine Zentralschlossanlage (Z) die passende Form.\n\nFür die Planung heißt das: Wenn jeder Schlüssel jede Tür öffnen darf, brauchen Sie keinen Schließplan mit Ebenen. Rechnen Sie Ersatzschlüssel und Vertretungen ein, denn eine spätere Nachbestellung ist möglich, aber aufwendiger als die Fertigung in einem Zug.\n\nMechanische Schließanlagen planen wir mit Systemen von ABUS und BKS. Weitere Hersteller oder Sonderlösungen gibt es auf Anfrage.",
+  "caption_instagram": "Eine Frage zur Planung einer Schließanlage: Brauche ich einen Schlüssel, der alle Türen öffnet?\n\nGemeint ist ein Schlüssel, der alle Türen der Anlage öffnet, oft bei Leitung, Haustechnik oder Verwaltung. Gibt es ihn, spricht man von einer Hauptschlüsselanlage (HS).\n\nGibt es ihn bewusst nicht, ist häufig eine Zentralschlossanlage (Z) die passende Form. Wenn jeder Schlüssel jede Tür öffnen darf, brauchen Sie keinen Schließplan mit Ebenen.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Eine Frage zur Planung einer Schließanlage: Brauche ich einen Schlüssel, der alle Türen öffnet?\n\nGemeint ist ein Schlüssel, der alle Türen der Anlage öffnet, oft bei Leitung, Haustechnik oder Verwaltung. Gibt es ihn, spricht man von einer Hauptschlüsselanlage (HS). Gibt es ihn bewusst nicht, ist häufig eine Zentralschlossanlage (Z) die passende Form.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Eine Frage zur Planung einer Schließanlage: Brauche ich einen Schlüssel, der alle Türen der Anlage öffnet?\n\nGemeint ist ein Schlüssel, der alle Türen der Anlage öffnet, oft bei Leitung, Haustechnik oder Verwaltung. Gibt es ihn, spricht man von einer Hauptschlüsselanlage (HS). Gibt es ihn bewusst nicht, ist häufig eine Zentralschlossanlage (Z) die passende Form.\n\nWenn jeder Schlüssel jede Tür öffnen darf, brauchen Sie keinen Schließplan mit Ebenen. Rechnen Sie Ersatzschlüssel und Vertretungen ein, denn eine spätere Nachbestellung ist möglich, aber aufwendiger als die Fertigung in einem Zug.\n\nMechanische Schließanlagen planen wir mit Systemen von ABUS und BKS. Weitere Hersteller oder Sonderlösungen gibt es auf Anfrage.",
   "caption_google": "Gemeint ist ein Schlüssel, der alle Türen der Anlage öffnet. Gibt es ihn, spricht man von einer Hauptschlüsselanlage (HS). Gibt es ihn bewusst nicht, ist häufig eine Zentralschlossanlage (Z) die passende Form.",
   "story_text": "Hauptschlüsselanlage: ein Schlüssel für alle Türen",
   "hashtags_thema": [
@@ -13,8 +13,8 @@
     "Hauptschlüsselanlage",
     "Schließplan"
   ],
-  "alt_text": "KI-generierte Illustration: drei gleiche Messingschlüssel liegen nebeneinander auf einem hellen Eichenholztisch, von oben gesehen, im unteren Bereich bleibt die Fläche ruhig.",
-  "berechtigung_noetig": false,
+  "alt_text": "KI-generierte Illustration: gleich geformte Messingschlüssel liegen in einer Reihe auf einem hellen Eichenholztisch, von oben gesehen, im unteren Bereich bleibt die Fläche ruhig.",
+  "berechtigung_noetig": true,
   "belege": [
     {
       "aussage": "Ein Schlüssel für alle Türen",
@@ -39,18 +39,21 @@
     {
       "aussage": "Systeme von ABUS und BKS",
       "zitat": "Mechanische Schließanlagen planen wir mit Systemen von ABUS und BKS."
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen bei Schließanlagen-Bestellung",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "schluessel",
-      "werkzeug"
+      "schluessel"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight top down view over a pale oak table, the three keys sit in the upper two thirds of the frame and the lower third stays empty",
+    "camera_angle": "straight top down view over a pale oak table, the three keys sit in the upper half of the frame and the lower half stays empty",
     "subject_main": "exactly three identical brass keys lying parallel side by side on a pale oak table, seen from directly above",
     "subject_details": [
-      "Each key is a flat brass blade with a simple round bow and a standard bit with cuts",
+      "Each key is a slim brass blade with a row of cuts along one edge and a simple round bow",
       "The three keys lie parallel to each other with their bows aligned on one side",
       "The brass surface is smooth and shows only a faint wear shine",
       "The pale oak table has a fine horizontal grain across the whole frame",

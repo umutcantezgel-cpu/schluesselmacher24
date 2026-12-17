@@ -33,7 +33,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a steel push bar and a small control module prepared for an escape door system"
   },
   "scene": {
-    "location": "a plain workshop table made of pale oak in winter daylight, with a neutral grey wall far behind",
+    "location": "a plain workshop table made of pale oak in winter daylight",
     "details": [
       "A folded dark cloth lies at the far edge of the table",
       "Soft daylight falls from the upper left onto the wood",
@@ -70,8 +70,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -89,7 +89,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight top down view over a light wooden table, the push bar and the module sit on the right two thirds of the frame and the left third stays free",
+    "angle": "straight top down view over a light wooden table, the push bar and the module sit on the right half of the frame and the left half stays free",
     "focus_point": "the release plate on the push bar",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

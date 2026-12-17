@@ -15,30 +15,29 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a mortise lock with a compact dark grey motor housing set into the edge of a light oak door leaf, a thin cable running from the housing into the wood",
+    "main": "a motorised mortise lock pushed halfway into the milled pocket in the narrow edge of an open light oak door, the front half of its steel case still outside the wood, with a compact dark grey motor housing and a thin cable",
     "details": [
-      "The lock case is a rectangular steel box with rounded corners, set flush into a milled pocket in the door edge",
-      "The compact motor housing sits on one side of the lock case with a short round shaft",
-      "The bolt is retracted and shows as a flat steel tongue at the edge of the door",
-      "A thin cable enters the door leaf through a small drilled hole beside the lock",
-      "The light oak planks of the door run vertically with a fine grain",
-      "Fine machining marks are visible on the steel surface of the lock case",
-      "The surface of the door around the lock is smooth and without scratches"
+      "The steel lock case is a flat rectangular box with rounded corners, about half of it still sticking out of the pocket",
+      "A compact dark grey motor housing sits on the lower part of the visible case",
+      "The flat steel faceplate at the front of the case stands a short distance away from the door edge",
+      "A thin black cable leaves the case and disappears into the milled pocket",
+      "The light oak door edge shows a clean rectangular pocket and a fine vertical grain",
+      "Fine machining marks are visible on the steel surface of the lock case"
     ],
     "exact_counts": [
       "exactly one mortise lock",
       "exactly one motor housing",
-      "exactly one door leaf"
+      "exactly one door"
     ],
     "emotional_intent": "a clean close view of a modern lock mechanism in a calm home, technical and reliable",
-    "what_the_image_says": "a mortise lock with a small motor housing set into a light oak door in a calm hallway"
+    "what_the_image_says": "a motorised mortise lock being fitted into the edge of a light oak door in a calm hallway"
   },
   "scene": {
     "location": "an interior hallway with pale plaster walls in winter daylight and a wooden floor softly out of focus",
     "details": [
       "Soft light falls from the side onto the door edge",
-      "The wall next to the door is smooth plaster without marks",
-      "A folded dark cloth lies out of focus on a wooden chest at the far wall"
+      "The wall behind the open door is smooth pale plaster, out of focus",
+      "The lower half of the frame shows only the plain oak door edge and the softly blurred floor"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -46,8 +45,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a wooden chest out of focus",
-      "a folded dark cloth"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "keys",
@@ -71,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -90,8 +88,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "half close view from the front at eye level, the lock sits in the upper middle of the frame and the lower part stays free",
-    "focus_point": "the motor housing beside the lock case",
+    "angle": "half close view from the side at the height of the lock, the lock and the door edge around it sit in the upper half of the frame, the lower half stays a calm plain stretch of the oak door edge",
+    "focus_point": "the motor housing on the visible part of the lock case",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

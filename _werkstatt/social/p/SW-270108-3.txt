@@ -22,7 +22,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "A worn stone threshold lies in front of the door, slightly damp",
       "Small window panes with thin frames sit above the door, with no curtains visible",
       "The roof edge above the house is covered with dark roof tiles",
-      "Thin frost lies along the edges of the cobblestones at the foot of the wall"
+      "Thin frost lies along the edges of the cobblestones at the foot of the wall",
+      "The iron latch is fixed on the outside with no visible screws"
     ],
     "exact_counts": [
       "exactly one side door",
@@ -75,8 +76,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."

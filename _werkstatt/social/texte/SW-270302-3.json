@@ -3,17 +3,17 @@
   "headline": "Sechs Dörfer, eine Postleitzahl",
   "unterzeile": "Schöffengrund: Nennen Sie am Telefon Dorf und Straße",
   "slides": [],
-  "caption_instagram": "Die Gemeinde Schöffengrund besteht aus sechs früher selbständigen Dörfern: Laufdorf, Niederquembach, Niederwetz, Oberquembach, Oberwetz und Schwalbach. Für die ganze Gemeinde gilt eine Postleitzahl, 35641.\n\nManche Anschriften nennen gar kein Dorf. Geben Sie am Telefon deshalb Dorf und Straße an.\n\nDrei der sechs alten Ortskerne sind als Gesamtanlage ins hessische Denkmalverzeichnis eingetragen: Laufdorf, Schwalbach und Oberwetz. Bevor Sie dort eine sichtbare Haustür, ein Hoftor oder Beschläge erneuern, fragen Sie die Untere Denkmalschutzbehörde des Lahn-Dill-Kreises.\n\nUnser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_instagram": "Die Gemeinde Schöffengrund besteht aus sechs früher selbständigen Dörfern: Laufdorf, Niederquembach, Niederwetz, Oberquembach, Oberwetz und Schwalbach. Für die ganze Gemeinde gilt eine Postleitzahl, 35641.\n\nManche Anschriften nennen gar kein Dorf, etwa die der Gemeindeverwaltung. Geben Sie am Telefon deshalb Dorf und Straße an.\n\nDrei der sechs alten Ortskerne sind als Gesamtanlage ins hessische Denkmalverzeichnis eingetragen: Laufdorf, Schwalbach und Oberwetz. Bevor Sie dort eine sichtbare Haustür, ein Hoftor oder Beschläge erneuern, fragen Sie die Untere Denkmalschutzbehörde des Lahn-Dill-Kreises.\n\nUnser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
   "caption_facebook": "Schöffengrund hat sechs Dörfer und eine Postleitzahl, 35641. Laufdorf, Niederquembach, Niederwetz, Oberquembach, Oberwetz und Schwalbach gehören zur Gemeinde.\n\nManche Anschriften nennen gar kein Dorf. Geben Sie am Telefon deshalb Dorf und Straße an.\n\nDrei der sechs alten Ortskerne sind als Gesamtanlage ins hessische Denkmalverzeichnis eingetragen: Laufdorf, Schwalbach und Oberwetz. Bevor Sie dort eine sichtbare Haustür, ein Hoftor oder Beschläge erneuern, fragen Sie die Untere Denkmalschutzbehörde des Lahn-Dill-Kreises.",
-  "caption_linkedin": "Für alle, die Objekte im Lahn-Dill-Kreis betreuen oder planen: Bei Schöffengrund zählt die genaue Anschrift.\n\nDie Gemeinde besteht aus sechs früher selbständigen Dörfern: Laufdorf, Niederquembach, Niederwetz, Oberquembach, Oberwetz und Schwalbach. Für die ganze Gemeinde gilt eine Postleitzahl, 35641.\n\nManche Anschriften nennen gar kein Dorf. Bei Rückfragen am Telefon geben Sie deshalb Dorf und Straße an.\n\nFür Arbeiten im Bestand ist der Denkmalschutz wichtig. Drei der sechs alten Ortskerne sind als Gesamtanlage ins hessische Denkmalverzeichnis eingetragen: Laufdorf, Schwalbach und Oberwetz. Bevor Sie dort eine sichtbare Haustür, ein Hoftor oder Beschläge erneuern, fragen Sie die Untere Denkmalschutzbehörde des Lahn-Dill-Kreises.\n\nUnser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
-  "caption_google": "Schöffengrund ist eine Gemeinde im Lahn-Dill-Kreis mit sechs Dörfern unter der Postleitzahl 35641. Nennen Sie uns am Telefon bitte Dorf und Straße.",
+  "caption_linkedin": "Die Gemeinde Schöffengrund besteht aus sechs früher selbständigen Dörfern: Laufdorf, Niederquembach, Niederwetz, Oberquembach, Oberwetz und Schwalbach. Für die ganze Gemeinde gilt eine Postleitzahl, 35641.\n\nManche Anschriften nennen gar kein Dorf, etwa die der Gemeindeverwaltung. Geben Sie am Telefon deshalb Dorf und Straße an.\n\nDrei der sechs alten Ortskerne sind als Gesamtanlage ins hessische Denkmalverzeichnis eingetragen: Laufdorf, Schwalbach und Oberwetz. Bevor Sie an einem Haus in diesen Kernen eine sichtbare Haustür, ein Hoftor oder Beschläge erneuern, fragen Sie die Untere Denkmalschutzbehörde des Lahn-Dill-Kreises.\n\nUnser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_google": "Schöffengrund ist eine Gemeinde im Lahn-Dill-Kreis mit sechs Dörfern unter der Postleitzahl 35641. Geben Sie uns am Telefon Dorf und Straße an.",
   "story_text": "Schöffengrund: sechs Dörfer, eine Postleitzahl",
   "hashtags_thema": [
     "Schöffengrund",
     "Ortskunde",
     "Denkmalschutz"
   ],
-  "alt_text": "KI-generierte Illustration: ein gepflasterter Hof vor einer alten grauen Scheune in einem Dorf im Winter, an der Wand liegt ein ordentlicher Stapel Brennholz.",
+  "alt_text": "KI-generierte Illustration: eine alte graue Bruchsteinmauer mit einer schmalen Holztür am Rand eines Dorfes im Winter.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -47,45 +47,46 @@
   ],
   "motiv": {
     "objektklassen": [
+      "tuer",
       "gebaeude"
     ],
     "kamera": "weit",
-    "camera_angle": "low eye level across a cobbled yard, the whole yard and the grey barn wall visible",
-    "subject_main": "a cobbled yard in front of an old barn in a village in winter, with a neat stack of split firewood against a grey stone wall on the right side of the frame",
+    "camera_angle": "low eye level view along an old grey stone wall, the subject sits in the right half of the frame, the left half stays calm and dark",
+    "subject_main": "a narrow weathered wooden door set into an old grey fieldstone wall on the right side of the frame, at the edge of a village in winter",
     "subject_details": [
       "The stone wall is built from rough grey fieldstones with fine mortar lines between them",
-      "The firewood stack is made of split beech logs of equal length, laid in neat rows",
-      "The barn has a plain timber gate of dark stained planks, closed",
-      "Frost lies in the joints of the cobbles and along the top edge of the wall",
-      "A single iron hook is fixed to the wall beside the firewood",
-      "The cobbles in the centre are slightly damp from melting frost"
+      "The door leaf is made of dark weathered planks with iron strap hinges on its left side",
+      "A simple iron lever handle sits on the right side of the door and points towards the hinge side",
+      "The door is closed and stands flush in the wall",
+      "Frost lies in the mortar joints and along the top edge of the wall",
+      "The ground in front of the door is bare, slightly damp grey stone"
     ],
     "counts": [
-      "exactly one barn",
-      "exactly one stack of firewood"
+      "exactly one door",
+      "exactly one stone wall"
     ],
-    "scene_location": "a quiet cobbled yard at the edge of a small village in central Hesse in winter",
+    "scene_location": "the edge of a small village in central Hesse in winter, a quiet lane in front of an old wall",
     "scene_details": [
-      "A bare tree reaches into the upper left corner, out of focus",
-      "A low wooden bench leans against the far side of the barn, out of focus",
-      "The sky is pale and overcast, with soft even daylight"
+      "A bare tree reaches into the upper right corner, out of focus",
+      "The sky is pale and overcast, with soft even daylight",
+      "The background is a blurred grey wall"
     ],
     "props_allowed": [
-      "split firewood",
-      "an iron hook"
+      "an iron boot scraper out of focus"
     ],
     "props_forbidden": [
       "signage",
       "house numbers",
       "parked cars",
       "mailboxes",
-      "people"
+      "people",
+      "packaging"
     ],
     "haende": false,
     "aussen": true,
-    "intent_en": "calm, rooted village life; a quiet place with a long local history",
-    "story_en": "a quiet courtyard of a village in the region, in winter light",
-    "focus_point_en": "the stack of firewood against the stone wall",
-    "pruefen_de": "Genau eine Scheune, genau ein Holzstapel, keine Schrift, keine Hausnummer, kein Auto, linke Bildhälfte ruhig für Text."
+    "intent_en": "a quiet old village door in a stone wall, rooted and local, with listed historic character",
+    "story_en": "a narrow wooden door in an old stone wall at the edge of a village in winter light",
+    "focus_point_en": "the iron lever handle on the wooden door",
+    "pruefen_de": "Genau eine Holztür in einer Bruchsteinmauer, keine Schrift, keine Hausnummer, keine Menschen, linke Bildhälfte ruhig für Text."
   }
 }

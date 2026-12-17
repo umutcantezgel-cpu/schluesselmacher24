@@ -20,9 +20,9 @@
       "text": "Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht."
     }
   ],
-  "caption_instagram": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind.\n\nDas Sperren erledigen Sie in der Verwaltung der Anlage. Bei einem Onlinesystem wirkt die Sperre ohne Gang zur Tür. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss sie mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nEin Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium. Die Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nUnser Tipp: Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht. Wir brauchen sie bei der Einrichtung ohnehin.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind.\n\nDas Sperren erledigen Sie in der Verwaltung der Anlage. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss die Sperre mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nUnser Tipp: Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_linkedin": "Ein verlorener Transponder ist kein Grund, gleich die Schließung zu tauschen. Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind.\n\nDas Sperren läuft über die Verwaltung der Anlage. Die Wirkung hängt von der Verwaltungsart ab. Bei einem Onlinesystem wirkt die Sperre ohne Gang zur Tür. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss sie mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nEin Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium. Die Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nFür Hausverwaltungen und Betriebe heißt das: Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht. Darin stehen Gruppe, Zeitraum und Zeitfenster der einzelnen Berechtigungen. Wir brauchen sie bei der Einrichtung ohnehin.",
+  "caption_instagram": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind.\n\nDas Sperren erledigen Sie in der Verwaltung der Anlage. Bei einem Onlinesystem wirkt die Sperre ohne Gang zur Tür. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss sie mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nEin Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium. Die Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nUnser Tipp: Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht. Wir brauchen sie bei der Einrichtung ohnehin.",
+  "caption_facebook": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind.\n\nDas Sperren erledigen Sie in der Verwaltung der Anlage. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss die Sperre mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nUnser Tipp: Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht.",
+  "caption_linkedin": "Verlorener Transponder: Medium sperren, Zylinder bleiben.\n\nGeht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind, und ganze Schließungen müssen Sie nicht austauschen.\n\nDas Sperren läuft über die Verwaltung der Anlage. Die Wirkung hängt von der Verwaltungsart ab. Bei einem Onlinesystem wirkt die Sperre ohne Gang zur Tür. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss sie mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nEin Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium. Die Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nVorbereiten: Legen Sie eine Liste der Nutzer und Berechtigungen an. Darin stehen Gruppe, Zeitraum und Zeitfenster der einzelnen Berechtigungen. Wir brauchen sie bei der Einrichtung ohnehin.",
   "caption_google": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium in der Verwaltung der Anlage. Die Zylinder bleiben dabei, wie sie sind. Bei Offlinesystemen muss die Sperre mit einem Programmiergerät an die Türen gebracht werden.",
   "story_text": "Verlorener Transponder? Medium sperren statt Zylinder tauschen",
   "hashtags_thema": [
@@ -30,8 +30,8 @@
     "Transponder",
     "Schließanlage"
   ],
-  "alt_text": "KI-generierte Illustration: ein kleiner schwarzer Transponder liegt auf einem hellen Holztisch vor einer geschlossenen Stahltür, daneben ein elektronischer Leser an der Wand.",
-  "berechtigung_noetig": true,
+  "alt_text": "KI-generierte Illustration: ein kleiner schwarzer Schlüsselanhänger liegt auf einem hellen Holztisch vor einer grauen Stahltür, daneben ein schwarzer elektronischer Leser an der Wand.",
+  "berechtigung_noetig": false,
   "belege": [
     {
       "aussage": "Medium sperren, Zylinder bleiben",
@@ -58,8 +58,12 @@
       "zitat": "Legen Sie eine Liste der Nutzer und Berechtigungen an."
     },
     {
-      "aussage": "Nachweis Schlüssel anfertigen (Zutrittsmedium)",
-      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+      "aussage": "Zeitraum und Zeitfenster in der Liste",
+      "zitat": "Darin stehen Gruppe, Zeitraum und Zeitfenster der einzelnen Berechtigungen."
+    },
+    {
+      "aussage": "Schließungen nicht austauschen",
+      "zitat": "ganze Schließungen müssen Sie nicht austauschen"
     }
   ],
   "motiv": {
@@ -68,10 +72,10 @@
       "tuer"
     ],
     "kamera": "weit",
-    "camera_angle": "wide view down a plain corridor, the steel door and the wall reader sit in the middle of the frame, the wooden table fills the lower foreground",
+    "camera_angle": "wide view down a plain corridor from slightly low, the reader and the steel door sit in the lower half of the frame, the upper half is a calm pale wall",
     "subject_main": "a steel door in a plain corridor with a black electronic reader mounted on the wall beside it, and a small key fob lying on a wooden table in the foreground",
     "subject_details": [
-      "The steel door is painted matte grey and its lever handle points towards the hinge side of the door",
+      "The steel door is painted matte grey with a plain lever handle and no visible screws",
       "The black reader is a flat rectangular unit mounted at a natural height on the wall next to the door frame",
       "A small black key fob with a thin plastic loop lies on the wooden table in the foreground",
       "The fob has a smooth surface without any engraving or markings",
@@ -83,7 +87,7 @@
       "exactly one reader",
       "exactly one key fob"
     ],
-    "scene_location": "a plain modern corridor in a small administration building in central Hesse, quiet and empty",
+    "scene_location": "a plain modern corridor in a small administration building, quiet and empty",
     "scene_details": [
       "A closed wooden cabinet stands far out of focus at the far end of the corridor",
       "Soft daylight from a window at the end of the corridor falls across the floor",

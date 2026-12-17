@@ -9,20 +9,20 @@
     },
     {
       "titel": "Wofür sie passt",
-      "text": "Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge. Die Berechtigung endet, wenn der Zeitraum endet."
+      "text": "Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge."
     },
     {
       "titel": "Alte Rechte bleiben nicht stehen",
-      "text": "Sie verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben. Der Ablauf wird bei der Einrichtung festgelegt."
+      "text": "So wird verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben. Der Ablauf wird bei der Einrichtung festgelegt."
     },
     {
       "titel": "Später änderbar",
       "text": "Der Ablauf lässt sich später ändern."
     }
   ],
-  "caption_instagram": "Eine befristete Berechtigung hat einen Start und ein Ende. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nPassend ist das für Handwerk, Reinigung, Praktikum oder befristete Verträge. So bleibt eine alte Berechtigung nicht unbemerkt bestehen.\n\nDer Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern. Wenn Sie wissen möchten, wie das in Ihrem Betrieb aussehen kann, sprechen Sie uns an.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Eine befristete Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nPassend für Handwerk, Reinigung, Praktikum oder befristete Verträge. Sie verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.",
-  "caption_linkedin": "Befristete Zugangsberechtigungen im Überblick. Eine Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat. Die Berechtigung endet, wenn der Zeitraum endet. Start- und Enddatum legen den Zeitraum fest, in dem das Medium öffnet.\n\nDas passt für Handwerk, Reinigung, Praktikum oder befristete Verträge. Sie verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.\n\nDer Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern.",
+  "caption_instagram": "Eine befristete Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nPassend ist das für Handwerk, Reinigung, Praktikum oder befristete Verträge. So wird verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.\n\nDer Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern.\n\nWischen Sie durch die Folien.",
+  "caption_facebook": "Eine befristete Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nPassend für Handwerk, Reinigung, Praktikum oder befristete Verträge. So wird verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.",
+  "caption_linkedin": "Befristete Zugangsberechtigungen im Überblick.\n\nEine Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nDas passt für Handwerk, Reinigung, Praktikum oder befristete Verträge. So wird verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.\n\nDer Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern.",
   "caption_google": "Eine befristete Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat. Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge.",
   "story_text": "Zugang mit Start- und Enddatum: danach öffnet das Medium nicht",
   "hashtags_thema": [
@@ -59,7 +59,7 @@
       "elektronik"
     ],
     "kamera": "makro",
-    "camera_angle": "low angle close to the table top, the fob fills most of the frame width",
+    "camera_angle": "low angle close to the table top, the fob sits in the lower half of the frame and the upper half stays calm pale wall",
     "subject_main": "a small black transponder fob with a round shape lying flat on a clean pale wooden table",
     "subject_details": [
       "The fob has a smooth matte surface with a soft rounded edge",

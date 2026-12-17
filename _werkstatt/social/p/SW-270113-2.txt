@@ -15,11 +15,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "the edge of a solid wooden entrance door with a steel deadbolt and a security cylinder set into it",
+    "main": "the edge of a solid wooden entrance door with a steel deadbolt in the edge and a security cylinder set into the front of the door beside it",
     "details": [
       "The door edge is made of solid dark oak with a clean vertical grain",
-      "A flat steel deadbolt sits in a recess in the edge, its bolt slightly extended",
-      "A security cylinder with a round brushed steel front is mounted above the bolt",
+      "A flat steel deadbolt is mounted on the door edge, its bolt slightly extended",
+      "A security cylinder with a round brushed steel front sits on the front of the door just above the bolt, seen at an angle",
       "Two small steel screws fix the lock plate to the door edge",
       "The surfaces show fine machining marks and no scratches",
       "The door edge sits in front of a pale plastered wall, out of focus"
@@ -68,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +87,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close eye level view of the door edge, the lock fills the upper third of the frame",
+    "angle": "close eye level view of the door edge, the lock sits in the upper half of the frame, the lower half stays calm",
     "focus_point": "the steel deadbolt in its recess",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

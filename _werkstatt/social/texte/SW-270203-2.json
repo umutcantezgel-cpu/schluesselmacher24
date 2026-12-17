@@ -3,17 +3,17 @@
   "headline": "Ein Zusatzschloss für Ihre Tür",
   "unterzeile": "Verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht wird",
   "slides": [],
-  "caption_instagram": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser. Dazu kommt die Sicherung der Bandseite, also der Seite mit den Türbändern.\n\nGeeignet ist das für Wohnungstüren und Nebentüren. Ein Zusatzschloss lässt sich außerdem mit weiterem mechanischem Schutz kombinieren.",
-  "caption_facebook": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser, dazu die Sicherung der Bandseite, also der Seite mit den Türbändern. Geeignet ist das für Wohnungstüren und Nebentüren.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Türen betreuen: Türzusatzschlösser als zweite Verriegelung.\n\nEin Zusatzschloss verriegelt die Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser. Dazu kommt die Sicherung der Bandseite, also der Seite mit den Türbändern. Geeignet ist das für Wohnungstüren und Nebentüren.\n\nEin Zusatzschloss lässt sich mit weiterem mechanischem Schutz kombinieren. Eine bestehende Tür bekommt so eine zweite Verriegelung, ohne dass sie getauscht wird.",
-  "caption_google": "Türzusatzschlösser: Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal, ohne dass die Tür getauscht werden muss. Zur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser, dazu die Sicherung der Bandseite. Geeignet für Wohnungstüren und Nebentüren.",
+  "caption_instagram": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser. Sie bieten die Sicherung der Bandseite, also der Seite mit den Türbändern.\n\nGeeignet ist das für Wohnungstüren und Nebentüren. Ein Zusatzschloss lässt sich außerdem mit weiterem mechanischem Schutz kombinieren.\n\nDie Anfrage starten Sie im Onlineshop SCHLÜSSELMACHER24.",
+  "caption_facebook": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser mit Sicherung der Bandseite, also der Seite mit den Türbändern. Geeignet ist das für Wohnungstüren und Nebentüren.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Türen betreuen: Türzusatzschlösser als zweite Verriegelung.\n\nEin Zusatzschloss verriegelt die Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser. Sie bieten die Sicherung der Bandseite, also der Seite mit den Türbändern. Geeignet ist das für Wohnungstüren und Nebentüren.\n\nEin Zusatzschloss lässt sich mit weiterem mechanischem Schutz kombinieren. Eine bestehende Tür bekommt so eine zweite Verriegelung, ohne dass sie getauscht wird.",
+  "caption_google": "Türzusatzschlösser: Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal, ohne dass die Tür getauscht werden muss. Zur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser mit Sicherung der Bandseite. Geeignet für Wohnungstüren und Nebentüren.",
   "story_text": "Zusatzschloss: die Tür ein zweites Mal verriegeln",
   "hashtags_thema": [
     "Zusatzschloss",
     "Türsicherung",
     "Wohnungstür"
   ],
-  "alt_text": "KI-generierte Illustration: ein Kastenzusatzschloss aus Stahl innen auf einer dunklen Holztür, sein Riegel greift in einen Schließkasten am Türrahmen, Nahaufnahme.",
+  "alt_text": "KI-generierte Illustration: ein Kastenzusatzschloss aus Stahl innen auf einer dunklen Holztür, daneben ein Schließkasten am Türrahmen, Nahaufnahme.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -39,6 +39,10 @@
     {
       "aussage": "Mit weiterem mechanischem Schutz kombinierbar",
       "zitat": "Lässt sich mit weiterem mechanischem Schutz kombinieren"
+    },
+    {
+      "aussage": "Ablauf: Anfrage starten",
+      "zitat": "Anfrage starten"
     }
   ],
   "motiv": {
@@ -47,12 +51,12 @@
       "tuer"
     ],
     "kamera": "makro",
-    "camera_angle": "close macro view from slightly below, the bolt between lock box and keeper box fills the upper two thirds of the frame, the lower third stays calm",
-    "subject_main": "a satin steel rim lock box mounted on the inner surface of a dark wooden apartment door, its solid bolt extended into a matching steel keeper box on the door frame",
+    "camera_angle": "close macro view from slightly below, the lock box and keeper box fill the upper half of the frame, the lower half stays calm",
+    "subject_main": "a satin steel rim lock box mounted on the inner surface of a dark wooden apartment door, next to a matching steel keeper box on the door frame",
     "subject_details": [
       "The lock box is a plain rectangular steel housing with rounded corners, screwed flat onto the inner surface of the door next to the frame",
       "The keeper box is a smaller closed steel housing screwed onto the front of the door frame, level with the lock box",
-      "A solid square steel bolt reaches across the narrow gap between door and frame into the keeper box",
+      "The narrow gap between door and frame runs straight between the two housings",
       "A plain round steel thumb turn sits on the front of the lock box",
       "Plain screw heads fix both housings to the wood",
       "A few fine machining marks are visible on the steel surface"
@@ -84,7 +88,7 @@
     "aussen": false,
     "intent_en": "solid, practical additional protection for a door; a steel rim lock close up",
     "story_en": "a steel rim lock on the inner side of a dark wooden door locks it a second time",
-    "focus_point_en": "the steel bolt entering the keeper box",
-    "pruefen_de": "Genau ein Kastenzusatzschloss innen auf dem Türblatt, der Riegel greift in genau einen Schließkasten am Rahmen, keine Schrift oder Prägung, keine Schlüssel, untere Bildhälfte ruhig für Text."
+    "focus_point_en": "the steel keeper box on the door frame",
+    "pruefen_de": "Genau ein Kastenzusatzschloss innen auf dem Türblatt, neben genau einem Schließkasten am Rahmen, keine Schrift oder Prägung, keine Schlüssel, untere Bildhälfte ruhig für Text."
   }
 }

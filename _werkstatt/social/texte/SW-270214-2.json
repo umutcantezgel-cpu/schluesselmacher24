@@ -16,9 +16,9 @@
       "text": "Sinnvoll als Ergänzung, selten als einziges Medium."
     }
   ],
-  "caption_instagram": "Wer kurzfristig hinein muss, braucht keine Karte, wenn die Berechtigung auf dem Smartphone liegt. Die Berechtigung liegt dann in einer App, und es muss kein Gegenstand übergeben werden.\n\nDas ist praktisch, wenn jemand kurzfristig hinein muss und Sie keine Karte übergeben können. Vorausgesetzt wird allerdings, dass alle Beteiligten ein geeignetes Gerät haben und es bedienen wollen.\n\nSinnvoll ist die App-Steuerung als Ergänzung, selten als einziges Medium.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Die Berechtigung liegt bei dieser Lösung in einer App auf dem Smartphone. Das ist praktisch, wenn jemand kurzfristig hinein muss und Sie keine Karte übergeben können.\n\nVorausgesetzt wird, dass alle Beteiligten ein geeignetes Gerät haben und es bedienen wollen. Sinnvoll ist die Smartphone-Steuerung als Ergänzung, selten als einziges Medium.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_linkedin": "Smartphone- und App-Steuerung ist für Betriebe und Hausverwaltungen eine Option im Zutrittsthema. Wer sie einplant, sollte die Voraussetzungen kennen.\n\nDie Berechtigung liegt in einer App auf dem Smartphone. Das ist praktisch, wenn jemand kurzfristig hinein muss und keine Karte übergeben werden kann. Eine Übergabe eines Gegenstands ist dann nicht nötig.\n\nDie Lösung setzt voraus, dass alle Beteiligten ein geeignetes Gerät haben und bedienen wollen. Sinnvoll ist sie als Ergänzung, selten als einziges Medium.",
+  "caption_instagram": "Die Berechtigung liegt in einer App auf dem Smartphone. Das ist praktisch, wenn jemand kurzfristig hinein muss und Sie keine Karte übergeben können. Keine Übergabe eines Gegenstands nötig.\n\nVorausgesetzt wird allerdings, dass alle Beteiligten ein geeignetes Gerät haben und es bedienen wollen. Sinnvoll ist die App-Steuerung als Ergänzung, selten als einziges Medium.\n\nWischen Sie durch die Folien für den Überblick.",
+  "caption_facebook": "Die Berechtigung liegt bei dieser Lösung in einer App auf dem Smartphone. Das ist praktisch, wenn jemand kurzfristig hinein muss und Sie keine Karte übergeben können.\n\nVorausgesetzt wird, dass alle Beteiligten ein geeignetes Gerät haben und es bedienen wollen. Sinnvoll ist die Smartphone-Steuerung als Ergänzung, selten als einziges Medium.",
+  "caption_linkedin": "Smartphone- und App-Steuerung: die Voraussetzungen im Überblick.\n\nDie Berechtigung liegt in einer App auf dem Smartphone. Das ist praktisch, wenn jemand kurzfristig hinein muss und Sie keine Karte übergeben können. Eine Übergabe eines Gegenstands ist dann nicht nötig.\n\nDie Lösung setzt voraus, dass alle Beteiligten ein geeignetes Gerät haben und bedienen wollen. Vorab zu klären ist daher: Haben alle Beteiligten ein geeignetes Gerät, und wollen sie es bedienen? Sinnvoll ist sie als Ergänzung, selten als einziges Medium.",
   "caption_google": "Die Berechtigung liegt bei der App-Steuerung auf dem Smartphone. Das ist praktisch, wenn jemand kurzfristig hinein muss. Vorausgesetzt wird, dass alle Beteiligten ein geeignetes Gerät haben. Sinnvoll als Ergänzung, selten als einziges Medium.",
   "story_text": "Zutritt per App: die Berechtigung liegt im Smartphone",
   "hashtags_thema": [
@@ -27,7 +27,7 @@
     "Schließtechnik"
   ],
   "alt_text": "KI-generierte Illustration: Ein kleines schwarzes elektronisches Lesegerät sitzt an einer hellen Wand neben einem Holztürrahmen, davor liegt ein Smartphone mit der Rückseite nach oben auf einer Holzschwelle im Winter.",
-  "berechtigung_noetig": true,
+  "berechtigung_noetig": false,
   "belege": [
     {
       "aussage": "Berechtigung in einer App",
@@ -48,14 +48,6 @@
     {
       "aussage": "Ergänzung, selten einziges Medium",
       "zitat": "Sinnvoll als Ergänzung, selten als einziges Medium"
-    },
-    {
-      "aussage": "Nachweis Schlüssel anfertigen",
-      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
-    },
-    {
-      "aussage": "Berechtigung als Eigentümer, Mieter mit Erlaubnis oder im Auftrag",
-      "zitat": "Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag."
     }
   ],
   "motiv": {
@@ -64,7 +56,7 @@
       "tuer"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level view from the side of the door frame, the reader and the phone fill the lower two thirds of the frame",
+    "camera_angle": "close eye level view from the side of the door frame, the reader and the phone sit in the lower half of the frame, the upper half stays calm",
     "subject_main": "a small black electronic access reader mounted on a pale wall beside a wooden door frame, with a plain smartphone lying back side up on the wooden threshold below it",
     "subject_details": [
       "The reader is a small flat black box with a rounded front and a thin sensor strip, mounted at a natural height",
@@ -72,7 +64,7 @@
       "The wooden door frame beside it shows a warm brown tone and fine grain",
       "The smartphone lies back side up on the threshold, with a plain grey back and a single small lens opening",
       "The threshold is a worn oak strip with light scratches",
-      "A thin cable runs from the reader into the wall through a small round hole"
+      "A thin cable runs from the reader into the wall through a narrow gap in the plaster"
     ],
     "counts": [
       "exactly one reader",

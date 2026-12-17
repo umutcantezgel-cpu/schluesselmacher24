@@ -4,8 +4,8 @@
   "unterzeile": "Öffnen mit einer Karte, einem Code oder einem biometrischen Merkmal",
   "slides": [],
   "caption_instagram": "Hier der Begriff in einfachen Worten: der elektronische Türbeschlag.\n\nEr gibt das Öffnen über eine elektronische Berechtigung frei. Das kann eine Karte, ein Code oder ein biometrisches Merkmal sein.\n\nDIN EN 16867 beschreibt Anforderungen an solche mechatronischen Beschläge. Sie lassen sich mit passenden Schlössern kombinieren.\n\nZu beachten: Für Feuerschutztüren und Rauchschutztüren sind zusätzliche Prüfungen nötig.",
-  "caption_facebook": "Der Begriff aus unserem Lexikon: der elektronische Türbeschlag.\n\nEr gibt das Öffnen über eine elektronische Berechtigung frei. Das kann eine Karte, ein Code oder ein biometrisches Merkmal sein. Die Norm DIN EN 16867 beschreibt Anforderungen an solche mechatronischen Beschläge, die sich mit passenden Schlössern kombinieren lassen.\n\nFür Feuerschutztüren und Rauchschutztüren sind zusätzliche Prüfungen nötig.",
-  "caption_linkedin": "Im Lexikon der Schlüssel Schmiede erklären wir Begriffe in einfachen Worten: den elektronischen Türbeschlag.\n\nEin elektronischer Türbeschlag gibt das Öffnen über eine elektronische Berechtigung frei. Das kann eine Karte, ein Code oder ein biometrisches Merkmal sein.\n\nDIN EN 16867 beschreibt Anforderungen an solche mechatronischen Beschläge. Sie lassen sich mit passenden Schlössern kombinieren.\n\nZu beachten: Für Feuerschutztüren und Rauchschutztüren sind zusätzliche Prüfungen nötig. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+  "caption_facebook": "Der Begriff in einfachen Worten: der elektronische Türbeschlag.\n\nEr gibt das Öffnen über eine elektronische Berechtigung frei. Das kann eine Karte, ein Code oder ein biometrisches Merkmal sein. Die Norm DIN EN 16867 beschreibt Anforderungen an solche mechatronischen Beschläge, die sich mit passenden Schlössern kombinieren lassen.\n\nFür Feuerschutztüren und Rauchschutztüren sind zusätzliche Prüfungen nötig.",
+  "caption_linkedin": "Der Begriff in einfachen Worten, für Betriebe und Planer: der elektronische Türbeschlag.\n\nEin elektronischer Türbeschlag gibt das Öffnen über eine elektronische Berechtigung frei. Das kann eine Karte, ein Code oder ein biometrisches Merkmal sein.\n\nDIN EN 16867 beschreibt Anforderungen an solche mechatronischen Beschläge. Sie lassen sich mit passenden Schlössern kombinieren.\n\nZu beachten: Für Feuerschutztüren und Rauchschutztüren sind zusätzliche Prüfungen nötig. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
   "caption_google": "Der elektronische Türbeschlag gibt das Öffnen über eine elektronische Berechtigung frei, etwa per Karte, Code oder biometrischem Merkmal. DIN EN 16867 beschreibt Anforderungen an solche mechatronischen Beschläge. Für Feuerschutztüren und Rauchschutztüren sind zusätzliche Prüfungen nötig.",
   "story_text": "Elektronischer Türbeschlag: Öffnen mit Karte, Code oder Merkmal",
   "hashtags_thema": [
@@ -44,15 +44,14 @@
       "schloss"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level view from the inside of a door leaf, slightly to the side, the handle and the flat reader fill the right half of the frame, the upper left stays calm",
+    "camera_angle": "close view from the inside of a door leaf, slightly to the side, the handle and the flat reader fill the lower half of the frame, the upper half stays calm and plain",
     "subject_main": "a brushed steel lever handle on a dark wooden door, with a flat dark reader panel mounted on the escutcheon beside it",
     "subject_details": [
       "The lever handle points towards the hinge side of the door at a natural height",
       "The reader panel is a flat dark rectangle with rounded corners and no display",
       "The reader panel has no markings, no buttons and no visible marks at all",
       "The escutcheon under the handle is plain brushed steel with a neat screw line",
-      "The wooden door has a simple vertical plank structure with a slightly worn finish",
-      "A thin cable channel runs from the reader panel into the door frame and is barely visible"
+      "The wooden door has a simple vertical plank structure with a slightly worn finish"
     ],
     "counts": [
       "exactly one lever handle",
@@ -80,6 +79,6 @@
     "intent_en": "clear, modern and calm access control; a plain handle with a discreet reader",
     "story_en": "a discreet electronic handle on a solid wooden door in a quiet hallway",
     "focus_point_en": "the flat reader panel beside the lever handle",
-    "pruefen_de": "Genau ein Drücker zur Bandseite, genau ein flaches Lesefeld ohne Anzeige und ohne Schrift, keine Ziffern, keine Hausnummer, obere linke Bildhälfte ruhig für Text."
+    "pruefen_de": "Genau ein Drücker zur Bandseite, genau ein flaches Lesefeld ohne Anzeige und ohne Schrift, keine Ziffern, keine Hausnummer; untere Bildhälfte mit Drücker und Lesefeld, obere Bildhälfte ruhig für Text."
   }
 }

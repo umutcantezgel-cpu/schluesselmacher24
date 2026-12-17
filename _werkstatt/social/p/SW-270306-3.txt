@@ -18,7 +18,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a satin steel euro profile cylinder sitting in a pale wooden jig on a workbench, its keyway turned upwards, a few tiny brass pins lying in a shallow dish beside it",
     "details": [
       "The cylinder body has a smooth satin finish and a clean round end plate",
-      "The keyway is open and shows the pin channels in fine detail",
+      "The keyway is a narrow profiled keyway, a clean profile shaped opening turned upwards towards the camera",
       "The pale wooden jig holds the cylinder firmly with two cut-out cradles",
       "The tiny brass pins are short, round and of different lengths",
       "The shallow dish is plain and matt grey",
@@ -35,7 +35,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "scene": {
     "location": "a clean workbench in a small precision workshop in late winter",
     "details": [
-      "The lower third of the frame is calm, plain workbench surface",
+      "The lower half of the frame is calm, plain workbench surface",
       "A set of precision files hangs far out of focus on a wall behind the bench",
       "The light is soft and even, coming from the upper left"
     ],
@@ -68,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,8 +87,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close and slightly from above, the cylinder filling the upper half of the frame, the small pins lying at the lower edge",
-    "focus_point": "the open keyway with the pin channels",
+    "angle": "close and slightly from above, the subject sits in the upper half of the frame, the lower half stays calm and plain",
+    "focus_point": "the open keyway of the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -170,7 +170,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",

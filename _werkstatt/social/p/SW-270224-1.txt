@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a single brass profile cylinder lying across a steel ruler on a dark slate board, seen straight from above",
+    "main": "a single brass profile cylinder lying across a plain steel straightedge on a dark slate board, seen straight from above",
     "details": [
-      "The cylinder body has the classic euro profile outline with a round top and a narrower lower web",
-      "The steel ruler runs under the cylinder from the left edge to the right edge of the frame",
-      "Thin engraved graduation lines are visible on the ruler, without any printed markings",
-      "The threaded fixing hole sits in the middle of the web and lines up with one graduation line",
+      "The cylinder body has the classic euro profile outline with a profile shaped opening and a narrow profiled keyway on its front, seen from above",
+      "The steel straightedge runs under the cylinder from the left edge to the right edge of the frame",
+      "The straightedge is plain, with no graduation lines and no markings",
+      "A small round fixing hole sits in the middle of the web",
       "The slate board is dark grey with fine natural grain and a clean matt finish",
       "Fine machining marks are visible on the brass body"
     ],
     "exact_counts": [
       "exactly one cylinder",
-      "exactly one steel ruler"
+      "exactly one steel straightedge"
     ],
     "emotional_intent": "precise, calm measuring; a clean step by step method on a dark board",
     "what_the_image_says": "a profile cylinder laid across a steel ruler on a dark slate board"
   },
   "scene": {
-    "location": "a dark slate board on a plain workbench in a small workshop in winter",
+    "location": "a dark slate board filling the frame to its edges",
     "details": [
-      "The upper third of the frame is an empty dark slate board, calm and without objects",
+      "The upper half of the frame is an empty dark slate board, calm and without objects",
       "Soft winter daylight falls evenly across the board",
-      "A folded grey cloth lies far out of focus at the lower right edge"
+      "The slate surface is matt and shows no objects beside the cylinder and the straightedge"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,7 +44,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded grey cloth"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "calipers",
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight down from above onto a dark slate board, the cylinder lies across the middle of the frame with the steel ruler running under it",
+    "angle": "straight down from above onto a dark slate board, the subject sits in the lower half of the frame, the upper half stays calm",
     "focus_point": "the cylinder lying on the steel ruler",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -171,7 +171,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",

@@ -20,7 +20,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The letter box is a plain grey steel box with a flat front flap and a rounded top edge",
       "A small round cylinder lock sits in the middle of the front flap, its keyhole turned up",
       "The front flap is closed and shows a thin seam all around its edge",
-      "Two small screws fix the box to the wall at its upper corners",
+      "The box is mounted flush to the wall without any visible fixings",
       "The wall is pale rendered plaster with a few faint weather marks",
       "Below the box a worn stone step leads to a doorway that is out of focus at the edge"
     ],
@@ -74,8 +74,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -93,7 +93,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view from the pavement at eye level, the letter box sits in the centre left of the frame, the upper part of the frame is calm pale wall",
+    "angle": "wide view from the pavement at eye level, the letter box sits in the lower half of the frame, the upper half is calm pale wall",
     "focus_point": "the small round lock on the front flap",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

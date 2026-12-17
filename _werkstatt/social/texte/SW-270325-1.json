@@ -3,9 +3,9 @@
   "headline": "Funkfernbedienung im Autoschlüssel",
   "unterzeile": "Was die Taste sendet und dass Funk und Wegfahrsperre getrennt arbeiten",
   "slides": [],
-  "caption_instagram": "Die Taste am Autoschlüssel sendet ein Funksignal. Der Begriff dahinter heißt Funkfernbedienung.\n\nDie Funkfernbedienung sitzt im Gehäuse des Autoschlüssels. Per Taste sendet sie ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Ein Schlüssel mit Funkfernbedienung heißt Funkschlüssel.\n\nIm Gehäuse liegen eine Platine mit Sender, eine Batterie und meist der Transponder für die Wegfahrsperre. Dazu kommt der mechanische Bart.\n\nWichtig zu wissen: Funk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_facebook": "Der Begriff aus unserem Lexikon: die Funkfernbedienung.\n\nSie sitzt im Gehäuse des Autoschlüssels. Per Taste sendet sie ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Ein Schlüssel mit Funkfernbedienung heißt Funkschlüssel.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_linkedin": "Im Lexikon unserer Schlüssel Schmiede erklären wir Begriffe aus der Fahrzeugtechnik: die Funkfernbedienung.\n\nDie Funkfernbedienung sitzt im Gehäuse des Autoschlüssels. Per Taste sendet sie ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Ein Schlüssel mit Funkfernbedienung heißt Funkschlüssel.\n\nIm Gehäuse liegen eine Platine mit Sender, eine Batterie und meist der Transponder für die Wegfahrsperre. Dazu kommt der mechanische Bart.\n\nFür die Praxis wichtig: Funk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk. Beides wird am Fahrzeug getrennt angelernt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "Die Funkfernbedienung sitzt im Gehäuse des Autoschlüssels. Per Taste sendet sie ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Ein Schlüssel mit Funkfernbedienung heißt Funkschlüssel.\n\nIm Gehäuse liegen eine Platine mit Sender, eine Batterie und meist der Transponder für die Wegfahrsperre. Dazu kommt der mechanische Bart.\n\nFunk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk. Beides wird am Fahrzeug getrennt angelernt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_facebook": "Die Funkfernbedienung sitzt im Gehäuse des Autoschlüssels. Per Taste sendet sie ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Ein Schlüssel mit Funkfernbedienung heißt Funkschlüssel.\n\nFunk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Funk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk. Beides wird am Fahrzeug getrennt angelernt.\n\nDie Funkfernbedienung sitzt im Gehäuse des Autoschlüssels. Per Taste sendet sie ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Ein Schlüssel mit Funkfernbedienung heißt Funkschlüssel.\n\nIm Gehäuse liegen eine Platine mit Sender, eine Batterie und meist der Transponder für die Wegfahrsperre. Dazu kommt der mechanische Bart.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_google": "Die Funkfernbedienung sitzt im Gehäuse des Autoschlüssels und sendet per Taste ein Funksignal, mit dem sich das Fahrzeug verriegeln und entriegeln lässt. Funk und Wegfahrsperre arbeiten getrennt. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Funkfernbedienung: Funk und Wegfahrsperre arbeiten getrennt",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Funkschlüssel",
     "Fahrzeugtechnik"
   ],
-  "alt_text": "KI-generierte Illustration: zwei Hände halten eine schwarze Funkfernbedienung ohne Zeichen, die auf einer offenen Handfläche liegt, vor hellem Naturstein im Frühlingslicht.",
+  "alt_text": "KI-generierte Illustration: Hände halten eine schwarze Funkfernbedienung mit kurzer Metallklinge, die auf einer offenen Handfläche liegt, vor hellem Naturstein im Frühlingslicht.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -43,12 +43,12 @@
   ],
   "motiv": {
     "objektklassen": [
-      "autoschluessel",
+      "schluessel",
       "haende",
       "elektronik"
     ],
     "kamera": "haende",
-    "camera_angle": "side view at table height, the hands and the fob fill the left two thirds of the frame, the right third stays calm and empty",
+    "camera_angle": "side view at table height, the subject sits in the left half of the frame, the right half stays calm and empty",
     "subject_main": "two hands holding a black car remote key fob with two plain buttons, the fob resting in an open palm",
     "subject_details": [
       "The fob is a black plastic housing with rounded edges and two plain round buttons without any symbols",

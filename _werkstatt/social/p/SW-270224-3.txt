@@ -15,28 +15,26 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a small black plastic diagnostic port lying open beneath the edge of a dashboard inside an older car",
+    "main": "a black diagnostic port set into the dark grey lower dashboard trim above the driver footwell of a parked car",
     "details": [
-      "The port is a rectangular black plastic socket with a flat locking tab on one side",
-      "Its contact pins are visible inside the socket and sit neatly in two rows",
-      "The socket is mounted to a dark grey panel under the dashboard edge",
-      "No plug is inserted into the port",
-      "The panel shows fine plastic grain and no markings or engraved symbols",
-      "A grey carpet edge runs along the bottom of the frame"
+      "The port is a black trapezoid plastic socket with a narrow flat rim, set flush into the trim",
+      "Its metal contact pins sit neatly in two rows inside the socket",
+      "No plug is inserted, the socket is open and clean",
+      "The surrounding trim is dark grey matt plastic with a fine grain and no markings",
+      "The edge of the trim curves softly towards the footwell below the port"
     ],
     "exact_counts": [
-      "exactly one diagnostic port",
-      "exactly one dark grey panel"
+      "exactly one diagnostic port"
     ],
-    "emotional_intent": "clear technical detail; a quiz moment with a single port in a car interior",
-    "what_the_image_says": "a diagnostic port beneath a dashboard in an older car interior"
+    "emotional_intent": "clear technical detail; a quiz moment with a single port under the dashboard",
+    "what_the_image_says": "the diagnostic port of a car, seen in its place under the dashboard"
   },
   "scene": {
-    "location": "the footwell and dashboard edge inside an older car parked in a quiet courtyard in central Hesse in winter",
+    "location": "the driver footwell of a generic parked car in a garage in winter, the driver door open",
     "details": [
-      "The upper third of the frame is plain dark dashboard trim without details",
-      "Cold winter light comes through the windscreen from the upper left",
-      "The grey carpet edge is slightly damp"
+      "The footwell carpet below is plain dark grey and softly out of focus",
+      "Cold daylight from the open door lies softly on the trim",
+      "The upper half of the frame shows only the plain, even surface of the dashboard trim"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,16 +42,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a grey carpet edge"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "diagnostic devices",
       "plugs",
+      "cables",
       "keys",
       "key fobs",
       "cards",
       "signs",
       "badges",
+      "steering wheel emblems",
       "number plates",
       "packaging",
       "price tags",
@@ -78,8 +78,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -97,8 +97,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "half close view from the passenger side at the height of the footwell, the open port lies in the middle of the frame, the upper third shows the dashboard trim",
-    "focus_point": "the open diagnostic port under the dashboard",
+    "angle": "half close view through the open driver door at knee height into the footwell, the diagnostic port sits in the lower half of the frame, the upper half stays the calm plain surface of the dashboard trim",
+    "focus_point": "the open diagnostic port in the dashboard trim",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

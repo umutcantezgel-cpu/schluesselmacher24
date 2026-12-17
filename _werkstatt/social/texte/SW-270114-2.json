@@ -3,9 +3,9 @@
   "headline": "Autoschlüssel verloren: so gehen wir vor",
   "unterzeile": "Wir prüfen vorab Umfang und Machbarkeit und klären den Nachweis",
   "slides": [],
-  "caption_instagram": "Alle Schlüssel verloren oder beschädigt? Dann beginnt alles mit einer Prüfung. Wir prüfen vorab Umfang und Machbarkeit.\n\nEine Kopie arbeitet mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht. Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel.\n\nFür eine Kopie brauchen wir drei Fotos des Schlüssels. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nBei Funkschlüsseln suchen wir zuerst das Teil, das ausgefallen ist, und tauschen dann. Ist kein Schlüssel mehr da, führt der Weg über Ersatz und Programmierung.",
+  "caption_instagram": "Alle Schlüssel verloren oder beschädigt? Wir prüfen vorab Umfang und Machbarkeit.\n\nEine Kopie arbeitet mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht. Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel.\n\nFür eine Kopie brauchen wir drei Fotos des Schlüssels. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nBei Funkschlüsseln suchen wir zuerst das Teil, das ausgefallen ist, und tauschen dann. Ist kein Schlüssel mehr da, führt der Weg über Ersatz und Programmierung.",
   "caption_facebook": "Alle Schlüssel verloren oder beschädigt? Wir prüfen vorab Umfang und Machbarkeit.\n\nFür eine Kopie brauchen wir drei Fotos des Schlüssels. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
-  "caption_linkedin": "Ein verlorener Fahrzeugschlüssel braucht zuerst eine Prüfung und einen Nachweis. Hier die Reihenfolge, wie wir vorgehen.\n\nZuerst prüfen wir vorab Umfang und Machbarkeit. Eine Kopie arbeitet mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht. Ist kein Schlüssel mehr da, gibt es nichts zu kopieren, dann führt der Weg über Ersatz und Programmierung.\n\nFür die Anfrage brauchen wir drei Fotos des Schlüssels. Beim Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nBei Funkschlüsseln suchen wir zuerst das Teil, das ausgefallen ist, und tauschen dann.",
+  "caption_linkedin": "Ein verlorener Fahrzeugschlüssel braucht zuerst eine Prüfung und einen Nachweis. Hier die Reihenfolge, wie wir vorgehen.\n\nZuerst prüfen wir vorab Umfang und Machbarkeit. Eine Kopie arbeitet mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht. Ist kein Schlüssel mehr da, gibt es nichts zu kopieren, dann führt der Weg über Ersatz und Programmierung.\n\nFür eine Kopie brauchen wir drei Fotos des Schlüssels. Beim Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nBei Funkschlüsseln suchen wir zuerst das Teil, das ausgefallen ist, und tauschen dann.",
   "caption_google": "Autoschlüssel verloren? Wir prüfen vorab Umfang und Machbarkeit. Für eine Kopie brauchen wir drei Fotos des Schlüssels. Beim Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir eine Vollmacht des Halters.",
   "story_text": "Autoschlüssel verloren: wir prüfen vorab Umfang und Machbarkeit",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Fahrzeugschlüssel",
     "Ersatzschlüssel"
   ],
-  "alt_text": "KI-generierte Illustration: ein Autoschlüssel mit dunklem Gehäuse liegt neben einem blanken Messing-Rohling auf einer hellen Holzbank, die Schlüsselbärte sind scharf zu sehen.",
+  "alt_text": "KI-generierte Illustration: ein Autoschlüssel mit dunklem Kunststoffgehäuse und scharf eingeschnittenem Stahlbart liegt auf einer hellen Holzbank.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -47,22 +47,20 @@
   ],
   "motiv": {
     "objektklassen": [
-      "autoschluessel"
+      "schluessel"
     ],
     "kamera": "halbnah",
-    "camera_angle": "slightly elevated view from the front, the two keys fill the centre of the frame",
-    "subject_main": "a dark grey car key and a bare brass key blank lying side by side on a pale wooden bench",
+    "camera_angle": "slightly elevated view from the front, the subject sits in the lower half of the frame, the upper half stays calm",
+    "subject_main": "a dark grey car key with a cut steel blade lying on a pale wooden bench",
     "subject_details": [
       "The car key has a dark grey plastic housing with a plain oval shape and no markings",
       "The steel blade of the car key has clean, sharp cuts along its edge",
-      "The bare key blank is an uncut brass blade with a plain bow and no cuts",
-      "Both keys lie parallel, their tips pointing to the same side",
+      "The key lies flat on the wood with its tip pointing to the side",
       "The wooden bench shows fine grain and no marks",
-      "No cloth or packaging touches the keys"
+      "No cloth or packaging touches the key"
     ],
     "counts": [
-      "exactly one car key",
-      "exactly one blank key"
+      "exactly one car key"
     ],
     "scene_location": "a pale wooden workbench in a small workshop, soft winter daylight from one side",
     "scene_details": [
@@ -83,8 +81,8 @@
     "haende": false,
     "aussen": false,
     "intent_en": "calm, attentive help; a key checked carefully before any copy is made",
-    "story_en": "a car key beside a bare blank on a pale bench, checked carefully",
+    "story_en": "a car key with a cut steel blade on a pale bench, checked carefully",
     "focus_point_en": "the cut edge of the steel blade",
-    "pruefen_de": "Genau ein Autoschlüssel, genau ein Rohling, keine Aufdrucke, keine Schrift, keine Personen, obere Bildhälfte ruhig für Text, Textzone oben."
+    "pruefen_de": "Genau ein Autoschlüssel, kein Rohling, keine Aufdrucke, keine Schrift, keine Personen, obere Bildhälfte ruhig für Text, Textzone oben."
   }
 }

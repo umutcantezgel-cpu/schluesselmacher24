@@ -21,7 +21,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The key lies with its blade pointing towards the front of the seat, away from the camera",
       "The leather seat shows soft creases and a few small scratches from years of use",
       "The chrome edge of the seat base catches a thin line of cold daylight",
-      "The handlebar is visible at the upper edge of the frame, out of focus",
       "No engraving or marking is visible on the key head or on the seat"
     ],
     "exact_counts": [
@@ -68,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "low angle from the left side of the seat, the key fills about a quarter of the frame width",
+    "angle": "low angle from the left side of the seat, the key lies in the lower half of the frame and fills about a quarter of the frame width, the upper half stays calm",
     "focus_point": "the rubber head of the key on the leather seat",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

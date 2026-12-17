@@ -3,7 +3,7 @@
   "headline": "Motorradschlüssel: was Sie vorab brauchen",
   "unterzeile": "Fahrzeugschein und drei Fotos Ihres Schlüssels für die Anfrage",
   "slides": [],
-  "caption_instagram": "Sie brauchen einen Schlüssel für Ihr Motorrad? Das gehört in die Anfrage.\n\nFür ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein. Dazu kommen drei Fotos Ihres Schlüssels. Beides gehört zu den Pflichtunterlagen der Anfrage. Der Fahrzeugschein ist für das Motorrad Pflicht, einen Ersatznachweis gibt es nicht.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Deshalb fragen wir in der Anfrage, ob Ihr Schlüssel einen Chip hat. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.\n\nIst kein Schlüssel mehr da, entfallen die Fotos des Schlüssels. Die Unterlagen schützen Sie vor Missbrauch. Wir fertigen Schlüssel nur für Berechtigte.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "Ein Schlüssel für Ihr Motorrad? Dafür gehören Unterlagen und Fotos zur Anfrage.\n\nFür ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein. Dazu kommen drei Fotos Ihres Schlüssels. Beides gehört zu den Pflichtunterlagen der Anfrage. Der Fahrzeugschein ist für das Motorrad Pflicht, einen Ersatznachweis gibt es nicht.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Deshalb fragen wir in der Anfrage, ob Ihr Schlüssel einen Chip hat. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.\n\nIst kein Schlüssel mehr da, entfallen die Fotos des Schlüssels. Die Unterlagen schützen Sie vor Missbrauch. Wir fertigen Schlüssel nur für Berechtigte.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_facebook": "Ein Schlüssel für Ihr Motorrad? In die Anfrage gehören die Zulassungsbescheinigung Teil I, also der Fahrzeugschein, und drei Fotos Ihres Schlüssels.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Deshalb fragen wir in der Anfrage, ob Ihr Schlüssel einen Chip hat. Wissen Sie es nicht, klären wir es anhand Ihrer Fotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_linkedin": "Motorrad oder Roller: Welche Unterlagen eine Schlüsselanfrage braucht, hängt vom Fahrzeug ab.\n\nFür ein Motorrad gibt es keinen Ersatznachweis. Die Zulassungsbescheinigung Teil I, also der Fahrzeugschein, ist Pflicht, dazu kommen drei Fotos des Schlüssels. Beides gehört zu den Pflichtunterlagen der Anfrage.\n\nKleinkrafträder wie viele Roller, Mofas und Mopeds sind nicht zugelassen. Sie fahren dann mit einem Versicherungskennzeichen und haben keinen Fahrzeugschein. Mit Versicherungskennzeichen genügt ein anderer Nachweis. Zur Wahl stehen die Betriebserlaubnis oder Datenbestätigung, die Versicherungsbescheinigung und der Kaufbeleg. Die Anfrage für Roller hat sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden. Mit der Anfrage entsteht noch kein Vertrag.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Deshalb fragen wir in der Anfrage, ob der Schlüssel einen Chip hat.\n\nIst kein Schlüssel mehr vorhanden, entfallen die Fotos des Schlüssels. Die Unterlagen schützen vor Missbrauch. Wir fertigen Schlüssel nur für Berechtigte.",
   "caption_google": "Schlüssel fürs Motorrad: In die Anfrage gehören der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, und drei Fotos Ihres Schlüssels. Ob Ihr Schlüssel einen Chip hat, fragen wir in der Anfrage. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.",
@@ -13,7 +13,7 @@
     "Fahrzeugschein",
     "Wegfahrsperre"
   ],
-  "alt_text": "KI-generierte Illustration: ein schwarzer Motorradschlüssel mit dickem Gummikopf auf einer hellen Eichenplatte, neben dem Kopf liegt eine winzige gläserne Transponderkapsel.",
+  "alt_text": "KI-generierte Illustration: ein schwarzer Motorradschlüssel mit dickem Gummikopf und kurzem Stahlbart liegt auf einer hellen Eichenplatte.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -91,24 +91,21 @@
   ],
   "motiv": {
     "objektklassen": [
-      "zweirad",
-      "elektronik"
+      "zweirad"
     ],
     "kamera": "nah",
     "camera_angle": "close and slightly from above, the key lying in the lower half of the frame, pale oak board filling the rest",
-    "subject_main": "a black motorcycle key with a thick rubber head lying on a pale oak board, a tiny glass transponder capsule lying beside its head",
+    "subject_main": "a black motorcycle key with a thick rubber head and a short steel blade lying on a pale oak board",
     "subject_details": [
       "The rubber head is smooth and matt, with a slightly rounded outline",
       "The steel blade of the key is short and plain, with clean cuts",
-      "The tiny transponder capsule is a clear glass cylinder about the size of a grain of rice with a fine copper coil inside",
-      "The capsule lies a finger width beside the rubber head, parallel to the key",
+      "The key lies flat on the board with the blade pointing towards the right edge of the frame",
       "The oak board has a fine grain running horizontally across the frame",
-      "A thin line of light reflects along the steel blade and the glass capsule",
+      "A thin line of light reflects along the steel blade",
       "No markings or printing are visible on the rubber head"
     ],
     "counts": [
-      "exactly one motorcycle key",
-      "exactly one glass transponder capsule"
+      "exactly one motorcycle key"
     ],
     "scene_location": "a pale oak board on a plain wooden bench in a small workshop in late winter",
     "scene_details": [
@@ -128,9 +125,9 @@
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "clear preparation before a request; the key and its transponder are the focus",
-    "story_en": "a motorcycle key with a tiny transponder capsule beside it, ready for an exact check",
-    "focus_point_en": "the tiny glass transponder capsule beside the rubber head",
-    "pruefen_de": "Genau ein Motorradschlüssel, genau eine winzige Glaskapsel neben dem Kopf (kein sichtbarer Chip im Gummikopf), keine Schrift, keine Hände, obere Bildhälfte ruhig für die Textzone."
+    "intent_en": "clear preparation before a request; the key is the focus",
+    "story_en": "a motorcycle key with a thick rubber head lying ready on a pale oak board",
+    "focus_point_en": "the rubber head and the steel blade of the motorcycle key",
+    "pruefen_de": "Genau ein Motorradschlüssel, keine Schrift, keine Hände, keine Kapsel oder Chip sichtbar, obere Bildhälfte ruhig für die Textzone."
   }
 }

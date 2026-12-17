@@ -17,7 +17,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "a long bright corridor in a care home with a closed light grey fire door at the far end and a door closer mounted above it",
     "details": [
-      "The fire door is a plain light grey steel door with a simple lever handle on its right side",
+      "The fire door is a plain light grey steel door with a plain lever handle on its free edge, the lever pointing toward the hinge side",
       "A small silver door closer is mounted on the top edge of the door",
       "The corridor floor is pale linoleum with a slight sheen and no markings",
       "The walls are smooth and painted in a soft off-white",
@@ -75,8 +75,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -94,7 +94,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view down a long empty corridor from the middle of the hallway, the closed fire door at the far end sits in the upper half of the frame, the lower third stays calm",
+    "angle": "wide view down a long empty corridor from the middle of the hallway, the closed fire door at the far end sits in the upper half of the frame, the lower half stays calm",
     "focus_point": "the fire door and its closer at the far end of the corridor",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

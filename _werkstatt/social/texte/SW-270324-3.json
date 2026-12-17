@@ -1,12 +1,12 @@
 {
   "id": "SW-270324-3",
   "headline": "Wo sitzt ein Obentürschließer?",
-  "unterzeile": "Ein Quiz aus unserem Lexikon, die Auflösung steht im Text",
+  "unterzeile": "Ein Quiz zum Türschließer, die Auflösung steht am Ende",
   "slides": [],
-  "caption_instagram": "Quiz aus unserem Lexikon: Wo sitzt ein Obentürschließer?\n\nProbieren Sie es aus, bevor Sie weiterlesen.\n\nEin Obentürschließer schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung.\n\nDie Größe richtet sich nach Breite und Gewicht des Türflügels. Schließgeschwindigkeit und Endschlag stellen wir ein.\n\nAuflösung: Ein Obentürschließer sitzt oben am Türblatt oder am Rahmen. Die Produktangaben nennen DIN EN 1154 als Norm.",
-  "caption_facebook": "Quiz aus unserem Lexikon: Wo sitzt ein Obentürschließer?\n\nKurz überlegen, bevor Sie weiterlesen.\n\nEin Obentürschließer schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung. Die Größe richtet sich nach Breite und Gewicht des Türflügels.\n\nAuflösung: Er sitzt oben am Türblatt oder am Rahmen.",
-  "caption_linkedin": "Der Obentürschließer, in einfachen Worten: wo er sitzt, wie er arbeitet und worauf die Größe ankommt.\n\nEin Obentürschließer sitzt oben am Türblatt oder am Rahmen. Er schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung.\n\nDie Größe richtet sich nach Breite und Gewicht des Türflügels. Schließgeschwindigkeit und Endschlag stellen wir ein.\n\nDie Produktangaben nennen DIN EN 1154 als Norm. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
-  "caption_google": "Ein Obentürschließer sitzt oben am Türblatt oder am Rahmen und schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung. Die Größe richtet sich nach Breite und Gewicht des Türflügels.",
+  "caption_instagram": "Quiz: Wo sitzt ein Obentürschließer?\n\nProbieren Sie es aus, bevor Sie weiterlesen.\n\nEin Obentürschließer schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung.\n\nDie Größe richtet sich nach Breite und Gewicht des Türflügels. Schließgeschwindigkeit und Endschlag stellen wir ein.\n\nAuflösung: Ein Obentürschließer sitzt oben am Türblatt oder am Rahmen. Die Produktangaben nennen DIN EN 1154 als Norm.",
+  "caption_facebook": "Quiz: Wo sitzt ein Obentürschließer?\n\nKurz überlegen, bevor Sie weiterlesen.\n\nEin Obentürschließer schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung. Die Größe richtet sich nach Breite und Gewicht des Türflügels.\n\nAuflösung: Er sitzt oben am Türblatt oder am Rahmen.",
+  "caption_linkedin": "Quiz: Wo sitzt ein Obentürschließer?\n\nEin Obentürschließer, auch Obenliegender Türschließer genannt, schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung.\n\nDie Größe richtet sich nach Breite und Gewicht des Türflügels. Schließgeschwindigkeit und Endschlag stellen wir ein. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.\n\nAuflösung: Ein Obentürschließer sitzt oben am Türblatt oder am Rahmen. Die Produktangaben nennen DIN EN 1154 als Norm.",
+  "caption_google": "Wo sitzt ein Obentürschließer? Er schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung.\n\nAuflösung: Oben am Türblatt oder am Rahmen.",
   "story_text": "Quiz: Wo sitzt ein Obentürschließer? Die Auflösung im Text.",
   "hashtags_thema": [
     "Türschließer",
@@ -43,18 +43,17 @@
   ],
   "motiv": {
     "objektklassen": [
-      "tuer",
-      "werkzeug"
+      "tuer"
     ],
     "kamera": "halbnah",
-    "camera_angle": "eye level from the side of the hallway, the door fills about half of the frame height, the upper third of the frame stays calm and empty",
+    "camera_angle": "eye level from the side of the hallway, the subject sits in the lower half of the frame, the upper half stays calm",
     "subject_main": "a white painted wooden door in an old hallway with a grey overhead door closer at the top of the door leaf, its arm running to the frame",
     "subject_details": [
       "The overhead door closer is a flat grey rectangular housing mounted on the top edge of the door leaf",
       "A straight metal arm runs from the housing to the door frame above the opening",
-      "The housing has smooth plain surfaces and two small screw heads on its front",
+      "The housing has smooth plain surfaces with no visible fastening",
       "The door is a white painted wooden door with a simple vertical panel structure",
-      "A brushed steel lever handle sits lower on the door at a natural height",
+      "A brushed steel lever handle sits lower on the door at a natural height and points towards the hinge side",
       "The door stands slightly open, and the arm is extended to the frame"
     ],
     "counts": [
@@ -82,6 +81,6 @@
     "intent_en": "a clear, friendly quiz; a plain overhead door closer shown at the top of a door",
     "story_en": "a white wooden door in an old hallway with a grey overhead closer at the top",
     "focus_point_en": "the grey overhead door closer at the top of the door leaf",
-    "pruefen_de": "Genau eine Tür, genau ein grauer Obentürschließer oben am Türblatt mit Arm zum Rahmen, keine Schrift, keine Personen, obere Bildhälfte ruhig für Text."
+    "pruefen_de": "Genau eine Tür, genau ein grauer Obentürschließer oben am Türblatt mit Arm zum Rahmen, keine Schrift, keine Personen; untere Bildhälfte mit Tür, obere Bildhälfte ruhig für Text."
   }
 }

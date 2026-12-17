@@ -17,9 +17,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "a single nickel silver key with a complex profile lying on a dark wooden shelf, seen from a low angle close to the wood",
     "details": [
-      "The key has an oval bow with a plain bow without engraving",
-      "The blade shows a complex profile with several notches along its edge",
-      "The cuts on the blade are fine and evenly spaced",
+      "The key has a plain oval bow without engraving",
+      "The blade shows a complex profile with several fine grooves along its flat side",
+      "Fine cuts run along the upper edge of the blade, evenly spaced",
       "The key rests on its flat side on the wood",
       "The wood grain runs horizontally below the key",
       "A soft dark shadow lies beneath the blade"
@@ -65,8 +65,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -84,7 +84,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close view from a low angle, the key lies on the shelf in the middle of the frame and the upper third stays calm",
+    "angle": "close view from a low angle, the key lies on the shelf in the lower half of the frame and the upper half stays calm",
     "focus_point": "the notched profile of the blade",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

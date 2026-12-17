@@ -15,13 +15,13 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a single plain steel key lying on a light grey linen cloth at the end of a long wooden workbench in a bright workshop",
+    "main": "a single plain steel key with clear cut notches lying on a light grey linen cloth at the end of a long wooden workbench in a bright workshop",
     "details": [
-      "The key is a plain steel key with a simple oval bow and a clean flat blade with fine machining lines",
-      "The bit of the key shows no markings and no engraving",
+      "The key is a plain steel key with a simple oval bow and a clean flat blade with clear cut notches",
+      "The blade of the key shows no markings and no engraving",
       "The linen cloth is folded neatly and smooth under the key",
       "The workbench is worn pale wood with a few small marks from use",
-      "A wooden shelf with small trays of key blanks stands far out of focus at the back of the room",
+      "A wooden shelf with small trays stands far out of focus at the back of the room",
       "The room is bright and calm with soft daylight from a window on the left"
     ],
     "exact_counts": [
@@ -57,12 +57,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "other keys on a ring",
       "anything with text, numbers or logos",
       "decorative clutter"
-    ],
-    "regional_character": [
-      "The setting is a typical small town in the Lahn-Dill area of Hesse, Germany: a mix of half-timbered houses, plastered houses from the post-war decades and modern apartment buildings.",
-      "Architecture, doors, cars and street furniture look German and European, never American.",
-      "No building resembles a real, identifiable building; no landmark, no church, no cathedral, no castle is recognisable.",
-      "German residential details are plausible: plastered facades, slate or clay tile roofs, wooden or aluminium front doors with profile cylinders, house entrances with a few steps."
     ]
   },
   "composition": {
@@ -76,8 +70,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -95,7 +89,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view from the far side of a long workbench, the key sits in the lower part of the frame and the upper part of the frame stays calm",
+    "angle": "wide view from the far side of a long workbench, the key sits in the lower half of the frame, the upper half stays calm",
     "focus_point": "the plain steel key on the linen cloth",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -175,27 +169,19 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
-    "Key bows plain metal or with a plain matt plastic cap.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used.",
-    "Facades in fine plaster, natural stone or clinker brick; window frames in white or anthracite."
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
     "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
     "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
     "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
-    "House numbers, door signs, name plates and bells are blank or not visible.",
-    "Windows reflect the sky softly; no people are visible inside.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

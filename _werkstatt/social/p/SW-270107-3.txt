@@ -20,9 +20,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The door leaf is flat and mid grey, with a narrow strip of frosted safety glass at the upper right",
       "A long brushed steel pull handle is mounted on the right side of the door, standing straight up and down",
       "A round satin nickel cylinder escutcheon sits below the handle at a natural height",
-      "A slim stainless steel door closer is visible along the top of the door frame",
+      "The lower part of the door leaf is plain and unmarked",
       "Two plain concrete steps lead up to the threshold, each with a light grey rubber edge",
-      "The wall beside the door is pale grey render with a clean, unmarked finish"
+      "The wall beside the door is pale grey render with a clean, unmarked finish",
+      "The handle and the escutcheon are mounted with no visible screws from outside"
     ],
     "exact_counts": [
       "exactly one entrance door",
@@ -73,8 +74,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,7 +93,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level from the foot of the entrance steps, slightly to the right of the door, the door fills about half of the frame height",
+    "angle": "eye level from the foot of the entrance steps, slightly to the right of the door, the door fills about half of the frame height and sits in the lower half of the frame, the upper half stays calm and empty",
     "focus_point": "the pull handle and the cylinder escutcheon on the door",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

@@ -15,7 +15,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a satin steel profile cylinder set into a dark oak door edge, with a small round reader window in the middle of its front",
+    "main": "a satin steel profile cylinder set into a dark oak door edge in the right half of the frame, with a small round reader window in the middle of its front",
     "details": [
       "The cylinder has the classic euro profile shape with a round top and a narrower lower web",
       "A small round reader window sits in the middle of the cylinder front, dark and plain",
@@ -36,7 +36,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "Soft winter daylight from the left falls across the door",
       "The background is a dark, blurred wall with faint shadows at the edges of the frame",
-      "The left third of the frame stays calm and plain, free of objects"
+      "The left half of the frame stays calm and plain, free of objects"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -66,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -85,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
     "distance": "very close, the subject fills about half of the frame",
     "height": "at subject height or slightly above",
-    "angle": "extreme close up, straight on at the front plate of the cylinder, the cylinder fills most of the frame width",
+    "angle": "extreme close up, straight on at the front plate of the cylinder, the cylinder sits in the right half of the frame",
     "focus_point": "the round reader window in the cylinder front",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -170,7 +170,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Readers and keypads in matt anthracite or white plastic with a fine texture and a subtle glass front."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",

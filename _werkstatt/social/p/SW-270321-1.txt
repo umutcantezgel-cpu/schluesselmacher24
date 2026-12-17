@@ -37,7 +37,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The gravel path is light grey and tidy",
       "Young green shrubs stand out of focus at the left edge",
       "Soft morning light comes from the left across the wall",
-      "The upper third of the frame stays calm and plain sky"
+      "The upper half of the frame stays calm and plain sky"
     ],
     "season": [
       "Season: early spring in central Germany (the last days of March).",
@@ -73,8 +73,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,7 +92,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide eye level view of a small house side from across a garden path, the glazed door fills the lower centre of the frame, the upper third stays calm and plain",
+    "angle": "wide eye level view of a small house side from across a garden path, the subject sits in the lower half of the frame, the upper half stays calm and plain",
     "focus_point": "the brass turn knob and the small lock on the handle side",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

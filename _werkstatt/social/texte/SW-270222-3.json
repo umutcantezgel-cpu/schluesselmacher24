@@ -3,9 +3,9 @@
   "headline": "Erst die Passung, dann der Kauf",
   "unterzeile": "Bei Gehäusen und Ersatzteilen klären wir vor dem Kauf, ob das Teil passt",
   "slides": [],
-  "caption_instagram": "Passt das Gehäuse zu Ihrem Schlüssel? Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort können Sie Fahrzeug und Fotos angeben. So wissen Sie vor der Bestellung, ob das Teil passt.\n\nIm Onlineshop SCHLÜSSELMACHER24 zeigt die Artikelseite dafür den Link „Zur Gehäuse-Anfrage mit Fahrzeug und Fotos“.\n\nSteht bei einem Artikel statt eines Preises „auf Anfrage“, ist es ein Herstellerartikel ohne Preis. Er ist nicht bestellbar, sondern führt in die Anfrage. Bei einzelnen Herstellerartikeln nennen wir Ausführung, Maße, Preis und Lieferzeit erst auf Anfrage.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
-  "caption_facebook": "Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort können Sie Fahrzeug und Fotos angeben. So wissen Sie vor der Bestellung, ob das Teil passt.\n\nSteht bei einem Artikel statt eines Preises „auf Anfrage“, ist es ein Herstellerartikel ohne Preis. Er ist nicht bestellbar, sondern führt in die Anfrage. Über „Artikel anfragen“ gelangen Sie im Onlineshop SCHLÜSSELMACHER24 in die Leistungsanfrage.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
-  "caption_linkedin": "Für Betriebe und Hausverwaltungen, die Ersatzteile bestellen: Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort lassen sich Fahrzeug und Fotos angeben.\n\nIm Onlineshop SCHLÜSSELMACHER24 stehen die Varianten eines Artikels in einer Tabelle mit Merkmalen, Artikelnummer, Preis je Stück und Verfügbarkeit. Ist für eine Ausführung kein Preis gepflegt, steht dort „auf Anfrage“. Ein solcher Artikel ist ein Herstellerartikel ohne Preis. Er ist nicht bestellbar, sondern führt in die Anfrage. Der Name des Artikels wird dabei mit übergeben.\n\nBei einzelnen Herstellerartikeln nennen wir Ausführung, Maße, Preis und Lieferzeit erst auf Anfrage.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
+  "caption_instagram": "Passt das Gehäuse zu Ihrem Schlüssel? Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort können Sie Fahrzeug und Fotos angeben.\n\nIm Onlineshop SCHLÜSSELMACHER24 zeigt die Artikelseite dafür den Link „Zur Gehäuse-Anfrage mit Fahrzeug und Fotos“.\n\nSteht bei einem Artikel statt eines Preises „auf Anfrage“, ist es ein Herstellerartikel ohne Preis. Er ist nicht bestellbar, sondern führt in die Anfrage. Bei einzelnen Herstellerartikeln nennen wir Ausführung, Maße, Preis und Lieferzeit erst auf Anfrage.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_facebook": "Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort können Sie Fahrzeug und Fotos angeben.\n\nSteht bei einem Artikel statt eines Preises „auf Anfrage“, ist es ein Herstellerartikel ohne Preis. Er ist nicht bestellbar, sondern führt in die Anfrage. Über „Artikel anfragen“ gelangen Sie im Onlineshop SCHLÜSSELMACHER24 in die Leistungsanfrage.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
+  "caption_linkedin": "Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort lassen sich Fahrzeug und Fotos angeben.\n\nIm Onlineshop SCHLÜSSELMACHER24 stehen die Varianten eines Artikels in einer Tabelle mit Merkmalen, Artikelnummer, Preis je Stück und Verfügbarkeit. Ist für eine Ausführung kein Preis gepflegt, steht dort „auf Anfrage“. Ein solcher Artikel ist ein Herstellerartikel ohne Preis. Er ist nicht bestellbar, sondern führt in die Anfrage.\n\nDie Schaltfläche „Artikel anfragen“ führt in die Leistungsanfrage. Der Name des Artikels wird dabei mit übergeben.\n\nBei einzelnen Herstellerartikeln nennen wir Ausführung, Maße, Preis und Lieferzeit erst auf Anfrage.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
   "caption_google": "Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort können Sie Fahrzeug und Fotos angeben. Artikel mit dem Hinweis „auf Anfrage“ sind Herstellerartikel ohne Preis; sie führen in die Anfrage.",
   "story_text": "Passt das Teil? Das klären wir vor dem Kauf.",
   "hashtags_thema": [
@@ -13,8 +13,8 @@
     "Schlüsselgehäuse",
     "Anfrage"
   ],
-  "alt_text": "KI-generierte Illustration: zwei Hände halten ein abgenutztes und ein neues schwarzes Autoschlüsselgehäuse nebeneinander über einer grauen Filzmatte.",
-  "berechtigung_noetig": false,
+  "alt_text": "KI-generierte Illustration: Hände halten ein abgenutztes und ein neues schwarzes Autoschlüsselgehäuse nebeneinander über einer grauen Filzmatte.",
+  "berechtigung_noetig": true,
   "belege": [
     {
       "aussage": "Passung vor dem Kauf über die Anfrage",
@@ -52,10 +52,10 @@
   "motiv": {
     "objektklassen": [
       "haende",
-      "autoschluessel"
+      "schluessel"
     ],
     "kamera": "haende",
-    "camera_angle": "close view from the side at counter height, the hands in the lower part of the frame, the two shells in the middle, the upper third stays calm",
+    "camera_angle": "close view from the side at counter height, the subject sits in the lower half of the frame, the upper half stays calm",
     "subject_main": "two hands holding a worn black plastic car key shell next to a new empty shell of the same shape, comparing their outlines above a grey felt mat on a shop counter",
     "subject_details": [
       "Only the hands are visible, cut at the wrists by the frame, with the cuffs of a dark grey jumper",
@@ -71,7 +71,7 @@
     ],
     "scene_location": "a tidy shop counter with a grey felt mat in a small workshop in central Hesse in winter",
     "scene_details": [
-      "The upper third of the frame is a calm pale wall without objects",
+      "The upper half of the frame is a calm pale wall without objects",
       "A window to the left throws soft daylight across the counter",
       "The felt mat is clean and plain grey"
     ],

@@ -1,7 +1,7 @@
 {
   "id": "SW-270124-1",
   "headline": "Gut zu wissen: Der Wechsel entscheidet",
-  "unterzeile": "Wie oft sich Nutzer oder Schlüssel ändern, entscheidet über Mechanik oder Elektronik.",
+  "unterzeile": "Entscheidend ist, wie oft sich etwas ändert: Mechanik oder Elektronik.",
   "slides": [
     {
       "titel": "Der Wechsel entscheidet",
@@ -18,15 +18,11 @@
     {
       "titel": "Die Kombination",
       "text": "In der Praxis ist eine Mischung häufig die beste Lösung. Elektronik an Türen mit wechselnden Nutzern, Mechanik dort, wo sich wenig ändert."
-    },
-    {
-      "titel": "Unser Tipp vorab",
-      "text": "Überlegen Sie vor dem Einbau, wie oft die Nutzer wechseln."
     }
   ],
-  "caption_instagram": "Elektronik ist nicht automatisch die bessere Wahl. Entscheidend ist, wie oft sich etwas ändert. Bleiben die Nutzer gleich, ist Mechanik robust und wartungsarm.\n\nBei einem Einfamilienhaus mit festen Nutzern ist eine mechanische Lösung robust und wartungsarm. Sie funktioniert ohne Strom und Netz.\n\nWechseln Nutzer regelmäßig, etwa Personal, Reinigung, Handwerker oder Mieter, spielt Elektronik ihre Stärke aus. Geht ein elektronischer Schlüssel oder eine Karte verloren, lässt sich beides sperren. Zylinder müssen Sie dafür nicht tauschen.\n\nIn der Praxis ist eine Mischung häufig die beste Lösung. Elektronik kommt an die Türen mit wechselnden Nutzern, Mechanik überall dort, wo sich wenig ändert.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_instagram": "Mechanisch oder elektronisch? Entscheidend ist, wie oft sich etwas ändert. Bleiben die Nutzer gleich, ist Mechanik robust und wartungsarm.\n\nBei einem Einfamilienhaus mit festen Nutzern ist eine mechanische Lösung robust und wartungsarm. Sie funktioniert ohne Strom und Netz.\n\nWechseln Nutzer regelmäßig, etwa Personal, Reinigung, Handwerker oder Mieter, spielt Elektronik ihre Stärke aus. Geht ein elektronischer Schlüssel oder eine Karte verloren, lässt sich beides sperren. Zylinder müssen Sie dafür nicht tauschen.\n\nIn der Praxis ist eine Mischung häufig die beste Lösung. Elektronik kommt an die Türen mit wechselnden Nutzern, Mechanik überall dort, wo sich wenig ändert.",
   "caption_facebook": "Entscheidend ist, wie oft sich etwas ändert. Bleiben die Nutzer gleich, ist Mechanik robust und wartungsarm. Wechseln sie regelmäßig, spielt Elektronik ihre Stärke aus.\n\nGeht ein elektronischer Schlüssel oder eine Karte verloren, lässt sich beides sperren. Zylinder müssen Sie dafür nicht tauschen.\n\nIn der Praxis ist eine Mischung häufig die beste Lösung.",
-  "caption_linkedin": "Elektronik ist für Hausverwaltungen und Betriebe nicht automatisch die bessere Wahl. Entscheidend ist, wie oft sich etwas ändert.\n\nBleiben die Nutzer gleich, ist Mechanik robust und wartungsarm. Bei einem Einfamilienhaus mit festen Nutzern ist eine mechanische Lösung robust und wartungsarm. Sie funktioniert ohne Strom und Netz.\n\nWechseln Nutzer regelmäßig, etwa Personal, Reinigung, Handwerker oder Mieter, spielt Elektronik ihre Stärke aus. Geht ein elektronischer Schlüssel oder eine Karte verloren, lässt sich beides sperren. Zylinder müssen dafür nicht getauscht werden.\n\nIn der Praxis ist eine Mischung häufig die beste Lösung: Elektronik kommt an die Türen mit wechselnden Nutzern, Mechanik überall dort, wo sich wenig ändert.",
+  "caption_linkedin": "Mechanisch oder elektronisch: Entscheidend ist, wie oft sich etwas ändert.\n\nBleiben die Nutzer gleich, ist Mechanik robust und wartungsarm. Bei einem Einfamilienhaus mit festen Nutzern ist eine mechanische Lösung robust und wartungsarm. Sie funktioniert ohne Strom und Netz.\n\nWechseln Nutzer regelmäßig, etwa Personal, Reinigung, Handwerker oder Mieter, spielt Elektronik ihre Stärke aus. Geht ein elektronischer Schlüssel oder eine Karte verloren, lässt sich beides sperren. Zylinder müssen dafür nicht getauscht werden.\n\nIn der Praxis ist eine Mischung häufig die beste Lösung: Elektronik kommt an die Türen mit wechselnden Nutzern, Mechanik überall dort, wo sich wenig ändert.",
   "caption_google": "Entscheidend ist, wie oft sich etwas ändert. Bleiben die Nutzer gleich, ist Mechanik robust und wartungsarm. Wechseln Nutzer regelmäßig, spielt Elektronik ihre Stärke aus. In der Praxis ist oft eine Mischung die beste Lösung.",
   "story_text": "Mechanisch oder elektronisch? Der Wechsel entscheidet",
   "hashtags_thema": [
@@ -84,11 +80,11 @@
       "elektronik"
     ],
     "kamera": "weit",
-    "camera_angle": "wide view across a steel table from the side, two objects sit side by side in the centre of the frame, the upper part of the frame stays calm",
+    "camera_angle": "wide view across a steel table from the side, two objects sit side by side in the lower half of the frame, the upper half stays calm",
     "subject_main": "a brass euro profile cylinder and a small black electronic access card lying side by side on a grey steel table in a quiet room",
     "subject_details": [
       "The brass cylinder has a round top and a narrower lower web, with its cam turned to rest",
-      "The black access card is a thin flat rectangle with smooth matte plastic and a faint round antenna pattern on one side",
+      "The black access card is a thin flat rectangle with smooth matte plastic",
       "The two objects lie parallel to each other with a small gap between them",
       "The steel table has a brushed surface with a soft reflection",
       "The card has sharp edges and shows no printing or marks",
@@ -98,7 +94,7 @@
       "exactly one cylinder",
       "exactly one access card"
     ],
-    "scene_location": "a quiet tidy room in a small building in central Hesse in winter, with pale walls",
+    "scene_location": "a quiet tidy room in a small building in winter, with pale walls",
     "scene_details": [
       "A folded dark cloth lies far out of focus at the back edge of the table",
       "Soft diffuse daylight falls across the table from a side window",
@@ -118,7 +114,7 @@
     "aussen": false,
     "intent_en": "calm comparison, a mechanical and an electronic option side by side with a clear view",
     "story_en": "a brass cylinder and an electronic access card resting side by side on a steel table",
-    "focus_point_en": "the brass cylinder and the card in the centre",
+    "focus_point_en": "the brass cylinder and the card in the lower half of the frame",
     "pruefen_de": "Genau ein Zylinder, genau eine Karte, kein Schild, keine Hände, obere Bildhälfte ruhig für Text."
   }
 }

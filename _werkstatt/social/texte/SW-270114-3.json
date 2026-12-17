@@ -20,13 +20,13 @@
       "text": "Ersatz bestellen darf, wer berechtigt ist. Bei Schließanlagen ist die Sicherungskarte der Nachweis für Nachschlüssel."
     },
     {
-      "titel": "Unser Tipp: erst prüfen, dann anfragen",
+      "titel": "Erst prüfen, dann anfragen",
       "text": "Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen. Halten Sie Schließplan und Sicherungskarte bereit."
     }
   ],
   "caption_instagram": "Ein Schlüssel einer Schließanlage kann mehrere Türen öffnen. Welche Türen es sind, zeigt der Schließplan.\n\nZuerst informieren Sie Ihren Vermieter oder die Hausverwaltung. Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nLegen Sie den Schließplan und die Sicherungskarte bereit. Die Karte trägt die Nummer, nach der Nachschlüssel gefertigt werden. Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube.\n\nFür Nachschlüssel ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
   "caption_facebook": "Schlüssel einer Schließanlage verloren? Er kann mehrere Türen öffnen, und der Schließplan zeigt, welche.\n\nInformieren Sie zuerst Ihren Vermieter oder die Hausverwaltung. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nBei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_linkedin": "Gehört ein verlorener Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur eine Tür. Ein Schlüssel kann mehrere Türen öffnen, und welche Türen es sind, zeigt der Schließplan.\n\nZuerst informieren Sie den Vermieter oder die Hausverwaltung. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nDabei gilt: Einen Zylinder einer Schließanlage können Sie nicht einfach durch einen beliebigen ersetzen. Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser.\n\nNeue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Ersatz bestellen darf, wer berechtigt ist. Bei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.",
+  "caption_linkedin": "Gehört ein verlorener Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur eine Tür. Ein Schlüssel kann mehrere Türen öffnen, und welche Türen es sind, zeigt der Schließplan.\n\nZuerst informieren Sie den Vermieter oder die Hausverwaltung. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nAußerdem gilt: Einen Zylinder einer Schließanlage können Sie nicht einfach durch einen beliebigen ersetzen. Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser.\n\nNeue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Ersatz bestellen darf, wer berechtigt ist. Bei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.",
   "caption_google": "Schlüssel einer Schließanlage verloren? Informieren Sie zuerst Vermieter oder Hausverwaltung. Halten Sie den Schließplan und die Sicherungskarte bereit. Für Nachschlüssel ist die Sicherungskarte der Nachweis.",
   "story_text": "Schließanlage verloren: erst prüfen, dann anfragen",
   "hashtags_thema": [
@@ -34,7 +34,7 @@
     "Sicherungskarte",
     "Schließplan"
   ],
-  "alt_text": "KI-generierte Illustration: ein kleiner Schlüsselbund mit zwei Stahlschlüsseln liegt auf einem hellen Eichentisch vor einer geschlossenen Holztür im Flur.",
+  "alt_text": "KI-generierte Illustration: ein kleiner Schlüsselbund mit Stahlschlüsseln liegt auf einem hellen Eichentisch vor einer geschlossenen Holztür im Flur.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -68,7 +68,7 @@
       "tuer"
     ],
     "kamera": "weit",
-    "camera_angle": "wide view at table height from the hallway, the keys sit in the lower left of the frame",
+    "camera_angle": "wide view at table height from the hallway, the subject sits in the lower half of the frame, the upper half stays calm",
     "subject_main": "a small bunch of two steel keys on a plain brass ring lying on a light oak table in front of a closed wooden door",
     "subject_details": [
       "The keys lie on a plain brass ring that lies flat on the table",
@@ -103,6 +103,6 @@
     "intent_en": "calm, orderly planning; a key set placed carefully and checked",
     "story_en": "a small bunch of steel keys lies on an oak table in an old hallway",
     "focus_point_en": "the two keys on the ring",
-    "pruefen_de": "Genau zwei Schlüssel an genau einem Ring, keine Schrift, keine Personen, keine Anhänger, obere Bildhälfte ruhig für Text, Textzone oben."
+    "pruefen_de": "Genau ein Schlüsselbund mit Stahlschlüsseln am Ring, keine Schrift, keine Personen, keine Anhänger, obere Bildhälfte ruhig für Text, Textzone oben."
   }
 }

@@ -70,6 +70,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-17 · A-184, Social-Media-Paket der Schmiede: 270 Posts für Q1 2027 mit Belegen, Gemini-Prompts und
+  Chrome-Startprompt (`_werkstatt/social/`); 253 fertig geprüft, 17 offen. Veröffentlichen erst nach OK des Inhabers.
 - 2026-12-16 · A-183, Ranking Herborn und Ehringshausen: Technisch ohne Rückstand; die Lücke zu Limburg und Wetzlar
   entsteht durch Konkurrenz im eigenen Netz (Ortsseiten der Schmiede, alte Wetzlarer Seite), das junge Alter der Domains
   und fehlende Ortssignale. Beide Startseiten verlinken jetzt alle Ortsseiten (live). Weilburg ist deploybar und live

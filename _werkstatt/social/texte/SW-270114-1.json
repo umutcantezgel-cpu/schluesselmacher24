@@ -24,9 +24,9 @@
       "text": "Den Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben. Den Schlüssel schicken Sie erst nach unserer Rückmeldung."
     }
   ],
-  "caption_instagram": "Das Gehäuse am Autoschlüssel ist gebrochen, oder die Tasten klemmen. Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt.\n\nIm Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg. Ob ein Teil sich tauschen lässt, sehen wir an Ihren Fotos und am Schlüssel.\n\nIn der Anfrage geben Sie das Fahrzeug an und senden drei Fotos Ihres Schlüssels sowie den Fahrzeugschein. Den Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben. Den Schlüssel schicken Sie erst nach unserer Rückmeldung.\n\nAuch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "Das Gehäuse am Autoschlüssel ist gebrochen, oder die Tasten klemmen. Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt.\n\nIm Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg. Ob ein Teil sich tauschen lässt, sehen wir an Ihren Fotos und am Schlüssel.\n\nIm Onlineshop SCHLÜSSELMACHER24 geben Sie das Fahrzeug an und senden drei Fotos Ihres Schlüssels sowie den Fahrzeugschein. Den Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben. Den Schlüssel schicken Sie erst nach unserer Rückmeldung.\n\nAuch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_facebook": "Gehäuse am Autoschlüssel gebrochen oder Tasten klemmen? Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt. Ob das bei Ihrem Schlüssel geht, prüfen wir vorher anhand Ihrer Fotos.\n\nAuch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nDen Schlüssel schicken Sie erst nach unserer Rückmeldung.",
-  "caption_linkedin": "Ein defektes Gehäuse am Autoschlüssel bedeutet nicht immer einen neuen Schlüssel. Für Fuhrparks, Firmen und Leasingnehmer lohnt der Blick auf die Reihenfolge.\n\nIst das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle. Die vorhandene Elektronik bleibt erhalten, wenn sie in das neue Gehäuse passt. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg.\n\nSo läuft es ab: Fahrzeug und Fotos senden, Preis erhalten, Schlüssel einschicken, Rückversand. Den Schlüssel schicken Sie erst nach unserer Rückmeldung. Für Schlüssel mit Elektronik empfehlen wir einen Versand mit Sendungsverfolgung.\n\nAuch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.",
+  "caption_linkedin": "Ein defektes Gehäuse am Autoschlüssel bedeutet nicht immer einen neuen Schlüssel. Hier die Reihenfolge, wie wir vorgehen.\n\nIst das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle. Die vorhandene Elektronik bleibt erhalten, wenn sie in das neue Gehäuse passt. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg.\n\nSo läuft es ab: Fahrzeug und Fotos senden, Preis erhalten, Schlüssel einschicken, Rückversand. Den Schlüssel schicken Sie erst nach unserer Rückmeldung. Für Schlüssel mit Elektronik empfehlen wir einen Versand mit Sendungsverfolgung.\n\nAuch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Die Vollmacht ersetzt Ausweis und Fahrzeugschein nicht. Das gilt auch für Leasing und Firmenfahrzeuge.",
   "caption_google": "Gehäuse am Autoschlüssel defekt? Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt. Ob das geht, prüfen wir vorher anhand Ihrer Fotos. Den Schlüssel schicken Sie erst nach unserer Rückmeldung. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Autoschlüssel-Gehäuse defekt: oft reicht ein neues",
   "hashtags_thema": [
@@ -100,7 +100,7 @@
   ],
   "motiv": {
     "objektklassen": [
-      "autoschluessel"
+      "schluessel"
     ],
     "kamera": "makro",
     "camera_angle": "close view from the side at table height, the objects sit in the left half of the frame",
@@ -108,7 +108,7 @@
     "subject_details": [
       "The old housing has a visible crack along one side and a loose edge",
       "The blade is a plain steel key blade with clean cuts and no decoration",
-      "The new housing is smooth and unmarked, with a matching cavity for the board",
+      "The new housing is a smooth, unmarked black shell",
       "Rubber button pads lie loose on the cloth beside the old housing",
       "The cloth is pale and smooth with soft folds",
       "No markings, engravings or printed parts are on any object"

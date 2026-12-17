@@ -16,11 +16,11 @@
       "text": "Alarm- und Meldetechnik ersetzt keine Mechanik, sondern ergänzt sie. Kameras helfen bei der Aufklärung. Achten Sie darauf, nur Ihren eigenen Bereich zu erfassen."
     },
     {
-      "titel": "Unser Tipp zum Start",
+      "titel": "Zum Start",
       "text": "Fangen Sie bei Türen und Fenstern an, die man ohne Hilfsmittel erreicht."
     }
   ],
-  "caption_instagram": "Einbruchschutz beginnt nicht bei der Kamera. Genau dort beginnt sinnvoller Schutz: an Türen und Fenstern, die man ohne Hilfsmittel erreicht.\n\nPrüfen Sie zuerst, welche Türen und Fenster das sind. Dort hilft zuerst gute Mechanik. Mechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist. Sie brauchen dafür keinen Strom.\n\nMeldetechnik und Kamera ergänzen die Mechanik später. Alarm- und Meldetechnik erkennt einen Einbruch und gibt Bescheid. Sie ersetzt keine Mechanik, sondern ergänzt sie. Kameras helfen bei der Aufklärung. Achten Sie darauf, dass Sie nur Ihren eigenen Bereich erfassen, denn öffentliche Flächen und Nachbargrundstücke dürfen nicht gefilmt werden.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_instagram": "Einbruchschutz beginnt nicht bei der Kamera. Genau dort beginnt sinnvoller Schutz: an Türen und Fenstern, die man ohne Hilfsmittel erreicht.\n\nPrüfen Sie zuerst, welche Türen und Fenster das sind. Dort hilft zuerst gute Mechanik. Mechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist. Sie brauchen dafür keinen Strom.\n\nMeldetechnik und Kamera ergänzen die Mechanik später. Alarm- und Meldetechnik erkennt einen Einbruch und gibt Bescheid. Sie ersetzt keine Mechanik, sondern ergänzt sie. Kameras helfen bei der Aufklärung. Achten Sie darauf, dass Sie nur Ihren eigenen Bereich erfassen, denn öffentliche Flächen und Nachbargrundstücke dürfen nicht gefilmt werden.",
   "caption_facebook": "Einbruchschutz beginnt bei Türen und Fenstern, die man ohne Hilfsmittel erreicht. Dort hilft zuerst gute Mechanik.\n\nMechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist. Sie brauchen dafür keinen Strom.\n\nMeldetechnik und Kamera ergänzen die Mechanik später. Achten Sie bei Kameras darauf, nur Ihren eigenen Bereich zu erfassen.",
   "caption_linkedin": "Für Eigentümer, Hausverwaltungen und Betriebe beginnt Einbruchschutz bei der Mechanik, nicht bei der Technik.\n\nPrüfen Sie zuerst, welche Türen und Fenster man von außen ohne Hilfsmittel erreicht. Genau dort beginnt sinnvoller Schutz. Mechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist, und sie brauchen keinen Strom.\n\nAlarm- und Meldetechnik erkennt einen Einbruch und gibt Bescheid. Sie ersetzt keine Mechanik, sondern ergänzt sie. Kameras helfen bei der Aufklärung, erfassen aber nur den eigenen Bereich. Öffentliche Flächen und Nachbargrundstücke dürfen nicht gefilmt werden.",
   "caption_google": "Einbruchschutz beginnt bei Türen und Fenstern, die man ohne Hilfsmittel erreicht. Mechanik hält auf und kostet Zeit. Meldetechnik ergänzt die Mechanik. Bei Kameras achten Sie darauf, nur Ihren eigenen Bereich zu erfassen.",
@@ -30,7 +30,7 @@
     "Mechanik",
     "Türsicherheit"
   ],
-  "alt_text": "KI-generierte Illustration: Makroaufnahme eines Bolzens aus gebürstetem Stahl mit zwei Schraubenköpfen in einer grauen Stahlplatte, im Winterlicht, die Ränder sind leicht unscharf.",
+  "alt_text": "KI-generierte Illustration: Makroaufnahme eines Bolzens aus gebürstetem Stahl mit Schraubenköpfen in einer grauen Stahlplatte, im Winterlicht, die Ränder sind leicht unscharf.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -64,7 +64,7 @@
       "tuer"
     ],
     "kamera": "makro",
-    "camera_angle": "extreme close-up from slightly above, the bolt and the screw heads fill the right two thirds of the frame",
+    "camera_angle": "extreme close-up from slightly above, the bolt and the screw heads fill the right half of the frame",
     "subject_main": "a brushed steel security bolt set into a grey steel plate, with two round screw heads beside it, shot in extreme close-up",
     "subject_details": [
       "The bolt is a solid round steel pin with a rounded tip and a smooth, slightly worn shaft",

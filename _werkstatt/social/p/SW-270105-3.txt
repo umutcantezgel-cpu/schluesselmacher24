@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a timber framed old house corner in a narrow village lane in winter, the dark beams and whitewashed panels catching soft light",
+    "main": "a pale footpath along the grassy bank of a calm river in winter, with bare willows on the right and a small stone bridge far away",
     "details": [
-      "The house corner shows dark oak beams in a clear diagonal pattern against whitewashed walls",
-      "A small wooden door with a simple iron latch sits in the wall at the corner",
-      "Two worn sandstone steps lead up to the door",
-      "The lane in front is paved with grey cobblestones that look slightly damp",
-      "Bare branches of a small tree lean over the wall at the upper right",
-      "No plates or marks of any kind are visible on the facade"
+      "Bare willow branches hang over the footpath from the right side of the frame",
+      "The footpath is pale gravel with a faint edge along the grass",
+      "A small stone bridge with a low arch stands far away at the bend of the river",
+      "The river is grey and still with only faint ripples",
+      "Dry winter grass covers the bank and looks slightly frosted",
+      "The sky above is pale grey and soft"
     ],
     "exact_counts": [
-      "exactly one timber framed house corner",
-      "exactly two stone steps"
+      "exactly one footpath",
+      "exactly one stone bridge"
     ],
-    "emotional_intent": "a calm sense of a small town lane, familiar and quiet",
-    "what_the_image_says": "an old house corner in a quiet small town lane, cobbles damp after rain"
+    "emotional_intent": "a calm, familiar riverside walk in winter, quiet and clear",
+    "what_the_image_says": "a quiet footpath along a winter river bank with bare willows and a small stone bridge far away"
   },
   "scene": {
-    "location": "a narrow lane in the old core of a small town in central Hesse in winter, the houses close on both sides and out of focus",
+    "location": "the bank of a calm river in a quiet winter landscape, open meadows out of focus on the far side",
     "details": [
-      "The lane is empty and quiet",
-      "The sky above is pale and soft",
-      "The lane curves gently out of sight at the far end"
+      "The path and the water are empty, with no boats or bicycles",
+      "The meadows on the far side are soft and out of focus",
+      "The light is soft and even"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,14 +44,15 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "bare tree branches"
+      "only what the subject needs"
     ],
     "props_forbidden": [
-      "house numbers",
-      "mailboxes with names",
-      "street signs",
-      "parked cars",
+      "signs",
       "people",
+      "bicycles",
+      "parked cars",
+      "house numbers",
+      "benches with names",
       "anything with text, numbers or logos",
       "decorative clutter"
     ],
@@ -73,8 +74,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,12 +89,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 50 mm lens",
-    "aperture": "f/4",
-    "distance": "medium shot, the subject and its immediate surroundings are visible",
-    "height": "eye level or chest height",
-    "angle": "half wide eye level view along a narrow old lane, the timber framed house corner sits in the right half of the frame and the left half stays calm",
-    "focus_point": "the timber beams and the small wooden door",
+    "type": "full-frame digital camera with a 35 mm lens, verticals kept straight",
+    "aperture": "f/5.6 to f/8 with deep focus",
+    "distance": "environmental wide shot, the place is part of the story",
+    "height": "eye level, camera level, no tilt",
+    "angle": "wide eye level view along a footpath on a river bank, the bare willows and the footpath sit in the right half of the frame and the left half stays calm",
+    "focus_point": "the footpath and the bare willow branches on the right",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

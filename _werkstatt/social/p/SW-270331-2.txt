@@ -66,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -85,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
     "distance": "very close, the subject fills about half of the frame",
     "height": "at subject height or slightly above",
-    "angle": "close macro view from slightly above, the device fills the upper two thirds of the frame and the lower third stays calm and soft",
+    "angle": "close macro view from slightly above, the device fills the upper half of the frame and the lower half stays calm and soft",
     "focus_point": "the grey housing of the programming device",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -164,23 +164,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Readers and keypads in matt anthracite or white plastic with a fine texture and a subtle glass front.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Readers and keypads in matt anthracite or white plastic with a fine texture and a subtle glass front."
   ],
   "hardware_rules": [
     "Electronic access readers, keypads and transponders are generic, plain and modern; keypad buttons are completely blank.",
     "Screens are switched off or show only a plain, soft colour without any symbols or text.",
     "Cables, if visible, are tidy and plausible.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A wall reader or keypad is about the size of a hand; a transponder fob about the size of a thumb.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A wall reader or keypad is about the size of a hand; a transponder fob about the size of a thumb."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

@@ -19,7 +19,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "The protective plate is a flat rounded steel plate that covers the cylinder and the lock case around it",
       "The cylinder sits flush inside the plate with its round front visible",
-      "The plate edges are clean and evenly rounded and sit flat against the door",
+      "The plate edges are clean and evenly rounded, sit flat against the door and show no visible screws",
       "The oak door leaf has fine vertical grain and a plain frame edge",
       "The plate sits at a natural height on the side of the door opposite the hinges",
       "The brushed metal has a soft satin finish and no marks"
@@ -70,8 +70,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -179,7 +179,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
     "No impossible shapes, no duplicated parts, no floating parts.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",

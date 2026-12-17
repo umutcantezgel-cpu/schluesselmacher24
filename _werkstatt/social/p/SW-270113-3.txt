@@ -15,29 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "an older car key with its plastic housing opened, showing a green circuit board with a small transponder chip, next to an empty new housing on a pale cloth",
+    "main": "a plain green circuit board taken out of a car remote key, lying on a pale cloth beside an empty new remote key housing that is opened into its two shell halves",
     "details": [
-      "The old housing is a dark grey plastic shell with a broken hinge line, the two halves lying apart",
-      "A flat circuit board with small solder points sits in the old housing, its edges clean and unmarked",
-      "A small glass transponder capsule is attached to the board with fine wire",
-      "The buttons are pale grey rubber pads, lying loose beside the board",
-      "The new housing is a smooth, unmarked black shell with an empty cavity and matching contacts",
-      "No markings, engravings or printed parts are on any object"
+      "The board is green with clean solder points and small blank components, without any printing",
+      "The new housing is matt dark grey plastic, opened into a top shell and a bottom shell lying side by side",
+      "The top shell holds a blank rubber button pad without any symbols",
+      "The inside of the bottom shell is empty and shows the recess where a board would sit",
+      "The board lies to the left of the two shells, roughly the size of the recess",
+      "No markings or engravings are on any object"
     ],
     "exact_counts": [
-      "exactly one old housing",
-      "exactly one new housing",
-      "exactly one circuit board"
+      "exactly one circuit board",
+      "exactly one opened key housing with two shell halves"
     ],
-    "emotional_intent": "puzzling but calm; a quiz about whether a key housing change fits",
-    "what_the_image_says": "an open key housing with its board laid out next to an empty new shell"
+    "emotional_intent": "puzzling but calm; a quiz about whether the technology of a key fits a new housing",
+    "what_the_image_says": "the board of a key laid out beside an empty new housing, waiting to be fitted"
   },
   "scene": {
     "location": "a clean workbench in a small workshop, pale grey cloth, soft winter daylight",
     "details": [
       "A folded dark grey cloth lies at the far edge, out of focus",
       "The background is blurred into soft neutral grey",
-      "Nothing else stands on the cloth"
+      "Nothing else lies on the cloth"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -45,8 +44,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded cloth",
-      "loose rubber button pads"
+      "a folded cloth"
     ],
     "props_forbidden": [
       "packaging",
@@ -54,6 +52,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "paper documents",
       "measuring tools with scales",
       "tools with markings",
+      "complete keys",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -69,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -84,12 +83,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 50 mm lens mounted straight above",
-    "aperture": "f/8, everything on the surface sharp",
-    "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
-    "height": "directly above the surface",
-    "angle": "straight top down view onto a pale cloth, the open key housing sits in the centre of the frame",
-    "focus_point": "the circuit board and the transponder chip",
+    "type": "full-frame digital camera with a 50 mm lens",
+    "aperture": "f/4",
+    "distance": "medium shot, the subject and its immediate surroundings are visible",
+    "height": "eye level or chest height",
+    "angle": "half close view from the side at table height, the board and the open housing lie across the lower half of the frame, the upper half stays calm",
+    "focus_point": "the circuit board next to the empty recess of the new housing",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -168,24 +167,21 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Readers and keypads in matt anthracite or white plastic with a fine texture and a subtle glass front.",
-    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
-    "Key bows plain metal or with a plain matt plastic cap."
+    "Remote key housing in matt black or dark grey plastic with a fine texture; the folding blade in polished steel."
   ],
   "hardware_rules": [
     "Electronic access readers, keypads and transponders are generic, plain and modern; keypad buttons are completely blank.",
     "Screens are switched off or show only a plain, soft colour without any symbols or text.",
     "Cables, if visible, are tidy and plausible.",
-    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
-    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
-    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
-    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
+    "A car key is a modern remote key: either a folding key with a flip-out blade with milled cuts, or a smart key without a blade.",
+    "Buttons on a remote key are completely smooth and blank, without symbols, arrows, letters or dots.",
+    "The key housing has no manufacturer logo, no emblem and no recognisable brand design.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A wall reader or keypad is about the size of a hand; a transponder fob about the size of a thumb.",
-    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
+    "A wall reader or keypad is about the size of a hand; a transponder fob about the size of a thumb."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

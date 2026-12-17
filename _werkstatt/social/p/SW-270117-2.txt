@@ -20,7 +20,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The master key is longer and has a more complex cut profile than the two user keys",
       "The two user keys are shorter and carry a plain, identical bow shape",
       "The keys lie parallel to each other with their bows aligned at the left edge of the frame",
-      "The master key lies on top of the two user keys and slightly overlaps them",
+      "The master key lies parallel to the two user keys with a small gap between them",
       "Fine machining marks are visible on the key blades",
       "A small steel ring lies beside the keys, slightly out of focus at the lower right"
     ],
@@ -36,7 +36,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "Soft winter daylight falls from the upper right across the table",
       "The table is clean with only faint traces of use",
-      "The upper third of the frame stays calm and empty, a plain background area",
+      "The upper half of the frame stays calm and empty, a plain background area",
       "At the far lower right, the edge of a dark grey cloth lies out of focus"
     ],
     "season": [
@@ -68,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +87,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close and slightly elevated, seen from the front left, the keys fill the lower two thirds of the frame",
+    "angle": "close and slightly elevated, seen from the front left, the keys fill the lower half of the frame",
     "focus_point": "the master key lying on the two user keys",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -175,7 +175,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
     "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
     "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",

@@ -18,7 +18,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a smart key with a smooth dark grey plastic housing and a small folded emergency key tucked into its side, lying on a pale grey slate slab",
     "details": [
       "The housing is a smooth, rounded dark grey plastic shape with no buttons visible",
-      "A small mechanical emergency key is folded into the side of the housing, its plain steel bit visible",
+      "A small mechanical emergency key is folded into the side of the housing, its plain steel blade visible",
       "The housing edge is soft and evenly moulded",
       "The housing has no markings of any kind",
       "A thin pale strip of light reflects along the upper edge of the housing",
@@ -35,7 +35,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "location": "a pale grey slate slab in a quiet room in winter",
     "details": [
       "Cool winter daylight falls from the upper left across the slab",
-      "The right third of the frame is a calm, plain background, kept quiet",
+      "The right half of the frame is a calm, plain background, kept quiet",
       "The background is a soft, blurred grey tone with no objects in view",
       "A folded dark grey cloth lies far out of focus at the lower left"
     ],
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close, from the side and slightly above, the key fills the centre of the frame",
+    "angle": "close, from the side and slightly above, the key sits in the left half of the frame",
     "focus_point": "the folded emergency key tucked into the housing",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

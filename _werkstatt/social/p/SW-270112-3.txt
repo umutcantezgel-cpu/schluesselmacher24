@@ -18,7 +18,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a quiet riverside path along a slow winter river with bare willows and a row of old timber framed houses in the distance",
     "details": [
       "The river is calm, dark and slightly misted, reflecting the grey sky",
-      "Bare willow branches hang over the bank on the left",
+      "Bare willow branches hang over the bank on the right",
       "A gravel path runs along the riverside, edged by a low stone wall",
       "The houses in the distance have timber frames with pale plaster between the beams",
       "No roofs or facades can be identified in detail",
@@ -72,8 +72,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -91,7 +91,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view from the riverside path at eye level, the river fills the lower left of the frame",
+    "angle": "wide view from the riverside path at eye level, the river curves through the right half of the frame, the left half stays calm",
     "focus_point": "the path curving along the river",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

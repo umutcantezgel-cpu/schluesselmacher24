@@ -5,15 +5,15 @@
   "slides": [],
   "caption_instagram": "Wer eine Schließanlage plant, kann vorab Unterlagen bereitstellen. Die Türliste gehört dazu.\n\nEine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage.\n\nWer vorab selbst planen möchte, legt im Schließplan selbst Türen und Schlüssel an und kreuzt an, wer welche Tür schließt.",
   "caption_facebook": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage.",
-  "caption_linkedin": "Für die Planung einer Schließanlage helfen gute Unterlagen. Die Türliste gehört dazu.\n\nEine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt im Schließplan selbst Türen und Schlüssel an und kreuzt an, wer welche Tür schließt.",
-  "caption_google": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und Fotos der eingebauten Zylinder. Alles ist freiwillig.",
+  "caption_linkedin": "Für die Planung einer Schließanlage sind Unterlagen hilfreich. Die Türliste gehört dazu.\n\nEine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt im Schließplan selbst Türen und Schlüssel an und kreuzt an, wer welche Tür schließt.",
+  "caption_google": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne. Alles ist freiwillig.",
   "story_text": "Türliste: Unterlagen für die Planung einer Schließanlage",
   "hashtags_thema": [
     "Schließanlage",
     "Türliste",
     "Planung"
   ],
-  "alt_text": "KI-generierte Illustration: drei Messing-Schlüsselrohlinge in einer flachen hellen Holzschale, Nahaufnahme von oben, links weicher Hintergrund.",
+  "alt_text": "KI-generierte Illustration: ein helles Grundrissblatt mit dünnen Linien für Wände und Türöffnungen, daneben ein Messing-Profilzylinder, Nahaufnahme von oben bei weichem Tageslicht.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -35,45 +35,46 @@
   ],
   "motiv": {
     "objektklassen": [
-      "schluessel",
-      "werkzeug"
+      "zylinder",
+      "gebaeude"
     ],
     "kamera": "makro",
-    "camera_angle": "close macro view from slightly above, the key blanks fill the right two thirds of the frame and the left third stays soft and empty",
-    "subject_main": "three brass key blanks lying side by side in a shallow pale wooden tray, their cut tips aligned to the right",
+    "camera_angle": "close macro view from slightly above, the floor plan sheet and the cylinder fill the right half of the frame and the left half stays calm and soft",
+    "subject_main": "a pale architectural floor plan sheet with thin dark wall lines and small door openings, next to a satin nickel profile cylinder with a profile shaped opening, on a light wooden table, seen from slightly above",
     "subject_details": [
-      "Each blank has a plain oval bow with a smooth edge and no engraving",
-      "The blanks differ in length and in the shape of their unfinished bits",
-      "Fine machining marks run across the brass in parallel lines",
-      "The wooden tray has a worn rim and soft grain",
-      "A little brass dust sits in one corner of the tray",
-      "The shadow of the blanks falls softly to the left"
+      "The floor plan shows only thin dark wall lines and small door openings marked by simple arcs",
+      "The sheet is plain apart from those lines and carries no marks at all",
+      "The profile cylinder lies flat on the sheet with its narrow profiled keyway facing up",
+      "The cylinder has a round top and a narrower lower web with a small fixing hole",
+      "The paper shows a soft texture and a clean edge",
+      "Soft daylight from the right falls evenly across the sheet and the metal"
     ],
     "counts": [
-      "exactly three key blanks",
-      "exactly one wooden tray"
+      "exactly one floor plan sheet",
+      "exactly one profile cylinder"
     ],
-    "scene_location": "a shallow pale wooden tray on a grey steel workbench in a small workshop, soft daylight",
+    "scene_location": "a light wooden table in a small office in early spring, soft daylight from the right",
     "scene_details": [
-      "The bench is clean with faint traces of use",
-      "A folded dark grey cloth lies far out of focus at the back",
-      "The background is a soft blur of grey steel and pale wood"
+      "The table is clean with faint traces of use",
+      "A folded dark grey cloth lies far out of focus at the left edge",
+      "The background is a soft pale wall"
     ],
     "props_allowed": [
-      "brass dust",
       "a folded dark grey cloth out of focus"
     ],
     "props_forbidden": [
       "packaging",
       "price tags",
-      "paper documents",
-      "measuring tools with scales"
+      "people",
+      "lettering",
+      "keys with logos",
+      "printed cards"
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "careful, practical preparation; the basis of a clear key plan",
-    "story_en": "key blanks laid out in a tray, ready to be sorted for a well planned system",
-    "focus_point_en": "the cut tips of the key blanks",
-    "pruefen_de": "Genau drei Schlüsselrohlinge aus Messing, keine Beschriftung, keine Prägung, linkes Drittel weich und frei für Text."
+    "intent_en": "careful planning; the documents that help prepare a locking system",
+    "story_en": "a plain floor plan sheet and a profile cylinder on a light wooden table, ready for planning",
+    "focus_point_en": "the profile cylinder on the floor plan",
+    "pruefen_de": "Ein Grundrissblatt ohne Schrift und Ziffern, ein Profilzylinder, keine Personen, rechte Bildhälfte Motiv, linke Bildhälfte ruhig und frei für Text."
   }
 }

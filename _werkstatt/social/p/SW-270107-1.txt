@@ -15,7 +15,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a dark grey car key fob with four plain rubber buttons lying open on a pale grey cloth, its battery cover removed beside it",
+    "main": "a dark grey radio remote car key fob with four plain rubber buttons lying open on a pale grey cloth",
     "details": [
       "The key fob has a slim, rounded plastic housing with a soft matt finish and no decoration",
       "The four buttons are plain, round and raised above the housing, without any markings",
@@ -32,11 +32,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a car key fob opened on a clean cloth, ready to be looked at carefully"
   },
   "scene": {
-    "location": "a clean workbench covered with a pale grey cloth in a small workshop, a window with soft winter daylight at the left edge",
+    "location": "a pale grey cloth filling the frame edge to edge, smooth and lightly creased",
     "details": [
-      "A few small screws lie far out of focus in the background",
-      "The bench top shows faint traces of use",
-      "A folded dark cloth lies at the far edge of the frame"
+      "The cloth runs to all four edges of the frame",
+      "The cloth shows no pattern and no seams",
+      "Nothing else lies on the cloth except the small metal ring at the lower edge"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,8 +44,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a few small screws out of focus",
-      "a folded dark cloth"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "packaging",
@@ -68,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight top down view onto the bench, the key fob fills about half of the frame width and lies centred slightly to the left",
+    "angle": "straight top down view onto a pale grey cloth, the subject sits in the left half of the frame, the right half stays calm",
     "focus_point": "the open housing and the round coin cell",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

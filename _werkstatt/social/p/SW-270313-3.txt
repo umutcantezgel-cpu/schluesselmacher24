@@ -15,36 +15,32 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "an existing steel key lying next to an uncut blank on a clean workbench, a small set of files in the background",
+    "main": "an existing steel key with worn cut edges lying flat on a clean workbench, seen up close",
     "details": [
-      "The existing key has worn cut edges and a plain oval bow",
-      "The uncut blank has a smooth silver surface and a bow with the same outline",
-      "The bit of the blank is still flat and untouched",
-      "Fine metal filings lie in a small heap on the bench near the blank",
-      "The bench surface is clean except for the filings",
-      "A small machine vise stands at the far edge, out of focus"
+      "The blade has worn cut edges and the bow is a plain oval",
+      "The steel is smooth and silver with a few fine scratches",
+      "Fine metal filings lie in a small heap on the bench beside the key",
+      "The bench surface is clean except for the filings"
     ],
     "exact_counts": [
-      "exactly one existing key",
-      "exactly one uncut blank"
+      "exactly one existing key"
     ],
     "emotional_intent": "careful craft and a clean workshop, a copy made from an existing key",
-    "what_the_image_says": "an existing key and an uncut blank examined carefully on a clean workbench"
+    "what_the_image_says": "an existing key examined carefully on a clean workbench"
   },
   "scene": {
     "location": "a tidy small workshop bench in winter with a light grey steel top",
     "details": [
       "Cool daylight falls from a window at the left, out of focus",
       "A folded dark cloth lies at the far edge of the bench",
-      "A plain steel rack with tools stands far out of focus in the background"
+      "The room behind the bench is quiet and out of focus"
     ],
     "season": [
       "Season: late winter in central Germany (March, before the first day of spring).",
       "If outdoors or seen through a window: clear cold light, bare trees with first buds, no snow, damp pavement possible."
     ],
     "props_allowed": [
-      "a folded dark cloth",
-      "small files out of focus"
+      "a folded dark cloth"
     ],
     "props_forbidden": [
       "packaging",
@@ -66,8 +62,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -85,8 +81,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "low angle close to the bench top, the two keys fill the middle of the frame",
-    "focus_point": "the cut edge of the existing key next to the blank",
+    "angle": "low angle close to the bench top, the key sits in the upper half of the frame and the lower half stays calm bench surface",
+    "focus_point": "the cut edge of the existing key",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -164,14 +160,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used.",
     "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
     "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
     "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
     "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
@@ -181,7 +173,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide.",
     "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [

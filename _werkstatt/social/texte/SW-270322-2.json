@@ -1,11 +1,11 @@
 {
   "id": "SW-270322-2",
   "headline": "Was ist eine Wechselgarnitur?",
-  "unterzeile": "Außen ein fester Knauf, innen ein Drücker, und außen öffnet nur der Schlüssel.",
+  "unterzeile": "Außen ein fester Knauf, innen ein Drücker, und außen öffnet nur der Schlüssel",
   "slides": [],
-  "caption_instagram": "Was ist eine Wechselgarnitur? Hier in einfachen Worten, was der Begriff im Alltag bedeutet.\n\nEine Wechselgarnitur hat außen einen festen Knauf und innen einen Drücker. Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker.\n\nDie Garnitur muss zum Schloss und zu seiner Entfernung passen. Ausgewählt wird sie nach Schloss, Entfernung und Türstärke.\n\nDie Garnitur gibt es für Haustüren. Die Ausführung nennen wir Ihnen auf Anfrage.",
+  "caption_instagram": "Ein Begriff vom Beschlag der Haustür, einfach erklärt: die Wechselgarnitur.\n\nEine Wechselgarnitur hat außen einen festen Knauf und innen einen Drücker. Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker.\n\nDie Garnitur muss zum Schloss und zu seiner Entfernung passen. Ausgewählt wird sie nach Schloss, Entfernung und Türstärke.\n\nDie Garnitur gibt es für Haustüren. Ausführung und Preis nennen wir Ihnen auf Anfrage.",
   "caption_facebook": "Was ist eine Wechselgarnitur? Eine Wechselgarnitur hat außen einen festen Knauf und innen einen Drücker. Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker.\n\nDie Garnitur muss zum Schloss und zu seiner Entfernung passen. Ausgewählt wird sie nach Schloss, Entfernung und Türstärke.\n\nDie Garnitur gibt es für Haustüren.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Türen betreuen, hier der Begriff in einfachen Worten.\n\nEine Wechselgarnitur hat außen einen festen Knauf und innen einen Drücker. Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker.\n\nDie Garnitur muss zum Schloss und zu seiner Entfernung passen. Ausgewählt wird sie nach Schloss, Entfernung und Türstärke.\n\nAußen öffnet die Tür nur mit dem Schlüssel, innen genügt der Drücker.\n\nDie Garnitur gibt es für Haustüren. Ausführung und Preis nennen wir Ihnen auf Anfrage.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Haustüren betreuen: der Begriff Wechselgarnitur in einfachen Worten.\n\nEine Wechselgarnitur hat außen einen festen Knauf und innen einen Drücker. Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker.\n\nDie Garnitur muss zum Schloss und zu seiner Entfernung passen. Ausgewählt wird sie nach Schloss, Entfernung und Türstärke.\n\nDie Garnitur gibt es für Haustüren. Ausführung und Preis nennen wir Ihnen auf Anfrage.\n\nKurz gesagt: außen Knauf und Schlüssel, innen der Drücker.",
   "caption_google": "Was ist eine Wechselgarnitur? Eine Wechselgarnitur hat außen einen festen Knauf und innen einen Drücker. Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker. Die Garnitur muss zum Schloss und zu seiner Entfernung passen.",
   "story_text": "Lexikon: Was ist eine Wechselgarnitur?",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Haustür",
     "Einsteckschloss"
   ],
-  "alt_text": "KI-generierte Illustration: ein fester Knauf aus dunkler Bronze und ein kleiner Zylinder sitzen außen auf einer dunklen Eichentür, Frühlingslicht von links, die rechte Seite ruhig.",
+  "alt_text": "KI-generierte Illustration: ein fester Knauf aus dunkler Bronze und darunter ein Zylinder in einer eigenen Rosette, außen an einer dunklen Eichentür, Licht von links.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -35,27 +35,32 @@
     {
       "aussage": "Für Haustüren",
       "zitat": "Die Garnitur gibt es für Haustüren."
+    },
+    {
+      "aussage": "Ausführung und Preis auf Anfrage",
+      "zitat": "Ausführung und Preis nennen wir Ihnen auf Anfrage."
     }
   ],
   "motiv": {
     "objektklassen": [
       "tuer",
-      "schloss"
+      "schloss",
+      "zylinder"
     ],
     "kamera": "halbnah",
-    "camera_angle": "eye level view from outside the door, slightly from the left, the fixed knob and the cylinder fill the centre left of the frame, the right third stays calm and plain",
-    "subject_main": "a dark bronze fixed door knob and a round rose with a small cylinder below it, mounted on the outside of a dark oak front door",
+    "camera_angle": "eye level view from outside the door, slightly from the left, the fixed knob and the cylinder fill the left half of the frame, the right half stays calm and plain",
+    "subject_main": "a dark bronze fixed door knob on a round rose, with a separate round key rose below it that holds a profile cylinder, mounted on the outside of a dark oak front door",
     "subject_details": [
-      "The knob is a round solid bronze ball with a smooth polished surface, fixed to a round rose",
-      "The round rose behind the knob is flat with a thin rim",
-      "A small cylinder with a keyhole sits below the knob, its cap flush with the rose",
+      "The knob is a round solid bronze ball with a smooth polished surface, fixed to its round rose",
+      "Below the knob, a separate round key rose in the same bronze holds the front of a profile cylinder with its keyway",
+      "The cylinder front sits almost flush with the key rose",
       "The oak door shows vertical dark grain and a few worn marks around the knob",
       "The metal is warm bronze with a soft sheen and no engravings",
       "Light from the left falls on the knob and casts a short shadow to the right"
     ],
     "counts": [
       "exactly one fixed knob",
-      "exactly one small cylinder"
+      "exactly one key rose with one cylinder"
     ],
     "scene_location": "a dark oak front door of an old house in spring, a plain whitewashed wall beside the door, soft light",
     "scene_details": [
@@ -72,13 +77,14 @@
       "name plates",
       "doorbells",
       "mailboxes",
-      "packaging"
+      "packaging",
+      "a lever handle on the outside"
     ],
     "haende": false,
     "aussen": true,
     "intent_en": "calm, clear explanation of a door fitting; a fixed knob outside and a cylinder on a solid oak door",
-    "story_en": "a bronze fixed knob and small cylinder on the outside of a dark oak front door",
+    "story_en": "a bronze fixed knob with a cylinder in its own rose below it on the outside of a dark oak front door",
     "focus_point_en": "the bronze knob and the cylinder below it",
-    "pruefen_de": "Genau ein Knauf und ein kleiner Zylinder, keine Marken, keine Schrift oder Symbole, keine Ziffern, keine Personen, keine Hausnummer; die rechte Bildhälfte bleibt ruhig für Text."
+    "pruefen_de": "Genau ein Knauf und darunter ein Zylinder in eigener Rosette, kein Drücker außen, keine Schrift oder Symbole, keine Ziffern, keine Personen, keine Hausnummer; die rechte Bildhälfte bleibt ruhig für Text."
   }
 }

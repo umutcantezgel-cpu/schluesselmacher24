@@ -3,9 +3,9 @@
   "headline": "Schließanlage: erst der Schließplan",
   "unterzeile": "Türen, Schlüssel und Berechtigungen kommen in den Schließplan",
   "slides": [],
-  "caption_instagram": "Schließanlage oder Gleichschließung? Entscheidend ist: Wer darf welche Tür öffnen? Daraus folgt, ob eine Gleichschließung reicht oder eine Schließanlage nötig ist.\n\nGleichschließung oder Schließanlage mit Schließplan: Wir übernehmen Planung und Einbau der Zylinder für Mehrfamilienhaus, Praxis und Büro. Türen, Schlüssel und Berechtigungen kommen in den Schließplan, ebenso Bauform und Länge jedes Zylinders.\n\nSo läuft es ab: Sie nennen uns den Bedarf, also welche Türen zur Anlage gehören und wie viele Schlüssel gebraucht werden. Dann klären wir die Berechtigungen, und Sie erhalten ein Angebot zum Schließplan. Nach Ihrer Freigabe bestellen wir die Anlage und bauen die Zylinder ein.",
-  "caption_facebook": "Schließanlage oder Gleichschließung? Entscheidend ist die Frage: Wer darf welche Tür öffnen? Daraus folgt, ob eine Gleichschließung reicht oder eine Schließanlage nötig ist.\n\nTüren, Schlüssel und Berechtigungen kommen in den Schließplan. Nach Ihrer Freigabe bestellen wir die Anlage und bauen die Zylinder ein.",
-  "caption_linkedin": "Für Mehrfamilienhäuser, Praxen und Büros beginnt eine Schließanlage mit einer Frage: Wer darf welche Tür öffnen? Daraus folgt, ob eine Gleichschließung reicht oder eine Schließanlage nötig ist.\n\nGleichschließung oder Schließanlage mit Schließplan: Wir übernehmen Planung und Einbau der Zylinder für Mehrfamilienhaus, Praxis und Büro. Türen, Schlüssel und Berechtigungen kommen in den Schließplan, ebenso Bauform und Länge jedes Zylinders.\n\nFür den Start brauchen wir ein paar Angaben. Welche Türen gehören zur Anlage, und wie viele Schlüssel werden gebraucht? Dazu gehören auch die Berechtigungen, die sich im Schließplan nachvollziehen lassen.\n\nDer Ablauf im Überblick: Bedarf nennen, Berechtigungen klären, Schließplan und Freigabe, dann Einbau. Die Bestellung erfolgt erst nach Ihrer Freigabe, und danach bauen wir die Zylinder ein.",
+  "caption_instagram": "Schließanlage oder Gleichschließung? Entscheidend ist: Wer darf welche Tür öffnen? Daraus folgt, ob eine Gleichschließung reicht oder eine Schließanlage nötig ist.\n\nGleichschließung oder Schließanlage mit Schließplan: Wir übernehmen Planung und Einbau der Zylinder für Mehrfamilienhaus, Praxis und Büro. Türen, Schlüssel und Berechtigungen kommen in den Schließplan, ebenso Bauform und Länge jedes Zylinders.\n\nSo läuft es ab: Sie nennen uns den Bedarf, also welche Türen zur Anlage gehören und wie viele Schlüssel gebraucht werden. Dann klären wir die Berechtigungen, und Sie erhalten ein Angebot zum Schließplan. Nach Ihrer Freigabe bestellen wir die Anlage und bauen die Zylinder ein.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Schließanlage oder Gleichschließung? Entscheidend ist die Frage: Wer darf welche Tür öffnen? Daraus folgt, ob eine Gleichschließung reicht oder eine Schließanlage nötig ist.\n\nTüren, Schlüssel und Berechtigungen kommen in den Schließplan. Nach Ihrer Freigabe bestellen wir die Anlage und bauen die Zylinder ein.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Bei Mehrfamilienhaus, Praxis und Büro stellt sich die Frage: Wer darf welche Tür öffnen? Daraus folgt, ob eine Gleichschließung reicht oder eine Schließanlage nötig ist.\n\nGleichschließung oder Schließanlage mit Schließplan: Wir übernehmen Planung und Einbau der Zylinder für Mehrfamilienhaus, Praxis und Büro. Türen, Schlüssel und Berechtigungen kommen in den Schließplan, ebenso Bauform und Länge jedes Zylinders.\n\nFür den Start brauchen wir ein paar Angaben. Welche Türen gehören zur Anlage, und wie viele Schlüssel werden gebraucht? \n\nDer Ablauf im Überblick: Bedarf nennen, Berechtigungen klären, Schließplan und Angebot, dann Freigabe und Einbau. Im Schließplan stehen Türen, Schlüssel und Berechtigungen. Bestellt wird erst nach Ihrer Freigabe, danach bauen wir die Zylinder ein.",
   "caption_google": "Schließanlage oder Gleichschließung? Entscheidend ist: Wer darf welche Tür öffnen? Wir übernehmen Planung und Einbau der Zylinder für Mehrfamilienhaus, Praxis und Büro. Türen, Schlüssel und Berechtigungen kommen in den Schließplan. Nach Ihrer Freigabe bauen wir die Zylinder ein.",
   "story_text": "Schließanlage: Türen, Schlüssel und Berechtigungen im Plan",
   "hashtags_thema": [
@@ -13,8 +13,8 @@
     "Schließplan",
     "Gleichschließung"
   ],
-  "alt_text": "KI-generierte Illustration: ein Bund mit vier gleichen Schlüsseln und drei passenden Zylindern liegt auf einem leeren Blatt kariertem Papier.",
-  "berechtigung_noetig": false,
+  "alt_text": "KI-generierte Illustration: ein Schlüsselbund aus Stahl mit gleichen Messingschlüsseln liegt neben passenden Messingzylindern auf einem leeren karierten Blatt.",
+  "berechtigung_noetig": true,
   "belege": [
     {
       "aussage": "Entscheidende Frage nach Berechtigungen",
@@ -35,6 +35,10 @@
     {
       "aussage": "Freigabe vor der Bestellung",
       "zitat": "Nach Ihrer Freigabe bestellen wir die Anlage und bauen die Zylinder ein."
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen bei Zutrittsmedien und Schlüsseln der Anlage",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
     }
   ],
   "motiv": {
@@ -43,7 +47,7 @@
       "zylinder"
     ],
     "kamera": "nah",
-    "camera_angle": "close view at a low side angle across a plain wooden table, the key ring and cylinders sit in the upper two thirds of the frame and the bottom third stays calm",
+    "camera_angle": "close view at a low side angle across a plain wooden table, the key ring and cylinders sit in the upper half of the frame and the bottom half stays calm",
     "subject_main": "a steel ring with four identical brass keys lying beside three matching brass cylinders on a sheet of blank squared grid paper",
     "subject_details": [
       "The keys are identical with plain oval bows and the same cut profile",
@@ -78,6 +82,6 @@
     "intent_en": "an orderly plan for a lock system, calm and organised",
     "story_en": "identical keys and matching cylinders laid out on a blank grid sheet, ready for a plan",
     "focus_point_en": "the cylinders and the ring of keys",
-    "pruefen_de": "Genau drei Zylinder und genau vier gleiche Schlüssel am Ring, leeres Karopapier ohne Schrift, untere Drittel ruhig für Text."
+    "pruefen_de": "Genau drei Zylinder und genau vier gleiche Schlüssel am Ring, leeres Karopapier ohne Schrift, untere Hälfte ruhig für Text."
   }
 }

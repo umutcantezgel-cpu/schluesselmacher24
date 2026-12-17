@@ -18,15 +18,11 @@
     {
       "titel": "Die Batterie gehört dazu",
       "text": "Der digitale Zylinder läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung."
-    },
-    {
-      "titel": "Vorab klären",
-      "text": "Klären Sie vorab die Maße der Tür und die Beschlagsituation."
     }
   ],
-  "caption_instagram": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür.\n\nErst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nIn der Regel kommt er ohne Kabel und ohne Eingriff in das Türblatt aus. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWelcher Zylinder zu Ihrer Tür passt, klären wir gern vorab mit Ihnen.",
-  "caption_facebook": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_linkedin": "Ein Begriff aus der Zutrittstechnik: der digitale Zylinder.\n\nEin digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nFür die Planung heißt das: In der Regel ohne Kabel und ohne Eingriff in das Türblatt. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung. Dieser Punkt gehört von Anfang an in die Planung.",
+  "caption_instagram": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür.\n\nErst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nIn der Regel kommt er ohne Kabel und ohne Eingriff in das Türblatt aus. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung.",
+  "caption_facebook": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.",
+  "caption_linkedin": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nIn der Regel kommt er ohne Kabel und ohne Eingriff in das Türblatt aus. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung.",
   "caption_google": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen. Er läuft mit Batterie.",
   "story_text": "Digitaler Zylinder: Berechtigung über Karte oder Transponder",
   "hashtags_thema": [
@@ -35,7 +31,7 @@
     "Schließtechnik"
   ],
   "alt_text": "KI-generierte Illustration: nahe Ansicht eines matt gebürsteten digitalen Zylinders in einer dunklen Holztür, daneben liegt eine dünne weiße Karte auf dem Türblatt.",
-  "berechtigung_noetig": true,
+  "berechtigung_noetig": false,
   "belege": [
     {
       "aussage": "Kommt statt des mechanischen Zylinders",
@@ -56,10 +52,6 @@
     {
       "aussage": "Läuft mit Batterie",
       "zitat": "Läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung"
-    },
-    {
-      "aussage": "Nachweis Schlüssel anfertigen (Zutrittsmedien)",
-      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag."
     }
   ],
   "motiv": {
@@ -69,12 +61,13 @@
       "tuer"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level view of the cylinder front, the cylinder and the card fill the lower two thirds of the frame, the upper part stays calm",
+    "camera_angle": "close eye level view of the cylinder front, the cylinder and the card fill the lower half of the frame, the upper part stays calm",
     "subject_main": "a satin steel electronic door cylinder set into a dark wooden door, with a thin white card resting on the door surface beside it",
     "subject_details": [
       "The cylinder front is a round satin steel disc with a narrow reader ring around its edge",
+      "A narrow profiled keyway runs along the lower part of the disc",
       "The reader ring is flush with the disc and shows a fine circular seam",
-      "The cylinder sits in a round opening of the dark wooden door, with a thin dark gap around its rim",
+      "The cylinder sits in a profile shaped opening of the dark wooden door, with a thin dark gap around its rim",
       "The white card is flat and thin with a smooth surface and rounded corners, lying on the wood",
       "Fine machining marks are visible on the steel disc",
       "The wood grain of the door runs horizontally and has a matt finish",

@@ -15,12 +15,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a modern car key with a plain black plastic head and a short metal blade lying flat on a pale grey matte surface",
+    "main": "a car key with a plain black plastic head and a short metal blade lying flat on a pale grey matte surface",
     "details": [
       "The key head is a smooth black plastic shell with rounded edges and no printed marks",
       "The metal blade has a clean cut profile with a row of fine teeth along one edge",
       "The key lies flat with its blade pointing towards the upper edge of the frame",
-      "A small rectangular housing for the electronic chip sits inside the head and cannot be seen from outside",
+      "A small round hole for a key ring sits at the end of the head, empty",
       "The surface is a smooth matte plaster grey with no pattern",
       "A thin soft shadow falls to the right side of the key"
     ],
@@ -31,11 +31,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a single car key photographed calmly on a clean surface, ready for a spare to be made"
   },
   "scene": {
-    "location": "a clean bright workshop table in winter light, the surface empty apart from the key",
+    "location": "a flat pale grey matte surface filling the whole frame edge to edge",
     "details": [
-      "Soft daylight from a window falls across the table from the left",
-      "The table surface is pale and slightly worn at the edges",
-      "Only a folded dark grey cloth lies far out of focus at the far edge of the table"
+      "The surface is even and matte, with no objects, edges or pattern.",
+      "Only the pale grey surface is visible up to every edge of the frame.",
+      "The light falls evenly across the surface without bright spots."
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -43,7 +43,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded dark grey cloth far out of focus"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "paper documents",
@@ -66,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -164,14 +164,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Remote key housing in matt black or dark grey plastic with a fine texture; the folding blade in polished steel.",
     "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
     "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
-    "A car key is a modern remote key: either a folding key with a flip-out blade with milled cuts, or a smart key without a blade.",
-    "Buttons on a remote key are completely smooth and blank, without symbols, arrows, letters or dots.",
-    "The key housing has no manufacturer logo, no emblem and no recognisable brand design.",
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
     "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
     "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",

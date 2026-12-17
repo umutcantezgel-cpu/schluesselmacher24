@@ -13,16 +13,16 @@
     },
     {
       "titel": "Der elektronische Teil",
-      "text": "Im Schlüssel sitzt meist ein Transponder, ein kleiner Chip. Das Fahrzeug startet nur, wenn es diesen Chip kennt."
+      "text": "Im Schlüssel sitzt meist ein Transponder, ein kleiner Chip. Das Fahrzeug startet nur, wenn es diesen Chip kennt. Dieses Anlernen ist ein eigener Arbeitsschritt am Fahrzeug."
     },
     {
-      "titel": "Unser Tipp",
+      "titel": "Was das für Sie bedeutet",
       "text": "Wollen Sie nur eine Tür oder eine Klappe öffnen, kann eine reine Kopie reichen. Soll der Schlüssel das Fahrzeug starten, gehört die Programmierung dazu."
     }
   ],
-  "caption_instagram": "Ob eine Kopie reicht oder eine Programmierung dazugehört, hängt davon ab, was der Schlüssel können soll.\n\nEine reine Kopie kann Türen und Klappen öffnen. Soll der Schlüssel auch den Motor starten, muss er meist zusätzlich programmiert werden.\n\nDer Bart ist der gefräste Teil des Schlüssels. Er passt ins Schloss und öffnet Tür oder Lenkradschloss. Im Schlüssel sitzt meist zusätzlich ein Transponder, also ein kleiner Chip. Das Fahrzeug startet nur, wenn es diesen Chip kennt. Dieses Anlernen ist ein eigener Arbeitsschritt am Fahrzeug.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Eine reine Kopie kann Türen und Klappen öffnen. Soll der Schlüssel auch den Motor starten, muss er meist zusätzlich programmiert werden.\n\nDer Bart ist der gefräste Teil des Schlüssels und passt ins Schloss. Im Schlüssel sitzt meist ein Transponder, ein kleiner Chip. Das Fahrzeug startet nur, wenn es diesen Chip kennt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
-  "caption_linkedin": "Ein Hinweis für Halter und Betriebe mit Fahrzeugschlüsseln: Kopie und Programmierung sind nicht dasselbe.\n\nEine reine Kopie kann Türen und Klappen öffnen. Soll der Schlüssel auch den Motor starten, muss er meist zusätzlich programmiert werden.\n\nDer mechanische Teil heißt Bart. Der Bart ist der gefräste Teil des Schlüssels, er passt ins Schloss und öffnet Tür oder Lenkradschloss. Diesen Teil fertigen wir nach Vorlage oder nach geeigneten Fahrzeugdaten.\n\nDer elektronische Teil ist der Transponder, also ein kleiner Chip im Schlüssel. Das Fahrzeug startet nur, wenn es diesen Chip kennt. Dieses Anlernen ist ein eigener Arbeitsschritt am Fahrzeug.\n\nDie Frage, was Sie brauchen, lässt sich vorab klären: Wollen Sie nur eine Tür oder eine Klappe öffnen, kann eine reine Kopie reichen. Soll der Schlüssel das Fahrzeug starten, gehört die Programmierung dazu.",
+  "caption_instagram": "Ob eine Kopie reicht oder eine Programmierung dazugehört, hängt davon ab, was der Schlüssel können soll.\n\nEine reine Kopie kann Türen und Klappen öffnen. Soll der Schlüssel auch den Motor starten, muss er meist zusätzlich programmiert werden.\n\nDer Bart ist der gefräste Teil des Schlüssels. Er passt ins Schloss und öffnet Tür oder Lenkradschloss. Im Schlüssel sitzt meist zusätzlich ein Transponder, also ein kleiner Chip. Das Fahrzeug startet nur, wenn es diesen Chip kennt. Dieses Anlernen ist ein eigener Arbeitsschritt am Fahrzeug.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_facebook": "Eine reine Kopie kann Türen und Klappen öffnen. Soll der Schlüssel auch den Motor starten, muss er meist zusätzlich programmiert werden.\n\nDer Bart ist der gefräste Teil des Schlüssels und passt ins Schloss. Im Schlüssel sitzt meist ein Transponder, ein kleiner Chip. Das Fahrzeug startet nur, wenn es diesen Chip kennt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Kopie und Programmierung sind bei Fahrzeugschlüsseln nicht dasselbe.\n\nEine reine Kopie kann Türen und Klappen öffnen. Soll der Schlüssel auch den Motor starten, muss er meist zusätzlich programmiert werden.\n\nDer mechanische Teil heißt Bart. Der Bart ist der gefräste Teil des Schlüssels, er passt ins Schloss und öffnet Tür oder Lenkradschloss.\n\nDer elektronische Teil ist der Transponder, also ein kleiner Chip im Schlüssel. Das Fahrzeug startet nur, wenn es diesen Chip kennt. Dieses Anlernen ist ein eigener Arbeitsschritt am Fahrzeug.\n\nWas das für Sie bedeutet: Wollen Sie nur eine Tür oder eine Klappe öffnen, kann eine reine Kopie reichen. Soll der Schlüssel das Fahrzeug starten, gehört die Programmierung dazu.",
   "caption_google": "Eine reine Kopie kann Türen und Klappen öffnen. Soll der Schlüssel das Fahrzeug starten, muss er meist zusätzlich programmiert werden. Der Transponder im Schlüssel ist ein kleiner Chip, den das Fahrzeug kennen muss.",
   "story_text": "Kopie oder Programmierung: wo ist der Unterschied?",
   "hashtags_thema": [
@@ -30,7 +30,7 @@
     "Transponder",
     "Programmierung"
   ],
-  "alt_text": "KI-generierte Illustration: zwei nackte Hände legen einen schwarzen Autoschlüssel mit kurzem Metallbart auf ein helles graues Tuch, der Bart zeigt zum linken Bildrand.",
+  "alt_text": "KI-generierte Illustration: nackte Hände legen einen schwarzen Autoschlüssel mit kurzem Metallbart auf ein helles graues Tuch, der Bart zeigt zum linken Bildrand.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -64,28 +64,20 @@
     {
       "aussage": "Nur Tür oder Klappe: reine Kopie",
       "zitat": "Wollen Sie nur eine Tür oder eine Klappe öffnen, kann eine reine Kopie reichen."
-    },
-    {
-      "aussage": "Nach Vorlage oder Fahrzeugdaten gefertigt",
-      "zitat": "Diesen Teil fertigen wir nach Vorlage oder nach geeigneten Fahrzeugdaten."
-    },
-    {
-      "aussage": "Nachweis geschützte Profile",
-      "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."
     }
   ],
   "motiv": {
     "objektklassen": [
       "haende",
-      "autoschluessel"
+      "schluessel"
     ],
     "kamera": "haende",
-    "camera_angle": "low angle across a pale wooden table, the hands entering the frame from below, the key in the left half",
-    "subject_main": "two bare hands placing a car key with a plain black plastic head onto a pale grey cloth, the steel blade pointing towards the left edge of the frame",
+    "camera_angle": "low angle across a pale wooden table, the subject sits in the left half of the frame, the right half stays calm",
+    "subject_main": "two bare hands placing a car key with a plain black plastic bow onto a pale grey cloth, the steel blade pointing towards the left edge of the frame",
     "subject_details": [
       "The hands are relaxed and clean, with short nails and no rings or watches",
       "The sleeves are plain dark grey and end well above the wrists",
-      "The car key has a smooth rounded black plastic head and a short steel blade with fine cuts",
+      "The car key has a smooth rounded black plastic bow and a short steel blade with fine cuts",
       "The grey cloth under the key is soft and lightly folded",
       "The pale wooden table has a fine grain and a matt surface",
       "The fingers of the right hand rest on the edge of the cloth without gripping"

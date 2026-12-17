@@ -3,9 +3,9 @@
   "headline": "Maß A und Maß B am Zylinder",
   "unterzeile": "Die Länge eines Profilzylinders, gemessen ab der Mitte der Stulpschraube",
   "slides": [],
-  "caption_instagram": "Maß A und Maß B begegnen Ihnen, wenn es um einen Profilzylinder geht. Beide geben seine Länge an.\n\nGemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen.\n\nMessen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Ein Halbzylinder hat nur Maß A.\n\nWenn Sie unsicher sind, fragen Sie uns.",
+  "caption_instagram": "Maß A und Maß B begegnen Ihnen, wenn es um einen Profilzylinder geht. Beide geben seine Länge an.\n\nGemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen.\n\nMessen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Ein Halbzylinder hat nur Maß A.",
   "caption_facebook": "Maß A und Maß B geben die Länge eines Profilzylinders an. Gemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen.\n\nMessen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Ein Halbzylinder hat nur Maß A.",
-  "caption_linkedin": "Wer einen Zylinder bestellt oder ersetzt, stößt auf Maß A und Maß B. Hier die Kurzfassung für Betriebe und Hausverwaltungen.\n\nMaß A und Maß B geben die Länge eines Profilzylinders an. Gemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen.\n\nFür die Praxis wichtig: Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.\n\nEin Halbzylinder hat nur Maß A.",
+  "caption_linkedin": "Wer einen Zylinder bestellt oder ersetzt, stößt auf Maß A und Maß B.\n\nMaß A und Maß B geben die Länge eines Profilzylinders an. Gemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen.\n\nAußen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.\n\nEin Halbzylinder hat nur Maß A.",
   "caption_google": "Maß A und Maß B geben die Länge eines Profilzylinders an. Gemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.",
   "story_text": "Maß A und Maß B: so messen Sie den Zylinder",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Schließtechnik",
     "Zylinderlänge"
   ],
-  "alt_text": "KI-generierte Illustration: ein messingfarbener Profilzylinder liegt schräg auf einer dunklen Schieferplatte, die Stirnseite mit Schlitz und dem kleinen Mitnehmer ist scharf zu sehen.",
+  "alt_text": "KI-generierte Illustration: ein messingfarbener Profilzylinder liegt schräg auf einer dunklen Schieferplatte, die Stirnseite mit Schlitz ist scharf zu sehen.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -46,11 +46,11 @@
       "zylinder"
     ],
     "kamera": "makro",
-    "camera_angle": "close side view at table height, the cylinder runs diagonally across the frame",
-    "subject_main": "a single brass profile cylinder lying on its side on a dark slate surface, the round end plate and the cam clearly visible",
+    "camera_angle": "close side view at table height, the cylinder lies across the lower half of the frame, the upper half stays calm",
+    "subject_main": "a single brass profile cylinder lying on its side on a dark slate surface, the round end plate with its profile shaped opening clearly visible",
     "subject_details": [
       "The cylinder body is a smooth brass profile with a rounded top and a narrower lower web",
-      "A round cylinder head with a single keyway sits at one end, its slot facing upwards",
+      "A round cylinder head with a narrow profiled keyway sits at one end, the keyway facing upwards",
       "At the other end the body is cut flat, with fine machining marks visible",
       "A small threaded fixing hole sits in the middle of the web",
       "The slate surface is matt and shows a few tiny natural pits",

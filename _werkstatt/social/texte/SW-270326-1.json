@@ -3,9 +3,9 @@
   "headline": "Bodentürschließer einfach erklärt",
   "unterzeile": "Der Schließer im Boden: welche Ausführung zur Tür passt",
   "slides": [],
-  "caption_instagram": "Ein Fachbegriff aus der Türtechnik, einfach erklärt: der Bodentürschließer.\n\nEin Bodentürschließer sitzt im Boden unter der Tür. Er schließt die Tür kontrolliert.\n\nWelcher Schließer passt, hängt von der Tür ab, etwa von Breite und Gewicht des Türflügels. Für Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu.\n\nWelche Ausführung zu Ihrer Tür passt, klären wir vorab. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
-  "caption_facebook": "Ein Fachbegriff aus der Türtechnik: der Bodentürschließer.\n\nEr sitzt im Boden unter der Tür und schließt die Tür kontrolliert. Welcher Schließer passt, hängt von der Tür ab, etwa von Breite und Gewicht des Türflügels.\n\nFür Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu. Welche Ausführung zu Ihrer Tür passt, klären wir vorab.",
-  "caption_linkedin": "Für Planer, Hausverwaltungen und Betriebe ein Begriff aus der Türtechnik in einfachen Worten erklärt: der Bodentürschließer.\n\nEin Bodentürschließer sitzt im Boden unter der Tür. Er schließt die Tür kontrolliert.\n\nFür die Auswahl kommt es auf die Tür an. Welcher Schließer passt, hängt etwa von Breite und Gewicht des Türflügels ab.\n\nBei Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu. Welche Ausführung zu Ihrer Tür passt, klären wir vorab. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+  "caption_instagram": "Ein Bodentürschließer sitzt im Boden unter der Tür und schließt die Tür kontrolliert.\n\nWelcher Schließer passt, hängt von der Tür ab, etwa von Breite und Gewicht Ihres Türflügels. Für Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu.\n\nWelche Ausführung zu Ihrer Tür passt, klären wir vorab. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+  "caption_facebook": "Ein Bodentürschließer sitzt im Boden unter der Tür und schließt die Tür kontrolliert. Welcher Schließer passt, hängt von der Tür ab, etwa von Breite und Gewicht Ihres Türflügels.\n\nFür Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu. Welche Ausführung zu Ihrer Tür passt, klären wir vorab.",
+  "caption_linkedin": "Ein Bodentürschließer sitzt im Boden unter der Tür. Er schließt die Tür kontrolliert.\n\nFür die Auswahl kommt es auf die Tür an. Welcher Schließer passt, hängt etwa von Breite und Gewicht Ihres Türflügels ab.\n\nBei Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu. Welche Ausführung zu Ihrer Tür passt, klären wir vorab. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
   "caption_google": "Ein Bodentürschließer sitzt im Boden unter der Tür und schließt die Tür kontrolliert. Welcher Schließer passt, hängt von der Tür ab, etwa von Breite und Gewicht des Türflügels. Welche Ausführung zu Ihrer Tür passt, klären wir vorab.",
   "story_text": "Bodentürschließer: sitzt im Boden unter der Tür",
   "hashtags_thema": [
@@ -43,15 +43,14 @@
   ],
   "motiv": {
     "objektklassen": [
-      "tuer",
-      "werkzeug"
+      "tuer"
     ],
     "kamera": "nah",
-    "camera_angle": "close view from a low angle at floor level, the flat steel floor cover sits in the middle of the frame, the bottom edge of the door rises out of focus at the top",
+    "camera_angle": "close view from a low angle at floor level, the subject sits in the upper half of the frame, the lower half stays calm",
     "subject_main": "a flat brushed steel floor cover of a floor door closer set into an oak plank floor, directly below the bottom edge of a closed wooden door",
     "subject_details": [
       "The floor cover is a flat rectangular steel plate with rounded corners, set flush into the planks",
-      "A short steel spindle rises from one end of the cover and meets the bottom of the door at its hinge side, with no markings",
+      "The floor cover is flush with the planks and shows no markings and no visible mechanism",
       "The bottom edge of the door leaf stands just above the cover, in soft focus",
       "The oak planks run in parallel lines towards the door and show fine grain and small worn spots",
       "A thin dark gap runs between the door bottom and the floor",
@@ -81,7 +80,7 @@
     "aussen": false,
     "intent_en": "low and precise; a floor closer set quietly into an oak floor",
     "story_en": "a steel floor cover set into an oak plank floor below a closed wooden door",
-    "focus_point_en": "the flat steel floor cover and its short spindle",
-    "pruefen_de": "Genau eine Bodenabdeckung aus Stahl, genau eine Tür, keine Schrift, keine Zeichen, untere Bildhälfte mit ruhigem Dielenboden für Text."
+    "focus_point_en": "the flat steel floor cover set flush into the oak planks",
+    "pruefen_de": "Genau eine Bodenabdeckung aus Stahl, genau eine Tür, keine Schrift, keine Zeichen; obere Bildhälfte mit Abdeckung und Türunterkante, untere Bildhälfte ruhig für Text."
   }
 }

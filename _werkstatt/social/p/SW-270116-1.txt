@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "the front end of a brass half cylinder with a small rotating cam in the centre and the keyway above it",
+    "main": "a satin brass euro profile double cylinder standing upright on a light wooden bench, its long side facing the camera and its small cam visible in the middle",
     "details": [
-      "The cam is a small flat metal tongue in the centre, turned down into its rest position",
-      "The keyway sits above the cam and has clean, straight edges",
-      "The brass body around it is smooth and slightly worn at the edges",
-      "A round steel retaining ring holds the cylinder front",
-      "Fine machining marks show on the front side",
-      "The cylinder rests on a light wooden surface with soft shadows"
+      "The cylinder rests upright on the bottom edge of its lower web, as it would sit in a door, with its long side facing the camera",
+      "The euro profile outline is clear: a round upper body along the full length and a narrower lower web below it",
+      "In the middle of the body the lower web has a gap, and the cam sits in this gap as a small flat metal tongue with a rounded tip",
+      "Both halves of the cylinder are the same length to the left and right of the cam",
+      "The brass body is smooth with fine machining marks and slightly worn edges, without any markings",
+      "No key is inserted in the cylinder"
     ],
     "exact_counts": [
-      "exactly one half cylinder",
+      "exactly one double cylinder",
       "exactly one cam"
     ],
-    "emotional_intent": "precise detail, calm teaching clarity; a small part shown up close",
-    "what_the_image_says": "the front of a brass half cylinder with its small cam, seen closely on a light bench"
+    "emotional_intent": "precise detail, calm teaching clarity; the cam of a cylinder shown plainly",
+    "what_the_image_says": "a brass double cylinder standing on a light bench, its small cam in the middle"
   },
   "scene": {
-    "location": "a light wooden bench in a small workshop, daylight from the side in winter",
+    "location": "a light wooden bench in a small workshop, soft daylight from the side in winter",
     "details": [
       "A dark grey cloth lies far out of focus at the back edge",
       "The background is blurred into soft neutral grey",
-      "Nothing else stands on the bench"
+      "Nothing else lies on the bench"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -82,12 +82,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 100 mm macro lens",
-    "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
-    "distance": "very close, the subject fills about half of the frame",
-    "height": "at subject height or slightly above",
-    "angle": "macro view from the front, slightly from above, the cam fills the centre of the frame",
-    "focus_point": "the small rotating cam in the centre",
+    "type": "full-frame digital camera with a 50 mm lens",
+    "aperture": "f/4",
+    "distance": "medium shot, the subject and its immediate surroundings are visible",
+    "height": "eye level or chest height",
+    "angle": "half close view from the front at bench height, the cylinder stands across the upper half of the frame and the lower half stays calm",
+    "focus_point": "the small cam in the middle of the cylinder body",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -168,7 +168,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Profile cylinders in brushed nickel or satin brass; the front face shows fine concentric machining marks."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",

@@ -18,7 +18,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a surface mounted door closer body in brushed aluminium lying on a grey steel workbench, seen from directly above, its arm folded alongside",
     "details": [
       "The closer body is a long rectangular housing with rounded ends and a cover plate on the top side",
-      "The folded arm lies flat beside the body, with its pivot end at the top of the frame",
+      "The folded arm lies flat beside the body, with its pivot end pointing toward the middle of the frame",
       "Two small slotted screws lie next to the housing on the bench",
       "A small hex key rests at the lower edge of the frame, parallel to the housing",
       "The top of the housing shows a fine machining pattern and a small adjustment screw at one end",
@@ -36,8 +36,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "location": "a tidy grey steel workbench in a small workshop in winter, the bench surface cool and matt",
     "details": [
       "The bench surface shows faint traces of use but no dirt",
-      "A folded dark grey cloth lies at the far edge of the bench, out of focus",
-      "Small precision files rest far out of focus in the background"
+      "The bench surface runs evenly to every edge of the frame",
+      "A folded dark grey cloth lies on the bench at the right edge of the frame"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight down from above onto the workbench, the closer body fills the middle third of the frame",
+    "angle": "straight down from above onto the workbench, the closer body lies in the lower half of the frame and the upper half stays calm",
     "focus_point": "the closer body with its folded arm",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -168,23 +168,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
-    "Escutcheons and handles in brushed stainless steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Escutcheons and handles in brushed stainless steel."
   ],
   "hardware_rules": [
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
     "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

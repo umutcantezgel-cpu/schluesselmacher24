@@ -15,21 +15,20 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a brass key blank clamped in a small steel key cutting machine on a workbench, the cutting wheel just touching the blank",
+    "main": "a brass key with fresh cut notches held in the steel clamp of a small key cutting machine, the cutting wheel just touching the blade",
     "details": [
-      "The key blank is a plain brass blade with a bow at one end and no cuts yet",
-      "The clamp holds the blank firmly in a steel vise with a machined groove",
+      "The key is a plain brass key with a bow at one end and a blade with clear notches cut along its edge",
+      "The clamp holds the key firmly in a steel vise with a machined groove",
       "The cutting wheel is a round steel disc with a fine edge, set at the height of the blade",
       "Fine brass shavings lie on the bench beside the machine",
-      "The steel base of the machine has a worn matte surface with small marks",
-      "A second blank lies flat on the bench, its surface untouched"
+      "The steel base of the machine has a worn matte surface with small marks"
     ],
     "exact_counts": [
-      "exactly one key blank in the clamp",
+      "exactly one key in the clamp",
       "exactly one cutting wheel"
     ],
     "emotional_intent": "careful craftsmanship, a key cut precisely and calmly from the right code",
-    "what_the_image_says": "a brass key blank clamped in a cutting machine in a small workshop"
+    "what_the_image_says": "a brass key with fresh cuts clamped in a cutting machine in a small workshop"
   },
   "scene": {
     "location": "a plain workbench in a small repair workshop in winter, grey steel and bare wood surfaces",
@@ -68,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,8 +86,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close eye level view across the bench, the brass blank and the cutting wheel sit in the upper and middle part of the frame, the lower part stays calm",
-    "focus_point": "the cutting wheel touching the brass blank",
+    "angle": "close eye level view across the bench, the brass blank and the cutting wheel sit in the upper half of the frame, the lower half stays calm",
+    "focus_point": "the cutting wheel touching the brass blade",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

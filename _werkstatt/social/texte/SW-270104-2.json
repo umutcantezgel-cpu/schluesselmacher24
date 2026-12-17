@@ -3,10 +3,10 @@
   "headline": "Schlüssel im Auto eingeschlossen?",
   "unterzeile": "Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt",
   "slides": [],
-  "caption_instagram": "Schlüssel im Auto eingeschlossen? Dann hilft ein klarer Ablauf.\n\nSie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nWichtig für den Fall der Fälle: Speichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie im Ernstfall und müssen nicht unter Druck suchen.",
-  "caption_facebook": "Schlüssel im Auto eingeschlossen? Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.",
-  "caption_linkedin": "Ein Fahrzeug, das verschlossen ist und in dem der Schlüssel liegt, braucht einen Einsatz, der vorher klar beschrieben ist.\n\nSie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto. So entsteht ein Einsatz mit klaren Angaben, bevor wir losfahren.\n\nZum Berechtigungsnachweis gehört: Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir arbeiten von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen.",
-  "caption_google": "Schlüssel im Auto eingeschlossen? Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "Schlüssel im Auto eingeschlossen? So läuft die Autoöffnung ab:\n\n1. Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt.\n2. Den Festpreis samt Anfahrt nennen wir Ihnen vorab am Telefon, bevor wir losfahren.\n3. Vor Ort öffnen wir Ihr Auto. Mehraufwand besprechen wir vorher mit Ihnen, nie ohne Ihr Einverständnis.\n4. Sie zahlen den vereinbarten Preis vor Ort, bar, mit EC- oder Kreditkarte.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nSpeichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.",
+  "caption_facebook": "Schlüssel im Auto eingeschlossen? Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto.\n\nMehraufwand besprechen wir vorher mit Ihnen, nie ohne Ihr Einverständnis.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.",
+  "caption_linkedin": "Schlüssel im Auto eingeschlossen? Der Ablauf der Autoöffnung in Wetzlar im Überblick:\n\nSie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Den Festpreis samt Anfahrt nennen wir Ihnen vorab am Telefon, bevor wir losfahren. Vor Ort öffnen wir Ihr Auto.\n\nMehraufwand besprechen wir vorher mit Ihnen, nie ohne Ihr Einverständnis. Sie zahlen den vereinbarten Preis vor Ort, bar, mit EC- oder Kreditkarte.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nSpeichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.\n\nWir arbeiten von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen.",
+  "caption_google": "Schlüssel im Auto eingeschlossen? Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto. Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus.",
   "story_text": "Schlüssel im Auto? Wir öffnen vor Ort in Wetzlar",
   "hashtags_thema": [
     "Autoöffnung",
@@ -29,20 +29,20 @@
       "zitat": "Vor Ort öffnen wir Ihr Auto."
     },
     {
-      "aussage": "Ausweis und Fahrzeugschein",
-      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+      "aussage": "Mehraufwand nur nach Absprache",
+      "zitat": "Mehraufwand besprechen wir vorher mit Ihnen."
     },
     {
-      "aussage": "Nachweis bei geschützten Profilen",
-      "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."
-    },
-    {
-      "aussage": "Nummer speichern",
-      "zitat": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy."
+      "aussage": "Bezahlung vor Ort",
+      "zitat": "Sie zahlen den vereinbarten Preis vor Ort, bar, mit EC- oder Kreditkarte."
     },
     {
       "aussage": "Nachweis Autoöffnung",
       "zitat": "Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus."
+    },
+    {
+      "aussage": "Nummer speichern",
+      "zitat": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy."
     }
   ],
   "motiv": {
@@ -65,7 +65,7 @@
       "exactly one car",
       "exactly one closed driver door"
     ],
-    "scene_location": "a narrow old lane in a small town in central Hesse in winter, closely built houses on both sides out of focus",
+    "scene_location": "a narrow old lane in a small town in winter, closely built houses on both sides out of focus",
     "scene_details": [
       "The cobblestones of the lane are slightly damp",
       "A timber framed house corner is out of focus on the far left",

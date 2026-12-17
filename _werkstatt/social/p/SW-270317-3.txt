@@ -17,13 +17,13 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "two identical plain black car key fobs lying side by side on a dark oiled oak workbench, the nearer one with its buttons facing up",
     "details": [
-      "Both fobs have a smooth rounded black plastic housing with a short metal key blade folded into one end",
+      "Both fobs are radio remote keys with a smooth rounded black plastic housing and a short metal key blade that folds out of one end",
       "Each fob has three plain round rubber buttons in a row on the front side",
       "The buttons carry no markings or symbols at all",
       "The nearer fob is lit only by soft daylight from a window and casts a gentle shadow on the wood",
       "The far fob lies at a slight angle, its key blade pointing away from the camera",
       "Fine scratches run along the grain of the oak bench",
-      "The upper third of the frame is plain pale wall, empty and calm"
+      "The upper half of the frame is plain pale wall, empty and calm"
     ],
     "exact_counts": [
       "exactly two fobs, both identical",
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "slightly elevated three quarter view from the front left, the two key fobs fill about half of the frame width in the lower part of the image",
+    "angle": "slightly elevated three quarter view from the front left, the subject sits in the lower half of the frame, the upper half stays calm",
     "focus_point": "the buttons of the nearer key fob",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

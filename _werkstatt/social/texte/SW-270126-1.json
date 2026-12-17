@@ -5,8 +5,8 @@
   "slides": [],
   "caption_instagram": "Ziehschutz erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen. Das gelingt über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung.\n\nEin Zylinder, der außen weit übersteht, bietet beim Ziehen Angriffsfläche. Deshalb sollte er höchstens 3 Millimeter über den Beschlag hinausstehen.\n\nZiehschutz wirkt nur zusammen mit der ganzen Tür. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig.",
   "caption_facebook": "Ziehschutz erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen. Gehärtete Teile im Zylinder oder Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung helfen dabei.\n\nEin Zylinder sollte höchstens 3 Millimeter über den Beschlag hinausstehen. Ziehschutz wirkt nur zusammen mit der ganzen Tür.",
-  "caption_linkedin": "Ziehschutz erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen.\n\nDas gelingt über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung. Ein Zylinder, der außen weit übersteht, bietet beim Ziehen Angriffsfläche. Deshalb sollte er höchstens 3 Millimeter über den Beschlag hinausstehen.\n\nFür Hausverwaltungen und Betriebe wichtig: Ziehschutz wirkt nur zusammen mit der ganzen Tür. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig. Die Tür muss als Ganzes betrachtet werden.",
-  "caption_google": "Ziehschutz erschwert es, den Zylinder mit Gewalt aus der Tür zu ziehen. Gehärtete Teile und Sicherheitsrosetten mit Zylinderabdeckung helfen dabei. Ein Zylinder sollte höchstens 3 Millimeter über den Beschlag hinausstehen.",
+  "caption_linkedin": "Ziehschutz an Zylinder und Tür, kurz erklärt.\n\nZiehschutz erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen.\n\nDas gelingt über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung. Ein Zylinder, der außen weit übersteht, bietet beim Ziehen Angriffsfläche. Deshalb sollte er höchstens 3 Millimeter über den Beschlag hinausstehen.\n\nZiehschutz wirkt nur zusammen mit der ganzen Tür. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig.",
+  "caption_google": "Ziehschutz erschwert es, den Zylinder mit Gewalt aus der Tür zu ziehen. Gehärtete Teile im Zylinder oder Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung helfen dabei. Ein Zylinder sollte höchstens 3 Millimeter über den Beschlag hinausstehen.",
   "story_text": "Ziehschutz: gehärtete Teile und Schutzbeschläge",
   "hashtags_thema": [
     "Ziehschutz",
@@ -47,20 +47,18 @@
       "tuer"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level view from the side of a grey steel door, the cylinder sits in the middle of the frame and the upper part stays calm",
+    "camera_angle": "close eye level view from the side of a grey steel door, the cylinder sits in the lower half of the frame and the upper half stays calm",
     "subject_main": "a brass euro profile cylinder seen from the side, set into a grey painted metal door, its front end sitting only a few millimetres above the steel plate",
     "subject_details": [
       "The cylinder body is brass with a round top, a narrower lower web and a clean machined edge",
       "Its front end stands only a very small distance above the flat steel plate of the door",
       "The steel plate is painted matte grey and has a smooth surface with a faint edge highlight",
-      "The keyhole is round and clean, with no key inserted",
-      "Two small screw heads sit beside the cylinder on the plate",
+      "The profile shaped opening is clean and empty, with no key inserted",
       "The door edge beside the plate shows a thin clean line of paint"
     ],
     "counts": [
       "exactly one cylinder",
-      "exactly one door plate",
-      "exactly two screw heads"
+      "exactly one door plate"
     ],
     "scene_location": "the edge of a grey metal door in a plain stairwell of an older house in winter, quiet and bare",
     "scene_details": [
@@ -83,6 +81,6 @@
     "intent_en": "calm technical clarity, a cylinder that sits well within its plate",
     "story_en": "a brass cylinder sitting level in a grey steel door in a quiet stairwell",
     "focus_point_en": "the front end of the cylinder at the steel plate",
-    "pruefen_de": "Genau ein Zylinder, genau eine Stahlplatte, genau zwei Schraubenköpfe, kein Schild, keine Hausnummer, obere Bildhälfte ruhig für Text."
+    "pruefen_de": "Genau ein Zylinder, genau eine Stahlplatte, kein Schild, keine Hausnummer, obere Bildhälfte ruhig für Text."
   }
 }

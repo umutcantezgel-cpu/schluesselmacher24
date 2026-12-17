@@ -18,7 +18,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "three identical steel keys lying in a straight row on a pale wooden board, each with the same cut pattern",
     "details": [
       "Each key has a plain oval bow without any engraving",
-      "The cut patterns are identical and line up along the bit",
+      "The cut patterns are identical and line up along the blade",
       "The keys lie parallel and evenly spaced on the board",
       "The steel surface is satin finished with fine machining marks",
       "The board has a clean surface with faint grain lines",
@@ -64,8 +64,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -83,7 +83,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "eye level across a pale board, the keys lie in a straight row across the left two thirds of the frame",
+    "angle": "eye level across a pale board, the keys lie in a straight row across the left half of the frame",
     "focus_point": "the cut patterns of the keys in the left half",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

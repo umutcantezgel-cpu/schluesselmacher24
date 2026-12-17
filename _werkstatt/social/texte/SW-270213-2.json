@@ -3,9 +3,9 @@
   "headline": "Beratung zu Ihrer bestehenden Tür",
   "unterzeile": "Wir schauen uns an, was verbaut ist, und sagen Ihnen, was sinnvoll ist",
   "slides": [],
-  "caption_instagram": "Bevor Sie an einer Tür etwas austauschen, lohnt der Blick auf das, was schon da ist. Dafür beraten wir Sie zu Ihrer bestehenden Tür.\n\nWir schauen uns an, was an Ihrer Tür verbaut ist, und sagen Ihnen, was sinnvoll ist. Dazu gehört eine Bestandsaufnahme der vorhandenen Schließtechnik.\n\nDanach zeigen wir Ihnen, wo die Schwachstellen liegen. Anschließend machen wir einen Vorschlag mit mechanischen und elektronischen Möglichkeiten. So sehen Sie, welche Wege zu Ihrer Tür passen.",
-  "caption_facebook": "Bevor an einer Tür etwas ausgetauscht wird, schauen wir uns zuerst an, was verbaut ist. Wir sagen Ihnen, was sinnvoll ist.\n\nZur Beratung gehört eine Bestandsaufnahme der vorhandenen Schließtechnik. Wir zeigen Ihnen, wo die Schwachstellen liegen, und machen einen Vorschlag mit mechanischen und elektronischen Möglichkeiten.",
-  "caption_linkedin": "Technische Beratung zu bestehenden Türen steht bei uns vor dem Austausch. Sie richtet sich an Hausverwaltungen, Betriebe und Eigentümer, die eine bestehende Tür prüfen lassen möchten.\n\nWir schauen uns an, was an der Tür verbaut ist, und sagen, was sinnvoll ist. Den Anfang macht eine Bestandsaufnahme der vorhandenen Schließtechnik. Danach zeigen wir, wo die Schwachstellen liegen.\n\nAus dieser Bestandsaufnahme entsteht ein Vorschlag mit mechanischen und elektronischen Möglichkeiten. Die Prüfung ist die Grundlage für ein genaues Angebot.",
+  "caption_instagram": "Technische Beratung zu Ihrer bestehenden Tür. Wir schauen uns an, was an Ihrer Tür verbaut ist, und sagen Ihnen, was sinnvoll ist.\n\nDen Anfang macht eine Bestandsaufnahme der vorhandenen Schließtechnik. Danach zeigen wir Ihnen, wo die Schwachstellen liegen.\n\nAnschließend folgt ein Vorschlag mit mechanischen und elektronischen Möglichkeiten. Das ist die Grundlage für ein genaues Angebot.",
+  "caption_facebook": "Wir schauen uns an, was an Ihrer Tür verbaut ist, und sagen Ihnen, was sinnvoll ist. Zuerst gibt es eine Bestandsaufnahme der vorhandenen Schließtechnik.\n\nNach der Bestandsaufnahme zeigen wir Ihnen, wo die Schwachstellen liegen, und machen einen Vorschlag mit mechanischen und elektronischen Möglichkeiten. Das ist die Grundlage für ein genaues Angebot.",
+  "caption_linkedin": "Technische Beratung zu bestehenden Türen: der Ablauf im Überblick.\n\nWir schauen uns an, was an der Tür verbaut ist, und sagen, was sinnvoll ist. Der Ablauf im Einzelnen:\n1. Bestandsaufnahme der vorhandenen Schließtechnik\n2. Wir zeigen Ihnen, wo die Schwachstellen liegen\n3. Vorschlag mit mechanischen und elektronischen Möglichkeiten\n4. Grundlage für ein genaues Angebot\n\nDie Schritte folgen in dieser Reihenfolge: erst die Bestandsaufnahme, dann die Schwachstellen, danach der Vorschlag als Grundlage für ein genaues Angebot.\n\nEine Anfrage starten Sie im Onlineshop SCHLÜSSELMACHER24.",
   "caption_google": "Technische Beratung zu bestehenden Türen: Wir schauen uns an, was an Ihrer Tür verbaut ist, und sagen Ihnen, was sinnvoll ist. Zuerst folgt eine Bestandsaufnahme der vorhandenen Schließtechnik, danach zeigen wir die Schwachstellen.",
   "story_text": "Beratung zu Ihrer Tür: erst ansehen, dann vorschlagen",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Schließtechnik",
     "Bestandsaufnahme"
   ],
-  "alt_text": "KI-generierte Illustration: Zwei Hände liegen am Rand einer alten Holztür und berühren mit den Fingerspitzen einen abgenutzten Zylinderbeschlag aus Stahl in einem kühlen Flur im Winter.",
+  "alt_text": "KI-generierte Illustration: Hände liegen am Rand einer alten Holztür und berühren mit den Fingerspitzen einen abgenutzten Zylinderbeschlag aus Stahl in einem kühlen Flur im Winter.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -35,6 +35,14 @@
     {
       "aussage": "Grundlage für ein genaues Angebot",
       "zitat": "Grundlage für ein genaues Angebot"
+    },
+    {
+      "aussage": "Grundlage für das Angebot",
+      "zitat": "Grundlage für ein genaues Angebot"
+    },
+    {
+      "aussage": "Anfrage im Onlineshop starten",
+      "zitat": "Anfrage starten"
     }
   ],
   "motiv": {
@@ -44,14 +52,14 @@
       "zylinder"
     ],
     "kamera": "haende",
-    "camera_angle": "close view from slightly below the hands, the door edge and the escutcheon fill the lower two thirds of the frame",
+    "camera_angle": "close view from slightly below the hands, the door edge and the escutcheon fill the lower half of the frame, the upper half stays calm",
     "subject_main": "two bare hands resting on the edge of an old wooden door, one fingertip touching a worn steel cylinder escutcheon",
     "subject_details": [
       "The hands are relaxed and slightly cold, with no rings and no watch",
       "The fingertips rest on the rim of a worn steel cylinder escutcheon with a round plate",
       "The door edge shows light scratches and a narrow dark gap to the frame",
       "The wood of the door has a warm brown tone with visible grain",
-      "The cylinder hole is visible as a small round opening in the middle of the escutcheon",
+      "The cylinder opening is a profile shaped opening in the middle of the escutcheon, with a narrow profiled keyway",
       "A thin line of dust sits in the gap along the frame"
     ],
     "counts": [

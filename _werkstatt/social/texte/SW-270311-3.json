@@ -5,7 +5,7 @@
   "slides": [],
   "caption_instagram": "Was ist eine Zutrittskontrolle? Die Antwort in einfachen Worten.\n\nEine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein.\n\nRechte lassen sich ändern, ohne Zylinder zu tauschen. Geht ein Medium verloren, wird es gesperrt.\n\nEin Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Damit entstehen personenbezogene Daten, für deren zulässige Nutzung der Betreiber der Anlage verantwortlich ist.",
   "caption_facebook": "Was ist eine Zutrittskontrolle?\n\nSie regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein.\n\nRechte lassen sich ändern, ohne Zylinder zu tauschen. Geht ein Medium verloren, wird es gesperrt.",
-  "caption_linkedin": "Zutrittskontrolle: ein Begriff, den Hausverwaltungen und Betriebe kennen sollten.\n\nEine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein.\n\nIm Betrieb heißt das: Rechte lassen sich ändern, ohne Zylinder zu tauschen. Geht ein Medium verloren, wird es gesperrt. Wie schnell das an allen Türen wirkt, hängt davon ab, ob die Anlage lokal oder online verwaltet wird.\n\nEin Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Damit entstehen personenbezogene Daten, für deren zulässige Nutzung der Betreiber der Anlage verantwortlich ist.",
+  "caption_linkedin": "Zutrittskontrolle: ein Begriff für Hausverwaltungen und Betriebe.\n\nEine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein.\n\nRechte lassen sich ändern, ohne Zylinder zu tauschen. Geht ein Medium verloren, wird es gesperrt. Wie schnell das an allen Türen wirkt, hängt davon ab, ob die Anlage lokal oder online verwaltet wird.\n\nEin Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Damit entstehen personenbezogene Daten, für deren zulässige Nutzung der Betreiber der Anlage verantwortlich ist.",
   "caption_google": "Was ist eine Zutrittskontrolle? Sie regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Karte, Transponder, Smartphone oder eine PIN. Rechte lassen sich ändern, ohne Zylinder zu tauschen.",
   "story_text": "Zutrittskontrolle: Rechte ändern, ohne Zylinder zu tauschen",
   "hashtags_thema": [
@@ -43,10 +43,10 @@
       "elektronik"
     ],
     "kamera": "weit",
-    "camera_angle": "wide view across a paved courtyard toward the entrance, the building fills the lower two thirds of the frame and the upper third stays pale and calm",
+    "camera_angle": "wide view across a paved courtyard toward the entrance, the building fills the lower half of the frame and the upper half stays pale and calm",
     "subject_main": "the entrance of a plain brick office building with a grey metal door and a small wall-mounted reader panel beside it",
     "subject_details": [
-      "The door is a flat grey metal leaf with a brushed steel lever handle",
+      "The door is a flat grey metal leaf with a brushed steel lever handle whose tip points toward the hinge side of the door",
       "The reader panel is a small rectangle of dark glass set into the wall at a comfortable height",
       "Two steps of pale concrete lead up to the threshold",
       "The brick facade is plain with straight mortar joints",
@@ -77,6 +77,6 @@
     "intent_en": "calm and precise: an entrance where access is controlled electronically",
     "story_en": "a plain office entrance with a grey metal door and a reader panel by the wall",
     "focus_point_en": "the dark glass reader panel beside the grey metal door",
-    "pruefen_de": "Genau eine Tür, ein Leser an der Wand, keine Schrift, keine Embleme, keine Personen, keine Hausnummer; oberes Drittel hell und ruhig für Text."
+    "pruefen_de": "Genau eine Tür, ein Leser an der Wand, keine Schrift, keine Embleme, keine Personen, keine Hausnummer; obere Hälfte hell und ruhig für Text."
   }
 }

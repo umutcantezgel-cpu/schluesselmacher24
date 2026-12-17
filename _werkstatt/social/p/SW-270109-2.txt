@@ -15,11 +15,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "two hands in plain grey sleeves placing an old house key next to an unmilled blank key on a light wooden counter",
+    "main": "two hands in plain grey sleeves placing an old house key next to its newly cut copy on a light wooden counter",
     "details": [
       "The hands are relaxed, with the fingers resting lightly on the sides of the keys",
       "The old house key has a plain steel bow and a row of cut notches along the blade",
-      "The blank key next to it has a smooth flat blade without notches and the same bow shape",
+      "The new copy has the same bow shape and matching cut notches along its blade",
       "The wooden counter shows a fine grain running diagonally across the frame",
       "The two keys lie parallel to each other with their blades pointing the same way",
       "A plain steel ring lies at the lower edge of the frame, out of focus"
@@ -68,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +87,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4",
     "distance": "close medium shot over the shoulder of the person working, only hands and forearms visible",
     "height": "slightly above and behind the hands",
-    "angle": "close view from slightly above the counter, the hands enter from the bottom edge of the frame and are cut off at the wrists, the keys sit in the middle third",
+    "angle": "close view from slightly above the counter, the hands enter from the bottom edge of the frame and are cut off at the wrists, the keys sit in the lower half of the frame, the upper half stays calm",
     "focus_point": "the cut notches of the original key next to the blank",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -168,8 +168,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "materials_and_surfaces": [
     "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
     "Key bows plain metal or with a plain matt plastic cap.",
-    "Natural skin with fine texture, slightly work-worn but clean.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Natural skin with fine texture, slightly work-worn but clean."
   ],
   "hardware_rules": [
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
@@ -180,17 +179,13 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Short, clean nails; no rings, no watch, no bracelet, no tattoos, no gloves unless stated.",
     "Only hands and forearms in plain dark work sleeves are visible; never a face, never a reflection of a face.",
     "The hands hold the object in a natural, functional grip that makes sense for the task.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
     "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm.",
-    "Hands are adult size and in proportion to keys and tools.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "Hands are adult size and in proportion to keys and tools."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

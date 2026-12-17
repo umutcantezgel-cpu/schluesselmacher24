@@ -3,17 +3,17 @@
   "headline": "Uhrenbatterie wechseln im Laden",
   "unterzeile": "Wir wechseln Uhrenbatterien in unserem Laden in der Langgasse in Wetzlar",
   "slides": [],
-  "caption_instagram": "Eine Uhrenbatterie wechseln lassen: Das geht bei uns im Laden.\n\nUhrenbatterien wechseln wir in unserem Laden in der Langgasse in Wetzlar. Den Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen. Mehraufwand machen wir nie ohne Ihr Einverständnis.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
-  "caption_facebook": "Uhrenbatterie wechseln lassen im Laden in der Langgasse in Wetzlar. Den Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen. Mehraufwand machen wir nie ohne Ihr Einverständnis.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
-  "caption_linkedin": "Uhrenservice bei der Schlüssel Schmiede in Wetzlar.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.\n\nZum Leistungsumfang gehört auch der Uhren-Service: Uhrenbatterien wechseln wir in unserem Laden in der Langgasse in Wetzlar. Den Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen. Mehraufwand machen wir nie ohne Ihr Einverständnis.\n\nDie Fertigung eigener Schlüssel und die Werkstatt gehören ebenfalls zum Betrieb.",
-  "caption_google": "Uhrenbatterien wechseln wir in unserem Laden in der Langgasse in Wetzlar. Den Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen. Die Schlüssel Schmiede in Wetzlar bietet Werkstatt, fachliche Beratung und eigene Fertigung.",
+  "caption_instagram": "Die Batterie Ihrer Uhr ist leer? Uhrenbatterien wechseln wir in unserem Laden in der Langgasse in Wetzlar.\n\nSo läuft es ab: Den Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen. Erst danach wechseln wir die Batterie.",
+  "caption_facebook": "Uhrenbatterie wechseln lassen: Das machen wir in unserem Laden in der Langgasse in Wetzlar.\n\nDen Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen. Erst danach wechseln wir die Batterie.",
+  "caption_linkedin": "Uhren-Service der Schlüssel Schmiede Wetzlar: Uhrenbatterie wechseln lassen im Laden, mit verbindlichem Preis vor Arbeitsbeginn.\n\nUhrenbatterien wechseln wir in unserem Laden in der Langgasse in Wetzlar. Den Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen. Erst danach wechseln wir die Batterie.",
+  "caption_google": "Uhrenbatterien wechseln wir in unserem Laden in der Langgasse in Wetzlar. Den Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen.",
   "story_text": "Uhrenbatterie wechseln lassen im Laden in Wetzlar",
   "hashtags_thema": [
     "Uhrenbatterie",
     "Uhrenservice",
     "Werkstatt"
   ],
-  "alt_text": "KI-generierte Illustration: eine kleine runde Knopfzelle und ein feiner Stahlschraubendreher liegen nah beieinander auf einer hellgrauen Werkbank.",
+  "alt_text": "KI-generierte Illustration: eine Armbanduhr liegt mit geöffnetem Boden auf einem grauen Tuch, in der Mitte des Uhrwerks sitzt eine neue Knopfzelle.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -25,60 +25,52 @@
       "zitat": "Den Preis vereinbaren wir verbindlich mit Ihnen, bevor wir anfangen."
     },
     {
-      "aussage": "Mehraufwand nur mit Einverständnis",
-      "zitat": "Mehraufwand nie ohne Ihr Einverständnis"
+      "aussage": "Ablauf: erst Preis, dann Batterie",
+      "zitat": "Uhrenbatterie wechseln lassen im Laden in der Langgasse 70, mit verbindlichem Preis vor Arbeitsbeginn."
     },
     {
       "aussage": "Laden in Wetzlar",
       "zitat": "Laden in der Langgasse in Wetzlar"
-    },
-    {
-      "aussage": "Betrieb mit Werkstatt, Beratung und Fertigung",
-      "zitat": "Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "elektronik",
-      "werkzeug"
+      "elektronik"
     ],
     "kamera": "makro",
-    "camera_angle": "extreme close up from the side and slightly above, the small battery fills the centre of the frame",
-    "subject_main": "a small round silver watch battery and a tiny steel screwdriver lying on a light grey steel workbench, seen close up",
+    "camera_angle": "macro view from slightly above, the open back of the watch fills the upper half of the frame, the lower half stays calm",
+    "subject_main": "the open back of a single steel wristwatch lying upside down on a dark grey cloth, a new round silver button cell seated in the middle of the movement",
     "subject_details": [
-      "The battery is a flat round cell with a silver top and a plain bottom, without any markings",
-      "The battery edge shows a fine metal rim, slightly reflective",
-      "The tiny screwdriver has a plain steel shaft and a small black handle",
-      "The screwdriver tip lies beside the battery, pointing to the left edge of the frame",
-      "A small pair of tweezers lies out of focus in the background",
-      "The bench shows faint traces of use but no dirt"
+      "The round steel watch case lies upside down with its back cover removed, the dial hidden against the cloth",
+      "The flat round button cell sits in a round recess in the middle of the movement, its silver top plain and without any markings",
+      "The movement around the battery is covered by a plain dark grey plastic ring without any engravings",
+      "The case edge is brushed steel with fine soft reflections",
+      "The two halves of a plain dark leather strap lie flat beside the case on the cloth",
+      "Everything is clean and orderly, without dust"
     ],
     "counts": [
-      "exactly one battery",
-      "exactly one screwdriver"
+      "exactly one wristwatch",
+      "exactly one button cell"
     ],
-    "scene_location": "a clean light grey steel workbench in a small workshop corner in winter",
+    "scene_location": "a dark grey felt cloth on a light grey steel workbench in a small workshop in winter",
     "scene_details": [
-      "Soft winter daylight falls from the upper right across the bench",
-      "The lower third of the frame is a calm, plain bench top, kept quiet",
-      "The background is a soft, blurred grey wall with no objects in view",
-      "A small dark cloth lies far out of focus at the top left"
+      "Soft winter daylight falls from the upper right across the cloth",
+      "The lower half of the frame is the calm, even surface of the cloth",
+      "The background is softly blurred and dark"
     ],
-    "props_allowed": [
-      "small tweezers out of focus",
-      "a dark cloth out of focus"
-    ],
+    "props_allowed": [],
     "props_forbidden": [
       "paper documents",
       "price tags",
       "packaging",
-      "a complete wristwatch"
+      "visible watch dials",
+      "tools with markings"
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "precise, careful and calm; a small part handled with care",
-    "story_en": "a small round battery and a tiny screwdriver on a clean steel bench",
-    "focus_point_en": "the flat round battery and the tiny screwdriver",
-    "pruefen_de": "Genau eine Knopfzelle, genau ein kleiner Schraubendreher, keine Schrift oder Prägung, untere Bildhälfte ruhig für Text."
+    "intent_en": "precise, careful and calm; a small watch battery change shown up close",
+    "story_en": "a wristwatch lying upside down with its back open and a new battery in place",
+    "focus_point_en": "the round button cell in the open back of the watch",
+    "pruefen_de": "Genau eine Armbanduhr mit dem Zifferblatt nach unten, genau eine Knopfzelle, kein sichtbares Zifferblatt, keine Schrift oder Prägung, keine Marke, obere Bildhälfte Motiv, untere Bildhälfte ruhig für Text."
   }
 }

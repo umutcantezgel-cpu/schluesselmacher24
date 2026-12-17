@@ -5,7 +5,7 @@
   "slides": [],
   "caption_instagram": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind.\n\nWelcher Schlüssel welche Tür öffnet, steht im Schließplan. Zur Anlage gehört eine Sicherungskarte, mit der Sie Nachschlüssel und weitere Zylinder bestellen.\n\nÜbliche Formen sind die Gleichschließung, die Zentralschlossanlage, die Hauptschlüsselanlage und die Generalhauptschlüsselanlage. Welche passt, hängt davon ab, wer welche Türen öffnen soll.",
   "caption_facebook": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind.\n\nWelcher Schlüssel welche Tür öffnet, steht im Schließplan. Übliche Formen sind die Gleichschließung, die Zentralschlossanlage, die Hauptschlüsselanlage und die Generalhauptschlüsselanlage.",
-  "caption_linkedin": "Ein Begriff aus der Schließtechnik: die Schließanlage.\n\nEine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Welcher Schlüssel welche Tür öffnet, steht im Schließplan.\n\nFür Hausverwaltungen und Betriebe heißt das: Zur Anlage gehört eine Sicherungskarte, mit der Sie Nachschlüssel und weitere Zylinder bestellen. Übliche Formen sind die Gleichschließung, die Zentralschlossanlage, die Hauptschlüsselanlage und die Generalhauptschlüsselanlage.\n\nWelche Form passt, hängt davon ab, wer welche Türen öffnen soll.",
+  "caption_linkedin": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Welcher Schlüssel welche Tür öffnet, steht im Schließplan.\n\nZur Anlage gehört eine Sicherungskarte, mit der Sie Nachschlüssel und weitere Zylinder bestellen. Übliche Formen sind die Gleichschließung, die Zentralschlossanlage, die Hauptschlüsselanlage und die Generalhauptschlüsselanlage.\n\nWelche Form passt, hängt davon ab, wer welche Türen öffnen soll.",
   "caption_google": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Welcher Schlüssel welche Tür öffnet, steht im Schließplan.",
   "story_text": "Schließanlage: Welcher Schlüssel welche Tür öffnet",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Schließplan",
     "Hauptschlüsselanlage"
   ],
-  "alt_text": "KI-generierte Illustration: Makro-Nahaufnahme dreier Zylinderkerne aus Messing unterschiedlicher Länge nebeneinander auf einer hellen, matten Werkbank im Spätwinterlicht.",
+  "alt_text": "KI-generierte Illustration: Makro-Nahaufnahme von Zylinderkernen aus Messing unterschiedlicher Länge nebeneinander auf einer hellen, matten Werkbank im Spätwinterlicht.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -43,11 +43,10 @@
   ],
   "motiv": {
     "objektklassen": [
-      "zylinder",
-      "werkzeug"
+      "zylinder"
     ],
     "kamera": "makro",
-    "camera_angle": "extreme close macro view at a low angle, the three plugs fill the right two thirds of the frame and the left side stays soft and calm",
+    "camera_angle": "extreme close macro view at a low angle, the three plugs fill the right half of the frame and the left side stays soft and calm",
     "subject_main": "three brass cylinder plugs of different lengths lying side by side on a pale matt workbench, their keyway openings facing the camera",
     "subject_details": [
       "Each plug is a short round brass body with a narrow keyway slot cut along its front",
@@ -83,6 +82,6 @@
     "intent_en": "a precise macro view of brass cylinder plugs in different lengths, orderly and technical",
     "story_en": "three brass cylinder plugs of different lengths arranged on a pale workbench in late winter light",
     "focus_point_en": "the keyway openings of the three plugs",
-    "pruefen_de": "Genau drei Zylinderkerne unterschiedlicher Länge, keine Schrift oder Prägung, keine Hände, linke Bildseite ruhig für Text."
+    "pruefen_de": "Genau drei Zylinderkerne unterschiedlicher Länge, keine Schrift oder Prägung, keine Hände, linke Bildhälfte ruhig für Text."
   }
 }

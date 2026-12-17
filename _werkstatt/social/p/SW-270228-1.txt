@@ -21,7 +21,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The steel door frame is painted matt grey and sits flush in the pale wall",
       "The electric strike is a small flat metal plate with a slot, set into the frame edge at the height of the lock",
       "A thin grey cable runs from the strike into a small channel in the frame",
-      "The lock side of the door shows a plain steel latch at the edge of the door leaf",
+      "The door edge on the lock side is plain and shows no fittings, the latch is hidden inside the door",
       "Fine machining marks are visible on the steel surface of the strike",
       "Two stone steps lead up to the door at the left edge, out of focus"
     ],
@@ -76,8 +76,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -95,7 +95,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide eye level view down a plain stairwell, the entrance door leaf and its steel frame fill the middle of the frame, the upper part stays calm",
+    "angle": "wide eye level view down a plain stairwell, the entrance door leaf and its steel frame fill the lower half of the frame, the upper part stays calm",
     "focus_point": "the electric strike in the door frame",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

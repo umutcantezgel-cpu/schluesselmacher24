@@ -1,11 +1,11 @@
 {
   "id": "SW-270318-3",
   "headline": "Was ist ein Ersatzschlüssel?",
-  "unterzeile": "Er ersetzt einen verlorenen Schlüssel. Vorher lohnt sich ein Blick auf die Reihenfolge.",
+  "unterzeile": "Er ersetzt einen verlorenen Schlüssel: erst prüfen, dann sichern, dann anfragen.",
   "slides": [],
-  "caption_instagram": "Was ist ein Ersatzschlüssel? Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Hier in einfachen Worten, was das im Alltag heißt.\n\nFür Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an. Bei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein.\n\nEmpfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "Was ist ein Ersatzschlüssel? Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel.\n\nFür Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an. Bei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein.\n\nEmpfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_facebook": "Was ist ein Ersatzschlüssel? Er ersetzt einen verlorenen Schlüssel. Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an.\n\nEmpfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_linkedin": "Ein Ersatzschlüssel ist ein Thema für Hausverwaltungen und Betriebe, wenn ein Schlüssel verloren geht. Hier die Begriffsklärung und die empfohlene Reihenfolge.\n\nEin Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an.\n\nEmpfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nBei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an.\n\nEmpfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nBei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein.\n\nSpeichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_google": "Was ist ein Ersatzschlüssel? Er ersetzt einen verlorenen Schlüssel. Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Lexikon: Was ist ein Ersatzschlüssel?",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Zweitschlüssel",
     "Schließanlage"
   ],
-  "alt_text": "KI-generierte Illustration: zwei gleiche Messingschlüssel hängen nebeneinander an einem hellen Holzbrett mit schlichten Stahlhaken in einer Werkstatt im Winterlicht.",
+  "alt_text": "KI-generierte Illustration: gleiche Messingschlüssel hängen nebeneinander an einem hellen Holzbrett mit schlichten Stahlhaken in einer Werkstatt im Winterlicht.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -35,15 +35,18 @@
     {
       "aussage": "Nachweis Fahrzeugschlüssel",
       "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "aussage": "Nummer vorab speichern",
+      "zitat": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "schluessel",
-      "werkzeug"
+      "schluessel"
     ],
     "kamera": "weit",
-    "camera_angle": "wide eye level view across the workshop from the left, the wooden board fills the centre of the frame, the upper part of the frame stays calm and empty",
+    "camera_angle": "wide eye level view across the workshop from the left, the subject sits in the lower half of the frame, the upper half stays calm and empty",
     "subject_main": "a light wooden board on a pale plaster wall holding four plain steel hooks, two identical brass keys hanging side by side from two of the hooks",
     "subject_details": [
       "The board is made of light oak with a simple rectangular shape and a thin darker edge",
@@ -62,7 +65,7 @@
       "A wooden workbench edge is visible at the bottom of the frame, out of focus",
       "A coil of thin wire lies far out of focus at the right edge",
       "Cold daylight falls from a window on the left",
-      "The upper third of the wall stays plain and empty"
+      "The upper half of the wall stays plain and empty"
     ],
     "props_allowed": [
       "coil of thin wire out of focus"

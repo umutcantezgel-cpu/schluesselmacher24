@@ -15,10 +15,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a tall wooden farm gate with vertical oak boards in a whitewashed wall of an old village yard, the cobbled yard visible behind the gate, winter",
+    "main": "a tall wooden farm gate with vertical oak boards standing half open in a whitewashed wall of an old village yard, the cobbled yard visible through the opening, winter",
     "details": [
       "The gate consists of vertical oak boards held by two horizontal rails and a diagonal brace",
-      "Iron strap hinges are fixed to the gate and to the wall post",
+      "Iron strap hinges run across the boards of the gate",
       "A simple iron latch sits at a natural height on the right side of the gate",
       "The yard behind the gate is paved with grey cobblestones, slightly frosted",
       "The whitewashed wall is rough, with dark timber beams at the top",
@@ -34,7 +34,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "scene": {
     "location": "an old village yard behind a whitewashed wall in central Hesse, winter, cold grey daylight",
     "details": [
-      "Timber framed buildings are visible behind the wall, slightly out of focus",
+      "A timber framed building is visible through the gate opening, slightly out of focus",
       "Frost lies on the cobblestones and on the top of the wall",
       "The yard is empty and no vehicles are in view"
     ],
@@ -73,8 +73,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,7 +92,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view from the yard side, the gate fills the centre third of the frame and the house wall stretches across the frame",
+    "angle": "wide view from the village lane, the half open gate stands in the left half of the frame and the plain whitewashed wall fills the calm right half",
     "focus_point": "the iron latch and the wooden gate boards",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

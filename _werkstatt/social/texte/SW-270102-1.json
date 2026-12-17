@@ -4,8 +4,8 @@
   "unterzeile": "Ein Schließzylinder mit genormtem Querschnitt, der im Einsteckschloss sitzt",
   "slides": [],
   "caption_instagram": "Ein Begriff aus der Schließtechnik: der Profilzylinder.\n\nEin Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt. Oben ist er rund, darunter hat er einen schmalen Steg. Er sitzt im Einsteckschloss der Tür, und die Stulpschraube in der Türkante hält ihn fest.\n\nSo arbeitet er: Passt der Schlüssel, lässt sich der Kern im Zylinder drehen. Der Kern nimmt den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.\n\nEs gibt ihn als Doppelzylinder, Knaufzylinder und Halbzylinder. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
-  "caption_facebook": "Ein Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt: oben rund, darunter ein schmaler Steg. Er sitzt im Einsteckschloss der Tür.\n\nPasst der Schlüssel, lässt sich der Kern drehen. Der Kern nimmt den Schließbart mit und bewegt im Schloss den Riegel.\n\nEs gibt ihn als Doppelzylinder, Knaufzylinder und Halbzylinder. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B.",
-  "caption_linkedin": "Im Lexikon unserer Werkstatt finden Sie den Profilzylinder.\n\nEin Profilzylinder hat einen genormten Querschnitt, oben rund und darunter ein schmaler Steg. Er sitzt im Einsteckschloss der Tür. Die Stulpschraube in der Türkante hält ihn fest.\n\nFür die Praxis wichtig ist der Ablauf im Inneren: Passt der Schlüssel, lässt sich der Kern drehen. Der Kern nimmt den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.\n\nFür Hausverwaltungen, Planer und Betriebe gilt außerdem: Es gibt ihn als Doppelzylinder, Knaufzylinder und Halbzylinder. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
+  "caption_facebook": "Ein Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt: oben rund, darunter ein schmaler Steg. Er sitzt im Einsteckschloss der Tür.\n\nPasst der Schlüssel, lässt sich der Kern drehen. Der Kern nimmt den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.\n\nEs gibt ihn als Doppelzylinder, Knaufzylinder und Halbzylinder. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
+  "caption_linkedin": "Der Profilzylinder ist ein Begriff aus der Schließtechnik.\n\nEin Profilzylinder hat einen genormten Querschnitt, oben rund und darunter ein schmaler Steg. Er sitzt im Einsteckschloss der Tür. Die Stulpschraube in der Türkante hält ihn fest.\n\nDer Ablauf im Inneren: Passt der Schlüssel, lässt sich der Kern drehen. Der Kern nimmt den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.\n\nEs gibt ihn als Doppelzylinder, Knaufzylinder und Halbzylinder. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
   "caption_google": "Der Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt: oben rund, darunter ein schmaler Steg. Er sitzt im Einsteckschloss der Tür und wird von der Stulpschraube gehalten. Es gibt ihn als Doppelzylinder, Knaufzylinder und Halbzylinder.",
   "story_text": "Profilzylinder: der Schließzylinder mit genormtem Querschnitt",
   "hashtags_thema": [
@@ -44,15 +44,15 @@
   "motiv": {
     "objektklassen": [
       "zylinder",
-      "schluessel"
+      "tuer"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level view from slightly above, the cylinder profile fills most of the frame width in the upper part of the image",
+    "camera_angle": "close eye level view from slightly above, the cylinder profile fills most of the frame width in the upper half of the frame, the lower half stays calm",
     "subject_main": "a satin steel profile cylinder sits in the edge of a plain oak door, the cylinder front turned towards the camera",
     "subject_details": [
       "The cylinder front has the classic euro profile outline, a round top and a narrower lower web",
-      "A small steel fixing screw head sits in the middle of the web at the door edge",
-      "The keyway is a narrow vertical slot in the centre of the cylinder front",
+      "The door edge around the cylinder is clean and plain",
+      "The keyway is a narrow profiled keyway in the centre of the cylinder front, inside a profile shaped opening",
       "The cylinder is flush with the door edge and sits in a clean round recess",
       "The oak grain runs horizontally across the door edge behind the cylinder",
       "Fine machining marks are visible on the cylinder front"
@@ -64,7 +64,7 @@
     "scene_location": "a plain oak door standing half open in a bright workshop in winter light",
     "scene_details": [
       "The background is a smooth pale grey wall out of focus",
-      "A small metal bench edge is visible at the lower right",
+      "A small metal bench edge is visible at the upper right corner",
       "No other objects are close to the door"
     ],
     "props_allowed": [

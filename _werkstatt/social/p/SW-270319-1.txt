@@ -15,18 +15,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a rectangular steel box lock with a sliding bolt, screwed onto the inside of a wooden front door, the bolt reaching into a metal strike plate on the door frame",
+    "main": "a rectangular steel box lock screwed onto the inside of a wooden front door, with a simple metal strike plate on the door frame beside it",
     "details": [
       "The box housing is brushed steel with rounded corners and a thin matte edge",
       "Four screw heads fix the housing to the door, placed evenly at the corners",
-      "The sliding bolt is extended into a simple steel strike plate on the frame, its end fully inside the plate",
+      "The bolt stays hidden inside the housing; beside it, a simple steel strike plate sits on the frame",
       "The wooden door has dark stained oak planks with a grain running vertically",
       "A thin dark gap between the door and the frame casts a shadow line",
       "Light from a window on the right touches the edges of the steel housing"
     ],
     "exact_counts": [
       "exactly one box lock",
-      "exactly one sliding bolt"
+      "exactly one box lock housing on the door"
     ],
     "emotional_intent": "calm reassurance; a sturdy extra lock on a plain wooden door",
     "what_the_image_says": "a steel box lock fitted inside a wooden door for a second bolt"
@@ -37,7 +37,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The wall beside the door frame is plain whitewashed plaster",
       "A small coat hook is visible far out of focus on the wall at the right edge",
       "Cool winter light comes from a window on the right",
-      "The lower third of the frame stays plain and calm"
+      "The lower half of the frame stays plain and calm"
     ],
     "season": [
       "Season: late winter in central Germany (March, before the first day of spring).",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,8 +86,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close eye level view from the room side, slightly from the left, the box lock fills the centre of the frame, the lower third of the frame stays calm and plain",
-    "focus_point": "the sliding bolt in the strike plate",
+    "angle": "close eye level view from the room side, slightly from the left, the subject sits in the upper half of the frame, the lower half stays calm and plain",
+    "focus_point": "the steel housing of the box lock on the door",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

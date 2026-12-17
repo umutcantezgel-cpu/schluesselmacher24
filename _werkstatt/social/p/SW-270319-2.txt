@@ -15,35 +15,34 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a lever door handle set of brushed stainless steel lying flat on a pale wooden workbench, seen from directly above, its round rose plate and lever pointing to the right",
+    "main": "one brushed stainless steel lever handle on its round rose, resting on a pale wooden workbench and seen from directly above, the lever pointing to the right",
     "details": [
-      "The round rose plate lies flat on the wood with a thin shadow along its edge",
-      "The lever is a straight steel bar with a rounded end, its tip pointing towards the right side of the frame",
-      "The square spindle hole in the centre of the rose is visible and empty",
-      "Two small screws lie next to the rose, their heads facing up",
+      "The round rose plate rests on the wood with a thin shadow along its edge",
+      "The lever is a round steel bar that runs parallel to the rose plate, its end bending back down towards the plate side",
+      "A short round neck joins the lever to the centre of the rose",
       "The steel shows fine machining marks and no engravings",
       "Daylight from above falls evenly on the handle and the wood"
     ],
     "exact_counts": [
-      "exactly one lever handle set",
-      "exactly two screws"
+      "exactly one lever handle on one round rose"
     ],
     "emotional_intent": "calm, precise information about a standard; a handle set ready for inspection",
-    "what_the_image_says": "a steel door handle set lying on a wooden workbench, seen from above"
+    "what_the_image_says": "a steel lever handle on its rose resting on a wooden workbench, seen from above"
   },
   "scene": {
-    "location": "a pale wooden workbench in a small bright workshop with plain white walls, late winter",
+    "location": "a pale wooden workbench surface filling the frame to its edges",
     "details": [
       "The wood shows faint grain and a few light marks of use",
-      "A small leather pouch lies far out of focus at the lower right edge",
-      "The left third of the frame stays plain and empty"
+      "Soft daylight falls evenly from above onto the wood",
+      "The left half of the frame stays plain and empty",
+      "The wood surface is free of dust and clutter"
     ],
     "season": [
       "Season: late winter in central Germany (March, before the first day of spring).",
       "If outdoors or seen through a window: clear cold light, bare trees with first buds, no snow, damp pavement possible."
     ],
     "props_allowed": [
-      "small leather pouch out of focus"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "packaging",
@@ -66,8 +65,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -85,8 +84,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight top down view onto the workbench, the handle set fills the right two thirds of the frame, the left third stays calm and plain",
-    "focus_point": "the rose plate and the lever of the handle set",
+    "angle": "straight top down view onto the workbench, the subject sits in the right half of the frame, the left half stays calm and plain",
+    "focus_point": "the rose plate and the lever of the handle",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -165,23 +164,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
-    "Escutcheons and handles in brushed stainless steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Escutcheons and handles in brushed stainless steel."
   ],
   "hardware_rules": [
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
     "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

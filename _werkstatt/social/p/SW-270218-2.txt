@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a black car key fob with its two plastic halves lying open on a light grey steel workbench, a plain blank key blade lies beside it",
+    "main": "a black folding car key with its plastic housing opened into two halves on a light grey steel workbench, its metal blade folded out",
     "details": [
-      "The two housing halves are matt black with rounded edges and a thin seam between them",
-      "Inside the open half a small green circuit board sits in a recess",
-      "A small flat silver battery lies loose beside the board",
-      "The blank key blade is unfinished, with a plain flat bit and no cuts yet",
-      "Two rubber buttons lie in the housing, slightly raised",
+      "The two housing halves are matt black with rounded edges and a fine texture",
+      "Inside one half a small green circuit board sits in a recess",
+      "A small flat silver coin cell battery lies loose beside the board",
+      "Two smooth rubber button pads without any symbols lie in the other half",
+      "The folded out steel blade shows clean milled cuts",
       "The steel bench shows fine scratches from use"
     ],
     "exact_counts": [
-      "exactly one key fob",
-      "exactly one blank key blade"
+      "exactly one car key housing",
+      "exactly one coin cell battery"
     ],
     "emotional_intent": "clear technical explanation; the parts of a radio key shown separately",
-    "what_the_image_says": "a radio key opened on a workbench, its parts laid out for inspection"
+    "what_the_image_says": "a radio car key opened on a workbench, its parts laid out for inspection"
   },
   "scene": {
-    "location": "a wooden workbench near a window in a small repair room in winter, daylight from the side",
+    "location": "a light grey steel workbench near a window in a small repair room in winter, daylight from the side",
     "details": [
       "A small grey tray with tiny screws lies out of focus at the far edge",
       "The window at the left edge is blurred, showing pale winter light",
-      "The rest of the bench is clean and calm"
+      "The upper half of the bench is clean, empty and calm"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -52,6 +52,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "price tags",
       "paper",
       "measuring scales",
+      "key blanks",
+      "car badges",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -67,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close view from the front, slightly elevated, the open key housing fills the left two thirds of the frame",
+    "angle": "close view from the front, slightly elevated, the opened key housing lies in the lower half of the frame, the upper half stays a calm, plain bench surface",
     "focus_point": "the open key housing and the circuit board inside",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -165,22 +167,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Remote key housing in matt black or dark grey plastic with a fine texture; the folding blade in polished steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Remote key housing in matt black or dark grey plastic with a fine texture; the folding blade in polished steel."
   ],
   "hardware_rules": [
     "A car key is a modern remote key: either a folding key with a flip-out blade with milled cuts, or a smart key without a blade.",
     "Buttons on a remote key are completely smooth and blank, without symbols, arrows, letters or dots.",
     "The key housing has no manufacturer logo, no emblem and no recognisable brand design.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "All objects keep their real-world size relations."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

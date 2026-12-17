@@ -1,7 +1,7 @@
 {
   "id": "SW-270115-2",
   "headline": "DIN EN 15684 für elektronische Zylinder",
-  "unterzeile": "Was die Norm für mechatronische Schließzylinder regelt und was Käufer prüfen",
+  "unterzeile": "Was die Norm festlegt und was das für Käufer elektronischer Zylinder bedeutet",
   "slides": [
     {
       "titel": "Was die Norm regelt",
@@ -16,15 +16,15 @@
       "text": "Elektronische Zylinder lassen sich über diese Klassen vergleichen, sofern der Hersteller sie angibt."
     },
     {
-      "titel": "Unser Tipp: nach Klassen fragen",
-      "text": "Fragen Sie nach den Klassen, sofern der Hersteller sie angibt. Für Feuerschutz- oder Rauchschutztüren gelten zusätzliche Prüfungen nach der Norm."
+      "titel": "Für Feuer- und Rauchschutztüren",
+      "text": "Ob ein Zylinder für Feuerschutztüren oder Rauchschutztüren geeignet ist, wird nach der Norm mit zusätzlichen Prüfungen bestimmt."
     }
   ],
-  "caption_instagram": "Mechatronische Schließzylinder arbeiten mit Elektronik. Für den Vergleich gibt es eine Norm: DIN EN 15684.\n\nDie Norm legt Leistungsanforderungen und Prüfverfahren für mechatronische Schließzylinder und ihre Schlüssel oder elektronischen Schlüssel fest. Ein achtstelliger Klassifizierungsschlüssel beschreibt unter anderem Berechtigungssicherheit, Systemmanagement und Angriffswiderstand.\n\nElektronische Zylinder lassen sich über diese Klassen vergleichen, sofern der Hersteller sie angibt. Ob ein Zylinder für Feuerschutztüren oder Rauchschutztüren geeignet ist, wird nach der Norm mit zusätzlichen Prüfungen bestimmt.\n\nUnser Tipp: Fragen Sie nach den Klassen.",
+  "caption_instagram": "Mechatronische Schließzylinder arbeiten mit Elektronik. Die Norm dafür ist DIN EN 15684.\n\nDie Norm legt Leistungsanforderungen und Prüfverfahren für mechatronische Schließzylinder und ihre Schlüssel oder elektronischen Schlüssel fest. Ein achtstelliger Klassifizierungsschlüssel beschreibt unter anderem Berechtigungssicherheit, Systemmanagement und Angriffswiderstand.\n\nElektronische Zylinder lassen sich über diese Klassen vergleichen, sofern der Hersteller sie angibt. Ob ein Zylinder für Feuerschutztüren oder Rauchschutztüren geeignet ist, wird nach der Norm mit zusätzlichen Prüfungen bestimmt.",
   "caption_facebook": "DIN EN 15684 legt Leistungsanforderungen und Prüfverfahren für mechatronische Schließzylinder und ihre Schlüssel oder elektronischen Schlüssel fest.\n\nEin achtstelliger Klassifizierungsschlüssel beschreibt unter anderem Berechtigungssicherheit, Systemmanagement und Angriffswiderstand. Elektronische Zylinder lassen sich darüber vergleichen, sofern der Hersteller die Klassen angibt.",
-  "caption_linkedin": "Für Planer, Hausverwaltungen und Betriebe, die mechatronische Schließzylinder einsetzen wollen, lohnt ein Blick in die Norm DIN EN 15684.\n\nDie Norm legt Leistungsanforderungen und Prüfverfahren für mechatronische Schließzylinder und ihre Schlüssel oder elektronischen Schlüssel fest.\n\nZentral ist der Klassifizierungsschlüssel: ein achtstelliger Code, der unter anderem Berechtigungssicherheit, Systemmanagement und Angriffswiderstand beschreibt.\n\nFür den Vergleich heißt das: Elektronische Zylinder lassen sich über diese Klassen vergleichen, sofern der Hersteller sie angibt. Fragen Sie deshalb gezielt nach der Einstufung.\n\nFür Feuerschutz- oder Rauchschutztüren gilt eine eigene Prüfung. Ob ein Zylinder dafür geeignet ist, wird nach der Norm mit zusätzlichen Prüfungen bestimmt.",
-  "caption_google": "DIN EN 15684 legt Leistungsanforderungen und Prüfverfahren für mechatronische Schließzylinder und ihre Schlüssel fest. Ein achtstelliger Klassifizierungsschlüssel beschreibt unter anderem Berechtigungssicherheit und Angriffswiderstand. Fragen Sie nach der Einstufung, sofern der Hersteller sie angibt.",
-  "story_text": "DIN EN 15684: Klassen helfen beim Vergleich",
+  "caption_linkedin": "Für Planer, Hausverwaltungen und Betriebe, die mechatronische Schließzylinder einsetzen: Die Norm DIN EN 15684 legt Leistungsanforderungen und Prüfverfahren für mechatronische Schließzylinder und ihre Schlüssel oder elektronischen Schlüssel fest.\n\nDer Klassifizierungsschlüssel ist ein achtstelliger Code, der unter anderem Berechtigungssicherheit, Systemmanagement und Angriffswiderstand beschreibt.\n\nElektronische Zylinder lassen sich über diese Klassen vergleichen, sofern der Hersteller sie angibt.\n\nOb ein Zylinder für Feuerschutz- oder Rauchschutztüren geeignet ist, wird nach der Norm mit zusätzlichen Prüfungen bestimmt.",
+  "caption_google": "DIN EN 15684 legt Leistungsanforderungen und Prüfverfahren für mechatronische Schließzylinder und ihre Schlüssel fest. Ein achtstelliger Klassifizierungsschlüssel beschreibt unter anderem Berechtigungssicherheit und Angriffswiderstand. Elektronische Zylinder lassen sich über die Klassen vergleichen, sofern der Hersteller sie angibt.",
+  "story_text": "DIN EN 15684: Klassen für den Vergleich",
   "hashtags_thema": [
     "Schließzylinder",
     "Mechatronik",
@@ -56,13 +56,12 @@
       "elektronik"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight top down view onto a light workbench, the cylinder lies diagonally across the centre of the frame",
+    "camera_angle": "straight top down view onto a light workbench, the cylinder lies diagonally across the right half of the frame, the left half stays calm",
     "subject_main": "a brushed steel electronic profile cylinder with a small black key fob lying beside it on a light wooden bench",
     "subject_details": [
       "The cylinder has a brushed steel front with a round cover and a small dark sensor window",
       "The cylinder body is a plain steel profile with a threaded fixing hole in the middle of the web",
       "A small black key fob with a rounded plastic shell lies beside the cylinder, its edges clean",
-      "The cam of the cylinder is turned down into its resting position",
       "The light wood surface shows fine grain and no marks",
       "The steel surfaces show fine machining marks and no scratches"
     ],

@@ -3,10 +3,10 @@
   "headline": "Was im Schließzylinder arbeitet",
   "unterzeile": "Der Kern dreht sich, der Riegel folgt. Werkstatt in Wetzlar mit eigener Fertigung.",
   "slides": [],
-  "caption_instagram": "Ein Schließzylinder sieht unscheinbar aus. Im Inneren geschieht dabei Folgendes.\n\nEin Schließzylinder ist ein Zylinder, der mit einem Schlüssel oder einem anderen Medium bedient wird. Mit dem passenden Schlüssel dreht man den Kern, und der Riegel im Schloss bewegt sich.\n\nEin Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt. Es gibt ihn als Doppelzylinder, Knaufzylinder oder Halbzylinder. Elektronische Schließzylinder haben die Bauform eines Profilzylinders und ersetzen den mechanischen Zylinder im vorhandenen Einsteckschloss.\n\nHinter der Schlüssel Schmiede in Wetzlar stehen Werkstatt, fachliche Beratung und eigene Fertigung.\n\nBeim Schlüssel anfertigen gilt ein Nachweis: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
-  "caption_facebook": "Mit dem passenden Schlüssel dreht man den Kern eines Schließzylinders, und der Riegel im Schloss bewegt sich. Das klingt einfach, und unter dem Begriff stecken verschiedene Bauformen.\n\nEin Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt. Es gibt ihn als Doppelzylinder, Knaufzylinder oder Halbzylinder.\n\nHinter der Schlüssel Schmiede in Wetzlar stehen Werkstatt, fachliche Beratung und eigene Fertigung. Beim Schlüssel anfertigen gilt ein Nachweis: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
-  "caption_linkedin": "Der Schließzylinder wird mit einem Schlüssel oder einem anderen Medium bedient, und mit dem passenden Schlüssel dreht man den Kern, damit der Riegel im Schloss sich bewegt.\n\nFür die Planung ist vor allem die Bauform wichtig. Ein Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt. Es gibt ihn als Doppelzylinder, Knaufzylinder oder Halbzylinder. Elektronische Schließzylinder haben die Bauform eines Profilzylinders und ersetzen den mechanischen Zylinder im vorhandenen Einsteckschloss.\n\nHinter der Schlüssel Schmiede in Wetzlar stehen Werkstatt, fachliche Beratung und eigene Fertigung.",
-  "caption_google": "Ein Schließzylinder wird mit einem Schlüssel oder einem anderen Medium bedient. Mit dem passenden Schlüssel dreht man den Kern, und der Riegel im Schloss bewegt sich. Die Schlüssel Schmiede in Wetzlar bietet Werkstatt, fachliche Beratung und eigene Fertigung.",
+  "caption_instagram": "Ein Schließzylinder ist ein Zylinder, der mit einem Schlüssel oder einem anderen Medium bedient wird. Mit dem passenden Schlüssel dreht man den Kern, und der Riegel im Schloss bewegt sich.\n\nEin Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt. Es gibt ihn als Doppelzylinder, Knaufzylinder oder Halbzylinder.\n\nElektronische Schließzylinder haben die Bauform eines Profilzylinders und ersetzen den mechanischen Zylinder im vorhandenen Einsteckschloss. Statt eines Schlüssels prüfen sie ein Medium, etwa eine Karte oder einen Transponder.",
+  "caption_facebook": "Mit dem passenden Schlüssel dreht man den Kern eines Schließzylinders, und der Riegel im Schloss bewegt sich.\n\nEin Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt. Es gibt ihn als Doppelzylinder, Knaufzylinder oder Halbzylinder.\n\nElektronische Schließzylinder haben die Bauform eines Profilzylinders und ersetzen den mechanischen Zylinder im vorhandenen Einsteckschloss. Statt eines Schlüssels prüfen sie ein Medium, etwa eine Karte oder einen Transponder.",
+  "caption_linkedin": "Der Schließzylinder wird mit einem Schlüssel oder einem anderen Medium bedient. Mit dem passenden Schlüssel dreht man den Kern, und der Riegel im Schloss bewegt sich.\n\nEin Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt. Es gibt ihn als Doppelzylinder, Knaufzylinder oder Halbzylinder. Elektronische Schließzylinder haben die Bauform eines Profilzylinders und ersetzen den mechanischen Zylinder im vorhandenen Einsteckschloss.\n\nStatt eines Schlüssels prüfen elektronische Schließzylinder ein Medium, etwa eine Karte oder einen Transponder.",
+  "caption_google": "Ein Schließzylinder wird mit einem Schlüssel oder einem anderen Medium bedient. Mit dem passenden Schlüssel dreht man den Kern, und der Riegel im Schloss bewegt sich. Elektronische Schließzylinder prüfen statt eines Schlüssels ein Medium, etwa eine Karte oder einen Transponder.",
   "story_text": "Im Schließzylinder dreht der Kern, der Riegel folgt",
   "hashtags_thema": [
     "Schließzylinder",
@@ -14,7 +14,7 @@
     "Sicherheitstechnik"
   ],
   "alt_text": "KI-generierte Illustration: ein messingfarbener Zylinderkern mit eingestecktem Schlüssel auf einer alten Holzwerkbank, daneben eine feine Feile.",
-  "berechtigung_noetig": true,
+  "berechtigung_noetig": false,
   "belege": [
     {
       "aussage": "Schließzylinder wird mit Schlüssel oder anderem Medium bedient",
@@ -39,27 +39,23 @@
     {
       "aussage": "Werkstatt, Beratung, eigene Fertigung",
       "zitat": "mit Werkstatt, fachlicher Beratung und eigener Fertigung."
-    },
-    {
-      "aussage": "Nachweis Schlüssel anfertigen",
-      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
     }
   ],
   "motiv": {
     "objektklassen": [
       "zylinder",
-      "werkzeug"
+      "schluessel"
     ],
     "kamera": "makro",
-    "camera_angle": "straight on from slightly above, the brass core fills most of the frame width",
+    "camera_angle": "straight on from slightly above, the brass core sits in the upper half of the frame and fills most of its width; the lower part of the frame stays calm",
     "subject_main": "a brass cylinder core with a single cut key inserted into its keyway, lying on an old oak workbench",
     "subject_details": [
-      "The cylinder core is round with a flat front plate and a single keyway slot in the centre",
+      "The cylinder core is round with a flat front plate, a profile shaped opening and a narrow profiled keyway in the centre",
       "The key sits fully in the keyway with its bow pointing up and out of the frame",
-      "The cuts of the key point towards the viewer and follow the pin profile of the core",
+      "The cuts on the key's blade point towards the viewer and follow the pin profile of the core",
       "The cam at the back of the core is not visible",
-      "Tiny brass filings lie in a pale heap on the wooden bench next to the core",
-      "A fine metal file rests diagonally at the lower left edge of the frame",
+      "Tiny brass filings lie in a pale heap on the wooden bench beside the core, in the upper half of the frame",
+      "A fine metal file rests diagonally at the upper right edge of the frame",
       "The wood grain of the bench runs horizontally across the whole image"
     ],
     "counts": [
@@ -88,6 +84,6 @@
     "intent_en": "careful workshop craft; a precisely made cylinder core ready for fitting",
     "story_en": "a cylinder core and its key examined closely on a worn wooden workbench",
     "focus_point_en": "the key sitting in the keyway",
-    "pruefen_de": "Genau ein Zylinderkern, genau ein Schlüssel, keine Schrift oder Prägung, Schlüssel steckt im Kern, untere Bildfläche ruhig für Text."
+    "pruefen_de": "Genau ein Zylinderkern, genau ein Schlüssel, keine Schrift oder Prägung, Schlüssel steckt im Kern, Kern in der oberen Bildhälfte, untere Bildhälfte ruhig für Text."
   }
 }

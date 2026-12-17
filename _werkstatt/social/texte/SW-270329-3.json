@@ -3,17 +3,17 @@
   "headline": "Vorgangsnummer nicht vergessen",
   "unterzeile": "Wozu die Nummer dient und was in die Sendung gehört",
   "slides": [],
-  "caption_instagram": "Wer etwas an uns schickt, sollte die Vorgangsnummer im Blick haben. Hier steht, wozu sie dient.\n\nDie Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
-  "caption_facebook": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
-  "caption_linkedin": "Bei Aufträgen und Anfragen zählt die richtige Zuordnung. Die Vorgangsnummer hilft dabei.\n\nDie Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nFür Hausverwaltungen und Betriebe, die Sendungen an uns schicken, gilt: Der Begleitschein mit der Vorgangsnummer gehört in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
-  "caption_google": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein. Mit ihr und Ihrer Mailadresse rufen Sie den Stand ab.",
+  "caption_instagram": "Bei einer Sendung an uns ordnet die Vorgangsnummer sie einem Auftrag zu.\n\nDie Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Im Onlineshop SCHLÜSSELMACHER24 steht sie unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
+  "caption_facebook": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Im Onlineshop SCHLÜSSELMACHER24 steht sie unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
+  "caption_linkedin": "Bei einer Sendung an uns ordnet die Vorgangsnummer sie einem Auftrag zu.\n\nDie Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Im Onlineshop SCHLÜSSELMACHER24 steht sie unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
+  "caption_google": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Im Onlineshop SCHLÜSSELMACHER24 steht sie unter anderem in der Freigabe und auf dem Begleitschein. Mit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags ab.",
   "story_text": "Vorgangsnummer: mit Begleitschein der Sendung zuordnen",
   "hashtags_thema": [
     "Vorgangsnummer",
     "Begleitschein",
     "Auftrag"
   ],
-  "alt_text": "KI-generierte Illustration: zwei Hände schieben einen kleinen Messingschlüssel über einen hellen Holztisch, im Hintergrund eine ruhige helle Wand.",
+  "alt_text": "KI-generierte Illustration: eine offene schlichte Pappschachtel mit einem leeren hellen Zettel, daneben ein kleiner Messingschlüssel auf einem hellen Holztisch bei weichem Tageslicht.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -29,37 +29,36 @@
       "zitat": "Mit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab."
     },
     {
-      "aussage": "Begleitschein in der Sendung",
-      "zitat": "Schicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung."
-    },
-    {
       "aussage": "Ohne Begleitschein keine Zuordnung",
       "zitat": "Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen."
+    },
+    {
+      "aussage": "Begleitschein in der Sendung",
+      "zitat": "Schicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "haende",
       "schluessel"
     ],
-    "kamera": "haende",
-    "camera_angle": "close view at table height, the hands and the key fill the lower two thirds of the frame and the upper third stays calm and empty",
-    "subject_main": "two bare hands sliding a small brass key across a pale wooden table towards the lens, as if handing it over",
+    "kamera": "nah",
+    "camera_angle": "close view at table height, the open box and the key sit in the lower half of the frame and the upper half stays calm and empty",
+    "subject_main": "an open plain cardboard box with a blank pale slip tucked inside, a small brass key resting beside it on a pale wooden table",
     "subject_details": [
-      "Only the hands and the wrists are visible, relaxed and clean",
-      "The brass key has a plain oval bow without any engraving and a simple flat bit",
-      "The key rests between the fingertips with its bit pointing away from the lens",
-      "The sleeves are plain dark grey cloth, rolled back to the wrist",
-      "The pale wooden table shows fine natural grain",
-      "Soft light falls from the side and makes the brass warm"
+      "The cardboard box is plain brown with soft folds and no printing",
+      "The pale slip sticks out of the box and has a blank surface",
+      "The brass key has a plain oval bow and a simple flat bit",
+      "The wood shows fine natural grain",
+      "Soft daylight from the side falls across the box and the key",
+      "The box edges are slightly worn and calm"
     ],
     "counts": [
-      "exactly two hands",
+      "exactly one open box",
       "exactly one brass key"
     ],
-    "scene_location": "a pale wooden table in a small workshop, soft daylight from the side, a plain warm wall in the background",
+    "scene_location": "a pale wooden table in a small workshop in early spring, soft daylight from the side, a plain pale wall in the background",
     "scene_details": [
-      "The table is clean and empty except for the key",
+      "The table is clean with faint traces of use",
       "A folded dark grey cloth lies far out of focus at the edge of the frame",
       "The background wall is pale and calm"
     ],
@@ -67,16 +66,18 @@
       "a folded dark grey cloth out of focus"
     ],
     "props_forbidden": [
-      "packaging",
+      "packaging labels",
       "price tags",
-      "paper documents",
-      "envelopes"
+      "people",
+      "lettering",
+      "numbers",
+      "logos"
     ],
-    "haende": true,
+    "haende": false,
     "aussen": false,
-    "intent_en": "trustworthy handover; a calm and careful exchange of a key to the workshop",
-    "story_en": "two hands handing over a brass key on a pale wooden table, a calm and trusted exchange",
-    "focus_point_en": "the brass key between the fingertips",
-    "pruefen_de": "Genau zwei Hände ohne Gesicht, genau ein Messingschlüssel, keine Schrift, keine Karte, obere Bildhälfte ruhig und frei für Text."
+    "intent_en": "a calm and orderly shipment; the slip that belongs with a parcel",
+    "story_en": "an open cardboard box with a blank slip and a brass key on a pale wooden table",
+    "focus_point_en": "the blank slip in the open box",
+    "pruefen_de": "Eine offene Pappschachtel mit leerem hellem Zettel, ein Messingschlüssel, keine Schrift, keine Ziffern, keine Personen, obere Bildhälfte ruhig und frei für Text."
   }
 }

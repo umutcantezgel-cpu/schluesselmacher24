@@ -15,14 +15,13 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a brushed steel door handle set with two round rosettes lying flat on a pale wooden table, next to a plain key",
+    "main": "a brushed steel lever handle with two separate round rosettes resting on a pale wooden table, next to a plain key",
     "details": [
       "The lever handle is a simple straight bar with rounded ends and a soft satin finish",
-      "Two round rosettes lie under the handle, each with a small central hole and clean edges",
-      "The key is a plain steel key without markings, lying with its bow pointing to the upper left",
+      "Two round rosettes lie side by side beside the handle, each with a small central hole and clean edges",
+      "The key is a plain steel key without markings, with a flat blade and a plain bow, lying with its bow pointing to the upper left",
       "The wood grain of the table runs horizontally and shows a few faint marks from use",
-      "The rosettes have fine machining lines and a plain unmarked surface",
-      "The table edge is slightly out of focus at the bottom of the frame"
+      "The rosettes have fine machining lines and a plain unmarked surface"
     ],
     "exact_counts": [
       "exactly one lever handle",
@@ -33,12 +32,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a brushed steel handle set and a plain key on a pale wooden table in a bright hallway"
   },
   "scene": {
-    "location": "a pale wooden table in a bright hallway of a flat in winter",
+    "location": "a pale wooden table surface filling the frame up to its edges",
     "details": [
       "Soft daylight falls from the side across the table",
-      "A folded linen cloth lies far out of focus at the edge of the frame",
-      "The table surface is clean and smooth",
-      "The background is a plain pale wall in a soft neutral tone"
+      "A folded linen cloth lies at the edge of the frame, slightly out of focus",
+      "The table surface is clean and smooth"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -46,7 +44,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded linen cloth out of focus"
+      "a folded linen cloth slightly out of focus"
     ],
     "props_forbidden": [
       "packaging",
@@ -70,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -89,7 +87,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight down onto a pale wooden table, the handle set fills the lower two thirds of the frame and the top third stays calm",
+    "angle": "straight down onto a pale wooden table, the handle set fills the lower half of the frame and the top half stays calm",
     "focus_point": "the lever handle and the rosettes on the table",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -171,7 +169,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
     "Escutcheons and handles in brushed stainless steel.",
     "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
@@ -179,16 +178,17 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
     "No impossible shapes, no duplicated parts, no floating parts.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
+    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
+    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
+    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
+    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
     "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

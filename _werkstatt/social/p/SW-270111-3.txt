@@ -15,29 +15,30 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a solid wooden door leaf lying flat on two wooden trestles, a mortise lock case and a brass cylinder placed on its surface",
+    "main": "an installed white painted wooden entrance door standing half open inside a bright entrance hall, seen at an angle so its painted side and its lock edge are both visible, with a small open tool case on a grey protective cloth on the floor beside it",
     "details": [
-      "The door leaf is made of pale oak planks with a visible grain and a simple wooden frame edge",
-      "The mortise lock case sits in a rectangular pocket cut into the door edge, its front plate facing up",
-      "The brass cylinder lies next to the lock case with its keyway pointing upwards",
-      "A few steel screws rest in a small dish beside the lock case",
-      "The trestles are plain unpainted wood with clearly visible saw marks",
-      "A thin layer of sawdust lies in the corners of the pocket"
+      "The narrow lock edge of the door shows a plain steel front plate",
+      "A brass profile cylinder sits in a round steel escutcheon directly below a simple steel lever handle",
+      "The lever handle points towards the hinge side of the door",
+      "The door hangs on three plain steel hinges in a white painted frame with no damage",
+      "The small tool case is open and holds a few screwdrivers in neat rows",
+      "The grey protective cloth lies flat on a light wooden floor"
     ],
     "exact_counts": [
-      "exactly one door leaf",
-      "exactly one lock case",
-      "exactly one cylinder"
+      "exactly one door",
+      "exactly one cylinder",
+      "exactly one tool case"
     ],
-    "emotional_intent": "careful, orderly on site work; a door prepared with precision",
-    "what_the_image_says": "a wooden door leaf prepared for a new lock on a workbench, tidy and careful"
+    "emotional_intent": "careful, orderly work at the door of the home itself",
+    "what_the_image_says": "an installed door with a fitted cylinder, a tidy tool case waiting beside it on a protective cloth"
   },
   "scene": {
-    "location": "a tidy joinery workshop with a pale wooden work surface in winter daylight",
+    "location": "a bright entrance hall of a family house in winter, with plain pale walls and a light wooden floor",
     "details": [
-      "A folded dark grey cloth lies at the far edge of the work surface",
-      "Soft daylight falls from the side across the wood",
-      "The background is out of focus and shows plain wooden shelves"
+      "Soft winter daylight comes through a narrow window beside the door",
+      "The upper half of the frame is a calm plain pale wall",
+      "A plain coir doormat lies just beyond the threshold, out of focus",
+      "The hall is tidy and empty apart from the door, the cloth and the tool case"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -45,16 +46,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded cloth",
-      "steel screws in a small dish",
-      "unpainted wooden trestles"
+      "a grey protective cloth",
+      "a small open tool case with screwdrivers",
+      "a plain coir doormat out of focus"
     ],
     "props_forbidden": [
       "packaging",
       "price tags",
       "paper documents",
-      "measuring tools with scales",
-      "electronic devices",
+      "house numbers",
+      "nameplates",
+      "visible people",
+      "power tools with brand marks",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -70,8 +73,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -85,12 +88,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 50 mm lens mounted straight above",
-    "aperture": "f/8, everything on the surface sharp",
-    "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
-    "height": "directly above the surface",
-    "angle": "straight top down view onto a workbench, the door leaf fills most of the frame",
-    "focus_point": "the lock case in its pocket at the door edge",
+    "type": "full-frame digital camera with a 50 mm lens",
+    "aperture": "f/4",
+    "distance": "medium shot, the subject and its immediate surroundings are visible",
+    "height": "eye level or chest height",
+    "angle": "half close view at hip height from inside an entrance hall, the opened door and the tool case sit in the lower half of the frame and the upper half shows a calm plain wall",
+    "focus_point": "the brass cylinder below the lever handle",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -170,8 +173,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "materials_and_surfaces": [
     "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
     "Escutcheons and handles in brushed stainless steel.",
-    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
   ],
   "hardware_rules": [
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
@@ -179,16 +181,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
     "No impossible shapes, no duplicated parts, no floating parts.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

@@ -19,9 +19,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "The overhead door closer is a flat grey rectangular housing mounted on the top edge of the door leaf",
       "A straight metal arm runs from the housing to the door frame above the opening",
-      "The housing has smooth plain surfaces and two small screw heads on its front",
+      "The housing has smooth plain surfaces with no visible fastening",
       "The door is a white painted wooden door with a simple vertical panel structure",
-      "A brushed steel lever handle sits lower on the door at a natural height",
+      "A brushed steel lever handle sits lower on the door at a natural height and points towards the hinge side",
       "The door stands slightly open, and the arm is extended to the frame"
     ],
     "exact_counts": [
@@ -66,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -85,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level from the side of the hallway, the door fills about half of the frame height, the upper third of the frame stays calm and empty",
+    "angle": "eye level from the side of the hallway, the subject sits in the lower half of the frame, the upper half stays calm",
     "focus_point": "the grey overhead door closer at the top of the door leaf",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -165,23 +165,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
-    "Escutcheons and handles in brushed stainless steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Escutcheons and handles in brushed stainless steel."
   ],
   "hardware_rules": [
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
     "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

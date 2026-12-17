@@ -15,44 +15,41 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a weathered grey wooden gate in a low fence at the edge of a damp meadow, a narrow gravel path leading away into a misty valley in early spring",
+    "main": "the rooftops of a small hillside town with old red clay tiles and a few chimneys, seen from a slightly raised viewpoint on a misty morning",
     "details": [
-      "The gate has two upright posts and a few horizontal planks",
-      "The wood is grey and cracked, with fine silver grain",
-      "A plain iron latch sits at a natural height on the gate",
-      "The low fence runs to both sides in a line of old posts",
-      "The wet gravel path curves gently into the distance",
-      "Bare hedge branches frame the upper edge of the frame",
-      "A thin mist hangs above the valley floor"
+      "The roofs are old red clay tiles with a soft, even texture",
+      "A few chimneys rise above the roof line",
+      "Low mist lies between the houses and the valley floor",
+      "Bare trees stand at the edge of the frame",
+      "Soft grey light comes from above and falls evenly across the roofs",
+      "The roof edges are simple and calm, without ornaments"
     ],
     "exact_counts": [
-      "exactly one wooden gate",
-      "exactly one gravel path"
+      "exactly one hillside town"
     ],
-    "emotional_intent": "quiet local feeling; a familiar lane and meadow of the region",
-    "what_the_image_says": "a weathered wooden gate at the edge of a misty meadow above a valley in central Hesse"
+    "emotional_intent": "quiet local feeling; a small town on a hill in the morning mist",
+    "what_the_image_says": "the rooftops of a small hillside town in morning mist, seen from above"
   },
   "scene": {
-    "location": "a damp meadow edge above a river valley in central Hesse on an early spring morning, low mist",
+    "location": "a small hillside town in central Hesse on an early spring morning, roofs stepping down into a misty valley",
     "details": [
-      "Pale early spring grass covers the meadow",
-      "Soft grey light comes from above",
-      "In the far distance the outline of wooded hills fades into the mist",
-      "No houses and no vehicles are visible"
+      "The sky is pale grey and soft",
+      "The hills in the far distance fade into the mist",
+      "No readable windows and no visible writing of any kind"
     ],
     "season": [
       "Season: early spring in central Germany (the last days of March).",
       "If outdoors or seen through a window: fresh light, first green on hedges and trees, a few early flowers possible, no summer foliage."
     ],
     "props_allowed": [
-      "bare hedge branches",
-      "a low fence of old posts"
+      "bare trees out of focus"
     ],
     "props_forbidden": [
       "house numbers",
-      "mailboxes",
-      "street furniture",
+      "street signs",
       "parked cars",
+      "people",
+      "lettering",
       "anything with text, numbers or logos",
       "decorative clutter"
     ],
@@ -74,8 +71,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -89,12 +86,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 50 mm lens",
-    "aperture": "f/4",
-    "distance": "medium shot, the subject and its immediate surroundings are visible",
-    "height": "eye level or chest height",
-    "angle": "half close eye level view along a misty meadow path, the weathered wooden gate fills about half the frame height in the right third and the left side stays calm and empty",
-    "focus_point": "the iron latch on the wooden gate",
+    "type": "full-frame digital camera with a 35 mm lens, verticals kept straight",
+    "aperture": "f/5.6 to f/8 with deep focus",
+    "distance": "environmental wide shot, the place is part of the story",
+    "height": "eye level, camera level, no tilt",
+    "angle": "elevated view from a hillside over the rooftops, the roofs fill the right half of the frame and the left half stays calm and soft in mist",
+    "focus_point": "the red roofs in the middle of the frame",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -172,19 +169,17 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
-    "Escutcheons and handles in brushed stainless steel."
+    "Facades in fine plaster, natural stone or clinker brick; window frames in white or anthracite."
   ],
   "hardware_rules": [
-    "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
-    "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
-    "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
+    "House numbers, door signs, name plates and bells are blank or not visible.",
+    "Windows reflect the sky softly; no people are visible inside.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
+    "All objects keep their real-world size relations."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

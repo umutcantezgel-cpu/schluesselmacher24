@@ -18,8 +18,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a brushed steel euro profile double cylinder fitted into a dark wooden front door, a key inserted in the outer keyhole",
     "details": [
       "The cylinder sits flush in the door with a thin rim of brushed steel where it meets the wood",
-      "The cylinder has a narrow oval profile with a round top and a flat lower web",
-      "The key is fully inserted into the outer keyhole, its bow pointing towards the viewer and slightly up",
+      "The cylinder has a profile shaped opening with a narrow profiled keyway",
+      "The key is fully inserted into the outer keyhole with its blade in the keyway, its bow pointing towards the viewer and slightly up",
       "The door planks show dark oak grain running vertically",
       "Daylight from the left touches the metal rim and the bow of the key"
     ],
@@ -36,7 +36,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "Fresh young green leaves of a shrub are blurred in the far background",
       "The wall beside the door is plain pale plaster",
       "Soft spring light comes from the left",
-      "The lower third of the frame stays plain and calm"
+      "The lower half of the frame stays plain and calm"
     ],
     "season": [
       "Season: early spring in central Germany (the last days of March).",
@@ -72,8 +72,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -91,7 +91,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level view from the outside of the door, slightly to the right, the cylinder fills the centre of the frame, the lower third of the frame stays calm and plain",
+    "angle": "eye level view from the outside of the door, slightly to the right, the subject sits in the upper half of the frame, the lower half stays calm and plain",
     "focus_point": "the key in the outer keyhole of the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -175,7 +175,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Escutcheons and handles in brushed stainless steel."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",

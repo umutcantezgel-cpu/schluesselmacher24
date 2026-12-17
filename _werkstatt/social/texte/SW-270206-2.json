@@ -1,18 +1,18 @@
 {
   "id": "SW-270206-2",
-  "headline": "Türschließer richtig eingestellt",
+  "headline": "Türschließer einstellen, warten, tauschen",
   "unterzeile": "Wir stellen Schließer ein, warten sie und tauschen sie aus",
   "slides": [],
-  "caption_instagram": "Ein Türschließer schließt die Tür kontrolliert von selbst. Wir stellen ihn ein, warten ihn und tauschen ihn aus.\n\nWir stellen Schließer an Haus-, Flur- und Objekttüren ein. Dazu gehören obenliegende Türschließer und Bodentürschließer.\n\nBeim Einstellen geht es um die Schließgeschwindigkeit und den Endschlag, das letzte Stück vor dem Schloss. Auch Schließer für Flucht- und Rauchschutztüren gehören zu unseren Leistungen.",
-  "caption_facebook": "Ein Türschließer schließt die Tür kontrolliert von selbst. Wir stellen Schließer an Haus-, Flur- und Objekttüren ein, warten sie und tauschen sie aus.\n\nDazu gehören obenliegende Türschließer und Bodentürschließer. Beim Einstellen geht es um die Schließgeschwindigkeit und den Endschlag, das letzte Stück vor dem Schloss.\n\nAuch Schließer für Flucht- und Rauchschutztüren gehören zu unseren Leistungen.",
-  "caption_linkedin": "Türschließer wirken unscheinbar, bis sie nicht richtig arbeiten. Wir stellen sie ein, warten sie und tauschen sie aus.\n\nWas dazugehört: Wir stellen Schließer an Haus-, Flur- und Objekttüren ein. Das Spektrum reicht von obenliegenden Türschließern bis zu Bodentürschließern. Für Objekttüren gehören Einstellung, Wartung und Austausch zu unseren Leistungen.\n\nWas beim Einstellen zählt: die Schließgeschwindigkeit und der Endschlag, das letzte Stück vor dem Schloss.\n\nAuch Schließer für Flucht- und Rauchschutztüren gehören im Rahmen unserer Leistungen dazu.",
-  "caption_google": "Wir stellen Türschließer an Haus-, Flur- und Objekttüren ein, warten sie und tauschen sie aus. Dazu gehören obenliegende Türschließer und Bodentürschließer. Beim Einstellen geht es um Schließgeschwindigkeit und Endschlag. Auch Schließer für Flucht- und Rauchschutztüren gehören zu unseren Leistungen.",
+  "caption_instagram": "Ein Türschließer schließt die Tür kontrolliert von selbst. Wir stellen ihn ein, warten ihn und tauschen ihn aus.\n\nWir stellen Schließer an Haus-, Flur- und Objekttüren ein. Zu den Schließern gehören obenliegende Türschließer und Bodentürschließer.\n\nBeim Einstellen geht es um die Schließgeschwindigkeit und den Endschlag, das letzte Stück vor dem Schloss. Schließer für Flucht- und Rauchschutztüren gehören im Rahmen unserer Leistungen dazu.",
+  "caption_facebook": "Ein Türschließer schließt die Tür kontrolliert von selbst. Wir stellen Schließer an Haus-, Flur- und Objekttüren ein, warten sie und tauschen sie aus.\n\nZu den Schließern gehören obenliegende Türschließer und Bodentürschließer. Beim Einstellen geht es um die Schließgeschwindigkeit und den Endschlag, das letzte Stück vor dem Schloss.\n\nSchließer für Flucht- und Rauchschutztüren gehören im Rahmen unserer Leistungen dazu.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe: Ein Türschließer schließt die Tür kontrolliert von selbst. Wir stellen Schließer an Haus-, Flur- und Objekttüren ein.\n\nZu den Schließern gehören obenliegende Türschließer und Bodentürschließer. Beim Einstellen geht es um die Schließgeschwindigkeit und den Endschlag, das letzte Stück vor dem Schloss.\n\nZu unseren Leistungen gehören außerdem Wartung und Austausch. Auch Schließer für Flucht- und Rauchschutztüren gehören im Rahmen unserer Leistungen dazu.\n\nDie Anfrage starten Sie im Onlineshop SCHLÜSSELMACHER24.",
+  "caption_google": "Wir stellen Türschließer an Haus-, Flur- und Objekttüren ein, warten sie und tauschen sie aus. Zu den Schließern gehören obenliegende Türschließer und Bodentürschließer. Beim Einstellen geht es um Schließgeschwindigkeit und Endschlag. Schließer für Flucht- und Rauchschutztüren gehören im Rahmen unserer Leistungen dazu.",
   "story_text": "Türschließer: einstellen, warten, austauschen",
   "hashtags_thema": [
     "Türschließer",
     "Sicherheitstechnik"
   ],
-  "alt_text": "KI-generierte Illustration: ein Türschließergehäuse aus Aluminium mit angelegtem Arm liegt von oben gesehen auf einer grauen Werkbank, neben zwei Schrauben und einem Sechskantschlüssel.",
+  "alt_text": "KI-generierte Illustration: ein Türschließergehäuse aus Aluminium mit angelegtem Arm liegt von oben gesehen auf einer grauen Werkbank, daneben Schrauben und ein Sechskantschlüssel.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -42,15 +42,14 @@
   ],
   "motiv": {
     "objektklassen": [
-      "tuer",
-      "werkzeug"
+      "tuer"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight down from above onto the workbench, the closer body fills the middle third of the frame",
+    "camera_angle": "straight down from above onto the workbench, the closer body lies in the lower half of the frame and the upper half stays calm",
     "subject_main": "a surface mounted door closer body in brushed aluminium lying on a grey steel workbench, seen from directly above, its arm folded alongside",
     "subject_details": [
       "The closer body is a long rectangular housing with rounded ends and a cover plate on the top side",
-      "The folded arm lies flat beside the body, with its pivot end at the top of the frame",
+      "The folded arm lies flat beside the body, with its pivot end pointing toward the middle of the frame",
       "Two small slotted screws lie next to the housing on the bench",
       "A small hex key rests at the lower edge of the frame, parallel to the housing",
       "The top of the housing shows a fine machining pattern and a small adjustment screw at one end",
@@ -64,8 +63,8 @@
     "scene_location": "a tidy grey steel workbench in a small workshop in winter, the bench surface cool and matt",
     "scene_details": [
       "The bench surface shows faint traces of use but no dirt",
-      "A folded dark grey cloth lies at the far edge of the bench, out of focus",
-      "Small precision files rest far out of focus in the background"
+      "The bench surface runs evenly to every edge of the frame",
+      "A folded dark grey cloth lies on the bench at the right edge of the frame"
     ],
     "props_allowed": [
       "two slotted screws",
@@ -83,6 +82,6 @@
     "intent_en": "calm practical expertise; a well made closer ready for careful fitting",
     "story_en": "a door closer prepared on a clean workbench before fitting",
     "focus_point_en": "the closer body with its folded arm",
-    "pruefen_de": "Genau ein Türschließergehäuse, genau zwei Schrauben, genau ein Sechskantschlüssel, keine Schrift oder Prägung, keine Marke, obere Bildhälfte ruhig für Text."
+    "pruefen_de": "Genau ein Türschließergehäuse, genau zwei Schrauben, genau ein Sechskantschlüssel, keine Schrift oder Prägung, keine Marke, untere Bildhälfte mit Gehäuse, obere Bildhälfte ruhig für Text."
   }
 }

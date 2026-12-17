@@ -15,21 +15,21 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "an old metal car key with a plain black rubber head and a row of fresh cuts lying beside an unmilled blank key of the same length on a steel workbench",
+    "main": "a dark grey remote folding car key with its steel blade flipped out, lying beside a plain mechanical copy of that blade with a simple dark plastic head and no buttons, on a steel workbench",
     "details": [
-      "The original key has a plain oval head in dark grey plastic and a steel blade with a row of cut notches along one edge",
-      "The blank key has a smooth flat blade with no notches yet, the same overall length and the same head shape",
-      "The notches on the original key are sharp and evenly spaced, with bright metal visible in the bottom of each cut",
-      "The two keys lie parallel to each other with their blades facing the same way",
-      "A small cutting wheel from a key machine sits out of focus at the far edge of the frame",
-      "A little heap of fine metal filings lies on the bench next to the blank"
+      "The remote key has a matt dark grey plastic housing with smooth blank buttons and its steel blade flipped out",
+      "The copy is a plain steel key blade with a simple dark plastic head, without any buttons",
+      "Both blades show the same row of milled cuts along their edges",
+      "The two keys lie parallel to each other with their blades pointing the same way",
+      "The cuts on both blades are sharp and clean, with bright metal in the bottom of each cut",
+      "Soft contact shadows lie under both keys"
     ],
     "exact_counts": [
-      "exactly one original key",
-      "exactly one blank key without notches"
+      "exactly one remote folding key",
+      "exactly one mechanical copy without buttons"
     ],
-    "emotional_intent": "precise craft and clear facts; a copy made from an original key",
-    "what_the_image_says": "an original key and its blank, prepared carefully on a clean bench"
+    "emotional_intent": "precise craft and clear facts; a purely mechanical copy next to the original remote key",
+    "what_the_image_says": "an original remote key and its plain mechanical copy, side by side on a clean bench"
   },
   "scene": {
     "location": "a small craft workshop in winter, a window with cool daylight at the far left, a clean steel workbench in front",
@@ -53,6 +53,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "paper documents",
       "measuring scales",
       "visible people",
+      "key machines",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -68,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,8 +88,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close three quarter view from above the bench, both keys fill the lower two thirds of the frame width",
-    "focus_point": "the cut notches on the original key next to the blank",
+    "angle": "close three quarter view from above the bench, both keys lie in the lower half of the frame, the upper half stays calm and empty",
+    "focus_point": "the matching cuts on the two blades",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -167,21 +168,23 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Remote key housing in matt black or dark grey plastic with a fine texture; the folding blade in polished steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
     "A car key is a modern remote key: either a folding key with a flip-out blade with milled cuts, or a smart key without a blade.",
     "Buttons on a remote key are completely smooth and blank, without symbols, arrows, letters or dots.",
     "The key housing has no manufacturer logo, no emblem and no recognisable brand design.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
+    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
+    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
+    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
+    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

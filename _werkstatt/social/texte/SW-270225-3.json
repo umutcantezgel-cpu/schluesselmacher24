@@ -3,17 +3,17 @@
   "headline": "Zylinderabdeckung, einfach erklärt",
   "unterzeile": "Eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders abdeckt",
   "slides": [],
-  "caption_instagram": "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab.\n\nDer Kern lässt sich dann von außen kaum greifen. So erschwert sie es, den Zylinderkern herauszuziehen. Man spricht dann von Kernziehschutz.\n\nOb eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab.\n\nSie möchten wissen, ob eine Abdeckung zu Ihrer Tür passt?",
-  "caption_facebook": "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab. Der Kern lässt sich dann von außen kaum greifen.\n\nMan spricht dann von Kernziehschutz. Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab.",
-  "caption_linkedin": "Ein Begriff aus dem Alltag der Schließtechnik: die Zylinderabdeckung.\n\nGemeint ist eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders bis auf den Schlüsselkanal abdeckt. Der Kern lässt sich dann von außen kaum greifen. So erschwert sie es, den Zylinderkern herauszuziehen. Man spricht dann von Kernziehschutz.\n\nFür Hausverwaltungen, Betriebe und Planer heißt das: Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab. Diese drei Punkte sollten vor einer Entscheidung geklärt sein.",
-  "caption_google": "Die Zylinderabdeckung ist eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders bis auf den Schlüsselkanal abdeckt. Der Kern lässt sich dann von außen kaum greifen. Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab.",
+  "caption_instagram": "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab, der Schlüsselkanal bleibt also frei.\n\nDer Kern lässt sich dann von außen kaum greifen. So erschwert sie es, den Zylinderkern herauszuziehen. Man spricht dann von Kernziehschutz.\n\nOb eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab.",
+  "caption_facebook": "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab. Der Kern lässt sich dann von außen kaum greifen. So erschwert sie es, den Zylinderkern herauszuziehen. Man spricht dann von Kernziehschutz.\n\nOb eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab.",
+  "caption_linkedin": "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab. Der Schlüsselkanal bleibt also frei, der Rest des Zylinders ist verdeckt.\n\nDadurch lässt sich der Kern von außen kaum greifen. So wird es erschwert, den Zylinderkern herauszuziehen. Man spricht dann von Kernziehschutz.\n\nOb eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab.",
+  "caption_google": "Die Zylinderabdeckung ist eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders bis auf den Schlüsselkanal abdeckt. Sie erschwert das Herausziehen des Zylinderkerns, man spricht dann von Kernziehschutz. Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab.",
   "story_text": "Zylinderabdeckung: was der Kernziehschutz bewirkt",
   "hashtags_thema": [
     "Zylinderabdeckung",
     "Kernziehschutz",
     "Schließtechnik"
   ],
-  "alt_text": "KI-generierte Illustration: ein dunkles Eichenholz-Türblatt steht in einer kleinen Werkstatt, an der Türkante sitzt eine gebürstete Stahlabdeckung um den Zylinder.",
+  "alt_text": "KI-generierte Illustration: ein dunkles Eichenholz-Türblatt steht in einer kleinen Werkstatt, auf der Tür nahe der Schlossseite sitzt eine gebürstete Stahlabdeckung um den Zylinder.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -43,13 +43,12 @@
       "schloss"
     ],
     "kamera": "weit",
-    "camera_angle": "wide eye level view from the front, the whole door leaf stands upright and fills the lower two thirds of the frame",
-    "subject_main": "a solid dark oak door leaf standing upright in a small workshop, with a brushed steel cover plate fitted around the cylinder at the door edge",
+    "camera_angle": "wide eye level view from the front, the whole door leaf stands upright and fills the lower half of the frame",
+    "subject_main": "a solid dark oak door leaf standing upright in a small workshop, with a brushed steel cover plate fitted around the cylinder on the door panel near the lock side",
     "subject_details": [
       "The door leaf is made of solid oak planks with a simple frame and a plain surface",
-      "A round brushed steel cover plate sits around the cylinder on the door edge, flush with the wood",
+      "A round brushed steel cover plate sits around the cylinder on the door panel near the lock side, flush with the wood",
       "The cover plate has a narrow opening towards the key channel, and the cylinder front lies just behind it",
-      "Two countersunk screw heads hold the plate evenly around its rim",
       "Fine machining marks are visible on the steel surface of the cover plate",
       "The lever handle on the door points towards the hinge side",
       "The upper part of the door leaf stays plain and empty"

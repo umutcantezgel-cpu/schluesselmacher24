@@ -3,9 +3,9 @@
   "headline": "Was ist der Bartschlüssel?",
   "unterzeile": "Der metallene Teil mit den Einschnitten, der ins Schloss passt",
   "slides": [],
-  "caption_instagram": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder.\n\nAls Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten. Bei Autoschlüsseln fräsen wir den Bart nach Vorlage oder nach Fahrzeugdaten. Die Elektronik im Schlüssel ist davon unabhängig.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_facebook": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder. Als Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
-  "caption_linkedin": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder, und beide sollten nicht verwechselt werden.\n\nAls Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten. Bei Autoschlüsseln fräsen wir den Bart nach Vorlage oder nach Fahrzeugdaten. Die Elektronik im Schlüssel ist davon unabhängig.\n\nFür die Beauftragung gelten Nachweise. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_instagram": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder.\n\nAls Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten. Bei Autoschlüsseln fräsen wir den Bart nach Vorlage oder nach Fahrzeugdaten. Die Elektronik im Schlüssel ist davon unabhängig.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_facebook": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder. Als Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder.\n\nAls Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten. Bei Autoschlüsseln fräsen wir den Bart nach Vorlage oder nach Fahrzeugdaten. Die Elektronik im Schlüssel ist davon unabhängig.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_google": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder. Als Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten.",
   "story_text": "Bartschlüssel: der metallene Teil mit den Einschnitten",
   "hashtags_thema": [
@@ -43,11 +43,10 @@
   ],
   "motiv": {
     "objektklassen": [
-      "schluessel",
-      "werkzeug"
+      "schluessel"
     ],
     "kamera": "nah",
-    "camera_angle": "close eye level across the bench, the key fills the centre of the frame",
+    "camera_angle": "close eye level across the bench, the key sits in the lower half of the frame and the upper half stays calm",
     "subject_main": "a steel key with a flat bit and a plain oval bow lying on a dark grey felt cloth",
     "subject_details": [
       "The bit has a row of cuts along its upper edge and a smooth lower edge",
@@ -64,11 +63,10 @@
     "scene_details": [
       "Soft daylight falls from the left",
       "The background is out of focus and shows only a pale wall",
-      "A small set of files rests far out of focus at the top edge"
+      "The bench surface around the cloth is clean and plain"
     ],
     "props_allowed": [
-      "a dark felt cloth",
-      "files out of focus"
+      "a dark felt cloth"
     ],
     "props_forbidden": [
       "packaging",
@@ -79,7 +77,7 @@
     "haende": false,
     "aussen": false,
     "intent_en": "precise and calm, the shape of a key bit",
-    "story_en": "a steel key blank with its bit on a dark cloth at a clean bench",
+    "story_en": "a finished steel key with its bit on a dark cloth at a clean bench",
     "focus_point_en": "the row of cuts along the bit",
     "pruefen_de": "Genau ein Schlüssel mit flachem Bart, keine Schrift oder Prägung, keine Hände, keine Personen, obere Bildhälfte ruhig für Text."
   }

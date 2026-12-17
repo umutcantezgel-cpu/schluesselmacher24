@@ -3,9 +3,9 @@
   "headline": "Was ein Zutrittsmedium ist",
   "unterzeile": "Karte, Transponder, Schlüsselanhänger, App oder PIN: welches Medium passt",
   "slides": [],
-  "caption_instagram": "Eine elektronische Tür braucht ein Medium, mit dem sie sich öffnen lässt. Hier steht, was dahintersteckt.\n\nEin Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.\n\nGeht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_facebook": "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_linkedin": "Bei elektronischen Zutrittslösungen gehört die Wahl des Mediums zur Planung.\n\nEin Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.\n\nGeht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind.",
+  "caption_instagram": "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.\n\nGeht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind.",
+  "caption_facebook": "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.",
+  "caption_linkedin": "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger zur Wahl. Auch Smartphone und App sowie PIN-Code an einer Tastatur stehen zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.\n\nGeht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind.\n\nIm Lexikon finden Sie dazu weitere Begriffe.",
   "caption_google": "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Zur Wahl stehen Zutrittskarte, Transponder, Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur. Geht ein Medium verloren, wird es gesperrt.",
   "story_text": "Zutrittsmedium: Karte, Transponder, Schlüsselanhänger oder App",
   "hashtags_thema": [
@@ -13,8 +13,8 @@
     "Transponder",
     "Zutrittsmedium"
   ],
-  "alt_text": "KI-generierte Illustration: eine weiße Karte, ein schwarzer Transponder und ein grauer Schlüsselanhänger liegen auf einem hellen Holztisch vor einer unscharfen Holztür.",
-  "berechtigung_noetig": true,
+  "alt_text": "KI-generierte Illustration: ein weißer Transponder mit kleinem Metallring und eine weiße Zutrittskarte liegen nebeneinander auf einem hellen Holztisch, Aufsicht bei weichem Tageslicht.",
+  "berechtigung_noetig": false,
   "belege": [
     {
       "aussage": "Begriff Zutrittsmedium",
@@ -35,54 +35,50 @@
     {
       "aussage": "Verlust führt zur Sperre",
       "zitat": "Geht ein Medium verloren, wird es gesperrt."
-    },
-    {
-      "aussage": "Nachweis Schlüssel anfertigen bei Zutrittsmedien",
-      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
     }
   ],
   "motiv": {
     "objektklassen": [
       "elektronik",
-      "moebel"
+      "schluessel"
     ],
     "kamera": "halbnah",
-    "camera_angle": "half close view from slightly above, the objects sit in the left two thirds of the frame and the right third stays soft and empty",
-    "subject_main": "a plain white card, a small black transponder and a grey key fob lying in a loose row on a pale wooden table",
+    "camera_angle": "eye level close view across a pale wooden table, the key fob and the access card sit in the left half of the frame and the right half stays calm and empty",
+    "subject_main": "a plain white plastic transponder key fob and a plain white access card lying side by side on a pale wooden table, seen from slightly above",
     "subject_details": [
-      "The card is thin, plain white and shows no print or markings at all",
-      "The transponder is a small flat black housing with rounded edges",
-      "The key fob is a short plastic loop with a plain grey body",
-      "All three objects lie flat with their top sides up towards the lens",
-      "A blurred wooden door with a brass lever handle stands far behind them",
-      "Soft daylight shows the fine grain of the wood"
+      "The key fob is a rounded white plastic shape with a small loop",
+      "A small metal ring hangs from the loop of the fob",
+      "The access card is a thin flat white card with a smooth surface",
+      "Both items have a plain matt finish with no marks at all",
+      "The pale wood shows fine natural grain",
+      "Soft daylight from the left makes the plastic look matt"
     ],
     "counts": [
-      "exactly one white card",
-      "exactly one transponder",
-      "exactly one key fob"
+      "exactly one key fob",
+      "exactly one access card"
     ],
-    "scene_location": "a pale wooden table in the entrance area of a small office building, soft daylight from the side",
+    "scene_location": "a pale wooden table in a small office in early spring, soft daylight from the left, a calm pale wall in the background",
     "scene_details": [
-      "A blurred wooden door stands in the background",
-      "The table is clean and empty except for the objects",
-      "A soft shadow of a window frame falls across the pale wall",
-      "The room is calm and bright"
+      "The table is clean with faint traces of use",
+      "A folded dark grey cloth lies far out of focus at the right edge",
+      "The background wall is pale and calm"
     ],
     "props_allowed": [
-      "a soft shadow of a window frame"
+      "a folded dark grey cloth out of focus"
     ],
     "props_forbidden": [
       "packaging",
       "price tags",
       "paper documents",
-      "keys hanging on hooks"
+      "keys with logos",
+      "people",
+      "lettering"
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "calm, modern access; simple media for an electronic door",
-    "story_en": "a white card and a black transponder laid out beside a quiet door",
-    "focus_point_en": "the white card and the black transponder",
-    "pruefen_de": "Genau eine weiße Karte ohne Aufdruck, genau ein Transponder, genau ein Schlüsselanhänger, keine Beschriftung, rechtes Drittel frei für Text."
+    "intent_en": "clear and calm; the access medium that opens an electronic door",
+    "story_en": "a plain white key fob and access card on a pale wooden table, the media for an electronic door",
+    "focus_point_en": "the key fob in front",
+    "pruefen_de": "Genau ein Transponder und genau eine Zutrittskarte, weiß und ohne Aufdruck, keine Schrift, keine Personen, rechte Bildhälfte ruhig und frei für Text."
   }
 }

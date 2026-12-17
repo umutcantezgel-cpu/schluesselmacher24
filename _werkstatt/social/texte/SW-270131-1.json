@@ -9,7 +9,7 @@
     },
     {
       "titel": "Bei Möbeln und Spinden oft am Schloss",
-      "text": "Bei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses. Sie sehen ihn, sobald die Tür offen ist."
+      "text": "Bei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses oder rund um das Schlüsselloch. Sie sehen ihn, sobald die Tür offen ist."
     },
     {
       "titel": "Fotos bei gutem Licht",
@@ -20,8 +20,8 @@
       "text": "Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist."
     }
   ],
-  "caption_instagram": "Mythos oder Fakt: Der Code steht immer auf dem Schlüssel.\n\nFakt ist: Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Viele Schlüssel tragen den Code auf dem Kopf oder am Schaft.\n\nBei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses. Sie sehen ihn, sobald die Tür offen ist.\n\nBei Schließanlagen und geschützten Systemen steht die Nummer auf der Sicherungskarte oder im Schließplan. Die Sicherungskarte ist zugleich Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen. Bewahren Sie diese Unterlagen getrennt von den Schlüsseln auf.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Wischen Sie durch die Folien für die Schritte.",
-  "caption_facebook": "Mythos oder Fakt: Der Code steht immer auf dem Schlüssel? Nicht unbedingt. Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Bei Möbel-, Spind- und Briefkastenschlössern steht er häufig auf der Vorderseite des Schlosses.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_instagram": "Mythos oder Fakt: Der Code steht immer auf dem Schlüssel.\n\nFakt ist: Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Viele Schlüssel tragen den Code auf dem Kopf oder am Schaft.\n\nBei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses oder rund um das Schlüsselloch. Sie sehen ihn, sobald die Tür offen ist.\n\nBei Schließanlagen und geschützten Systemen steht die Nummer auf der Sicherungskarte oder im Schließplan. Die Sicherungskarte ist zugleich Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen. Bewahren Sie diese Unterlagen getrennt von den Schlüsseln auf.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Wischen Sie durch die Folien.",
+  "caption_facebook": "Mythos oder Fakt: Der Code steht immer auf dem Schlüssel? Nicht unbedingt. Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Bei Möbel-, Spind- und Briefkastenschlössern steht er häufig auf der Vorderseite des Schlosses.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
   "caption_linkedin": "Mythos oder Fakt: Der Schlüsselcode steht immer auf dem Schlüssel. Ein kurzer Überblick, wo Sie den Code finden.\n\nFakt ist: Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Viele Schlüssel tragen den Code auf dem Kopf oder am Schaft. Bei Möbel-, Spind- und Briefkastenschlössern steht er häufig auf der Vorderseite des Schlosses.\n\nBei Schließanlagen und geschützten Systemen steht die Nummer auf der Sicherungskarte oder im Schließplan. Die Sicherungskarte ist zugleich Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen. Bewahren Sie diese Unterlagen getrennt von den Schlüsseln auf.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist.",
   "caption_google": "Wo finden Sie den Schlüsselcode? Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Bei Möbel-, Spind- und Briefkastenschlössern steht er häufig auf der Vorderseite des Schlosses. Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage.",
   "story_text": "Mythos oder Fakt: Wo steht der Schlüsselcode?",
@@ -68,7 +68,7 @@
       "moebel"
     ],
     "kamera": "weit",
-    "camera_angle": "wide view at eye level from the middle of a plain pale corridor, the locker door sits in the lower centre of the frame, the upper part of the frame stays calm pale wall",
+    "camera_angle": "wide view at eye level from the middle of a plain pale corridor, the subject sits in the lower half of the frame, the upper half stays calm pale wall",
     "subject_main": "a single closed grey steel locker door with a small round lock on its front, set in a plain pale corridor in winter",
     "subject_details": [
       "The locker door is painted grey steel with a flat front and a slightly raised rim",

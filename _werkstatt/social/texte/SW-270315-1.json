@@ -1,19 +1,19 @@
 {
   "id": "SW-270315-1",
   "headline": "Wie weit darf ein Zylinder überstehen?",
-  "unterzeile": "Als Richtwert gilt höchstens 3 Millimeter über dem Beschlag",
+  "unterzeile": "Als Richtwert gilt: außen höchstens 3 Millimeter über dem Beschlag",
   "slides": [],
-  "caption_instagram": "Der Zylinderüberstand ist der Teil des Zylinders, der außen über den Beschlag hinaussteht. Als Richtwert gilt: Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen.\n\nEin weit überstehender Zylinder bietet beim Ziehen Angriffsfläche.\n\nOb der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab. Deshalb messen Sie Maß A und Maß B vor der Bestellung.",
-  "caption_facebook": "Der Zylinderüberstand ist der Teil des Zylinders, der außen über den Beschlag hinaussteht. Als Richtwert gilt: höchstens 3 Millimeter über den Beschlag.\n\nEin weit überstehender Zylinder bietet beim Ziehen Angriffsfläche. Ob der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab. Deshalb messen Sie Maß A und Maß B vor der Bestellung.",
-  "caption_linkedin": "Der Zylinderüberstand ist der Teil des Zylinders, der außen über den Beschlag hinaussteht. Gemeint ist ein Maß, das beim Ausmessen zählt.\n\nAls Richtwert gilt: Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche.\n\nFür die Planung gilt: Ob der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab. Deshalb messen Sie Maß A und Maß B vor der Bestellung.\n\nZum Ausmessen gibt es auf unserer Website einen eigenen Ratgeber: Zylinder richtig ausmessen.",
-  "caption_google": "Der Zylinderüberstand ist der Teil des Zylinders, der außen über den Beschlag hinaussteht. Als Richtwert gilt höchstens 3 Millimeter über dem Beschlag. Ob der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab.",
-  "story_text": "Zylinder: höchstens 3 Millimeter über dem Beschlag",
+  "caption_instagram": "Als Richtwert gilt: Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche.\n\nDer Zylinderüberstand ist der Teil des Zylinders, der außen über den Beschlag hinaussteht.\n\nOb der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab. Deshalb messen Sie Maß A und Maß B vor der Bestellung.",
+  "caption_facebook": "Wie weit darf ein Zylinder außen über den Beschlag hinausstehen? Als Richtwert gilt: höchstens 3 Millimeter. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche.\n\nOb der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab. Deshalb messen Sie Maß A und Maß B vor der Bestellung.",
+  "caption_linkedin": "Ein Begriff für alle, die Zylinder bestellen oder tauschen lassen, etwa in Hausverwaltungen und Betrieben: der Zylinderüberstand.\n\nDer Zylinderüberstand ist der Teil des Zylinders, der außen über den Beschlag hinaussteht. Als Richtwert gilt: Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche.\n\nOb der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab. Deshalb messen Sie Maß A und Maß B vor der Bestellung.",
+  "caption_google": "Der Zylinderüberstand ist der Teil des Zylinders, der außen über den Beschlag hinaussteht. Als Richtwert gilt: Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ob der Zylinder passt, hängt von Zylinderlänge, Beschlag und Türblatt ab.",
+  "story_text": "Richtwert: außen höchstens 3 Millimeter Überstand",
   "hashtags_thema": [
     "Zylinder",
     "Türbeschlag",
     "Ausmessen"
   ],
-  "alt_text": "KI-generierte Illustration: ein Zylinder im Europrofil steht leicht über einer runden Rosette an einer dunklen Stahltür, im Bild rechts.",
+  "alt_text": "KI-generierte Illustration: ein Profilzylinder steht nur knapp über einer runden Rosette an einer dunklen Stahltür, rechts im Bild.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -35,10 +35,6 @@
     {
       "aussage": "Maß A und Maß B",
       "zitat": "Deshalb messen Sie Maß A und Maß B vor der Bestellung."
-    },
-    {
-      "aussage": "Ratgeber zum Ausmessen",
-      "zitat": "Zylinder richtig ausmessen"
     }
   ],
   "motiv": {
@@ -47,14 +43,14 @@
       "zylinder"
     ],
     "kamera": "halbnah",
-    "camera_angle": "eye level, slightly from the side, the cylinder occupies the right third of the frame",
+    "camera_angle": "eye level, slightly from the side, the cylinder occupies the right half of the frame",
     "subject_main": "a dark painted steel door with a round brushed steel escutcheon and a euro profile cylinder that stands only slightly proud of it",
     "subject_details": [
       "The cylinder front sits almost flush with the edge of the escutcheon and only a very small step is visible",
-      "The escutcheon is screwed flat against the door with four simple screw heads",
+      "The round escutcheon sits flat against the door and shows no visible screws from outside",
       "Fine machining marks are visible on the cylinder front",
       "The door edge runs vertically on the right side of the frame",
-      "The keyway is closed and no key is inserted",
+      "The keyway is empty and no key is inserted",
       "The door surface shows a faint sheen but no scratches"
     ],
     "counts": [

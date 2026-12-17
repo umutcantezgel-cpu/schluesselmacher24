@@ -3,17 +3,17 @@
   "headline": "Die Stulpschraube hält den Zylinder",
   "unterzeile": "Eine kleine Schraube, die den Zylinder im Schloss hält",
   "slides": [],
-  "caption_instagram": "Eine kleine Schraube hält den Profilzylinder im Schloss. Die Stulpschraube sitzt in der schmalen Kante der Tür, im Stulp des Einsteckschlosses, und greift in das Gewinde im Steg des Zylinders.\n\nIhre Mitte ist der Bezugspunkt beim Messen. Von dort reicht Maß A nach außen und Maß B nach innen. Wer die Maße nimmt, beginnt deshalb an dieser Mitte.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
-  "caption_facebook": "Die Stulpschraube hält den Profilzylinder im Schloss. Sie sitzt in der schmalen Kante der Tür und greift in das Gewinde im Steg des Zylinders.\n\nIhre Mitte ist der Bezugspunkt beim Messen. Von dort reicht Maß A nach außen und Maß B nach innen.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
-  "caption_linkedin": "Ein Detail aus der Schließtechnik, das beim Messen den Ausgangspunkt bildet.\n\nDie Stulpschraube hält den Profilzylinder im Schloss. Sie sitzt in der schmalen Kante der Tür, im Stulp des Einsteckschlosses, und greift in das Gewinde im Steg des Zylinders.\n\nIhre Mitte ist der Bezugspunkt beim Messen. Von dort reicht Maß A nach außen und Maß B nach innen. Für Hausverwaltungen und Planer, die Zylinder austauschen lassen, ist diese Mitte der Bezugspunkt beim Messen.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
-  "caption_google": "Die Stulpschraube hält den Profilzylinder im Schloss. Sie sitzt in der schmalen Kante der Tür und greift in das Gewinde im Steg des Zylinders. Ihre Mitte ist der Bezugspunkt beim Messen. Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt und eigener Fertigung.",
+  "caption_instagram": "Eine kleine Schraube hält den Profilzylinder im Schloss. Die Stulpschraube sitzt in der schmalen Kante der Tür, im Stulp des Einsteckschlosses, und greift in das Gewinde im Steg des Zylinders.\n\nIhre Mitte ist der Bezugspunkt beim Messen. Von dort reicht Maß A nach außen und Maß B nach innen.\n\nZum Ausbau lassen Sie die Tür offen und drehen die Schraube heraus. Dann drehen Sie den Schlüssel ein kleines Stück, bis der Schließbart nicht mehr übersteht, und ziehen den Zylinder am Schlüssel heraus.",
+  "caption_facebook": "Die Stulpschraube hält den Profilzylinder im Schloss. Sie sitzt in der schmalen Kante der Tür und greift in das Gewinde im Steg des Zylinders.\n\nIhre Mitte ist der Bezugspunkt beim Messen. Von dort reicht Maß A nach außen und Maß B nach innen.",
+  "caption_linkedin": "Die Stulpschraube ist eine Befestigungsschraube, die den Profilzylinder im Schloss hält. Sie sitzt in der schmalen Kante der Tür, im Stulp des Einsteckschlosses, und greift in das Gewinde im Steg des Zylinders.\n\nIhre Mitte ist der Bezugspunkt beim Messen. Von dort reicht Maß A nach außen und Maß B nach innen.\n\nZum Ausbau lassen Sie die Tür offen und drehen die Schraube heraus. Dann drehen Sie den Schlüssel ein kleines Stück, bis der Schließbart nicht mehr übersteht, und ziehen den Zylinder am Schlüssel heraus.",
+  "caption_google": "Die Stulpschraube hält den Profilzylinder im Schloss. Sie sitzt in der schmalen Kante der Tür und greift in das Gewinde im Steg des Zylinders. Ihre Mitte ist der Bezugspunkt beim Messen.",
   "story_text": "Stulpschraube: die kleine Schraube, die den Zylinder hält",
   "hashtags_thema": [
     "Stulpschraube",
     "Profilzylinder",
     "Werkstatt"
   ],
-  "alt_text": "KI-generierte Illustration: eine kleine Stahlschraube und ein Profilzylinder liegen auf einer Werkbank neben einem Schraubendreher in einer kleinen Werkstatt.",
+  "alt_text": "KI-generierte Illustration: eine kleine Stahlschraube und ein Profilzylinder liegen auf einer hellgrauen Werkbank in einer kleinen Werkstatt.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -37,30 +37,28 @@
       "zitat": "Von dort reicht Maß A nach außen und Maß B nach innen."
     },
     {
-      "aussage": "Werkstatt und eigene Fertigung",
-      "zitat": "Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung."
+      "aussage": "Ausbau: Schraube heraus, Zylinder am Schlüssel ziehen",
+      "zitat": "Zum Ausbau lassen Sie die Tür offen und drehen die Schraube heraus."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "werkzeug",
       "zylinder"
     ],
     "kamera": "nah",
-    "camera_angle": "close view from the side at bench height, the screw lies in the middle third of the frame and the cylinder is blurred behind it, the lower third of the frame stays calm bench",
+    "camera_angle": "close view from the side at bench height, the screw lies in the upper half of the frame and the cylinder is blurred behind it, the lower half of the frame stays calm and empty",
     "subject_main": "a short steel fixing screw with a flat head lying beside a euro profile cylinder on a light grey steel workbench, the screw thread turned towards the cylinder",
     "subject_details": [
       "The screw has a slotted flat head and a plain shank with a clean metal thread",
       "The thread is fine and evenly cut, with bright metal along the crest of each turn",
       "The cylinder beside it has a rounded top and a narrower lower web with a threaded hole in the middle",
-      "A small screwdriver with a worn wooden handle lies across the bench at the far edge",
       "A few fine metal filings lie in a small heap on the bench near the screw",
-      "The steel bench top shows faint traces of use but no dirt"
+      "The steel bench top shows faint traces of use but no dirt",
+      "The cylinder front shows a profile shaped opening with a narrow profiled keyway"
     ],
     "counts": [
       "exactly one screw",
-      "exactly one cylinder",
-      "exactly one screwdriver"
+      "exactly one cylinder"
     ],
     "scene_location": "a clean light grey steel workbench in a small workshop in winter, daylight from a window at the far left",
     "scene_details": [
@@ -84,6 +82,6 @@
     "intent_en": "careful workshop detail; a small screw that holds a cylinder in place",
     "story_en": "a steel fixing screw and a profile cylinder laid out carefully on a clean bench",
     "focus_point_en": "the threaded shank of the screw next to the cylinder",
-    "pruefen_de": "Genau eine Schraube, genau ein Zylinder, genau ein Schraubendreher, keine Schrift, keine Marke, keine Personen, untere Bildzone ruhig für Text freihalten."
+    "pruefen_de": "Genau eine Schraube, genau ein Zylinder, keine Schrift, keine Marke, keine Personen, untere Bildhälfte ruhig für Text freihalten."
   }
 }

@@ -1,19 +1,19 @@
 {
   "id": "SW-270322-3",
   "headline": "Vollmacht bei Fahrzeugschlüsseln",
-  "unterzeile": "Ein Fachbegriff in einfachen Worten: wann Sie eine Vollmacht brauchen",
+  "unterzeile": "Fahrzeuge, die nicht auf Ihren Namen zugelassen sind: was Sie dann brauchen.",
   "slides": [],
-  "caption_instagram": "Ein Fahrzeug läuft nicht auf Ihren Namen? Dann lohnt ein Blick auf die Vollmacht.\n\nMit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind.\n\nDann brauchen wir eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_facebook": "Ein Begriff aus unserem Lexikon: die Vollmacht.\n\nMit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind. Dann brauchen wir eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_linkedin": "Ein Begriff aus dem Lexikon, für Fahrzeugschlüssel: die Vollmacht.\n\nMit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf den Namen des Nutzers zugelassen sind.\n\nFür uns heißt das konkret: Dann brauchen wir eine Vollmacht oder eine Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind.\n\nDann brauchen wir eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_facebook": "Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind. Dann brauchen wir eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nMit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln.\n\nBei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind. Dann brauchen wir eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht, sondern ergänzt sie.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_google": "Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind. Dann brauchen wir eine Vollmacht oder Bestätigung des Halters. Die Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu und ersetzt diese nicht.",
-  "story_text": "Vollmacht: wenn das Auto nicht auf Ihren Namen läuft",
+  "story_text": "Vollmacht: wenn das Auto nicht auf Ihren Namen zugelassen ist",
   "hashtags_thema": [
     "Autoschlüssel",
     "Vollmacht",
     "Fahrzeughalter"
   ],
-  "alt_text": "KI-generierte Illustration: zwei Hände auf einem dunklen Eichentisch, eine hält einen schlichten Autoschlüssel mit ovalem schwarzem Griff, im hellen Frühlingslicht.",
+  "alt_text": "KI-generierte Illustration: Hände auf einem dunklen Eichentisch, eine hält einen schlichten Autoschlüssel mit ovalem schwarzem Griff, im hellen Frühlingslicht.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -47,11 +47,11 @@
   ],
   "motiv": {
     "objektklassen": [
-      "autoschluessel",
+      "schluessel",
       "haende"
     ],
     "kamera": "haende",
-    "camera_angle": "close view from slightly above and in front, the two hands and the key fill the lower half of the frame, the upper third stays empty and calm",
+    "camera_angle": "close view from slightly above and in front, the subject sits in the lower half of the frame, the upper half stays calm",
     "subject_main": "two hands resting on a dark oak table, one hand holding a plain car key with an oval black plastic bow, the other hand resting flat beside it",
     "subject_details": [
       "The key has a plain oval bow in black plastic without any engraving or emblem",

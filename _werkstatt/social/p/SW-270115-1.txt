@@ -19,8 +19,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "The bar runs horizontally across the door leaf at waist height, its ends fixed with plain steel brackets",
       "The bar is brushed steel with visible grain and a slightly rounded profile",
-      "The grey metal door leaf is flat and clean, with a simple recess for the lock case",
-      "Two plain hinge bands are visible on the left edge",
+      "The grey metal door leaf is flat and clean",
       "A small floor mat lies in front of the threshold",
       "The edges of the bar show fine machining marks"
     ],
@@ -68,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close view at handle height, the push bar fills the lower half of the frame",
+    "angle": "close view at handle height, the push bar lies in the upper half of the frame, the lower half stays calm",
     "focus_point": "the brushed steel push bar",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -165,13 +165,15 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Remote key housing in matt black or dark grey plastic with a fine texture; the folding blade in polished steel.",
+    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
+    "Key bows plain metal or with a plain matt plastic cap.",
     "Readers and keypads in matt anthracite or white plastic with a fine texture and a subtle glass front."
   ],
   "hardware_rules": [
-    "A car key is a modern remote key: either a folding key with a flip-out blade with milled cuts, or a smart key without a blade.",
-    "Buttons on a remote key are completely smooth and blank, without symbols, arrows, letters or dots.",
-    "The key housing has no manufacturer logo, no emblem and no recognisable brand design.",
+    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
+    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
+    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
+    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Electronic access readers, keypads and transponders are generic, plain and modern; keypad buttons are completely blank.",
     "Screens are switched off or show only a plain, soft colour without any symbols or text.",
     "Cables, if visible, are tidy and plausible.",
@@ -180,6 +182,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm.",
     "A wall reader or keypad is about the size of a hand; a transponder fob about the size of a thumb."
   ],
   "realism": [

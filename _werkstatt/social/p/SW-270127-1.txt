@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "the edge of an unpainted pine door lying flat on a light wooden workbench, seen straight from above, with a small steel rule lying across the door edge",
+    "main": "a brass double profile cylinder lying on its side on a pale wooden workbench, with its long steel fixing screw lying parallel just below it",
     "details": [
-      "The door edge shows the end grain of the planks and a narrow strip of worn varnish",
-      "A round hole for a lock is drilled into the door edge near its middle",
-      "The steel rule lies across the door edge at a right angle, its scale turned away from the camera",
-      "The rule is folded on one hinge and shows smooth brushed steel with no marks visible",
-      "Fine saw marks run across the planks of the door edge",
-      "The bench top is clean and shows faint traces of use"
+      "The cylinder body is brushed brass with a small steel cam sitting in a slot between its two halves",
+      "One half of the cylinder is visibly longer than the other, so the cam sits off centre",
+      "A small threaded hole for the fixing screw sits in the lower web directly below the cam",
+      "The long fixing screw is plain steel with a flat slotted head and a fine thread",
+      "Both parts lie flat and parallel to the lower edge of the frame",
+      "A soft shadow falls to the lower right of both parts"
     ],
     "exact_counts": [
-      "exactly one door",
-      "exactly one steel rule"
+      "exactly one profile cylinder",
+      "exactly one fixing screw"
     ],
-    "emotional_intent": "careful preparation before ordering the right cylinder",
-    "what_the_image_says": "a wooden door edge measured carefully on a clean workbench"
+    "emotional_intent": "clear orientation before measuring; the two halves of a cylinder at a glance",
+    "what_the_image_says": "a profile cylinder and its fixing screw laid out calmly on a workbench before measuring"
   },
   "scene": {
-    "location": "a clean wooden workbench inside a small workshop in winter, with soft daylight from a window at the side",
+    "location": "a pale wooden workbench in a small workshop in winter, the surface clean and empty apart from the cylinder and the screw",
     "details": [
-      "A folded dark grey cloth lies at the far edge of the bench, out of focus",
-      "A row of hand tools rests far in the background, out of focus",
-      "The light is even and soft, and the wood grain looks warm"
+      "Soft daylight comes from a window on the left",
+      "The wood grain of the bench runs from left to right",
+      "The upper half of the frame is plain bench surface without any objects"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,11 +44,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "folded grey cloth",
-      "hand tools out of focus"
+      "a plain pale wooden bench surface"
     ],
     "props_forbidden": [
-      "readable scales and numbers",
+      "rulers or tape measures with scales",
+      "keys",
       "packaging",
       "price tags",
       "paper documents",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,8 +86,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight top down view over the edge of a pine door lying flat on a bench, the door edge runs across the middle of the frame",
-    "focus_point": "the steel rule across the door edge",
+    "angle": "straight overhead view onto a pale wooden workbench, the cylinder and the screw lie in the lower half of the frame and the upper half stays calm and empty",
+    "focus_point": "the cam and the screw hole between the two halves of the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -165,24 +165,18 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
-    "Escutcheons and handles in brushed stainless steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "Profile cylinders in brushed nickel or satin brass; the front face shows fine concentric machining marks."
   ],
   "hardware_rules": [
-    "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
-    "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
-    "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
+    "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
+    "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A profile cylinder is about 6 to 10 cm long and about 1.7 cm wide."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

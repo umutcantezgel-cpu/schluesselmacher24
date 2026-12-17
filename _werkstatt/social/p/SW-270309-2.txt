@@ -17,7 +17,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "a quiet hotel corridor with a row of four pale wooden doors on the left and a plain smooth wall on the right, daylight from a window at the far end",
     "details": [
-      "The doors are pale oak with simple rectangular frames and brushed steel lever handles",
+      "The doors are pale oak with simple rectangular frames and brushed steel lever handles, each lever pointing toward the hinge side of its door",
       "Each door has a small square reader panel on the wall beside its handle",
       "The carpet runs along the corridor in a plain dark grey pile",
       "The walls are smooth and painted in a soft off white",
@@ -71,8 +71,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -90,7 +90,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view down the length of a quiet corridor from the middle, the doors line the left side, the lower third of the frame stays calm and dark",
+    "angle": "wide view down the length of a quiet corridor from the middle, the subject sits in the upper half of the frame, the lower half stays calm and dark, the doors line the left side",
     "focus_point": "the brushed steel handle of the nearest door on the left",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

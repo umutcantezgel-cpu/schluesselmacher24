@@ -3,9 +3,9 @@
   "headline": "Was ist eine Bandseitensicherung?",
   "unterzeile": "Eine Zusatzsicherung, die genau die Seite mit den Türbändern sichert.",
   "slides": [],
-  "caption_instagram": "Was ist eine Bandseitensicherung? Hier in einfachen Worten, was der Begriff im Alltag bedeutet.\n\nDie Bandseitensicherung sichert die Bandseite der Tür zusätzlich. Gemeint ist die Seite mit den Türbändern.\n\nSie zählt zu den Zusatzsicherungen an der Tür. Sie ergänzt Schloss und Zusatzschloss auf der anderen Seite, also der Seite ohne Türbänder.\n\nWelche Ausführung passt, klären wir an Ihrer Tür.",
+  "caption_instagram": "Was ist eine Bandseitensicherung?\n\nDie Bandseitensicherung sichert die Bandseite der Tür zusätzlich. Gemeint ist die Seite mit den Türbändern.\n\nSie zählt zu den Zusatzsicherungen an der Tür. Sie ergänzt Schloss und Zusatzschloss auf der anderen Seite, also der Seite ohne Türbänder.\n\nWelche Ausführung passt, klären wir an Ihrer Tür. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
   "caption_facebook": "Was ist eine Bandseitensicherung? Die Bandseitensicherung sichert die Bandseite der Tür zusätzlich. Gemeint ist die Seite mit den Türbändern.\n\nSie zählt zu den Zusatzsicherungen an der Tür und ergänzt Schloss und Zusatzschloss auf der anderen Seite, also der Seite ohne Türbänder.\n\nWelche Ausführung passt, klären wir an Ihrer Tür.",
-  "caption_linkedin": "Die Bandseitensicherung ist ein Begriff für Planer, Hausverwaltungen und Betriebe, die Türen mit Zusatzsicherungen ausstatten. Hier die Einordnung.\n\nDie Bandseitensicherung sichert die Bandseite der Tür zusätzlich. Gemeint ist die Seite mit den Türbändern.\n\nSie zählt zu den Zusatzsicherungen an der Tür. Sie ergänzt Schloss und Zusatzschloss auf der anderen Seite, also der Seite ohne Türbänder.\n\nWelche Ausführung passt, klären wir an Ihrer Tür. Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.",
+  "caption_linkedin": "Die Bandseitensicherung sichert die Bandseite der Tür zusätzlich. Gemeint ist die Seite mit den Türbändern.\n\nSie zählt zu den Zusatzsicherungen an der Tür. Sie ergänzt Schloss und Zusatzschloss auf der anderen Seite, also der Seite ohne Türbänder.\n\nWelche Ausführung passt, klären wir an Ihrer Tür. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.\n\nSpeichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.\n\nUnser Laden ist in der Langgasse in Wetzlar und hat Mo–Sa 10–18 Uhr geöffnet.",
   "caption_google": "Was ist eine Bandseitensicherung? Die Bandseitensicherung sichert die Bandseite der Tür zusätzlich, also die Seite mit den Türbändern. Sie zählt zu den Zusatzsicherungen an der Tür. Welche Ausführung passt, klären wir an Ihrer Tür.",
   "story_text": "Lexikon: Was ist eine Bandseitensicherung?",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Zusatzsicherung",
     "Türbänder"
   ],
-  "alt_text": "KI-generierte Illustration: ein flacher Stahlwinkel mit rundem Sicherungsstift und zwei kleinen Schrauben liegt von oben gesehen auf einer dunklen Schieferplatte im Frühlingslicht.",
+  "alt_text": "KI-generierte Illustration: ein flacher Stahlwinkel mit rundem Sicherungsstift und kleinen Schrauben liegt von oben gesehen auf einer dunklen Schieferplatte im Frühlingslicht.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -37,17 +37,28 @@
       "zitat": "Welche Ausführung passt, klären wir an Ihrer Tür."
     },
     {
-      "aussage": "Werkstatt, Beratung, eigene Fertigung",
-      "zitat": "Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung."
+      "aussage": "Preis und Lieferzeit auf Anfrage",
+      "zitat": "Preis und Lieferzeit nennen wir Ihnen auf Anfrage."
+    },
+    {
+      "aussage": "Laden in Wetzlar",
+      "zitat": "Laden in der Langgasse in Wetzlar"
+    },
+    {
+      "aussage": "Öffnungszeiten Laden",
+      "zitat": "Mo–Sa 10–18 Uhr"
+    },
+    {
+      "aussage": "Nummer vorab speichern",
+      "zitat": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "schloss",
-      "werkzeug"
+      "schloss"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight top down view onto a dark slate table, the steel bracket fills the upper centre of the frame, the lower third stays calm and plain",
+    "camera_angle": "straight top down view onto a dark slate table, the subject sits in the upper half of the frame, the lower half stays calm and plain",
     "subject_main": "a flat brushed steel security bracket with a round locking pin and two mounting holes, lying on a dark slate table seen from directly above",
     "subject_details": [
       "The bracket is a rectangular steel plate with rounded corners and a thin bevelled edge",
@@ -66,7 +77,7 @@
       "The slate table has fine grey veins and no dirt",
       "A small pale wooden tray is out of focus at the far lower edge",
       "Soft spring daylight comes from above",
-      "The lower third of the frame stays plain and calm"
+      "The lower half of the frame stays plain and calm"
     ],
     "props_allowed": [
       "pale wooden tray out of focus"

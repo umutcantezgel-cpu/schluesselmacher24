@@ -3,9 +3,9 @@
   "headline": "Mehrfachverriegelung an der Türkante",
   "unterzeile": "Eine Stange in der Türkante verteilt die Kraft über die ganze Türhöhe.",
   "slides": [],
-  "caption_instagram": "Mehrfachverriegelung klingt technisch, beschreibt aber etwas Einfaches. Die Tür wird an mehreren Punkten entlang der Türkante geschlossen.\n\nEine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker.\n\nSo verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. An Brandschutztüren, Rauchschutztüren und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
+  "caption_instagram": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker.\n\nSo verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. An Brandschutztüren, Rauchschutztüren und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
   "caption_facebook": "Bei einer Mehrfachverriegelung greifen neben dem Hauptschloss weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante.\n\nSo verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Bei Brandschutz-, Rauchschutz- und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
-  "caption_linkedin": "Das Prinzip ist einfach: Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante.\n\nNeben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker. So verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer.\n\nWichtig bei der Planung: Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. An Brandschutztüren, Rauchschutztüren und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
+  "caption_linkedin": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante.\n\nNeben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker. So verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. An Brandschutztüren, Rauchschutztüren und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
   "caption_google": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Eine Stange in der Türkante bewegt die Riegel, so verteilt sich die Kraft über die ganze Türhöhe. Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab.",
   "story_text": "Eine Stange verteilt die Kraft über die Türhöhe",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Türkante",
     "Sicherheitstechnik"
   ],
-  "alt_text": "KI-generierte Illustration: eine blanke Stahlstange liegt in einer sauber gefrästen Nut an der Kante einer Eichentür, am Ende ein runder Bolzenkopf.",
+  "alt_text": "KI-generierte Illustration: eine blanke Stahlstange mit rundem Bolzenkopf liegt auf einer grauen Filzmatte, aus nächster Nähe.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -43,19 +43,18 @@
   ],
   "motiv": {
     "objektklassen": [
-      "tuer",
       "schloss"
     ],
     "kamera": "makro",
-    "camera_angle": "extreme close up from the side, the steel rod runs horizontally across the frame along the edge of an oak door",
-    "subject_main": "a bare polished steel rod lying in a routed groove along the edge of an oak door, with a round headed metal bolt at one end",
+    "camera_angle": "extreme close up from the side at mat height, the steel rod runs horizontally in the right half of the frame, the left half stays calm",
+    "subject_main": "a bare polished steel locking rod with a round headed metal bolt at one end, lying on a grey felt mat",
     "subject_details": [
       "The steel rod is straight and round, with a finely brushed finish",
-      "The groove in the wood is clean and exactly as wide as the rod",
-      "The round headed bolt sits at the end of the rod and protrudes slightly from the door edge",
-      "A small brass guide block holds the rod inside the groove",
-      "The oak grain runs along the groove in long soft lines",
-      "The edge of the door is square and smooth"
+      "The round headed bolt sits at one end of the rod and catches the light",
+      "The felt mat under the rod is soft and plain grey",
+      "The rod's surface shows only faint fine brushing marks",
+      "Soft daylight from the side falls across the rod",
+      "The end of the rod opposite the bolt fades softly out of focus"
     ],
     "counts": [
       "exactly one steel rod",
@@ -63,9 +62,9 @@
     ],
     "scene_location": "a grey felt mat on a plain bench in a quiet workshop in winter",
     "scene_details": [
-      "The left third of the frame is an empty grey felt mat without objects",
+      "The left half of the frame is an empty grey felt mat without objects",
       "A folded cloth lies far out of focus at the top edge",
-      "Soft daylight from the side falls across the wood"
+      "Soft daylight from the side falls across the mat"
     ],
     "props_allowed": [
       "a grey felt mat"
@@ -80,9 +79,9 @@
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "clear technical detail; a multipoint lock rod set into the edge of a solid door",
-    "story_en": "a steel locking rod in the edge of an oak door, seen up close in a quiet workshop",
-    "focus_point_en": "the steel rod in its groove",
-    "pruefen_de": "Genau eine Stange, genau ein runder Bolzenkopf, keine Schrift oder Prägung, keine Schlüssel, linke Bildfläche ruhig für Text."
+    "intent_en": "clear technical detail; a multipoint lock rod seen close up",
+    "story_en": "a steel locking rod with a round bolt, seen close up on a grey felt mat",
+    "focus_point_en": "the steel rod and its round bolt",
+    "pruefen_de": "Genau eine Stange, genau ein runder Bolzenkopf, keine Schrift oder Prägung, keine Schlüssel, linke Bildhälfte ruhig für Text."
   }
 }

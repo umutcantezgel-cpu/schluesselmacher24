@@ -15,29 +15,27 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "the entrance of an older half timbered house in a narrow village lane in winter, with a solid wooden front door and a modern cylinder lock",
+    "main": "a narrow cobbled lane between closely built half timbered houses in an old town centre, seen from street level in winter",
     "details": [
-      "The front door is made of dark stained oak planks with a simple frame, set into a whitewashed wall between dark timber beams",
-      "A brushed steel lever handle and a matching escutcheon with a cylinder sit on the right side of the door at a natural height",
-      "The handle points towards the hinge side of the door",
-      "Two worn sandstone steps lead up to the threshold",
-      "A small iron boot scraper stands to the left of the steps",
-      "A thin line of frost covers the edges of the steps"
+      "The houses on the left stand almost wall to wall, with dark timber beams set into whitewashed walls",
+      "Their ground floor windows are small and dark, with plain wooden frames",
+      "The cobblestones of the lane are slightly damp and reflect the grey light",
+      "A narrow side passage opens between two houses on the left and leads out of sight",
+      "Bare branches of a small tree reach into the upper left corner",
+      "A thin line of frost covers the edges of the stones"
     ],
     "exact_counts": [
-      "exactly one front door",
-      "exactly one lever handle",
-      "exactly two stone steps"
+      "exactly one narrow lane"
     ],
-    "emotional_intent": "familiar, quiet neighbourhood feeling; a secure home in a historic lane",
-    "what_the_image_says": "a well kept historic doorway in a small town of the region, secured with modern hardware"
+    "emotional_intent": "familiar, quiet neighbourhood feeling in a historic lane",
+    "what_the_image_says": "a narrow historic lane with closely built houses, seen calmly from street level"
   },
   "scene": {
-    "location": "a narrow lane in the old core of a small town in central Hesse, closely built houses on both sides",
+    "location": "the old core of a small town, a narrow lane lined by closely built houses on the left side",
     "details": [
-      "A neighbouring house corner with timber framing is visible at the left edge, out of focus",
-      "Cobblestones in the lane are slightly damp",
-      "Bare branches of a small tree reach into the upper right corner"
+      "The lane is empty, with no cars and no bicycles",
+      "The right side of the lane is a plain whitewashed wall, out of focus",
+      "The sky is pale grey and flat"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -45,14 +43,14 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a boot scraper",
       "bare tree branches"
     ],
     "props_forbidden": [
       "house numbers",
+      "street name signs",
       "mailboxes with names",
-      "street furniture with signage",
       "parked cars",
+      "people",
       "anything with text, numbers or logos",
       "decorative clutter"
     ],
@@ -74,8 +72,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -93,8 +91,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level from the lane, slightly to the left of the doorway, the door fills about a third of the frame height",
-    "focus_point": "the lever handle and the cylinder on the door",
+    "angle": "eye level from the middle of a narrow lane, looking along the street; the closely built houses fill the left half of the frame, the right half stays calm and open",
+    "focus_point": "the closely built houses along the left side of the lane",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -172,14 +170,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
-    "Escutcheons and handles in brushed stainless steel.",
     "Facades in fine plaster, natural stone or clinker brick; window frames in white or anthracite."
   ],
   "hardware_rules": [
-    "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
-    "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
-    "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
     "House numbers, door signs, name plates and bells are blank or not visible.",
     "Windows reflect the sky softly; no people are visible inside.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
@@ -187,7 +180,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
+    "All objects keep their real-world size relations."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

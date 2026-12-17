@@ -15,7 +15,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a narrow cobbled village lane in winter lined by closely built half timbered houses with whitewashed infill, seen from street level",
+    "main": "a narrow cobbled village lane in winter with a row of closely built half timbered houses on the left, seen from street level",
     "details": [
       "The timber frames of the houses are dark and show a regular pattern of diagonal braces",
       "The whitewash on the infill panels is weathered and shows a few plain patches",
@@ -25,14 +25,14 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The entrances sit deep in the background and are not the focus of the picture"
     ],
     "exact_counts": [
-      "exactly two rows of half timbered houses",
+      "exactly one row of half timbered houses on the left",
       "exactly one small bare tree"
     ],
     "emotional_intent": "quiet and familiar, a historic lane with a calm local character",
-    "what_the_image_says": "a narrow historic lane in a small town of the region in late winter"
+    "what_the_image_says": "a narrow historic lane in a village of the region in late winter"
   },
   "scene": {
-    "location": "the old centre of a small town in central Hesse in late winter, a narrow lane between closely built houses",
+    "location": "the old centre of a village in central Hesse in late winter, a narrow lane between closely built houses",
     "details": [
       "Thin grey clouds cover the sky above the roofs",
       "A low garden wall runs along the right side of the lane at a distance",
@@ -72,8 +72,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -91,7 +91,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "eye level from the middle of a narrow lane, the lane runs away from the camera and the houses fill both sides of the frame",
+    "angle": "eye level from the middle of a narrow lane, the subject sits in the left half of the frame and the right half stays calm and open with grey sky and a low garden wall",
     "focus_point": "the cobbled lane leading into the distance between the houses",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

@@ -18,7 +18,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a brass coloured cylinder lying horizontally on a light grey steel bench, a key inserted into its keyway at the left end and a round turn knob at the right end",
     "details": [
       "The cylinder body is a plain round barrel with a smooth matt finish and fine turning marks",
-      "The key sits in the keyway at the left end, with its bow resting outside the cylinder",
+      "The key sits in the narrow profiled keyway at the left end, with its bow resting outside the cylinder",
       "The round turn knob at the right end is smooth black plastic with a flat top",
       "The knob is fixed to a short square spindle that enters the cylinder body",
       "A little heap of brass filings lies on the bench just in front of the cylinder",
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level from the side, the cylinder lies horizontally across the lower middle of the frame, its knob end at the right",
+    "angle": "eye level from the side, the cylinder lies horizontally across the upper half of the frame, its knob end at the right, the lower half stays calm",
     "focus_point": "the key in the keyway and the round knob at the other end",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -172,7 +172,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Escutcheons and handles in brushed stainless steel."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",

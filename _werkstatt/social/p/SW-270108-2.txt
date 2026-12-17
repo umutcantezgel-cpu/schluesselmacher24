@@ -18,7 +18,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "two satin steel euro profile cylinders of different lengths lying side by side on a light grey bench, the longer one at the front",
     "details": [
       "Both cylinders have the classic euro profile outline with a rounded top and a narrower lower web",
-      "Both cylinders have a plain front plate with a round keyway and no markings",
+      "Both cylinders have a plain front plate with a profile shaped opening, a narrow profiled keyway and no markings",
       "The difference in length is clearly visible along the bodies, the shorter one ends well before the longer one",
       "Both cylinders rest on their flat sides with their fixing holes facing up",
       "The metal bodies show fine machining marks along their length",
@@ -68,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +87,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "low side view at the height of the bench top, both cylinders lie parallel in the right two thirds of the frame, the left third is empty bench",
+    "angle": "low side view at the height of the bench top, both cylinders lie parallel in the right half of the frame, the left half is empty bench",
     "focus_point": "the difference in length between the two cylinder bodies",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -170,7 +170,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",

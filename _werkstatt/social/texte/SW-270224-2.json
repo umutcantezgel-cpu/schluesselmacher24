@@ -4,8 +4,8 @@
   "unterzeile": "Zusatzschlösser, Schutzbeschläge und die Sicherung der Bandseite.",
   "slides": [],
   "caption_instagram": "Mechanik hält auf, Elektronik meldet. Erst beides zusammen ergibt den Schutz.\n\nWir sichern Türen und Fenster mechanisch ab. Dazu gehören Zusatzschlösser für Türen und Fenster sowie Schutzbeschläge und Sicherheitszylinder.\n\nGesichert wird auch die Bandseite, also die Seite mit den Türbändern. Gitter und Rollladensicherungen gehören im Rahmen unserer Leistungen dazu.",
-  "caption_facebook": "Wir sichern Türen und Fenster mechanisch ab. Mechanik hält auf, Elektronik meldet, und erst beides zusammen ergibt den Schutz.\n\nDazu gehören Zusatzschlösser für Türen und Fenster, Schutzbeschläge und Sicherheitszylinder. Auch die Bandseite, also die Seite mit den Türbändern, lässt sich sichern.",
-  "caption_linkedin": "Wir sichern Türen und Fenster mechanisch ab. Mechanik hält auf, Elektronik meldet, und erst beides zusammen ergibt den Schutz.\n\nZum Leistungsumfang gehören Zusatzschlösser für Türen und Fenster, Schutzbeschläge und Sicherheitszylinder. Gesichert wird auch die Bandseite, also die Seite mit den Türbändern. Gitter und Rollladensicherungen gehören im Rahmen unserer Leistungen dazu.\n\nFür Hausverwaltungen und Betriebe heißt das: Mechanik und Meldetechnik zusammen ergeben den Schutz, keines von beiden allein.",
+  "caption_facebook": "Wir sichern Türen und Fenster mechanisch ab. Mechanik hält auf, Elektronik meldet, und erst beides zusammen ergibt den Schutz.\n\nZum mechanischen Schutz gehören Zusatzschlösser für Türen und Fenster, Schutzbeschläge und Sicherheitszylinder. Gesichert wird auch die Bandseite, also die Seite mit den Türbändern. Gitter und Rollladensicherungen gehören im Rahmen unserer Leistungen dazu.",
+  "caption_linkedin": "Wir sichern Türen und Fenster mechanisch ab. Mechanik hält auf, Elektronik meldet, und erst beides zusammen ergibt den Schutz.\n\nZum mechanischen Schutz gehören Zusatzschlösser für Türen und Fenster, Schutzbeschläge und Sicherheitszylinder. Gesichert wird auch die Bandseite, also die Seite mit den Türbändern.\n\nGitter und Rollladensicherungen gehören im Rahmen unserer Leistungen dazu. Damit gehören Zusatzschlösser, Schutzbeschläge, Sicherheitszylinder, die Bandseite, Gitter und Rollladensicherungen zu unseren mechanischen Sicherungen.\n\nStarten Sie den Sicherheitscheck im Onlineshop SCHLÜSSELMACHER24.",
   "caption_google": "Wir sichern Türen und Fenster mechanisch ab. Zusatzschlösser, Schutzbeschläge, Sicherheitszylinder und die Sicherung der Bandseite gehören dazu. Gitter und Rollladensicherungen im Rahmen unserer Leistungen.",
   "story_text": "Mechanik hält auf, Elektronik meldet, erst beides schützt",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Zusatzschloss",
     "Bandseite"
   ],
-  "alt_text": "KI-generierte Illustration: ein schwarzes Stahlbankband mit Gelenk und Stift an der Bandseite einer dunkelgrün gestrichenen Holztür, im Winter.",
+  "alt_text": "KI-generierte Illustration: ein schwarzes Stahlbankband mit Gelenk und Stift an der Bandseite einer halb geöffneten, dunkelgrün gestrichenen Holztür, im Winter.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -50,23 +50,24 @@
       "tuer"
     ],
     "kamera": "makro",
-    "camera_angle": "extreme close up from the side at the height of the hinge, the knuckle fills the upper middle of the frame, the lower third is plain painted wood",
-    "subject_main": "a black steel door hinge fixed to the hinge side of a dark green painted wooden door, its knuckle and pin seen up close",
+    "camera_angle": "close view into the gap of a half opened door at the height of the hinge, the subject sits in the upper half of the frame, the lower half stays calm",
+    "subject_main": "a black steel door hinge on the hinge side of a dark green painted wooden door standing half open, its knuckle and pin visible in the gap",
     "subject_details": [
-      "The hinge leaf lies flat against the door edge and is fixed with round countersunk screw heads",
+      "The hinge leaf lies flat against the door edge and its fixings are hidden from view",
       "The knuckle is a rounded steel cylinder with a visible seam between the two halves",
       "The hinge pin sits in the knuckle and is slightly raised at the top",
-      "The painted wood is smooth and slightly worn around the screw heads",
+      "The painted wood is smooth and slightly worn around the hinge leaf",
       "The black paint on the hinge is matt and free of dust",
-      "Soft daylight falls from the side across the knuckle and casts a faint shadow"
+      "Soft daylight falls from the side across the knuckle and casts a faint shadow",
+      "The hinge shows no visible screws from outside"
     ],
     "counts": [
       "exactly one door hinge",
       "exactly one hinge pin"
     ],
-    "scene_location": "the hinge side of a painted wooden side door of a farmhouse in central Hesse in winter",
+    "scene_location": "the hinge side of a painted wooden side door standing half open at a farmhouse in central Hesse in winter",
     "scene_details": [
-      "The lower third of the frame is plain painted wood without fixtures, calm and empty",
+      "The lower half of the frame is plain painted wood without fixtures, calm and empty",
       "A thin layer of frost lies on the outer edge of the door",
       "Bare twigs of a shrub are blurred at the top edge of the frame"
     ],

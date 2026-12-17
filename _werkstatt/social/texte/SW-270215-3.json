@@ -3,18 +3,18 @@
   "headline": "Mehraufwand nur mit Ihrem Einverständnis",
   "unterzeile": "Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis",
   "slides": [],
-  "caption_instagram": "Bei Türöffnung, Autoöffnung und Tresoröffnung nennen wir Ihnen den Festpreis samt Anfahrt vorab am Telefon.\n\nKommt vor Ort mehr Arbeit dazu, sprechen wir sie vorher ab. Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nAuch beim Bestellen im Shop behalten Sie den Überblick. Im Warenkorb sehen Sie Ihre Positionen auf einen Blick. Ohne Auswahl fordert der Warenkorb Sie auf, zuerst eine Versandart zu wählen.\n\nHaben Sie eine Frage zu einem Auftrag oder einer Bestellung? Fragen Sie uns einfach.",
-  "caption_facebook": "Bei Türöffnung, Autoöffnung und Tresoröffnung nennen wir Ihnen den Festpreis samt Anfahrt vorab am Telefon.\n\nMehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nIm Shop zeigt Ihnen der Warenkorb Ihre Positionen im Überblick. Ohne Auswahl fordert er Sie auf, zuerst eine Versandart zu wählen.",
-  "caption_linkedin": "Bei Türöffnung, Autoöffnung und Tresoröffnung nennen wir Ihnen den Festpreis samt Anfahrt vorab am Telefon. Kommt vor Ort mehr Arbeit dazu, wird sie vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nFür Hausverwaltungen und Betriebe, die Bestellungen planen, ein Hinweis aus dem Shop: Der Warenkorb zeigt Ihre Positionen im Überblick. Ohne gewählte Versandart fordert er Sie auf, zuerst eine Versandart zu wählen. Passen Artikel zu keiner gemeinsamen Versandart, zeigt er den Hinweis „Keine passende Versandart“. Die betroffenen Artikel bestellen Sie dann getrennt.",
-  "caption_google": "Bei Türöffnung, Autoöffnung und Tresoröffnung nennen wir Ihnen den Festpreis samt Anfahrt vorab am Telefon. Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis. Im Shop zeigt der Warenkorb Ihre Positionen im Überblick und fordert Sie auf, zuerst eine Versandart zu wählen.",
+  "caption_instagram": "Bei Türöffnung und Autoöffnung nennen wir Ihnen den Festpreis samt Anfahrt vorab am Telefon.\n\nMehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nIm Onlineshop SCHLÜSSELMACHER24 sehen Sie im Warenkorb Ihre Positionen im Überblick. Ohne gewählte Versandart fordert der Warenkorb Sie auf, zuerst eine Versandart zu wählen.\n\nSpeichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.",
+  "caption_facebook": "Bei Türöffnung und Autoöffnung nennen wir Ihnen den Festpreis samt Anfahrt vorab am Telefon. Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nIm Onlineshop SCHLÜSSELMACHER24 zeigt Ihnen der Warenkorb Ihre Positionen im Überblick. Ohne Auswahl fordert er Sie auf, zuerst eine Versandart zu wählen.",
+  "caption_linkedin": "Bei Türöffnung und Autoöffnung nennen wir Ihnen den Festpreis samt Anfahrt vorab am Telefon. Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nFür Hausverwaltungen und Betriebe, die Bestellungen planen, ein Hinweis aus dem Onlineshop SCHLÜSSELMACHER24: Der Warenkorb zeigt Ihre Positionen im Überblick. Ohne gewählte Versandart lässt sich kein Gesamtbetrag nennen, und der Warenkorb fordert Sie auf, zuerst eine Versandart zu wählen. Passen Artikel zu keiner gemeinsamen Versandart, zeigt er den Hinweis „Keine passende Versandart“. Die betroffenen Artikel bestellen Sie dann getrennt.",
+  "caption_google": "Bei Türöffnung und Autoöffnung nennen wir Ihnen den Festpreis samt Anfahrt vorab am Telefon. Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis. Im Onlineshop SCHLÜSSELMACHER24 zeigt der Warenkorb Ihre Positionen im Überblick und fordert Sie auf, zuerst eine Versandart zu wählen.",
   "story_text": "Mehraufwand nur mit Ihrem Einverständnis",
   "hashtags_thema": [
     "Warenkorb",
     "Versandart",
     "Vertrauen"
   ],
-  "alt_text": "KI-generierte Illustration: zwei Hände über einem hellen Holztisch, eine Hand hält einen Messingschlüssel mit schlichtem ovalem Bart, die andere liegt ruhig daneben.",
-  "berechtigung_noetig": false,
+  "alt_text": "KI-generierte Illustration: Hände über einem hellen Holztisch, eine Hand hält einen Messingschlüssel mit schlichtem ovalem Griff, die andere liegt ruhig daneben.",
+  "berechtigung_noetig": true,
   "belege": [
     {
       "aussage": "Mehraufwand nur mit Einverständnis",
@@ -43,7 +43,7 @@
       "schluessel"
     ],
     "kamera": "haende",
-    "camera_angle": "overhead view tilted slightly towards the front, looking down onto the table, the two hands fill the lower two thirds of the frame",
+    "camera_angle": "overhead view tilted slightly towards the front, looking down onto the table, the two hands fill the lower half of the frame",
     "subject_main": "two bare hands resting on a pale wooden table, one hand holds a single brass key with a plain oval bow, the other hand rests flat beside it",
     "subject_details": [
       "The fingers of the holding hand are relaxed and the key lies across the palm with its cuts pointing towards the fingertips",

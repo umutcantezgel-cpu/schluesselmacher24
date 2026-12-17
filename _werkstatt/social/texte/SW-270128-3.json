@@ -17,12 +17,12 @@
     },
     {
       "titel": "Ohne Nummer: nach Vorlage",
-      "text": "Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen."
+      "text": "Schlüssel nach Vorlage, dafür drei Fotos. Wir prüfen zuerst, ob eine Anfertigung möglich ist; das ist keine Zusage. Mit Sicherungskarte oder geschütztem Profil fertigen wir nur eingeschränkt nach."
     }
   ],
   "caption_instagram": "Für eine Nachbestellung bereiten Sie drei Dinge vor: den Code, die Stückzahl und den Nachweis.\n\nKlären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe. Beide Formen gehören also zu verschiedenen Codelinien.\n\nBei Briefkastenschlössern steht der Code häufig vorn am Schloss. Ist er dort nicht lesbar, lohnt der Blick auf den Schlüsselkopf.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Ob eine Anfertigung möglich ist, prüfen wir zuerst; das ist noch keine Zusage. Wischen Sie durch die Folien für die Schritte.",
   "caption_facebook": "Briefkastenschlüssel nachbestellen: Bereiten Sie drei Dinge vor, den Code, die Stückzahl und den Nachweis.\n\nKlären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Beide Formen gehören zu verschiedenen Codelinien.\n\nBei Briefkastenschlössern steht der Code häufig vorn am Schloss. Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
-  "caption_linkedin": "Nachschlüssel für Briefkästen in Wohnanlagen: Was Hausverwaltungen vorab klären sollten.\n\nKlären Sie zuerst, ob ein Einzelbriefkasten oder eine Briefkastenanlage vorliegt. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe. Beide Formen gehören also zu verschiedenen Codelinien.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Die Bestätigung gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Klären Sie bei der Planung, wo die Sicherungskarte liegt und wer Nachschlüssel bestellen darf.\n\nGehört der Schlüssel zu einer Schließanlage, sagen Sie Ihrem Vermieter oder der Hausverwaltung Bescheid. Im Schließplan sehen Sie, welche Türen ein Schlüssel öffnet.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen.",
+  "caption_linkedin": "Nachschlüssel für Briefkästen in Wohnanlagen: Was Sie vorab klären.\n\nKlären Sie zuerst, ob ein Einzelbriefkasten oder eine Briefkastenanlage vorliegt. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe. Beide Formen gehören also zu verschiedenen Codelinien.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Die Bestätigung gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Klären Sie bei der Planung, wo die Sicherungskarte liegt und wer Nachschlüssel bestellen darf.\n\nGehört der Schlüssel zu einer Schließanlage, sagen Sie Ihrem Vermieter oder der Hausverwaltung Bescheid. Im Schließplan sehen Sie, welche Türen ein Schlüssel öffnet.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Wir prüfen zuerst, ob eine Anfertigung möglich ist; das ist noch keine Zusage. Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur eingeschränkt nach.",
   "caption_google": "Briefkastenschlüssel nachbestellen: Der Code steht häufig vorn am Schloss. Ein Einzelbriefkasten hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage steht vor den 4 Ziffern ein Buchstabe. Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis. Fehlt die Nummer, hilft Schlüssel nach Vorlage.",
   "story_text": "Briefkastenschlüssel: Code und Nachweis klären",
   "hashtags_thema": [
@@ -60,6 +60,14 @@
     {
       "aussage": "Nachweis Schlüssel anfertigen",
       "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    },
+    {
+      "aussage": "Drei Fotos für Schlüssel nach Vorlage",
+      "zitat": "Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen."
+    },
+    {
+      "aussage": "Einschränkung bei Sicherungskarte oder geschütztem Profil",
+      "zitat": "Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur eingeschränkt nach."
     }
   ],
   "motiv": {
@@ -68,13 +76,13 @@
       "gebaeude"
     ],
     "kamera": "weit",
-    "camera_angle": "wide view from the pavement at eye level, the letter box sits in the centre left of the frame, the upper part of the frame is calm pale wall",
+    "camera_angle": "wide view from the pavement at eye level, the letter box sits in the lower half of the frame, the upper half is calm pale wall",
     "subject_main": "a single grey steel letter box with a small round lock on its front flap, mounted on a pale rendered wall in winter light",
     "subject_details": [
       "The letter box is a plain grey steel box with a flat front flap and a rounded top edge",
       "A small round cylinder lock sits in the middle of the front flap, its keyhole turned up",
       "The front flap is closed and shows a thin seam all around its edge",
-      "Two small screws fix the box to the wall at its upper corners",
+      "The box is mounted flush to the wall without any visible fixings",
       "The wall is pale rendered plaster with a few faint weather marks",
       "Below the box a worn stone step leads to a doorway that is out of focus at the edge"
     ],

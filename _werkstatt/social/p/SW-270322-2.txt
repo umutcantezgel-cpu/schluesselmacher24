@@ -15,21 +15,21 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a dark bronze fixed door knob and a round rose with a small cylinder below it, mounted on the outside of a dark oak front door",
+    "main": "a dark bronze fixed door knob on a round rose, with a separate round key rose below it that holds a profile cylinder, mounted on the outside of a dark oak front door",
     "details": [
-      "The knob is a round solid bronze ball with a smooth polished surface, fixed to a round rose",
-      "The round rose behind the knob is flat with a thin rim",
-      "A small cylinder with a keyhole sits below the knob, its cap flush with the rose",
+      "The knob is a round solid bronze ball with a smooth polished surface, fixed to its round rose",
+      "Below the knob, a separate round key rose in the same bronze holds the front of a profile cylinder with its keyway",
+      "The cylinder front sits almost flush with the key rose",
       "The oak door shows vertical dark grain and a few worn marks around the knob",
       "The metal is warm bronze with a soft sheen and no engravings",
       "Light from the left falls on the knob and casts a short shadow to the right"
     ],
     "exact_counts": [
       "exactly one fixed knob",
-      "exactly one small cylinder"
+      "exactly one key rose with one cylinder"
     ],
     "emotional_intent": "calm, clear explanation of a door fitting; a fixed knob outside and a cylinder on a solid oak door",
-    "what_the_image_says": "a bronze fixed knob and small cylinder on the outside of a dark oak front door"
+    "what_the_image_says": "a bronze fixed knob with a cylinder in its own rose below it on the outside of a dark oak front door"
   },
   "scene": {
     "location": "a dark oak front door of an old house in spring, a plain whitewashed wall beside the door, soft light",
@@ -52,6 +52,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "doorbells",
       "mailboxes",
       "packaging",
+      "a lever handle on the outside",
       "anything with text, numbers or logos",
       "decorative clutter"
     ],
@@ -73,8 +74,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,7 +93,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level view from outside the door, slightly from the left, the fixed knob and the cylinder fill the centre right of the frame, the left third stays calm and plain",
+    "angle": "eye level view from outside the door, slightly from the left, the fixed knob and the cylinder fill the left half of the frame, the right half stays calm and plain",
     "focus_point": "the bronze knob and the cylinder below it",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -173,7 +174,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "materials_and_surfaces": [
     "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
     "Escutcheons and handles in brushed stainless steel.",
-    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
+    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel.",
+    "Profile cylinders in brushed nickel or satin brass; the front face shows fine concentric machining marks."
   ],
   "hardware_rules": [
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
@@ -181,12 +183,16 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
     "No impossible shapes, no duplicated parts, no floating parts.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
+    "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
+    "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
+    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height.",
+    "A profile cylinder is about 6 to 10 cm long and about 1.7 cm wide."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

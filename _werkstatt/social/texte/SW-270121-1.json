@@ -9,7 +9,7 @@
     },
     {
       "titel": "Der Notschlüssel öffnet nur die Tür",
-      "text": "Viele Smart Keys haben einen kleinen mechanischen Notschlüssel. Damit öffnen Sie die Tür, zum Starten reicht er in der Regel nicht."
+      "text": "Viele Smart Keys haben einen kleinen mechanischen Notschlüssel. Ist die Batterie im Schlüssel leer, öffnen Sie damit die Tür. Zum Starten reicht er in der Regel nicht."
     },
     {
       "titel": "Anlernen am Fahrzeug",
@@ -17,16 +17,16 @@
     },
     {
       "titel": "Der Berechtigungsnachweis",
-      "text": "Ausweis und Fahrzeugschein zeigen Sie uns beim Termin. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu."
+      "text": "Ausweis und Fahrzeugschein zeigen Sie uns beim Termin. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu. Die Vollmacht ersetzt Ausweis und Fahrzeugschein nicht."
     },
     {
       "titel": "Tipp: Fotos vorab",
-      "text": "Fotografieren Sie Vorderseite, Rückseite und die Seite mit dem Notschlüssel. Dazu gehören Marke, Modell und Baujahr des Fahrzeugs."
+      "text": "Fotografieren Sie Vorderseite, Rückseite und die Seite mit dem Notschlüssel. Für die Beschaffung brauchen wir Marke, Modell und Baujahr des Fahrzeugs."
     }
   ],
-  "caption_instagram": "Einen Smart Key zu ersetzen ist aufwendiger als bei einem einfachen Funkschlüssel. Was Sie wissen sollten:\n\nEin Smart Key hat keinen herausstehenden Bart. Sein Ersatz braucht das Fahrzeug vor Ort, denn Anlernen geht nur am Fahrzeug. Bringen Sie alle Schlüssel mit.\n\nViele Smart Keys haben einen kleinen mechanischen Notschlüssel. Damit öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist. Zum Starten reicht er in der Regel nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu, auch bei Leasing und Firmenfahrzeugen. Ohne diesen Nachweis lernen wir keinen Smart Key an.\n\nTipp: Fotografieren Sie Vorderseite, Rückseite und die Seite mit dem Notschlüssel. Wir brauchen dazu Marke, Modell und Baujahr des Fahrzeugs.",
-  "caption_facebook": "Einen Smart Key zu ersetzen ist aufwendiger als bei einem einfachen Funkschlüssel. Anlernen geht nur am Fahrzeug, und Sie bringen alle Schlüssel mit. Ein Smart Key lässt sich nicht per Versand einrichten.\n\nEin kleiner mechanischer Notschlüssel öffnet die Tür, zum Starten reicht er in der Regel nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
-  "caption_linkedin": "Smart Key ersetzen: was Betriebe mit Firmenfahrzeugen wissen sollten.\n\nEin Smart Key hat keinen herausstehenden Bart, und das Fahrzeug erkennt ihn in der Nähe. Der Ersatz ist aufwendiger als bei einem einfachen Funkschlüssel, weil Beschaffung und Anlernen zusammenkommen. Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt es auch Programmieren.\n\nEin Smart Key lässt sich nicht per Versand einrichten. Dafür muss das Fahrzeug bei uns stehen, und alle Schlüssel werden mitgebracht. Bei manchen Fahrzeugen müssen beim Anlernen alle vorhandenen Schlüssel neu eingetragen werden.\n\nDer Notschlüssel öffnet die Tür, startet aber in der Regel nicht. Erkennt das Fahrzeug den Schlüssel nicht mehr, ist oft die Batterie schwach. Die Ursache kann im Schlüssel oder im Fahrzeug liegen.\n\nAusweis und Fahrzeugschein zeigen Sie uns beim Termin. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu, auch bei Leasing und Firmenfahrzeugen. Die Vollmacht ersetzt Ausweis und Fahrzeugschein nicht. Ohne diesen Nachweis lernen wir keinen Schlüssel an.\n\nFür die Beschaffung brauchen wir Marke, Modell und Baujahr des Fahrzeugs.",
+  "caption_instagram": "Einen Smart Key zu ersetzen ist aufwendiger als bei einem einfachen Funkschlüssel. Was Sie wissen sollten:\n\nEin Smart Key hat keinen herausstehenden Bart. Sein Ersatz braucht das Fahrzeug vor Ort. Anlernen geht nur am Fahrzeug. Bringen Sie alle Schlüssel mit.\n\nViele Smart Keys haben einen kleinen mechanischen Notschlüssel. Ist die Batterie im Schlüssel leer, öffnen Sie damit die Tür. Zum Starten reicht er in der Regel nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu, auch bei Leasing und Firmenfahrzeugen. Ohne diesen Nachweis lernen wir keinen Smart Key an.\n\nTipp: Fotografieren Sie Vorderseite, Rückseite und die Seite mit dem Notschlüssel. Für die Beschaffung brauchen wir Marke, Modell und Baujahr des Fahrzeugs.",
+  "caption_facebook": "Einen Smart Key zu ersetzen ist aufwendiger als bei einem einfachen Funkschlüssel. Anlernen geht nur am Fahrzeug, und Sie bringen alle Schlüssel mit. Ein Smart Key lässt sich nicht per Versand einrichten.\n\nViele Smart Keys haben einen kleinen mechanischen Notschlüssel. Ist die Batterie im Schlüssel leer, öffnen Sie damit die Tür. Zum Starten reicht er in der Regel nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Smart Key ersetzen: Anlernen geht nur am Fahrzeug.\n\nEin Smart Key hat keinen herausstehenden Bart, und das Fahrzeug erkennt ihn in der Nähe. Beschaffung und Anlernen sind beim Smart Key aufwendiger als bei einem einfachen Funkschlüssel. Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt es auch Programmieren.\n\nEin Smart Key lässt sich nicht per Versand einrichten. Dafür muss das Fahrzeug bei uns stehen, und alle Schlüssel werden mitgebracht. Bei manchen Fahrzeugen müssen beim Anlernen alle vorhandenen Schlüssel neu eingetragen werden.\n\nIst die Batterie im Schlüssel leer, öffnet der Notschlüssel die Tür. Zum Starten reicht er in der Regel nicht. Erkennt das Fahrzeug den Schlüssel nicht mehr, ist oft die Batterie schwach. Die Ursache kann im Schlüssel oder im Fahrzeug liegen.\n\nAusweis und Fahrzeugschein zeigen Sie uns beim Termin. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu, auch bei Leasing und Firmenfahrzeugen. Die Vollmacht ersetzt Ausweis und Fahrzeugschein nicht. Ohne diesen Nachweis lernen wir keinen Schlüssel an.\n\nFür die Beschaffung brauchen wir Marke, Modell und Baujahr des Fahrzeugs.",
   "caption_google": "Smart Key ersetzen: Das Anlernen geht nur am Fahrzeug, und alle Schlüssel werden mitgebracht. Ein Notschlüssel öffnet die Tür, startet aber in der Regel nicht. Ausweis und Fahrzeugschein zeigen Sie uns beim Termin.",
   "story_text": "Smart Key ersetzen: Anlernen geht nur am Fahrzeug",
   "hashtags_thema": [
@@ -72,6 +72,30 @@
     {
       "aussage": "Nachweis bei geschützten Profilen",
       "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."
+    },
+    {
+      "aussage": "Beschaffung und Anlernen aufwendiger",
+      "zitat": "Beschaffung und Anlernen sind bei beiden aufwendiger als bei einem einfachen Funkschlüssel."
+    },
+    {
+      "aussage": "Batterie schwach bei Erkennungsproblem",
+      "zitat": "Erkennt das Fahrzeug den Schlüssel nicht mehr, ist oft die Batterie schwach."
+    },
+    {
+      "aussage": "Ursache im Schlüssel oder Fahrzeug",
+      "zitat": "Die Ursache kann im Schlüssel oder im Fahrzeug liegen."
+    },
+    {
+      "aussage": "Vollmacht ersetzt Papiere nicht",
+      "zitat": "Die Vollmacht ersetzt Ausweis und Fahrzeugschein nicht."
+    },
+    {
+      "aussage": "Fotos vorab",
+      "zitat": "Fotografieren Sie Vorderseite, Rückseite und die Seite mit dem Notschlüssel."
+    },
+    {
+      "aussage": "Beschaffungsdaten",
+      "zitat": "Für die Beschaffung brauchen wir Marke, Modell und Baujahr des Fahrzeugs."
     }
   ],
   "motiv": {
@@ -80,11 +104,11 @@
       "elektronik"
     ],
     "kamera": "nah",
-    "camera_angle": "close, from the side and slightly above, the key fills the centre of the frame",
+    "camera_angle": "close, from the side and slightly above, the key sits in the left half of the frame",
     "subject_main": "a smart key with a smooth dark grey plastic housing and a small folded emergency key tucked into its side, lying on a pale grey slate slab",
     "subject_details": [
       "The housing is a smooth, rounded dark grey plastic shape with no buttons visible",
-      "A small mechanical emergency key is folded into the side of the housing, its plain steel bit visible",
+      "A small mechanical emergency key is folded into the side of the housing, its plain steel blade visible",
       "The housing edge is soft and evenly moulded",
       "The housing has no markings of any kind",
       "A thin pale strip of light reflects along the upper edge of the housing",
@@ -97,7 +121,7 @@
     "scene_location": "a pale grey slate slab in a quiet room in winter",
     "scene_details": [
       "Cool winter daylight falls from the upper left across the slab",
-      "The right third of the frame is a calm, plain background, kept quiet",
+      "The right half of the frame is a calm, plain background, kept quiet",
       "The background is a soft, blurred grey tone with no objects in view",
       "A folded dark grey cloth lies far out of focus at the lower left"
     ],

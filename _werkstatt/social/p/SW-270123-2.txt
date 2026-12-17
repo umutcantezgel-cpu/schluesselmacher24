@@ -15,15 +15,15 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "two hands carefully placing a satin steel euro profile cylinder into a round opening in a light oak door",
+    "main": "two hands sliding a satin steel euro profile cylinder into the profile shaped opening of a round brushed steel cylinder rosette on a white apartment front door",
     "details": [
       "The hands are relaxed and steady, with short clean nails and no rings or watches",
       "Only the two hands are visible, cropped at the wrists by the frame edge",
-      "The cylinder body has the classic euro profile shape with a round top and a narrower lower web",
-      "The cylinder is held level with its front surface facing outwards from the door",
-      "The door is light oak with a fine grain and a smooth matte finish",
-      "The round opening in the door is clean and sized to the cylinder",
-      "No screws or tools lie on the door surface"
+      "The cylinder body has the euro profile shape with a round upper part and a narrower lower web",
+      "The cylinder is halfway inside the rosette opening, held level, its front with the narrow profiled keyway pointing towards the camera",
+      "The rosette is a plain round brushed steel plate on the door with a profile shaped opening that matches the cylinder",
+      "The door surface is smooth white with a fine matt finish",
+      "No key, screws or tools are visible"
     ],
     "exact_counts": [
       "exactly two hands",
@@ -31,14 +31,14 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "exactly one door"
     ],
     "emotional_intent": "calm and capable, a new cylinder fitted with care after a key has been lost",
-    "what_the_image_says": "steady hands fitting a new cylinder into a light oak door in a quiet workshop"
+    "what_the_image_says": "steady hands fitting a new cylinder into the rosette of an apartment front door"
   },
   "scene": {
-    "location": "a small workshop in winter with a light oak door laid flat on a wooden trestle",
+    "location": "the stairwell side of a white apartment front door in a calm, light stairwell in winter",
     "details": [
-      "A folded grey cloth lies on the far edge of the trestle",
-      "Soft daylight from a window out of view falls across the door",
-      "The wall behind is whitewashed and undecorated"
+      "The edge of the wooden door case is softly visible at one side",
+      "Soft daylight from a stairwell window out of view falls across the door",
+      "The wall beside the door is plain light grey plaster"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -46,10 +46,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded grey cloth"
+      "only what the subject needs"
     ],
     "props_forbidden": [
-      "keys hanging on hooks",
+      "name plates",
+      "door numbers",
+      "door bells with names",
       "price tags",
       "paper documents",
       "packaging",
@@ -69,8 +71,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,8 +90,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4",
     "distance": "close medium shot over the shoulder of the person working, only hands and forearms visible",
     "height": "slightly above and behind the hands",
-    "angle": "close view of the hands from the side at the height of the door, the hands and the cylinder fill the lower two thirds of the frame, the upper part stays calm",
-    "focus_point": "the cylinder in the door opening",
+    "angle": "close view of the hands from the front and slightly from the side at the height of the lock, the hands and the cylinder sit in the lower half of the frame, the upper half shows only the calm door surface",
+    "focus_point": "the cylinder sliding into the rosette opening",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -177,7 +179,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Short, clean nails; no rings, no watch, no bracelet, no tattoos, no gloves unless stated.",
     "Only hands and forearms in plain dark work sleeves are visible; never a face, never a reflection of a face.",
     "The hands hold the object in a natural, functional grip that makes sense for the task.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",

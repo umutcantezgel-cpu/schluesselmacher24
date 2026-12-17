@@ -20,8 +20,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The half timbered houses on both sides have dark oak beams set in white plaster infill and steep dark roofs",
       "The cobblestones of the lane are damp and reflect the grey winter sky",
       "The windows are small with dark wooden frames, and a few have closed wooden shutters",
-      "A low stone wall runs along the right side of the lane",
-      "Bare branches of a small tree hang over the top of the wall into the upper frame",
+      "A low stone wall runs along the left side of the lane",
+      "Bare branches of a small tree hang over the top of the wall into the upper left of the frame",
       "The lane narrows in the distance and bends slightly to the left"
     ],
     "exact_counts": [
@@ -73,8 +73,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,7 +92,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "street level in the middle of the lane, looking straight down the lane, the lane fills the frame from edge to edge",
+    "angle": "street level in the middle of the lane, looking down the lane toward the left, the main houses and the lane fill the left half of the frame, the right half stays calm and out of focus",
     "focus_point": "the cobbled lane leading into the distance",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

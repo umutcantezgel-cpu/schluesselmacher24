@@ -4,8 +4,8 @@
   "unterzeile": "Der Bart klappt auf Knopfdruck aus, und für die Anfertigung braucht es ein Foto",
   "slides": [],
   "caption_instagram": "Ein Autoschlüssel, dessen Bart Sie nicht sehen, solange er zugeklappt ist: der Klappschlüssel.\n\nBei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Zugeklappt ist vom Bart nichts zu sehen. Im Gehäuse sitzen oft auch Funkfernbedienung und Transponder.\n\nFür die Anfertigung braucht es ein Foto des ausgeklappten Bartes. Nur dann sind Form und Einschnitte zu erkennen.\n\nIst nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln, wenn sie hineinpasst.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_facebook": "Der Begriff aus unserem Lexikon: der Klappschlüssel.\n\nBei ihm klappt der Bart auf Knopfdruck aus dem Gehäuse. Im Gehäuse sitzen oft auch Funkfernbedienung und Transponder.\n\nFür die Anfertigung braucht es ein Foto des ausgeklappten Bartes. Nur dann sind Form und Einschnitte zu erkennen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_linkedin": "Im Lexikon unserer Schlüssel Schmiede erklären wir Begriffe aus der Schließtechnik: den Klappschlüssel.\n\nBei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Zugeklappt ist vom Bart nichts zu sehen. Im Gehäuse sitzen oft auch Funkfernbedienung und Transponder.\n\nFür die Anfertigung braucht es ein Foto des ausgeklappten Bartes. Nur dann sind Form und Einschnitte zu erkennen.\n\nIst nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln, wenn sie hineinpasst.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_facebook": "Bei ihm klappt der Bart auf Knopfdruck aus dem Gehäuse. Im Gehäuse sitzen oft auch Funkfernbedienung und Transponder.\n\nFür die Anfertigung braucht es ein Foto des ausgeklappten Bartes. Nur dann sind Form und Einschnitte zu erkennen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Bei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Zugeklappt ist vom Bart nichts zu sehen. Im Gehäuse sitzen oft auch Funkfernbedienung und Transponder.\n\nFür die Anfertigung braucht es ein Foto des ausgeklappten Bartes. Nur dann sind Form und Einschnitte zu erkennen.\n\nIst nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln, wenn sie hineinpasst.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_google": "Beim Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Für die Anfertigung braucht es ein Foto des ausgeklappten Bartes. Ist nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln, wenn sie hineinpasst. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Klappschlüssel: Bart auf Knopfdruck ausklappen",
   "hashtags_thema": [
@@ -43,11 +43,10 @@
   ],
   "motiv": {
     "objektklassen": [
-      "autoschluessel",
-      "werkzeug"
+      "autoschluessel"
     ],
     "kamera": "nah",
-    "camera_angle": "close view from slightly above, the key fills the lower two thirds of the frame, the upper third stays calm and empty",
+    "camera_angle": "close view from slightly above, the subject sits in the lower half of the frame, the upper half stays calm",
     "subject_main": "a black plastic folding car key with its metal blade folded out of the housing, lying on a dark slate board",
     "subject_details": [
       "The housing is black matt plastic with rounded edges and one small plain button on its side",

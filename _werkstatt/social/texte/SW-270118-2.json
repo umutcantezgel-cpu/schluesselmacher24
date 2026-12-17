@@ -3,9 +3,9 @@
   "headline": "Autoschlüssel: so läuft der Auftrag ab",
   "unterzeile": "Vom Anruf mit Fahrzeugdaten bis zur Bestätigung des Auftrags",
   "slides": [],
-  "caption_instagram": "So läuft ein Auftrag für einen Autoschlüssel bei uns ab. Vorher wissen Sie, was gemacht wird.\n\nZuerst rufen Sie uns mit den Fahrzeugdaten an. Nennen Sie Marke, Modell und Baujahr und sagen Sie, ob noch ein Schlüssel funktioniert.\n\nVor Beginn der Arbeit besprechen wir Auftrag und Preis mit Ihnen. Sie bestätigen beides mit Ihrer Unterschrift.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "So läuft ein Auftrag für einen Autoschlüssel bei uns ab.\n\nZuerst rufen Sie uns mit den Fahrzeugdaten an. Nennen Sie Marke, Modell und Baujahr und sagen Sie, ob noch ein Schlüssel funktioniert. Den Festpreis nennen wir Ihnen vorab am Telefon.\n\nVor Beginn der Arbeit besprechen wir Auftrag und Preis mit Ihnen. Sie bestätigen beides mit Ihrer Unterschrift. Die Programmierung ist im Preis des Funkschlüssels enthalten.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_facebook": "So läuft ein Auftrag für einen Autoschlüssel bei uns ab: Sie rufen an und nennen Marke, Modell und Baujahr. Sagen Sie auch, ob noch ein Schlüssel funktioniert.\n\nVor Beginn der Arbeit besprechen wir Auftrag und Preis, Sie bestätigen beides mit Ihrer Unterschrift.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_linkedin": "Autoschlüssel: So läuft ein Auftrag bei uns ab.\n\nWer für ein Fahrzeug einen Schlüssel braucht, kennt den Ablauf am besten schon vor dem Anruf. Der erste Schritt ist ein Anruf mit den Fahrzeugdaten. Nennen Sie Marke, Modell und Baujahr und sagen Sie, ob noch ein Schlüssel funktioniert.\n\nDanach besprechen wir Auftrag und Preis mit Ihnen, bevor die Arbeit beginnt. Sie bestätigen beides mit Ihrer Unterschrift. So ist vorher klar, was gemacht wird.\n\nDer Nachweis gehört dazu: Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Autoschlüssel: So läuft ein Auftrag bei uns ab.\n\nDer erste Schritt ist ein Anruf mit den Fahrzeugdaten. Nennen Sie Marke, Modell und Baujahr und sagen Sie, ob noch ein Schlüssel funktioniert.\n\nNach dem Anruf besprechen wir Auftrag und Preis mit Ihnen, bevor die Arbeit beginnt. Sie bestätigen beides mit Ihrer Unterschrift. Die Programmierung ist im Preis des Funkschlüssels enthalten.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nUnser Laden liegt in der Langgasse in Wetzlar.",
   "caption_google": "Der Ablauf bei einem Autoschlüssel beginnt mit einem Anruf: Nennen Sie Marke, Modell und Baujahr und sagen Sie, ob noch ein Schlüssel funktioniert. Vor Beginn der Arbeit besprechen wir Auftrag und Preis, Sie bestätigen beides mit Ihrer Unterschrift. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Autoschlüssel: Ablauf vom Anruf bis zur Bestätigung",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Fahrzeugschlüssel",
     "Schlüsseldienst"
   ],
-  "alt_text": "KI-generierte Illustration: ein Autoschlüssel mit schwarzem Kunststoffkopf und schlichtem Metallbart liegt auf einer hellgrauen Werkbank, ein zweiter gleicher Schlüssel liegt unscharf im Hintergrund.",
+  "alt_text": "KI-generierte Illustration: ein Autoschlüssel mit schwarzem Kunststoffkopf und schlichtem Schlüsselblatt aus Stahl liegt auf einer hellgrauen Werkbank, ein gleicher Schlüssel liegt unscharf im Hintergrund.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -35,8 +35,7 @@
   ],
   "motiv": {
     "objektklassen": [
-      "autoschluessel",
-      "werkzeug"
+      "schluessel"
     ],
     "kamera": "halbnah",
     "camera_angle": "half close, slightly elevated from the front left, the car key fills the left half of the frame",

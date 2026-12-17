@@ -15,35 +15,33 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a brushed steel euro profile cylinder lying on a folded grey cloth, seen from directly above with its keyway at the top",
+    "main": "a brushed steel euro profile cylinder standing upright on a folded grey cloth, seen from directly above onto its flat top surface with the narrow profiled keyway",
     "details": [
-      "The cylinder body has a round top and a narrower lower web in the classic euro profile shape",
-      "The keyway opening is clean and dark at the top of the frame",
-      "The cam in the middle of the cylinder is turned down into its resting position",
-      "The front surface shows fine machining marks",
-      "The cloth beneath is soft and dark grey with a few folds",
+      "The top surface is flat brushed steel with a round edge",
+      "A narrow profiled keyway with a profile shaped opening sits in the middle of the surface, clean and dark",
+      "The surface shows fine machining marks",
+      "The cloth beneath is soft and dark grey with a few folds and reaches the edges of the frame",
       "No key is inserted and the keyway is empty"
     ],
     "exact_counts": [
       "exactly one cylinder"
     ],
     "emotional_intent": "precise and calm, a closer look at the inner core of a cylinder",
-    "what_the_image_says": "a cylinder seen from above on a clean workbench"
+    "what_the_image_says": "a cylinder standing on a grey cloth, seen from above"
   },
   "scene": {
-    "location": "a tidy grey workbench in a small workshop in winter",
+    "location": "a folded grey cloth filling the whole surface seen from above",
     "details": [
-      "Daylight falls from the left across the bench",
-      "A small set of precision files rests far out of focus",
-      "The bench surface is clean with only faint traces of use"
+      "Soft daylight falls evenly across the cloth",
+      "The cloth is clean with only faint traces of use",
+      "Faint light reflections lie on the brushed steel"
     ],
     "season": [
       "Season: late winter in central Germany (March, before the first day of spring).",
       "If outdoors or seen through a window: clear cold light, bare trees with first buds, no snow, damp pavement possible."
     ],
     "props_allowed": [
-      "a folded grey cloth",
-      "precision files out of focus"
+      "a folded grey cloth"
     ],
     "props_forbidden": [
       "packaging",
@@ -64,8 +62,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -83,7 +81,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight from directly above, the cylinder fills the centre of the frame",
+    "angle": "straight from directly above, the cylinder sits in the upper half of the frame and the lower half stays calm grey cloth",
     "focus_point": "the keyway opening at the top of the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -166,7 +164,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",

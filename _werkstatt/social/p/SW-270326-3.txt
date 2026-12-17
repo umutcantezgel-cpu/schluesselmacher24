@@ -15,21 +15,21 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a plain black city bicycle leaning against a half timbered wall of an old house in a narrow lane in early spring",
+    "main": "a profiled wooden door with vertical boards and a plain iron handle, set in a half timbered wall of an old house in a narrow lane in early spring",
     "details": [
-      "The bicycle has a simple black frame, a plain upright handlebar and thin spokes",
-      "The bicycle carries no emblem and no printed decal",
+      "The door is made of profiled wooden boards with a simple vertical structure and a slightly worn finish",
+      "The iron handle is plain, black and without any emblem or engraving",
       "The half timbered wall has dark oak beams in a diagonal pattern with whitewashed panels between them",
-      "The front wheel rests against a worn stone step at the foot of the wall",
-      "Fallen leaves and small puddles lie on the cobblestones of the lane",
-      "A small window in the wall has old panes and a plain wooden frame, out of focus"
+      "The door sill is a worn stone step with a clean edge",
+      "Fallen leaves and small puddles lie on the cobblestones in front of the door",
+      "A small window beside the door has old panes and a plain wooden frame, out of focus"
     ],
     "exact_counts": [
-      "exactly one bicycle",
-      "exactly two wheels"
+      "exactly one door",
+      "exactly one handle"
     ],
-    "emotional_intent": "a calm, familiar old town lane; half timbered houses and everyday life in the region",
-    "what_the_image_says": "a black city bicycle leaning against a half timbered wall in a narrow old lane"
+    "emotional_intent": "a calm old town lane in Lich; a profiled wooden door in a half timbered wall",
+    "what_the_image_says": "a profiled wooden door with a plain iron handle in a half timbered wall of a narrow old lane"
   },
   "scene": {
     "location": "a narrow lane in the old core of a small town in central Hesse in early spring, half timbered houses on both sides",
@@ -73,8 +73,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,8 +92,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level from the lane, the bicycle and the half timbered wall fill the left two thirds of the frame, the right third stays calm and empty",
-    "focus_point": "the bicycle against the half timbered wall",
+    "angle": "eye level from the lane, the subject sits in the left half of the frame, the right half stays calm and empty",
+    "focus_point": "the profiled wooden door and its plain iron handle",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -171,12 +171,14 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Frames in matt dark paint, components in brushed aluminium and black rubber.",
+    "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
+    "Escutcheons and handles in brushed stainless steel.",
     "Facades in fine plaster, natural stone or clinker brick; window frames in white or anthracite."
   ],
   "hardware_rules": [
-    "Bicycles, motorcycles and scooters are generic and resemble no real model; no logos, no lettering on frames or tanks.",
-    "Locks on two-wheelers are mounted in a physically plausible way.",
+    "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
+    "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
+    "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
     "House numbers, door signs, name plates and bells are blank or not visible.",
     "Windows reflect the sky softly; no people are visible inside.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
@@ -184,7 +186,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "All objects keep their real-world size relations."
+    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

@@ -21,7 +21,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The new housing shell is matte dark grey with a slim, smooth outline",
       "The shell lies open beside the key, its inner cavity empty and clean",
       "The shell edge is sharp and evenly machined",
-      "A small dark electronic module lies on the table beside the shell, slightly out of focus",
+      "Nothing else lies on the table beside the shell and the key",
       "The table shows faint traces of use but no dirt"
     ],
     "exact_counts": [
@@ -32,11 +32,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a car key beside a new matte grey housing shell on a clean bench"
   },
   "scene": {
-    "location": "a dark walnut table top in a quiet room in winter",
+    "location": "a dark walnut table top, seen from above, in cool winter daylight",
     "details": [
       "Cool winter daylight falls from the upper right across the table",
-      "The upper third of the frame is a calm, plain background, kept quiet",
-      "The wood grain runs horizontally, soft and warm",
+      "The upper half of the frame is a calm, plain stretch of walnut table top running to the edge of the frame, kept quiet",
+      "The wood grain runs straight across the table, soft and warm",
       "A folded dark grey cloth lies out of focus at the lower left"
     ],
     "season": [
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight down from directly above, the two key parts fill the centre of the frame",
+    "angle": "straight down from directly above, the two key parts fill the lower half of the frame",
     "focus_point": "the car key and the empty new housing shell side by side",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -165,22 +165,20 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Remote key housing in matt black or dark grey plastic with a fine texture; the folding blade in polished steel.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
+    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
-    "A car key is a modern remote key: either a folding key with a flip-out blade with milled cuts, or a smart key without a blade.",
-    "Buttons on a remote key are completely smooth and blank, without symbols, arrows, letters or dots.",
-    "The key housing has no manufacturer logo, no emblem and no recognisable brand design.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
+    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
+    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
+    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
+    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

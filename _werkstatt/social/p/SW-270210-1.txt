@@ -15,7 +15,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "four identical brass keys with plain oval bows lying side by side on a pale linen cloth, seen from directly above",
+    "main": "four identical brass keys with plain oval bows and flat blades lying side by side on a pale linen cloth, seen from directly above",
     "details": [
       "All keys have the same length, the same bow and the same cut pattern",
       "The keys lie parallel to each other with their bows aligned at the top",
@@ -65,8 +65,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -84,7 +84,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight down from above onto a pale linen cloth, the keys lie in the middle and lower part of the frame and the upper third stays calm",
+    "angle": "straight down from above onto a pale linen cloth, the subject sits in the lower half of the frame, the upper half stays calm",
     "focus_point": "the bows of the keys in a neat row",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

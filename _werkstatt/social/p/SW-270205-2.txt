@@ -15,29 +15,29 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a flat electric door lock housing in brushed steel with a matching steel strike plate lying on a dark grey steel surface, seen from above",
+    "main": "a flat electric mortise lock in brushed steel with a matching steel strike plate lying on a dark grey steel workbench, seen from above",
     "details": [
-      "The lock housing is a flat rectangular steel case with rounded corners and a satin finish",
-      "A small round cable grommet sits at one end of the housing, with a thin black cable leaving it",
-      "The steel strike plate lies beside the housing with a clean rectangular opening",
-      "The housing is plain and unmarked on every side",
-      "The surface shows a fine brushed texture and a few light scratches",
-      "The cable runs in a soft curve across the steel surface"
+      "The lock case is a flat rectangular steel box with rounded corners and a satin finish",
+      "A narrow steel faceplate runs along one long edge of the case",
+      "A small round cable grommet sits at the rear end of the case, with a thin black cable leaving it",
+      "The steel strike plate lies beside the faceplate with a clean rectangular opening",
+      "The top of the case is plain and unmarked",
+      "The cable runs in a soft curve across the steel surface towards the lower right corner"
     ],
     "exact_counts": [
-      "exactly one lock housing",
+      "exactly one lock case",
       "exactly one strike plate"
     ],
-    "emotional_intent": "a calm, technical look at an electric lock; a flat housing and its steel strike plate",
-    "what_the_image_says": "a flat electric lock housing and its steel strike plate on a dark steel workbench"
+    "emotional_intent": "a calm, technical look at an electric lock; a flat lock case and its steel strike plate",
+    "what_the_image_says": "a flat electric lock and its steel strike plate on a dark steel workbench"
   },
   "scene": {
-    "location": "a clean dark steel workbench in a bright workshop in winter",
+    "location": "a clean dark grey steel workbench in a bright workshop in winter, seen straight from above",
     "details": [
-      "The workbench surface is smooth and cool in tone",
-      "A folded dark cloth lies far out of focus at the edge of the frame",
+      "The workbench surface is smooth, cool in tone and shows a fine brushed texture",
+      "A few light scratches cross the steel surface near the lock",
       "Soft daylight falls from the upper right across the bench",
-      "The background is a plain wall in a soft neutral tone"
+      "The bench surface continues evenly to every edge of the frame"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -45,7 +45,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded dark cloth out of focus"
+      "only what the subject needs"
     ],
     "props_forbidden": [
       "packaging",
@@ -70,8 +70,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -89,8 +89,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight down onto a dark grey steel surface, the electric lock body fills the right half of the frame, the left third stays calm",
-    "focus_point": "the electric lock housing and its cable on the steel surface",
+    "angle": "straight down onto a dark grey steel workbench, the electric lock and its strike plate fill the right half of the frame, the left half stays a calm empty steel surface",
+    "focus_point": "the electric lock case and its cable on the right side of the frame",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

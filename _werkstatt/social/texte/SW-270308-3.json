@@ -5,15 +5,15 @@
   "slides": [],
   "caption_instagram": "Was steckt hinter dem Begriff Codekarte?\n\nEine Codekarte liegt manchen Schlössern beim Kauf bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen.\n\nBewahren Sie die Karte getrennt vom Schlüssel auf. Dann geht sie bei einem Verlust nicht mit verloren.\n\nFür ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügt der Kaufbeleg oder die Codekarte des Schlosses.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
   "caption_facebook": "Was steckt hinter dem Begriff Codekarte?\n\nEine Codekarte liegt manchen Schlössern beim Kauf bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen.\n\nBewahren Sie die Karte getrennt vom Schlüssel auf. Dann geht sie bei einem Verlust nicht mit verloren.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
-  "caption_linkedin": "Ein Begriff, der bei Ersatzschlüsseln wichtig wird: die Codekarte.\n\nEine Codekarte liegt manchen Schlössern beim Kauf bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen.\n\nFür die Praxis gilt: Bewahren Sie die Karte getrennt vom Schlüssel auf. Dann geht sie bei einem Verlust nicht mit verloren.\n\nEin Hinweis zum Nachweis: Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügt der Kaufbeleg oder die Codekarte des Schlosses.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_google": "Was ist eine Codekarte? Manche Schlösser, etwa Fahrradschlösser, haben beim Kauf eine Codekarte. Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen. Bewahren Sie die Karte getrennt vom Schlüssel auf. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Ein Begriff aus der Schlüsselfertigung: die Codekarte.\n\nEine Codekarte liegt manchen Schlössern beim Kauf bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen.\n\nFür die Praxis gilt: Bewahren Sie die Karte getrennt vom Schlüssel auf. Dann geht sie bei einem Verlust nicht mit verloren.\n\nEin Hinweis zum Nachweis: Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügt der Kaufbeleg oder die Codekarte des Schlosses.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_google": "Was ist eine Codekarte? Manchen Schlössern, etwa Fahrradschlössern, liegt beim Kauf eine Codekarte bei. Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen. Bewahren Sie die Karte getrennt vom Schlüssel auf. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
   "story_text": "Codekarte: Auf ihr steht die Schlüsselnummer",
   "hashtags_thema": [
     "Codekarte",
     "Ersatzschlüssel",
     "Fahrradschloss"
   ],
-  "alt_text": "KI-generierte Illustration: zwei Hände legen eine helle leere Karte und einen Messingschlüssel nebeneinander auf einen dunklen Holztisch, das obere Drittel bleibt ruhig.",
+  "alt_text": "KI-generierte Illustration: Hände legen eine helle leere Karte und einen Messingschlüssel nebeneinander auf einen dunklen Holztisch, das obere Drittel bleibt ruhig.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -51,7 +51,7 @@
       "schluessel"
     ],
     "kamera": "haende",
-    "camera_angle": "close view from above at a slight angle, the hands enter the frame from the lower right, the upper third of the frame stays dark and calm",
+    "camera_angle": "close view from above at a slight angle, the subject sits in the lower half of the frame, the upper half stays dark and calm, the hands enter from the lower right",
     "subject_main": "two relaxed hands of an adult placing a plain cream card and a brass key on a dark wooden table",
     "subject_details": [
       "Only the hands are visible, with no head, no arms above the wrist and no jewellery",
@@ -85,6 +85,6 @@
     "intent_en": "calm trust; a card kept apart from the key so it stays safe",
     "story_en": "hands set a plain card and a key down side by side on a quiet table",
     "focus_point_en": "the cream card and the brass key lying side by side",
-    "pruefen_de": "Nur zwei Hände, kein Gesicht, eine helle Karte ohne Markierung, ein Schlüssel; oberes Drittel dunkel und ruhig für Text."
+    "pruefen_de": "Nur zwei Hände, kein Gesicht, eine helle Karte ohne Markierung, ein Schlüssel; Objekt in der unteren Bildhälfte, obere Hälfte dunkel und ruhig für Text."
   }
 }

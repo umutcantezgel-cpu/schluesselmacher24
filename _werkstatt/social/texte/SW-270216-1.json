@@ -3,9 +3,9 @@
   "headline": "Was das Dornmaß ist",
   "unterzeile": "Der Abstand, der bestimmt, ob Drücker und Zylinder passen",
   "slides": [],
-  "caption_instagram": "Vom Dornmaß hört man selten, dabei entscheidet es mit, ob Drücker und Zylinder überhaupt passen.\n\nDas Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt.\n\nDrückernuss und Zylinderloch liegen senkrecht übereinander. Deshalb ist das Dornmaß zugleich der Abstand bis zur Mitte des Zylinders. Passt es nicht, sitzen Drücker und Zylinder nicht über den Löchern in der Tür.\n\nZusammen mit Entfernung und Stulpmaß bestimmt das Dornmaß, welches Einsteckschloss in die Tür passt.",
+  "caption_instagram": "Das Dornmaß entscheidet mit, ob Drücker und Zylinder passen.\n\nDas Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt.\n\nDrückernuss und Zylinderloch liegen senkrecht übereinander. Deshalb ist das Dornmaß zugleich der Abstand bis zur Mitte des Zylinders. Passt es nicht, sitzen Drücker und Zylinder nicht über den Löchern in der Tür.\n\nZusammen mit Entfernung und Stulpmaß bestimmt das Dornmaß, welches Einsteckschloss in die Tür passt.",
   "caption_facebook": "Das Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt.\n\nDrückernuss und Zylinderloch liegen senkrecht übereinander. Passt das Dornmaß nicht, sitzen Drücker und Zylinder nicht über den Löchern in der Tür.",
-  "caption_linkedin": "Das Dornmaß ist ein Maß an der Tür, das darüber entscheidet, ob Drücker und Zylinder passen.\n\nDefinition: Das Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt.\n\nZusammenhang: Drückernuss und Zylinderloch liegen senkrecht übereinander. Das Dornmaß ist deshalb zugleich der Abstand bis zur Mitte des Zylinders. Passt es nicht, sitzen Drücker und Zylinder nicht über den Löchern in der Tür.\n\nFür die Planung: Zusammen mit Entfernung und Stulpmaß bestimmt das Dornmaß, welches Einsteckschloss in die Tür passt.",
+  "caption_linkedin": "Das Dornmaß ist ein Maß an der Tür, das darüber entscheidet, ob Drücker und Zylinder passen.\n\nDefinition: Das Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt.\n\nZusammenhang: Drückernuss und Zylinderloch liegen senkrecht übereinander. Das Dornmaß ist deshalb zugleich der Abstand bis zur Mitte des Zylinders. Passt es nicht, sitzen Drücker und Zylinder nicht über den Löchern in der Tür.\n\nZusammen mit Entfernung und Stulpmaß bestimmt das Dornmaß, welches Einsteckschloss in die Tür passt.",
   "caption_google": "Das Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Drückernuss und Zylinderloch liegen senkrecht übereinander, deshalb ist das Dornmaß zugleich der Abstand bis zur Mitte des Zylinders. Zusammen mit Entfernung und Stulpmaß bestimmt es, welches Einsteckschloss in die Tür passt.",
   "story_text": "Das Dornmaß entscheidet, ob Drücker und Zylinder passen",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Einsteckschloss",
     "Schließtechnik"
   ],
-  "alt_text": "KI-generierte Illustration: Nahaufnahme einer Stahlblende eines Einsteckschlosses in einer Eichentür, mit quadratischem Loch in der Mitte und runder Zylinderöffnung genau darüber.",
+  "alt_text": "KI-generierte Illustration: Nahaufnahme einer Stahlblende eines Einsteckschlosses in einer Eichentür, mit quadratischem Loch in der Mitte und profilförmiger Zylinderöffnung genau darüber.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -47,12 +47,12 @@
       "tuer"
     ],
     "kamera": "nah",
-    "camera_angle": "close view straight on at the edge of the door, the steel plate fills most of the frame width",
-    "subject_main": "a brushed steel front plate of a mortise lock set into the edge of a dark oak door, with a square hole in its centre and a round cylinder opening directly above it",
+    "camera_angle": "close view straight on at the edge of the door, the steel plate sits in the lower half of the frame and fills most of its width",
+    "subject_main": "a brushed steel front plate of a mortise lock set into the edge of a dark oak door, with a square hole in its centre and a profile shaped opening directly above it",
     "subject_details": [
       "The steel front plate has rounded corners and a fine brushed surface",
       "The square hole sits in the middle of the plate and its sides are cleanly milled",
-      "The round opening for the cylinder sits directly above the square hole on the same vertical line",
+      "The profile shaped opening sits directly above the square hole on the same vertical line, with a narrow profiled keyway inside",
       "The outer edge of the plate runs parallel to the edge of the door",
       "The oak around the plate shows a fine grain and a few small marks from use",
       "A thin shadow runs along the top of the plate where the wood meets the steel",
@@ -60,7 +60,7 @@
     ],
     "counts": [
       "exactly one square hole",
-      "exactly one round opening"
+      "exactly one profile shaped opening"
     ],
     "scene_location": "a close view of a wooden door edge in a bright hallway in winter",
     "scene_details": [
@@ -83,7 +83,7 @@
     "aussen": false,
     "intent_en": "clear technical knowledge; a calm look at how a lock fits a door",
     "story_en": "the steel front plate of a mortise lock in an oak door, cleanly made and aligned",
-    "focus_point_en": "the square hole and the round opening on one vertical line",
-    "pruefen_de": "Genau ein Einsteckschloss mit Stahlblende, genau eine quadratische Öffnung und eine runde Öffnung darüber, keine Schrift oder Prägung, keine Schlüssel, obere Bildhälfte ruhig für Text."
+    "focus_point_en": "the square hole and the profile shaped opening on one vertical line",
+    "pruefen_de": "Genau ein Einsteckschloss mit Stahlblende, genau eine quadratische Öffnung und eine profilförmige Öffnung darüber, keine Schrift oder Prägung, keine Schlüssel, obere Bildhälfte ruhig für Text."
   }
 }

@@ -1,29 +1,33 @@
 {
   "id": "SW-270324-1",
   "headline": "So arbeitet ein elektronischer Zylinder",
-  "unterzeile": "Schritt für Schritt: Bauform, Medium, Rechte und Planung",
+  "unterzeile": "Schritt für Schritt: Bauform, Medium, Rechte, Verwaltung und Planung",
   "slides": [
     {
       "titel": "Der elektronische Zylinder",
-      "text": "Er hat die Bauform eines Profilzylinders und kommt statt des mechanischen Zylinders in das vorhandene Einsteckschloss."
+      "text": "Ein elektronischer Zylinder hat die Bauform eines Profilzylinders. Er kommt statt des mechanischen Zylinders in das vorhandene Einsteckschloss. Er läuft mit Batterie."
     },
     {
       "titel": "Medium statt Schlüssel",
-      "text": "Statt eines Schlüssels prüft er ein Medium. Ein solches Medium hat keinen Bart und lässt sich nicht nachfeilen."
+      "text": "Statt eines Schlüssels prüft er ein Medium. Karte und Transponder werden per Funk gelesen. Ein solches Medium hat keinen Bart und lässt sich nicht nachfeilen."
     },
     {
       "titel": "Rechte nach Gruppe und Zeit",
-      "text": "Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Eine Berechtigung kann ein Enddatum bekommen."
+      "text": "Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Eine Berechtigung kann ein Start- und ein Enddatum bekommen."
     },
     {
-      "titel": "Tipp: Batterie und Protokoll planen",
-      "text": "Weil er mit Batterie läuft, gehört der Batteriewechsel in die Planung. Klären Sie vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird."
+      "titel": "Online oder lokal verwalten",
+      "text": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Bei einem Offlinesystem übertragen Sie Berechtigungen direkt an der Tür."
+    },
+    {
+      "titel": "Batterie und Protokoll planen",
+      "text": "Der Batteriewechsel gehört in die Planung. Eine Zutrittskontrolle kann festhalten, welches Medium wann an welcher Tür verwendet wurde. Klären Sie vorab, ob und wie lange ein Protokoll gebraucht wird."
     }
   ],
-  "caption_instagram": "Mechanisch oder elektronisch? So arbeitet ein elektronischer Zylinder, Schritt für Schritt.\n\nEr hat die Bauform eines Profilzylinders und kommt statt des mechanischen Zylinders in das vorhandene Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind in der Regel nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium. Karte und Transponder werden per Funk gelesen. Ein solches Medium hat keinen Bart und lässt sich nicht nachfeilen.\n\nElektronik kann mehr als auf und zu. Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Eine Berechtigung kann ein Start- und ein Enddatum bekommen.\n\nWeil er mit Batterie läuft, gehört der Batteriewechsel in die Planung. Klären Sie außerdem vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird.",
+  "caption_instagram": "Mechanisch oder elektronisch? So arbeitet ein elektronischer Zylinder, Schritt für Schritt.\n\nEr hat die Bauform eines Profilzylinders und kommt statt des mechanischen Zylinders in das vorhandene Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind in der Regel nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium. Karte und Transponder werden per Funk gelesen. Ein solches Medium hat keinen Bart und lässt sich nicht nachfeilen.\n\nElektronik kann mehr als auf und zu. Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Eine Berechtigung kann ein Start- und ein Enddatum bekommen.\n\nWeil er mit Batterie läuft, gehört der Batteriewechsel in die Planung. Eine Zutrittskontrolle kann festhalten, welches Medium wann an welcher Tür verwendet wurde. Für die zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird.",
   "caption_facebook": "Mechanisch oder elektronisch? So arbeitet ein elektronischer Zylinder, Schritt für Schritt.\n\nEr kommt statt des mechanischen Zylinders in das vorhandene Einsteckschloss und läuft mit Batterie. Statt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder ein Smartphone.\n\nEine Berechtigung kann ein Start- und ein Enddatum bekommen. Weil er mit Batterie läuft, gehört der Batteriewechsel in die Planung.",
-  "caption_linkedin": "Mechanisch oder elektronisch? Für die Planung von Schließanlagen lohnt der Blick auf die Funktionsweise elektronischer Zylinder.\n\nEin elektronischer Zylinder hat die Bauform eines Profilzylinders und kommt statt des mechanischen Zylinders in das vorhandene Einsteckschloss. Er läuft mit Batterie. Über die Auswahl entscheiden die Maße der Tür und der vorhandene Beschlag.\n\nStatt eines Schlüssels prüft er ein Medium. Karte und Transponder werden per Funk gelesen. Ein solches Medium hat keinen Bart und lässt sich nicht nachfeilen. Eine PIN tippen Sie an einer Tastatur ein.\n\nElektronik kann mehr als auf und zu: Nutzer werden zu Gruppen zusammengefasst, etwa Verwaltung, Werkstatt oder Reinigung. Eine Berechtigung kann ein Start- und ein Enddatum bekommen.\n\nZwei Punkte gehören in die Planung. Erstens der Batteriewechsel. Zweitens das Protokoll: Eine Zutrittskontrolle kann festhalten, welches Medium wann an welcher Tür verwendet wurde. Für die zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird.",
-  "caption_google": "Mechanisch oder elektronisch? Ein elektronischer Zylinder hat die Bauform eines Profilzylinders und läuft mit Batterie. Statt eines Schlüssels prüft er ein Medium, zum Beispiel eine Karte, die per Funk gelesen wird. Klären Sie vor dem Aufbau die Batterie und die Frage des Protokolls.",
+  "caption_linkedin": "So arbeitet ein elektronischer Zylinder: Bauform, Medium, Rechte, Verwaltung und Planung.\n\nEin elektronischer Zylinder hat die Bauform eines Profilzylinders und kommt statt des mechanischen Zylinders in das vorhandene Einsteckschloss. Er läuft mit Batterie. Über die Auswahl entscheiden die Maße der Tür und der vorhandene Beschlag.\n\nStatt eines Schlüssels prüft er ein Medium. Karte und Transponder werden per Funk gelesen. Ein solches Medium hat keinen Bart und lässt sich nicht nachfeilen. Eine PIN tippen Sie an einer Tastatur ein.\n\nElektronik kann mehr als auf und zu: Nutzer werden zu Gruppen zusammengefasst, etwa Verwaltung, Werkstatt oder Reinigung. Eine Berechtigung kann ein Start- und ein Enddatum bekommen.\n\nDer Batteriewechsel gehört in die Planung. Eine Zutrittskontrolle kann festhalten, welches Medium wann an welcher Tür verwendet wurde. Damit entstehen personenbezogene Daten. Für die zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird.\n\nZum Vergleich: Elektronische Zylinder lassen sich nach DIN EN 15684 vergleichen, sofern der Hersteller die Klassen angibt.",
+  "caption_google": "Mechanisch oder elektronisch? Ein elektronischer Zylinder hat die Bauform eines Profilzylinders und läuft mit Batterie. Statt eines Schlüssels prüft er ein Medium, zum Beispiel eine Karte, die per Funk gelesen wird. Der Batteriewechsel gehört in die Planung.",
   "story_text": "Elektronischer Zylinder: Bauform, Medium, Rechte, Planung",
   "hashtags_thema": [
     "Schließzylinder",
@@ -60,16 +64,27 @@
     {
       "aussage": "Batteriewechsel und Protokoll in der Planung",
       "zitat": "Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird."
+    },
+    {
+      "aussage": "Verwaltung online oder lokal",
+      "zitat": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden."
+    },
+    {
+      "aussage": "Offline-Übertragung direkt an der Tür",
+      "zitat": "Bei einem Offlinesystem übertragen Sie Berechtigungen direkt an der Tür"
+    },
+    {
+      "aussage": "Vergleich nach DIN EN 15684",
+      "zitat": "Elektronische Zylinder lassen sich nach DIN EN 15684 vergleichen, sofern der Hersteller die Klassen angibt."
     }
   ],
   "motiv": {
     "objektklassen": [
       "zylinder",
-      "elektronik",
-      "werkzeug"
+      "elektronik"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight top down view onto the workbench, the cylinder lies in the lower half of the frame and the upper third stays empty and calm",
+    "camera_angle": "straight top down view onto the workbench, the subject sits in the lower half of the frame, the upper half stays calm",
     "subject_main": "a dark grey electronic profile cylinder lying on a light wooden workbench, next to a plain white plastic card without any printing",
     "subject_details": [
       "The cylinder has the classic euro profile shape with a round top and a narrower lower web",
@@ -83,16 +98,13 @@
       "exactly one cylinder",
       "exactly one card"
     ],
-    "scene_location": "a tidy wooden workbench in a bright small workshop in early spring",
+    "scene_location": "a light wooden workbench surface filling the whole frame edge to edge, no background visible",
     "scene_details": [
-      "A folded grey cloth lies far out of focus at the upper edge of the bench",
-      "The bench surface shows light scratches from years of use",
+      "The bench surface shows light scratches and the fine grain of the wood from years of use",
+      "The grain runs straight across the frame from left to right",
       "Soft daylight falls from the left side across the bench"
     ],
-    "props_allowed": [
-      "a folded grey cloth out of focus",
-      "a small screwdriver out of focus"
-    ],
+    "props_allowed": [],
     "props_forbidden": [
       "packaging",
       "price tags",

@@ -15,28 +15,29 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a grey painted steel entrance door in a plain stairwell, with a brushed steel lever handle on the right side and a round cylinder escutcheon above it",
+    "main": "a grey painted entrance door standing half open in a plain stairwell, its narrow lock edge turned towards the camera, with a long steel faceplate running down the edge",
     "details": [
-      "The door is a flat grey painted steel leaf with a plain frame and no window",
-      "The brushed steel lever handle sits on the right side at a natural height and points towards the hinge side",
-      "The cylinder escutcheon is a round steel plate with a small keyhole cover above the handle",
-      "Three hinges are visible on the left edge, painted grey like the door",
-      "A narrow dark gap runs along the lock edge of the door next to the frame",
+      "The long steel faceplate runs along most of the height of the lock edge",
+      "Several round mushroom shaped steel pins stand out from the faceplate at even distances above and below the lock",
+      "A brushed steel lever handle sits on the outer side of the door near the lock edge at a natural height and points towards the hinge side",
+      "A round steel escutcheon with the cylinder sits below the lever handle",
+      "The door leaf is flat grey painted steel without a window",
       "The tiled floor in front of the door is pale and clean"
     ],
     "exact_counts": [
       "exactly one door",
       "exactly one lever handle"
     ],
-    "emotional_intent": "a calm, practical view of a solid entrance door with several points of locking",
-    "what_the_image_says": "a grey steel entrance door in a plain stairwell in winter"
+    "emotional_intent": "a calm, practical view of a solid entrance door that locks at several points along its edge",
+    "what_the_image_says": "a half open grey entrance door showing its long faceplate with several locking pins"
   },
   "scene": {
-    "location": "a plain stairwell in an older apartment building in winter, with pale plaster walls and a tiled floor",
+    "location": "a plain stairwell in an older apartment building in winter, with pale plaster walls, a high ceiling and a tiled floor",
     "details": [
       "A stair railing is visible at the far left edge, out of focus",
       "Soft daylight comes from a small window high on the side wall",
-      "The upper part of the back wall is plain and empty"
+      "Behind the open door a pale hallway lies in soft shadow",
+      "The upper half of the back wall is plain and empty"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -75,8 +76,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -94,8 +95,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view from the stairwell floor, the whole door stands in the middle of the frame with the floor in the lower part",
-    "focus_point": "the lever handle and the cylinder escutcheon on the door",
+    "angle": "wide view from the stairwell landing at a slight angle, the half open door and its lock edge fill the lower half of the frame, the upper half stays a calm plain wall",
+    "focus_point": "the locking pins along the faceplate on the lock edge of the door",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a weathered wooden field gate with a simple iron latch standing in a low fence on a frosted meadow in winter",
+    "main": "a short row of plain rendered house fronts along a village street, each with a plain pale wooden front door in a simple stone frame",
     "details": [
-      "The gate is made of grey weathered planks held together by two horizontal rails",
-      "A simple iron latch sits on the near side of the gate at a natural height",
-      "The low fence on both sides is made of split wood posts with thin wire between them",
-      "The meadow in front of the gate is covered with pale frost and dry grass",
-      "Bare trees stand far away at the edge of the meadow, out of focus",
-      "The gate is closed and its edge meets the post without any gap"
+      "The house fronts are pale rendered plaster with simple flat facades and small plain windows",
+      "Each front door is made of plain pale wood with a simple lever handle and no decoration",
+      "The stone door frames are weathered grey and carry a little frost at the base",
+      "A narrow pavement of worn grey paving runs along the front of the houses",
+      "Dark grey roof tiles show at the top edge of the frame",
+      "The facades are plain and undecorated"
     ],
     "exact_counts": [
-      "exactly one gate",
-      "exactly one iron latch"
+      "exactly one street",
+      "exactly one row of house fronts"
     ],
-    "emotional_intent": "quiet open countryside and a calm sense of home in the region",
-    "what_the_image_says": "a weathered field gate on a frosted meadow of the high Westerwald"
+    "emotional_intent": "a calm village street where plain front doors are part of the local character",
+    "what_the_image_says": "a quiet row of house fronts with plain wooden front doors in winter"
   },
   "scene": {
-    "location": "an open high meadow on a plateau in the hills of central Hesse in winter",
+    "location": "a quiet village street in a small town in central Hesse in winter with pale overcast light",
     "details": [
-      "A soft grey sky covers the land evenly",
-      "A narrow gravel track runs along the fence at the lower left",
-      "Dry grass and small frost crystals fill the foreground"
+      "Dry leaves lie in the gutter, far out of focus",
+      "A pale grey sky lies above the roofs",
+      "A bare tree stands far away at the end of the street, out of focus"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,15 +44,16 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "dry grass",
-      "gravel track"
+      "bare tree out of focus",
+      "dry leaves in the gutter"
     ],
     "props_forbidden": [
       "house numbers",
-      "street furniture",
-      "fire notices",
+      "name plates",
+      "street signs",
       "parked cars",
-      "buildings",
+      "mailboxes",
+      "people",
       "anything with text, numbers or logos",
       "decorative clutter"
     ],
@@ -74,8 +75,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "right",
       "rules": [
-        "The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the left part of the frame and faces slightly towards the calm zone.",
+        "The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -93,8 +94,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view at knee height from the meadow side, the gate sits in the left third of the frame, the right two thirds show open frosted meadow and a soft grey sky",
-    "focus_point": "the iron latch on the near side of the gate",
+    "angle": "wide eye-level view along a quiet village street in winter, the row of house fronts sits in the left half of the frame, the right half stays calm with pale wall and grey sky",
+    "focus_point": "the plain wooden front door of the nearest house",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -172,10 +173,13 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
+    "Facades in fine plaster, natural stone or clinker brick; window frames in white or anthracite.",
     "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
     "Escutcheons and handles in brushed stainless steel."
   ],
   "hardware_rules": [
+    "House numbers, door signs, name plates and bells are blank or not visible.",
+    "Windows reflect the sky softly; no people are visible inside.",
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
     "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",

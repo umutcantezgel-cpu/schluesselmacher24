@@ -3,9 +3,9 @@
   "headline": "Einzelschlüssel einfach erklärt",
   "unterzeile": "Er öffnet nur die ihm zugeordneten Türen, nicht die ganze Anlage",
   "slides": [],
-  "caption_instagram": "Ein Schlüssel, der nur seine Türen öffnet: der Einzelschlüssel.\n\nEin Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\nDas ist typisch für Betriebe und Verwaltungen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.\n\nEine Gleichschließung unterscheidet dagegen nicht zwischen Personen.",
-  "caption_facebook": "Der Begriff aus unserem Lexikon: der Einzelschlüssel.\n\nEr öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\nSollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.",
-  "caption_linkedin": "Im Lexikon unserer Schlüssel Schmiede erklären wir Begriffe der Schließtechnik: den Einzelschlüssel.\n\nEin Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.\n\nSollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Eine Gleichschließung unterscheidet dagegen nicht zwischen Personen.\n\nMehr Begriffe erklären wir im Lexikon.",
+  "caption_instagram": "Ein Schlüssel, der nur seine Türen öffnet: der Einzelschlüssel.\n\nEin Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\nDas ist typisch für Betriebe und Verwaltungen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.\n\nEine Gleichschließung unterscheidet nicht zwischen Personen.",
+  "caption_facebook": "Was ist ein Einzelschlüssel?\n\nEr öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\nSollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.",
+  "caption_linkedin": "Der Einzelschlüssel ist ein Begriff aus der Schließtechnik, der in Betrieben und Verwaltungen eine Rolle spielt.\n\nEin Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.\n\nSollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Eine Gleichschließung unterscheidet nicht zwischen Personen.\n\nZu HS und GHS gibt es eine eigene Anleitung, die diese Abkürzungen erklärt.",
   "caption_google": "Ein Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.",
   "story_text": "Einzelschlüssel: öffnet nur die ihm zugeordneten Türen",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Hauptschlüssel",
     "Schließanlage"
   ],
-  "alt_text": "KI-generierte Illustration: vier schlichte Stahlschlüssel liegen in einer Reihe auf einem dunklen Holztisch, eine Hand legt den letzten Schlüssel dazu, im hellen Tageslicht.",
+  "alt_text": "KI-generierte Illustration: mehrere schlichte Stahlschlüssel liegen in einer Reihe auf einem dunklen Holztisch, eine Hand legt den letzten Schlüssel dazu, im hellen Tageslicht.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -43,7 +43,7 @@
       "haende"
     ],
     "kamera": "haende",
-    "camera_angle": "side view at table height, the row of keys fills the middle of the frame, the upper third stays calm and empty",
+    "camera_angle": "side view at table height, the row of keys sits in the lower half of the frame, the upper half stays calm and empty",
     "subject_main": "a row of four plain steel keys lying on a dark wooden table, with one hand placing the last key into the row",
     "subject_details": [
       "The four keys have simple flat bows and no engraving, no marking and no emblem",

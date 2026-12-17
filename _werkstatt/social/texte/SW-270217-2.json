@@ -3,9 +3,9 @@
   "headline": "Videoüberwachung: Planung, Montage, App",
   "unterzeile": "Wir planen die Kameras und montieren sie. Die Bilder sehen Sie per App.",
   "slides": [],
-  "caption_instagram": "Videoüberwachung von der Planung bis zur App: So läuft das bei uns ab.\n\nWir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Die Aufzeichnung läuft vor Ort oder im Netzwerk. Der Zugriff per App funktioniert im eigenen Netz oder über eine gesicherte Verbindung.\n\nBei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben. Den ersten Schritt machen Sie mit dem Sicherheitscheck auf unserer Website.",
-  "caption_facebook": "Videoüberwachung: Wir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Die Aufzeichnung läuft vor Ort oder im Netzwerk. Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben.\n\nDen Sicherheitscheck starten Sie auf unserer Website.",
-  "caption_linkedin": "Bei der Videoüberwachung planen wir zuerst und montieren danach die Kameras.\n\nWir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen. Die Aufzeichnung läuft vor Ort oder im Netzwerk.\n\nFür die Nutzung gilt: Sie sehen die Bilder per App und können sie aufzeichnen. Der Zugriff funktioniert im eigenen Netz oder über eine gesicherte Verbindung.\n\nBei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben. Den Einstieg bietet der Sicherheitscheck auf unserer Website.",
+  "caption_instagram": "Videoüberwachung von der Planung bis zur App: So läuft das bei uns ab.\n\nWir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Die Aufzeichnung läuft vor Ort oder im Netzwerk. Der Zugriff per App funktioniert im eigenen Netz oder über eine gesicherte Verbindung.\n\nBei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben.",
+  "caption_facebook": "Videoüberwachung: Wir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Die Aufzeichnung läuft vor Ort oder im Netzwerk. Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben.",
+  "caption_linkedin": "Von der Planung bis zur App: So läuft die Videoüberwachung bei uns ab.\n\nWir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen. Die Aufzeichnung läuft vor Ort oder im Netzwerk.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Der Zugriff per App funktioniert im eigenen Netz oder über eine gesicherte Verbindung.\n\nBei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben.\n\nMehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.",
   "caption_google": "Wir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen. Sie sehen die Bilder per App, die Aufzeichnung läuft vor Ort oder im Netzwerk. Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben.",
   "story_text": "Videoüberwachung: Bilder per App, Planung zuerst",
   "hashtags_thema": [
@@ -39,6 +39,10 @@
     {
       "aussage": "Rechtliche Vorgaben bei den Blickfeldern",
       "zitat": "Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben"
+    },
+    {
+      "aussage": "Mehraufwand vor Ort abgesprochen",
+      "zitat": "Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis."
     }
   ],
   "motiv": {
@@ -47,7 +51,7 @@
       "gebaeude"
     ],
     "kamera": "makro",
-    "camera_angle": "close macro view from slightly below, the camera housing fills most of the frame width",
+    "camera_angle": "close macro view from slightly below, the camera housing sits in the upper half of the frame and fills most of its width",
     "subject_main": "a small matte grey camera housing with a round lens hood, mounted in front of a pale window frame in winter light",
     "subject_details": [
       "The housing has a rounded body with a clean seam and a flat base plate",

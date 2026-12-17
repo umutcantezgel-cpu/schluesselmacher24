@@ -19,10 +19,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "The card is flat and rectangular with rounded corners and a smooth matt finish",
       "The key fob is a small disc in dark grey plastic with a metal ring for attaching it to a key ring",
-      "A small chip shape is visible inside the fob as a faint outline",
       "The reader panel is a flat dark rectangle mounted on a short steel post at the edge of the frame",
       "The reader panel has a small round indicator area with no markings",
-      "The grain of the wooden table runs diagonally across the frame"
+      "The grain of the wooden table runs diagonally across the frame",
+      "The fob surface is smooth and unmarked, with no visible parts inside"
     ],
     "exact_counts": [
       "exactly one card",
@@ -68,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +87,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close view at table height from the front, the objects fill the lower two thirds of the frame and the upper third stays calm",
+    "angle": "close view at table height from the front, the objects fill the lower half of the frame and the upper half stays calm",
     "focus_point": "the card lying in front of the reader panel",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

@@ -9,7 +9,7 @@
     },
     {
       "titel": "Die Bausteine",
-      "text": "Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung."
+      "text": "Mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung besteht eine solche Anlage. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen."
     },
     {
       "titel": "Im Alltag und im Notfall",
@@ -22,7 +22,7 @@
   ],
   "caption_instagram": "DIN EN 13637 regelt elektrisch gesteuerte Fluchttüranlagen. Die Norm legt Anforderungen und Prüfverfahren für Türen in Fluchtwegen fest.\n\nEine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.\n\nIm Alltag bleibt eine Fluchttür mit einer solchen Anlage elektrisch verriegelt. Das Auslöseelement gibt sie im Notfall frei.\n\nFür rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.\n\nWischen Sie durch die Folien für die Kurzfassung.",
   "caption_facebook": "DIN EN 13637 legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest.\n\nEine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Im Alltag bleibt die Fluchttür elektrisch verriegelt, und das Auslöseelement gibt sie im Notfall frei.\n\nFür rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
-  "caption_linkedin": "Für alle, die Fluchtwege planen, betreuen oder ausstatten: DIN EN 13637 im Überblick.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest. Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.\n\nFür die Praxis heißt das: Mit einer solchen Anlage bleibt eine Fluchttür im Alltag elektrisch verriegelt. Das Auslöseelement gibt sie im Notfall frei.\n\nAbgrenzung: Für rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125. Beide Fälle sollten in der Planung klar getrennt sein.",
+  "caption_linkedin": "DIN EN 13637 legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest. Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.\n\nMit einer solchen Anlage bleibt eine Fluchttür im Alltag elektrisch verriegelt, und das Auslöseelement gibt sie im Notfall frei.\n\nFür rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
   "caption_google": "DIN EN 13637 legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest. Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung.",
   "story_text": "DIN EN 13637: Anforderungen an elektrisch gesteuerte Fluchttüren",
   "hashtags_thema": [
@@ -60,7 +60,7 @@
       "elektronik"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight top down view over a light wooden table, the push bar and the module sit on the right two thirds of the frame and the left third stays free",
+    "camera_angle": "straight top down view over a light wooden table, the push bar and the module sit on the right half of the frame and the left half stays free",
     "subject_main": "a brushed steel push bar with a flat release plate and a small grey electronic control module lying side by side on a light wooden table",
     "subject_details": [
       "The push bar is a straight brushed steel bar with rounded ends and two plain fixing brackets",
@@ -75,7 +75,7 @@
       "exactly one push bar",
       "exactly one control module"
     ],
-    "scene_location": "a plain workshop table made of pale oak in winter daylight, with a neutral grey wall far behind",
+    "scene_location": "a plain workshop table made of pale oak in winter daylight",
     "scene_details": [
       "A folded dark cloth lies at the far edge of the table",
       "Soft daylight falls from the upper left onto the wood",
@@ -98,6 +98,6 @@
     "intent_en": "a calm top down view of safety hardware on a workbench, precise and technical",
     "story_en": "a steel push bar and a small control module prepared for an escape door system",
     "focus_point_en": "the release plate on the push bar",
-    "pruefen_de": "Genau eine Druckstange aus Stahl, genau ein kleines Steuermodul, keine Schrift oder Prägung, keine Hände, linke Bilddrittel ruhig für Text."
+    "pruefen_de": "Genau eine Druckstange aus Stahl, genau ein kleines Steuermodul, keine Schrift oder Prägung, keine Hände, rechte Bildhälfte ruhig für Text."
   }
 }

@@ -17,11 +17,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "a plain small scooter key with a dark rubber key head lying on the worn dark seat cover of a small scooter, the scooter frame in soft focus",
     "details": [
-      "The key has a simple black rubber head with a smooth surface and no markings",
-      "The steel shank is short and plain with a clean cut profile at the tip",
+      "The key has a simple black rubber bow with a smooth surface and no markings",
+      "The steel blade is short and plain with a clean cut profile at the tip",
       "The seat cover is dark grey with fine stitching and a few light marks from wear",
       "The metal frame beside the seat is matt grey with no badge",
-      "The key lies with its shank pointing to the right, parallel to the seat edge",
+      "The key lies with its blade pointing to the right, parallel to the seat edge",
       "A light frost covers the outer edge of the seat, showing the winter season"
     ],
     "exact_counts": [
@@ -76,8 +76,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -95,7 +95,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "half view from slightly above and to the side, the key rests on the seat in the lower two thirds of the frame, the top third stays calm",
+    "angle": "half view from slightly above and to the side, the key rests on the seat in the lower half of the frame, the top half stays calm",
     "focus_point": "the scooter key with its dark rubber head on the seat",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

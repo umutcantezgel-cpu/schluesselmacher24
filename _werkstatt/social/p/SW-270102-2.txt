@@ -19,7 +19,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "The door leaf is smooth and white with a plain grey steel frame",
       "The lever handle is brushed steel and points towards the hinge side of the door",
-      "A round steel escutcheon with a cylinder sits beside the handle at a natural height",
+      "The lever handle is brushed steel with a plain rounded end",
       "A plain grey doormat lies in front of the threshold",
       "The door is fully closed with no gap at the frame",
       "Soft daylight falls on the door from a stairwell window at the side"
@@ -73,8 +73,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,7 +92,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "half close eye level view across a stair landing, the closed flat door fills the lower two thirds of the frame and the top third stays calm",
+    "angle": "half close eye level view across a stair landing, the closed flat door fills the lower half of the frame and the top half stays calm",
     "focus_point": "the lever handle and the escutcheon with the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

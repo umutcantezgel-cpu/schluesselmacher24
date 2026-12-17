@@ -5,7 +5,7 @@
   "slides": [],
   "caption_instagram": "Was steckt hinter dem Begriff elektronischer Schließzylinder?\n\nEr hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Ist das Medium berechtigt, gibt er den Zylinder frei, und Sie schließen mit dem Knauf.\n\nGeht ein Medium verloren, wird es gesperrt. Der Zylinder muss dafür nicht getauscht werden.",
   "caption_facebook": "Was steckt hinter dem Begriff elektronischer Schließzylinder?\n\nEr hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Ist das Medium berechtigt, gibt er den Zylinder frei.\n\nGeht ein Medium verloren, wird es gesperrt. Der Zylinder muss dafür nicht getauscht werden.",
-  "caption_linkedin": "Für Hausverwaltungen und Planer ein Begriff, der bei Zutrittslösungen wichtig ist: der elektronische Schließzylinder.\n\nEr hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Ist das Medium berechtigt, gibt er den Zylinder frei, und Sie schließen mit dem Knauf.\n\nGeht ein Medium verloren, wird es gesperrt. Der Zylinder muss dafür nicht getauscht werden.",
+  "caption_linkedin": "Für Hausverwaltungen und Planer: Der elektronische Schließzylinder in einfachen Worten.\n\nEr hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Ist das Medium berechtigt, gibt er den Zylinder frei, und Sie schließen mit dem Knauf.\n\nGeht ein Medium verloren, wird es gesperrt. Der Zylinder muss dafür nicht getauscht werden.",
   "caption_google": "Was ist ein elektronischer Schließzylinder? Er hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie. Statt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone.",
   "story_text": "Elektronischer Schließzylinder: statt Schlüssel ein Medium",
   "hashtags_thema": [
@@ -46,7 +46,7 @@
       "zylinder"
     ],
     "kamera": "makro",
-    "camera_angle": "close macro view from slightly above, the cylinder fills the right third of the frame height, the left two thirds stay soft and dark",
+    "camera_angle": "close macro view from slightly above, the cylinder fills the right half of the frame height, the left half stay soft and dark",
     "subject_main": "the outer side of a brushed steel electronic cylinder mounted in a dark wooden door, with a small round dark sensor window in the front plate",
     "subject_details": [
       "The cylinder front is a flat round plate of brushed steel with fine concentric machining lines",
@@ -79,6 +79,6 @@
     "intent_en": "calm, precise hardware detail of a modern lock in a traditional door",
     "story_en": "a brushed steel cylinder in an existing door, ready for an electronic access solution",
     "focus_point_en": "the small sensor window in the upper part of the steel plate",
-    "pruefen_de": "Genau ein Zylinder aus gebürstetem Stahl, ein kleines dunkles Sensorfenster, keine Schrift, keine Prägung, keine Hausnummer; linkes Drittel des Bildes ruhig für Text."
+    "pruefen_de": "Genau ein Zylinder aus gebürstetem Stahl, ein kleines dunkles Sensorfenster, keine Schrift, keine Prägung, keine Hausnummer; linke Hälfte des Bildes ruhig für Text."
   }
 }

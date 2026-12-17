@@ -1,11 +1,11 @@
 {
   "id": "SW-270330-3",
   "headline": "Linden im Landkreis Gießen",
-  "unterzeile": "Zwei Stadtteile, eine Postleitzahl 35440 und zwei Namensvettern in Gießen",
+  "unterzeile": "Stadtteile, Postleitzahl und die Verwechslung mit Gießener Stadtteilen",
   "slides": [],
-  "caption_instagram": "Linden ist eine Kleinstadt im Landkreis Gießen. Wer dort eine Adresse nennt, sollte den Stadtteil dazusagen.\n\nLinden hat genau zwei Stadtteile, und einer davon ist Großen-Linden. Die Stadt entstand am 1. Januar 1977 aus dem Zusammenschluss zweier Orte.\n\nFür das ganze Stadtgebiet gilt die Postleitzahl 35440. Der Name klingt ähnlich wie Kleinlinden und Lützellinden. Diese beiden Stadtteile von Gießen haben die Postleitzahl 35398.\n\nDer alte Kern von Großen-Linden ist als Gesamtanlage denkmalgeschützt. Soll dort eine alte Haustür einen anderen Beschlag oder ein neues Schloss bekommen, fragen Sie vorher bei der Denkmalschutzbehörde nach, ob das genehmigt werden muss.\n\nNennen Sie am Telefon deshalb den Stadtteil samt Straße.",
-  "caption_facebook": "Linden hat genau zwei Stadtteile, und einer davon ist Großen-Linden. Für das ganze Stadtgebiet gilt die Postleitzahl 35440.\n\nKleinlinden und Lützellinden sind Stadtteile der Stadt Gießen mit der Postleitzahl 35398. Nennen Sie am Telefon deshalb den Stadtteil samt Straße.",
-  "caption_linkedin": "Linden im Landkreis Gießen hat einen Namen, der leicht verwechselt wird.\n\nLinden ist eine Kleinstadt im Landkreis Gießen (Mittelhessen) und hat genau zwei Stadtteile, darunter Großen-Linden. Die Stadt entstand am 1. Januar 1977 aus dem Zusammenschluss zweier Orte.\n\nFür das ganze Stadtgebiet gilt die Postleitzahl 35440. Eine Verwechslung liegt nahe: Kleinlinden und Lützellinden sind Stadtteile der Stadt Gießen mit der Postleitzahl 35398.\n\nNennen Sie am Telefon deshalb den Stadtteil samt Straße.\n\nDer alte Kern von Großen-Linden ist als Gesamtanlage denkmalgeschützt. Soll dort eine alte Haustür einen anderen Beschlag oder ein neues Schloss bekommen, fragen Sie vorher bei der Denkmalschutzbehörde nach, ob das genehmigt werden muss.",
+  "caption_instagram": "Linden ist eine Kleinstadt im Landkreis Gießen. Wer dort anruft, nennt den Stadtteil samt Straße.\n\nLinden hat genau zwei Stadtteile, darunter Großen-Linden. Die Stadt entstand am 1. Januar 1977 aus dem Zusammenschluss von Großen-Linden und Leihgestern.\n\nFür das ganze Stadtgebiet gilt die Postleitzahl 35440. Kleinlinden und Lützellinden klingen nach Linden, sind aber Stadtteile der Stadt Gießen mit der Postleitzahl 35398.\n\nDer alte Kern von Großen-Linden ist als Gesamtanlage denkmalgeschützt. Soll dort eine alte Haustür einen anderen Beschlag oder ein neues Schloss bekommen, fragen Sie vorher bei der Denkmalschutzbehörde nach, ob das genehmigt werden muss.\n\nNennen Sie am Telefon deshalb den Stadtteil samt Straße.",
+  "caption_facebook": "Linden hat genau zwei Stadtteile, darunter Großen-Linden. Für das ganze Stadtgebiet gilt die Postleitzahl 35440.\n\nKleinlinden und Lützellinden sind Stadtteile der Stadt Gießen mit der Postleitzahl 35398. Nennen Sie am Telefon deshalb den Stadtteil samt Straße.",
+  "caption_linkedin": "Linden im Landkreis Gießen: Kleinlinden und Lützellinden klingen nach Linden, gehören aber zur Stadt Gießen.\n\nLinden ist eine Kleinstadt im Landkreis Gießen (Mittelhessen) und hat genau zwei Stadtteile, darunter Großen-Linden. Die Stadt entstand am 1. Januar 1977 aus dem Zusammenschluss von Großen-Linden und Leihgestern.\n\nFür das ganze Stadtgebiet gilt die Postleitzahl 35440. Kleinlinden und Lützellinden sind Stadtteile der Stadt Gießen mit der Postleitzahl 35398.\n\nNennen Sie am Telefon deshalb den Stadtteil samt Straße.\n\nDer alte Kern von Großen-Linden ist als Gesamtanlage denkmalgeschützt. Soll dort eine alte Haustür einen anderen Beschlag oder ein neues Schloss bekommen, fragen Sie vorher bei der Denkmalschutzbehörde nach, ob das genehmigt werden muss.",
   "caption_google": "Linden ist eine Kleinstadt im Landkreis Gießen mit genau zwei Stadtteilen, darunter Großen-Linden. Für das ganze Stadtgebiet gilt die Postleitzahl 35440. Nennen Sie uns am Telefon bitte den Stadtteil samt Straße.",
   "story_text": "Linden: zwei Stadtteile, eine Postleitzahl 35440",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Ortskunde",
     "Mittelhessen"
   ],
-  "alt_text": "KI-generierte Illustration: ein graues Holztor in einem niedrigen Zaun am Rand einer feuchten Wiese, dahinter ein Kiesweg im Morgennebel, am Horizont verschwimmen bewaldete Hügel.",
+  "alt_text": "KI-generierte Illustration: Dächer einer kleinen Hügelstadt im Morgennebel, von einer erhöhten Stelle gesehen, links weicher grauer Dunst.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -47,46 +47,43 @@
   ],
   "motiv": {
     "objektklassen": [
-      "tuer"
+      "gebaeude"
     ],
-    "kamera": "halbnah",
-    "camera_angle": "half close eye level view along a misty meadow path, the weathered wooden gate fills about half the frame height in the right third and the left side stays calm and empty",
-    "subject_main": "a weathered grey wooden gate in a low fence at the edge of a damp meadow, a narrow gravel path leading away into a misty valley in early spring",
+    "kamera": "weit",
+    "camera_angle": "elevated view from a hillside over the rooftops, the roofs fill the right half of the frame and the left half stays calm and soft in mist",
+    "subject_main": "the rooftops of a small hillside town with old red clay tiles and a few chimneys, seen from a slightly raised viewpoint on a misty morning",
     "subject_details": [
-      "The gate has two upright posts and a few horizontal planks",
-      "The wood is grey and cracked, with fine silver grain",
-      "A plain iron latch sits at a natural height on the gate",
-      "The low fence runs to both sides in a line of old posts",
-      "The wet gravel path curves gently into the distance",
-      "Bare hedge branches frame the upper edge of the frame",
-      "A thin mist hangs above the valley floor"
+      "The roofs are old red clay tiles with a soft, even texture",
+      "A few chimneys rise above the roof line",
+      "Low mist lies between the houses and the valley floor",
+      "Bare trees stand at the edge of the frame",
+      "Soft grey light comes from above and falls evenly across the roofs",
+      "The roof edges are simple and calm, without ornaments"
     ],
     "counts": [
-      "exactly one wooden gate",
-      "exactly one gravel path"
+      "exactly one hillside town"
     ],
-    "scene_location": "a damp meadow edge above a river valley in central Hesse on an early spring morning, low mist",
+    "scene_location": "a small hillside town in central Hesse on an early spring morning, roofs stepping down into a misty valley",
     "scene_details": [
-      "Pale early spring grass covers the meadow",
-      "Soft grey light comes from above",
-      "In the far distance the outline of wooded hills fades into the mist",
-      "No houses and no vehicles are visible"
+      "The sky is pale grey and soft",
+      "The hills in the far distance fade into the mist",
+      "No readable windows and no visible writing of any kind"
     ],
     "props_allowed": [
-      "bare hedge branches",
-      "a low fence of old posts"
+      "bare trees out of focus"
     ],
     "props_forbidden": [
       "house numbers",
-      "mailboxes",
-      "street furniture",
-      "parked cars"
+      "street signs",
+      "parked cars",
+      "people",
+      "lettering"
     ],
     "haende": false,
     "aussen": true,
-    "intent_en": "quiet local feeling; a familiar lane and meadow of the region",
-    "story_en": "a weathered wooden gate at the edge of a misty meadow above a valley in central Hesse",
-    "focus_point_en": "the iron latch on the wooden gate",
-    "pruefen_de": "Genau ein Holztor, genau ein Kiesweg, keine Häuser, keine Schilder, keine Autos, linke Bildhälfte ruhig und frei für Text."
+    "intent_en": "quiet local feeling; a small town on a hill in the morning mist",
+    "story_en": "the rooftops of a small hillside town in morning mist, seen from above",
+    "focus_point_en": "the red roofs in the middle of the frame",
+    "pruefen_de": "Dächer einer kleinen Hügelstadt im Morgennebel, keine Schilder, keine Schrift, keine Autos, keine Personen, linke Bildhälfte ruhig und frei für Text."
   }
 }

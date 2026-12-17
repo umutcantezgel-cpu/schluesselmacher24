@@ -15,26 +15,26 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "two bare hands sliding a small brass key across a pale wooden table towards the lens, as if handing it over",
+    "main": "an open plain cardboard box with a blank pale slip tucked inside, a small brass key resting beside it on a pale wooden table",
     "details": [
-      "Only the hands and the wrists are visible, relaxed and clean",
-      "The brass key has a plain oval bow without any engraving and a simple flat bit",
-      "The key rests between the fingertips with its bit pointing away from the lens",
-      "The sleeves are plain dark grey cloth, rolled back to the wrist",
-      "The pale wooden table shows fine natural grain",
-      "Soft light falls from the side and makes the brass warm"
+      "The cardboard box is plain brown with soft folds and no printing",
+      "The pale slip sticks out of the box and has a blank surface",
+      "The brass key has a plain oval bow and a simple flat bit",
+      "The wood shows fine natural grain",
+      "Soft daylight from the side falls across the box and the key",
+      "The box edges are slightly worn and calm"
     ],
     "exact_counts": [
-      "exactly two hands",
+      "exactly one open box",
       "exactly one brass key"
     ],
-    "emotional_intent": "trustworthy handover; a calm and careful exchange of a key to the workshop",
-    "what_the_image_says": "two hands handing over a brass key on a pale wooden table, a calm and trusted exchange"
+    "emotional_intent": "a calm and orderly shipment; the slip that belongs with a parcel",
+    "what_the_image_says": "an open cardboard box with a blank slip and a brass key on a pale wooden table"
   },
   "scene": {
-    "location": "a pale wooden table in a small workshop, soft daylight from the side, a plain warm wall in the background",
+    "location": "a pale wooden table in a small workshop in early spring, soft daylight from the side, a plain pale wall in the background",
     "details": [
-      "The table is clean and empty except for the key",
+      "The table is clean with faint traces of use",
       "A folded dark grey cloth lies far out of focus at the edge of the frame",
       "The background wall is pale and calm"
     ],
@@ -46,10 +46,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "a folded dark grey cloth out of focus"
     ],
     "props_forbidden": [
-      "packaging",
+      "packaging labels",
       "price tags",
-      "paper documents",
-      "envelopes",
+      "people",
+      "lettering",
+      "numbers",
+      "logos",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -65,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -80,12 +82,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 50 mm lens",
-    "aperture": "f/2.8 to f/4",
-    "distance": "close medium shot over the shoulder of the person working, only hands and forearms visible",
-    "height": "slightly above and behind the hands",
-    "angle": "close view at table height, the hands and the key fill the lower two thirds of the frame and the upper third stays calm and empty",
-    "focus_point": "the brass key between the fingertips",
+    "type": "full-frame digital camera with an 85 mm lens",
+    "aperture": "f/2.8 to f/4 with a soft background",
+    "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
+    "height": "slightly above the subject",
+    "angle": "close view at table height, the open box and the key sit in the lower half of the frame and the upper half stays calm and empty",
+    "focus_point": "the blank slip in the open box",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -163,15 +165,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Natural skin with fine texture, slightly work-worn but clean.",
     "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
     "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
-    "At most two hands, belonging to one adult; each hand has exactly five fingers with natural joints.",
-    "Short, clean nails; no rings, no watch, no bracelet, no tattoos, no gloves unless stated.",
-    "Only hands and forearms in plain dark work sleeves are visible; never a face, never a reflection of a face.",
-    "The hands hold the object in a natural, functional grip that makes sense for the task.",
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
     "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
     "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
@@ -181,7 +178,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "Hands are adult size and in proportion to keys and tools.",
     "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
@@ -216,11 +212,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "No screens with interface content, no watermark, no signature, no star or sparkle mark in any corner."
   ],
   "people": [
-    "At most two hands, belonging to one adult; each hand has exactly five fingers with natural joints.",
-    "Short, clean nails; no rings, no watch, no bracelet, no tattoos, no gloves unless stated.",
-    "Only hands and forearms in plain dark work sleeves are visible; never a face, never a reflection of a face.",
-    "The hands hold the object in a natural, functional grip that makes sense for the task.",
-    "No face, no full person, no reflection of a person."
+    "No people, no faces, no bodies, also not in mirrors, windows or reflections.",
+    "Exception only if hands are explicitly requested in this specification; then the hand rules apply."
   ],
   "legal_and_brand_safety": [
     "The image must not resemble any real manufacturer's product, packaging or design.",
@@ -251,6 +244,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "people",
     "face",
     "portrait",
+    "body",
     "reflection of a person",
     "crowd",
     "damaged objects",

@@ -3,9 +3,9 @@
   "headline": "Tür zugefallen? So läuft die Öffnung ab",
   "unterzeile": "Sie sagen uns, wo Sie stehen, und ob die Tür zugefallen oder abgeschlossen ist",
   "slides": [],
-  "caption_instagram": "Tür zugefallen oder abgeschlossen? Dann hilft ein klarer Ablauf.\n\nZugefallene und abgeschlossene Türen in Wetzlar öffnen wir vor Ort. Sie sagen uns zuerst, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nDanach kommen wir zu Ihnen und öffnen die Tür. Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.\n\nSpeichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.",
-  "caption_facebook": "Tür zugefallen oder abgeschlossen? Wir öffnen zugefallene und abgeschlossene Türen in Wetzlar vor Ort.\n\nSie sagen uns vorab, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nLiegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.",
-  "caption_linkedin": "Die Öffnung zugefallener oder abgeschlossener Türen gehört zu den Einsätzen, bei denen ein klarer Ablauf zählt. Auch für Hausverwaltungen und Betriebe, die solche Fälle organisieren, lohnt der Blick auf die Einzelheiten.\n\nWir öffnen zugefallene und abgeschlossene Türen in Wetzlar vor Ort. Vorab klären wir drei Dinge: wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nVor Ort öffnen wir die Tür. Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.\n\nWir arbeiten von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen.",
+  "caption_instagram": "Zugefallene und abgeschlossene Türen in Wetzlar öffnen wir vor Ort. So läuft es ab:\n\n1. Sie sagen uns, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n2. Den Festpreis samt Anfahrt nennen wir Ihnen vorab am Telefon, bevor wir losfahren.\n3. Vor Ort öffnen wir die Tür. Mehraufwand, etwa bei einer Sicherheitstür, besprechen wir vorher mit Ihnen, nie ohne Ihr Einverständnis.\n4. Sie zahlen den vereinbarten Preis bar, mit EC- oder Kreditkarte.\n\nLiegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.\n\nSpeichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.",
+  "caption_facebook": "Tür zugefallen oder abgeschlossen? Wir öffnen zugefallene und abgeschlossene Türen in Wetzlar vor Ort.\n\nSie sagen uns vorab, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nMehraufwand, etwa bei einer Sicherheitstür, besprechen wir vorher mit Ihnen, nie ohne Ihr Einverständnis.\n\nLiegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.",
+  "caption_linkedin": "Zugefallene und abgeschlossene Türen öffnen wir in Wetzlar vor Ort. Der Ablauf im Einsatz:\n\nSie sagen uns vorab, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nDen Festpreis samt Anfahrt nennen wir Ihnen vorab am Telefon, bevor wir losfahren. Vor Ort öffnen wir die Tür. Mehraufwand, etwa bei einer Sicherheitstür, besprechen wir vorher mit Ihnen, nie ohne Ihr Einverständnis. Sie zahlen den vereinbarten Preis bar, mit EC- oder Kreditkarte.\n\nLiegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht. Speichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.\n\nWir arbeiten von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen.",
   "caption_google": "Zugefallene und abgeschlossene Türen öffnen wir in Wetzlar vor Ort. Sie sagen uns vorab, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt. Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.",
   "story_text": "Tür zugefallen: wir öffnen vor Ort in Wetzlar",
   "hashtags_thema": [
@@ -29,6 +29,14 @@
       "zitat": "Vor Ort öffnen wir die Tür."
     },
     {
+      "aussage": "Mehraufwand nur nach Absprache",
+      "zitat": "Mehraufwand, etwa bei einer Sicherheitstür, besprechen wir vorher mit Ihnen."
+    },
+    {
+      "aussage": "Bezahlung vor Ort",
+      "zitat": "Sie zahlen den vereinbarten Preis bar, mit EC- oder Kreditkarte."
+    },
+    {
       "aussage": "Nachweis Türöffnung",
       "zitat": "Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht."
     },
@@ -43,12 +51,12 @@
       "gebaeude"
     ],
     "kamera": "halbnah",
-    "camera_angle": "half close eye level view across a stair landing, the closed flat door fills the lower two thirds of the frame and the top third stays calm",
+    "camera_angle": "half close eye level view across a stair landing, the closed flat door fills the lower half of the frame and the top half stays calm",
     "subject_main": "a closed white apartment door on a bright stair landing of a modern block of flats, with a brushed steel lever handle on the right side",
     "subject_details": [
       "The door leaf is smooth and white with a plain grey steel frame",
       "The lever handle is brushed steel and points towards the hinge side of the door",
-      "A round steel escutcheon with a cylinder sits beside the handle at a natural height",
+      "The lever handle is brushed steel with a plain rounded end",
       "A plain grey doormat lies in front of the threshold",
       "The door is fully closed with no gap at the frame",
       "Soft daylight falls on the door from a stairwell window at the side"
@@ -78,6 +86,6 @@
     "intent_en": "a calm, orderly feeling in front of a closed apartment door",
     "story_en": "a closed apartment door on a quiet stair landing, the kind of door that falls shut behind you",
     "focus_point_en": "the lever handle and the escutcheon with the cylinder",
-    "pruefen_de": "Genau eine Wohnungstür mit Drücker zur Bandseite, Fußmatte ohne Schrift, kein Namensschild, keine Nummer, oberes Drittel ruhig für Text."
+    "pruefen_de": "Genau eine Wohnungstür mit Drücker, Fußmatte ohne Schrift, kein Namensschild, keine Nummer, obere Bildhälfte ruhig für Text."
   }
 }

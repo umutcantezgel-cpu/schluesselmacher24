@@ -1,36 +1,36 @@
 {
   "id": "SW-270221-2",
-  "headline": "PIN-Code: Zutritt ohne Schlüssel",
-  "unterzeile": "Eine Zahlenfolge statt Schlüssel, gut für wechselnde Personen.",
+  "headline": "PIN-Code: Zutritt per Zahlenfolge",
+  "unterzeile": "Gut für Räume mit wechselnden, kurz anwesenden Personen",
   "slides": [
     {
       "titel": "Was ein PIN-Code ist",
       "text": "Sie tippen eine Zahlenfolge an einer Tastatur ein. Mitnehmen müssen Sie nichts. Dafür muss der Code bekannt sein und geheim bleiben."
     },
     {
-      "titel": "Gut für wechselnde Personen",
-      "text": "Gut für Räume mit wechselnden, kurz anwesenden Personen."
+      "titel": "Für wechselnde Personen",
+      "text": "Ein PIN-Code ist gut für Räume mit wechselnden, kurz anwesenden Personen."
     },
     {
-      "titel": "Codes je Person, regelmäßig wechseln",
-      "text": "Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Häufig wird die Tastatur mit Karte oder Transponder eingesetzt."
+      "titel": "Codes vergeben und wechseln",
+      "text": "Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden."
     },
     {
-      "titel": "Unser Tipp",
-      "text": "Planen Sie vorab, für wen ein Code gilt und wie er gewechselt wird."
+      "titel": "Häufig mit Karte oder Transponder",
+      "text": "Häufig wird der PIN-Code in Kombination mit Karte oder Transponder eingesetzt."
     }
   ],
-  "caption_instagram": "Einen Zutritt ohne Schlüssel in der Tasche gibt es mit einem PIN-Code. Sie tippen eine Zahlenfolge an einer Tastatur ein. Mitnehmen müssen Sie nichts.\n\nDafür gilt eine Regel: Der Code muss bekannt sein und geheim bleiben.\n\nGut für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Häufig wird die Tastatur mit Karte oder Transponder eingesetzt.\n\nBei einer Öffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Ein PIN-Code öffnet mit einer Zahlenfolge an einer Tastatur. Mitnehmen müssen Sie dafür nichts. Der Code muss aber bekannt sein und geheim bleiben.\n\nGut für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden.\n\nBei einer Öffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus.",
-  "caption_linkedin": "Ein PIN-Code über eine Tastatur ist eine Zutrittsvariante für Räume mit wechselnden, kurz anwesenden Personen.\n\nDie Tastatur verlangt nichts zum Mitnehmen. Der Code muss bekannt sein und geheim bleiben. Gut passt das für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden, und häufig wird die Tastatur mit Karte oder Transponder eingesetzt.\n\nFür Hausverwaltungen, Betriebe und Planer heißt das: Vorab klären, für wen ein Code gilt und wie er gewechselt wird.",
-  "caption_google": "Ein PIN-Code öffnet über eine Tastatur mit einer Zahlenfolge. Der Code muss bekannt sein und geheim bleiben. Gut für Räume mit wechselnden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden.",
-  "story_text": "PIN-Code: eine Zahlenfolge statt Schlüssel",
+  "caption_instagram": "Beim PIN-Code tippen Sie eine Zahlenfolge an einer Tastatur ein. Mitnehmen müssen Sie nichts. Dafür muss der Code bekannt sein und geheim bleiben.\n\nEin PIN-Code ist gut für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden.\n\nHäufig wird der PIN-Code in Kombination mit Karte oder Transponder eingesetzt.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Beim PIN-Code tippen Sie eine Zahlenfolge an einer Tastatur ein. Mitnehmen müssen Sie nichts, dafür muss der Code bekannt sein und geheim bleiben.\n\nEin PIN-Code ist gut für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Häufig wird der PIN-Code in Kombination mit Karte oder Transponder eingesetzt.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Für Betriebe, Hausverwaltungen und Planer, die Zutrittslösungen vergleichen: Ein PIN-Code an einer Tastatur ist gut für Räume mit wechselnden, kurz anwesenden Personen.\n\nSo funktioniert es: Sie tippen eine Zahlenfolge an einer Tastatur ein. Mitnehmen müssen Sie nichts. Dafür muss der Code bekannt sein und geheim bleiben.\n\nFür die Vergabe gilt: Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden.\n\nHäufig wird der PIN-Code in Kombination mit Karte oder Transponder eingesetzt.",
+  "caption_google": "Beim PIN-Code tippen Sie eine Zahlenfolge an einer Tastatur ein, mitnehmen müssen Sie nichts. Dafür muss der Code bekannt sein und geheim bleiben. Gut für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden.",
+  "story_text": "PIN-Code: Zahlenfolge eintippen, nichts mitnehmen",
   "hashtags_thema": [
     "Zutrittssystem",
     "Tastatur",
     "Sicherheitstechnik"
   ],
-  "alt_text": "KI-generierte Illustration: eine schwarze Wandtastatur mit runden Tasten neben einem hellen Holztürrahmen, oben ein ruhiger heller Putz.",
+  "alt_text": "KI-generierte Illustration: eine schwarze Wandtastatur mit runden Tasten ohne Symbole neben einem hellen Holztürrahmen, darüber ruhiger heller Putz.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -58,8 +58,8 @@
       "zitat": "Häufig in Kombination mit Karte oder Transponder eingesetzt"
     },
     {
-      "aussage": "Nachweis Öffnung allgemein",
-      "zitat": "Bei einer Öffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus."
+      "aussage": "Nachweis Schlüssel anfertigen (Zutrittsmedien)",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
     }
   ],
   "motiv": {
@@ -68,13 +68,13 @@
       "tuer"
     ],
     "kamera": "nah",
-    "camera_angle": "close frontal view from slightly left, the keypad fills the centre of the frame, the door frame blurred at the edge",
+    "camera_angle": "close frontal view from slightly left, the keypad sits in the lower half of the frame, the upper half stays a calm pale wall",
     "subject_main": "a black wall mounted keypad with round raised buttons beside the pale wooden frame of a door",
     "subject_details": [
       "The keypad is a flat black rectangle with rounded corners, fixed to a pale wall at a natural height",
       "Its round buttons are raised slightly and carry no printed symbols or markings",
       "The edges of the keypad are sharp and sit neatly parallel to the door frame",
-      "Four small screws hold the keypad to a thin wall plate underneath",
+      "Four small screw heads sit in the corners of the keypad front",
       "The grain of the wooden door frame runs vertically along the right edge",
       "A faint shadow falls along the lower edge of the keypad"
     ],
@@ -82,9 +82,9 @@
       "exactly one keypad",
       "exactly one door frame"
     ],
-    "scene_location": "a plain hallway of a small commercial building in a quiet street in central Hesse in late winter",
+    "scene_location": "a plain hallway of a small commercial building in winter",
     "scene_details": [
-      "The upper third of the frame is a calm pale plaster wall without any fixtures",
+      "The upper half of the frame is a calm pale plaster wall without any fixtures",
       "A coat rack without coats is far out of focus at the far left",
       "Cold daylight comes in from the side and lies evenly on the wall"
     ],
@@ -105,6 +105,6 @@
     "intent_en": "calm and orderly access control for a shared room; quiet and trustworthy",
     "story_en": "a plain keypad beside a wooden door in a quiet building hallway",
     "focus_point_en": "the round keypad buttons",
-    "pruefen_de": "Genau eine Wandtastatur, runde Tasten ohne Symbole, keine Schrift, keine Karten oder Schlüssel, obere Bildfläche ruhig für Text."
+    "pruefen_de": "Genau eine Wandtastatur, runde Tasten ohne Symbole, keine Schrift, keine Karten oder Schlüssel, obere Bildhälfte ruhig für Text."
   }
 }

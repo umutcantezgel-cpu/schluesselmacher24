@@ -18,11 +18,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a brushed aluminium door closer body with its cover removed, lying on a dark walnut table seen from directly above, its folded arm lying beside it",
     "details": [
       "The closer body is a long rectangular housing with rounded ends and a fine brushed surface",
-      "The internal spring cylinder is visible inside the open housing as a dark grey tube",
       "The folded arm is a slim aluminium bar with a flat end and two small holes",
       "Two small steel screws lie in a neat pair beside the housing",
       "The walnut table has a deep grain and a matt finish",
-      "The edges of the housing catch a soft even light along their top sides"
+      "The edges of the housing catch a soft even light along their top sides",
+      "The housing shows clean machined edges and no markings"
     ],
     "exact_counts": [
       "exactly one door closer body",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight down from directly above onto the dark table, the closer body filling the centre and right part of the frame",
+    "angle": "straight down from directly above onto the dark table, the closer body lies in the right half of the frame, the left half stays calm dark walnut",
     "focus_point": "the open housing with the spring cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

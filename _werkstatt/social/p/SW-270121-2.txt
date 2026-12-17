@@ -20,9 +20,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The car is a dark grey modern vehicle seen only partly, with the edge of a driver's door and a side mirror in the frame",
       "The door edge is closed and the paint is clean and even, without any badges",
       "The programming device is a black handheld unit with a short grey cable that lies flat on the bench",
+      "The small screen of the device is dark and switched off",
       "The small car key has a plain black head and lies beside the device on the bench",
-      "The garage floor is pale grey concrete with faint tyre marks",
-      "Cool winter light enters from a high window at the left"
+      "The garage floor is pale grey concrete with faint tyre marks"
     ],
     "exact_counts": [
       "exactly one vehicle",
@@ -36,7 +36,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "location": "a small garage bay of a key workshop in winter with a pale concrete floor",
     "details": [
       "Cool winter light enters through a high window at the left",
-      "The upper third of the frame is a calm, plain wall area, kept quiet",
+      "The upper half of the frame is a calm, plain wall area, kept quiet",
       "The back wall is pale plaster with no objects in view",
       "A folded dark grey cloth lies out of focus on the bench at the lower right"
     ],
@@ -75,8 +75,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -94,7 +94,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide shot into a small garage bay, the car fills the right half of the frame and the bench stands in the foreground",
+    "angle": "wide shot into a small garage bay from slightly low, the car and the bench sit in the lower half of the frame, the upper half is a calm pale wall",
     "focus_point": "the programming device and the small car key on the bench",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

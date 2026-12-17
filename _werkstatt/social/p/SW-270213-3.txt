@@ -18,11 +18,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "main": "a brushed steel half cylinder clamped in a small steel vise on a wooden workbench, with the single keyway opening facing the camera",
     "details": [
       "The cylinder is a plain brushed steel half cylinder with a round front side",
-      "The keyway is a narrow slot in the middle of the front side, with clean edges and fine machining lines",
+      "The keyway is a narrow profiled keyway in the middle of the front side, with clean edges and fine machining lines",
       "The vise has soft brass jaws that hold the cylinder body firmly",
       "Fine metal filings lie on the wooden bench beside the vise, out of focus",
       "The front side shows no engraving and no marking",
-      "A small steel file lies on the bench next to the vise, out of focus"
+      "A small steel file lies on the bench next to the vise, out of focus",
+      "The cam is not visible from the front side"
     ],
     "exact_counts": [
       "exactly one half cylinder",
@@ -68,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close eye level view from the front, the keyway fills the centre of the frame, the vise and bench fill the upper part",
+    "angle": "close eye level view from the front, the keyway sits in the upper half of the frame, the vise and bench fill the upper part and the lower half stays calm",
     "focus_point": "the narrow keyway in the front side of the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -170,7 +171,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",

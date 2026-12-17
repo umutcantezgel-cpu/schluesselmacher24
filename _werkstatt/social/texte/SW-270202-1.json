@@ -5,7 +5,7 @@
   "slides": [],
   "caption_instagram": "Was ist eine Stiftzuhaltung? Die Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder.\n\nIn mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander. Eine Feder drückt sie in den Kern. Ohne Schlüssel sperren die Stifte den Kern.\n\nDer passende Schlüssel schiebt jedes Stiftpaar so weit, dass die Trennstelle genau an der Trennlinie zwischen Kern und Gehäuse liegt. Erst dann lässt sich der Kern drehen.\n\nDie Tiefe der Einschnitte am Schlüssel bestimmt, welche Stiftlängen passen. Diese Kombination heißt Schließung.",
   "caption_facebook": "Was ist eine Stiftzuhaltung? Die Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder. In mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander, eine Feder drückt sie in den Kern.\n\nDer passende Schlüssel schiebt jedes Stiftpaar so weit, dass die Trennstelle an der Trennlinie zwischen Kern und Gehäuse liegt. Erst dann lässt sich der Kern drehen.",
-  "caption_linkedin": "Fachbegriff: die Stiftzuhaltung.\n\nDie Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder. In mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander, eine Feder drückt sie in den Kern. Ohne Schlüssel sperren die Stifte den Kern.\n\nDer passende Schlüssel schiebt jedes Stiftpaar so weit, dass die Trennstelle zwischen den beiden Stiften genau an der Trennlinie zwischen Kern und Gehäuse liegt. Erst dann lässt sich der Kern drehen.\n\nFür die Praxis heißt das: Die Tiefe der Einschnitte am Schlüssel bestimmt, welche Stiftlängen passen. Diese Kombination heißt Schließung.\n\nWer Zylinder auswählt oder Schließungen betreut, sollte diese Grundlagen kennen.",
+  "caption_linkedin": "Fachbegriff: die Stiftzuhaltung.\n\nDie Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder. In mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander, eine Feder drückt sie in den Kern. Ohne Schlüssel sperren die Stifte den Kern.\n\nDer passende Schlüssel schiebt jedes Stiftpaar so weit, dass die Trennstelle zwischen den beiden Stiften genau an der Trennlinie zwischen Kern und Gehäuse liegt. Erst dann lässt sich der Kern drehen.\n\nDie Tiefe der Einschnitte am Schlüssel bestimmt, welche Stiftlängen passen. Diese Kombination heißt Schließung.",
   "caption_google": "Die Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder. Kernstift und Gehäusestift liegen in mehreren Bohrungen übereinander, eine Feder drückt sie in den Kern. Ohne Schlüssel sperren die Stifte den Kern.",
   "story_text": "Stiftzuhaltung: was im Profilzylinder den Kern sperrt",
   "hashtags_thema": [
@@ -43,11 +43,10 @@
   ],
   "motiv": {
     "objektklassen": [
-      "zylinder",
-      "werkzeug"
+      "zylinder"
     ],
     "kamera": "nah",
-    "camera_angle": "close side view slightly from above, the cut cylinder fills the lower two thirds of the frame, the top area stays calm",
+    "camera_angle": "close side view slightly from above, the cut cylinder fills the lower half of the frame, the top area stays calm",
     "subject_main": "a cross-sectioned steel profile cylinder model lying on a dark bench, the pin chambers open to view and short metal pins standing in a row",
     "subject_details": [
       "The cut surface shows several round bores in a straight row, each with a short pin pair one above the other",

@@ -13,21 +13,21 @@
     },
     {
       "titel": "Wer darf in welche Räume?",
-      "text": "Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung."
+      "text": "Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung."
     },
     {
       "titel": "Nachschlüssel nur mit Nachweis",
       "text": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest."
     },
     {
-      "titel": "Tipp: Unterlagen vorab",
-      "text": "Halten Sie eine Liste der Türen mit Lage bereit, dazu die Zahl der Parteien und der Schlüssel je Partei sowie Fotos der eingebauten Zylinder."
+      "titel": "Unterlagen für die Planung",
+      "text": "Für die Planung brauchen wir unter anderem eine Liste der Türen mit Lage, die Zahl der Parteien und der Schlüssel je Partei sowie Fotos der eingebauten Zylinder."
     }
   ],
-  "caption_instagram": "Haustür, Keller, Müllraum und Wohnungen: In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung.\n\nVerliert ein Mieter einen Schlüssel, hängt das Weitere davon ab, welche Türen der Schlüssel öffnet. Im Schließplan sehen Sie es sofort. Danach entscheiden Sie, ob ein Zylinder getauscht wird.\n\nNachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest.\n\nFür die Tür zwischen Treppenhaus und Keller gilt: Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.",
-  "caption_facebook": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte.",
-  "caption_linkedin": "Für Hausverwaltungen und die Wohnungswirtschaft beginnt Schließtechnik mit einer Liste: Welche Türen gibt es, wer braucht sie, und wie viele Schlüssel fallen an?\n\nIn einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat. Bei Mieterwechsel prüfen Sie die Rückgabe der Schlüssel anhand des Schließplans.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung.\n\nNachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest. Bei elektronischem Zutritt klären Sie, wer Zutrittsdaten sieht und wie lange sie gespeichert bleiben.\n\nFür die Tür zwischen Treppenhaus und Keller gilt nach der Musterbauordnung: Türen aus dem notwendigen Treppenraum zu Kellergeschossen sind feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.\n\nFür die Planung helfen eine Liste der Türen mit Lage, die Zahl der Parteien und der Schlüssel je Partei sowie Fotos der eingebauten Zylinder.",
-  "caption_google": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte.",
+  "caption_instagram": "Haustür, Keller, Müllraum und Wohnungen: In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung.\n\nVerliert ein Mieter einen Schlüssel, hängt das davon ab, welche Türen der Schlüssel öffnet. Im Schließplan sehen Sie es sofort. Danach entscheiden Sie, ob ein Zylinder getauscht wird.\n\nNachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nNach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.",
+  "caption_facebook": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Für Hausverwaltungen beginnt die Planung mit dem Bedarf: Welche Türen gibt es, wer braucht sie, und wie viele Schlüssel fallen an?\n\nIn einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat. Bei Mieterwechsel prüfen Sie die Rückgabe der Schlüssel anhand des Schließplans.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung.\n\nNachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei elektronischem Zutritt klären Sie, wer Zutrittsdaten sieht und wie lange sie gespeichert bleiben.\n\nNach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.\n\nFür die Planung helfen unter anderem eine Liste der Türen mit Lage, die Zahl der Parteien und der Schlüssel je Partei sowie Fotos der eingebauten Zylinder.",
+  "caption_google": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
   "story_text": "Wohnanlage: Haustür, Keller und Wohnungen im Schließplan",
   "hashtags_thema": [
     "Hausverwaltung",
@@ -96,7 +96,7 @@
       "gebaeude"
     ],
     "kamera": "weit",
-    "camera_angle": "wide eye level view of a stairwell hallway, the steel stair door sits in the upper two thirds of the frame and the lower third stays calm",
+    "camera_angle": "wide eye level view of a stairwell hallway, the steel stair door sits in the upper half of the frame and the lower half stays calm",
     "subject_main": "a grey steel stair door with a visible overhead door closer arm in a bright plain hallway of an apartment building",
     "subject_details": [
       "The door is a flush grey steel panel with a simple lever handle on the right side",
@@ -131,6 +131,6 @@
     "intent_en": "a tidy, safe and well kept shared entrance with a quiet, clear feeling",
     "story_en": "a closed steel stair door in a bright shared hallway, neat and well maintained",
     "focus_point_en": "the door closer arm and the handle",
-    "pruefen_de": "Genau eine Treppenhaustür aus Stahl mit Türschließer, keine Namen, keine Hausnummer, keine Menschen, untere Drittel ruhig für Text."
+    "pruefen_de": "Genau eine Treppenhaustür aus Stahl mit Türschließer, keine Namen, keine Hausnummer, keine Menschen, untere Hälfte ruhig für Text."
   }
 }

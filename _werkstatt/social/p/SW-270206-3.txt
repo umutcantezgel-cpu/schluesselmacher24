@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "four uncut key blanks in polished brass lying side by side on a steel workbench, with a fine metal file beside them",
+    "main": "a compact key cutting machine in steel and brass with an empty clamp, standing on a steel workbench, seen slightly from above",
     "details": [
-      "Each blank has a flat bow with a round hole and a straight blade with the profile shape along its edge",
-      "The blades are smooth, with no cuts or notches along the edge",
-      "The blanks lie parallel to each other, their bows aligned at the same end",
-      "The metal file lies diagonally across the lower left part of the bench, its teeth facing up",
-      "The polished metal shows fine tool marks",
-      "The bench is clean and matt"
+      "The machine is a compact housing with a flat top plate and a rounded front",
+      "The clamp at the front is open and empty, waiting for a key",
+      "A round cutter sits in a guard above the clamp, with no key inside",
+      "A plain dark knob stands at one side of the housing",
+      "The steel of the housing shows a satin finish and fine tool marks",
+      "No keys and no blanks are in view"
     ],
     "exact_counts": [
-      "exactly four key blanks",
-      "exactly one file"
+      "exactly one key cutting machine",
+      "exactly one empty clamp"
     ],
-    "emotional_intent": "careful craftsmanship; blanks prepared before cutting",
-    "what_the_image_says": "uncut key blanks prepared on a clean workbench in a small key workshop"
+    "emotional_intent": "careful craftsmanship; a key cutting machine ready before the first cut",
+    "what_the_image_says": "a key cutting machine with an empty clamp waits on a clean steel workbench"
   },
   "scene": {
     "location": "a clean steel workbench in a small workshop in winter, the surroundings out of focus",
     "details": [
       "The background is a row of dark wooden drawers, out of focus",
       "A folded dark grey cloth lies at the far edge of the bench",
-      "A few tiny metal filings lie on the bench near the file"
+      "A few tiny metal filings lie on the bench near the machine"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,7 +44,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a metal file",
       "a folded cloth",
       "tiny metal filings"
     ],
@@ -53,6 +52,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "price tags",
       "paper documents",
       "measuring tools with scales",
+      "blank keys",
+      "finished keys",
+      "card readers",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -68,8 +70,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -83,12 +85,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with an 85 mm lens",
-    "aperture": "f/2.8 to f/4 with a soft background",
-    "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
-    "height": "slightly above the subject",
-    "angle": "close view slightly from above at table height, the blanks lie in the upper two thirds of the frame and the lower third stays calm",
-    "focus_point": "the profile of the nearest blank",
+    "type": "full-frame digital camera with a 50 mm lens",
+    "aperture": "f/4",
+    "distance": "medium shot, the subject and its immediate surroundings are visible",
+    "height": "eye level or chest height",
+    "angle": "half close view slightly from above at table height, the subject sits in the upper half of the frame, the lower half stays calm",
+    "focus_point": "the empty clamp of the key cutting machine",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -166,15 +168,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
-    "Key bows plain metal or with a plain matt plastic cap.",
     "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used."
   ],
   "hardware_rules": [
-    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
-    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
-    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
-    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
     "Machines have no brand plate, no label and no display with readable content.",
     "Tools lie or hang in a physically plausible way with contact shadows.",
@@ -183,7 +179,6 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm.",
     "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
   ],
   "realism": [

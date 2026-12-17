@@ -1,7 +1,7 @@
 {
   "id": "SW-270209-2",
   "headline": "Kliniken: viele Bereiche, eigene Regeln",
-  "unterzeile": "Fluchttüren, Rauchabschnitte und Betäubungsmittel richtig geplant",
+  "unterzeile": "Fluchttüren, Rauchabschnitte und Betäubungsmittel im Überblick",
   "slides": [
     {
       "titel": "Viele Bereiche, eigene Regeln",
@@ -13,21 +13,21 @@
     },
     {
       "titel": "Rauchabschnitte im Flur",
-      "text": "Nach der Musterbauordnung teilen Rauchschutztüren Flure in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst."
+      "text": "Nach der Musterbauordnung teilen Rauchschutztüren Flure in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst und sind nicht abschließbar."
     },
     {
-      "titel": "Betäubungsmittel sicher lagern",
-      "text": "Betäubungsmittel lagern im Wertschutzschrank. Personal öffnet die Station, Gruppen und Bereiche sind im Berechtigungsplan festgelegt."
+      "titel": "Betäubungsmittel und Stationen",
+      "text": "Personal öffnet die Station, Besucher zu festen Zeiten. Betäubungsmittel lagern im Wertschutzschrank."
     },
     {
-      "titel": "Der erste Schritt",
-      "text": "Wir schauen uns die Türsituation an. Dazu brauchen wir Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen."
+      "titel": "Prüfung und Unterlagen",
+      "text": "Wir schauen uns die Türsituation an. Für die Planung brauchen wir Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen."
     }
   ],
-  "caption_instagram": "Kliniken haben viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke und Technik. Überall gilt: Fluchtwege müssen frei bleiben.\n\nElektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben. Bei Stromausfall geben sie von selbst frei.\n\nNach der Musterbauordnung teilen Rauchschutztüren Flure in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst und sind nicht abschließbar.\n\nStationen, Behandlungs- und Personalräume, Lager und Technik lassen sich mit Karte oder Transponder sichern. Gruppen und Bereiche sind im Berechtigungsplan festgelegt.\n\nFür den ersten Schritt schauen wir uns die Türsituation an. Dazu brauchen wir Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen.",
-  "caption_facebook": "Kliniken haben viele Bereiche mit eigenen Regeln. Fluchtwege müssen überall frei bleiben.\n\nElektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei.\n\nFür den ersten Schritt schauen wir uns die Türsituation an.",
+  "caption_instagram": "Kliniken haben viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke und Technik. Überall gilt: Fluchtwege müssen frei bleiben.\n\nElektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben. Bei Stromausfall geben sie von selbst frei.\n\nNach der Musterbauordnung teilen Rauchschutztüren Flure in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst und sind nicht abschließbar.\n\nZum Zutritt für Klinik und Pflege gehören Stationen, Behandlungs- und Personalräume, Lager und Technik mit Karte oder Transponder. Gruppen und Bereiche sind im Berechtigungsplan festgelegt.\n\nWir schauen uns die Türsituation an. Für die Planung brauchen wir Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen.",
+  "caption_facebook": "Kliniken haben viele Bereiche mit eigenen Regeln. Fluchtwege müssen überall frei bleiben.\n\nElektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei.\n\nWir schauen uns die Türsituation an.",
   "caption_linkedin": "Für Kliniken und Krankenhäuser gilt: viele Bereiche, eigene Regeln für die Türen.\n\nEine Klinik hat viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke, Technik. Fluchtwege müssen überall frei bleiben, und notwendige Flure teilt die Musterbauordnung in Rauchabschnitte. Die Türen ordnen wir nach Bereichen und Gruppen.\n\nFluchttüren mit elektrischer Verriegelung lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei. In psychiatrischen Bereichen können abweichende Lösungen nötig sein, festgelegt in der Gefährdungsbeurteilung.\n\nRauchschutztüren schließen von selbst und sind nicht abschließbar. Für Betäubungsmittel auf Stationen kommen Wertschutzschränke zum Einsatz.\n\nFür die Planung brauchen wir Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen sowie die Liste der Gruppen und Bereiche.",
-  "caption_google": "Kliniken haben viele Bereiche mit eigenen Regeln. Fluchtwege müssen überall frei bleiben. Elektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben. Für die Planung schauen wir uns die Türsituation an.",
+  "caption_google": "Kliniken haben viele Bereiche mit eigenen Regeln. Fluchtwege müssen überall frei bleiben. Elektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben. Wir schauen uns die Türsituation an.",
   "story_text": "Kliniken: viele Bereiche, eigene Regeln für Türen",
   "hashtags_thema": [
     "Krankenhaus",
@@ -71,7 +71,7 @@
       "tuer"
     ],
     "kamera": "weit",
-    "camera_angle": "wide view across a strip of winter lawn towards the entrance, the building fills the upper two thirds of the frame and the lower third stays calm",
+    "camera_angle": "wide view across a strip of winter lawn towards the entrance, the building fills the upper half of the frame and the lower half stays calm",
     "subject_main": "a plain brick building wall with a recessed entrance holding a pair of grey steel doors, seen from a distance across a winter lawn",
     "subject_details": [
       "The brick is a muted red with a regular bond and pale mortar lines",
@@ -106,6 +106,6 @@
     "intent_en": "calm, orderly institution; secure entrances in a quiet setting",
     "story_en": "a plain brick entrance with steel doors on a quiet winter lawn",
     "focus_point_en": "the pair of steel doors in the recessed entrance",
-    "pruefen_de": "Genau ein Gebäude mit einem Eingang, genau zwei Stahltüren, keine Hausnummer, kein Fahrzeug, keine Schrift oder Prägung, keine Marke, untere Bilddrittel ruhig für Text."
+    "pruefen_de": "Genau ein Gebäude mit einem Eingang, genau zwei Stahltüren, keine Hausnummer, kein Fahrzeug, keine Schrift oder Prägung, keine Marke, untere Bildhälfte ruhig für Text."
   }
 }

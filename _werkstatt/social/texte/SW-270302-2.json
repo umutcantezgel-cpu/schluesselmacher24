@@ -9,20 +9,20 @@
     },
     {
       "titel": "Wer darf wohin?",
-      "text": "Eingang: Öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten. Archiv und Personalakten: Nur für Personalabteilung oder Leitung."
+      "text": "Eingang: Öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten. Archiv: nur Personalabteilung oder Leitung. Serverraum: kleiner Kreis aus IT und Haustechnik."
     },
     {
       "titel": "Fluchtwege bleiben offen",
       "text": "Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind."
     },
     {
-      "titel": "Unser Tipp für die Planung",
-      "text": "Hilfreich sind ein Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen sowie eine Liste der Abteilungen und ihrer Räume."
+      "titel": "Unterlagen für die Planung",
+      "text": "Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen; Liste der Abteilungen und ihrer Räume; vorhandene Schließpläne oder Türlisten; Vorgaben des Vermieters, falls es welche gibt."
     }
   ],
-  "caption_instagram": "Büros, Besprechung, Archiv und Serverraum: Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen.\n\nWir planen Gruppen und Türen und halten die Fluchtwege frei. Der Eingang steht allen Beschäftigten offen, Besucher kommen nur mit Begleitung oder zu festen Zeiten hinein.\n\nArchiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Der Serverraum ist einem kleinen Kreis aus IT und Haustechnik vorbehalten.\n\nFluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nHilfreich für die Planung sind ein Grundriss mit Fluchtwegen und eine Liste der Abteilungen.",
+  "caption_instagram": "Büros, Besprechung, Archiv und Serverraum: Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen.\n\nWir planen Gruppen und Türen und halten die Fluchtwege frei. Am Eingang öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten.\n\nArchiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Der Serverraum ist einem kleinen Kreis aus IT und Haustechnik vorbehalten.\n\nFluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nZur Planung gehören unter anderem ein Grundriss mit Fluchtwegen und eine Liste der Abteilungen und ihrer Räume.",
   "caption_facebook": "Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei.\n\nArchiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.",
-  "caption_linkedin": "Schließtechnik für Büros und Verwaltungen beginnt mit der Frage, wer wohin darf und wer im Notfall hinauskommen muss.\n\nNicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei. Der Eingang steht allen Beschäftigten offen, Besucher kommen nur mit Begleitung oder zu festen Zeiten hinein.\n\nFür Archiv und Personalakten gilt: Nur für Personalabteilung oder Leitung. Der Serverraum bleibt einem kleinen Kreis aus IT und Haustechnik vorbehalten. Bei elektronischem Zutritt sollten Zugriff auf Zutrittsdaten und Speicherdauer geregelt sein.\n\nFluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nHilfreich für die Planung sind ein Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen sowie eine Liste der Abteilungen und ihrer Räume.",
+  "caption_linkedin": "Bei Büros und Verwaltungen geht es um die Frage, wer wohin darf und wer im Notfall hinauskommen muss.\n\nNicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei. Am Eingang öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten.\n\nFür Archiv und Personalakten gilt: Nur für Personalabteilung oder Leitung. Der Serverraum bleibt einem kleinen Kreis aus IT und Haustechnik vorbehalten. Die Prüfliste fragt unter anderem, ob bei elektronischem Zutritt Zugriff auf Zutrittsdaten und Speicherdauer geregelt sind.\n\nFluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nZur Planung gehören unter anderem ein Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen sowie eine Liste der Abteilungen und ihrer Räume.",
   "caption_google": "Wir planen Schließtechnik für Büros und Verwaltungen mit Gruppen und Türen. Archiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.",
   "story_text": "Büros und Verwaltungen: Gruppen, Zeiten und freie Fluchtwege",
   "hashtags_thema": [
@@ -30,7 +30,7 @@
     "Fluchtwege",
     "Verwaltung"
   ],
-  "alt_text": "KI-generierte Illustration: weite Ansicht eines hellen Bürofluers mit einer Tür aus hellem Eichenholz mit Glasfüllung und einem Drücker aus gebürstetem Stahl.",
+  "alt_text": "KI-generierte Illustration: weite Ansicht eines hellen Büroflurs mit einer Tür aus hellem Eichenholz mit Glasfüllung und einem Drücker aus gebürstetem Stahl.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -76,7 +76,7 @@
       "gebaeude"
     ],
     "kamera": "weit",
-    "camera_angle": "wide eye level view down a bright office corridor, a glass-panelled door with a steel lever handle sits on the right, the lower part of the frame stays calm",
+    "camera_angle": "wide eye level view down a bright office corridor, a glass-panelled door with a steel lever handle sits in the upper half of the frame on the right, the lower half stays calm",
     "subject_main": "a pale oak office door with a clear glass panel and a brushed steel lever handle in a bright corridor of a modern building",
     "subject_details": [
       "The door leaf is pale oak with a simple frame and a clear glass panel at eye height",

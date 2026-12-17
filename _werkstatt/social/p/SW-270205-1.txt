@@ -19,10 +19,10 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "The cylinder front is round and sits only very slightly below the surface of the steel plate",
       "The plate is a broad flat steel plate with rounded corners and a brushed finish",
-      "The keyway in the cylinder front is empty and clean",
+      "The narrow profiled keyway in the cylinder front is empty and clean",
       "The dark paint of the door shows a fine matt texture and a few small marks",
       "A thin shadow line marks the edge where the cylinder meets the plate",
-      "No screw heads are visible, so the surface of the plate is smooth"
+      "no visible screws from outside, so the plate surface stays smooth"
     ],
     "exact_counts": [
       "exactly one cylinder",
@@ -76,8 +76,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -95,7 +95,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close view at eye level from the side, the cylinder sits flush in the steel plate in the upper part of the frame, the lower third stays calm",
+    "angle": "close view at eye level from the side, the subject sits in the upper half of the frame, the lower half stays calm",
     "focus_point": "the cylinder front inside the steel protective plate",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -182,7 +182,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
     "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",

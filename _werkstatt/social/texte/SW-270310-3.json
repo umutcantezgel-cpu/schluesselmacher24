@@ -5,7 +5,7 @@
   "slides": [],
   "caption_instagram": "Quiz: Was zählt beim Zweitschlüssel fürs Auto?\n\nIst der Schlüssel verloren, brauchen Sie zum Weiterfahren einen Ersatzschlüssel. Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug an.\n\nIst kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln. Der Aufwand ist dann deutlich höher.\n\nAuflösung: Ohne den Nachweis, dass Sie über das Fahrzeug verfügen dürfen, fertigen wir keinen Fahrzeugschlüssel an. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_facebook": "Quiz: Was zählt beim Zweitschlüssel fürs Auto?\n\nWir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug an. Ist kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln. Der Aufwand ist dann deutlich höher.\n\nAuflösung: Ohne den Nachweis, dass Sie über das Fahrzeug verfügen dürfen, fertigen wir keinen Fahrzeugschlüssel an. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_linkedin": "Fahrzeugschlüssel und Nachweise: Was bei einem Zweitschlüssel zählt.\n\nWir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug an. Ist der Schlüssel verloren, brauchen Sie zum Weiterfahren einen Ersatzschlüssel.\n\nIst kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln. Der Aufwand ist dann deutlich höher.\n\nOhne den Nachweis, dass Sie über das Fahrzeug verfügen dürfen, fertigen wir keinen Fahrzeugschlüssel an. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
+  "caption_linkedin": "Fahrzeugschlüssel und Nachweise: Was bei einem Zweitschlüssel zählt.\n\nWir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug an. Ist der Schlüssel verloren, brauchen Sie zum Weiterfahren einen Ersatzschlüssel.\n\nIst kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln. Der Aufwand ist dann deutlich höher.\n\nOhne den Nachweis, dass Sie über das Fahrzeug verfügen dürfen, fertigen wir keinen Fahrzeugschlüssel an. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_google": "Was zählt beim Zweitschlüssel fürs Auto? Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug an. Ohne den Nachweis, dass Sie über das Fahrzeug verfügen dürfen, fertigen wir keinen Fahrzeugschlüssel an. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Quiz: Was zählt beim Zweitschlüssel fürs Auto?",
   "hashtags_thema": [
@@ -43,7 +43,7 @@
       "schluessel"
     ],
     "kamera": "halbnah",
-    "camera_angle": "medium close view at eye level from the side, the car door fills the lower two thirds of the frame and the upper third stays soft and calm",
+    "camera_angle": "medium close view at eye level from the side, the car door fills the lower half of the frame and the upper half stays soft and calm",
     "subject_main": "a black plastic car key fob lying on the lower edge of a dark grey car door next to a slim chrome door handle",
     "subject_details": [
       "The key fob has a smooth black plastic shell with rounded edges and a short metal blade folded into its side",
@@ -76,6 +76,6 @@
     "intent_en": "calm, clear question and answer; the key of a car that belongs to its owner",
     "story_en": "a car key fob resting by a chrome door handle on a quiet street",
     "focus_point_en": "the black key fob on the sill of the door",
-    "pruefen_de": "Genau ein Schlüsselanhänger auf der Türschwelle, eine Autotür, keine Schrift, keine Embleme, keine Kennzeichen, keine Personen; oberes Drittel ruhig für Text."
+    "pruefen_de": "Genau ein Schlüsselanhänger auf der Türschwelle, eine Autotür, keine Schrift, keine Embleme, keine Kennzeichen, keine Personen; obere Hälfte ruhig für Text."
   }
 }

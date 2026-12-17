@@ -5,32 +5,36 @@
   "slides": [
     {
       "titel": "Einsendung anmelden",
-      "text": "Name und Anschrift eingeben, dann den Begleitschein ausdrucken. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen."
+      "text": "Im Onlineshop SCHLÜSSELMACHER24 anmelden: Name und Anschrift eingeben, Begleitschein ausdrucken. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen."
     },
     {
       "titel": "Was in die Sendung gehört",
-      "text": "Den Begleitschein mit Vorgangsnummer und Rücksendeanschrift. Nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger."
+      "text": "Begleitschein mit Vorgangsnummer und Rücksendeanschrift. Nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Bei Sicherungskarte: Kopie, falls kein Foto hochgeladen ist."
     },
     {
-      "titel": "Verpacken und abschicken",
-      "text": "Gepolstert oder stabil verpacken, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung."
+      "titel": "Verpacken",
+      "text": "Schlüssel nicht lose in einen einfachen Papierumschlag legen, sondern gepolstert beziehungsweise stabil verpacken."
     },
     {
-      "titel": "Zurück zu Ihnen",
+      "titel": "Abschicken",
+      "text": "Wählen Sie einen Versand mit Sendungsverfolgung und einer Haftung, die zum Wert Ihres Schlüssels passt. Die Anschrift steht auf Ihrem Begleitschein."
+    },
+    {
+      "titel": "Prüfung und Rücksendung",
       "text": "Wir prüfen den Schlüssel und nennen Ihnen den Preis. Nach Ihrer Zahlung fertigen wir die Kopie. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander."
     }
   ],
-  "caption_instagram": "Ein Schlüssel per Post? So geht es in wenigen Schritten.\n\nZuerst melden Sie die Einsendung an und geben Sie Name und Anschrift ein. Drucken Sie den Begleitschein aus. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nDann legen Sie den Begleitschein mit Vorgangsnummer und Rücksendeanschrift bei. Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nDanach verpacken Sie den Schlüssel gepolstert oder stabil, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar.\n\nZum Schluss prüfen wir den Schlüssel und nennen Ihnen den Preis. Nach Ihrer Zahlung fertigen wir die Kopie. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_facebook": "So senden Sie Ihren Schlüssel ein: Melden Sie die Einsendung an und drucken Sie den Begleitschein aus. Legen Sie ihn mit Vorgangsnummer und Rücksendeanschrift bei, und schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil und wählen Sie einen Versand mit Sendungsverfolgung. Original und Kopien kommen zu Ihnen zurück.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_linkedin": "Schlüssel einsenden: der Ablauf im Überblick.\n\nDer Ablauf beginnt mit der Anmeldung. Sie melden die Einsendung an, geben Name und Anschrift ein und drucken den Begleitschein aus. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nZum Paket gehören der Begleitschein mit Vorgangsnummer und Rücksendeanschrift sowie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Bei Schlüsseln mit Sicherungskarte gehört eine Kopie der Karte dazu, falls Sie bei der Anmeldung kein Foto hochgeladen haben. Die Karte selbst behalten Sie.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar. Die Anschrift steht auf Ihrem Begleitschein.\n\nBei uns werden die Schlüssel geprüft, Sie erhalten den Preis, und nach Ihrer Zahlung wird die Kopie gefertigt. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
-  "caption_google": "So senden Sie Ihren Schlüssel ein: Melden Sie die Einsendung an und drucken Sie den Begleitschein aus. Legen Sie nur die betreffenden Schlüssel bei, ohne Schlüsselring und Anhänger. Verpacken Sie sie gepolstert und wählen Sie einen Versand mit Sendungsverfolgung. Original und Kopien kommen zu Ihnen zurück.",
+  "caption_instagram": "Ein Schlüssel per Post? So läuft es ab:\n\nMelden Sie die Einsendung im Onlineshop SCHLÜSSELMACHER24 an: Name und Anschrift eingeben, dann den Begleitschein ausdrucken. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nLegen Sie den Begleitschein mit Vorgangsnummer und Rücksendeanschrift dem Schlüssel bei. Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Bei Schlüsseln mit Sicherungskarte legen Sie eine Kopie der Karte bei, falls Sie bei der Anmeldung kein Foto hochgeladen haben. Die Karte selbst behalten Sie.\n\nSchlüssel nicht lose in einen einfachen Papierumschlag legen, sondern gepolstert beziehungsweise stabil verpacken. Wählen Sie einen Versand mit Sendungsverfolgung und einer Haftung, die zum Wert Ihres Schlüssels passt. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar.\n\nWir prüfen den Schlüssel und nennen Ihnen den Preis. Nach Ihrer Zahlung fertigen wir die Kopie. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "So senden Sie Ihren Schlüssel ein: Melden Sie die Einsendung im Onlineshop SCHLÜSSELMACHER24 an und drucken Sie den Begleitschein aus. Legen Sie den Begleitschein mit Vorgangsnummer und Rücksendeanschrift dem Schlüssel bei, und schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil und wählen Sie einen Versand mit Sendungsverfolgung. Original und Kopien kommen zu Ihnen zurück.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Schlüssel einsenden: der Ablauf im Überblick.\n\nDer Ablauf beginnt mit der Anmeldung. Sie melden die Einsendung im Onlineshop SCHLÜSSELMACHER24 an, geben Name und Anschrift ein und drucken den Begleitschein aus. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nZum Paket gehören der Begleitschein mit Vorgangsnummer und Rücksendeanschrift sowie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Bei Schlüsseln mit Sicherungskarte gehört eine Kopie der Karte dazu, falls Sie bei der Anmeldung kein Foto hochgeladen haben. Die Karte selbst behalten Sie.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar. Die Anschrift steht auf Ihrem Begleitschein.\n\nBei uns werden die Schlüssel geprüft, Sie erhalten den Preis, und nach Ihrer Zahlung wird die Kopie gefertigt. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_google": "So senden Sie Ihren Schlüssel ein: Melden Sie die Einsendung im Onlineshop SCHLÜSSELMACHER24 an und drucken Sie den Begleitschein aus. Legen Sie nur die betreffenden Schlüssel bei, ohne Schlüsselring und Anhänger. Verpacken Sie sie gepolstert und wählen Sie einen Versand mit Sendungsverfolgung. Original und Kopien kommen zu Ihnen zurück.",
   "story_text": "Schlüssel einsenden: der Weg bis zur Rücksendung",
   "hashtags_thema": [
     "Schlüsseleinsendung",
     "Sendungsverfolgung",
     "Schlüsselkopie"
   ],
-  "alt_text": "KI-generierte Illustration: zwei Hände wickeln einen einfachen Stahlschlüssel behutsam in ein weiches graues Tuch auf einer hellgrauen Werkbank.",
+  "alt_text": "KI-generierte Illustration: Hände wickeln einen einfachen Stahlschlüssel behutsam in ein weiches graues Tuch auf einer hellgrauen Werkbank.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -65,11 +69,10 @@
   "motiv": {
     "objektklassen": [
       "haende",
-      "schluessel",
-      "werkzeug"
+      "schluessel"
     ],
     "kamera": "haende",
-    "camera_angle": "close, from the front and slightly above, the hands and the key fill the lower middle of the frame",
+    "camera_angle": "close, from the front and slightly above, the hands and the key fill the lower half of the frame",
     "subject_main": "two bare hands wrapping a single steel key in a folded soft grey cloth on a light grey steel workbench",
     "subject_details": [
       "Only the two hands and the lower forearms are visible, the sleeves are dark grey wool",
@@ -86,7 +89,7 @@
     "scene_location": "a clean light grey steel workbench inside a small workshop in winter",
     "scene_details": [
       "Soft winter daylight comes from the upper left across the bench",
-      "The upper third of the frame is a calm, plain wall area, kept quiet",
+      "The upper half of the frame is a calm, plain wall area, kept quiet",
       "The background is softly blurred and empty",
       "A pale wooden stool stands out of focus at the far right"
     ],

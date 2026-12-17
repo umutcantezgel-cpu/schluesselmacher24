@@ -21,8 +21,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "Fine dust and grit cling to the blade and to the cut notches, visible as small grey specks",
       "The shallow round dish sits beside the key with its clear oil still and flat",
       "A few drops of oil lie on the cloth next to the dish",
-      "The cloth is a light grey woven fabric with a fine texture",
-      "A small brush with a worn wooden handle lies at the lower edge of the frame, out of focus"
+      "The cloth is a light grey woven fabric with a fine texture"
     ],
     "exact_counts": [
       "exactly one key",
@@ -32,11 +31,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a steel key and a few specks of dust beside a shallow dish, examined on a clean cloth"
   },
   "scene": {
-    "location": "a light grey workbench in a small workshop in winter, cool daylight from above",
+    "location": "a light grey woven cloth filling the frame edge to edge",
     "details": [
-      "The bench is clean and mostly empty",
-      "A dark grey folded cloth lies at the far edge, out of focus",
-      "The background is calm and softly blurred"
+      "The cloth runs to all four edges of the frame",
+      "The cloth is clean and shows only a fine woven texture",
+      "Nothing else lies on the cloth besides the key and the dish"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,8 +43,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a few specks of fine dust",
-      "a small brush out of focus"
+      "a few specks of fine dust"
     ],
     "props_forbidden": [
       "bottles",
@@ -68,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -87,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/8, everything on the surface sharp",
     "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
     "height": "directly above the surface",
-    "angle": "straight top down view onto a workbench, the key lies diagonally across the lower middle of the frame and the upper third stays calm",
+    "angle": "straight top down view onto a light grey cloth, the subject sits in the lower half of the frame, the upper half stays calm",
     "focus_point": "the dust specks in the cut notches of the blade",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -167,27 +165,19 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
-    "Key bows plain metal or with a plain matt plastic cap.",
-    "Workshop surfaces in oiled oak or grey powder-coated steel; tools in steel with dark handles, slightly used.",
-    "Lock bodies in hardened steel or brass with a satin finish, shackles in polished steel."
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
     "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
     "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
     "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
-    "Workshop tools and key-cutting machines look plausible and generic: a vice for the original key, a vice for the blank, a cutter wheel and a tracer.",
-    "Machines have no brand plate, no label and no display with readable content.",
-    "Tools lie or hang in a physically plausible way with contact shadows.",
-    "Locks, padlocks and lock cases look mechanically plausible: shackles enter their bodies, bolts move in slots, screws sit in holes.",
-    "No impossible shapes, no duplicated parts, no floating parts.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm.",
-    "A key-cutting machine fits on a workbench and is about 35 to 45 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

@@ -15,9 +15,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a tall glass and steel double door at the back of a shop, with a horizontal push bar across the steel frame, set into a pale plastered back wall",
+    "main": "a tall glass and steel double door at the back of a shop, each door leaf with its own horizontal push bar, set into a pale plastered back wall",
     "details": [
-      "The push bar runs across the inner side of the steel door frame at waist height with a plain brushed surface",
+      "Each door leaf carries its own horizontal push bar at waist height with a plain brushed surface",
       "The glass panels are clear and show a faint reflection of the pale room",
       "The steel frame is plain and free of any marks",
       "The floor is light grey tiles with clean joints",
@@ -26,7 +26,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ],
     "exact_counts": [
       "exactly one double door",
-      "exactly two door leaves"
+      "exactly two door leaves",
+      "exactly two push bars"
     ],
     "emotional_intent": "orderly, safe shop; clear routes to the exit for everyone",
     "what_the_image_says": "an empty shop floor with a steel and glass exit door that opens from the inside"
@@ -74,8 +75,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -93,8 +94,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide eye level view from the shop floor across an empty space towards the back wall, the double door fills the centre of the frame",
-    "focus_point": "the push bar on the steel door frame",
+    "angle": "wide eye level view from the shop floor across an empty space towards the back wall, the double door sits in the upper half of the frame, the lower half stays calm",
+    "focus_point": "the push bars on the steel door leaves",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

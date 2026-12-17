@@ -17,7 +17,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "subject": {
     "main": "a steel door in a plain corridor with a black electronic reader mounted on the wall beside it, and a small key fob lying on a wooden table in the foreground",
     "details": [
-      "The steel door is painted matte grey and its lever handle points towards the hinge side of the door",
+      "The steel door is painted matte grey with a plain lever handle and no visible screws",
       "The black reader is a flat rectangular unit mounted at a natural height on the wall next to the door frame",
       "A small black key fob with a thin plastic loop lies on the wooden table in the foreground",
       "The fob has a smooth surface without any engraving or markings",
@@ -33,7 +33,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a quiet corridor with an electronic door system and a single key fob resting on a table"
   },
   "scene": {
-    "location": "a plain modern corridor in a small administration building in central Hesse, quiet and empty",
+    "location": "a plain modern corridor in a small administration building, quiet and empty",
     "details": [
       "A closed wooden cabinet stands far out of focus at the far end of the corridor",
       "Soft daylight from a window at the end of the corridor falls across the floor",
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view down a plain corridor, the steel door and the wall reader sit in the middle of the frame, the wooden table fills the lower foreground",
+    "angle": "wide view down a plain corridor from slightly low, the reader and the steel door sit in the lower half of the frame, the upper half is a calm pale wall",
     "focus_point": "the black reader next to the steel door",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

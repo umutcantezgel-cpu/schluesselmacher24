@@ -22,7 +22,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "Three brass keys lie flat on the wood in front of the row, their bows pointing towards the lens",
       "The keys are plain, without any engraving, and their cut patterns differ visibly",
       "The gaps between the cylinders are wide and clean, leaving room for further cylinders",
-      "Fine machining marks catch the soft light on the front sides of the cylinders"
+      "The satin nickel surfaces of the cylinders catch the soft window light"
     ],
     "exact_counts": [
       "exactly four cylinders",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide eye level view down the length of a wooden table, the row of objects fills the middle third of the frame",
+    "angle": "wide eye level view down the length of a wooden table, the row of objects sits in the lower half of the frame, the upper half stays calm and empty",
     "focus_point": "the open gaps between the cylinders",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -170,7 +170,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",

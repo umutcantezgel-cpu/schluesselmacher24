@@ -15,21 +15,19 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a plain round wooden wall clock without numerals hanging on a whitewashed wall above a wooden bench in a bright hallway",
+    "main": "a plain round wooden wall clock without numerals hanging on a whitewashed wall in a bright hallway",
     "details": [
       "The clock dial is pale and round with a thin dark rim and small plain dots as hour marks",
       "Two slim black pointers show a time, and the dial carries no numerals and no other inscription",
       "The clock hangs from a simple steel hook in the whitewashed wall",
-      "The wooden bench below has a plain seat of pale oak with a worn edge",
       "The whitewashed wall shows a soft texture and a few faint marks from the plaster",
-      "Soft daylight from a window on the left falls across the wall and the bench"
+      "Soft daylight from a window on the left falls across the wall"
     ],
     "exact_counts": [
-      "exactly one clock",
-      "exactly one bench"
+      "exactly one clock"
     ],
     "emotional_intent": "calm and orderly; a plain clock on a whitewashed wall in a quiet hallway",
-    "what_the_image_says": "a plain round wooden clock on a whitewashed wall above a bench in a bright hallway"
+    "what_the_image_says": "a plain round wooden clock on a whitewashed wall in a bright hallway"
   },
   "scene": {
     "location": "a bright old hallway in a house in early spring with a whitewashed wall and a wooden floor",
@@ -73,8 +71,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,7 +90,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4",
     "distance": "medium shot, the subject and its immediate surroundings are visible",
     "height": "eye level or chest height",
-    "angle": "eye level across a bright hallway, the clock sits in the upper middle of the frame, the wooden bench fills the lower third and stays calm and empty",
+    "angle": "eye level across a bright hallway, the clock sits in the upper half of the frame, the lower half stays calm and empty",
     "focus_point": "the plain round clock dial",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -171,14 +169,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
-    "Facades in fine plaster, natural stone or clinker brick; window frames in white or anthracite.",
-    "Letterboxes and lockers in powder-coated steel; cam lock faces in satin nickel."
+    "Facades in fine plaster, natural stone or clinker brick; window frames in white or anthracite."
   ],
   "hardware_rules": [
     "House numbers, door signs, name plates and bells are blank or not visible.",
     "Windows reflect the sky softly; no people are visible inside.",
-    "Furniture locks, letterbox locks and locker locks are small cam locks with a plain round face and a keyway.",
-    "Letterboxes and lockers have no name labels and no numbers.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."

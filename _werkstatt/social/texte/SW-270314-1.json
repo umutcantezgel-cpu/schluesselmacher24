@@ -1,11 +1,11 @@
 {
   "id": "SW-270314-1",
   "headline": "Online oder offline verwaltet",
-  "unterzeile": "Ob Berechtigungen an der Tür oder über eine Verwaltungsstelle wirken",
+  "unterzeile": "Berechtigungen direkt an der Tür oder über eine Verwaltungsstelle",
   "slides": [],
   "caption_instagram": "Ein Onlinesystem ist mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht.\n\nEin Offlinesystem heißt auch lokal verwaltet. Sie übertragen Berechtigungen direkt an der Tür, mit einem Programmiergerät oder einem Mastermedium, also einer Karte mit Verwaltungsrechten. Eine Sperre muss dann an jede betroffene Tür gebracht werden.\n\nLokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit.",
   "caption_facebook": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht.\n\nBei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür. Eine Sperre muss dann an jede betroffene Tür gebracht werden.",
-  "caption_linkedin": "Online oder offline verwaltet: was der Unterschied im Betrieb bedeutet.\n\nBei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht.\n\nBei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür. Dafür gibt es ein Programmiergerät oder ein Mastermedium, also eine Karte mit Verwaltungsrechten. Eine Sperre muss dann an jede betroffene Tür gebracht werden.\n\nFür die Abwägung gilt: Lokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit.",
+  "caption_linkedin": "Online oder offline verwaltet: was der Unterschied im Betrieb bedeutet.\n\nBei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht.\n\nBei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür. Dafür gibt es ein Programmiergerät oder ein Mastermedium, also eine Karte mit Verwaltungsrechten. Eine Sperre muss dann an jede betroffene Tür gebracht werden.\n\nLokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit.",
   "caption_google": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden, neue Rechte und Sperren wirken ohne Gang zur Tür. Bei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür.",
   "story_text": "Online verbunden oder lokal an der Tür: der Unterschied",
   "hashtags_thema": [
@@ -13,7 +13,7 @@
     "Onlinesystem",
     "Offlinesystem"
   ],
-  "alt_text": "KI-generierte Illustration: ein langer ruhiger Bürogang mit vier gleichen hellen Holztüren, neben jeder Tür ein dunkles Lesegerät an der Wand.",
+  "alt_text": "KI-generierte Illustration: ein langer ruhiger Bürogang mit einer Reihe gleicher heller Holztüren, neben jeder Tür ein dunkles Lesegerät an der Wand.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -47,7 +47,7 @@
       "elektronik"
     ],
     "kamera": "weit",
-    "camera_angle": "eye level from the middle of the corridor, the doors line both sides and converge towards a far window",
+    "camera_angle": "eye level from the middle of the corridor, the doors and readers sit in the lower half of the frame and the upper half shows the calm white ceiling",
     "subject_main": "a long quiet corridor in a modern office building with four identical light oak doors and a small wall reader beside each door",
     "subject_details": [
       "The doors have plain frames and no fittings except a simple lever handle",

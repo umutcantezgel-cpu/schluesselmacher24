@@ -1,19 +1,19 @@
 {
   "id": "SW-270224-3",
   "headline": "Wozu dient die Diagnoseschnittstelle?",
-  "unterzeile": "Ein Anschluss im Fahrzeug, an dem das Diagnosegerät gesteckt wird.",
+  "unterzeile": "Ein Anschluss im Fahrzeug, an den das Diagnosegerät gesteckt wird",
   "slides": [],
-  "caption_instagram": "Quiz: Wozu dient die Diagnoseschnittstelle im Auto? Überlegen Sie zuerst, dann lesen Sie die Auflösung ganz unten.\n\nDie Diagnoseschnittstelle ist ein Anschluss im Fahrzeug. An diesen Anschluss wird das Diagnosegerät gesteckt. Was für Ihr Fahrzeug gilt, sagen wir Ihnen vorab.\n\nDas Fahrzeug muss für diesen Schritt bei uns stehen. Rein mechanische Arbeiten am Bart brauchen keinen Anschluss.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nAuflösung: Über den Anschluss wird der Schlüssel dem Fahrzeug bekannt gemacht.",
-  "caption_facebook": "Quiz: Wozu dient die Diagnoseschnittstelle im Auto? Raten Sie zuerst.\n\nDas Diagnosegerät wird an diesen Anschluss im Fahrzeug gesteckt. Was für Ihr Fahrzeug gilt, sagen wir Ihnen vorab. Das Fahrzeug muss für diesen Schritt bei uns stehen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Über den Anschluss wird der Schlüssel dem Fahrzeug bekannt gemacht.",
-  "caption_linkedin": "Die Diagnoseschnittstelle ist ein Anschluss im Fahrzeug. Über ihn wird der Schlüssel dem Fahrzeug bekannt gemacht. An diesen Anschluss wird das Diagnosegerät gesteckt. An diesen Anschluss wird das Diagnosegerät gesteckt.\n\nBei diesem Schritt gilt: Das Fahrzeug muss bei uns stehen. Rein mechanische Arbeiten am Bart brauchen dagegen keinen Anschluss. Was für das jeweilige Fahrzeug gilt, klären wir vorab.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
-  "caption_google": "Die Diagnoseschnittstelle ist ein Anschluss im Fahrzeug. Über ihn wird der Schlüssel dem Fahrzeug bekannt gemacht. Was für Ihr Fahrzeug gilt, klären wir vorab.",
+  "caption_instagram": "Quiz: Wozu dient die Diagnoseschnittstelle im Auto? Überlegen Sie zuerst, die Auflösung steht am Ende.\n\nDie Diagnoseschnittstelle ist ein Anschluss im Fahrzeug. An diesen Anschluss wird das Diagnosegerät gesteckt. Das Fahrzeug muss für diesen Schritt bei uns stehen.\n\nRein mechanische Arbeiten am Bart brauchen keinen Anschluss. Was für Ihr Fahrzeug gilt, sagen wir Ihnen vorab.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Über den Anschluss wird der Schlüssel dem Fahrzeug bekannt gemacht.",
+  "caption_facebook": "Quiz: Wozu dient die Diagnoseschnittstelle im Auto? Raten Sie zuerst.\n\nDie Diagnoseschnittstelle ist ein Anschluss im Fahrzeug. An diesen Anschluss wird das Diagnosegerät gesteckt, und das Fahrzeug muss für diesen Schritt bei uns stehen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Über den Anschluss wird der Schlüssel dem Fahrzeug bekannt gemacht.",
+  "caption_linkedin": "Eine Quizfrage zum Autoschlüssel: Wozu dient die Diagnoseschnittstelle im Fahrzeug?\n\nDie Diagnoseschnittstelle ist ein Anschluss im Fahrzeug. An diesen Anschluss wird das Diagnosegerät gesteckt. Das Fahrzeug muss für diesen Schritt bei uns stehen.\n\nRein mechanische Arbeiten am Bart brauchen dagegen keinen Anschluss. Was für das jeweilige Fahrzeug gilt, sagen wir vorab.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Über den Anschluss wird der Schlüssel dem Fahrzeug bekannt gemacht.",
+  "caption_google": "Die Diagnoseschnittstelle ist ein Anschluss im Fahrzeug. Über ihn wird der Schlüssel dem Fahrzeug bekannt gemacht. An diesen Anschluss wird das Diagnosegerät gesteckt. Das Fahrzeug muss für diesen Schritt bei uns stehen. Rein mechanische Arbeiten am Bart brauchen keinen Anschluss. Was für Ihr Fahrzeug gilt, sagen wir Ihnen vorab.",
   "story_text": "Quiz: Wozu dient die Diagnoseschnittstelle?",
   "hashtags_thema": [
     "Diagnoseschnittstelle",
     "Autoschlüssel",
     "Fahrzeugtechnik"
   ],
-  "alt_text": "KI-generierte Illustration: Blick in den Innenraum eines älteren Fahrzeugs auf einen kleinen schwarzen Diagnoseanschluss unter der Armaturenbrettkante.",
+  "alt_text": "KI-generierte Illustration: ein schwarzer Diagnoseanschluss in der dunkelgrauen Verkleidung unter dem Armaturenbrett, Blick in den Fußraum auf der Fahrerseite.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -39,6 +39,10 @@
     {
       "aussage": "Nachweis Autoschlüssel",
       "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "aussage": "Was für Ihr Fahrzeug gilt, vorab",
+      "zitat": "Was für Ihr Fahrzeug gilt, sagen wir Ihnen vorab."
     }
   ],
   "motiv": {
@@ -47,46 +51,44 @@
       "elektronik"
     ],
     "kamera": "halbnah",
-    "camera_angle": "half close view from the passenger side at the height of the footwell, the open port lies in the middle of the frame, the upper third shows the dashboard trim",
-    "subject_main": "a small black plastic diagnostic port lying open beneath the edge of a dashboard inside an older car",
+    "camera_angle": "half close view through the open driver door at knee height into the footwell, the diagnostic port sits in the lower half of the frame, the upper half stays the calm plain surface of the dashboard trim",
+    "subject_main": "a black diagnostic port set into the dark grey lower dashboard trim above the driver footwell of a parked car",
     "subject_details": [
-      "The port is a rectangular black plastic socket with a flat locking tab on one side",
-      "Its contact pins are visible inside the socket and sit neatly in two rows",
-      "The socket is mounted to a dark grey panel under the dashboard edge",
-      "No plug is inserted into the port",
-      "The panel shows fine plastic grain and no markings or engraved symbols",
-      "A grey carpet edge runs along the bottom of the frame"
+      "The port is a black trapezoid plastic socket with a narrow flat rim, set flush into the trim",
+      "Its metal contact pins sit neatly in two rows inside the socket",
+      "No plug is inserted, the socket is open and clean",
+      "The surrounding trim is dark grey matt plastic with a fine grain and no markings",
+      "The edge of the trim curves softly towards the footwell below the port"
     ],
     "counts": [
-      "exactly one diagnostic port",
-      "exactly one dark grey panel"
+      "exactly one diagnostic port"
     ],
-    "scene_location": "the footwell and dashboard edge inside an older car parked in a quiet courtyard in central Hesse in winter",
+    "scene_location": "the driver footwell of a generic parked car in a garage in winter, the driver door open",
     "scene_details": [
-      "The upper third of the frame is plain dark dashboard trim without details",
-      "Cold winter light comes through the windscreen from the upper left",
-      "The grey carpet edge is slightly damp"
+      "The footwell carpet below is plain dark grey and softly out of focus",
+      "Cold daylight from the open door lies softly on the trim",
+      "The upper half of the frame shows only the plain, even surface of the dashboard trim"
     ],
-    "props_allowed": [
-      "a grey carpet edge"
-    ],
+    "props_allowed": [],
     "props_forbidden": [
       "diagnostic devices",
       "plugs",
+      "cables",
       "keys",
       "key fobs",
       "cards",
       "signs",
       "badges",
+      "steering wheel emblems",
       "number plates",
       "packaging",
       "price tags"
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "clear technical detail; a quiz moment with a single port in a car interior",
-    "story_en": "a diagnostic port beneath a dashboard in an older car interior",
-    "focus_point_en": "the open diagnostic port under the dashboard",
-    "pruefen_de": "Genau ein Diagnoseanschluss, genau ein dunkles Paneel, keine Schrift oder Prägung, keine Stecker, keine Kennzeichen, obere Bildfläche ruhig für Text."
+    "intent_en": "clear technical detail; a quiz moment with a single port under the dashboard",
+    "story_en": "the diagnostic port of a car, seen in its place under the dashboard",
+    "focus_point_en": "the open diagnostic port in the dashboard trim",
+    "pruefen_de": "Genau ein Diagnoseanschluss unter dem Armaturenbrett, ohne Stecker und ohne Kabel davor, keine Schrift oder Prägung, keine Embleme, Anschluss in der unteren Bildhälfte, obere Bildhälfte ruhig für Text."
   }
 }

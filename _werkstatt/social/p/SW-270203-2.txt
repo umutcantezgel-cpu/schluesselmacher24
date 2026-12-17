@@ -15,24 +15,25 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a satin steel cross-bar lock with a sliding bolt mounted on the hinge side of a dark wooden door, with a steel hinge leaf beside it",
+    "main": "a satin steel rim lock box mounted on the inner surface of a dark wooden apartment door, next to a matching steel keeper box on the door frame",
     "details": [
-      "The bolt is a flat steel bar that slides into a matching steel keeper in the door frame",
-      "The lock body is a plain rectangular steel housing with rounded corners and a smooth finish",
-      "Two screws fix the housing to the door edge, their heads plain and clean",
-      "The hinge leaf sits beside the lock, showing its knuckle and the fine grain of the dark wood",
-      "The bolt is pulled back and the edge of the frame is in soft focus behind it",
-      "A few small fine machining marks are visible on the steel surface"
+      "The lock box is a plain rectangular steel housing with rounded corners, screwed flat onto the inner surface of the door next to the frame",
+      "The keeper box is a smaller closed steel housing screwed onto the front of the door frame, level with the lock box",
+      "The narrow gap between door and frame runs straight between the two housings",
+      "A plain round steel thumb turn sits on the front of the lock box",
+      "Plain screw heads fix both housings to the wood",
+      "A few fine machining marks are visible on the steel surface"
     ],
     "exact_counts": [
-      "exactly one cross-bar lock",
-      "exactly one hinge leaf"
+      "exactly one lock box",
+      "exactly one keeper box",
+      "exactly one thumb turn"
     ],
-    "emotional_intent": "solid, practical additional protection for a door; a steel cross-bar lock close up",
-    "what_the_image_says": "a steel cross-bar lock on the hinge side of a dark wooden door in a quiet hallway"
+    "emotional_intent": "solid, practical additional protection for a door; a steel rim lock close up",
+    "what_the_image_says": "a steel rim lock on the inner side of a dark wooden door locks it a second time"
   },
   "scene": {
-    "location": "the inside edge of an apartment door in a quiet hallway in winter",
+    "location": "the inner side of an apartment door in a quiet hallway in winter",
     "details": [
       "Soft daylight falls from the side across the door edge",
       "The door surface is dark stained wood with a fine grain",
@@ -69,8 +70,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,8 +89,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
     "distance": "very close, the subject fills about half of the frame",
     "height": "at subject height or slightly above",
-    "angle": "close macro view from slightly below, the steel bolt of the cross-bar lock fills the upper two thirds of the frame, the lower third stays calm",
-    "focus_point": "the steel bolt of the cross-bar lock on the hinge side",
+    "angle": "close macro view from slightly below, the lock box and keeper box fill the upper half of the frame, the lower half stays calm",
+    "focus_point": "the steel keeper box on the door frame",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

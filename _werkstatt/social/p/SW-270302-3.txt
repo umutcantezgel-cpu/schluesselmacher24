@@ -15,36 +15,35 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a cobbled yard in front of an old barn in a village in winter, with a neat stack of split firewood against a grey stone wall on the right side of the frame",
+    "main": "a narrow weathered wooden door set into an old grey fieldstone wall on the right side of the frame, at the edge of a village in winter",
     "details": [
       "The stone wall is built from rough grey fieldstones with fine mortar lines between them",
-      "The firewood stack is made of split beech logs of equal length, laid in neat rows",
-      "The barn has a plain timber gate of dark stained planks, closed",
-      "Frost lies in the joints of the cobbles and along the top edge of the wall",
-      "A single iron hook is fixed to the wall beside the firewood",
-      "The cobbles in the centre are slightly damp from melting frost"
+      "The door leaf is made of dark weathered planks with iron strap hinges on its left side",
+      "A simple iron lever handle sits on the right side of the door and points towards the hinge side",
+      "The door is closed and stands flush in the wall",
+      "Frost lies in the mortar joints and along the top edge of the wall",
+      "The ground in front of the door is bare, slightly damp grey stone"
     ],
     "exact_counts": [
-      "exactly one barn",
-      "exactly one stack of firewood"
+      "exactly one door",
+      "exactly one stone wall"
     ],
-    "emotional_intent": "calm, rooted village life; a quiet place with a long local history",
-    "what_the_image_says": "a quiet courtyard of a village in the region, in winter light"
+    "emotional_intent": "a quiet old village door in a stone wall, rooted and local, with listed historic character",
+    "what_the_image_says": "a narrow wooden door in an old stone wall at the edge of a village in winter light"
   },
   "scene": {
-    "location": "a quiet cobbled yard at the edge of a small village in central Hesse in winter",
+    "location": "the edge of a small village in central Hesse in winter, a quiet lane in front of an old wall",
     "details": [
-      "A bare tree reaches into the upper left corner, out of focus",
-      "A low wooden bench leans against the far side of the barn, out of focus",
-      "The sky is pale and overcast, with soft even daylight"
+      "A bare tree reaches into the upper right corner, out of focus",
+      "The sky is pale and overcast, with soft even daylight",
+      "The background is a blurred grey wall"
     ],
     "season": [
       "Season: late winter in central Germany (March, before the first day of spring).",
       "If outdoors or seen through a window: clear cold light, bare trees with first buds, no snow, damp pavement possible."
     ],
     "props_allowed": [
-      "split firewood",
-      "an iron hook"
+      "an iron boot scraper out of focus"
     ],
     "props_forbidden": [
       "signage",
@@ -52,6 +51,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "parked cars",
       "mailboxes",
       "people",
+      "packaging",
       "anything with text, numbers or logos",
       "decorative clutter"
     ],
@@ -73,8 +73,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "left",
       "rules": [
-        "The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-        "The subject sits in the right part of the frame and faces slightly towards the calm zone.",
+        "The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+        "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -92,8 +92,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "low eye level across a cobbled yard, the whole yard and the grey barn wall visible",
-    "focus_point": "the stack of firewood against the stone wall",
+    "angle": "low eye level view along an old grey stone wall, the subject sits in the right half of the frame, the left half stays calm and dark",
+    "focus_point": "the iron lever handle on the wooden door",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -171,9 +171,14 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Signal red is the only brand colour in the image world and appears rarely and naturally."
   ],
   "materials_and_surfaces": [
+    "Front doors in powder-coated aluminium, painted wood or a smooth composite panel with realistic surface texture.",
+    "Escutcheons and handles in brushed stainless steel.",
     "Facades in fine plaster, natural stone or clinker brick; window frames in white or anthracite."
   ],
   "hardware_rules": [
+    "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
+    "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
+    "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
     "House numbers, door signs, name plates and bells are blank or not visible.",
     "Windows reflect the sky softly; no people are visible inside.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
@@ -181,7 +186,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
-    "All objects keep their real-world size relations."
+    "A front door is about 2 m high and about 1 m wide; the handle sits at about 1 m height."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

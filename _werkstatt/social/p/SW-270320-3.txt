@@ -15,21 +15,22 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "two brushed steel door hinges on the hinge side of a dark wooden door, their knuckles aligned on one pin line, a small steel pin set in the gap between the door edge and the frame",
+    "main": "one brushed steel hinge on the hinge side edge of a dark oak apartment door standing wide open, a short steel security pin sticking straight out of the door edge just below the hinge, a matching steel-lined recess in the white painted frame opposite",
     "details": [
-      "Both hinge leaves are brushed steel with rounded edges and visible screw heads",
-      "The hinge knuckles sit on one line, and the pin ends flush with the top knuckle",
-      "The small steel pin sits in the gap between door edge and frame, its head flush with the wood",
+      "The hinge leaves are brushed steel with rounded edges and visible screw heads",
+      "The short steel pin sticks straight out of the door edge, a short distance below the hinge",
+      "Opposite the pin, a small steel-lined recess sits in the white painted frame",
       "The door edge shows dark oak grain running vertically",
       "The white painted frame beside the hinge is slightly worn at the edge",
       "Soft daylight from the left shows the edges of the steel and the grain of the wood"
     ],
     "exact_counts": [
-      "exactly two hinges",
-      "exactly one steel pin"
+      "exactly one hinge",
+      "exactly one steel pin",
+      "exactly one steel-lined recess in the frame"
     ],
-    "emotional_intent": "calm, practical check of a door before any upgrade; hinges and a pin on a solid door",
-    "what_the_image_says": "a close look at the hinge side of a wooden door with steel hinges in spring"
+    "emotional_intent": "calm, practical check of a door before any upgrade; the hinge side and its security pin on a solid door",
+    "what_the_image_says": "a close look at the hinge side of a wooden door with a steel hinge and a security pin in spring"
   },
   "scene": {
     "location": "the hinge side of a dark oak front door in a small apartment hallway with a white painted frame, spring morning",
@@ -37,7 +38,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The white painted door frame is plain and slightly worn at the edge",
       "A small pale wall corner is out of focus on the right",
       "Soft spring light falls from the left",
-      "The lower third of the frame stays plain and calm"
+      "The lower half of the frame stays plain and calm"
     ],
     "season": [
       "Season: early spring in central Germany (the last days of March).",
@@ -67,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -82,12 +83,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 100 mm macro lens",
-    "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
-    "distance": "very close, the subject fills about half of the frame",
-    "height": "at subject height or slightly above",
-    "angle": "macro close view from the hinge side at a slight angle, the two hinges fill the upper half of the frame, the lower third of the frame stays calm and plain",
-    "focus_point": "the steel pin between the door edge and the frame",
+    "type": "full-frame digital camera with an 85 mm lens",
+    "aperture": "f/2.8 to f/4 with a soft background",
+    "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
+    "height": "slightly above the subject",
+    "angle": "close view at a slight angle onto the hinge side edge of the open door, the subject sits in the upper half of the frame, the lower half stays calm and plain",
+    "focus_point": "the steel pin sticking out of the door edge below the hinge",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

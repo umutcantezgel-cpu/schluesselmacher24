@@ -5,20 +5,20 @@
   "slides": [
     {
       "titel": "Mythos: Öl hilft bei schwerem Schlüssel",
-      "text": "Geht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht."
+      "text": "Die falsche Annahme: Ein schwergängiger Schlüssel wird mit Öl wieder leicht."
     },
     {
-      "titel": "Der Grund: Staub bleibt haften",
-      "text": "Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt."
+      "titel": "Fakt: meist am Schmutz im Zylinder",
+      "text": "Geht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt."
     },
     {
       "titel": "Fakt: Pflegemittel aus der Anleitung",
       "text": "Viele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung."
     }
   ],
-  "caption_instagram": "Mythos oder Fakt: Öl hilft bei einem schwergängigen Schlüssel. Wischen Sie durch die Folien, dann wissen Sie es.\n\nGeht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung.\n\nWann Sie besser vor Ort beraten werden, klären wir gern mit Ihnen.",
+  "caption_instagram": "Mythos oder Fakt: Wird ein schwergängiger Schlüssel mit Öl wieder leicht? Die falsche Annahme sagt ja. Die Antwort lautet meist nein.\n\nGeht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung.",
   "caption_facebook": "Mythos oder Fakt: Öl hilft bei einem schwergängigen Schlüssel. Geht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung.",
-  "caption_linkedin": "Zur Pflege von Profilzylindern gibt es eine Annahme, die man richtigstellen sollte: Öl soll einen schwergängigen Schlüssel wieder leicht machen.\n\nGeht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung.\n\nGehört die Tür zu einer Schließanlage, etwa im Mehrfamilienhaus oder im Betrieb, muss der neue Zylinder zur Anlage passen. Sprechen Sie vorher mit der Hausverwaltung oder der Stelle, die die Anlage verwaltet.",
+  "caption_linkedin": "Mythos oder Fakt: Wird ein schwergängiger Schlüssel mit Öl wieder leicht? Die falsche Annahme sagt ja. Bei Profilzylindern eignet sich Öl meist nicht.\n\nEin typischer Fehler beim Wechsel ist ein falsches Maß. Ein zu kurzer Zylinder lässt sich nicht sicher bedienen, ein zu langer bietet Angriffsfläche. Ein weiterer Fehler betrifft den Schlüssel: Geht er schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung.",
   "caption_google": "Mythos oder Fakt: Öl hilft bei einem schwergängigen Schlüssel? Meist nicht. Geht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Welches Pflegemittel passt, steht in der Pflegeanleitung.",
   "story_text": "Mythos oder Fakt: Öl hilft bei schweren Schlüsseln meist nicht",
   "hashtags_thema": [
@@ -46,40 +46,36 @@
       "zitat": "muss der neue Zylinder zur Anlage passen"
     },
     {
-      "aussage": "Wann vor Ort beraten wird",
-      "zitat": "wann Sie besser vor Ort beraten werden"
+      "aussage": "Schließanlage: Zylinder muss passen",
+      "zitat": "Gehört die Tür zu einer Schließanlage, etwa im Mehrfamilienhaus oder im Betrieb, muss der neue Zylinder zur Anlage passen."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "schluessel",
-      "werkzeug",
-      "schloss"
+      "schluessel"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight top down view onto a workbench, the key lies diagonally across the lower middle of the frame and the upper third stays calm",
+    "camera_angle": "straight top down view onto a light grey cloth, the subject sits in the lower half of the frame, the upper half stays calm",
     "subject_main": "a steel key with a dark plastic bow lying diagonally on a light grey cloth beside a shallow round dish of clear oil",
     "subject_details": [
       "The key has a plain dark grey plastic bow and a steel blade with a row of cut notches",
       "Fine dust and grit cling to the blade and to the cut notches, visible as small grey specks",
       "The shallow round dish sits beside the key with its clear oil still and flat",
       "A few drops of oil lie on the cloth next to the dish",
-      "The cloth is a light grey woven fabric with a fine texture",
-      "A small brush with a worn wooden handle lies at the lower edge of the frame, out of focus"
+      "The cloth is a light grey woven fabric with a fine texture"
     ],
     "counts": [
       "exactly one key",
       "exactly one shallow dish"
     ],
-    "scene_location": "a light grey workbench in a small workshop in winter, cool daylight from above",
+    "scene_location": "a light grey woven cloth filling the frame edge to edge",
     "scene_details": [
-      "The bench is clean and mostly empty",
-      "A dark grey folded cloth lies at the far edge, out of focus",
-      "The background is calm and softly blurred"
+      "The cloth runs to all four edges of the frame",
+      "The cloth is clean and shows only a fine woven texture",
+      "Nothing else lies on the cloth besides the key and the dish"
     ],
     "props_allowed": [
-      "a few specks of fine dust",
-      "a small brush out of focus"
+      "a few specks of fine dust"
     ],
     "props_forbidden": [
       "bottles",

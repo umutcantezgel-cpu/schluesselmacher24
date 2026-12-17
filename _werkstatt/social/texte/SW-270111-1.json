@@ -13,15 +13,15 @@
     },
     {
       "titel": "Ablauf: Anfrage zuerst",
-      "text": "Eine Nachbestellung nehmen wir zunächst als Anfrage auf. Wir bearbeiten sie erst nach Prüfung Ihrer Berechtigung."
+      "text": "Zu einer vorhandenen Sicherungskarte nehmen wir die Nachbestellung zunächst als Anfrage auf. Wir bearbeiten sie erst nach Prüfung Ihrer Berechtigung."
     },
     {
       "titel": "Tipp: Karte bereithalten",
       "text": "Halten Sie die Sicherungskarte bereit. Auf ihr oder im Schließplan steht die Nummer, nach der Nachschlüssel gefertigt werden."
     }
   ],
-  "caption_instagram": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Wischen Sie durch die Folien.\n\nDie Sicherungskarte gehört zur Anlage. Mit ihr bestellen Sie Nachschlüssel und weitere Zylinder. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Bewahren Sie die Karte getrennt von den Schlüsseln auf.\n\nEine Nachbestellung nehmen wir zunächst als Anfrage auf. Für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage. Wir bearbeiten sie erst nach Prüfung Ihrer Berechtigung.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
-  "caption_facebook": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.\n\nEine Nachbestellung nehmen wir zunächst als Anfrage auf. Für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
+  "caption_instagram": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Wischen Sie durch die Folien.\n\nDie Sicherungskarte gehört zur Anlage. Mit ihr bestellen Sie Nachschlüssel und weitere Zylinder. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Bewahren Sie die Karte getrennt von den Schlüsseln auf.\n\nEine Nachbestellung nehmen wir zunächst als Anfrage auf. Für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage. Wir bearbeiten sie erst nach Prüfung Ihrer Berechtigung.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.\n\nEine Nachbestellung nehmen wir zunächst als Anfrage auf. Für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
   "caption_linkedin": "Bei Schließanlagen entscheidet eine Karte über die Nachbestellung: die Sicherungskarte.\n\nEine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Welcher Schlüssel welche Tür öffnet, steht im Schließplan.\n\nFür Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Die Sicherungskarte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.\n\nEine Nachbestellung nehmen wir zunächst als Anfrage auf und bearbeiten sie erst nach Prüfung Ihrer Berechtigung. Danach melden wir uns mit Rückfragen oder einem Vorschlag für den Schließplan.\n\nBewahren Sie die Karte getrennt von den Schlüsseln auf.",
   "caption_google": "Nachbestellung: Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Eine Nachbestellung nehmen wir zunächst als Anfrage auf. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
   "story_text": "Nachbestellung: Sicherungskarte als Nachweis bereithalten",
@@ -71,7 +71,7 @@
       "schluessel"
     ],
     "kamera": "nah",
-    "camera_angle": "close view from above at a shallow angle, the card lies in the right two thirds of the frame, the left third stays calm and empty",
+    "camera_angle": "close view from above at a shallow angle, the card and the key lie in the right half of the frame, the left half stays calm and empty",
     "subject_main": "a plain pale grey stiff card with a smooth blank front side lying next to a steel key on a light wooden table",
     "subject_details": [
       "The card is a stiff rectangle with rounded corners and a smooth matt finish",

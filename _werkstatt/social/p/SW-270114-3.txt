@@ -15,9 +15,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a small bunch of two steel keys on a plain steel ring lying on a light oak table in front of a closed wooden door",
+    "main": "a small bunch of two steel keys on a plain brass ring lying on a light oak table in front of a closed wooden door",
     "details": [
-      "The keys hang from a plain steel ring that lies flat on the table",
+      "The keys lie on a plain brass ring that lies flat on the table",
       "Both keys are steel keys with normal cuts and no decoration",
       "The keyring is a simple brass ring with worn edges",
       "The oak table shows fine grain and light use",
@@ -67,8 +67,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +86,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/5.6 to f/8 with deep focus",
     "distance": "environmental wide shot, the place is part of the story",
     "height": "eye level, camera level, no tilt",
-    "angle": "wide view at table height from the hallway, the keys sit in the lower left of the frame",
+    "angle": "wide view at table height from the hallway, the subject sits in the lower half of the frame, the upper half stays calm",
     "focus_point": "the two keys on the ring",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

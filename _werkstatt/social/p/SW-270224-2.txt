@@ -15,14 +15,15 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a black steel door hinge fixed to the hinge side of a dark green painted wooden door, its knuckle and pin seen up close",
+    "main": "a black steel door hinge on the hinge side of a dark green painted wooden door standing half open, its knuckle and pin visible in the gap",
     "details": [
-      "The hinge leaf lies flat against the door edge and is fixed with round countersunk screw heads",
+      "The hinge leaf lies flat against the door edge and its fixings are hidden from view",
       "The knuckle is a rounded steel cylinder with a visible seam between the two halves",
       "The hinge pin sits in the knuckle and is slightly raised at the top",
-      "The painted wood is smooth and slightly worn around the screw heads",
+      "The painted wood is smooth and slightly worn around the hinge leaf",
       "The black paint on the hinge is matt and free of dust",
-      "Soft daylight falls from the side across the knuckle and casts a faint shadow"
+      "Soft daylight falls from the side across the knuckle and casts a faint shadow",
+      "The hinge shows no visible screws from outside"
     ],
     "exact_counts": [
       "exactly one door hinge",
@@ -32,9 +33,9 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "what_the_image_says": "a black steel door hinge seen up close on the hinge side of a painted wooden door"
   },
   "scene": {
-    "location": "the hinge side of a painted wooden side door of a farmhouse in central Hesse in winter",
+    "location": "the hinge side of a painted wooden side door standing half open at a farmhouse in central Hesse in winter",
     "details": [
-      "The lower third of the frame is plain painted wood without fixtures, calm and empty",
+      "The lower half of the frame is plain painted wood without fixtures, calm and empty",
       "A thin layer of frost lies on the outer edge of the door",
       "Bare twigs of a shrub are blurred at the top edge of the frame"
     ],
@@ -75,8 +76,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "bottom",
       "rules": [
-        "The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-        "The subject sits in the upper and middle part of the frame, above the calm zone.",
+        "The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+        "The subject sits entirely in the upper half of the frame, above the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -94,7 +95,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/4 to f/5.6, so the whole subject detail is sharp and the background falls off softly",
     "distance": "very close, the subject fills about half of the frame",
     "height": "at subject height or slightly above",
-    "angle": "extreme close up from the side at the height of the hinge, the knuckle fills the upper middle of the frame, the lower third is plain painted wood",
+    "angle": "close view into the gap of a half opened door at the height of the hinge, the subject sits in the upper half of the frame, the lower half stays calm",
     "focus_point": "the knuckle and pin of the hinge",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

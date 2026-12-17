@@ -22,7 +22,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The wooden door frame beside it shows a warm brown tone and fine grain",
       "The smartphone lies back side up on the threshold, with a plain grey back and a single small lens opening",
       "The threshold is a worn oak strip with light scratches",
-      "A thin cable runs from the reader into the wall through a small round hole"
+      "A thin cable runs from the reader into the wall through a narrow gap in the plaster"
     ],
     "exact_counts": [
       "exactly one reader",
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,7 +88,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close eye level view from the side of the door frame, the reader and the phone fill the lower two thirds of the frame",
+    "angle": "close eye level view from the side of the door frame, the reader and the phone sit in the lower half of the frame, the upper half stays calm",
     "focus_point": "the reader on the pale wall beside the door frame",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

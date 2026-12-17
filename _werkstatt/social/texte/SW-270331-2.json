@@ -3,9 +3,9 @@
   "headline": "Was ein Programmiergerät tut",
   "unterzeile": "Berechtigungen direkt an der Tür übertragen, bei lokal verwalteten Anlagen",
   "slides": [],
-  "caption_instagram": "Bei manchen elektronischen Anlagen werden Berechtigungen nicht online, sondern direkt an der Tür übertragen. Hier steht, wie das funktioniert.\n\nEin Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden.",
+  "caption_instagram": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden.",
   "caption_facebook": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.",
-  "caption_linkedin": "Ob eine Anlage lokal oder online verwaltet wird, ist eine Grundsatzfrage für die Planung. Das Programmiergerät gehört zur lokalen Seite.\n\nEin Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden.",
+  "caption_linkedin": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten. Das Mastermedium ist also eine Alternative zum Programmiergerät.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden. Das Programmiergerät ist also das Gerät für die lokale Verwaltung.",
   "caption_google": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, auch Offlinesysteme genannt. Statt eines Programmiergeräts gibt es ein Mastermedium, eine Karte mit Verwaltungsrechten.",
   "story_text": "Programmiergerät: Berechtigungen direkt an der Tür übertragen",
   "hashtags_thema": [
@@ -39,11 +39,10 @@
   ],
   "motiv": {
     "objektklassen": [
-      "elektronik",
-      "werkzeug"
+      "elektronik"
     ],
     "kamera": "makro",
-    "camera_angle": "close macro view from slightly above, the device fills the upper two thirds of the frame and the lower third stays calm and soft",
+    "camera_angle": "close macro view from slightly above, the device fills the upper half of the frame and the lower half stays calm and soft",
     "subject_main": "a compact grey handheld programming device with a short coiled cable lying on a grey steel workbench",
     "subject_details": [
       "The housing is a small matt grey block with rounded edges and a ribbed grip",

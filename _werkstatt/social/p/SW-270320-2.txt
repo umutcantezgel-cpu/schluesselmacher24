@@ -21,7 +21,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The cylinder in the centre of the rosette is flush and not visible in detail",
       "The fingers are relaxed and show no rings or bracelets",
       "The wood shows vertical oak grain beneath the hands",
-      "The fixing screws of the rosette are hidden under the plate",
+      "The plate sits close against the wood with a thin shadow line along its edge",
       "Soft spring light from the left touches the edge of the rosette"
     ],
     "exact_counts": [
@@ -36,7 +36,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "The wall beside the door is plain pale plaster",
       "Soft spring light comes from the left",
-      "The upper third of the frame stays plain and empty"
+      "The upper half of the frame stays plain and empty"
     ],
     "season": [
       "Season: early spring in central Germany (the last days of March).",
@@ -72,8 +72,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -91,7 +91,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4",
     "distance": "close medium shot over the shoulder of the person working, only hands and forearms visible",
     "height": "slightly above and behind the hands",
-    "angle": "close eye level view from the side, the hands and the rosette fill the lower two thirds of the frame, the upper third stays calm and empty",
+    "angle": "close eye level view from the side, the subject sits in the lower half of the frame, the upper half stays calm and empty",
     "focus_point": "the security rosette around the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

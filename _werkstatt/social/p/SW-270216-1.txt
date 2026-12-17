@@ -15,11 +15,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a brushed steel front plate of a mortise lock set into the edge of a dark oak door, with a square hole in its centre and a round cylinder opening directly above it",
+    "main": "a brushed steel front plate of a mortise lock set into the edge of a dark oak door, with a square hole in its centre and a profile shaped opening directly above it",
     "details": [
       "The steel front plate has rounded corners and a fine brushed surface",
       "The square hole sits in the middle of the plate and its sides are cleanly milled",
-      "The round opening for the cylinder sits directly above the square hole on the same vertical line",
+      "The profile shaped opening sits directly above the square hole on the same vertical line, with a narrow profiled keyway inside",
       "The outer edge of the plate runs parallel to the edge of the door",
       "The oak around the plate shows a fine grain and a few small marks from use",
       "A thin shadow runs along the top of the plate where the wood meets the steel",
@@ -27,7 +27,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ],
     "exact_counts": [
       "exactly one square hole",
-      "exactly one round opening"
+      "exactly one profile shaped opening"
     ],
     "emotional_intent": "clear technical knowledge; a calm look at how a lock fits a door",
     "what_the_image_says": "the steel front plate of a mortise lock in an oak door, cleanly made and aligned"
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,8 +88,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close view straight on at the edge of the door, the steel plate fills most of the frame width",
-    "focus_point": "the square hole and the round opening on one vertical line",
+    "angle": "close view straight on at the edge of the door, the steel plate sits in the lower half of the frame and fills most of its width",
+    "focus_point": "the square hole and the profile shaped opening on one vertical line",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

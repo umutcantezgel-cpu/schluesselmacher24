@@ -19,8 +19,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "details": [
       "The escutcheon is a thick rounded steel plate with a raised border around the cylinder",
       "The cylinder sits in the centre of the plate and stands back only very slightly from the plate",
-      "The cylinder's round front disc has a small central keyway opening",
-      "No screw heads are visible on the outside of the plate",
+      "The cylinder's round front disc has a profile shaped opening with a narrow profiled keyway",
+      "The plate shows no visible screws from outside",
       "The steel edge shows a soft bevel where it meets the dark door",
       "The dark painted door shows fine wood grain and a slightly worn edge next to the plate"
     ],
@@ -34,7 +34,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   "scene": {
     "location": "the front of a brick house in a quiet residential street in central Hesse in winter",
     "details": [
-      "The upper third of the frame is a plain pale wall, calm and without fixtures",
+      "The upper half of the frame is a plain pale wall, calm and without fixtures",
       "The edge of a dark grey doormat is visible at the bottom of the frame",
       "Soft winter daylight falls evenly across the door"
     ],
@@ -75,8 +75,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -94,7 +94,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close frontal view slightly from above, the escutcheon plate fills the lower two thirds of the frame",
+    "angle": "close frontal view slightly from above, the subject sits in the lower half of the frame, the upper half stays calm",
     "focus_point": "the cylinder inside the steel escutcheon",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -181,7 +181,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",
     "The lock, escutcheon and cylinder sit on the opening side at plausible height.",
     "Door frames, sills and walls are straight and plausible; no door opens into a wall.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
     "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
     "A key in a cylinder fits the keyway and sits straight in it.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",

@@ -3,17 +3,17 @@
   "headline": "Schlüsselbart nach Vorlage fräsen",
   "unterzeile": "Nach Vorlage oder geeigneten Fahrzeugdaten, mit Ihrem Nachweis",
   "slides": [],
-  "caption_instagram": "Ein Schlüsselbart wird bei uns nach Vorlage oder nach geeigneten Fahrzeugdaten gefräst. So läuft das ab.\n\nWir fräsen den Bart nach Vorlage oder nach geeigneten Fahrzeugdaten. Der Bart muss passen oder neu gefräst werden können. Ob das geht, prüfen wir vorab.\n\nIst der Bart verbogen oder stark abgenutzt, sagen wir es Ihnen vorher. Welches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
-  "caption_facebook": "Wir fräsen den Schlüsselbart nach Vorlage oder nach geeigneten Fahrzeugdaten. Ist der Bart verbogen oder stark abgenutzt, sagen wir es Ihnen vorher.\n\nWelches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
-  "caption_linkedin": "Schlüsselbart fräsen nach Vorlage oder nach geeigneten Fahrzeugdaten: ein Einblick in unsere Arbeit bei Autoschlüsseln.\n\nWir fräsen den Bart nach Vorlage oder nach geeigneten Fahrzeugdaten. Der Bart muss passen oder neu gefräst werden können. Diese Frage klären wir vorab.\n\nIst der Bart verbogen oder stark abgenutzt, sagen wir es Ihnen vorher.\n\nWelches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
-  "caption_google": "Wir fräsen den Schlüsselbart nach Vorlage oder nach geeigneten Fahrzeugdaten. Ist der Bart verbogen oder stark abgenutzt, sagen wir es Ihnen vorher. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "Ein Schlüsselbart wird bei uns nach Vorlage oder nach geeigneten Fahrzeugdaten gefräst.\n\nDer Bart muss passen oder neu gefräst werden können. Ob das geht, prüfen wir vorab.\n\nIst der Bart der Vorlage verbogen oder stark abgenutzt, übernimmt die Kopie den Fehler. Deshalb sagen wir es Ihnen vorher. Welches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
+  "caption_facebook": "Wir fräsen den Schlüsselbart nach Vorlage oder nach geeigneten Fahrzeugdaten. Ist der Bart der Vorlage verbogen oder stark abgenutzt, übernimmt die Kopie den Fehler. Deshalb sagen wir es Ihnen vorher.\n\nWelches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
+  "caption_linkedin": "Schlüsselbart fräsen nach Vorlage oder nach geeigneten Fahrzeugdaten: ein Einblick in unsere Arbeit bei Autoschlüsseln.\n\nWir fräsen den Bart nach Vorlage oder nach geeigneten Fahrzeugdaten. Der Bart muss passen oder neu gefräst werden können. Diese Frage klären wir vorab.\n\nIst der Bart der Vorlage verbogen oder stark abgenutzt, übernimmt die Kopie den Fehler. Deshalb sagen wir es Ihnen vorher.\n\nWelches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
+  "caption_google": "Wir fräsen den Schlüsselbart nach Vorlage oder nach geeigneten Fahrzeugdaten. Ist der Bart der Vorlage verbogen oder stark abgenutzt, übernimmt die Kopie den Fehler. Deshalb sagen wir es Ihnen vorher. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Schlüsselbart nach Vorlage oder Fahrzeugdaten",
   "hashtags_thema": [
     "Schlüsselbart",
     "Autoschlüssel",
     "Schlüsselfräsen"
   ],
-  "alt_text": "KI-generierte Illustration: ein ungefräster Autoschlüsselrohling aus Stahl liegt scharf im Vordergrund auf einer dunklen Stahlplatte, daneben eine kleine Feile.",
+  "alt_text": "KI-generierte Illustration: ein gefräster Autoschlüssel aus Stahl mit klaren Einschnitten liegt scharf im Vordergrund auf einer dunklen Stahlplatte.",
   "berechtigung_noetig": true,
   "belege": [
     {
@@ -47,32 +47,28 @@
   ],
   "motiv": {
     "objektklassen": [
-      "schluessel",
-      "werkzeug"
+      "schluessel"
     ],
     "kamera": "nah",
-    "camera_angle": "close view from slightly above and to the side, the key blank fills the middle of the frame, the upper part of the frame stays calm",
-    "subject_main": "a plain uncut steel car key blank lying on a dark steel plate, its bit edge facing the camera in sharp focus",
+    "camera_angle": "close view from slightly above and to the side, the key sits in the lower half of the frame, the upper half stays calm",
+    "subject_main": "a plain milled steel car key with clean cuts along its blade, lying on a dark steel plate, its blade edge facing the camera in sharp focus",
     "subject_details": [
-      "The blank has a flat steel bow with a simple oval shape and no engraving",
-      "The bit of the blank is still uncut, a straight flat edge without any cuts",
-      "A small flat file lies on the plate beside the blank, its teeth turned away from the key",
+      "The key has a flat steel bow with a simple oval shape and no engraving",
+      "The blade shows clean milled cuts along its edge, evenly spaced and sharp",
       "The steel plate is matt dark grey with a few faint scratches",
-      "Fine light reflections run along the edge of the steel blank",
-      "The blank rests with its flat side on the plate and does not touch the file"
+      "Fine light reflections run along the edge of the steel key",
+      "The key rests with its flat side on the plate"
     ],
     "counts": [
-      "exactly one key blank",
-      "exactly one small file"
+      "exactly one car key"
     ],
     "scene_location": "a dark steel workbench in a small workshop in winter, with soft daylight from the side",
     "scene_details": [
       "A folded grey cloth lies far out of focus at the back of the bench",
       "The light is soft and even across the plate",
-      "A row of tools rests far in the background, out of focus"
+      "The surface of the plate is clean and free of other objects"
     ],
     "props_allowed": [
-      "small flat file",
       "folded grey cloth out of focus"
     ],
     "props_forbidden": [
@@ -83,9 +79,9 @@
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "precise and honest preparation of a car key before cutting",
-    "story_en": "an uncut key blank on a dark steel plate beside a small file",
-    "focus_point_en": "the flat bit edge of the blank in sharp focus",
-    "pruefen_de": "Ein ungefräster Schlüsselrohling aus Stahl, eine kleine Feile, keine Schrift, keine Prägung, keine Menschen, obere Bildhälfte ruhig für Text."
+    "intent_en": "precise craftsmanship on a milled car key",
+    "story_en": "a milled car key on a dark steel plate in a clean workshop",
+    "focus_point_en": "the milled cuts along the blade edge in sharp focus",
+    "pruefen_de": "Ein gefräster Autoschlüssel aus Stahl mit klaren Einschnitten, keine Schrift, keine Prägung, keine Menschen, obere Bildhälfte ruhig für Text."
   }
 }

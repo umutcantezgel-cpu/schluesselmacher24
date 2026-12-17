@@ -3,9 +3,9 @@
   "headline": "Was ist ein Einsteckschloss?",
   "unterzeile": "Ein Schloss in der Türkante, bedient mit Drücker und Schlüssel",
   "slides": [],
-  "caption_instagram": "Ein Einsteckschloss ist das Schloss, das in der Türkante sitzt. Bei offener Tür sehen Sie den Stulp, das Blech an der Kante, mit Falle und Riegel.\n\nBedient wird es mit Drücker und Schlüssel. Der Drücker zieht die Falle zurück. Der Schlüssel bewegt den Riegel, entweder über einen Profilzylinder oder direkt als Buntbartschlüssel.\n\nWenn ein Schloss ersetzt werden soll, entscheiden die Maße. Ein Ersatzschloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß. Passt eines davon nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.",
+  "caption_instagram": "Ein Einsteckschloss ist das Schloss, das in der Türkante sitzt. Bei offener Tür sehen Sie den Stulp, das Blech an der Kante, mit Falle und Riegel.\n\nBedient wird es mit Drücker und Schlüssel. Der Drücker zieht die Falle zurück. Der Schlüssel bewegt den Riegel, entweder über einen Profilzylinder oder direkt als Buntbartschlüssel.\n\nEin Ersatzschloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß. Passt eines davon nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.",
   "caption_facebook": "Ein Einsteckschloss sitzt in einer Tasche in der Türkante. Bei offener Tür sehen Sie den Stulp, das Blech an der Kante, mit Falle und Riegel.\n\nDer Drücker zieht die Falle zurück. Der Schlüssel bewegt den Riegel, entweder über einen Profilzylinder oder direkt als Buntbartschlüssel.\n\nEin Ersatzschloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß.",
-  "caption_linkedin": "Das Einsteckschloss ist ein Grundbegriff der Tür- und Schließtechnik.\n\nEin Einsteckschloss sitzt in einer Tasche in der Türkante. Bei offener Tür sehen Sie den Stulp, das Blech an der Kante, mit Falle und Riegel. Bedient wird es mit Drücker und Schlüssel.\n\nDer Drücker zieht die Falle zurück. Der Schlüssel bewegt den Riegel, entweder über einen Profilzylinder oder direkt als Buntbartschlüssel.\n\nFür den Ersatz zählen die Maße: Dornmaß, Entfernung und Stulpmaß. Passt eines davon nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.",
+  "caption_linkedin": "Das Einsteckschloss gehört zur Tür und Schließtechnik.\n\nEin Einsteckschloss sitzt in einer Tasche in der Türkante. Bei offener Tür sehen Sie den Stulp, das Blech an der Kante, mit Falle und Riegel. Bedient wird es mit Drücker und Schlüssel.\n\nDer Drücker zieht die Falle zurück. Der Schlüssel bewegt den Riegel, entweder über einen Profilzylinder oder direkt als Buntbartschlüssel.\n\nFür den Ersatz zählen die Maße: Dornmaß, Entfernung und Stulpmaß. Passt eines davon nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.",
   "caption_google": "Ein Einsteckschloss sitzt in einer Tasche in der Türkante. Der Drücker zieht die Falle zurück, der Schlüssel bewegt den Riegel. Ein Ersatzschloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß.",
   "story_text": "Einsteckschloss: Falle, Riegel und Stulp erklärt",
   "hashtags_thema": [
@@ -43,17 +43,15 @@
   ],
   "motiv": {
     "objektklassen": [
-      "schloss",
-      "werkzeug"
+      "schloss"
     ],
     "kamera": "halbnah",
-    "camera_angle": "slightly elevated view from the front of the bench, the lock fills the upper middle of the frame",
+    "camera_angle": "slightly elevated view from the front of the bench, the subject sits in the upper half of the frame, the lower half stays calm",
     "subject_main": "a brushed steel mortise lock lying on a folded grey cloth on a wooden workbench, with its faceplate upward and the angled latch bolt and straight deadbolt visible",
     "subject_details": [
       "The faceplate is a flat steel plate with rounded corners and a centred opening for the latch bolt",
       "The angled latch bolt sticks out of the plate with a smooth, rounded tip",
       "The straight deadbolt sits below the latch bolt in its own opening, fully closed",
-      "A square hole for the lever spindle sits in the middle of the lock case at the back",
       "The steel case shows a dull sheen and fine machining marks",
       "The grey cloth is folded under the lock and its edges are soft and slightly creased"
     ],

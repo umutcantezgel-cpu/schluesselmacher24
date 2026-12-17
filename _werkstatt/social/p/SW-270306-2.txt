@@ -15,26 +15,27 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "two bare hands holding a small brass key blank at an angle above a grey steel shelf, the flat side of the key facing the lens",
+    "main": "two bare hands holding a freshly cut small brass key just above a grey steel shelf, the cut edge of the blade turned towards the lens",
     "details": [
       "The hands are clean, relaxed and without rings or watches",
       "The sleeves are plain grey and end well above the wrists",
-      "The brass key has a smooth flat side and a simple round bow",
-      "The key blank is uncut, with a clean and even surface",
+      "The key has a plain round bow, a shoulder and a blade with clean, freshly cut notches along one edge",
+      "The fresh cuts shine a little brighter than the rest of the brass",
+      "A few fine brass shavings lie on the shelf below the key",
       "The grey steel shelf has a fine brushed grain",
-      "A soft shadow of the key falls onto the shelf"
+      "A soft shadow of the hands and the key falls onto the shelf"
     ],
     "exact_counts": [
       "exactly two hands",
       "exactly one brass key"
     ],
-    "emotional_intent": "careful preparation for a request, a clear and calm start",
-    "what_the_image_says": "two hands holding a plain key blank above a steel shelf in a quiet workshop"
+    "emotional_intent": "a new key made from a code, calm and careful work",
+    "what_the_image_says": "two hands holding a freshly cut brass key above a steel shelf in a quiet workshop"
   },
   "scene": {
     "location": "a plain grey steel shelf in a small workshop in late winter",
     "details": [
-      "The upper third of the frame is calm, plain pale wall without objects",
+      "The upper half of the frame is calm, a plain pale wall without objects",
       "A blurred steel vice stands far out of focus at the right edge",
       "The light is soft and even, coming from the upper left"
     ],
@@ -51,6 +52,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "paper documents",
       "measuring tools with scales",
       "rings",
+      "other keys",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -66,8 +68,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -85,8 +87,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4",
     "distance": "close medium shot over the shoulder of the person working, only hands and forearms visible",
     "height": "slightly above and behind the hands",
-    "angle": "eye level across a grey steel shelf, the hands entering from the lower left, the key held above the shelf in the centre",
-    "focus_point": "the flat side of the brass key blank",
+    "angle": "eye level across a grey steel shelf, the hands enter from the lower left and hold the key in the lower half of the frame, the upper half stays calm",
+    "focus_point": "the freshly cut notches on the key blade",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",

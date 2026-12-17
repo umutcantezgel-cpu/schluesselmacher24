@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "two hands holding a plain brushed steel cylinder housing above a wooden bench, with no markings on the steel",
+    "main": "two hands holding a worn black plastic car key shell next to a new empty shell of the same shape, comparing their outlines above a grey felt mat on a shop counter",
     "details": [
-      "The hands rest on the housing with the fingers gently curled around its edges",
-      "The housing is a plain brushed steel cylinder with a flat front and a round opening at the centre",
-      "The round opening shows a dark hollow, with nothing inserted",
-      "No engraving, printed symbols or markings are on the steel",
-      "The cuffs of a dark grey jumper frame the wrists",
-      "The bench is pale oak with clearly visible grain, lit by soft daylight from the side"
+      "Only the hands are visible, cut at the wrists by the frame, with the cuffs of a dark grey jumper",
+      "Both shells are plain black plastic with rounded edges and no emblem, badge or engraving",
+      "The worn shell shows fine scratches and a small crack at its edge, the new shell is smooth and clean",
+      "The new shell is empty, with no electronics and no metal blade",
+      "The two shells are held side by side so that their outlines can be compared",
+      "Soft daylight from the side falls across the hands and the shells"
     ],
     "exact_counts": [
       "exactly two hands",
-      "exactly one steel housing"
+      "exactly two key shells"
     ],
-    "emotional_intent": "calm, honest handling; careful hands with a plain steel housing",
-    "what_the_image_says": "two hands gently holding a plain steel cylinder housing above a wooden bench"
+    "emotional_intent": "careful checking before a purchase; comparing an old and a new key shell",
+    "what_the_image_says": "two hands comparing a worn car key shell with a new empty one at a shop counter"
   },
   "scene": {
-    "location": "a worn wooden bench in a quiet back room of a small town workshop in central Hesse in winter",
+    "location": "a tidy shop counter with a grey felt mat in a small workshop in central Hesse in winter",
     "details": [
-      "The upper third of the frame is a calm pale wall without objects",
-      "A window to the left throws soft daylight across the bench",
-      "The bench shows faint traces of use but no dirt"
+      "The upper half of the frame is a calm pale wall without objects",
+      "A window to the left throws soft daylight across the counter",
+      "The felt mat is clean and plain grey"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,16 +44,16 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded grey cloth",
-      "a small steel bracket out of focus"
+      "a folded grey cloth out of focus"
     ],
     "props_forbidden": [
       "packaging",
       "price tags",
       "paper documents",
-      "measuring tools with scales",
       "phones",
       "labels",
+      "logos",
+      "metal key blades",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -69,8 +69,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -88,8 +88,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4",
     "distance": "close medium shot over the shoulder of the person working, only hands and forearms visible",
     "height": "slightly above and behind the hands",
-    "angle": "close view from the side at table height, two hands at the lower right, the object held between them fills the middle of the frame",
-    "focus_point": "the hands around the steel housing",
+    "angle": "close view from the side at counter height, the subject sits in the lower half of the frame, the upper half stays calm",
+    "focus_point": "the outlines of the two key shells side by side",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
@@ -168,23 +168,25 @@ Generate exactly one photograph that follows this JSON specification precisely. 
   ],
   "materials_and_surfaces": [
     "Natural skin with fine texture, slightly work-worn but clean.",
-    "Profile cylinders in brushed nickel or satin brass; the front face shows fine concentric machining marks."
+    "House keys in nickel silver or brass with a satin finish and fine wear marks on the blade.",
+    "Key bows plain metal or with a plain matt plastic cap."
   ],
   "hardware_rules": [
     "At most two hands, belonging to one adult; each hand has exactly five fingers with natural joints.",
     "Short, clean nails; no rings, no watch, no bracelet, no tattoos, no gloves unless stated.",
     "Only hands and forearms in plain dark work sleeves are visible; never a face, never a reflection of a face.",
     "The hands hold the object in a natural, functional grip that makes sense for the task.",
-    "A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
-    "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
-    "A key in a cylinder fits the keyway and sits straight in it.",
+    "Every key has a bow, a shoulder and a blade with clean, distinct cuts along the edge, or symmetric cuts on both edges for a reversible key.",
+    "Keys are flat house keys or plausible special keys; no fantasy shapes, no skeleton keys unless asked for.",
+    "Exactly the number of keys stated in the subject; none duplicated, merged or floating.",
+    "Key bows are plain metal or plain coloured plastic caps, without any letters, numbers or logos.",
     "Everything rests on a surface or is mounted in a physically plausible way, with matching contact shadows.",
     "No duplicated, merged, bent or floating parts; screws sit in holes, parts connect where they should.",
     "Proportions between all objects are realistic."
   ],
   "true_scale": [
     "Hands are adult size and in proportion to keys and tools.",
-    "A profile cylinder is about 6 to 10 cm long and about 1.7 cm wide."
+    "A house key is about 5 to 7 cm long; a car remote key about 6 to 9 cm."
   ],
   "realism": [
     "It must look like a genuine photograph taken by a professional photographer, not like a 3D render or an illustration.",

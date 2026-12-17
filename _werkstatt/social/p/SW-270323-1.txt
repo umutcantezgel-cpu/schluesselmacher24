@@ -21,8 +21,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "The reader panel is a flat dark rectangle with rounded corners and no display",
       "The reader panel has no markings, no buttons and no visible marks at all",
       "The escutcheon under the handle is plain brushed steel with a neat screw line",
-      "The wooden door has a simple vertical plank structure with a slightly worn finish",
-      "A thin cable channel runs from the reader panel into the door frame and is barely visible"
+      "The wooden door has a simple vertical plank structure with a slightly worn finish"
     ],
     "exact_counts": [
       "exactly one lever handle",
@@ -67,8 +66,8 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "calm_zone": {
       "position": "top",
       "rules": [
-        "The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-        "The subject sits in the middle and lower part of the frame, below the calm zone.",
+        "The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+        "The subject sits entirely in the lower half of the frame, below the calm zone.",
         "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
         "The calm zone is clearly darker or clearly lighter than a mid tone, so that white or dark headline text placed there later will be easy to read.",
         "The calm zone is part of the same photograph (same light, same space), not a blank panel, not a gradient overlay."
@@ -86,7 +85,7 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "aperture": "f/2.8 to f/4 with a soft background",
     "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
     "height": "slightly above the subject",
-    "angle": "close eye level view from the inside of a door leaf, slightly to the side, the handle and the flat reader fill the right half of the frame, the upper left stays calm",
+    "angle": "close view from the inside of a door leaf, slightly to the side, the handle and the flat reader fill the lower half of the frame, the upper half stays calm and plain",
     "focus_point": "the flat reader panel beside the lever handle",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",

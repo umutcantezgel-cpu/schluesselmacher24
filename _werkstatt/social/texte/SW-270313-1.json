@@ -4,9 +4,9 @@
   "unterzeile": "Ein Lesegerät an der Wand, das Karten oder Transponder prüft",
   "slides": [],
   "caption_instagram": "Ein Fachbegriff, einfach erklärt: der Wandleser.\n\nEin Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder, und gibt bei Berechtigung den Zugang frei.\n\nDafür steuert er ein anderes Gerät an, zum Beispiel einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Einen Zylinder braucht er nicht. Welches Gerät er ansteuern kann, steht in den Unterlagen des Herstellers.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet.",
-  "caption_facebook": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft Karte oder Transponder berührungslos und gibt bei Berechtigung den Zugang frei. Dafür steuert er ein anderes Gerät an, etwa einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Einen Zylinder braucht er nicht.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet.",
-  "caption_linkedin": "Ein Fachbegriff für Planer, Hausverwaltungen und Betriebe: der Wandleser. Er ist ein Lesegerät an der Wand neben der Tür. Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder, und gibt bei Berechtigung den Zugang frei.\n\nFür die Planung zählt, welches Gerät er ansteuert, zum Beispiel einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Einen Zylinder braucht er dafür nicht. Welches Gerät ein bestimmter Wandleser ansteuern kann, steht in den Unterlagen des Herstellers.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet.",
-  "caption_google": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft Karten oder Transponder berührungslos und steuert darüber etwa einen Türöffner, ein Tor oder eine Schranke an. Welches Gerät er ansteuern kann, steht in den Unterlagen des Herstellers.",
+  "caption_facebook": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder und gibt bei Berechtigung den Zugang frei. Dafür steuert er ein anderes Gerät an, etwa einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Einen Zylinder braucht er nicht.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet.",
+  "caption_linkedin": "Ein Fachbegriff für Planer, Hausverwaltungen und Betriebe: der Wandleser. Er ist ein Lesegerät an der Wand neben der Tür. Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder, und gibt bei Berechtigung den Zugang frei.\n\nDafür steuert er ein anderes Gerät an, zum Beispiel einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Einen Zylinder braucht er nicht. Was ein bestimmtes Gerät ansteuern kann, steht in den Unterlagen des Herstellers.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet.",
+  "caption_google": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder und steuert darüber etwa einen Türöffner, ein Tor oder eine Schranke an. Welches Gerät er ansteuern kann, steht in den Unterlagen des Herstellers.",
   "story_text": "Wandleser: prüft Karten berührungslos, steuert Türöffner und Tore",
   "hashtags_thema": [
     "Wandleser",
@@ -47,7 +47,7 @@
       "tuer"
     ],
     "kamera": "halbnah",
-    "camera_angle": "eye level, slightly to the side of the reader, the reader fills about a quarter of the frame width",
+    "camera_angle": "eye level, slightly to the side of the reader, the reader sits in the upper half of the frame and the lower half stays calm, the reader fills about a quarter of the frame width",
     "subject_main": "a flat dark wall reader mounted on a pale plaster wall beside a plain wooden door",
     "subject_details": [
       "The reader has a smooth rectangular front with rounded corners and no markings on its surface",

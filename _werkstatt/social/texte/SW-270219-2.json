@@ -1,7 +1,7 @@
 {
   "id": "SW-270219-2",
   "headline": "DIN EN 1125: die Norm für Paniktüren",
-  "unterzeile": "Anforderungen und Prüfverfahren für Türen in Rettungswegen",
+  "unterzeile": "Anforderungen und Prüfverfahren für Paniktürverschlüsse an Türen in Rettungswegen",
   "slides": [
     {
       "titel": "Was die Norm regelt",
@@ -16,21 +16,21 @@
       "text": "Ein Klassifizierungsschlüssel beschreibt unter anderem die Art der Stange und wie weit sie übersteht."
     },
     {
-      "titel": "Unser Tipp: vorab klären",
-      "text": "Wo keine Panik zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage. Klären Sie vorab, für welche Tür die Norm gilt."
+      "titel": "Wo keine Panik zu erwarten ist",
+      "text": "Wo das nicht zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage."
     }
   ],
-  "caption_instagram": "DIN EN 1125 beschreibt Paniktürverschlüsse. Hier steht, was die Norm regelt und was das für Ihre Tür bedeutet.\n\nDie Norm legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest, die über eine waagerechte Betätigungsstange geöffnet werden. Sie gilt für Türen in Rettungswegen.\n\nPaniktürverschlüsse nach dieser Norm sind für Türen gedacht, an denen im Notfall mit Panik zu rechnen ist, etwa in öffentlichen Gebäuden. Wo das nicht zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage.\n\nEin Klassifizierungsschlüssel beschreibt unter anderem die Art der Stange und wie weit sie übersteht.\n\nUnser Tipp: Klären Sie vorab, für welche Tür die Norm gilt.",
-  "caption_facebook": "DIN EN 1125 legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest. Sie gilt für Türen in Rettungswegen.\n\nGedacht ist die Norm für Türen, an denen im Notfall mit Panik zu rechnen ist, etwa in öffentlichen Gebäuden. Wo das nicht zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage.\n\nKlären Sie vorab, für welche Tür die Norm gilt.",
-  "caption_linkedin": "DIN EN 1125 ist für alle, die Türen in Rettungswegen planen, betreuen oder ausstatten, ein Dokument mit klarem Anwendungsfeld.\n\nDie Norm legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest, die über eine waagerechte Betätigungsstange geöffnet werden. Sie gilt für Türen in Rettungswegen.\n\nDer Anwendungsfall entscheidet über die Wahl. Paniktürverschlüsse nach dieser Norm sind für Türen gedacht, an denen im Notfall mit Panik zu rechnen ist, etwa in öffentlichen Gebäuden. Wo das nicht zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage.\n\nEin Klassifizierungsschlüssel beschreibt unter anderem die Art der Stange und wie weit sie übersteht.\n\nFür Planer und Betriebe gilt: Klären Sie vorab, für welche Tür die Norm gilt.",
-  "caption_google": "DIN EN 1125 legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest, die über eine waagerechte Betätigungsstange geöffnet werden. Sie gilt für Türen in Rettungswegen. Klären Sie vorab, für welche Tür die Norm gilt.",
+  "caption_instagram": "DIN EN 1125 legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest, die über eine waagerechte Betätigungsstange geöffnet werden. Sie gilt für Türen in Rettungswegen.\n\nPaniktürverschlüsse nach dieser Norm sind für Türen gedacht, an denen im Notfall mit Panik zu rechnen ist, etwa in öffentlichen Gebäuden. Wo das nicht zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage.\n\nEin Klassifizierungsschlüssel beschreibt unter anderem die Art der Stange und wie weit sie übersteht.",
+  "caption_facebook": "DIN EN 1125 legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest. Sie gilt für Türen in Rettungswegen.\n\nGedacht ist die Norm für Türen, an denen im Notfall mit Panik zu rechnen ist, etwa in öffentlichen Gebäuden. Wo das nicht zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage.",
+  "caption_linkedin": "DIN EN 1125 regelt Paniktürverschlüsse.\n\nDie Norm legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest, die über eine waagerechte Betätigungsstange geöffnet werden. Sie gilt für Türen in Rettungswegen.\n\nPaniktürverschlüsse nach dieser Norm sind für Türen gedacht, an denen im Notfall mit Panik zu rechnen ist, etwa in öffentlichen Gebäuden. Wo das nicht zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage.\n\nEin Klassifizierungsschlüssel beschreibt unter anderem die Art der Stange und wie weit sie übersteht.",
+  "caption_google": "DIN EN 1125 legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest, die über eine waagerechte Betätigungsstange geöffnet werden. Sie gilt für Türen in Rettungswegen.",
   "story_text": "DIN EN 1125: was die Norm für Paniktüren regelt",
   "hashtags_thema": [
     "Paniktürverschlüsse",
     "Rettungswege",
     "Sicherheitstechnik"
   ],
-  "alt_text": "KI-generierte Illustration: eine graue Stahltür liegt flach auf zwei Holzböcken, quer über die Türfläche verläuft eine waagerechte Stange aus Stahl.",
+  "alt_text": "KI-generierte Illustration: eine graue Stahltür liegt flach auf Holzböcken, quer über die Türfläche verläuft eine waagerechte Stange aus Stahl.",
   "berechtigung_noetig": false,
   "belege": [
     {
@@ -56,17 +56,16 @@
   ],
   "motiv": {
     "objektklassen": [
-      "tuer",
-      "werkzeug"
+      "tuer"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight from above, the door leaf fills the frame with a little floor visible at the edges",
+    "camera_angle": "straight from above, the door leaf sits in the right half of the frame and fills its height, a little floor visible at the edges",
     "subject_main": "a plain grey steel door leaf lying flat on two wooden trestles, with a horizontal steel push bar across its front",
     "subject_details": [
       "The door leaf is a flat steel panel with a clean edge and a slightly matt paint",
       "The horizontal push bar runs across the full width of the leaf at a comfortable height",
       "The bar is round in section and its ends are closed with simple caps",
-      "Two steel brackets hold the bar at the sides, plain and bolted",
+      "The steel surface around the bar is plain and undamaged",
       "The trestles are plain pine wood, one at each end, with slightly worn edges",
       "A small hex key lies on the wood beside the leaf"
     ],

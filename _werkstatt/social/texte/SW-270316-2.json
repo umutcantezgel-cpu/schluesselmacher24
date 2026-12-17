@@ -18,12 +18,16 @@
     {
       "titel": "Mehrere Standorte",
       "text": "Sollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an."
+    },
+    {
+      "titel": "Anbindung an den Torantrieb",
+      "text": "Die Anbindung an den Torantrieb und die nötigen Komponenten prüfen wir im Einzelfall."
     }
   ],
-  "caption_instagram": "Lager, Tore und Büros brauchen unterschiedliche Lösungen. Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest.\n\nBüros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nSollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an. Ein Wandleser braucht keinen Türzylinder.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest. Büros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge, und die Rechte gelten je Abteilung.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.",
-  "caption_linkedin": "Gewerbliche Schließtechnik folgt anderen Regeln als die Haustür. Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest.\n\nBüros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung. Ein Wandleser braucht dabei keinen Türzylinder, er prüft das Medium berührungslos und steuert darüber Tore, Schranken oder barrierefreie Zugänge an.\n\nExterne Dienstleister sind ein eigener Fall. Wartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nSollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an. Das klären wir vor der Umsetzung.",
-  "caption_google": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Die Rechte gelten je Abteilung, und externe Dienstleister bekommen nur die Türen, die sie brauchen.",
+  "caption_instagram": "Gewerbe: Tore, Büros und externe Dienstleister im Überblick.\n\nRolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Ein Wandleser braucht keinen Türzylinder. Wer welches Tor öffnet, legen Sie je Gruppe fest. Die Anbindung an den Torantrieb prüfen wir im Einzelfall.\n\nBüros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nSollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an.\n\nWischen Sie durch die Folien.",
+  "caption_facebook": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Die Anbindung an den Torantrieb prüfen wir im Einzelfall. Wer welches Tor öffnet, legen Sie je Gruppe fest. Büros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge, und die Rechte gelten je Abteilung.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.",
+  "caption_linkedin": "Gewerbe: Tore, Büros und externe Dienstleister im Überblick.\n\nRolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Ein Wandleser braucht keinen Türzylinder, er prüft das Medium berührungslos und steuert darüber unter anderem Tore, Schranken, Aufzüge oder barrierefreie Zugänge an. Die Anbindung an den Torantrieb und die nötigen Komponenten prüfen wir im Einzelfall.\n\nBüros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung. Wer welches Tor öffnet, legen Sie je Gruppe fest.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nSollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an. Das legen wir zu Beginn fest.",
+  "caption_google": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Die Anbindung an den Torantrieb prüfen wir im Einzelfall. Die Rechte gelten je Abteilung, und externe Dienstleister bekommen nur die Türen, die sie brauchen.",
   "story_text": "Gewerbe: Tore, Büros und Dienstleister mit eigenen Rechten",
   "hashtags_thema": [
     "Gewerbe",
@@ -64,7 +68,7 @@
       "elektronik"
     ],
     "kamera": "weit",
-    "camera_angle": "wide eye level view across the yard, the gate runs across the middle of the frame",
+    "camera_angle": "wide eye level view across the yard, the gate and the reader sit in the upper half of the frame and the lower half shows the calm pale concrete ground",
     "subject_main": "a wide view of a small commercial yard with a closed grey roller shutter gate and a wall mounted reader on a concrete pillar beside it",
     "subject_details": [
       "The roller shutter has horizontal steel slats and a plain grey finish",
