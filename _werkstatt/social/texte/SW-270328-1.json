@@ -1,0 +1,52 @@
+{
+  "id": "SW-270328-1",
+  "headline": "Erweiterbarkeit im Schließplan",
+  "unterzeile": "Warum der Schließplan Reserven für spätere Türen und Schließungen braucht",
+  "slides": [],
+  "caption_instagram": "Eine Schließanlage, die wachsen soll, braucht einen Plan mit Reserve. Hier steht, was Erweiterbarkeit bedeutet.\n\nErweiterbarkeit heißt, dass eine Schließanlage später um Türen und Schließungen wachsen kann. Dafür bleiben im Schließplan Plätze frei.\n\nBeim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nBei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, wenn Ihre Anlage wachsen soll.",
+  "caption_facebook": "Erweiterbarkeit heißt, dass eine Schließanlage später um Türen und Schließungen wachsen kann. Dafür bleiben im Schließplan Plätze frei.\n\nBeim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, wenn Ihre Anlage wachsen soll.",
+  "caption_linkedin": "Für alle, die Schließanlagen planen oder betreuen: Erweiterbarkeit ist eine Frage der Planung.\n\nErweiterbarkeit heißt, dass eine Schließanlage später um Türen und Schließungen wachsen kann. Dafür bleiben im Schließplan Plätze frei.\n\nBeim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nBei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist. Dieser Punkt gehört deshalb früh in die Abstimmung.\n\nGerade für Hausverwaltungen und Betriebe, die Anlagen über Jahre betreuen, ist dieser Blick früh hilfreich. Wir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet im Lahn-Dill-Kreis und den Nachbarkreisen.",
+  "caption_google": "Erweiterbarkeit heißt, dass eine Schließanlage später um Türen und Schließungen wachsen kann. Dafür bleiben im Schließplan Plätze frei. Beim Anlegen legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Schließanlagen: Plätze im Schließplan für später freihalten",
+  "hashtags_thema": ["Schließanlage", "Schließplan", "Erweiterbarkeit"],
+  "alt_text": "KI-generierte Illustration: eine lange helle Holzbank mit vier Schließzylindern und drei Messingschlüsseln, dazwischen breite freie Abstände.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Begriff Erweiterbarkeit", "zitat": "Erweiterbarkeit heißt, dass eine Schließanlage später um Türen und Schließungen wachsen kann."},
+    {"aussage": "Plätze im Schließplan frei", "zitat": "Dafür bleiben im Schließplan Plätze frei."},
+    {"aussage": "Reserve beim Anlegen festlegen", "zitat": "Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können."},
+    {"aussage": "Folge ohne Reserve", "zitat": "Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden."},
+    {"aussage": "Gleichschließung", "zitat": "Bei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "schluessel"],
+    "kamera": "weit",
+    "camera_angle": "wide eye level view down the length of a wooden table, the row of objects fills the middle third of the frame",
+    "subject_main": "a row of satin nickel cylinders and brass keys laid out on a long pale wooden table with generous empty gaps between them",
+    "subject_details": [
+      "Four euro profile cylinders stand in a loose row, each with the classic round top and narrower lower web",
+      "The cams of the cylinders are turned down into their resting position",
+      "Three brass keys lie flat on the wood in front of the row, their bows pointing towards the lens",
+      "The keys are plain, without any engraving, and their cut patterns differ visibly",
+      "The gaps between the cylinders are wide and clean, leaving room for further cylinders",
+      "Fine machining marks catch the soft light on the front sides of the cylinders"
+    ],
+    "counts": ["exactly four cylinders", "exactly three keys"],
+    "scene_location": "a long pale wooden planning table in a bright workshop in early spring",
+    "scene_details": [
+      "Soft daylight falls across the table from a window at the left",
+      "A folded dark grey cloth lies at the far end of the table",
+      "The back of the room is blurred, with a few hand tools hanging out of focus",
+      "The wood shows faint traces of use but no dirt"
+    ],
+    "props_allowed": ["a folded dark grey cloth", "hand tools out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "orderly planning with room to grow; a system that can take more doors later",
+    "story_en": "a cylinder and key set laid out with space for later additions on a tidy wooden table",
+    "focus_point_en": "the open gaps between the cylinders",
+    "pruefen_de": "Genau vier Zylinder im Europrofil, genau drei Schlüssel, keine Prägung und keine Beschriftung, Tisch ruhig, obere Bildhälfte frei für Text."
+  }
+}

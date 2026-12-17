@@ -1,0 +1,51 @@
+{
+  "id": "SW-270330-1",
+  "headline": "Was ein Zeitprofil festlegt",
+  "unterzeile": "Wer darf eine Tür öffnen, und zu welchen Zeiten",
+  "slides": [],
+  "caption_instagram": "Bei einem Zeitprofil geht es nicht nur um das Wer, sondern auch um das Wann. Hier steht, was es festlegt.\n\nEin Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Sie bestimmen damit nicht nur, wer eine Tür öffnen darf, sondern auch wann.\n\nZum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen. Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen.\n\nAusnahmen sind je nach System gesondert zu pflegen. Das sollte bei der Planung von Anfang an bedacht werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welches System zu Ihrer Anlage passt.",
+  "caption_facebook": "Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Sie bestimmen damit nicht nur, wer eine Tür öffnen darf, sondern auch wann.\n\nZum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen. Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Bei Zutrittsrechten gehört das Wann genauso zur Planung wie das Wer. Das Zeitprofil legt beides fest.\n\nEin Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Sie bestimmen damit nicht nur, wer eine Tür öffnen darf, sondern auch wann.\n\nZum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen. Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen.\n\nAusnahmen sind je nach System gesondert zu pflegen. Für Hausverwaltungen und Betriebe ist es deshalb sinnvoll, diesen Punkt früh in die Abstimmung zu nehmen.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet im Lahn-Dill-Kreis und den Nachbarkreisen.",
+  "caption_google": "Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen. Ausnahmen sind je nach System gesondert zu pflegen. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zeitprofil: festlegen, zu welchen Zeiten ein Medium öffnet",
+  "hashtags_thema": ["Zeitprofil", "Zutrittsrechte", "Zutrittskontrolle"],
+  "alt_text": "KI-generierte Illustration: eine geschlossene Taschenuhr aus Stahl neben einem Messingschlüssel auf einem hellen Holztisch, weiches Tageslicht von links.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Begriff Zeitprofil", "zitat": "Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf."},
+    {"aussage": "Wer und wann", "zitat": "Sie bestimmen damit nicht nur, wer eine Tür öffnen darf, sondern auch wann."},
+    {"aussage": "Beispiel Reinigung", "zitat": "Zum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen."},
+    {"aussage": "Zeitfenster je Tür und Gruppe", "zitat": "Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen."},
+    {"aussage": "Ausnahmen je nach System", "zitat": "Ausnahmen sind je nach System gesondert zu pflegen"},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "moebel"],
+    "kamera": "nah",
+    "camera_angle": "close view from slightly above, the closed watch fills the left half of the frame and the top of the frame stays calm and empty",
+    "subject_main": "a closed steel pocket watch lying on a pale wooden table next to a brass key",
+    "subject_details": [
+      "The watch has a closed round steel case with a smooth polished rim",
+      "The lid is shut, so no dial is visible",
+      "A short steel chain loops loosely beside the case",
+      "The brass key lies to the right with its bow towards the lens",
+      "The key bit is plain and its cuts are simple",
+      "The wood shows soft grain and a warm tone"
+    ],
+    "counts": ["exactly one pocket watch", "exactly one brass key"],
+    "scene_location": "a pale wooden table in a quiet office corner, soft daylight from a window at the left",
+    "scene_details": [
+      "The table is clean and calm",
+      "A folded dark grey cloth lies far out of focus at the back",
+      "The wall behind is pale and plain"
+    ],
+    "props_allowed": ["a short steel chain", "a folded dark grey cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "calendar pages"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm and precise timing; a clear rule for when a door may open",
+    "story_en": "a closed pocket watch and a brass key on a quiet wooden table, a calm reminder of timing",
+    "focus_point_en": "the closed pocket watch beside the key",
+    "pruefen_de": "Genau eine Taschenuhr mit geschlossenem Deckel, genau ein Messingschlüssel, keine Ziffern, keine Schrift, obere Bildhälfte ruhig und frei für Text."
+  }
+}

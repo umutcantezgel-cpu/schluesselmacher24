@@ -1,0 +1,50 @@
+{
+  "id": "SW-270115-1",
+  "headline": "Fluchttür: von innen jederzeit offen",
+  "unterzeile": "Vor dem Umbau prüfen: Die Zulassung der Tür setzt den Rahmen",
+  "slides": [],
+  "caption_instagram": "Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist.\n\nHier ein Tipp, bevor Sie etwas ändern: Prüfen Sie vorab, was die Zulassung Ihrer Tür erlaubt. An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus.\n\nOb eine Gefährdungsbeurteilung vorliegt, ist der erste Schritt, noch bevor Schloss oder Verschluss gewählt werden.\n\nWir prüfen Ihre Tür vor Ort und stimmen Schloss, Beschlag und Zylinder aufeinander ab. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist.\n\nKeile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Prüfen Sie vorab, was die Zulassung Ihrer Tür erlaubt.\n\nWir prüfen Ihre Tür vor Ort und stimmen Schloss, Beschlag und Zylinder aufeinander ab. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Fluchttüren sind ein Thema für Betreiber, Hausverwaltungen und Arbeitgeber. Die Arbeitsstättenverordnung verlangt, dass sich eine Fluchttür von innen ohne besondere Hilfsmittel leicht öffnen lässt, solange Beschäftigte da sind.\n\nDie ASR A2.3 konkretisiert diese Vorgabe für Fluchtwege und Notausgänge. Seit der Neufassung von 2022 enthält sie auch die Anforderungen an Türen im Verlauf von Fluchtwegen. Die Regel richtet sich an Arbeitgeber.\n\nVor der Wahl des Verschlusses steht eine Frage: Wer nutzt die Tür? Kennen die Nutzer Tür und Verschluss, passt in der Regel ein Notausgangsverschluss nach DIN EN 179. Kommen viele Unbekannte zusammen, ist ein Paniktürverschluss nach DIN EN 1125 die passende Wahl.\n\nAn Brandschutz-, Rauchschutz- und Fluchttüren gelten zudem die bauaufsichtlichen Zulassungen. Prüfen Sie deshalb vorab, was die Zulassung erlaubt. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus.\n\nWir prüfen Ihre Tür vor Ort und stimmen Schloss, Beschlag und Zylinder aufeinander ab. Fragen dazu beantworten wir gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen. Prüfen Sie vorab, was die Zulassung Ihrer Tür erlaubt. Keile oder Haken ersetzen keine Feststellanlage. Wir prüfen Ihre Tür vor Ort und stimmen Schloss, Beschlag und Zylinder aufeinander ab. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Fluchttür: von innen jederzeit offen",
+  "hashtags_thema": ["Fluchttür", "Notausgang", "Brandschutz"],
+  "alt_text": "KI-generierte Illustration: eine stählerne Stoßstange quer über einer grauen Notausgangstür in einem ruhigen Gebäudeflur, nah fotografiert.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Von innen jederzeit öffnen", "zitat": "Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist."},
+    {"aussage": "Gefährdungsbeurteilung zuerst", "zitat": "Ob eine solche Beurteilung vorliegt, ist deshalb der erste Schritt, noch bevor Schloss oder Verschluss gewählt werden."},
+    {"aussage": "Zulassung der Tür beachten", "zitat": "Prüfen Sie deshalb vorab, was die Zulassung erlaubt."},
+    {"aussage": "Keile ersetzen keine Feststellanlage", "zitat": "Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus."},
+    {"aussage": "Vor Ort abstimmen", "zitat": "Wir prüfen Ihre Tür vor Ort und stimmen Schloss, Beschlag und Zylinder aufeinander ab."}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "schloss"],
+    "kamera": "nah",
+    "camera_angle": "close view at handle height, the push bar fills the lower half of the frame",
+    "subject_main": "a brushed steel push bar fitted horizontally across a grey metal emergency exit door, the door closed, seen up close",
+    "subject_details": [
+      "The bar runs horizontally across the door leaf at waist height, its ends fixed with plain steel brackets",
+      "The bar is brushed steel with visible grain and a slightly rounded profile",
+      "The grey metal door leaf is flat and clean, with a simple recess for the lock case",
+      "Two plain hinge bands are visible on the left edge",
+      "A small floor mat lies in front of the threshold",
+      "The edges of the bar show fine machining marks"
+    ],
+    "counts": ["exactly one push bar", "exactly one door leaf"],
+    "scene_location": "an empty inner corridor of a commercial building, pale floor tiles and soft ceiling light in winter",
+    "scene_details": [
+      "The walls beside the door are pale grey plaster, out of focus",
+      "A faint glow from a window reaches the far end of the corridor",
+      "Nothing else stands near the door"
+    ],
+    "props_allowed": ["a small floor mat"],
+    "props_forbidden": ["signs", "notices", "fire extinguishers", "packaging", "price tags", "paper documents"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear, reliable safety; an emergency door that opens from inside",
+    "story_en": "a steel push bar on a grey emergency exit door in a quiet corridor",
+    "focus_point_en": "the brushed steel push bar",
+    "pruefen_de": "Genau eine Tür mit genau einer waagerechten Stange, keine Schilder, keine Schrift, keine Personen, untere Bildhälfte ruhig für Text, Textzone unten."
+  }
+}

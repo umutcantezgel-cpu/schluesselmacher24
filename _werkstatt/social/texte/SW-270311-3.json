@@ -1,0 +1,86 @@
+{
+  "id": "SW-270311-3",
+  "headline": "Was ist eine Zutrittskontrolle?",
+  "unterzeile": "Sie regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten",
+  "slides": [],
+  "caption_instagram": "Was ist eine Zutrittskontrolle? Die Antwort in einfachen Worten.\n\nEine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein.\n\nRechte lassen sich ändern, ohne Zylinder zu tauschen. Geht ein Medium verloren, wird es gesperrt.\n\nEin Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Damit entstehen personenbezogene Daten, für deren zulässige Nutzung der Betreiber der Anlage verantwortlich ist.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welche Lösung zu Ihrem Objekt passt.",
+  "caption_facebook": "Was ist eine Zutrittskontrolle?\n\nSie regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein.\n\nRechte lassen sich ändern, ohne Zylinder zu tauschen. Geht ein Medium verloren, wird es gesperrt.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Zutrittskontrolle: ein Begriff, den Hausverwaltungen und Betriebe kennen sollten.\n\nEine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein.\n\nIm Betrieb heißt das: Rechte lassen sich ändern, ohne Zylinder zu tauschen. Geht ein Medium verloren, wird es gesperrt. Wie schnell das an allen Türen wirkt, hängt davon ab, ob die Anlage lokal oder online verwaltet wird.\n\nEin Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Damit entstehen personenbezogene Daten, für deren zulässige Nutzung der Betreiber der Anlage verantwortlich ist. Das sollten Sie vor der Planung klären.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "Was ist eine Zutrittskontrolle? Sie regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Karte, Transponder, Smartphone oder eine PIN. Rechte lassen sich ändern, ohne Zylinder zu tauschen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zutrittskontrolle: Rechte ändern, ohne Zylinder zu tauschen",
+  "hashtags_thema": [
+    "Zutrittskontrolle",
+    "Zutrittslösung",
+    "Sicherheitstechnik"
+  ],
+  "alt_text": "KI-generierte Illustration: der Eingang eines schlichten Bürogebäudes mit einer grauen Metalltür und einem kleinen Leser aus dunklem Glas an der Wand, der Hof davor ist leer.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {
+      "aussage": "Regelt elektronisch, wer wann",
+      "zitat": "Eine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten."
+    },
+    {
+      "aussage": "Medien statt Schlüssel",
+      "zitat": "Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein."
+    },
+    {
+      "aussage": "Rechte ändern ohne Zylinder",
+      "zitat": "Rechte lassen sich ändern, ohne Zylinder zu tauschen."
+    },
+    {
+      "aussage": "Verlorenes Medium wird gesperrt",
+      "zitat": "Geht ein Medium verloren, wird es gesperrt."
+    },
+    {
+      "aussage": "Ereignisprotokoll",
+      "zitat": "Ein Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde."
+    },
+    {
+      "aussage": "Laden in Wetzlar",
+      "zitat": "Laden in der Langgasse in Wetzlar"
+    }
+  ],
+  "motiv": {
+    "objektklassen": [
+      "gebaeude",
+      "elektronik"
+    ],
+    "kamera": "weit",
+    "camera_angle": "wide view across a paved courtyard toward the entrance, the building fills the lower two thirds of the frame and the upper third stays pale and calm",
+    "subject_main": "the entrance of a plain brick office building with a grey metal door and a small wall-mounted reader panel beside it",
+    "subject_details": [
+      "The door is a flat grey metal leaf with a brushed steel lever handle",
+      "The reader panel is a small rectangle of dark glass set into the wall at a comfortable height",
+      "Two steps of pale concrete lead up to the threshold",
+      "The brick facade is plain with straight mortar joints",
+      "A thin strip of frost lies along the edge of the paving",
+      "The building has no decorations and no fittings beyond the door"
+    ],
+    "counts": [
+      "exactly one door",
+      "exactly one reader panel"
+    ],
+    "scene_location": "a plain paved courtyard of a small business building on the edge of a town in central Hesse",
+    "scene_details": [
+      "The courtyard is empty and calm",
+      "Pale winter daylight from the upper left falls across the paving",
+      "A low hedge stands at the far edge, out of focus",
+      "The sky is pale and cloudless"
+    ],
+    "props_allowed": [],
+    "props_forbidden": [
+      "number plates",
+      "people",
+      "road signs",
+      "parked cars",
+      "bins"
+    ],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm and precise: an entrance where access is controlled electronically",
+    "story_en": "a plain office entrance with a grey metal door and a reader panel by the wall",
+    "focus_point_en": "the dark glass reader panel beside the grey metal door",
+    "pruefen_de": "Genau eine Tür, ein Leser an der Wand, keine Schrift, keine Embleme, keine Personen, keine Hausnummer; oberes Drittel hell und ruhig für Text."
+  }
+}

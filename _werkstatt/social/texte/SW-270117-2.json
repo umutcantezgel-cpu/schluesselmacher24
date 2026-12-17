@@ -1,0 +1,58 @@
+{
+  "id": "SW-270117-2",
+  "headline": "Hauptschlüsselanlage kurz erklärt",
+  "unterzeile": "Jede Person hat feste Rechte, der Schließplan legt sie fest",
+  "slides": [
+    {"titel": "Was ist eine Hauptschlüsselanlage?", "text": "Bei einer Hauptschlüsselanlage hat jede Person feste Rechte. Ihr Schlüssel öffnet genau die Türen, die ihr zugeordnet sind."},
+    {"titel": "Der Hauptschlüssel", "text": "Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Er liegt meist bei der Leitung oder der Haustechnik."},
+    {"titel": "Wer welchen Schlüssel hat", "text": "Wer welchen Schlüssel bekommt, legen wir vorher im Schließplan fest. Dort lassen sich Reserven für weitere Türen und Nutzer einplanen."},
+    {"titel": "Unser Tipp", "text": "Passend ist eine Hauptschlüsselanlage für Betrieb, Praxis, Kanzlei, Schule oder Verwaltungsgebäude mit mehreren Abteilungen. Wir beraten Sie dazu gern im Laden in Wetzlar."}
+  ],
+  "caption_instagram": "Eine Hauptschlüsselanlage regelt, wer welche Tür öffnen darf. Das klingt technisch. Im Alltag heißt es: Jede Person öffnet nur die Türen, die sie braucht.\n\nBei einer Hauptschlüsselanlage hat jede Person feste Rechte. Ihr Schlüssel öffnet genau die Türen, die ihr zugeordnet sind. Ein Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\n„HS“ ist die übliche Abkürzung für Hauptschlüssel. Der Hauptschlüssel liegt meist bei der Leitung oder der Haustechnik. Geht ein Schlüssel verloren, hält sich der Aufwand so in Grenzen.\n\nWer welchen Schlüssel bekommt, legen wir vorher im Schließplan fest. Dort lassen sich Reserven für weitere Türen und Nutzer einplanen.\n\nPassend ist eine Hauptschlüsselanlage für Betrieb, Praxis, Kanzlei, Schule oder Verwaltungsgebäude mit mehreren Abteilungen und unterschiedlichen Zuständigkeiten. Wir beraten Sie dazu gern im Laden in der Langgasse in Wetzlar.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_facebook": "Eine Hauptschlüsselanlage regelt, welche Person welche Tür öffnen darf. Jede Person hat feste Rechte: Ihr Schlüssel öffnet genau die Türen, die ihr zugeordnet sind. Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\nWer welchen Schlüssel bekommt, legen wir vorher im Schließplan fest.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Hauptschlüsselanlage: Wer welche Tür öffnet, wird im Schließplan festgelegt.\n\nFür Betriebe, Praxen, Kanzleien, Schulen und Verwaltungsgebäude mit mehreren Abteilungen und unterschiedlichen Zuständigkeiten ist die Frage entscheidend, welche Person welche Türen braucht. Bei einer Hauptschlüsselanlage hat jede Person feste Rechte. Ihr Schlüssel öffnet genau die Türen, die ihr zugeordnet sind.\n\nDer Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Er liegt meist bei der Leitung oder der Haustechnik. „HS“ ist die übliche Abkürzung für Hauptschlüssel.\n\nEin Punkt für die Planung: Wer welchen Schlüssel bekommt, legen wir vorher im Schließplan fest. Dort lassen sich Reserven für weitere Türen und Nutzer einplanen. Im Alltag öffnet jede Person nur die Türen, die sie wirklich braucht. Geht ein Schlüssel verloren, hält sich der Aufwand so in Grenzen.\n\nWir beraten Sie dazu gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Eine Hauptschlüsselanlage gibt jeder Person feste Rechte: Ihr Schlüssel öffnet genau die Türen, die ihr zugeordnet sind. Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Wer welchen Schlüssel bekommt, legen wir vorher im Schließplan fest. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Hauptschlüsselanlage: jede Person hat feste Rechte",
+  "hashtags_thema": ["Hauptschlüsselanlage", "Schließplan", "Schließanlage"],
+  "alt_text": "KI-generierte Illustration: ein längerer Hauptschlüssel liegt auf zwei kürzeren Nutzerschlüsseln aus gebürstetem Nickel, aus nächster Nähe auf einer hellgrauen Tischplatte.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Jede Person hat feste Rechte.", "zitat": "Bei einer Hauptschlüsselanlage hat jede Person feste Rechte."},
+    {"aussage": "Der Nutzerschlüssel öffnet nur die eigenen Türen.", "zitat": "Ihr Schlüssel öffnet genau die Türen, die ihr zugeordnet sind."},
+    {"aussage": "Der Hauptschlüssel öffnet alle Türen der Anlage.", "zitat": "Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage."},
+    {"aussage": "Der Schließplan legt die Schlüssel fest.", "zitat": "Wer welchen Schlüssel bekommt, legen wir vorher im Schließplan fest."},
+    {"aussage": "Reserven im Schließplan", "zitat": "Reserven für weitere Türen und Nutzer eingeplant sind"},
+    {"aussage": "Abkürzung HS", "zitat": "„HS“ ist die übliche Abkürzung für Hauptschlüssel."},
+    {"aussage": "Für wen die Anlage passt", "zitat": "Betrieb, Praxis, Kanzlei, Schule oder Verwaltungsgebäude mit mehreren Abteilungen und unterschiedlichen Zuständigkeiten."}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "zylinder"],
+    "kamera": "nah",
+    "camera_angle": "close and slightly elevated, seen from the front left, the keys fill the lower two thirds of the frame",
+    "subject_main": "a longer master key and two shorter user keys in brushed nickel lying side by side on a light grey table, the cut edges turned towards the camera",
+    "subject_details": [
+      "The master key is longer and has a more complex cut profile than the two user keys",
+      "The two user keys are shorter and carry a plain, identical bow shape",
+      "The keys lie parallel to each other with their bows aligned at the left edge of the frame",
+      "The master key lies on top of the two user keys and slightly overlaps them",
+      "Fine machining marks are visible on the key blades",
+      "A small steel ring lies beside the keys, slightly out of focus at the lower right"
+    ],
+    "counts": ["exactly one master key", "exactly two user keys"],
+    "scene_location": "a plain light grey table top in a quiet office in winter",
+    "scene_details": [
+      "Soft winter daylight falls from the upper right across the table",
+      "The table is clean with only faint traces of use",
+      "The upper third of the frame stays calm and empty, a plain background area",
+      "At the far lower right, the edge of a dark grey cloth lies out of focus"
+    ],
+    "props_allowed": ["a small steel ring", "a dark grey cloth out of focus"],
+    "props_forbidden": ["paper documents", "packaging", "price tags", "a plan drawn on paper"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear order and calm trust; keys with clearly defined access",
+    "story_en": "a master key and two user keys lying in order on a clean table",
+    "focus_point_en": "the master key lying on the two user keys",
+    "pruefen_de": "Genau ein Hauptschlüssel, genau zwei Nutzerschlüssel, keine Schrift oder Prägung, obere Bildhälfte ruhig für Text."
+  }
+}

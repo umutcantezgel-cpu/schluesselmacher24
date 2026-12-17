@@ -75,6 +75,7 @@ def baue(slot: dict, motiv: dict, marke: dict) -> dict:
         "camera": kamera,
         "light": licht,
         "colour": farbe(marke),
+        "series_consistency": B.REIHE,
         "brand_world": marke["design"]["bildwelt_en"],
         "materials_and_surfaces": [r for k in klassen for r in B.MATERIAL.get(k, [])],
         "hardware_rules": [r for k in klassen for r in B.HARDWARE[k]] + B.MECHANIK_ALLGEMEIN,

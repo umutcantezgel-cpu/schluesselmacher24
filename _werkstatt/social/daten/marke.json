@@ -475,6 +475,11 @@
       "wert": "Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.",
       "quelle": "ms-schl-sseldienst/app/(marketing)/leistungen/autooeffnung/page.tsx:277-278"
     },
+    "berechtigung_oeffnung": {
+      "wert": "Bei einer Öffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus.",
+      "quelle": "ms-schl-sseldienst/app/(legal)/agb/page.tsx:74 (AGB 2.4)",
+      "hinweis": "Nur der Ausweis ist belegt. Ob für einen Tresor zusätzlich ein Eigentumsnachweis nötig ist, bleibt Inhaberfrage (Schmiede MENSCHEN M-77 (8)); in Posts nicht behaupten."
+    },
     "berechtigung_schluessel": {
       "wert": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
       "quelle": "schluesselmacher24/content/berater/themen/berechtigungsnachweis.md:14-15"

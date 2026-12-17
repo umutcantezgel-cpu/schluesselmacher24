@@ -1,0 +1,52 @@
+{
+  "id": "SW-270326-3",
+  "headline": "Lich: Ortskunde für die Altstadt",
+  "unterzeile": "Acht Stadtteile, eine Postleitzahl 35423 und eine Gestaltungssatzung",
+  "slides": [],
+  "caption_instagram": "Wer in der Licher Altstadt etwas an Tür oder Tor verändern möchte, sollte vorher die Gestaltungssatzung kennen.\n\nLich ist eine Stadt im Landkreis Gießen mit Kernstadt und acht Stadtteilen. Die ganze Stadt hat die Postleitzahl 35423.\n\nDer Stadtkern ist als Gesamtanlage geschützt: überwiegend Fachwerkbauten, ein kaum verändertes, unregelmäßiges Gassennetz und Reste der Stadtmauer.\n\nFür die Altstadt gilt bei allen Baumaßnahmen einschließlich Instandsetzungen eine Gestaltungssatzung. Türen nur als profilierte Holztüren zulässig, Metalltore unzulässig. Ob ein anderes Schloss oder ein neuer Beschlag an einer historischen Tür darunter fällt, klären Sie vorher mit der Stadt Lich.\n\nUnterstadt und Oberstadt sind in Lich Straßen mit Hausnummern, keine Ortsteile. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Lich hat eine Altstadt mit Fachwerk, acht Stadtteile und die Postleitzahl 35423.\n\nIn der Altstadt gilt bei allen Baumaßnahmen einschließlich Instandsetzungen eine Gestaltungssatzung. Türen nur als profilierte Holztüren zulässig, Metalltore unzulässig.\n\nOb ein anderes Schloss oder ein neuer Beschlag an einer historischen Tür darunter fällt, klären Sie vorher mit der Stadt Lich.\n\nUnterstadt und Oberstadt sind dort Straßen mit Hausnummern. Geben Sie deshalb immer Straße und Hausnummer an.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und Planer in Lich gilt in der Altstadt eine Gestaltungssatzung, die bei allen Baumaßnahmen greift, auch bei Instandsetzungen.\n\nDie Altstadt ist als Gesamtanlage „Stadtkern mit Befestigung“ geschützt: überwiegend Fachwerkbauten, ein kaum verändertes, unregelmäßiges Gassennetz und Reste der Stadtmauer.\n\nFür Türen heißt das: Historische Eingangstüren und Tore sind zu erhalten. Türen nur als profilierte Holztüren zulässig, Metalltore unzulässig.\n\nOb ein anderes Schloss oder ein neuer Beschlag an einer historischen Tür darunter fällt, klären Sie vorher mit der Stadt Lich.\n\nLich ist eine Stadt im Landkreis Gießen mit Kernstadt und acht Stadtteilen, die Postleitzahl ist 35423. Beraten lassen Sie sich bei uns im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "In der Licher Altstadt gilt bei allen Baumaßnahmen einschließlich Instandsetzungen eine Gestaltungssatzung. Türen nur als profilierte Holztüren zulässig, Metalltore unzulässig. Ob ein neuer Beschlag an einer historischen Tür darunter fällt, klären Sie vorher mit der Stadt Lich. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Lich: Altstadtsatzung gilt auch bei Instandsetzungen",
+  "hashtags_thema": ["Lich", "Altstadt", "Fachwerk"],
+  "alt_text": "KI-generierte Illustration: ein schwarzes Stadtfahrrad lehnt an einer Fachwerkwand in einer schmalen Gasse, im frühen Frühjahr auf feuchtem Kopfsteinpflaster.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Gestaltungssatzung in der Altstadt bei allen Baumaßnahmen, auch Instandsetzungen", "zitat": "Für die Altstadt (Sanierungsgebiet „Altstadtkern“) gilt eine Gestaltungssatzung bei allen Baumaßnahmen einschließlich Instandsetzungen"},
+    {"aussage": "Nur profilierte Holztüren, keine Metalltore", "zitat": "Türen nur als profilierte Holztüren zulässig, Metalltore unzulässig"},
+    {"aussage": "Kernstadt und acht Stadtteile in Lich", "zitat": "Lich ist eine Stadt im Landkreis Gießen mit Kernstadt und acht Stadtteilen"},
+    {"aussage": "Postleitzahl 35423 für die ganze Stadt", "zitat": "Die ganze Stadt hat die Postleitzahl 35423"},
+    {"aussage": "Klärung mit der Stadt Lich bei historischen Türen", "zitat": "Ob ein anderes Schloss oder ein neuer Beschlag an einer historischen Tür darunter fällt, klären Sie vorher mit der Stadt Lich."},
+    {"aussage": "Oberstadt und Unterstadt sind Straßennamen mit Hausnummern", "zitat": "„Oberstadt“ und „Unterstadt“ sind in Lich Straßennamen mit Hausnummern"},
+    {"aussage": "Stadtkern überwiegend Fachwerk, unregelmäßiges Gassennetz", "zitat": "überwiegend Fachwerkbauten, ein kaum verändertes, unregelmäßiges Gassennetz"}
+  ],
+  "motiv": {
+    "objektklassen": ["zweirad", "gebaeude"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level from the lane, the bicycle and the half timbered wall fill the left two thirds of the frame, the right third stays calm and empty",
+    "subject_main": "a plain black city bicycle leaning against a half timbered wall of an old house in a narrow lane in early spring",
+    "subject_details": [
+      "The bicycle has a simple black frame, a plain upright handlebar and thin spokes",
+      "The bicycle carries no emblem and no printed decal",
+      "The half timbered wall has dark oak beams in a diagonal pattern with whitewashed panels between them",
+      "The front wheel rests against a worn stone step at the foot of the wall",
+      "Fallen leaves and small puddles lie on the cobblestones of the lane",
+      "A small window in the wall has old panes and a plain wooden frame, out of focus"
+    ],
+    "counts": ["exactly one bicycle", "exactly two wheels"],
+    "scene_location": "a narrow lane in the old core of a small town in central Hesse in early spring, half timbered houses on both sides",
+    "scene_details": [
+      "Half timbered houses with dark beams stand on the far side of the lane, out of focus",
+      "Bare branches of a tree reach over a wall at the upper right edge",
+      "The cobblestones of the lane are slightly damp from a light spring rain"
+    ],
+    "props_allowed": ["bare branches out of focus"],
+    "props_forbidden": ["house numbers", "street signs", "parked cars", "people", "packaging", "mailboxes"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "a calm, familiar old town lane; half timbered houses and everyday life in the region",
+    "story_en": "a black city bicycle leaning against a half timbered wall in a narrow old lane",
+    "focus_point_en": "the bicycle against the half timbered wall",
+    "pruefen_de": "Genau ein Fahrrad ohne Marke und ohne Kennzeichen, genau zwei Räder, eine Fachwerkwand, keine Hausnummer, kein Schild, rechte Bildhälfte ruhig für Text."
+  }
+}

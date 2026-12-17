@@ -1,0 +1,55 @@
+{
+  "id": "SW-270212-2",
+  "headline": "Notausgang: was DIN EN 179 regelt",
+  "unterzeile": "Notausgangsverschlüsse mit Drücker oder Stoßplatte in Rettungswegen",
+  "slides": [
+    {"titel": "Was regelt DIN EN 179?", "text": "Die Norm legt Anforderungen und Prüfverfahren für Notausgangsverschlüsse fest, die über einen Drücker oder eine Stoßplatte geöffnet werden."},
+    {"titel": "Für welche Türen sie gilt", "text": "Sie gilt für Türen in Rettungswegen. Notausgangsverschlüsse nach dieser Norm sind für Türen gedacht, an denen im Notfall nicht mit Panik zu rechnen ist."},
+    {"titel": "Wo Panik möglich ist", "text": "Wo Panik möglich ist, etwa in öffentlichen Gebäuden, gibt es Paniktürverschlüsse nach DIN EN 1125."},
+    {"titel": "Unser Tipp beim Kauf", "text": "Die Eigenschaften eines Verschlusses werden in einem Klassifizierungsschlüssel angegeben. Prüfen Sie, für welche Tür er gedacht ist. Wir beraten Sie gern im Laden in Wetzlar."}
+  ],
+  "caption_instagram": "Bei Notausgängen zählt jede Einzelheit. Die DIN EN 179 zeigt, was für Notausgangsverschlüsse gilt.\n\nDie Norm legt Anforderungen und Prüfverfahren für Notausgangsverschlüsse fest, die über einen Drücker oder eine Stoßplatte geöffnet werden. Sie gilt für Türen in Rettungswegen. Die Eigenschaften eines Verschlusses werden in einem Klassifizierungsschlüssel angegeben.\n\nWo Panik möglich ist, etwa in öffentlichen Gebäuden, gibt es Paniktürverschlüsse nach DIN EN 1125. Notausgangsverschlüsse nach DIN EN 179 sind für Türen gedacht, an denen im Notfall nicht mit Panik zu rechnen ist.\n\nPrüfen Sie beim Kauf, für welche Tür der Verschluss gedacht ist. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Die DIN EN 179 legt Anforderungen und Prüfverfahren für Notausgangsverschlüsse fest, die über einen Drücker oder eine Stoßplatte geöffnet werden. Sie gilt für Türen in Rettungswegen.\n\nWo Panik möglich ist, etwa in öffentlichen Gebäuden, gibt es Paniktürverschlüsse nach DIN EN 1125. Notausgangsverschlüsse nach DIN EN 179 sind für Türen gedacht, an denen im Notfall nicht mit Panik zu rechnen ist.\n\nPrüfen Sie beim Kauf, für welche Tür der Verschluss gedacht ist. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Notausgangsverschlüsse in Rettungswegen unterliegen einer klaren Norm. Für Planer, Betriebe und Verwalter lohnt der Blick auf den Anwendungsfall.\n\nDIN EN 179 legt Anforderungen und Prüfverfahren für Notausgangsverschlüsse fest, die über einen Drücker oder eine Stoßplatte geöffnet werden. Die Norm gilt für Türen in Rettungswegen. Die Eigenschaften eines Verschlusses werden in einem Klassifizierungsschlüssel angegeben.\n\nWo Panik möglich ist, etwa in öffentlichen Gebäuden, gilt eine andere Norm: Dort gibt es Paniktürverschlüsse nach DIN EN 1125. Notausgangsverschlüsse nach DIN EN 179 sind für Türen gedacht, an denen im Notfall nicht mit Panik zu rechnen ist.\n\nDeshalb lohnt beim Kauf die Frage, für welche Tür der Verschluss gedacht ist. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "DIN EN 179 legt Anforderungen und Prüfverfahren für Notausgangsverschlüsse fest, die über einen Drücker oder eine Stoßplatte geöffnet werden. Sie gilt für Türen in Rettungswegen. Wo Panik möglich ist, gilt DIN EN 1125. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Notausgang: was DIN EN 179 regelt",
+  "hashtags_thema": ["Notausgang", "Rettungsweg", "Sicherheitstechnik"],
+  "alt_text": "KI-generierte Illustration: Von oben gesehen liegt ein Drücker aus gebürstetem Stahl mit flacher, rechteckiger Platte auf einer hellgrauen Werkbank in einer ruhigen Werkstatt im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Anforderungen für Notausgangsverschlüsse mit Drücker oder Stoßplatte", "zitat": "Die Norm legt Anforderungen und Prüfverfahren für Notausgangsverschlüsse fest, die über einen Drücker oder eine Stoßplatte geöffnet werden."},
+    {"aussage": "Geltungsbereich Rettungswege", "zitat": "Sie gilt für Türen in Rettungswegen."},
+    {"aussage": "Klassifizierungsschlüssel", "zitat": "Die Eigenschaften eines Verschlusses werden in einem Klassifizierungsschlüssel angegeben."},
+    {"aussage": "Keine Panik zu erwarten", "zitat": "Notausgangsverschlüsse nach dieser Norm sind für Türen gedacht, an denen im Notfall nicht mit Panik zu rechnen ist."},
+    {"aussage": "Paniktürverschlüsse nach DIN EN 1125", "zitat": "Wo Panik möglich ist, etwa in öffentlichen Gebäuden, gibt es Paniktürverschlüsse nach DIN EN 1125."}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "tuer"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight top-down view of the workbench, the handle and its plate lie in the right two thirds of the frame",
+    "subject_main": "a brushed steel emergency exit lever handle with a flat rectangular escutcheon plate, lying flat on a light grey workbench seen from directly above",
+    "subject_details": [
+      "The escutcheon is a flat rectangular steel plate with rounded corners and four small screws",
+      "The lever handle is a straight brushed steel bar, one end rounded and the other fixed to the plate",
+      "The handle has a smooth, slightly worn surface from years of use",
+      "A thin rectangular cut-out in the plate shows the dark lock mechanism beneath",
+      "The workbench shows faint scratches and a few fine saw marks",
+      "No engraving or marking is visible on the plate or on the handle"
+    ],
+    "counts": ["exactly one lever handle", "exactly one escutcheon plate"],
+    "scene_location": "a light grey steel workbench in a bright workshop in winter, seen from directly above",
+    "scene_details": [
+      "A folded dark cloth lies at the top edge of the bench, out of focus",
+      "Fine metal filings are scattered faintly on the bench far from the handle",
+      "The edge of the bench runs diagonally across the lower corner of the frame"
+    ],
+    "props_allowed": ["a folded dark cloth", "fine metal filings out of focus"],
+    "props_forbidden": ["papers", "price tags", "packaging", "tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear technical calm about emergency exit hardware",
+    "story_en": "a brushed steel emergency exit handle and its plate on a clean workbench",
+    "focus_point_en": "the lever handle on the rectangular plate",
+    "pruefen_de": "Genau ein Drücker, genau eine Platte, keine Schrift oder Prägung, keine Papiere, keine Marken, linke Bildseite ruhig für die Textzone."
+  }
+}

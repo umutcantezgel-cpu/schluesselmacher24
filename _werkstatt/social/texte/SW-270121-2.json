@@ -1,0 +1,53 @@
+{
+  "id": "SW-270121-2",
+  "headline": "Schlüssel programmieren und anlernen",
+  "unterzeile": "Wir lernen einen neuen oder vorhandenen Schlüssel elektronisch am Fahrzeug an",
+  "slides": [],
+  "caption_instagram": "Nicht jeder Autoschlüssel lässt sich einfach kopieren. Manche müssen am Fahrzeug angelernt werden. So läuft das bei uns.\n\nWir lernen einen neuen oder vorhandenen Schlüssel elektronisch am Fahrzeug an. Muss der Schlüssel danach am Fahrzeug angelernt werden, brauchen Sie einen Termin mit Fahrzeug. Bei den meisten Fahrzeugen bleibt die Programmierung beim Batteriewechsel erhalten, das prüfen wir bei Ihrem Fahrzeug vorher.\n\nWenn ein Schlüssel nicht mehr funktioniert, suchen wir zuerst das Teil, das ausgefallen ist, und tauschen dann. Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nFragen beantworten wir gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Nicht jeder Autoschlüssel lässt sich einfach kopieren. Wir lernen einen neuen oder vorhandenen Schlüssel elektronisch am Fahrzeug an. Dafür brauchen Sie einen Termin mit Fahrzeug.\n\nOft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Wir suchen zuerst das Teil, das ausgefallen ist.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Schlüssel programmieren und anlernen: was am Fahrzeug passiert.\n\nWir lernen einen neuen oder vorhandenen Schlüssel elektronisch am Fahrzeug an. Die Elektronik wird nicht mitkopiert. Eine Kopie arbeitet mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Den Motor startet sie oft nicht. Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel.\n\nDie Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Ein Transponder im Schlüssel antwortet auf die Abfrage des Fahrzeugs. Passt die Antwort nicht, bleibt der Motor aus, auch wenn die Tür aufgeht. Deshalb findet das Anlernen am Fahrzeug statt.\n\nBei einer Störung suchen wir zuerst das Teil, das ausgefallen ist, und tauschen dann. Außen sitzen Gehäuse und Tasten. Innen liegen eine Platine mit Sender, eine Batterie und der Transponder, dazu der Bart. Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk.\n\nBei den meisten Fahrzeugen bleibt die Programmierung beim Batteriewechsel erhalten, das prüfen wir bei Ihrem Fahrzeug vorher. Muss der Schlüssel danach angelernt werden, brauchen Sie einen Termin mit Fahrzeug.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "Schlüssel programmieren und anlernen: Wir lernen einen neuen oder vorhandenen Schlüssel elektronisch am Fahrzeug an. Dafür brauchen Sie einen Termin mit Fahrzeug. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Schlüssel programmieren: Anlernen am Fahrzeug, mit Termin",
+  "hashtags_thema": ["Schlüsselprogrammierung", "Anlernen", "Wegfahrsperre"],
+  "alt_text": "KI-generierte Illustration: ein dunkelgrauer Pkw ausschnittsweise in einer kleinen Garage, auf einer Werkbank im Vordergrund liegen ein Programmiergerät mit Kabel und ein Autoschlüssel.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Anlernen eines Schlüssels am Fahrzeug", "zitat": "Wir lernen einen neuen oder vorhandenen Schlüssel elektronisch am Fahrzeug an."},
+    {"aussage": "Termin mit Fahrzeug bei Anlernen", "zitat": "Muss der Schlüssel danach am Fahrzeug angelernt werden, brauchen Sie einen Termin mit Fahrzeug."},
+    {"aussage": "Oft reicht ein Teiltausch", "zitat": "Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie."},
+    {"aussage": "Erst das ausgefallene Teil finden", "zitat": "Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann."},
+    {"aussage": "Kopie ohne Elektronik startet oft nicht", "zitat": "Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht."},
+    {"aussage": "Nachweis für einen Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
+    {"aussage": "Vollmacht bei fremdem Halter", "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters."}
+  ],
+  "motiv": {
+    "objektklassen": ["fahrzeug", "elektronik", "werkzeug"],
+    "kamera": "weit",
+    "camera_angle": "wide shot into a small garage bay, the car fills the right half of the frame and the bench stands in the foreground",
+    "subject_main": "a dark grey modern car seen partly in a small garage bay, with a programming device with a short grey cable and a small car key lying on a steel bench in the foreground",
+    "subject_details": [
+      "The car is a dark grey modern vehicle seen only partly, with the edge of a driver's door and a side mirror in the frame",
+      "The door edge is closed and the paint is clean and even, without any badges",
+      "The programming device is a black handheld unit with a short grey cable that lies flat on the bench",
+      "The small car key has a plain black head and lies beside the device on the bench",
+      "The garage floor is pale grey concrete with faint tyre marks",
+      "Cool winter light enters from a high window at the left"
+    ],
+    "counts": ["exactly one vehicle", "exactly one programming device", "exactly one car key"],
+    "scene_location": "a small garage bay of a key workshop in winter with a pale concrete floor",
+    "scene_details": [
+      "Cool winter light enters through a high window at the left",
+      "The upper third of the frame is a calm, plain wall area, kept quiet",
+      "The back wall is pale plaster with no objects in view",
+      "A folded dark grey cloth lies out of focus on the bench at the lower right"
+    ],
+    "props_allowed": ["a folded dark grey cloth out of focus"],
+    "props_forbidden": ["vehicle papers", "packaging", "price tags", "a car with visible badges", "a visible registration plate"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "trust and competence; a car prepared in a small workshop for key programming",
+    "story_en": "a dark grey car in a small garage bay with a programming device on the bench",
+    "focus_point_en": "the programming device and the small car key on the bench",
+    "pruefen_de": "Ein Fahrzeug ohne Marke und ohne Kennzeichen, ein Gerät mit Kabel, keine Schrift oder Prägung, obere Bildhälfte ruhig für Text."
+  }
+}

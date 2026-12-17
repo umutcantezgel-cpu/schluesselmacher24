@@ -1,0 +1,58 @@
+{
+  "id": "SW-270221-2",
+  "headline": "PIN-Code: Zutritt ohne Schlüssel",
+  "unterzeile": "Eine Zahlenfolge statt Schlüssel, gut für wechselnde Personen.",
+  "slides": [
+    {"titel": "Was ein PIN-Code ist", "text": "Sie tippen eine Zahlenfolge an einer Tastatur ein. Mitnehmen müssen Sie nichts. Dafür muss der Code bekannt sein und geheim bleiben."},
+    {"titel": "Gut für wechselnde Personen", "text": "Gut für Räume mit wechselnden, kurz anwesenden Personen. Dort ist eine Tastatur oft der einfachste Weg hinein."},
+    {"titel": "Codes je Person, regelmäßig wechseln", "text": "Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Häufig wird die Tastatur mit Karte oder Transponder eingesetzt."},
+    {"titel": "Unser Tipp", "text": "Planen Sie vorab, für wen ein Code gilt und wie er gewechselt wird. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+  ],
+  "caption_instagram": "Einen Zutritt ohne Schlüssel in der Tasche gibt es mit einem PIN-Code. Sie tippen eine Zahlenfolge an einer Tastatur ein. Mitnehmen müssen Sie nichts.\n\nDafür gilt eine Regel: Der Code muss bekannt sein und geheim bleiben.\n\nGut für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Häufig wird die Tastatur mit Karte oder Transponder eingesetzt.\n\nFür Türöffnungen gilt ein Nachweis: Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.\n\nWenn Sie prüfen möchten, ob ein solches System zu Ihrem Gebäude passt, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Ein PIN-Code öffnet mit einer Zahlenfolge an einer Tastatur. Mitnehmen müssen Sie dafür nichts. Der Code muss aber bekannt sein und geheim bleiben.\n\nGut für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden.\n\nFür Türöffnungen gilt ein Nachweis: Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Zutrittssysteme gehören zur Planung vieler Gebäude. Ein PIN-Code über eine Tastatur ist eine der Varianten, die sich für bestimmte Räume anbieten.\n\nDie Tastatur verlangt nichts zum Mitnehmen. Der Code muss bekannt sein und geheim bleiben. Gut passt das für Räume mit wechselnden, kurz anwesenden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden, und häufig wird die Tastatur mit Karte oder Transponder eingesetzt.\n\nFür Hausverwaltungen, Betriebe und Planer heißt das: Vorab klären, für wen ein Code gilt und wie er gewechselt wird.\n\nWir beraten Sie dazu gern im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_google": "Ein PIN-Code öffnet über eine Tastatur mit einer Zahlenfolge. Der Code muss bekannt sein und geheim bleiben. Gut für Räume mit wechselnden Personen. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "PIN-Code: eine Zahlenfolge statt Schlüssel",
+  "hashtags_thema": ["Zutrittssystem", "Tastatur", "Sicherheitstechnik"],
+  "alt_text": "KI-generierte Illustration: eine schwarze Wandtastatur mit runden Tasten neben einem hellen Holztürrahmen, oben ein ruhiger heller Putz.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Zahlenfolge an einer Tastatur", "zitat": "Sie tippen eine Zahlenfolge an einer Tastatur ein."},
+    {"aussage": "Nichts zum Mitnehmen", "zitat": "Mitnehmen müssen Sie nichts."},
+    {"aussage": "Code bekannt und geheim", "zitat": "Dafür muss der Code bekannt sein und geheim bleiben."},
+    {"aussage": "Geeignet für wechselnde Personen", "zitat": "Gut für Räume mit wechselnden, kurz anwesenden Personen"},
+    {"aussage": "Codes je Person, regelmäßig wechseln", "zitat": "Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden"},
+    {"aussage": "Kombination mit Karte oder Transponder", "zitat": "Häufig in Kombination mit Karte oder Transponder eingesetzt"},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"},
+    {"aussage": "Nachweis Türöffnung", "zitat": "Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht."}
+  ],
+  "motiv": {
+    "objektklassen": ["elektronik", "tuer"],
+    "kamera": "nah",
+    "camera_angle": "close frontal view from slightly left, the keypad fills the centre of the frame, the door frame blurred at the edge",
+    "subject_main": "a black wall mounted keypad with round raised buttons beside the pale wooden frame of a door",
+    "subject_details": [
+      "The keypad is a flat black rectangle with rounded corners, fixed to a pale wall at a natural height",
+      "Its round buttons are raised slightly and carry no printed symbols or markings",
+      "The edges of the keypad are sharp and sit neatly parallel to the door frame",
+      "Four small screws hold the keypad to a thin wall plate underneath",
+      "The grain of the wooden door frame runs vertically along the right edge",
+      "A faint shadow falls along the lower edge of the keypad"
+    ],
+    "counts": ["exactly one keypad", "exactly one door frame"],
+    "scene_location": "a plain hallway of a small commercial building in a quiet street in central Hesse in late winter",
+    "scene_details": [
+      "The upper third of the frame is a calm pale plaster wall without any fixtures",
+      "A coat rack without coats is far out of focus at the far left",
+      "Cold daylight comes in from the side and lies evenly on the wall"
+    ],
+    "props_allowed": ["a thin wall plate"],
+    "props_forbidden": ["cards", "transponders", "keys", "house numbers", "signs", "packaging", "price tags"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm and orderly access control for a shared room; quiet and trustworthy",
+    "story_en": "a plain keypad beside a wooden door in a quiet building hallway",
+    "focus_point_en": "the round keypad buttons",
+    "pruefen_de": "Genau eine Wandtastatur, runde Tasten ohne Symbole, keine Schrift, keine Karten oder Schlüssel, obere Bildfläche ruhig für Text."
+  }
+}

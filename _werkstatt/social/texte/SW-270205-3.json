@@ -1,0 +1,53 @@
+{
+  "id": "SW-270205-3",
+  "headline": "Greifenstein hat zehn Ortsteile",
+  "unterzeile": "Eine Postleitzahl, 35753, aber mehrere Vorwahlen",
+  "slides": [],
+  "caption_instagram": "Greifenstein im Lahn-Dill-Kreis hat zehn Ortsteile und eine einzige Postleitzahl: 35753. Gerade deshalb lohnt der zweite Blick.\n\nDie Vorwahlen unterscheiden sich dagegen. In Beilstein und Rodenroth ist es 02779, in Allendorf, Holzhausen und Ulm 06478. Insgesamt nennt Wikipedia sechs Vorwahlen für das Gemeindegebiet.\n\nDer Name der Gemeinde kommt von der Burgruine im gleichnamigen Ortsteil. Die Gemeindeverwaltung sitzt jedoch im größten Ortsteil Beilstein.\n\nWer eine Adresse in Greifenstein nennt, sollte deshalb den Ortsteil gleich mit angeben. Wir sind von Wetzlar aus im Lahn-Dill-Kreis für Sie da und beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Greifenstein im Lahn-Dill-Kreis hat zehn Ortsteile und eine einzige Postleitzahl: 35753. Die Vorwahlen unterscheiden sich dagegen. In Beilstein und Rodenroth ist es 02779, in Allendorf, Holzhausen und Ulm 06478.\n\nNennen Sie uns deshalb am Telefon bitte immer auch den Ortsteil. Die Gemeindeverwaltung sitzt übrigens in Beilstein, nicht im Burgort Greifenstein.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis für Sie da.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk. Heute: Greifenstein im Lahn-Dill-Kreis.\n\nDie Gemeinde hat zehn Ortsteile, darunter Allendorf, Arborn, Beilstein, Greifenstein, Holzhausen, Nenderoth, Odersberg, Rodenberg, Rodenroth und Ulm. Alle zehn haben die Postleitzahl 35753. Die Vorwahlen unterscheiden sich dagegen, insgesamt nennt Wikipedia sechs für das Gemeindegebiet.\n\nFür die Planung von Einsätzen heißt das: Die Postleitzahl allein reicht nicht. Beilstein wählt 02779, Holzhausen 06478 und Rodenberg 02775. Wer Termine oder Rückfragen koordiniert, sollte den Ortsteil immer mit angeben.\n\nDie Gemeinde entstand am 1. Januar 1977 aus Gemeinden zweier früherer Kreise. Das zeigt sich bis heute im Busnetz: Die Linien aus dem früheren Dillkreis fahren über Beilstein nach Herborn, die aus dem Altkreis Wetzlar nach Solms, Ehringshausen und Wetzlar. Wald nimmt 51 % der Fläche ein.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Greifenstein hat zehn Ortsteile und eine Postleitzahl, 35753. Die Vorwahlen unterscheiden sich je Ortsteil. Nennen Sie uns deshalb am Telefon bitte immer auch den Ortsteil. Wir sind von Wetzlar aus im Lahn-Dill-Kreis für Sie da und beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Greifenstein: zehn Ortsteile, eine Postleitzahl",
+  "hashtags_thema": ["Greifenstein", "Ortskunde"],
+  "alt_text": "KI-generierte Illustration: enge, gepflasterte Gasse zwischen dicht stehenden Fachwerkhäusern, aus Straßenhöhe gesehen, im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Zehn Ortsteile im Lahn-Dill-Kreis", "zitat": "Greifenstein ist eine Gemeinde im Lahn-Dill-Kreis mit zehn Ortsteilen"},
+    {"aussage": "Eine Postleitzahl für alle Ortsteile", "zitat": "Alle zehn Ortsteile haben die Postleitzahl 35753"},
+    {"aussage": "Sechs Vorwahlen im Gemeindegebiet", "zitat": "Insgesamt nennt Wikipedia sechs Vorwahlen für das Gemeindegebiet."},
+    {"aussage": "Vorwahlen je Ortsteil", "zitat": "Beilstein und Rodenroth 02779"},
+    {"aussage": "Vorwahl Allendorf, Holzhausen und Ulm", "zitat": "Allendorf, Holzhausen und Ulm 06478"},
+    {"aussage": "Name von der Burgruine", "zitat": "Ihren Namen hat sie von der Burgruine im gleichnamigen Ortsteil"},
+    {"aussage": "Verwaltung im größten Ortsteil Beilstein", "zitat": "die Gemeindeverwaltung sitzt im größten Ortsteil Beilstein"},
+    {"aussage": "Ortsteil beim Telefon nennen", "zitat": "Nennen Sie deshalb am Telefon den Ortsteil"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "street level in the middle of the lane, looking straight down the lane, the lane fills the frame from edge to edge",
+    "subject_main": "a narrow cobbled lane between closely built half timbered houses in a small town in winter, seen from street level",
+    "subject_details": [
+      "The half timbered houses on both sides have dark oak beams set in white plaster infill and steep dark roofs",
+      "The cobblestones of the lane are damp and reflect the grey winter sky",
+      "The windows are small with dark wooden frames, and a few have closed wooden shutters",
+      "A low stone wall runs along the right side of the lane",
+      "Bare branches of a small tree hang over the top of the wall into the upper frame",
+      "The lane narrows in the distance and bends slightly to the left"
+    ],
+    "counts": ["exactly one narrow lane", "exactly two rows of houses"],
+    "scene_location": "a narrow cobbled lane in the old core of a small town in central Hesse in winter, closely built houses on both sides",
+    "scene_details": [
+      "A few fallen leaves lie in the gutter at the foot of the wall",
+      "No cars and no bicycles stand in the lane",
+      "The sky above the roofs is pale grey"
+    ],
+    "props_allowed": ["bare tree branches", "fallen leaves"],
+    "props_forbidden": ["house numbers", "parked cars", "bicycles", "mailboxes"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "familiar, quiet old town lane; a reassuring local feeling",
+    "story_en": "a quiet historic lane in a small town of the region in winter",
+    "focus_point_en": "the cobbled lane leading into the distance",
+    "pruefen_de": "Genau eine enge Gasse, zwei Reihen Fachwerkhäuser, keine Hausnummer, kein Auto, kein Fahrrad, keine Personen, rechte Bildhälfte ruhig für Text."
+  }
+}

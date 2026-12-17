@@ -1,0 +1,56 @@
+{
+  "id": "SW-270113-1",
+  "headline": "Schlüssel nach Code in vier Schritten",
+  "unterzeile": "Von der Nummer am Schloss bis zum Schlüssel, der per Post zu Ihnen kommt",
+  "slides": [
+    {"titel": "Schritt 1: die Nummer finden", "text": "Die Nummer steht auf dem Schlüssel oder am Schloss. Bei Schließanlagen und geschützten Systemen steht sie auf der Sicherungskarte oder im Schließplan."},
+    {"titel": "Schritt 2: die Codelinie wählen", "text": "Wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt. Alle Codelinien, die wir fertigen, stehen auf der Seite Schlüssel nach Code."},
+    {"titel": "Schritt 3: bestellen und fertigen", "text": "Code eingeben, Stückzahl wählen. Bei geschütztem Profil laden Sie ein Foto der Sicherungskarte hoch. Dann fertigen wir den Schlüssel in unserer Werkstatt."},
+    {"titel": "Zusammengefasst", "text": "Nummer finden, Codelinie wählen, Code und Stückzahl angeben. Kein Code? Dann Schlüssel nach Vorlage mit drei Fotos."}
+  ],
+  "caption_instagram": "Ein Schlüssel nach Code ist schnell erklärt, wenn man die Reihenfolge kennt. Hier sind die Schritte.\n\nZuerst finden Sie die Nummer. Sie steht auf dem Schlüssel oder am Schloss. Bei Schließanlagen und geschützten Systemen steht sie auf der Sicherungskarte oder im Schließplan.\n\nDann wählen Sie die Codelinie, die zu Hersteller und Code Ihres Schlüssels passt. Bei geschütztem Profil laden Sie ein Foto der Sicherungskarte hoch. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nDann fertigen wir den Schlüssel in unserer Werkstatt, und der Schlüssel kommt per Post zu Ihnen. Finden sich keine Codelinie und kein Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist.\n\nHaben Sie Fragen zu Ihrem Schlüssel? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "So funktioniert ein Schlüssel nach Code. Die Nummer steht auf dem Schlüssel oder am Schloss. Bei Schließanlagen und geschützten Systemen steht sie auf der Sicherungskarte oder im Schließplan.\n\nWählen Sie die Codelinie, die zu Hersteller und Code passt. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nFindet sich kein Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Schlüssel nach Code sind ein Weg zum Nachschlüssel, wenn die Nummer bekannt ist. Für Betriebe und Hausverwaltungen lohnt sich ein Blick auf die Abläufe, bevor man bestellt.\n\nSchritt eins: die Nummer. Sie steht auf dem Schlüssel oder am Schloss. Bei Schließanlagen und geschützten Systemen steht sie auf der Sicherungskarte oder im Schließplan.\n\nSchritt zwei: die passende Codelinie. Dabei kommt es auf Hersteller und Code des Schlüssels an. Alle Codelinien, die wir fertigen, sind auf der Seite Schlüssel nach Code aufgeführt.\n\nSchritt drei: Code und Stückzahl. Bei geschütztem Profil laden Sie ein Foto der Sicherungskarte hoch. Sie ist der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Dann fertigen wir den Schlüssel in unserer Werkstatt, und der Schlüssel kommt per Post zu Ihnen.\n\nFindet sich kein Code, folgt Schlüssel nach Vorlage: Sie schicken drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist.\n\nFragen beantworten wir gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "So bestellen Sie einen Schlüssel nach Code: Die Nummer steht auf dem Schlüssel oder am Schloss. Wählen Sie die Codelinie, die zu Hersteller und Code passt. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Schlüssel nach Code: die Nummer ist der erste Schritt",
+  "hashtags_thema": ["Schließcode", "Nachschlüssel", "Sicherungskarte"],
+  "alt_text": "KI-generierte Illustration: zwei Hände halten einen Hausschlüssel mit feinen Fräsungen über einer hellen Holzoberfläche, die Spitze zeigt zur Kamera.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Nummer auf Schlüssel oder Schloss", "zitat": "Die Nummer steht auf dem Schlüssel oder am Schloss."},
+    {"aussage": "Schließanlagen: Sicherungskarte oder Schließplan", "zitat": "Bei Schließanlagen und geschützten Systemen steht sie auf der Sicherungskarte oder im Schließplan."},
+    {"aussage": "Codelinie passend zu Hersteller und Code", "zitat": "Wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt."},
+    {"aussage": "Foto der Sicherungskarte bei geschütztem Profil", "zitat": "Bei geschütztem Profil laden Sie ein Foto der Sicherungskarte hoch."},
+    {"aussage": "Schlüssel nach Vorlage mit drei Fotos", "zitat": "Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist."},
+    {"aussage": "Versand per Post", "zitat": "Der Schlüssel kommt per Post zu Ihnen."}
+  ],
+  "motiv": {
+    "objektklassen": ["haende", "schluessel"],
+    "kamera": "haende",
+    "camera_angle": "close view from slightly above, the hands fill the lower half of the frame",
+    "subject_main": "two bare hands holding a steel house key with fine cuts over a pale wooden surface, the key tip pointing towards the camera",
+    "subject_details": [
+      "Only the hands are visible, cut off at the wrists by the frame edge",
+      "The key has a plain steel bow and a straight blade with clearly visible cut edges",
+      "The thumb rests on the bow and the fingers hold the blade gently",
+      "The key tip points towards the camera so that the profile of the cuts is clearly visible",
+      "The pale wooden surface has a fine grain and no marks",
+      "Soft even light comes from above and casts only a very faint shadow"
+    ],
+    "counts": ["exactly two hands", "exactly one key"],
+    "scene_location": "a calm light wooden table in a small workshop in winter daylight",
+    "scene_details": [
+      "A folded dark grey cloth lies far out of focus at the edge of the table",
+      "The background is blurred into soft neutral grey",
+      "No tools or packaging are visible"
+    ],
+    "props_allowed": ["a folded cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "cards", "lock cylinders"],
+    "haende": true,
+    "aussen": false,
+    "intent_en": "careful, personal and clear; a key held with care",
+    "story_en": "two hands hold a house key carefully over a pale wooden table",
+    "focus_point_en": "the key cuts along the blade",
+    "pruefen_de": "Nur Hände, zwei Hände, genau ein Schlüssel mit sichtbaren Fräsungen, kein Gesicht, keine Schrift, obere Bildhälfte ruhig für Text, Textzone oben."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "SW-270124-2",
+  "headline": "Generalhauptschlüsselanlage kurz erklärt",
+  "unterzeile": "Jeder Bereich hat einen Hauptschlüssel, darüber öffnet ein Generalhauptschlüssel alles.",
+  "slides": [
+    {"titel": "Mehrere Ebenen", "text": "Eine Generalhauptschlüsselanlage hat mehrere Bereiche und mehrere Stufen. Jeder Bereich hat einen eigenen Hauptschlüssel."},
+    {"titel": "Der Generalhauptschlüssel", "text": "Ganz oben steht der Generalhauptschlüssel, der alles öffnet. Darüber steht ein Schlüssel für die gesamte Liegenschaft."},
+    {"titel": "Anders als die Hauptschlüsselanlage", "text": "Anders als bei der Hauptschlüsselanlage gibt es eine Ebene mehr. Jede Stufe lässt sich getrennt planen."},
+    {"titel": "Für wen es passt", "text": "Mehrere Gebäude, größere Liegenschaften, Hausverwaltungen mit vielen Objekten und öffentliche Einrichtungen mit mehreren Bereichen."},
+    {"titel": "Unser Tipp vorab", "text": "Je mehr Ebenen, desto wichtiger ist eine saubere Planung von Anfang an. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+  ],
+  "caption_instagram": "Eine Generalhauptschlüsselanlage hat mehrere Bereiche und mehrere Stufen. Jeder Bereich, etwa ein Gebäude oder eine Abteilung, hat einen eigenen Hauptschlüssel.\n\nGanz oben steht der Generalhauptschlüssel, der alles öffnet. Jede Stufe lässt sich getrennt planen.\n\nAnders als bei der Hauptschlüsselanlage gibt es eine Ebene mehr. Typische Fälle sind mehrere Gebäude, größere Liegenschaften, Hausverwaltungen mit vielen Objekten und öffentliche Einrichtungen mit mehreren Bereichen.\n\nDas System ist auf Wachstum ausgelegt, wenn die Ebenen sauber geplant sind. Je mehr Ebenen, desto wichtiger ist eine saubere Planung von Anfang an.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welches System zu Ihrer Liegenschaft passt.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Eine Generalhauptschlüsselanlage hat mehrere Bereiche und mehrere Stufen. Jeder Bereich, etwa ein Gebäude oder eine Abteilung, hat einen eigenen Hauptschlüssel. Ganz oben steht der Generalhauptschlüssel, der alles öffnet.\n\nAnders als bei der Hauptschlüsselanlage gibt es eine Ebene mehr. Je mehr Ebenen, desto wichtiger ist eine saubere Planung von Anfang an.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Die Generalhauptschlüsselanlage ist vor allem für größere Liegenschaften gedacht. Sie hat mehrere Bereiche und mehrere Stufen. Jeder Bereich, etwa ein Gebäude oder eine Abteilung, hat einen eigenen Hauptschlüssel. Ganz oben steht der Generalhauptschlüssel, der alles öffnet.\n\nGegenüber der Hauptschlüsselanlage gibt es eine Ebene mehr. Jede Stufe lässt sich getrennt planen. Das System ist auf Wachstum ausgelegt, wenn die Ebenen sauber geplant sind.\n\nTypische Fälle sind mehrere Gebäude, größere Liegenschaften, Hausverwaltungen mit vielen Objekten und öffentliche Einrichtungen mit mehreren Bereichen.\n\nJe mehr Ebenen, desto wichtiger ist eine saubere Planung von Anfang an. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Eine Generalhauptschlüsselanlage hat mehrere Bereiche und Stufen. Jeder Bereich hat einen eigenen Hauptschlüssel, ganz oben öffnet der Generalhauptschlüssel alles. Je mehr Ebenen, desto wichtiger ist eine saubere Planung. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Generalhauptschlüssel: mehrere Ebenen, eine Planung",
+  "hashtags_thema": ["Generalhauptschlüssel", "Hauptschlüsselanlage", "Schließanlage"],
+  "alt_text": "KI-generierte Illustration: drei Messingschlüssel unterschiedlicher Länge liegen in einer Reihe auf einem hellen Holzbrett, der größte vorn.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Mehrere Bereiche und mehrere Stufen", "zitat": "Eine Generalhauptschlüsselanlage hat mehrere Bereiche und mehrere Stufen."},
+    {"aussage": "Eigener Hauptschlüssel je Bereich", "zitat": "Jeder Bereich, etwa ein Gebäude oder eine Abteilung, hat einen eigenen Hauptschlüssel."},
+    {"aussage": "Generalhauptschlüssel öffnet alles", "zitat": "Ganz oben steht der Generalhauptschlüssel, der alles öffnet."},
+    {"aussage": "Eine Ebene mehr als bei der Hauptschlüsselanlage", "zitat": "Anders als bei der Hauptschlüsselanlage gibt es eine Ebene mehr."},
+    {"aussage": "Für wen die Anlage passt", "zitat": "Mehrere Gebäude, größere Liegenschaften, Hausverwaltungen mit vielen Objekten und öffentliche Einrichtungen mit mehreren Bereichen."},
+    {"aussage": "Wachstum bei sauberer Planung", "zitat": "Das System ist auf Wachstum ausgelegt, wenn die Ebenen sauber geplant sind."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "werkzeug"],
+    "kamera": "nah",
+    "camera_angle": "close eye level view of three keys on a wooden board, the keys fill the middle of the frame and the upper area stays calm",
+    "subject_main": "three brass keys of different sizes lying in a row on a pale wooden board, the largest key at the front",
+    "subject_details": [
+      "The keys have plain bows with no engraving, and their blades differ in length and cut depth",
+      "The smallest key lies at the back and the largest key lies closest to the camera",
+      "The keys are placed with their bows aligned and their blades pointing the same way",
+      "The brass surfaces show fine machining marks and a soft satin finish",
+      "The pale wooden board has a visible grain and a few small knots",
+      "A thin metal ring lies loose beside the largest key"
+    ],
+    "counts": ["exactly three keys", "exactly one metal ring"],
+    "scene_location": "a plain wooden board on a light table in a small workshop in winter, with a bare wall behind",
+    "scene_details": [
+      "A folded grey cloth lies far out of focus at the edge of the table",
+      "Soft daylight falls across the board from one side",
+      "The wall behind is plain pale plaster"
+    ],
+    "props_allowed": ["a folded grey cloth out of focus"],
+    "props_forbidden": ["keys hanging on hooks", "price tags", "paper documents", "packaging", "name plates"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear structure, keys of graduated size that belong to one plan",
+    "story_en": "three brass keys in graduated sizes resting in a row on a pale wooden board",
+    "focus_point_en": "the largest key at the front",
+    "pruefen_de": "Genau drei Schlüssel, genau ein Metallring, kein Schild, keine Hände, obere Bildhälfte ruhig für Text."
+  }
+}

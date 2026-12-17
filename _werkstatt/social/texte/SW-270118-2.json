@@ -1,0 +1,52 @@
+{
+  "id": "SW-270118-2",
+  "headline": "Autoschlüssel: so läuft der Auftrag ab",
+  "unterzeile": "Vom Anruf mit Fahrzeugdaten bis zur Bestätigung des Auftrags",
+  "slides": [],
+  "caption_instagram": "Ein verlorener Autoschlüssel ist ärgerlich. Wie läuft ein Auftrag bei uns ab? Hier der Ablauf in zwei Schritten.\n\nSchritt 1: Sie rufen uns an. Nennen Sie Marke, Modell und Baujahr und sagen Sie, ob noch ein Schlüssel funktioniert.\n\nSchritt 2: Vor Beginn der Arbeit besprechen wir den Auftrag mit Ihnen. Sie bestätigen ihn mit Ihrer Unterschrift. So ist vorher klar, was gemacht wird.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein verlorener Autoschlüssel ist ärgerlich. So läuft ein Auftrag bei uns ab: Sie rufen an und nennen Marke, Modell und Baujahr. Sagen Sie auch, ob noch ein Schlüssel funktioniert.\n\nVor Beginn der Arbeit besprechen wir den Auftrag mit Ihnen. Sie bestätigen ihn mit Ihrer Unterschrift.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Autoschlüssel: So läuft ein Auftrag bei uns ab.\n\nWer für ein Fahrzeug einen Ersatzschlüssel braucht, sollte den Ablauf kennen, bevor er anruft. Der erste Schritt ist ein Anruf mit den Fahrzeugdaten. Nennen Sie Marke, Modell und Baujahr und sagen Sie, ob noch ein Schlüssel funktioniert.\n\nDanach besprechen wir den Auftrag mit Ihnen, bevor die Arbeit beginnt. Sie bestätigen ihn mit Ihrer Unterschrift. So ist vorher klar, was gemacht wird.\n\nZum Nachweis: Für einen Fahrzeugschlüssel brauchen wir Ausweis und Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Das gehört zu jedem Auftrag dieser Art.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da. Im Laden in der Langgasse in Wetzlar beraten wir Sie gern persönlich zu Ihrem Fahrzeug.",
+  "caption_google": "Der Ablauf bei einem Autoschlüssel beginnt mit einem Anruf: Nennen Sie Marke, Modell und Baujahr und sagen Sie, ob noch ein Schlüssel funktioniert. Vor Beginn der Arbeit besprechen wir den Auftrag mit Ihnen, Sie bestätigen ihn mit Ihrer Unterschrift. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Autoschlüssel: Ablauf vom Anruf bis zur Bestätigung",
+  "hashtags_thema": ["Autoschlüssel", "Fahrzeugschlüssel", "Schlüsseldienst"],
+  "alt_text": "KI-generierte Illustration: ein Autoschlüssel mit schwarzem Kunststoffkopf und schlichter Stahlklinge liegt auf einer hellgrauen Werkbank, ein zweiter gleicher Schlüssel liegt unscharf im Hintergrund.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Beim Anruf nennen Sie Marke, Modell und Baujahr.", "zitat": "Sie nennen Marke, Modell und Baujahr und sagen, ob noch ein Schlüssel funktioniert."},
+    {"aussage": "Auftrag wird vor Beginn bestätigt.", "zitat": "Sie bestätigen beides mit Ihrer Unterschrift."},
+    {"aussage": "Nachweis für einen Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
+    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"},
+    {"aussage": "Einzugsgebiet", "zitat": "Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen"}
+  ],
+  "motiv": {
+    "objektklassen": ["autoschluessel", "werkzeug"],
+    "kamera": "halbnah",
+    "camera_angle": "half close, slightly elevated from the front left, the car key fills the left half of the frame",
+    "subject_main": "a car key with a rounded black plastic head and a plain steel blade lying on a light grey steel workbench, its blade pointing to the left edge of the frame",
+    "subject_details": [
+      "The car key has a rounded black plastic head without any markings",
+      "The blade is plain steel with a simple cut profile and a fine machining finish",
+      "The key lies flat on the bench with the head towards the lower left",
+      "The plastic head is slightly thicker than the blade and has a smooth moulded edge",
+      "A second identical key lies beside the first, out of focus in the background",
+      "The bench shows faint traces of use but no dirt"
+    ],
+    "counts": ["exactly one car key in focus", "exactly two car keys in total"],
+    "scene_location": "a light grey steel workbench inside a small key workshop in winter",
+    "scene_details": [
+      "Cool winter daylight falls from the upper left across the bench",
+      "The right third of the frame is a calm, empty area of bench top",
+      "The background is a soft, dark grey wall, blurred",
+      "A folded dark grey cloth lies far out of focus at the lower left"
+    ],
+    "props_allowed": ["a folded dark grey cloth out of focus"],
+    "props_forbidden": ["vehicle papers", "packaging", "price tags", "a car with visible badges"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear, calm and orderly; a car key examined on a clean workbench",
+    "story_en": "a plain car key with a black head, checked carefully on a steel workbench",
+    "focus_point_en": "the car key head and the blade on the bench",
+    "pruefen_de": "Genau ein Autoschlüssel im Vordergrund, ohne Herstellerzeichen, keine Schrift oder Prägung, rechte Bildhälfte ruhig für Text."
+  }
+}

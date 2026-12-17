@@ -1,0 +1,51 @@
+{
+  "id": "SW-270127-3",
+  "headline": "Tauschen Sie die Knopfzelle selbst?",
+  "unterzeile": "Ein kurzes Quiz zur Knopfzelle im Funkschlüssel fürs Auto",
+  "slides": [],
+  "caption_instagram": "Lässt sich die Knopfzelle im Funkschlüssel selbst tauschen? Ein kurzes Quiz zum Thema. Die Auflösung steht ganz unten.\n\nIm Gehäuse eines Funkschlüssels liegen eine Platine mit Sender und eine Batterie.\n\nReagiert das Fahrzeug nach dem Tausch nicht auf die Tasten, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Bei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen. Welche Batterie passt und wie sich das Gehäuse öffnen lässt, steht in der Betriebsanleitung Ihres Fahrzeugs.",
+  "caption_facebook": "Lässt sich die Knopfzelle im Funkschlüssel selbst tauschen? Hier die Antwort in Kurzform.\n\nReagiert das Fahrzeug nach dem Tausch nicht auf die Tasten, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Bei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen. Welche Batterie passt und wie sich das Gehäuse öffnen lässt, steht in der Betriebsanleitung Ihres Fahrzeugs.",
+  "caption_linkedin": "Funkschlüssel für Autos: Lässt sich die Knopfzelle selbst tauschen? Ein kurzer Überblick für Betriebe, Fuhrparks und alle, die ihr Fahrzeug selbst betreuen.\n\nBei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen. Im Gehäuse liegen eine Platine mit Sender und eine Batterie.\n\nWelche Batterie passt und wie sich das Gehäuse öffnen lässt, steht in der Betriebsanleitung Ihres Fahrzeugs. Dort sollten Sie zuerst nachsehen.\n\nReagiert das Fahrzeug nach dem Tausch nicht auf die Tasten, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden. Dieser Schritt gehört deshalb mit zum Tausch.\n\nBei Fragen zu Funkschlüsseln und Autoschlüsseln beraten wir Sie gern im Laden in der Langgasse in Wetzlar. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Lässt sich die Knopfzelle im Funkschlüssel fürs Auto selbst tauschen? Bei vielen Funkschlüsseln ja. Welche Batterie passt und wie sich das Gehäuse öffnen lässt, steht in der Betriebsanleitung Ihres Fahrzeugs. Reagiert das Fahrzeug nach dem Tausch nicht auf die Tasten, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Knopfzelle im Funkschlüssel: selbst tauschen?",
+  "hashtags_thema": ["Funkschlüssel", "Knopfzelle", "Autoschlüssel"],
+  "alt_text": "KI-generierte Illustration: ein geöffneter grauer Autoschlüssel mit Platine liegt auf einer hellen Holzwerkbank, daneben eine runde Knopfzelle und ein flacher Schraubendreher.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Knopfzelle lässt sich bei vielen Funkschlüsseln tauschen", "zitat": "Bei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen."},
+    {"aussage": "Inhalt des Gehäuses", "zitat": "Im Gehäuse liegen eine Platine mit Sender und eine Batterie."},
+    {"aussage": "Batterie und Gehäuse laut Betriebsanleitung", "zitat": "Welche Batterie passt und wie sich das Gehäuse öffnen lässt, steht in der Betriebsanleitung Ihres Fahrzeugs."},
+    {"aussage": "Neu anlernen nach dem Tausch", "zitat": "Reagiert das Fahrzeug nach dem Tausch nicht auf die Tasten, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden."},
+    {"aussage": "Nachweis Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["autoschluessel", "elektronik"],
+    "kamera": "halbnah",
+    "camera_angle": "half close view at table height from the front left, the key fob fills about a quarter of the frame width in the lower half, the upper part of the frame stays calm",
+    "subject_main": "a dark grey plastic car key fob lying open on a light wooden workbench, its two shell halves slightly apart, a round coin cell battery lying beside it",
+    "subject_details": [
+      "The fob has a rounded plastic shape with a small rubber button pad on its front half",
+      "The two shell halves are held together at one edge and sit a few millimetres apart",
+      "Inside the opened half a flat green circuit board is visible next to a small round battery holder",
+      "The round coin cell battery lies on the bench beside the fob, its flat side facing up and smooth",
+      "A small flat screwdriver lies across the bench at the far edge, its tip turned away from the fob",
+      "The fob is plain, without any decoration or engraving"
+    ],
+    "counts": ["exactly one key fob", "exactly one coin cell battery"],
+    "scene_location": "a light wooden workbench in a small workshop in winter with soft daylight from a window",
+    "scene_details": [
+      "A folded grey cloth lies far out of focus at the back edge of the bench",
+      "The wood grain of the bench is visible and clean",
+      "The light is soft and even"
+    ],
+    "props_allowed": ["flat screwdriver", "folded grey cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "a second key fob"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, careful look at a small battery inside a car key",
+    "story_en": "a car key fob opened on a clean wooden workbench",
+    "focus_point_en": "the coin cell battery beside the open key fob",
+    "pruefen_de": "Ein Funkschlüssel, geöffnet, eine Knopfzelle daneben, ein Schraubendreher, keine Schrift, keine Prägung, keine Menschen, obere Bildhälfte ruhig für Text."
+  }
+}

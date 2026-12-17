@@ -1,0 +1,53 @@
+{
+  "id": "SW-270311-2",
+  "headline": "Schlüssel für E-Scooter und Seniorenmobil",
+  "unterzeile": "Kein Fahrzeugschein, aber ein Nachweis: Betriebserlaubnis, Versicherung oder Kaufbeleg",
+  "slides": [],
+  "caption_instagram": "Ein E-Scooter hat keinen Fahrzeugschein. Wie weisen Sie dann nach, dass Sie den Schlüssel brauchen? Hier die Antwort.\n\nAls Nachweis genügt zum Beispiel die Betriebserlaubnis oder Datenbestätigung, die Versicherungsbescheinigung oder der Kaufbeleg. Dazu fotografieren Sie das Typenschild mit Hersteller und Fahrzeugidentifizierungsnummer. Sie können die Nummer auch eintippen.\n\nHat Ihr Fahrzeug kein Typenschild, sagen Sie es uns in der Anfrage.\n\nManche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. Schreiben Sie deshalb in die Beschreibung, für welches Schloss Sie den Schlüssel brauchen.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Gehört das Fahrzeug nicht Ihnen, klären Sie die Anfertigung vorher mit dem Eigentümer.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein E-Scooter hat keinen Fahrzeugschein. Als Nachweis genügt zum Beispiel die Betriebserlaubnis oder Datenbestätigung, die Versicherungsbescheinigung oder der Kaufbeleg.\n\nHat Ihr Fahrzeug kein Typenschild, sagen Sie es uns in der Anfrage. Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Fahrzeuge ohne Fahrzeugschein: Welche Nachweise bei E-Scootern und Seniorenmobilen gelten.\n\nE-Scooter werden nicht zugelassen und haben deshalb keinen Fahrzeugschein. Als Nachweis genügt zum Beispiel die Betriebserlaubnis oder Datenbestätigung, die Versicherungsbescheinigung oder der Kaufbeleg. Dazu fotografieren Sie das Typenschild mit Hersteller und Fahrzeugidentifizierungsnummer.\n\nDie Betriebserlaubnis ist das Blatt zum Fahrzeug mit Hersteller, Typ und Fahrzeugidentifizierungsnummer. Die Versicherungsbescheinigung gehört zum Versicherungskennzeichen und trägt Ihren Namen. Auf dem Kaufbeleg, also Rechnung oder Kaufvertrag, stehen Sie als Käufer. Der Nachweis gehört zu den Pflichtunterlagen.\n\nSeniorenmobile haben meist keinen Fahrzeugschein. Auch dort genügt ein Nachweis wie die Betriebserlaubnis, die Versicherungsbescheinigung oder der Kaufbeleg, dazu das Typenschild oder die Fahrzeugidentifizierungsnummer.\n\nManche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. Schreiben Sie deshalb in die Beschreibung, für welches Schloss Sie den Schlüssel brauchen.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Gehört das Fahrzeug nicht Ihnen, klären Sie die Anfertigung vorher mit dem Eigentümer.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "E-Scooter und Seniorenmobil: Ohne Fahrzeugschein genügt als Nachweis zum Beispiel die Betriebserlaubnis, die Versicherungsbescheinigung oder der Kaufbeleg. Schreiben Sie in die Beschreibung, für welches Schloss Sie den Schlüssel brauchen. Für das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "E-Scooter ohne Fahrzeugschein: welcher Nachweis zählt",
+  "hashtags_thema": ["Elektroroller", "Seniorenmobil", "Schlüsselnachweis"],
+  "alt_text": "KI-generierte Illustration: das graue Lenkrohr eines Elektrorollers mit einem schwarzen Schlüssel im kleinen runden Schloss, im Hintergrund eine schlichte Garagenwand.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "E-Scooter ohne Fahrzeugschein", "zitat": "E-Scooter werden nicht zugelassen und haben deshalb keinen Fahrzeugschein."},
+    {"aussage": "Nachweisdokumente", "zitat": "Als Nachweis genügt zum Beispiel die Betriebserlaubnis oder Datenbestätigung, die Versicherungsbescheinigung oder der Kaufbeleg."},
+    {"aussage": "Typenschild fotografieren", "zitat": "Dazu fotografieren Sie das Typenschild mit Hersteller und Fahrzeugidentifizierungsnummer."},
+    {"aussage": "Zündschloss oder Akkuschloss", "zitat": "Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku."},
+    {"aussage": "Angabe, welches Schloss", "zitat": "Schreiben Sie in die Beschreibung, für welches Schloss Sie den Schlüssel brauchen."},
+    {"aussage": "Eigentümer vorher klären", "zitat": "klären Sie die Anfertigung bitte vorher mit dem Eigentümer."},
+    {"aussage": "Nachweis Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."}
+  ],
+  "motiv": {
+    "objektklassen": ["zweirad", "schluessel"],
+    "kamera": "nah",
+    "camera_angle": "close view at a low angle from the front, the handlebar stem fills the lower two thirds of the frame and the upper third stays soft and calm",
+    "subject_main": "the front stem of a dark grey electric scooter with a small round key lock and a black key inserted, plain matte handlebar",
+    "subject_details": [
+      "The handlebar stem is a matte dark grey tube with a smooth surface and no decals",
+      "A small round key lock sits in the stem below the handlebar grip",
+      "The black key is inserted into the lock and sits straight",
+      "The grip is black rubber with fine ridges",
+      "The metal of the lock ring shows a soft satin finish",
+      "Out of focus, the wheel and fork are dark grey and calm"
+    ],
+    "counts": ["exactly one scooter stem", "exactly one key"],
+    "scene_location": "a quiet paved yard next to a plain brick garage wall in late winter daylight",
+    "scene_details": [
+      "The paved ground is dry and clean",
+      "Soft pale daylight comes from the upper left",
+      "The garage wall behind is plain and out of focus",
+      "The yard is empty and calm"
+    ],
+    "props_allowed": [],
+    "props_forbidden": ["number plates", "people", "road signs", "charging cables"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm, clear fact: a scooter has no registration document, and its key sits in its own lock",
+    "story_en": "the stem of a dark grey electric scooter with its key inserted, in a quiet yard",
+    "focus_point_en": "the small round key lock on the stem",
+    "pruefen_de": "Genau ein Lenkrohr eines Elektrorollers, ein Schlüssel im Schloss, keine Schrift, keine Embleme, keine Personen; oberes Drittel ruhig für Text."
+  }
+}

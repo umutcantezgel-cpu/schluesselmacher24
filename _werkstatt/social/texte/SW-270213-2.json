@@ -1,0 +1,50 @@
+{
+  "id": "SW-270213-2",
+  "headline": "Beratung zu Ihrer bestehenden Tür",
+  "unterzeile": "Wir schauen uns an, was verbaut ist, und sagen Ihnen, was sinnvoll ist",
+  "slides": [],
+  "caption_instagram": "Bevor Sie an einer Tür etwas austauschen, lohnt der Blick auf das, was schon da ist. Dafür beraten wir Sie zu Ihrer bestehenden Tür.\n\nWir schauen uns an, was an Ihrer Tür verbaut ist, und sagen Ihnen, was sinnvoll ist. Dazu gehört eine Bestandsaufnahme der vorhandenen Schließtechnik.\n\nDanach zeigen wir Ihnen, wo die Schwachstellen liegen. Anschließend machen wir einen Vorschlag mit mechanischen und elektronischen Möglichkeiten. So sehen Sie, welche Wege zu Ihrer Tür passen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Eine Tür mit vorhandener Schließtechnik braucht manchmal keinen kompletten Austausch. Wir schauen uns deshalb zuerst an, was an Ihrer Tür verbaut ist, und sagen Ihnen, was sinnvoll ist.\n\nZur Beratung gehört eine Bestandsaufnahme der vorhandenen Schließtechnik. Wir zeigen Ihnen, wo die Schwachstellen liegen, und machen einen Vorschlag mit mechanischen und elektronischen Möglichkeiten.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Technische Beratung zu bestehenden Türen ist für Hausverwaltungen, Betriebe und Eigentümer ein sinnvoller erster Schritt, bevor Technik ausgetauscht wird.\n\nWir schauen uns an, was an der Tür verbaut ist, und sagen, was sinnvoll ist. Den Anfang macht eine Bestandsaufnahme der vorhandenen Schließtechnik. Danach zeigen wir, wo die Schwachstellen liegen.\n\nAus dieser Bestandsaufnahme entsteht ein Vorschlag mit mechanischen und elektronischen Möglichkeiten. So bleibt nachvollziehbar, warum welche Lösung zur Tür passt.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Fragen zur Schließtechnik beantworten wir gern im Laden in der Langgasse.",
+  "caption_google": "Technische Beratung zu bestehenden Türen: Wir schauen uns an, was an Ihrer Tür verbaut ist, und sagen Ihnen, was sinnvoll ist. Zuerst folgt eine Bestandsaufnahme der vorhandenen Schließtechnik, danach zeigen wir die Schwachstellen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Beratung zu Ihrer Tür: erst ansehen, dann vorschlagen",
+  "hashtags_thema": ["Türberatung", "Schließtechnik", "Bestandsaufnahme"],
+  "alt_text": "KI-generierte Illustration: Zwei Hände liegen am Rand einer alten Holztür und berühren mit den Fingerspitzen einen abgenutzten Zylinderbeschlag aus Stahl in einem kühlen Flur im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Wir schauen uns an, was verbaut ist", "zitat": "Wir schauen uns an, was an Ihrer Tür verbaut ist, und sagen Ihnen, was sinnvoll ist."},
+    {"aussage": "Bestandsaufnahme", "zitat": "Bestandsaufnahme der vorhandenen Schließtechnik"},
+    {"aussage": "Schwachstellen zeigen", "zitat": "Wir zeigen Ihnen, wo die Schwachstellen liegen"},
+    {"aussage": "Vorschlag mit mechanischen und elektronischen Möglichkeiten", "zitat": "Vorschlag mit mechanischen und elektronischen Möglichkeiten"},
+    {"aussage": "Laden in der Langgasse in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["haende", "tuer", "zylinder"],
+    "kamera": "haende",
+    "camera_angle": "close view from slightly below the hands, the door edge and the escutcheon fill the lower two thirds of the frame",
+    "subject_main": "two bare hands resting on the edge of an old wooden door, one fingertip touching a worn steel cylinder escutcheon",
+    "subject_details": [
+      "The hands are relaxed and slightly cold, with no rings and no watch",
+      "The fingertips rest on the rim of a worn steel cylinder escutcheon with a round plate",
+      "The door edge shows light scratches and a narrow dark gap to the frame",
+      "The wood of the door has a warm brown tone with visible grain",
+      "The cylinder hole is visible as a small round opening in the middle of the escutcheon",
+      "A thin line of dust sits in the gap along the frame"
+    ],
+    "counts": ["exactly two hands", "exactly one escutcheon"],
+    "scene_location": "an older house entrance hall in winter, plain painted walls, daylight from a side window",
+    "scene_details": [
+      "A plain painted wall runs along the top of the frame in soft grey light",
+      "The floorboards at the bottom edge are old and slightly worn",
+      "A folded cloth lies on a small shelf, far out of focus"
+    ],
+    "props_allowed": ["a folded cloth out of focus"],
+    "props_forbidden": ["papers", "price tags", "packaging", "tools with scales", "keys with markings"],
+    "haende": true,
+    "aussen": false,
+    "intent_en": "a careful, respectful look at an existing door before any change",
+    "story_en": "two hands touching the worn escutcheon of an old wooden door in a cool hallway",
+    "focus_point_en": "the fingertips on the rim of the escutcheon",
+    "pruefen_de": "Nur zwei Hände ohne Gesicht, genau ein Beschlag, keine Schrift oder Prägung, keine Papiere, keine Marken, obere Bildhälfte ruhig für die Textzone."
+  }
+}

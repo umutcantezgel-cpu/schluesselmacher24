@@ -1,0 +1,58 @@
+{
+  "id": "SW-270201-1",
+  "headline": "Möbelschlüssel nach Code richtig lesen",
+  "unterzeile": "Büroschrank, Spind und Garderobe haben eigene Codelinien",
+  "slides": [
+    {"titel": "Den Code am Schloss finden", "text": "Bei Möbel- und Spindschlössern steht der Code häufig vorn am Schloss. Viele Schlüssel tragen ihn zusätzlich auf dem Kopf oder am Schaft."},
+    {"titel": "Das Format der Codelinie", "text": "Beim Büroschrank stehen drei bis vier Ziffern ohne Buchstaben. Beim Schreibtisch stehen ein oder zwei Buchstaben vor drei Ziffern."},
+    {"titel": "Die Linie richtet sich nach dem Möbel", "text": "Büroschrank und Rollcontainer haben eine eigene Linie, Schreibtisch und Sideboard eine andere. Der Umkleidespind hat ebenfalls eine eigene Linie."},
+    {"titel": "Unser Tipp zum Abschreiben", "text": "Vergleichen Sie die Eingabe Zeichen für Zeichen mit dem Code am Schloss. Fotografieren Sie die Stelle bei gutem Licht, damit die Prägung lesbar ist."}
+  ],
+  "caption_instagram": "Der Code Ihres Möbelschlüssels steht häufig vorn am Schloss. Wer Buchstaben und Ziffern richtig liest, wählt die passende Codelinie.\n\nSo gehen Sie vor: Prüfen Sie zuerst das Format. Beim Büroschrank stehen drei bis vier Ziffern ohne Buchstaben. Beim Schreibtisch stehen ein oder zwei Buchstaben vor drei Ziffern. Bei Schulspinden gehört der Bindestrich zum Code.\n\nVergleichen Sie die Eingabe Zeichen für Zeichen mit dem Code am Schloss. Fotografieren Sie die Stelle bei gutem Licht, damit die Prägung lesbar ist. Das Foto ist bei Möbel- und Spindschlössern freiwillig.\n\nBei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Der Code Ihres Möbelschlüssels steht häufig vorn am Schloss. Wer Buchstaben und Ziffern richtig liest, wählt die passende Codelinie.\n\nBeim Büroschrank stehen drei bis vier Ziffern ohne Buchstaben. Beim Schreibtisch stehen ein oder zwei Buchstaben vor drei Ziffern.\n\nBei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Möbelschlösser betreuen: Schlüssel nach Code verlangen eine genaue Abschrift.\n\nDie Codefundstelle liegt häufig vorn am Schloss. Viele Schlüssel tragen den Code zusätzlich auf dem Kopf oder am Schaft. Das Format der Codelinie entscheidet, wie der Code zu lesen ist. Beim Büroschrank stehen drei bis vier Ziffern ohne Buchstaben, beim Schreibtisch ein oder zwei Buchstaben vor drei Ziffern. Beim Schulspind gehört der Bindestrich zum Code.\n\nDie Codelinie richtet sich nach dem Möbel. Büroschrank und Rollcontainer haben eine eigene Linie, Schreibtisch und Sideboard eine andere. Der Umkleidespind hat ebenfalls eine eigene Linie.\n\nEine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Bei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Nachbestellungen bearbeiten wir nur nach Prüfung Ihrer Berechtigung.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Möbelschlüssel nach Code: Der Code steht häufig vorn am Schloss. Beim Büroschrank stehen drei bis vier Ziffern ohne Buchstaben, beim Schreibtisch ein oder zwei Buchstaben vor drei Ziffern. Nachbestellungen nach Code bearbeiten wir nur nach Prüfung Ihrer Berechtigung. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Möbelschlüssel: den Code richtig vom Schloss lesen",
+  "hashtags_thema": ["Möbelschloss", "Schlüsselcode", "Spindschloss"],
+  "alt_text": "KI-generierte Illustration: Nahaufnahme eines kleinen Zylinderschlosses an einer grauen Metalltür eines Möbelschranks, mit eingestecktem Schlüssel.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Codefundstelle vorn am Schloss", "zitat": "Bei Schlössern an Möbeln und Spinden steht der Code häufig vorn am Schloss."},
+    {"aussage": "Büroschrank: drei bis vier Ziffern ohne Buchstaben", "zitat": "Beim Büroschrank stehen drei bis vier Ziffern, ohne Buchstaben davor."},
+    {"aussage": "Schreibtisch: ein oder zwei Buchstaben vor drei Ziffern", "zitat": "Beim Schreibtisch stehen ein oder zwei Buchstaben vor drei Ziffern."},
+    {"aussage": "Schulspind: Bindestrich gehört zum Code", "zitat": "und dieser Bindestrich gehört zum Code."},
+    {"aussage": "Berechtigung bei jeder Bestellung nach Code", "zitat": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind."},
+    {"aussage": "Nachbestellung nur nach Prüfung der Berechtigung", "zitat": "bearbeiten sie nur nach Prüfung Ihrer Berechtigung."},
+    {"aussage": "Nachweis Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "schluessel", "moebel"],
+    "kamera": "makro",
+    "camera_angle": "close macro view from the side, slightly above, the lock cylinder fills most of the right half of the frame",
+    "subject_main": "a small steel cabinet lock cylinder set into a grey metal cabinet door, with a plain key inserted in the keyway",
+    "subject_details": [
+      "The lock is a small round cylinder with a flat brushed steel front and a narrow keyway in the middle",
+      "The key is inserted fully, its plain bow resting slightly to the side of the cylinder",
+      "The key head shows no markings and the bow has a simple oval shape",
+      "The cylinder front is clean with a few fine machining marks",
+      "The metal door surface around the lock has a light satin finish and a few small scratches",
+      "The cam inside the lock is turned into its resting position"
+    ],
+    "counts": ["exactly one lock cylinder", "exactly one key"],
+    "scene_location": "a grey steel office cabinet door in a plain storage room in winter, the rest of the cabinet in soft focus",
+    "scene_details": [
+      "A folded cloth lies at the far edge of the frame, out of focus",
+      "The door surface shows the faint grain of the metal and no dirt",
+      "Soft daylight falls from the upper left across the door",
+      "The background is a plain pale wall in a soft neutral tone"
+    ],
+    "props_allowed": ["a folded cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "printed stickers", "other keys on a ring", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, practical guidance; a simple cabinet lock with its key, looked at closely",
+    "story_en": "a small cabinet lock and its key, examined closely in a plain storage room",
+    "focus_point_en": "the lock cylinder and the inserted key on the right side of the frame",
+    "pruefen_de": "Genau ein kleiner Zylinder am Möbelschrank, genau ein Schlüssel, keine Schrift oder Prägung auf dem Schlüsselkopf, linke Bildhälfte ruhig für Text."
+  }
+}

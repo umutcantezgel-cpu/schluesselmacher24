@@ -3,56 +3,104 @@
   "headline": "Mythos oder Fakt: Schutz am Zylinder",
   "unterzeile": "Bohrschutz, Ziehschutz und Verschlusssicherheit sind drei verschiedene Merkmale",
   "slides": [
-    {"titel": "Mythos: Der gute Zylinder allein reicht", "text": "Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt. Ebenso wenig hilft er, wenn sich der Beschlag von außen abschrauben lässt."},
-    {"titel": "Fakt: Ziehschutz wirkt mit der Tür", "text": "Ziehschutz wirkt nur zusammen mit der ganzen Tür. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag."},
-    {"titel": "Drei Begriffe, drei Merkmale", "text": "Bohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale. Verschlusssicherheit ist ein anderes Merkmal."},
-    {"titel": "Gut zu wissen beim Kauf", "text": "Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt. Notieren Sie Maß A und Maß B getrennt, je Tür."}
+    {
+      "titel": "Mythos: Der gute Zylinder allein reicht",
+      "text": "Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt. Ebenso wenig hilft er, wenn sich der Beschlag von außen abschrauben lässt."
+    },
+    {
+      "titel": "Fakt: Ziehschutz wirkt mit der Tür",
+      "text": "Ziehschutz wirkt nur zusammen mit der ganzen Tür. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag."
+    },
+    {
+      "titel": "Drei Begriffe, drei Merkmale",
+      "text": "Bohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale. Verschlusssicherheit ist ein anderes Merkmal."
+    },
+    {
+      "titel": "Gut zu wissen beim Kauf",
+      "text": "Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt. Notieren Sie Maß A und Maß B getrennt, je Tür."
+    }
   ],
   "caption_instagram": "Mythos oder Fakt? Ein guter Zylinder schützt die Tür allein nicht.\n\nMythos: Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt. Ebenso wenig hilft er, wenn sich der Beschlag von außen abschrauben lässt.\n\nFakt: Ziehschutz wirkt nur zusammen mit der ganzen Tür. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag.\n\nBohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale. Verschlusssicherheit beschreibt, wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet.\n\nGut zu wissen beim Kauf: Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt. Notieren Sie Maß A und Maß B getrennt, je Tür.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
   "caption_facebook": "Mythos oder Fakt: Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt. Ziehschutz wirkt nur zusammen mit der ganzen Tür.\n\nBohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale. Verschlusssicherheit beschreibt, wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet.\n\nFragen Sie beim Kauf nach der Norm und der Klasse des Zylinders, die der Hersteller nennt. Wir beraten Sie gern im Laden in Wetzlar.",
   "caption_linkedin": "Mythos oder Fakt: Ein guter Zylinder allein macht eine Tür nicht sicher. Für Planer, Hausverwaltungen und Betriebe ist das ein Punkt, der bei der Auswahl leicht übersehen wird.\n\nMythos: Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt. Ebenso wenig hilft er, wenn sich der Beschlag von außen abschrauben lässt.\n\nFakt: Ziehschutz wirkt nur zusammen mit der ganzen Tür. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag.\n\nDrei Begriffe, die man leicht verwechselt: Bohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale. Verschlusssicherheit ist ein anderes Merkmal. Sie beschreibt, wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet.\n\nWas Sie vor der Bestellung klären sollten:Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt. Notieren Sie Maß A und Maß B getrennt, je Tür. Diese Angaben brauchen Sie vor der Bestellung.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
   "caption_google": "Mythos oder Fakt: Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt. Bohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale. Fragen Sie beim Kauf nach der Norm und der Klasse des Zylinders. Wir beraten Sie im Laden in Wetzlar.",
   "story_text": "Mythos oder Fakt: ein guter Zylinder allein reicht nicht",
-  "hashtags_thema": ["Profilzylinder", "Bohrschutz", "Ziehschutz"],
-  "alt_text": "KI-generierte Illustration: ein Profilzylinder aus Stahl liegt schräg auf einem dunklen Holzbrett, daneben eine glatte Stahlplatte.",
+  "hashtags_thema": [
+    "Profilzylinder",
+    "Bohrschutz",
+    "Ziehschutz"
+  ],
+  "alt_text": "KI-generierte Illustration: ein Profilzylinder sitzt bündig in einem flachen Schutzbeschlag aus Edelstahl an einer anthrazitfarbenen Haustür im Winter.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Zylinder hilft wenig beim Hebeln", "zitat": "Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt."},
-    {"aussage": "Beschlag von außen abschraubbar", "zitat": "Ebenso wenig hilft er, wenn sich der Beschlag von außen abschrauben lässt."},
-    {"aussage": "Ziehschutz nur mit der ganzen Tür", "zitat": "Ziehschutz wirkt nur zusammen mit der ganzen Tür."},
-    {"aussage": "Bohrschutz mit Schutzbeschlag", "zitat": "Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag."},
-    {"aussage": "Verschiedene Merkmale", "zitat": "Bohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale."},
-    {"aussage": "Verschlusssicherheit", "zitat": "Verschlusssicherheit ist ein anderes Merkmal."},
-    {"aussage": "Norm und Klasse nennt der Hersteller", "zitat": "Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt."}
+    {
+      "aussage": "Zylinder hilft wenig beim Hebeln",
+      "zitat": "Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt."
+    },
+    {
+      "aussage": "Beschlag von außen abschraubbar",
+      "zitat": "Ebenso wenig hilft er, wenn sich der Beschlag von außen abschrauben lässt."
+    },
+    {
+      "aussage": "Ziehschutz nur mit der ganzen Tür",
+      "zitat": "Ziehschutz wirkt nur zusammen mit der ganzen Tür."
+    },
+    {
+      "aussage": "Bohrschutz mit Schutzbeschlag",
+      "zitat": "Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag."
+    },
+    {
+      "aussage": "Verschiedene Merkmale",
+      "zitat": "Bohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale."
+    },
+    {
+      "aussage": "Verschlusssicherheit",
+      "zitat": "Verschlusssicherheit ist ein anderes Merkmal."
+    },
+    {
+      "aussage": "Norm und Klasse nennt der Hersteller",
+      "zitat": "Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt."
+    }
   ],
   "motiv": {
-    "objektklassen": ["zylinder", "schloss"],
-    "kamera": "halbnah",
-    "camera_angle": "half close view at a slightly low angle, the cylinder sits in the lower half of the frame and the upper part stays calm",
-    "subject_main": "a satin steel profile cylinder lying on a dark oak board beside a plain steel plate, the keyway facing the camera",
+    "objektklassen": [
+      "zylinder",
+      "tuer"
+    ],
+    "kamera": "nah",
+    "camera_angle": "close view at eye level, slightly from the side, the escutcheon and cylinder sit in the lower half of the frame and the upper part stays calm",
+    "subject_main": "a profile cylinder in a flat stainless steel security escutcheon on a modern anthracite front door, the cylinder front flush with the escutcheon",
     "subject_details": [
-      "The cylinder has the classic euro profile outline with a round top and a narrower lower web",
-      "The keyway points at the camera as a narrow dark slot in the centre of the front",
-      "A small steel fixing screw head sits in the middle of the web",
-      "The steel plate beside it has a plain surface with a few fine machining marks",
-      "The oak board shows a visible grain running diagonally across the frame",
-      "The cylinder body has a smooth satin finish with no scratches on its top"
+      "The escutcheon is a long flat plate of brushed stainless steel with rounded ends",
+      "The cylinder front sits flush in a round opening of the escutcheon and does not stick out",
+      "The keyway is a narrow vertical slot in the centre of the cylinder front",
+      "A short lever handle sits above the cylinder on the same escutcheon",
+      "The door surface is smooth anthracite with a fine matt texture",
+      "Thin frost lines the lower edge of the escutcheon"
     ],
-    "counts": ["exactly one profile cylinder", "exactly one steel plate"],
-    "scene_location": "a small workshop bench of dark oak in soft winter daylight, the room behind it plain and blurred",
+    "counts": [
+      "exactly one cylinder",
+      "exactly one escutcheon"
+    ],
+    "scene_location": "the entrance of a modern detached house in winter, light grey render beside the door and a covered step",
     "scene_details": [
-      "A folded dark grey cloth lies far out of focus at the edge of the bench",
-      "The background is a smooth pale wall in soft shadow",
-      "A faint reflection of daylight rests on the steel surfaces",
-      "No other tools or objects are in the frame"
+      "The render wall is out of focus at the right edge",
+      "Cold daylight falls softly from the left",
+      "No other fittings are visible on the door"
     ],
-    "props_allowed": ["a folded dark grey cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "other cylinders"],
+    "props_allowed": [],
+    "props_forbidden": [
+      "house numbers",
+      "name plates",
+      "door bells with names",
+      "packaging",
+      "other cylinders"
+    ],
     "haende": false,
-    "aussen": false,
-    "intent_en": "clear, honest expertise about what a cylinder can and cannot do",
-    "story_en": "a standard profile cylinder examined calmly on a dark wooden board in a small workshop",
-    "focus_point_en": "the cylinder front and the keyway",
-    "pruefen_de": "Genau ein Profilzylinder und genau eine Stahlplatte, keine Schrift oder Prägung, untere Bildhälfte Motiv, obere Bildhälfte ruhig für Text."
+    "aussen": true,
+    "intent_en": "clear, honest expertise about protection at the cylinder",
+    "story_en": "a cylinder protected by a flat security escutcheon on a modern front door",
+    "focus_point_en": "the flush cylinder front inside the escutcheon",
+    "pruefen_de": "Genau ein Zylinder bündig im Schutzbeschlag, keine Schrift oder Prägung, keine Hausnummer, untere Bildhälfte Motiv, obere Bildhälfte ruhig für Text."
   }
 }

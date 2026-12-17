@@ -1,0 +1,57 @@
+{
+  "id": "SW-270127-1",
+  "headline": "Profilzylinder messen: zwei Maße",
+  "unterzeile": "Maß A nach außen, Maß B nach innen, ab der Mitte der Stulpschraube",
+  "slides": [
+    {"titel": "Zuerst die Stulpschraube", "text": "Das ist die Schraube in der Türkante, die den Zylinder hält. Von ihrer Mitte aus messen Sie beide Maße."},
+    {"titel": "Maß A nach außen", "text": "Messen Sie von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür."},
+    {"titel": "Maß B nach innen", "text": "Messen Sie von der Mitte der Stulpschraube bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht."},
+    {"titel": "Tipp: jede Tür einzeln", "text": "Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie sie getrennt. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere."}
+  ],
+  "caption_instagram": "Wer einen Profilzylinder neu bestellen will, misst zwei Längen. So gehen Sie vor.\n\nSie messen zwei Längen ab der Mitte der Stulpschraube. Das ist die Schraube in der Türkante, die den Zylinder hält.\n\nMaß A ist die Länge nach außen, von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite. Maß B ist die Länge nach innen, bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht.\n\nTipp: Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie jede Tür einzeln. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.\n\nWischen Sie durch die Folien für die Kurzfassung. Haben Sie Fragen zu Ihrer Tür? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "So messen Sie einen Profilzylinder: Sie brauchen zwei Längen, jeweils ab der Mitte der Stulpschraube gemessen.\n\nMaß A ist die Länge nach außen, Maß B die Länge nach innen. Ein Halbzylinder hat kein Maß B.\n\nTüren desselben Gebäudes haben oft verschiedene Maße. Notieren Sie jede Tür einzeln. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.\n\nFragen zu Ihrer Tür? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Hier die Kurzanleitung, wie Sie Profilzylinder richtig messen.\n\nZuerst die Stulpschraube suchen: Das ist die Schraube in der Türkante, die den Zylinder hält. Sie messen zwei Längen ab der Mitte der Stulpschraube.\n\nMaß A ist die Länge nach außen, von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür. Maß B ist die Länge nach innen, bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht.\n\nFür Hausverwaltungen und Planer mit mehreren Türen gilt: Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie sie getrennt, bevor Sie bestellen. Messen Sie jede Tür einzeln.\n\nLiegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Bei Fragen zu Ihrer Anlage beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "So messen Sie einen Profilzylinder: Messen Sie zwei Längen ab der Mitte der Stulpschraube. Maß A nach außen, Maß B nach innen. Messen Sie jede Tür einzeln. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Profilzylinder messen: Maß A und Maß B",
+  "hashtags_thema": ["Profilzylinder", "Schließzylinder", "Zylindermaße"],
+  "alt_text": "KI-generierte Illustration: die Kante einer unlackierten Kiefertür liegt von oben gesehen auf einer hellen Werkbank, daneben ein Stahlmaßstab.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Zwei Längen ab der Stulpschraube", "zitat": "Sie messen zwei Längen ab der Mitte der Stulpschraube"},
+    {"aussage": "Was die Stulpschraube ist", "zitat": "Das ist die Schraube in der Türkante, die den Zylinder hält."},
+    {"aussage": "Maß A nach außen", "zitat": "Maß A ist die Länge nach außen."},
+    {"aussage": "Maß B nach innen", "zitat": "Maß B ist die Länge nach innen."},
+    {"aussage": "Halbzylinder ohne Maß B", "zitat": "Ein Halbzylinder hat dieses Maß nicht."},
+    {"aussage": "Verschiedene Maße je Tür", "zitat": "Türen desselben Gebäudes haben oft verschiedene Maße."},
+    {"aussage": "Nächste längere Länge", "zitat": "Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere."}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "werkzeug"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight top down view over the edge of a pine door lying flat on a bench, the door edge runs across the middle of the frame",
+    "subject_main": "the edge of an unpainted pine door lying flat on a light wooden workbench, seen straight from above, with a small steel rule lying across the door edge",
+    "subject_details": [
+      "The door edge shows the end grain of the planks and a narrow strip of worn varnish",
+      "A round hole for a lock is drilled into the door edge near its middle",
+      "The steel rule lies across the door edge at a right angle, its scale turned away from the camera",
+      "The rule is folded on one hinge and shows smooth brushed steel with no marks visible",
+      "Fine saw marks run across the planks of the door edge",
+      "The bench top is clean and shows faint traces of use"
+    ],
+    "counts": ["exactly one door", "exactly one steel rule"],
+    "scene_location": "a clean wooden workbench inside a small workshop in winter, with soft daylight from a window at the side",
+    "scene_details": [
+      "A folded dark grey cloth lies at the far edge of the bench, out of focus",
+      "A row of hand tools rests far in the background, out of focus",
+      "The light is even and soft, and the wood grain looks warm"
+    ],
+    "props_allowed": ["folded grey cloth", "hand tools out of focus"],
+    "props_forbidden": ["readable scales and numbers", "packaging", "price tags", "paper documents"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "careful preparation before ordering the right cylinder",
+    "story_en": "a wooden door edge measured carefully on a clean workbench",
+    "focus_point_en": "the steel rule across the door edge",
+    "pruefen_de": "Eine Tür und ein Stahlmaßstab, Maßstab zum Betrachter abgewandt, keine Zahlen, keine Schrift, keine Menschen, obere Bildhälfte ruhig für Text."
+  }
+}

@@ -50,6 +50,7 @@ FAKTEN = [("Name", "name"), ("Laden", "laden"), ("Öffnungszeiten Laden", "oeffn
           ("Festpreis (nur Türöffnung, Autoöffnung, Tresoröffnung, Zylindertausch, Sicherheitstechnik, Einbruchschutz)", "festpreis"),
           ("Mehraufwand", "mehraufwand"), ("Nummer speichern", "nummer_speichern"), ("Nachweis Autoschlüssel und Profile", "berechtigung"),
           ("Nachweis Türöffnung", "berechtigung_tuer"), ("Nachweis Autoöffnung", "berechtigung_auto"),
+          ("Nachweis Öffnung allgemein (Tresor und andere Öffnungen)", "berechtigung_oeffnung"),
           ("Nachweis Schlüssel anfertigen", "berechtigung_schluessel"), ("KI-Hinweis", "ki_hinweis")]
 
 

@@ -1,0 +1,51 @@
+{
+  "id": "SW-270213-3",
+  "headline": "Der Schlüsselkanal im Zylinder",
+  "unterzeile": "Die Öffnung im Zylinder, in die der Schlüssel gehört",
+  "slides": [],
+  "caption_instagram": "Im Zylinder gibt es eine Öffnung, in die der Schlüssel gehört: der Schlüsselkanal. Dort entscheidet sich, ob ein Schlüssel passt.\n\nDas Schlüsselprofil muss zum Schlüsselkanal passen. Ein Halbzylinder hat nur einen Schlüsselkanal und wird nur von einer Seite bedient. Ein Doppelzylinder hat auf beiden Seiten einen Schlüsselkanal.\n\nEine Zylinderabdeckung deckt die Stirnseite bis auf den Schlüsselkanal ab. Dann lässt sich der Kern von außen kaum greifen.\n\nBei uns in Wetzlar gibt es Werkstatt, fachliche Beratung und eigene Fertigung. Wenn Sie wissen möchten, welcher Zylinder zu Ihrer Tür passt, beraten wir Sie gern im Laden in der Langgasse.",
+  "caption_facebook": "Der Schlüsselkanal ist die Öffnung im Zylinder, in die der Schlüssel gesteckt wird. Das Schlüsselprofil muss zum Schlüsselkanal passen.\n\nEin Halbzylinder hat nur einen Schlüsselkanal und wird nur von einer Seite bedient. Ein Doppelzylinder hat auf beiden Seiten einen Schlüsselkanal.\n\nBei uns in Wetzlar gibt es Werkstatt, fachliche Beratung und eigene Fertigung. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Der Schlüsselkanal ist ein Grundbegriff der Schließtechnik. Wer ihn kennt, versteht Zylinder und Schlüssel besser.\n\nDer Schlüsselkanal ist die Öffnung im Zylinder, in die der Schlüssel gesteckt wird. Das Schlüsselprofil muss zum Schlüsselkanal passen. Ein Halbzylinder hat nur einen Schlüsselkanal und wird nur von einer Seite bedient. Ein Doppelzylinder hat auf beiden Seiten einen Schlüsselkanal.\n\nEine Zylinderabdeckung deckt die Stirnseite bis auf den Schlüsselkanal ab. Dann lässt sich der Kern von außen kaum greifen. Solche Details zählen, wenn Zylinder für Hausverwaltungen oder Betriebe ausgewählt werden.\n\nBei uns in Wetzlar gibt es Werkstatt, fachliche Beratung und eigene Fertigung. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Der Schlüsselkanal ist die Öffnung im Zylinder, in die der Schlüssel gesteckt wird. Das Schlüsselprofil muss zum Schlüsselkanal passen. Bei uns in Wetzlar gibt es Werkstatt, fachliche Beratung und eigene Fertigung. Wir beraten Sie im Laden in der Langgasse.",
+  "story_text": "Der Schlüsselkanal: die Öffnung im Zylinder",
+  "hashtags_thema": ["Schlüsselkanal", "Zylinder", "Werkstatt"],
+  "alt_text": "KI-generierte Illustration: Ein Halbzylinder aus Stahl ist in einem kleinen Schraubstock auf einer Holzwerkbank befestigt, der schmale Schlüsselkanal zeigt zur Kamera, daneben liegen feine Metallspäne.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Schlüsselkanal als Öffnung im Zylinder", "zitat": "Der Schlüsselkanal ist die Öffnung im Zylinder, in die der Schlüssel gesteckt wird."},
+    {"aussage": "Schlüsselprofil passt zum Kanal", "zitat": "Das Schlüsselprofil muss zum Schlüsselkanal passen."},
+    {"aussage": "Halbzylinder mit einer Seite", "zitat": "Ein Halbzylinder hat nur einen Schlüsselkanal und wird nur von einer Seite bedient."},
+    {"aussage": "Doppelzylinder mit zwei Seiten", "zitat": "Ein Doppelzylinder hat auf beiden Seiten einen Schlüsselkanal."},
+    {"aussage": "Zylinderabdeckung", "zitat": "Eine Zylinderabdeckung deckt die Stirnseite bis auf den Schlüsselkanal ab."},
+    {"aussage": "Werkstatt und eigene Fertigung", "zitat": "mit Werkstatt, fachlicher Beratung und eigener Fertigung."}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "werkzeug"],
+    "kamera": "nah",
+    "camera_angle": "close eye level view from the front, the keyway fills the centre of the frame, the vise and bench fill the upper part",
+    "subject_main": "a brushed steel half cylinder clamped in a small steel vise on a wooden workbench, with the single keyway opening facing the camera",
+    "subject_details": [
+      "The cylinder is a plain brushed steel half cylinder with a round front side",
+      "The keyway is a narrow slot in the middle of the front side, with clean edges and fine machining lines",
+      "The vise has soft brass jaws that hold the cylinder body firmly",
+      "Fine metal filings lie on the wooden bench beside the vise, out of focus",
+      "The front side shows no engraving and no marking",
+      "A small steel file lies on the bench next to the vise, out of focus"
+    ],
+    "counts": ["exactly one half cylinder", "exactly one vise"],
+    "scene_location": "a small wooden workbench in a tidy workshop in winter, with pale plaster walls and a window out of focus",
+    "scene_details": [
+      "A shelf with small boxes stands at the back wall, far out of focus",
+      "The bench surface shows faint grooves and years of use",
+      "Cold daylight falls across the bench from the left side"
+    ],
+    "props_allowed": ["a small steel file out of focus", "fine metal filings"],
+    "props_forbidden": ["papers", "price tags", "packaging", "measuring tools with scales", "keys with markings"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a craftsman's quiet attention to a small precise part",
+    "story_en": "a half cylinder clamped in a small vise on a tidy wooden workbench",
+    "focus_point_en": "the narrow keyway in the front side of the cylinder",
+    "pruefen_de": "Genau ein Halbzylinder, genau ein Schraubstock, keine Schrift oder Prägung, keine Papiere, keine Marken, obere Bildhälfte mit dem Zylinder, untere Bildhälfte ruhig für die Textzone."
+  }
+}

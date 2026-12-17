@@ -1,0 +1,56 @@
+{
+  "id": "SW-270215-1",
+  "headline": "Einbruchschutz: wo anfangen?",
+  "unterzeile": "Zuerst Türen und Fenster, die man ohne Hilfsmittel erreicht",
+  "slides": [
+    {"titel": "Von außen anfangen", "text": "Prüfen Sie, welche Türen und Fenster man ohne Hilfsmittel erreicht. Genau dort beginnt sinnvoller Schutz, nicht bei der Kamera."},
+    {"titel": "Mechanik zuerst", "text": "Mechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist."},
+    {"titel": "Dann Meldetechnik und Kamera", "text": "Alarm- und Meldetechnik erkennt einen Einbruch und gibt Bescheid. Sie ersetzt keine Mechanik, sondern ergänzt sie. Kameras erfassen nur Ihren eigenen Bereich."},
+    {"titel": "Unser Tipp zum Start", "text": "Fangen Sie bei Türen und Fenstern an, die man ohne Hilfsmittel erreicht. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+  ],
+  "caption_instagram": "Einbruchschutz beginnt nicht bei der Kamera. Genau dort beginnt sinnvoller Schutz: an Türen und Fenstern, die man ohne Hilfsmittel erreicht.\n\nPrüfen Sie zuerst, welche Türen und Fenster das sind. Dort hilft zuerst gute Mechanik. Mechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist. Sie brauchen dafür keinen Strom.\n\nMeldetechnik und Kamera ergänzen die Mechanik später. Alarm- und Meldetechnik erkennt einen Einbruch und gibt Bescheid. Sie ersetzt keine Mechanik, sondern ergänzt sie. Kameras helfen bei der Aufklärung. Achten Sie darauf, dass Sie nur Ihren eigenen Bereich erfassen, denn öffentliche Flächen und Nachbargrundstücke dürfen nicht gefilmt werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, bei welcher Tür Sie anfangen sollten.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Einbruchschutz beginnt bei Türen und Fenstern, die man ohne Hilfsmittel erreicht. Dort hilft zuerst gute Mechanik.\n\nMechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist. Sie brauchen dafür keinen Strom.\n\nMeldetechnik und Kamera ergänzen die Mechanik später. Kameras erfassen nur Ihren eigenen Bereich. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Eigentümer, Hausverwaltungen und Betriebe beginnt Einbruchschutz bei der Mechanik, nicht bei der Technik.\n\nPrüfen Sie zuerst, welche Türen und Fenster man von außen ohne Hilfsmittel erreicht. Genau dort beginnt sinnvoller Schutz. Mechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist, und sie brauchen keinen Strom.\n\nAlarm- und Meldetechnik erkennt einen Einbruch und gibt Bescheid. Sie ersetzt keine Mechanik, sondern ergänzt sie. Kameras helfen bei der Aufklärung, erfassen aber nur den eigenen Bereich. Öffentliche Flächen und Nachbargrundstücke dürfen nicht gefilmt werden.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Einbruchschutz beginnt bei Türen und Fenstern, die man ohne Hilfsmittel erreicht. Mechanik hält auf und kostet Zeit. Meldetechnik ergänzt die Mechanik. Kameras erfassen nur Ihren eigenen Bereich. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Einbruchschutz: erst Mechanik, dann Meldetechnik",
+  "hashtags_thema": ["Einbruchschutz", "Mechanik", "Türsicherheit"],
+  "alt_text": "KI-generierte Illustration: Makroaufnahme eines Bolzens aus gebürstetem Stahl mit zwei Schraubenköpfen in einer grauen Stahlplatte, im Winterlicht, die Ränder sind leicht unscharf.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Anfang bei Türen und Fenstern ohne Hilfsmittel", "zitat": "Fangen Sie bei Türen und Fenstern an, die man ohne Hilfsmittel erreicht."},
+    {"aussage": "Schutz beginnt nicht bei der Kamera", "zitat": "Genau dort beginnt sinnvoller Schutz, nicht bei der Kamera."},
+    {"aussage": "Mechanik kostet Zeit", "zitat": "Mechanik hält Einbrecher auf und kostet sie Zeit."},
+    {"aussage": "Zusatzschlösser und Zylinder ohne Strom", "zitat": "Zusatzschlösser, Schutzbeschläge und geeignete Zylinder wirken auch, wenn niemand zu Hause ist."},
+    {"aussage": "Meldetechnik ergänzt Mechanik", "zitat": "Sie ersetzt keine Mechanik, sondern ergänzt sie."},
+    {"aussage": "Kamera nur eigener Bereich", "zitat": "Öffentliche Flächen und Nachbargrundstücke dürfen nicht gefilmt werden."}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "tuer"],
+    "kamera": "makro",
+    "camera_angle": "extreme close-up from slightly above, the bolt and the screw heads fill the right two thirds of the frame",
+    "subject_main": "a brushed steel security bolt set into a grey steel plate, with two round screw heads beside it, shot in extreme close-up",
+    "subject_details": [
+      "The bolt is a solid round steel pin with a rounded tip and a smooth, slightly worn shaft",
+      "The steel plate around the bolt has a fine matt sheen with small machining lines",
+      "The two screw heads are flat and round with a plain cross slot",
+      "A thin dark gap runs along the edge of the bolt where it sits in the plate",
+      "A few tiny drops of moisture sit on the steel near the screw heads",
+      "The edges of the plate are clean and slightly rounded"
+    ],
+    "counts": ["exactly one bolt", "exactly two screw heads"],
+    "scene_location": "a cold steel-plate workshop bench in winter daylight, with a plain grey background out of focus",
+    "scene_details": [
+      "The background is a blurred grey wall with soft light",
+      "A few dry metal filings lie far out of focus at the lower right",
+      "The steel plate continues beyond the frame at the left, out of focus"
+    ],
+    "props_allowed": ["a few dry metal filings out of focus"],
+    "props_forbidden": ["papers", "price tags", "packaging", "measuring tools with scales", "name plates"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "solid mechanical protection, calm and precise",
+    "story_en": "a steel security bolt and two screw heads in a grey steel plate",
+    "focus_point_en": "the rounded tip of the steel bolt",
+    "pruefen_de": "Genau ein Bolzen, genau zwei Schraubenköpfe, keine Schrift oder Prägung, keine Papiere, keine Marken, linke Bildhälfte ruhig für die Textzone."
+  }
+}

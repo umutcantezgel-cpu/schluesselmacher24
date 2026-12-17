@@ -1,0 +1,53 @@
+{
+  "id": "SW-270205-1",
+  "headline": "Der Zylinder sollte bündig abschließen",
+  "unterzeile": "Außen höchstens 3 Millimeter über den Beschlag hinaus",
+  "slides": [],
+  "caption_instagram": "Ein Tipp für Haus und Wohnung, bevor Sie eine Tür mit einem Schutzbeschlag ausrüsten: Der Zylinder sollte außen möglichst bündig mit dem Schutzbeschlag abschließen.\n\nAußen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche.\n\nMessen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Messen Sie Maß A und Maß B vor der Bestellung. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.\n\nEin Schutzbeschlag schützt Zylinder und Schloss vor Angriffen von außen. Wir wählen den passenden Beschlag aus und montieren ihn bei Ihnen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Tipp vor dem Schutzbeschlag: Der Zylinder sollte außen möglichst bündig mit dem Schutzbeschlag abschließen.\n\nAußen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.\n\nWir wählen den passenden Beschlag aus und montieren ihn bei Ihnen. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Türen ausrüsten: Der Zylinderüberstand entscheidet mit darüber, wie gut ein Schutzbeschlag wirkt.\n\nAußen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche. Der Zylinder sollte außen möglichst bündig mit dem Schutzbeschlag abschließen.\n\nMessen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Messen Sie Maß A und Maß B vor der Bestellung. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Profilzylinder sind nach DIN 18252 in ihren Maßen genormt.\n\nEin Schutzbeschlag schützt Zylinder und Schloss vor Angriffen von außen. Wir wählen den passenden Beschlag aus und montieren ihn bei Ihnen. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Schutzbeschlag: Der Zylinder sollte außen möglichst bündig mit dem Schutzbeschlag abschließen. Höchstens 3 Millimeter dürfen außen über den Beschlag hinausstehen. Messen Sie jede Tür einzeln. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zylinder bündig mit dem Schutzbeschlag",
+  "hashtags_thema": ["Schutzbeschlag", "Zylinderschutz", "Haustür"],
+  "alt_text": "KI-generierte Illustration: ein runder Zylinder schließt fast bündig mit einer breiten Schutzplatte aus gebürstetem Stahl an einer dunkel lackierten Haustür ab.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Außen höchstens 3 Millimeter Überstand", "zitat": "Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen."},
+    {"aussage": "Bündig mit dem Schutzbeschlag", "zitat": "Der Zylinder sollte außen möglichst bündig mit dem Schutzbeschlag abschließen."},
+    {"aussage": "Jede Tür einzeln messen", "zitat": "Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden."},
+    {"aussage": "Maß A und Maß B vor der Bestellung", "zitat": "messen Sie Maß A und Maß B vor der Bestellung"},
+    {"aussage": "Nächste längere Länge wählen", "zitat": "Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere."},
+    {"aussage": "Schutz vor Angriffen von außen", "zitat": "schützt Zylinder und Schloss vor Angriffen von außen"},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "zylinder"],
+    "kamera": "nah",
+    "camera_angle": "close view at eye level from the side, the cylinder sits flush in the steel plate in the upper part of the frame, the lower third stays calm",
+    "subject_main": "the round front of a cylinder sitting almost flush inside a broad brushed steel protective plate on a dark painted entrance door",
+    "subject_details": [
+      "The cylinder front is round and sits only very slightly below the surface of the steel plate",
+      "The plate is a broad flat steel plate with rounded corners and a brushed finish",
+      "The keyway in the cylinder front is empty and clean",
+      "The dark paint of the door shows a fine matt texture and a few small marks",
+      "A thin shadow line marks the edge where the cylinder meets the plate",
+      "No screw heads are visible, so the surface of the plate is smooth"
+    ],
+    "counts": ["exactly one cylinder", "exactly one protective plate"],
+    "scene_location": "the outer side of a dark painted entrance door in a quiet street in winter, with a pale stone wall beside the door",
+    "scene_details": [
+      "Cold soft daylight falls from the upper right across the door",
+      "The door frame is plain grey stone",
+      "The street behind the door is empty and out of focus",
+      "A small plant pot stands far out of focus at the edge of the frame"
+    ],
+    "props_allowed": ["a small plant pot out of focus"],
+    "props_forbidden": ["house numbers", "doorbells", "mailboxes", "signs", "name plates", "keys", "paper documents"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "a calm, careful detail of a secured entrance; a cylinder flush with a steel protective plate",
+    "story_en": "a cylinder flush inside a steel protective plate on a dark painted entrance door",
+    "focus_point_en": "the cylinder front inside the steel protective plate",
+    "pruefen_de": "Genau ein Zylinder bündig in einer Schutzplatte, genau eine Tür, keine Hausnummer, keine Schrift oder Prägung, untere Bildhälfte ruhig für Text."
+  }
+}

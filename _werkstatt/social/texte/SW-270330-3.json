@@ -1,0 +1,54 @@
+{
+  "id": "SW-270330-3",
+  "headline": "Linden im Landkreis Gießen",
+  "unterzeile": "Zwei Stadtteile, eine Postleitzahl 35440 und zwei Namensvettern in Gießen",
+  "slides": [],
+  "caption_instagram": "Linden ist eine Kleinstadt im Landkreis Gießen. Wer dort eine Adresse nennt, sollte den Stadtteil dazusagen.\n\nLinden hat genau zwei Stadtteile, und einer davon ist Großen-Linden. Die Stadt entstand am 1. Januar 1977 aus dem Zusammenschluss zweier Orte.\n\nFür das ganze Stadtgebiet gilt die Postleitzahl 35440. Der Name klingt ähnlich wie Kleinlinden und Lützellinden. Diese beiden Stadtteile von Gießen haben die Postleitzahl 35398.\n\nDer alte Kern von Großen-Linden ist als Gesamtanlage denkmalgeschützt. Soll dort eine alte Haustür einen anderen Beschlag oder ein neues Schloss bekommen, fragen Sie vorher bei der Denkmalschutzbehörde nach, ob das genehmigt werden muss.\n\nNennen Sie am Telefon deshalb den Stadtteil samt Straße. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Linden hat genau zwei Stadtteile, und einer davon ist Großen-Linden. Für das ganze Stadtgebiet gilt die Postleitzahl 35440.\n\nKleinlinden und Lützellinden sind Stadtteile der Stadt Gießen mit der Postleitzahl 35398. Nennen Sie am Telefon deshalb den Stadtteil samt Straße.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk. Heute: Linden im Landkreis Gießen.\n\nLinden ist eine Kleinstadt im Landkreis Gießen (Mittelhessen) und hat genau zwei Stadtteile, darunter Großen-Linden. Die Stadt entstand am 1. Januar 1977 aus dem Zusammenschluss zweier Orte.\n\nFür das ganze Stadtgebiet gilt die Postleitzahl 35440. Eine Verwechslung liegt nahe: Kleinlinden und Lützellinden sind Stadtteile der Stadt Gießen mit der Postleitzahl 35398.\n\nFür alle, die Arbeiten vor Ort planen, ist der Ortsteil wichtig. Nennen Sie am Telefon deshalb den Stadtteil samt Straße.\n\nDer alte Kern von Großen-Linden ist als Gesamtanlage denkmalgeschützt. Soll dort eine alte Haustür einen anderen Beschlag oder ein neues Schloss bekommen, fragen Sie vorher bei der Denkmalschutzbehörde nach, ob das genehmigt werden muss.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Linden ist eine Kleinstadt im Landkreis Gießen mit genau zwei Stadtteilen, darunter Großen-Linden. Für das ganze Stadtgebiet gilt die Postleitzahl 35440. Nennen Sie uns am Telefon bitte den Stadtteil samt Straße. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Linden: zwei Stadtteile, eine Postleitzahl 35440",
+  "hashtags_thema": ["Linden", "Ortskunde", "Mittelhessen"],
+  "alt_text": "KI-generierte Illustration: ein grauer Holzzaun mit einem Tor an einem Feldweg am nebligen Morgen, darüber ein Tal in Mittelhessen mit Wiesen und Bäumen.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Kleinstadt mit zwei Stadtteilen", "zitat": "Linden ist eine Kleinstadt im Landkreis Gießen (Mittelhessen) und hat genau zwei Stadtteile: Großen-Linden und Leihgestern."},
+    {"aussage": "Entstehung 1977", "zitat": "Die Stadt Linden entstand am 1. Januar 1977 aus dem Zusammenschluss der Stadt Großen-Linden mit der Gemeinde Leihgestern."},
+    {"aussage": "Postleitzahl für das Stadtgebiet", "zitat": "Für das ganze Stadtgebiet gilt die Postleitzahl 35440"},
+    {"aussage": "Verwechslung mit Gießener Stadtteilen", "zitat": "Kleinlinden und Lützellinden sind Stadtteile der Stadt Gießen mit der Postleitzahl 35398"},
+    {"aussage": "Ortsteil beim Anruf nennen", "zitat": "Nennen Sie am Telefon deshalb Großen-Linden oder Leihgestern samt Straße."},
+    {"aussage": "Denkmalschutz im alten Kern", "zitat": "Der alte Kern von Großen-Linden ist als Gesamtanlage denkmalgeschützt"},
+    {"aussage": "Denkmalbehörde vorher fragen", "zitat": "Soll dort eine alte Haustür einen anderen Beschlag oder ein neues Schloss bekommen, fragen Sie vorher bei der Denkmalschutzbehörde nach, ob das genehmigt werden muss."}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer"],
+    "kamera": "halbnah",
+    "camera_angle": "half close eye level view along a misty meadow path, the weathered wooden gate fills about half the frame height in the right third and the left side stays calm and empty",
+    "subject_main": "a weathered grey wooden gate in a low fence at the edge of a damp meadow, a narrow gravel path leading away into a misty valley in early spring",
+    "subject_details": [
+      "The gate has two upright posts and a few horizontal planks",
+      "The wood is grey and cracked, with fine silver grain",
+      "A plain iron latch sits at a natural height on the gate",
+      "The low fence runs to both sides in a line of old posts",
+      "The wet gravel path curves gently into the distance",
+      "Bare hedge branches frame the upper edge of the frame",
+      "A thin mist hangs above the valley floor"
+    ],
+    "counts": ["exactly one wooden gate", "exactly one gravel path"],
+    "scene_location": "a damp meadow edge above a river valley in central Hesse on an early spring morning, low mist",
+    "scene_details": [
+      "Pale early spring grass covers the meadow",
+      "Soft grey light comes from above",
+      "In the far distance the outline of wooded hills fades into the mist",
+      "No houses and no vehicles are visible"
+    ],
+    "props_allowed": ["bare hedge branches", "a low fence of old posts"],
+    "props_forbidden": ["house numbers", "mailboxes", "street furniture", "parked cars"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "quiet local feeling; a familiar lane and meadow of the region",
+    "story_en": "a weathered wooden gate at the edge of a misty meadow above a valley in central Hesse",
+    "focus_point_en": "the iron latch on the wooden gate",
+    "pruefen_de": "Genau ein Holztor, genau ein Kiesweg, keine Häuser, keine Schilder, keine Autos, linke Bildhälfte ruhig und frei für Text."
+  }
+}

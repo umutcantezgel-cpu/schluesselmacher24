@@ -1,0 +1,58 @@
+{
+  "id": "SW-270218-1",
+  "headline": "Auto zu, Schlüssel drin: Ihre Unterlagen",
+  "unterzeile": "Ist der Schlüssel im Auto, prüfen wir vor der Öffnung Ihren Nachweis",
+  "slides": [
+    {"titel": "Zuerst prüfen Sie den Schlüssel", "text": "Liegt der Schlüssel im Fahrzeug, prüfen Sie zuerst, ob noch ein weiterer da ist. Ohne Schlüssel wird der Aufwand deutlich höher."},
+    {"titel": "Der Notschlüssel öffnet die Tür", "text": "Bei vielen Smart Keys steckt ein Notschlüssel im Gehäuse. Er öffnet die Tür, wenn die Batterie leer ist. Zum Starten reicht er in der Regel nicht."},
+    {"titel": "Die Öffnung ersetzt keinen Schlüssel", "text": "Die Öffnung bringt Sie ins Fahrzeug. Ist der Schlüssel verloren, brauchen Sie einen Ersatzschlüssel, den wir in einem zweiten Schritt fertigen."},
+    {"titel": "Ausweis und Fahrzeugschein", "text": "Wir öffnen ein Fahrzeug nur, wenn Sie nachweisen, dass Sie darüber verfügen dürfen. Dafür zeigen Sie uns einen gültigen amtlichen Ausweis und den Fahrzeugschein."},
+    {"titel": "Unser Tipp: Angaben vorab", "text": "Halten Sie Marke, Modell und Baujahr bereit. Sagen Sie uns, wo das Fahrzeug steht und ob der Schlüssel im Fahrzeug liegt."}
+  ],
+  "caption_instagram": "Auto zu, Schlüssel drin: Was passiert jetzt? Hier steht die Reihenfolge und die Unterlagen.\n\nZuerst prüfen Sie, ob noch ein weiterer Schlüssel da ist. Ein Zweitschlüssel ist ein weiterer Schlüssel, solange noch mindestens einer funktioniert. Ist kein Schlüssel mehr da, wird der Aufwand deutlich höher.\n\nBei vielen Smart Keys steckt ein Notschlüssel im Gehäuse. Er öffnet die Tür, wenn die Batterie leer ist. Zum Starten reicht er in der Regel nicht. Die Öffnung bringt Sie ins Fahrzeug, ersetzt aber keinen Ersatzschlüssel.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf. Die Zulassungsbescheinigung Teil I, im Alltag der Fahrzeugschein, gehört ebenfalls dazu.\n\nWenn das Fahrzeug nicht auf Ihren Namen steht, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nDie Folien zeigen die Reihenfolge.",
+  "caption_facebook": "Auto zu, Schlüssel drin: Die Reihenfolge entscheidet. Zuerst prüfen Sie, ob noch ein weiterer Schlüssel da ist.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nDie Öffnung bringt Sie ins Fahrzeug, ersetzt aber keinen Ersatzschlüssel. Wenn das Fahrzeug nicht auf Ihren Namen steht, brauchen wir zusätzlich eine Vollmacht des Halters.",
+  "caption_linkedin": "Schlüssel im Fahrzeug, Auto verschlossen: Für Betriebe und Fuhrparks lohnt ein Blick auf die Reihenfolge, bevor der Auftrag startet.\n\nZuerst wird geprüft, ob noch ein weiterer Schlüssel vorhanden ist. Ein Zweitschlüssel ist ein weiterer Schlüssel, solange noch mindestens einer funktioniert. Ohne Schlüssel wird der Aufwand deutlich höher, deshalb prüfen wir den Fall vorab einzeln.\n\nDie Öffnung ist eine eigene Leistung und ersetzt keinen Ersatzschlüssel. Ein Notschlüssel öffnet bei vielen Smart Keys die Tür, zum Starten reicht er in der Regel nicht. Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt.\n\nDer Nachweis kommt vor der Öffnung. Wir öffnen ein Fahrzeug nur, wenn die auftraggebende Person nachweisen kann, dass sie darüber verfügen darf. Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Steht das Fahrzeug nicht auf Ihren Namen, ist zusätzlich eine Vollmacht des Halters nötig.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Auto verschlossen, Schlüssel darin? Wir prüfen zuerst, ob noch ein weiterer Schlüssel vorhanden ist. Die Öffnung bringt Sie ins Fahrzeug, ersetzt aber keinen Ersatzschlüssel. Für die Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Auto zu, Schlüssel drin: Reihenfolge und Unterlagen",
+  "hashtags_thema": ["Autoschlüssel", "Fahrzeugöffnung", "Notschlüssel"],
+  "alt_text": "KI-generierte Illustration: zwei Hände in dunkelgrauen Handschuhen halten einen schwarzen Autoschlüssel, im Hintergrund eine kalte graue Straße im Winter.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Zuerst prüfen, ob ein weiterer Schlüssel da ist", "zitat": "Liegt der Schlüssel im Fahrzeug, prüfen Sie zuerst, ob noch ein weiterer Schlüssel vorhanden ist."},
+    {"aussage": "Notschlüssel öffnet die Tür bei leerer Batterie", "zitat": "Mit ihm öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist."},
+    {"aussage": "Öffnung ersetzt keinen Ersatzschlüssel", "zitat": "Sie ist eine eigene Leistung und ersetzt keinen Ersatzschlüssel."},
+    {"aussage": "Nachweis Autoöffnung", "zitat": "Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus."},
+    {"aussage": "Vollmacht bei fremdem Halter", "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters."},
+    {"aussage": "Zulassungsbescheinigung Teil I gehört dazu", "zitat": "Die Zulassungsbescheinigung Teil I, im Alltag der Fahrzeugschein, gehört ebenfalls dazu."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["haende", "autoschluessel"],
+    "kamera": "haende",
+    "camera_angle": "close view at hand height from slightly below, the subject placed in the left half of the frame",
+    "subject_main": "two hands in dark grey knitted gloves holding a black car key fob with a short metal key blade folded out, in cold winter light",
+    "subject_details": [
+      "The key fob is a black plastic housing with a rounded shape and a few plain buttons",
+      "The metal key blade is folded out of the housing and shows a plain bit with a simple cut profile",
+      "The gloves fit closely at the fingers and the thumb rests on the buttons",
+      "The fob has a smooth, plain surface without any engraving",
+      "The background is a blurred grey street with a few dry leaves on the ground",
+      "The gloves are slightly worn at the fingertips"
+    ],
+    "counts": ["exactly two hands", "exactly one key fob"],
+    "scene_location": "a cold grey street in winter, the ground covered with a little frost",
+    "scene_details": [
+      "A dry hedge stands out of focus in the background",
+      "A few dry leaves lie on the frosted ground",
+      "The sky is pale grey and overcast"
+    ],
+    "props_allowed": ["dry leaves", "frost"],
+    "props_forbidden": ["packaging", "price tags", "paper", "registration plates", "other cars"],
+    "haende": true,
+    "aussen": true,
+    "intent_en": "helpful calm guidance in a difficult moment; the key held carefully",
+    "story_en": "a car key held carefully in gloved hands on a cold street",
+    "focus_point_en": "the key fob in the gloved hands",
+    "pruefen_de": "Genau zwei Hände und ein Schlüsselgehäuse, nur Hände ohne Gesicht, keine Marke, keine Schrift, Textzone rechts, rechte Bildhälfte ruhig für Text."
+  }
+}

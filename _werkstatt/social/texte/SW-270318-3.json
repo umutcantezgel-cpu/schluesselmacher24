@@ -1,0 +1,52 @@
+{
+  "id": "SW-270318-3",
+  "headline": "Was ist ein Ersatzschlüssel?",
+  "unterzeile": "Er ersetzt einen verlorenen Schlüssel. Vorher lohnt sich ein Blick auf die Reihenfolge.",
+  "slides": [],
+  "caption_instagram": "Was ist ein Ersatzschlüssel? Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Hier in einfachen Worten, was das im Alltag heißt.\n\nFür Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an. Bei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein.\n\nEmpfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Was ist ein Ersatzschlüssel? Er ersetzt einen verlorenen Schlüssel. Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an.\n\nEmpfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Ein Ersatzschlüssel ist ein Thema für Hausverwaltungen und Betriebe, wenn ein Schlüssel verloren geht. Hier die Begriffsklärung und die empfohlene Reihenfolge.\n\nEin Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an.\n\nEmpfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nBei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein. Das gehört in die Planung einer Anlage, nicht erst in den Notfall.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Was ist ein Ersatzschlüssel? Er ersetzt einen verlorenen Schlüssel. Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "story_text": "Lexikon: Was ist ein Ersatzschlüssel?",
+  "hashtags_thema": ["Ersatzschlüssel", "Zweitschlüssel", "Schließanlage"],
+  "alt_text": "KI-generierte Illustration: zwei gleiche Messingschlüssel hängen nebeneinander an einem hellen Holzbrett mit schlichten Stahlhaken in einer Werkstatt im Winterlicht.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Begriff Ersatzschlüssel", "zitat": "Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel."},
+    {"aussage": "Zweitschlüssel und Ersatzschlüssel für Fahrzeuge", "zitat": "Für Fahrzeuge fertigen wir Zweitschlüssel und Ersatzschlüssel an."},
+    {"aussage": "Empfohlene Reihenfolge", "zitat": "Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen."},
+    {"aussage": "Schließanlagen", "zitat": "Bei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein."},
+    {"aussage": "Nachweis Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
+    {"aussage": "Einzugsgebiet", "zitat": "Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "werkzeug"],
+    "kamera": "weit",
+    "camera_angle": "wide eye level view across the workshop from the left, the wooden board fills the centre of the frame, the upper part of the frame stays calm and empty",
+    "subject_main": "a light wooden board on a pale plaster wall holding four plain steel hooks, two identical brass keys hanging side by side from two of the hooks",
+    "subject_details": [
+      "The board is made of light oak with a simple rectangular shape and a thin darker edge",
+      "The four hooks are plain round steel with no engravings",
+      "Each brass key has a simple flat bow and a basic cut pattern, identical for both",
+      "The keys hang straight down from their hooks, their blades slightly turned towards the camera",
+      "The two empty hooks stay bare on the left and right of the board",
+      "Light from a window on the left falls across the board and the wall"
+    ],
+    "counts": ["exactly two identical keys", "exactly four hooks"],
+    "scene_location": "the back wall of a small workshop with pale plaster walls and a wooden workbench edge in the lower foreground, late winter",
+    "scene_details": [
+      "A wooden workbench edge is visible at the bottom of the frame, out of focus",
+      "A coil of thin wire lies far out of focus at the right edge",
+      "Cold daylight falls from a window on the left",
+      "The upper third of the wall stays plain and empty"
+    ],
+    "props_allowed": ["coil of thin wire out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "key blanks in packets", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "familiar, calm reassurance; spare keys kept ready in a workshop",
+    "story_en": "two identical spare keys hanging on a wooden board in a workshop",
+    "focus_point_en": "the two identical keys on the hooks",
+    "pruefen_de": "Genau zwei gleiche Schlüssel und vier Haken, keine Marken, keine Schrift oder Symbole, keine Ziffern, keine Personen; die obere Bildhälfte bleibt ruhig und leer für Text."
+  }
+}

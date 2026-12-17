@@ -1,0 +1,52 @@
+{
+  "id": "SW-270128-2",
+  "headline": "Schlüsselbart nach Vorlage fräsen",
+  "unterzeile": "Nach Vorlage oder geeigneten Fahrzeugdaten, mit Ihrem Nachweis",
+  "slides": [],
+  "caption_instagram": "Ein Schlüsselbart wird bei uns nach Vorlage oder nach geeigneten Fahrzeugdaten gefräst. So läuft das ab.\n\nWir fräsen den Bart nach Vorlage oder nach geeigneten Fahrzeugdaten. Der Bart muss passen oder neu gefräst werden können. Ob das geht, prüfen wir vorab.\n\nIst der Bart verbogen oder stark abgenutzt, sagen wir es Ihnen vorher. Welches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Für Fragen zu Ihrem Schlüssel sind wir im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_facebook": "Wir fräsen den Schlüsselbart nach Vorlage oder nach geeigneten Fahrzeugdaten. Ist der Bart verbogen oder stark abgenutzt, sagen wir es Ihnen vorher.\n\nWelches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Schlüsselbart fräsen nach Vorlage oder nach geeigneten Fahrzeugdaten: ein Einblick in unsere Arbeit bei Autoschlüsseln.\n\nWir fräsen den Bart nach Vorlage oder nach geeigneten Fahrzeugdaten. Der Bart muss passen oder neu gefräst werden können. Diese Frage klären wir vorab.\n\nIst der Bart verbogen oder stark abgenutzt, sagen wir es Ihnen vorher.\n\nWelches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Beratung gibt es im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Wir fräsen den Schlüsselbart nach Vorlage oder nach geeigneten Fahrzeugdaten. Ist der Bart verbogen oder stark abgenutzt, sagen wir es Ihnen vorher. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Schlüsselbart nach Vorlage oder Fahrzeugdaten",
+  "hashtags_thema": ["Schlüsselbart", "Autoschlüssel", "Schlüsselfräsen"],
+  "alt_text": "KI-generierte Illustration: ein ungefräster Autoschlüsselrohling aus Stahl liegt scharf im Vordergrund auf einer dunklen Stahlplatte, daneben eine kleine Feile.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Bart nach Vorlage oder Fahrzeugdaten", "zitat": "Wir fräsen den Bart nach Vorlage oder nach geeigneten Fahrzeugdaten."},
+    {"aussage": "Verbogener oder abgenutzter Bart", "zitat": "Ist der Bart verbogen oder stark abgenutzt, übernimmt die Kopie den Fehler, deshalb sagen wir es vorher."},
+    {"aussage": "Abklärung des Systems", "zitat": "Welches System Ihr Fahrzeug hat, klären wir vorab anhand von Marke, Modell, Baujahr und Schlüsselfotos."},
+    {"aussage": "Bart muss passen oder fräsbar sein", "zitat": "Der Bart muss passen oder neu gefräst werden können."},
+    {"aussage": "Nachweis beim Termin", "zitat": "Beim Termin oder bei der Abholung zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
+    {"aussage": "Vollmacht bei fremdem Halter", "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters."},
+    {"aussage": "Nachweis für Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "werkzeug"],
+    "kamera": "nah",
+    "camera_angle": "close view from slightly above and to the side, the key blank fills the middle of the frame, the upper part of the frame stays calm",
+    "subject_main": "a plain uncut steel car key blank lying on a dark steel plate, its bit edge facing the camera in sharp focus",
+    "subject_details": [
+      "The blank has a flat steel bow with a simple oval shape and no engraving",
+      "The bit of the blank is still uncut, a straight flat edge without any cuts",
+      "A small flat file lies on the plate beside the blank, its teeth turned away from the key",
+      "The steel plate is matt dark grey with a few faint scratches",
+      "Fine light reflections run along the edge of the steel blank",
+      "The blank rests with its flat side on the plate and does not touch the file"
+    ],
+    "counts": ["exactly one key blank", "exactly one small file"],
+    "scene_location": "a dark steel workbench in a small workshop in winter, with soft daylight from the side",
+    "scene_details": [
+      "A folded grey cloth lies far out of focus at the back of the bench",
+      "The light is soft and even across the plate",
+      "A row of tools rests far in the background, out of focus"
+    ],
+    "props_allowed": ["small flat file", "folded grey cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "a finished key on a ring"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "precise and honest preparation of a car key before cutting",
+    "story_en": "an uncut key blank on a dark steel plate beside a small file",
+    "focus_point_en": "the flat bit edge of the blank in sharp focus",
+    "pruefen_de": "Ein ungefräster Schlüsselrohling aus Stahl, eine kleine Feile, keine Schrift, keine Prägung, keine Menschen, obere Bildhälfte ruhig für Text."
+  }
+}

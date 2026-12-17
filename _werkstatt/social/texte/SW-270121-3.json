@@ -1,0 +1,57 @@
+{
+  "id": "SW-270121-3",
+  "headline": "Verlorener Transponder: Medium sperren",
+  "unterzeile": "Die Zylinder bleiben, wie sie sind. Die Sperre läuft über die Verwaltung.",
+  "slides": [
+    {"titel": "Ein Medium verloren?", "text": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind."},
+    {"titel": "Die Sperre in der Verwaltung", "text": "Das Sperren erledigen Sie in der Verwaltung der Anlage. Bei einem Offlinesystem muss die Sperre mit einem Programmiergerät an jede betroffene Tür gebracht werden."},
+    {"titel": "Ein Ersatzmedium mit denselben Rechten", "text": "Das Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium. Die Rechte pflegen Sie für die Gruppe."},
+    {"titel": "Unser Tipp vorab", "text": "Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+  ],
+  "caption_instagram": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind.\n\nDas Sperren erledigen Sie in der Verwaltung der Anlage. Bei einem Onlinesystem wirkt die Sperre ohne Gang zur Tür. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss sie mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nEin Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium. Die Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nUnser Tipp: Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht. Wir brauchen sie bei der Einrichtung ohnehin. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind.\n\nDas Sperren erledigen Sie in der Verwaltung der Anlage. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss die Sperre mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nUnser Tipp: Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein verlorener Transponder ist kein Grund, gleich die Schließung zu tauschen. Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind.\n\nDas Sperren läuft über die Verwaltung der Anlage. Die Wirkung hängt von der Verwaltungsart ab. Bei einem Onlinesystem wirkt die Sperre ohne Gang zur Tür. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss sie mit einem Programmiergerät an jede betroffene Tür gebracht werden.\n\nEin Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium. Die Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nFür Hausverwaltungen und Betriebe heißt das: Legen Sie eine Liste der Nutzer und Berechtigungen an, bevor etwas verloren geht. Darin stehen Gruppe, Zeitraum und Zeitfenster der einzelnen Berechtigungen. Wir brauchen sie bei der Einrichtung ohnehin.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium in der Verwaltung der Anlage. Die Zylinder bleiben dabei, wie sie sind. Bei Offlinesystemen muss die Sperre mit einem Programmiergerät an die Türen gebracht werden. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Verlorener Transponder? Medium sperren statt Zylinder tauschen",
+  "hashtags_thema": ["Zutrittskontrolle", "Transponder", "Schließanlage"],
+  "alt_text": "KI-generierte Illustration: ein kleiner schwarzer Transponder liegt auf einem hellen Holztisch vor einer geschlossenen Stahltür, daneben ein elektronischer Leser an der Wand.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Medium sperren, Zylinder bleiben", "zitat": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind."},
+    {"aussage": "Sperre läuft über die Verwaltung", "zitat": "Das Sperren erledigen Sie in der Verwaltung der Anlage."},
+    {"aussage": "Offlinesystem: Programmiergerät an jede Tür", "zitat": "Bei einem Offlinesystem, auch lokal verwaltet genannt, muss sie mit einem Programmiergerät an jede betroffene Tür gebracht werden."},
+    {"aussage": "Ersatzmedium mit denselben Rechten", "zitat": "Das Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium."},
+    {"aussage": "Rechte pro Gruppe", "zitat": "Die Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person."},
+    {"aussage": "Liste der Nutzer vorbereiten", "zitat": "Legen Sie eine Liste der Nutzer und Berechtigungen an."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["elektronik", "tuer"],
+    "kamera": "weit",
+    "camera_angle": "wide view down a plain corridor, the steel door and the wall reader sit in the middle of the frame, the wooden table fills the lower foreground",
+    "subject_main": "a steel door in a plain corridor with a black electronic reader mounted on the wall beside it, and a small key fob lying on a wooden table in the foreground",
+    "subject_details": [
+      "The steel door is painted matte grey and its lever handle points towards the hinge side of the door",
+      "The black reader is a flat rectangular unit mounted at a natural height on the wall next to the door frame",
+      "A small black key fob with a thin plastic loop lies on the wooden table in the foreground",
+      "The fob has a smooth surface without any engraving or markings",
+      "The wooden table has a plain grain and a few small scratches and nothing else on it",
+      "The corridor floor is light grey linoleum with a soft reflection"
+    ],
+    "counts": ["exactly one steel door", "exactly one reader", "exactly one key fob"],
+    "scene_location": "a plain modern corridor in a small administration building in central Hesse, quiet and empty",
+    "scene_details": [
+      "A closed wooden cabinet stands far out of focus at the far end of the corridor",
+      "Soft daylight from a window at the end of the corridor falls across the floor",
+      "The walls are plain pale grey and undecorated"
+    ],
+    "props_allowed": ["a wooden table", "a plain potted plant out of focus"],
+    "props_forbidden": ["paper documents", "name plates", "keys hanging on hooks", "computers", "cables"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm reassurance, a lost fob is no reason to replace the whole lock system",
+    "story_en": "a quiet corridor with an electronic door system and a single key fob resting on a table",
+    "focus_point_en": "the black reader next to the steel door",
+    "pruefen_de": "Genau eine Stahltür, genau ein Leser, genau ein Schlüsselanhänger, kein Schild, keine Hausnummer, obere Bildhälfte ruhig für Text."
+  }
+}

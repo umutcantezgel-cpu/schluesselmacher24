@@ -1,0 +1,58 @@
+{
+  "id": "SW-270216-2",
+  "headline": "Schließtechnik für Läden",
+  "unterzeile": "Freie Fluchtwege und Notausgänge, die sich von innen öffnen lassen",
+  "slides": [
+    {"titel": "Schließtechnik im Laden", "text": "Im Laden wechseln Schichten, und Kunden brauchen freie Fluchtwege. Wir planen, wer welche Tür öffnet, und halten die Notausgänge nutzbar."},
+    {"titel": "Notausgänge von innen offen", "text": "Notausgänge lassen sich von innen ohne Schlüssel öffnen, solange Personal da ist. Ihre Türen lassen sich nach außen öffnen, auch wenn der Laden geschlossen ist."},
+    {"titel": "Fluchtwege frei halten", "text": "Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei, damit sie jederzeit benutzbar sind. Keine Ware und keine Paletten davor."},
+    {"titel": "Unser Tipp für den Laden", "text": "Lassen Sie sich den Schließplan zeigen. Im Schließplan sehen Sie, welche Türen der Schlüssel öffnet. Wir beraten Sie gern in der Langgasse in Wetzlar."}
+  ],
+  "caption_instagram": "Im Einzelhandel wechseln Schichten, und Kunden brauchen freie Fluchtwege. Verkauf, Lager und Personal stehen im Schließplan als eigene Gruppen, die Kasse und das Büro bilden einen kleinen Kreis.\n\nNotausgänge lassen sich von innen ohne Schlüssel öffnen, solange Personal da ist. Ihre Türen lassen sich nach außen öffnen. Ein Panikschloss verbindet beides: außen verschlossen, innen jederzeit zu öffnen.\n\nDer Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei. Keine Ware und keine Paletten dürfen davor stehen.\n\nEin Tipp für den Laden: Lassen Sie sich den Schließplan zeigen. Im Schließplan sehen Sie, welche Türen der Schlüssel öffnet.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Wischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Im Laden wechseln Schichten, und Kunden brauchen freie Fluchtwege. Wir planen deshalb, wer welche Tür öffnet, und halten die Notausgänge nutzbar.\n\nNotausgänge lassen sich von innen ohne Schlüssel öffnen, solange Personal da ist. Ihre Türen lassen sich nach außen öffnen.\n\nWer den Schließplan prüft, sieht, welcher Schlüssel welche Tür öffnet. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Schließtechnik im Einzelhandel liegt zwischen Verkauf, Lager und Arbeitsschutz. Wer Läden plant oder betreut, sollte die Anforderungen früh kennen.\n\nIm Laden wechseln Schichten, und Kunden brauchen freie Fluchtwege. Verkauf, Lager und Personal stehen im Schließplan als eigene Gruppen. Kasse und Büro bilden einen kleinen Kreis.\n\nFür Notausgänge gilt: Sie lassen sich von innen ohne Schlüssel öffnen, solange Personal da ist, und ihre Türen lassen sich nach außen öffnen. Ein Panikschloss verbindet beides: außen verschlossen, innen jederzeit zu öffnen.\n\nDer Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei. Keine Ware und keine Paletten dürfen davor stehen.\n\nVor der Umsetzung lohnt sich der Blick in den Schließplan. Er zeigt, welcher Schlüssel welche Tür öffnet.\n\nWir sind mit unserem Laden in der Langgasse in Wetzlar für Sie da und beraten Sie gern.",
+  "caption_google": "Im Einzelhandel wechseln Schichten, und Kunden brauchen freie Fluchtwege. Notausgänge lassen sich von innen ohne Schlüssel öffnen, solange Personal da ist, und ihre Türen lassen sich nach außen öffnen. Fluchtwege bleiben ohne Ware und Paletten davor frei. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Im Laden: Notausgänge von innen offen, Fluchtwege frei",
+  "hashtags_thema": ["Einzelhandel", "Notausgang", "Schließanlage"],
+  "alt_text": "KI-generierte Illustration: weiter Blick in einen leeren Ladenraum mit heller Holztheke und einer breiten Doppeltür aus Glas und Stahl mit Panikstange.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Schichten und Fluchtwege im Laden", "zitat": "Im Laden wechseln Schichten, und Kunden brauchen freie Fluchtwege."},
+    {"aussage": "Notausgang von innen ohne Schlüssel", "zitat": "Lässt sich von innen ohne Schlüssel öffnen und geht nach außen auf"},
+    {"aussage": "Notausgangstüren öffnen nach außen", "zitat": "Türen von Notausgängen lassen sich nach außen öffnen."},
+    {"aussage": "Arbeitgeber hält Fluchtwege frei", "zitat": "Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei, damit sie jederzeit benutzbar sind."},
+    {"aussage": "Keine Ware und keine Paletten davor", "zitat": "keine Ware und keine Paletten davor"},
+    {"aussage": "Schließplan zeigt Schlüssel und Tür", "zitat": "Im Schließplan sehen Sie, welche Türen der Schlüssel öffnet."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude", "tuer"],
+    "kamera": "weit",
+    "camera_angle": "wide eye level view from the shop floor across an empty space towards the back wall, the double door fills the centre of the frame",
+    "subject_main": "a tall glass and steel double door at the back of a shop, with a horizontal push bar across the steel frame, set into a pale plastered back wall",
+    "subject_details": [
+      "The push bar runs across the inner side of the steel door frame at waist height with a plain brushed surface",
+      "The glass panels are clear and show a faint reflection of the pale room",
+      "The steel frame is plain and free of any marks",
+      "The floor is light grey tiles with clean joints",
+      "The door leaves close flush with each other and the hinges are hidden in the frame",
+      "A light wooden shop counter stands far out of focus at the left edge"
+    ],
+    "counts": ["exactly one double door", "exactly two door leaves"],
+    "scene_location": "an empty shop floor in a small retail space in winter, light grey tiles and pale plastered walls",
+    "scene_details": [
+      "Daylight from large windows at the far end falls across the tiles",
+      "The room is tidy and empty and no shelves are stocked",
+      "A slim wall with a plain coat hook is visible at the right edge",
+      "The ceiling is plain white plaster"
+    ],
+    "props_allowed": ["a light wooden shop counter out of focus"],
+    "props_forbidden": ["goods", "packaging", "shopping baskets", "paper documents", "price tags"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "orderly, safe shop; clear routes to the exit for everyone",
+    "story_en": "an empty shop floor with a steel and glass exit door that opens from the inside",
+    "focus_point_en": "the push bar on the steel door frame",
+    "pruefen_de": "Genau eine Doppeltür aus Glas und Stahl mit Panikstange, keine Schrift oder Prägung, keine Menschen, keine Ware, untere Bildhälfte ruhig für Text."
+  }
+}

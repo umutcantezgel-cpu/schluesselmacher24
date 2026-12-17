@@ -1,0 +1,51 @@
+{
+  "id": "SW-270223-1",
+  "headline": "Was ein Schutzbeschlag schützt",
+  "unterzeile": "Ein verstärkter Beschlag außen an der Tür, der den Zylinder umgibt.",
+  "slides": [],
+  "caption_instagram": "Ein Schutzbeschlag klingt nach Fachsprache, meint aber etwas Greifbares: einen verstärkten Beschlag außen an der Tür.\n\nEr umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen. Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt.\n\nManche Schutzbeschläge haben zusätzlich eine Zylinderabdeckung als Kernziehschutz.\n\nWelcher Beschlag passt, hängt vom Türblatt ab und davon, wie weit der Zylinder vorsteht. Zum Ausmessen des Zylinders beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür. Er umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen.\n\nManche Schutzbeschläge haben zusätzlich eine Zylinderabdeckung als Kernziehschutz. Welcher Beschlag passt, hängt vom Türblatt ab und davon, wie weit der Zylinder vorsteht.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Türen in Bestand und Neubau betreuen, lohnt sich ein genauer Blick auf den Außenbereich der Tür. Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür.\n\nEr umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen. Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt. Manche Schutzbeschläge haben zusätzlich eine Zylinderabdeckung als Kernziehschutz.\n\nFür die Auswahl zählen zwei Punkte: das Türblatt und die Frage, wie weit der Zylinder vorsteht. Beides wird vor dem Einbau geklärt.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_google": "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür. Er umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen. Welcher Beschlag passt, hängt vom Türblatt ab. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Der Schutzbeschlag umgibt den Zylinder außen an der Tür",
+  "hashtags_thema": ["Schutzbeschlag", "Zylinder", "Haustür"],
+  "alt_text": "KI-generierte Illustration: ein massiver Schutzbeschlag aus gebürstetem Stahl umgibt den Zylinder in einer dunklen Holzhaustür, im Hintergrund eine helle Wand.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Schutzbeschlag als verstärkter Beschlag außen", "zitat": "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür."},
+    {"aussage": "Umgibt den Zylinder, schützt vor Ziehen und Abbrechen", "zitat": "Er umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen."},
+    {"aussage": "Verschraubung von innen", "zitat": "Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt."},
+    {"aussage": "Zylinderabdeckung als Kernziehschutz", "zitat": "Manche Schutzbeschläge haben zusätzlich eine Zylinderabdeckung als Kernziehschutz."},
+    {"aussage": "Passender Beschlag hängt von Türblatt und Vorstand ab", "zitat": "Welcher Beschlag passt, hängt vom Türblatt ab und davon, wie weit der Zylinder vorsteht."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "zylinder"],
+    "kamera": "nah",
+    "camera_angle": "close frontal view slightly from above, the escutcheon plate fills the lower two thirds of the frame",
+    "subject_main": "a heavy brushed steel protective escutcheon around a cylinder that sits flush in a dark painted wooden front door",
+    "subject_details": [
+      "The escutcheon is a thick rounded steel plate with a raised border around the cylinder",
+      "The cylinder sits in the centre of the plate and stands back only very slightly from the plate",
+      "The cylinder's round front disc has a small central keyway opening",
+      "No screw heads are visible on the outside of the plate",
+      "The steel edge shows a soft bevel where it meets the dark door",
+      "The dark painted door shows fine wood grain and a slightly worn edge next to the plate"
+    ],
+    "counts": ["exactly one escutcheon", "exactly one cylinder"],
+    "scene_location": "the front of a brick house in a quiet residential street in central Hesse in winter",
+    "scene_details": [
+      "The upper third of the frame is a plain pale wall, calm and without fixtures",
+      "The edge of a dark grey doormat is visible at the bottom of the frame",
+      "Soft winter daylight falls evenly across the door"
+    ],
+    "props_allowed": ["the edge of a dark grey doormat"],
+    "props_forbidden": ["house numbers", "mailboxes", "signs", "keys", "bells", "packaging", "price tags"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "solid and quiet protection for a front door; a clear steel escutcheon around the cylinder",
+    "story_en": "a heavy steel protective escutcheon around a cylinder in a dark wooden front door",
+    "focus_point_en": "the cylinder inside the steel escutcheon",
+    "pruefen_de": "Genau ein Schutzbeschlag, genau ein Zylinder, keine Schrift oder Prägung, keine Hausnummer, obere Bildfläche ruhig für Text."
+  }
+}

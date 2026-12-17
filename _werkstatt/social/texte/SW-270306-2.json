@@ -1,0 +1,52 @@
+{
+  "id": "SW-270306-2",
+  "headline": "Schlüssel nach Code: was Sie mitbringen",
+  "unterzeile": "Code, Hersteller oder Schloss und Stückzahl nennen, Ihr Schlüssel bleibt bei Ihnen",
+  "slides": [],
+  "caption_instagram": "Wir prüfen zuerst, ob wir nach dem Code fertigen können. Dafür brauchen wir vor allem den Code selbst.\n\nBei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses oder rund um das Schlüsselloch. Viele Schlüssel tragen den Code auf dem Kopf oder am Schaft. Fotografieren Sie ihn bei gutem Licht, damit die Prägung lesbar ist.\n\nFür die Anfrage nennen Sie uns Hersteller oder Schloss, den Code und die Stückzahl. Wir melden uns mit einem Angebot oder einer Rückfrage. Ihr Originalschlüssel bleibt bei Ihnen.\n\nNachweis Schlüssel anfertigen: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei geschützten Profilen fragen wir zusätzlich nach einem Nachweis, etwa der Sicherungskarte.\n\nFinden Sie keinen Code, hilft der Weg über Schlüssel nach Vorlage. Dort schicken Sie uns drei Fotos.",
+  "caption_facebook": "Wir prüfen zuerst, ob wir nach dem Code fertigen können. Fotografieren Sie den Code bei gutem Licht, damit die Prägung lesbar ist. Ihr Originalschlüssel bleibt bei Ihnen.\n\nFür die Anfrage nennen Sie uns Hersteller oder Schloss, den Code und die Stückzahl.\n\nNachweis Schlüssel anfertigen: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Schlüssel nach Code ist die Anfertigung nach einer Nummer, die auf dem Schloss oder am Schlüssel steht. Was dafür zählt, ist vor allem die Lesbarkeit.\n\nBei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses oder rund um das Schlüsselloch. Viele Schlüssel tragen den Code auf dem Kopf oder am Schaft. Fotografieren Sie ihn bei gutem Licht, damit die Prägung lesbar ist.\n\nFür die Anfrage nennen Sie Hersteller oder Schloss, den Code und die Stückzahl. Wir prüfen den Code und melden uns. Ihr Originalschlüssel bleibt dabei bei Ihnen.\n\nDie Bestätigung der Berechtigung gehört zur Anfrage. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Finden Sie keinen Code, hilft der Weg über Schlüssel nach Vorlage, dafür schicken Sie uns drei Fotos.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Nennen Sie uns den Code auf Ihrem Schloss oder Schlüssel, dazu Hersteller oder Schloss und die Stückzahl. Ihr Originalschlüssel bleibt bei Ihnen. Wir prüfen Ihren Code und melden uns. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Schlüssel nach Code: Code, Hersteller und Stückzahl nennen",
+  "hashtags_thema": ["SchlüsselnachCode", "Schlüsselnachbau", "Schließtechnik"],
+  "alt_text": "KI-generierte Illustration: zwei nackte Hände halten einen kleinen Messingschlüssel mit glatter Fläche schräg über einer grauen Stahlablage, die flache Seite des Schlüssels zeigt zur Linse.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Code auf dem Schloss oder Schlüssel nennen", "zitat": "Nennen Sie uns den Code auf Ihrem Schloss oder Schlüssel."},
+    {"aussage": "Originalschlüssel bleibt beim Kunden", "zitat": "Ihr Originalschlüssel bleibt bei Ihnen."},
+    {"aussage": "Wo der Code steht", "zitat": "Bei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses oder rund um das Schlüsselloch."},
+    {"aussage": "Foto bei gutem Licht", "zitat": "Fotografieren Sie ihn bei gutem Licht, damit die Prägung lesbar ist."},
+    {"aussage": "Angaben für die Anfrage", "zitat": "Sie nennen uns Hersteller oder Schloss, den Code und die Stückzahl."},
+    {"aussage": "Bestätigung der Berechtigung", "zitat": "Sie bestätigen, dass Sie den Schlüssel nachmachen lassen dürfen."},
+    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."}
+  ],
+  "motiv": {
+    "objektklassen": ["haende", "schluessel"],
+    "kamera": "haende",
+    "camera_angle": "eye level across a grey steel shelf, the hands entering from the lower left, the key held above the shelf in the centre",
+    "subject_main": "two bare hands holding a small brass key blank at an angle above a grey steel shelf, the flat side of the key facing the lens",
+    "subject_details": [
+      "The hands are clean, relaxed and without rings or watches",
+      "The sleeves are plain grey and end well above the wrists",
+      "The brass key has a smooth flat side and a simple round bow",
+      "The key blank is uncut, with a clean and even surface",
+      "The grey steel shelf has a fine brushed grain",
+      "A soft shadow of the key falls onto the shelf"
+    ],
+    "counts": ["exactly two hands", "exactly one brass key"],
+    "scene_location": "a plain grey steel shelf in a small workshop in late winter",
+    "scene_details": [
+      "The upper third of the frame is calm, plain pale wall without objects",
+      "A blurred steel vice stands far out of focus at the right edge",
+      "The light is soft and even, coming from the upper left"
+    ],
+    "props_allowed": ["a blurred steel vice out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "rings"],
+    "haende": true,
+    "aussen": false,
+    "intent_en": "careful preparation for a request, a clear and calm start",
+    "story_en": "two hands holding a plain key blank above a steel shelf in a quiet workshop",
+    "focus_point_en": "the flat side of the brass key blank",
+    "pruefen_de": "Genau zwei Hände, genau ein Schlüsselrohling, keine Schrift, kein Gesicht, keine Ringe, obere Bildhälfte ruhig für die Textzone."
+  }
+}

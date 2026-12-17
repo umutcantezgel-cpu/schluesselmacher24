@@ -1,0 +1,51 @@
+{
+  "id": "SW-270210-2",
+  "headline": "Klemmt der Riegel? Wir suchen den Fehler",
+  "unterzeile": "Wir tauschen nur das Teil, das nicht mehr richtig arbeitet",
+  "slides": [],
+  "caption_instagram": "Klemmt der Schlüssel, hakt der Riegel oder wackelt der Beschlag? Dann suchen wir den Fehler.\n\nWir prüfen Schloss, Zylinder und Beschlag. Dann tauschen wir das Teil, das nicht mehr richtig arbeitet. Oft ist das ein einzelnes Teil statt der ganzen Tür.\n\nZu unseren Leistungen gehören auch Nacharbeiten an Schließblech und Türfalz. Ersatzteile suchen wir passend zur vorhandenen Technik aus.\n\nSagen Sie uns am Telefon, welche Tür betroffen ist. Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Klemmt der Schlüssel, hakt der Riegel oder wackelt der Beschlag? Dann suchen wir den Fehler. Anschließend tauschen wir das Teil, das nicht mehr richtig arbeitet, statt der ganzen Tür.\n\nWir arbeiten an Schloss, Zylinder und Beschlag und stimmen Ersatzteile auf die vorhandene Technik ab.\n\nMehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Ein Schließproblem ist oft ein Teilproblem. Für Hausverwaltungen und Betriebe heißt das: erst suchen, dann tauschen.\n\nKlemmt der Schlüssel, hakt der Riegel oder wackelt der Beschlag, suchen wir den Fehler. Dann tauschen wir das Teil, das nicht mehr richtig arbeitet.\n\nDazu gehören die Fehlersuche an Schloss, Zylinder und Beschlag, der Austausch einzelner Teile statt der ganzen Tür sowie Nacharbeit an Schließblech und Türfalz. Ersatzteile suchen wir passend zur vorhandenen Technik aus.\n\nMehraufwand besprechen wir vor Ort, nie ohne Ihr Einverständnis.\n\nFragen dazu beantworten wir Ihnen gern aus Wetzlar und dem Lahn-Dill-Kreis.",
+  "caption_google": "Klemmt der Schlüssel, hakt der Riegel oder wackelt der Beschlag, suchen wir den Fehler. Dann tauschen wir das Teil, das nicht mehr richtig arbeitet. Ersatzteile suchen wir passend zur vorhandenen Technik aus. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Klemmt der Riegel? Wir suchen den Fehler",
+  "hashtags_thema": ["Schließkomponenten", "Reparatur"],
+  "alt_text": "KI-generierte Illustration: der Riegel eines Einsteckschlosses aus gebürstetem Stahl in Nahaufnahme, daneben liegt ein kleiner Schraubendreher, im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Fehlersuche bei Klemmen, Hakeln oder Wackeln", "zitat": "Klemmt der Schlüssel, hakt der Riegel oder wackelt der Beschlag, suchen wir den Fehler."},
+    {"aussage": "Das defekte Teil wird getauscht", "zitat": "Dann tauschen wir das Teil, das nicht mehr richtig arbeitet."},
+    {"aussage": "Fehlersuche an Schloss, Zylinder und Beschlag", "zitat": "Fehlersuche an Schloss, Zylinder und Beschlag"},
+    {"aussage": "Einzelne Teile statt der ganzen Tür", "zitat": "Austausch einzelner Teile statt der ganzen Tür"},
+    {"aussage": "Nacharbeit an Schließblech und Türfalz", "zitat": "Nacharbeit an Schließblech und Türfalz"},
+    {"aussage": "Ersatzteile passend zur Technik", "zitat": "Ersatzteile passend zur vorhandenen Technik"}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "werkzeug"],
+    "kamera": "makro",
+    "camera_angle": "extreme close macro view from the side at table height, the latch fills the upper two thirds of the frame and the lower third stays calm",
+    "subject_main": "a brushed steel door latch bolt with a bevelled tip, seen in extreme close up beside a small slotted screwdriver with a worn wooden handle",
+    "subject_details": [
+      "The latch bolt is a short steel bar with a rounded bevelled tip and a smooth shoulder",
+      "A thin fine groove runs along the side of the bolt from the machining",
+      "The latch sits in a small rectangular steel housing with two round screw holes",
+      "The screwdriver blade lies flat on the table with its tip touching the housing",
+      "The wooden handle of the screwdriver shows faint wear and a pale grain",
+      "The steel edges show fine machining marks and no rust"
+    ],
+    "counts": ["exactly one latch bolt", "exactly one screwdriver"],
+    "scene_location": "a clean steel workbench in a small workshop in winter, the background softly out of focus",
+    "scene_details": [
+      "The background is a wall of pale plaster, out of focus",
+      "A folded dark grey cloth lies at the far edge of the bench, out of focus",
+      "The bench shows faint traces of use but no dirt"
+    ],
+    "props_allowed": ["a small slotted screwdriver", "a folded cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm technical repair; the one faulty part identified and ready to be replaced",
+    "story_en": "a latch bolt examined closely on a clean steel workbench before a single part is replaced",
+    "focus_point_en": "the bevelled tip of the latch bolt",
+    "pruefen_de": "Genau ein Riegel, genau ein Schraubendreher, keine Schrift oder Prägung, keine Marke, untere Bildhälfte ruhig für Text."
+  }
+}

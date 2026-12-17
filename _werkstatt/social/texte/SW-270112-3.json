@@ -1,0 +1,51 @@
+{
+  "id": "SW-270112-3",
+  "headline": "Gießen: fünf Postleitzahlen",
+  "unterzeile": "Ein Ort östlich von Wetzlar, mit Ortsteilen wie Wieseck, Rödgen und Kleinlinden",
+  "slides": [],
+  "caption_instagram": "Gießen liegt östlich von Wetzlar an der Lahn. Die Stadt hat fünf Postleitzahlen, je nach Stadtteil. Wieseck hat 35396, Rödgen 35394, Kleinlinden und Lützellinden 35398.\n\nWenn Sie uns anrufen, nennen Sie uns am Telefon bitte Straße, Hausnummer und Postleitzahl. Dann ist eindeutig, welcher Stadtteil gemeint ist.\n\nAuch bei Allendorf hilft die Postleitzahl. Allendorf an der Lahn ist ein Gießener Stadtteil mit 35398. Die eigenständige Stadt Allendorf (Lumda) im Landkreis Gießen hat 35469.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da. Fragen beantworten wir gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Gießen liegt östlich von Wetzlar an der Lahn, und die Stadt hat fünf Postleitzahlen. Wieseck hat 35396, Rödgen 35394, Kleinlinden und Lützellinden 35398.\n\nWenn Sie uns anrufen, nennen Sie bitte Straße, Hausnummer und Postleitzahl. Dann ist klar, welcher Stadtteil gemeint ist.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk. Heute: Gießen, die Universitätsstadt an der Lahn, östlich von Wetzlar.\n\nFür die Stadt gelten fünf Postleitzahlen. Wieseck hat 35396, Rödgen 35394, Kleinlinden und Lützellinden 35398. Allendorf an der Lahn, ebenfalls ein Gießener Stadtteil, hat 35398. Die eigenständige Stadt Allendorf (Lumda) im Landkreis Gießen hat 35469. Wer Adressen nennt, sollte deshalb immer den Stadtteil dazusagen.\n\nEine Besonderheit: Die Siedlung In der Hunsbach um die Ruine der Badenburg gehört seit 1752 zum Stadtteil Wieseck, obwohl sie weit vom Stadtkern entfernt liegt. Wer dort eine Adresse nennt, sollte Wieseck und die Postleitzahl 35396 angeben.\n\nAm Telefon helfen Straße, Hausnummer und Postleitzahl, damit wir den richtigen Ort finden.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Gießen liegt östlich von Wetzlar an der Lahn. Die Stadt hat fünf Postleitzahlen, etwa Wieseck 35396 und Rödgen 35394. Nennen Sie uns am Telefon deshalb Straße, Hausnummer und Postleitzahl. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Gießen: fünf Postleitzahlen, die Ortsteile zählen",
+  "hashtags_thema": ["Gießen", "Ortskunde", "Lahntal"],
+  "alt_text": "KI-generierte Illustration: ein ruhiger Uferweg an der Lahn im Winter, kahle Weiden hängen über das Ufer, in der Ferne stehen Fachwerkhäuser.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Gießen östlich von Wetzlar", "zitat": "Gießen liegt östlich von Wetzlar an der Lahn."},
+    {"aussage": "Fünf Postleitzahlen", "zitat": "Die Stadt hat fünf Postleitzahlen (35390, 35392, 35394, 35396, 35398)"},
+    {"aussage": "Postleitzahlen der Stadtteile", "zitat": "Postleitzahlen der Stadtteile: Wieseck 35396, Rödgen 35394, Kleinlinden und Lützellinden 35398"},
+    {"aussage": "Telefon: Straße, Hausnummer, Postleitzahl", "zitat": "Nennen Sie am Telefon Straße, Hausnummer und Postleitzahl."},
+    {"aussage": "Siedlung In der Hunsbach gehört zu Wieseck", "zitat": "Die abgelegene Siedlung In der Hunsbach rund um die Ruine der Badenburg gehört seit 1752 zum Stadtteil Wieseck"},
+    {"aussage": "Allendorf an der Lahn und Allendorf (Lumda)", "zitat": "Allendorf/Lahn, Ortsteil der Stadt Gießen im Landkreis Gießen"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide view from the riverside path at eye level, the river fills the lower left of the frame",
+    "subject_main": "a quiet riverside path along a slow winter river with bare willows and a row of old timber framed houses in the distance",
+    "subject_details": [
+      "The river is calm, dark and slightly misted, reflecting the grey sky",
+      "Bare willow branches hang over the bank on the left",
+      "A gravel path runs along the riverside, edged by a low stone wall",
+      "The houses in the distance have timber frames with pale plaster between the beams",
+      "No roofs or facades can be identified in detail",
+      "A few dry reeds stand at the water's edge in the foreground"
+    ],
+    "counts": ["exactly one riverside path"],
+    "scene_location": "a riverside meadow path beside a slow winter river in central Hesse, soft grey daylight",
+    "scene_details": [
+      "Frost lies lightly on the grass",
+      "The far bank is blurred into pale grey",
+      "The path is empty"
+    ],
+    "props_allowed": ["a low stone wall"],
+    "props_forbidden": ["signs", "benches with plaques", "street lamps", "bridges with names", "vehicles"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm local familiarity; a quiet river landscape of the region",
+    "story_en": "a quiet winter riverside path in the region, bare willows and timber houses in the distance",
+    "focus_point_en": "the path curving along the river",
+    "pruefen_de": "Ein ruhiger Uferweg, kahle Weiden, keine Schilder, keine Personen, keine Fahrzeuge, linke Bildhälfte ruhig für Text, Textzone links."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "SW-270206-2",
+  "headline": "Türschließer richtig eingestellt",
+  "unterzeile": "Wir stellen Schließer ein, warten sie und tauschen sie aus",
+  "slides": [],
+  "caption_instagram": "Ein Türschließer schließt die Tür kontrolliert von selbst. Wir stellen ihn ein, warten ihn und tauschen ihn aus.\n\nWir stellen Schließer an Haus-, Flur- und Objekttüren ein. Dazu gehören obenliegende Türschließer und Bodentürschließer.\n\nBeim Einstellen geht es um die Schließgeschwindigkeit und den Endschlag, das letzte Stück vor dem Schloss. Auch Schließer für Flucht- und Rauchschutztüren gehören zu unseren Leistungen.\n\nSagen Sie uns am Telefon, um welche Tür es geht. Oder kommen Sie im Laden in der Langgasse in Wetzlar vorbei. Wir beraten Sie gern.",
+  "caption_facebook": "Ein Türschließer schließt die Tür kontrolliert von selbst. Wir stellen Schließer an Haus-, Flur- und Objekttüren ein, warten sie und tauschen sie aus.\n\nDazu gehören obenliegende Türschließer und Bodentürschließer. Beim Einstellen geht es um die Schließgeschwindigkeit und den Endschlag, das letzte Stück vor dem Schloss.\n\nAuch Schließer für Flucht- und Rauchschutztüren gehören zu unseren Leistungen. Sagen Sie uns am Telefon, um welche Tür es geht. Wir sind im Laden in der Langgasse in Wetzlar für Sie da.",
+  "caption_linkedin": "Türschließer wirken unscheinbar, bis sie nicht richtig arbeiten. Wir stellen sie ein, warten sie und tauschen sie aus.\n\nWas dazugehört: Wir stellen Schließer an Haus-, Flur- und Objekttüren ein. Das Spektrum reicht von obenliegenden Türschließern bis zu Bodentürschließern. Für Hausverwaltungen und Objektbetreiber gehören Einstellung, Wartung und Austausch zu unseren Leistungen.\n\nWas beim Einstellen zählt: die Schließgeschwindigkeit und der Endschlag, das letzte Stück vor dem Schloss. Dort entscheidet sich, ob eine Tür sauber ins Schloss fällt.\n\nAuch Schließer für Flucht- und Rauchschutztüren gehören im Rahmen unserer Leistungen dazu. Wer eine Objekttür plant oder betreut, kann uns die Tür am Telefon beschreiben. Wir beraten Sie dann aus Wetzlar und dem Lahn-Dill-Kreis.",
+  "caption_google": "Wir stellen Türschließer an Haus-, Flur- und Objekttüren ein, warten sie und tauschen sie aus. Dazu gehören obenliegende Türschließer und Bodentürschließer. Beim Einstellen geht es um Schließgeschwindigkeit und Endschlag. Auch Schließer für Flucht- und Rauchschutztüren gehören zu unseren Leistungen. Wir sind im Laden in der Langgasse in Wetzlar für Sie da.",
+  "story_text": "Türschließer: einstellen, warten, austauschen",
+  "hashtags_thema": ["Türschließer", "Sicherheitstechnik"],
+  "alt_text": "KI-generierte Illustration: ein Türschließer aus Aluminium liegt von oben gesehen auf einer grauen Werkbank neben zwei Schrauben, im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Der Türschließer schließt die Tür kontrolliert", "zitat": "Ein Türschließer schließt die Tür kontrolliert von selbst."},
+    {"aussage": "Einsatz an Haus-, Flur- und Objekttüren", "zitat": "Wir stellen Schließer an Haus-, Flur- und Objekttüren ein, warten sie und tauschen sie aus."},
+    {"aussage": "Obenliegende und Bodentürschließer", "zitat": "Obenliegende Türschließer und Bodentürschließer"},
+    {"aussage": "Einstellen von Schließgeschwindigkeit und Endschlag", "zitat": "Einstellen von Schließgeschwindigkeit und Endschlag, dem letzten Stück vor dem Schloss"},
+    {"aussage": "Schließer für Flucht- und Rauchschutztüren", "zitat": "Schließer für Flucht- und Rauchschutztüren im Rahmen unserer Leistungen"},
+    {"aussage": "Wartung und Austausch", "zitat": "Wartung und Austausch"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "werkzeug"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight down from above onto the workbench, the closer body fills the middle third of the frame",
+    "subject_main": "a surface mounted door closer body in brushed aluminium lying on a grey steel workbench, seen from directly above, its arm folded alongside",
+    "subject_details": [
+      "The closer body is a long rectangular housing with rounded ends and a cover plate on the top side",
+      "The folded arm lies flat beside the body, with its pivot end at the top of the frame",
+      "Two small slotted screws lie next to the housing on the bench",
+      "A small hex key rests at the lower edge of the frame, parallel to the housing",
+      "The top of the housing shows a fine machining pattern and a small adjustment screw at one end",
+      "The housing surface is plain and unmarked"
+    ],
+    "counts": ["exactly one door closer body", "exactly two screws", "exactly one hex key"],
+    "scene_location": "a tidy grey steel workbench in a small workshop in winter, the bench surface cool and matt",
+    "scene_details": [
+      "The bench surface shows faint traces of use but no dirt",
+      "A folded dark grey cloth lies at the far edge of the bench, out of focus",
+      "Small precision files rest far out of focus in the background"
+    ],
+    "props_allowed": ["two slotted screws", "a small hex key", "a folded cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm practical expertise; a well made closer ready for careful fitting",
+    "story_en": "a door closer prepared on a clean workbench before fitting",
+    "focus_point_en": "the closer body with its folded arm",
+    "pruefen_de": "Genau ein Türschließergehäuse, genau zwei Schrauben, genau ein Sechskantschlüssel, keine Schrift oder Prägung, keine Marke, obere Bildhälfte ruhig für Text."
+  }
+}

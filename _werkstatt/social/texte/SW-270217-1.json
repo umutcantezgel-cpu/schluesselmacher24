@@ -1,0 +1,58 @@
+{
+  "id": "SW-270217-1",
+  "headline": "HS und GHS: was der Unterschied ist",
+  "unterzeile": "Was Hauptschlüsselanlage und Generalhauptschlüsselanlage unterscheidet",
+  "slides": [
+    {"titel": "Der Einzelschlüssel", "text": "Jeder Einzelschlüssel öffnet nur die Türen, die ihm zugeordnet sind. Das gilt für die Hauptschlüsselanlage und die Generalhauptschlüsselanlage gleichermaßen."},
+    {"titel": "Der Hauptschlüssel", "text": "Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen."},
+    {"titel": "Die Ebenen", "text": "Bei der GHS hat die Anlage mehrere Ebenen. Unten stehen Schlüssel für einzelne Bereiche, ganz oben der Generalhauptschlüssel."},
+    {"titel": "Unser Tipp: früh planen", "text": "Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Eine Anlage mit Reserve lässt sich später ergänzen."}
+  ],
+  "caption_instagram": "Hauptschlüsselanlage und Generalhauptschlüsselanlage klingen ähnlich, meinen aber Unterschiedliches.\n\nBei der HS öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.\n\nBei der GHS gibt es mehrere Ebenen. Unten stehen Schlüssel für einzelne Abteilungen oder Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel. Das passt für größere Grundstücke mit mehreren Gebäuden.\n\nEine Zentralschlossanlage ist etwas anderes: Dort hat jeder einen eigenen Schlüssel, der zusätzlich die gemeinsamen Türen öffnet, meist den Hauseingang. Das ist typisch für Mehrfamilienhäuser.\n\nUnser Rat: Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Wir beraten Sie dazu gern im Laden in der Langgasse in Wetzlar.\n\nDie Folien zeigen die Kurzfassung.",
+  "caption_facebook": "HS oder GHS? Der Unterschied liegt darin, wie viele Ebenen eine Schließanlage hat.\n\nBei der Hauptschlüsselanlage öffnet ein Hauptschlüssel alle ihm zugeordneten Türen, meist alle Türen der Anlage. Die Generalhauptschlüsselanlage hat mehrere Ebenen, ganz oben steht ein Generalhauptschlüssel.\n\nPlanen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Hauptschlüsselanlage und Generalhauptschlüsselanlage: Für Planer und Verwalter ist der Unterschied wichtig.\n\nBei der Hauptschlüsselanlage (HS) öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.\n\nDie Generalhauptschlüsselanlage (GHS) hat mehrere Ebenen. Unten stehen Schlüssel für einzelne Abteilungen oder Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel. Das passt für größere Grundstücke mit mehreren Gebäuden.\n\nAbgrenzung: Bei einer Zentralschlossanlage (Z) hat jeder einen eigenen Schlüssel für die eigene Tür. Zusätzlich öffnet jeder dieser Schlüssel die gemeinsamen Türen, meist den Hauseingang.\n\nKlären Sie früh, ob Türen, Nutzer oder Gebäude dazukommen. Eine Anlage mit Reserve lässt sich später ergänzen. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Die Hauptschlüsselanlage öffnet mit einem Hauptschlüssel alle ihm zugeordneten Türen. Die Generalhauptschlüsselanlage hat mehrere Ebenen, mit einem Generalhauptschlüssel ganz oben. Wir erklären den Unterschied gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "HS oder GHS: der Unterschied auf einen Blick",
+  "hashtags_thema": ["Hauptschlüsselanlage", "Schließanlagen", "Schlüsselplanung"],
+  "alt_text": "KI-generierte Illustration: mehrere Schlüssel in drei losen Gruppen auf einer dunkelgrauen Filzunterlage, von oben fotografiert, daneben ein Holztisch im Winterlicht.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Einzelschlüssel öffnen nur ihre Türen", "zitat": "In beiden öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind."},
+    {"aussage": "Hauptschlüssel öffnet alle Türen der Anlage", "zitat": "Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage."},
+    {"aussage": "GHS hat mehrere Ebenen", "zitat": "Diese Anlage hat mehrere Ebenen."},
+    {"aussage": "Generalhauptschlüssel ganz oben", "zitat": "Ganz oben steht ein Generalhauptschlüssel."},
+    {"aussage": "Zentralschlossanlage", "zitat": "Bei einer Zentralschlossanlage hat jeder einen eigenen Schlüssel für die eigene Tür."},
+    {"aussage": "Früh planen", "zitat": "Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "werkzeug"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight from above, the felt mat fills the whole frame",
+    "subject_main": "several plain brass and nickel keys arranged in three loose groups on a dark grey felt mat, seen straight from above",
+    "subject_details": [
+      "Each group holds keys that lie parallel, with their bows towards the top edge of the mat",
+      "All keys have plain oval bows without any engraving and simple flat cut profiles",
+      "The keys in the middle group are slightly longer than the others and show clean machining marks",
+      "The keys in the left group lie with their cuts facing up",
+      "A small steel file lies diagonally across the lower right corner of the mat",
+      "The felt is slightly worn in one place where the keys have often been moved"
+    ],
+    "counts": ["exactly seven keys", "exactly three groups"],
+    "scene_location": "a plain wooden workbench in a small workshop in winter, soft daylight from the side",
+    "scene_details": [
+      "The bench has a light oak surface with faint traces of use",
+      "A dark grey cloth lies folded at the far edge of the bench, out of focus",
+      "The rest of the bench is empty and clean",
+      "Behind the bench a plain pale grey wall stands slightly out of focus"
+    ],
+    "props_allowed": ["a small steel file", "a folded dark cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper", "measuring scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm overview of key systems, sorted and organised on a clean mat",
+    "story_en": "a set of keys sorted into groups on a clean workbench",
+    "focus_point_en": "the three groups of keys on the felt mat",
+    "pruefen_de": "Genau sieben Schlüssel in drei Gruppen, keine Schrift, keine Prägung, Textzone oben, obere Bildhälfte ruhig für Text."
+  }
+}

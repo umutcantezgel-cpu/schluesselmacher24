@@ -1,0 +1,53 @@
+{
+  "id": "SW-270302-1",
+  "headline": "Gleichschließend, einfach erklärt",
+  "unterzeile": "Mehrere Zylinder, die sich mit demselben Schlüssel schließen lassen",
+  "slides": [],
+  "caption_instagram": "Gleichschließend heißt: Mehrere Zylinder lassen sich mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung.\n\nDie Zylinder können verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür. Wichtig ist, dass alle zusammen gefertigt werden.\n\nWeitere Zylinder mit derselben Schließung gibt es später, wenn die Schließung hinterlegt ist.\n\nEine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welche Lösung passt.",
+  "caption_facebook": "Gleichschließend heißt: Mehrere Zylinder lassen sich mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung.\n\nDie Zylinder können verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür. Wichtig ist, dass alle zusammen gefertigt werden.\n\nEine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Begriff aus der Schließtechnik: die Gleichschließung.\n\nGleichschließend heißt: Mehrere Zylinder lassen sich mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung. Die Zylinder können verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür.\n\nFür Hausverwaltungen und Betriebe heißt das: Wichtig ist, dass alle Zylinder zusammen gefertigt werden. Weitere Zylinder mit derselben Schließung gibt es später, wenn die Schließung hinterlegt ist.\n\nEine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Diese Abgrenzung ist für die Planung entscheidend.\n\nWir beraten dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_google": "Gleichschließend heißt: Mehrere Zylinder lassen sich mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Gleichschließung: ein Schlüssel für mehrere Zylinder",
+  "hashtags_thema": ["Gleichschließung", "Schließanlage", "Schließtechnik"],
+  "alt_text": "KI-generierte Illustration: zwei Messingzylinder unterschiedlicher Länge liegen auf einer dunklen Schieferplatte, ein Schlüssel liegt quer über beiden.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Mehrere Zylinder mit demselben Schlüssel", "zitat": "Mehrere Zylinder lassen sich mit demselben Schlüssel schließen."},
+    {"aussage": "Jeder Schlüssel öffnet jede Tür der Bestellung", "zitat": "Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung."},
+    {"aussage": "Verschiedene Bauformen und Längen", "zitat": "Die Zylinder können verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür."},
+    {"aussage": "Alle Zylinder zusammen fertigen", "zitat": "Wichtig ist, dass alle zusammen gefertigt werden."},
+    {"aussage": "Weitere Zylinder später", "zitat": "Weitere Zylinder mit derselben Schließung gibt es später, wenn die Schließung hinterlegt ist."},
+    {"aussage": "Keine Unterscheidung zwischen Personen", "zitat": "Eine Gleichschließung unterscheidet nicht zwischen Personen."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "schluessel"],
+    "kamera": "nah",
+    "camera_angle": "close eye level view across a dark slate slab, the two cylinders sit in the lower two thirds of the frame and the upper third stays calm and dark",
+    "subject_main": "two brass cylinders of different length lie side by side on a dark grey slate slab, with one key lying across both of them",
+    "subject_details": [
+      "The shorter cylinder has a round brass front with a narrow keyway slot",
+      "The longer cylinder has the same round front and keyway, set on a longer body",
+      "Both cylinders point the same way, with their keyway openings towards the key",
+      "The key is a plain brass key with a simple bow, lying flat across both cylinder fronts",
+      "The slate shows fine natural layers and a matt grey tone",
+      "Fine machining marks are visible on the brass fronts",
+      "No engraving or stamping is visible on the key or on the cylinders"
+    ],
+    "counts": ["exactly two cylinders of different length", "exactly one key"],
+    "scene_location": "a dark grey slate slab on a plain table in a workshop in late winter, with a soft grey background",
+    "scene_details": [
+      "Soft daylight falls from above, giving the slate a gentle sheen",
+      "The background is a blurred grey wall",
+      "The slate edge shows a clean, straight cut"
+    ],
+    "props_allowed": ["a folded dark cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "labels", "tools with scales", "other keys"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a calm close view of two cylinders of different length sharing one key on a dark slate, orderly and technical",
+    "story_en": "two brass cylinders of different length and one key lying together on a dark slate slab",
+    "focus_point_en": "the keyway openings of the two cylinders",
+    "pruefen_de": "Genau zwei Zylinder unterschiedlicher Länge, genau ein Schlüssel, keine Schrift oder Prägung, keine Hände, obere Bildhälfte ruhig für Text."
+  }
+}

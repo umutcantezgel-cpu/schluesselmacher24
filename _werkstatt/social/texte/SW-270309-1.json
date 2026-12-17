@@ -1,0 +1,92 @@
+{
+  "id": "SW-270309-1",
+  "headline": "Was ist ein Transponder?",
+  "unterzeile": "Ein kleiner Chip, der per Funk auf eine Abfrage antwortet",
+  "slides": [],
+  "caption_instagram": "Was ist eigentlich ein Transponder?\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger.\n\nPassive Transponder beziehen ihre Energie aus dem Feld des Lesers. Aktive Transponder haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Geht er verloren, wird er gesperrt. Dann muss der Zylinder dafür nicht getauscht werden.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWenn Sie sich zu einer Zutrittslösung beraten lassen möchten, kommen Sie gern in unseren Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Was ist eigentlich ein Transponder?\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers, aktive haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Geht er verloren, wird er gesperrt.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Begriff, der in Zutrittsanlagen eine Rolle spielt: der Transponder.\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger.\n\nTechnisch wichtig ist der Unterschied zwischen passiven und aktiven Transpondern. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers. Aktive Transponder haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Geht er verloren, wird er gesperrt. Für die Planung heißt das: Fragen Sie vorab, welche Medien Ihr System nutzt und wie Verluste gehandhabt werden.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "Was ist ein Transponder? Ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger. In Zutrittsanlagen dient er als Medium. Geht er verloren, wird er gesperrt. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Transponder: ein kleiner Chip, der per Funk antwortet",
+  "hashtags_thema": [
+    "Transponder",
+    "Zutrittsanlage",
+    "Funktechnik"
+  ],
+  "alt_text": "KI-generierte Illustration: ein kleiner grauer Schlüsselanhänger mit rundem Chip liegt auf einer Platte aus gebürstetem Aluminium in einem hellen, aufgeräumten Raum.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {
+      "aussage": "Kleiner Chip, Antwort per Funk",
+      "zitat": "Ein Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet."
+    },
+    {
+      "aussage": "Sitzt in einer Karte oder einem Schlüsselanhänger",
+      "zitat": "in einer Karte oder in einem Schlüsselanhänger"
+    },
+    {
+      "aussage": "Passive Transponder",
+      "zitat": "Passive Transponder beziehen die Energie aus dem Feld des Lesers"
+    },
+    {
+      "aussage": "Aktive Transponder mit Batterie",
+      "zitat": "aktive haben eine eigene Batterie."
+    },
+    {
+      "aussage": "Medium in Zutrittsanlagen",
+      "zitat": "In Zutrittsanlagen dient der Transponder als Medium."
+    },
+    {
+      "aussage": "Verloren, dann gesperrt",
+      "zitat": "Geht er verloren, wird er gesperrt."
+    },
+    {
+      "aussage": "Laden in Wetzlar",
+      "zitat": "Laden in der Langgasse in Wetzlar"
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    }
+  ],
+  "motiv": {
+    "objektklassen": [
+      "elektronik"
+    ],
+    "kamera": "nah",
+    "camera_angle": "close view at eye level from the front, slightly lower than the fob, the fob fills the lower two thirds of the frame and the upper third stays calm",
+    "subject_main": "a small grey plastic key fob with a round chip disc in its centre, lying on a sheet of brushed aluminium",
+    "subject_details": [
+      "The fob is a rounded plastic body with soft edges and a matte surface",
+      "A round flat chip disc sits in the centre of the fob, slightly recessed into the plastic",
+      "A thin steel ring is fixed to the top edge of the fob",
+      "The aluminium sheet shows fine brushed lines running horizontally",
+      "A soft shadow falls to the lower right of the fob",
+      "The plastic surface is clean and shows no scratches"
+    ],
+    "counts": [
+      "exactly one key fob",
+      "exactly one round chip disc"
+    ],
+    "scene_location": "a cool grey metal shelf in a bright, clean workshop room",
+    "scene_details": [
+      "The background is a pale wall, out of focus",
+      "Soft daylight comes from the upper left",
+      "No other objects are on the shelf",
+      "The room is tidy and calm"
+    ],
+    "props_allowed": [],
+    "props_forbidden": [
+      "paper documents",
+      "price tags",
+      "packaging",
+      "car keys"
+    ],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, clear explanation of a small radio chip in everyday objects",
+    "story_en": "a single key fob with a chip disc on a clean metal shelf",
+    "focus_point_en": "the round chip disc in the centre of the fob",
+    "pruefen_de": "Genau ein Schlüsselanhänger mit rundem Chip, keine Schrift, keine Prägung, keine Personen; oberes Drittel ruhig für Text."
+  }
+}

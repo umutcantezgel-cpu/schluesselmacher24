@@ -1,0 +1,53 @@
+{
+  "id": "SW-270118-3",
+  "headline": "Vorbereitet und mit Ihrem Einverständnis",
+  "unterzeile": "Vieles wird in der Werkstatt vorbereitet, vor Ort wird nur abgesprochen",
+  "slides": [],
+  "caption_instagram": "So arbeiten wir: Vorbereitet kommen wir zu Ihnen, und vor Ort wird nur abgesprochen, was Sie bestätigen.\n\nVor dem Termin bereiten wir alles in unserer Werkstatt vor. Wir fertigen Zylinder nach Maß, richten Transponder ein und testen elektronische Teile vorab. So bleibt die Arbeit vor Ort möglichst kurz.\n\nZusätzliche Arbeit wird vor Ort abgesprochen, nie ohne Ihr Einverständnis. Das gilt für jede Arbeit, die über den vereinbarten Auftrag hinausgeht.\n\nZu einem Nachweis gehört der Ablauf: Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nSpeichern Sie unsere Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Vertrauen fängt bei der Vorbereitung an. Wir bereiten Zylinder nach Maß, Transponder und elektronische Teile vorab in unserer Werkstatt vor. So bleibt die Arbeit vor Ort möglichst kurz.\n\nZusätzliche Arbeit wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nBei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Vertrauen im Handwerk: Wie wir arbeiten.\n\nGute Arbeit beginnt mit guter Vorbereitung. Vor dem Termin bereiten wir alles in unserer Werkstatt vor. Wir fertigen Zylinder nach Maß, richten Transponder ein und testen elektronische Teile vorab. So bleibt die Arbeit vor Ort möglichst kurz.\n\nVor Ort bleibt alles nachvollziehbar. Zusätzliche Arbeit wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nNachweise gehören zum Ablauf. Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf. Wir öffnen ein Fahrzeug nur, wenn die auftraggebende Person nachweisen kann, dass sie über das Fahrzeug verfügen darf. Diese Prüfung findet vor Beginn der Arbeit statt.\n\nFür Betriebe, Hausverwaltungen und Planer heißt das: Sie wissen vorab, was ansteht und welche Unterlagen wir brauchen.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da. Beraten lassen Sie sich gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Vor dem Termin bereiten wir Zylinder nach Maß, Transponder und elektronische Teile in unserer Werkstatt vor. Zusätzliche Arbeit wird vor Ort abgesprochen, nie ohne Ihr Einverständnis. Bei der Autoöffnung prüfen wir vor Beginn der Arbeit den Nachweis, dass Sie über das Fahrzeug verfügen dürfen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "So arbeiten wir: vorbereitet, mit Ihrem Einverständnis",
+  "hashtags_thema": ["Schlüsselwerkstatt", "Autoöffnung", "Zylinderfertigung"],
+  "alt_text": "KI-generierte Illustration: eine aufgeräumte Werkbank aus grauem Stahl entlang einer weiß gekalkten Wand in einer kleinen Werkstatt, mit Schraubstock und fertigen Zylinderkörpern auf einem Regal.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Vorbereitung in der Werkstatt vor dem Termin", "zitat": "Vor dem Termin bereiten wir alles in unserer Werkstatt vor."},
+    {"aussage": "Zylinder nach Maß, Transponder, elektronische Teile vorab", "zitat": "Wir fertigen Zylinder nach Maß, richten Transponder ein und testen elektronische Teile vorab."},
+    {"aussage": "Mehraufwand nur mit Einverständnis", "zitat": "Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis."},
+    {"aussage": "Ausweis bei der Autoöffnung", "zitat": "Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus."},
+    {"aussage": "Nachweis der Verfügungsberechtigung", "zitat": "Wir öffnen ein Fahrzeug nur, wenn die auftraggebende Person nachweisen kann, dass sie über das Fahrzeug verfügen darf."},
+    {"aussage": "Prüfung vor Beginn der Arbeit", "zitat": "Diese Prüfung findet vor Beginn der Arbeit statt."},
+    {"aussage": "Einzugsgebiet", "zitat": "Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen"}
+  ],
+  "motiv": {
+    "objektklassen": ["werkzeug", "gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide shot from the doorway of a small workshop, the workbench runs along the far wall and fills the middle of the frame",
+    "subject_main": "a tidy steel workbench along a whitewashed wall in a small workshop, with a vise and a neat row of finished steel cylinder bodies on a shelf",
+    "subject_details": [
+      "The workbench is light grey steel with a clean, level top",
+      "A small vise is fixed to the near end of the bench, its jaws closed",
+      "A neat row of finished satin steel cylinder bodies sits on a low wooden shelf above the bench",
+      "The whitewashed wall behind the bench has a faint, even texture",
+      "A dark timber beam crosses the ceiling at the top edge of the frame",
+      "The floor is plain grey concrete with no objects on it"
+    ],
+    "counts": ["exactly one workbench", "exactly one vise"],
+    "scene_location": "a small workshop with whitewashed walls and a timber ceiling in winter",
+    "scene_details": [
+      "Soft winter daylight comes through a window at the right side of the room",
+      "The upper third of the frame is a calm whitewashed wall with no objects",
+      "The room is tidy and quiet, with nothing else in view",
+      "A faint reflection of the window light lies on the steel top of the bench"
+    ],
+    "props_allowed": ["a small wooden stool out of focus"],
+    "props_forbidden": ["paper documents", "packaging", "price tags", "a vehicle"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "trust and order; a tidy workshop prepared before the work begins",
+    "story_en": "a well kept workshop with a tidy steel bench and finished cylinder bodies on a shelf",
+    "focus_point_en": "the vise and the neat row of cylinder bodies on the shelf",
+    "pruefen_de": "Eine Werkbank, ein Schraubstock, keine Schrift oder Prägung, obere Bildhälfte ruhig für Text."
+  }
+}

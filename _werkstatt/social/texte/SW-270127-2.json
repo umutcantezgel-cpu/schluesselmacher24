@@ -1,0 +1,51 @@
+{
+  "id": "SW-270127-2",
+  "headline": "Einsteckschloss: Tausch und Anpassung",
+  "unterzeile": "Für Zimmer-, Wohnungs- und Haustüren, mit Reparatur bei klemmendem Schloss",
+  "slides": [],
+  "caption_instagram": "Ein Einsteckschloss sitzt in der Tür und bewegt den Riegel. Wenn es klemmt oder defekt ist, hilft oft eine Reparatur oder ein Austausch.\n\nWir tauschen Einsteckschlösser an Zimmer-, Wohnungs- und Haustüren aus und passen sie an. Dazu gehören Einbau und Nacharbeit an der Tür.\n\nDamit ein Schloss in Ihre Tür passt, kommt es auf Dornmaß, Entfernung und Stulpmaß an. Wir führen Schlösser für Buntbartschlüssel, für Profilzylinder und mit Wechselgarnitur.\n\nWenn Sie Ihre Tür schon kennen, nennen Sie uns diese Maße. Dann lässt sich vorab besser einschätzen, welches Schloss passt.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Für Fragen zu Ihrer Tür sind wir im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_facebook": "Ein Einsteckschloss sitzt in der Tür und bewegt den Riegel. Wir tauschen es an Zimmer-, Wohnungs- und Haustüren aus und passen es an.\n\nWenn das Schloss klemmt oder defekt ist, reparieren wir es. Dazu gehören Einbau und Nacharbeit an der Tür.\n\nDamit ein Schloss passt, kommt es auf Dornmaß, Entfernung und Stulpmaß an. Nennen Sie uns diese Maße, wenn Sie sie kennen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Heute: das Einsteckschloss in Zimmer-, Wohnungs- und Haustüren. Ein Überblick für Hausverwaltungen, Handwerksbetriebe und Planer.\n\nDas Einsteckschloss sitzt in der Tür und bewegt den Riegel. Wir tauschen es an Zimmer-, Wohnungs- und Haustüren aus und passen es an.\n\nUnser Angebot umfasst Schlösser für Buntbartschlüssel, für Profilzylinder und mit Wechselgarnitur. Dazu kommen Reparaturen, wenn das Schloss klemmt oder defekt ist, sowie Einbau und Nacharbeit an der Tür.\n\nDamit ein Schloss in eine bestehende Tür passt, sind Dornmaß, Entfernung und Stulpmaß entscheidend. Diese Maße sollten Sie kennen, bevor Sie ein Schloss auswählen.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Beratung gibt es im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Wir tauschen Einsteckschlösser an Zimmer-, Wohnungs- und Haustüren aus und passen sie an. Reparaturen, wenn das Schloss klemmt oder defekt ist, gehören ebenfalls dazu. Einbau und Nacharbeit an der Tür übernehmen wir auch. Damit ein Schloss passt, kommt es auf Dornmaß, Entfernung und Stulpmaß an. Wir sind im Laden in der Langgasse in Wetzlar für Sie da.",
+  "story_text": "Einsteckschlösser: Tausch, Anpassung, Reparatur",
+  "hashtags_thema": ["Einsteckschloss", "Türschloss", "Schlosstausch"],
+  "alt_text": "KI-generierte Illustration: Nahaufnahme eines schlanken Stahl-Einsteckschlosses mit herausstehendem Riegel auf einer hellen Holzwerkbank, daneben ein flacher Schraubendreher.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Tausch und Anpassung an Türen", "zitat": "Wir tauschen Einsteckschlösser an Zimmer-, Wohnungs- und Haustüren aus und passen sie an."},
+    {"aussage": "Funktion des Einsteckschlosses", "zitat": "Das Einsteckschloss sitzt in der Tür und bewegt den Riegel."},
+    {"aussage": "Passung nach Maßen", "zitat": "Ein Schloss, das nach Dornmaß, Entfernung und Stulpmaß in Ihre Tür passt"},
+    {"aussage": "Schlossarten", "zitat": "Schlösser für Buntbartschlüssel, für Profilzylinder und mit Wechselgarnitur"},
+    {"aussage": "Reparatur bei Klemmen oder Defekt", "zitat": "Reparatur, wenn das Schloss klemmt oder defekt ist"},
+    {"aussage": "Einbau und Nacharbeit", "zitat": "Einbau und Nacharbeit an der Tür"}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "werkzeug"],
+    "kamera": "makro",
+    "camera_angle": "close macro view from slightly above, the lock case fills the upper two thirds of the frame, the lower third stays calm wooden bench",
+    "subject_main": "a slim brushed steel mortise lock case lying on a wooden bench, its latch bolt projecting from the narrow side",
+    "subject_details": [
+      "The lock case is a flat rectangular steel box with rounded corners, its narrow side facing the camera",
+      "The latch bolt sticks out of the narrow side as a short straight pin with a slightly rounded tip",
+      "A brushed steel faceplate with a rounded edge lies flat against the case at one end",
+      "A round keyhole is cut into the middle of the faceplate",
+      "Small screw holes are visible in the case near the back edge",
+      "Fine machining marks run along the steel case"
+    ],
+    "counts": ["exactly one lock case", "exactly one screwdriver"],
+    "scene_location": "a wooden workbench in a small workshop in winter, with soft daylight from the side",
+    "scene_details": [
+      "Dry wood grain runs along the edge of the bench",
+      "A folded grey cloth lies far out of focus in the background",
+      "The bench is clean and shows only faint traces of use"
+    ],
+    "props_allowed": ["flat screwdriver", "folded grey cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "keys on a ring"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "precise, calm craftsmanship on a fitted door lock",
+    "story_en": "a steel mortise lock examined closely on a clean wooden bench",
+    "focus_point_en": "the latch bolt projecting from the lock case",
+    "pruefen_de": "Ein Einsteckschloss aus Stahl und ein Schraubendreher, keine Schrift, keine Prägung, keine Menschen, untere Bildhälfte ruhig für Text."
+  }
+}

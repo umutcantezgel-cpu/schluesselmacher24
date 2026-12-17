@@ -8,44 +8,80 @@
   "caption_linkedin": "Die Öffnung zugefallener oder abgeschlossener Türen gehört zu den Einsätzen, bei denen ein klarer Ablauf zählt. Auch für Hausverwaltungen und Betriebe, die solche Fälle organisieren, lohnt der Blick auf die Einzelheiten.\n\nWir öffnen zugefallene und abgeschlossene Türen in Wetzlar vor Ort. Vorab klären wir drei Dinge: wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nVor Ort öffnen wir die Tür. Auch hier gilt der Berechtigungsnachweis. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir arbeiten von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
   "caption_google": "Zugefallene und abgeschlossene Türen öffnen wir in Wetzlar vor Ort. Sie sagen uns vorab, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie im Laden in Wetzlar.",
   "story_text": "Tür zugefallen: wir öffnen vor Ort in Wetzlar",
-  "hashtags_thema": ["Türöffnung", "Schlossöffnung", "Wetzlar"],
-  "alt_text": "KI-generierte Illustration: eine geschlossene Holztür in einer schmalen Gasse im Winter, mit einem Drücker aus Stahl und zwei Stufen davor.",
+  "hashtags_thema": [
+    "Türöffnung",
+    "Schlossöffnung",
+    "Wetzlar"
+  ],
+  "alt_text": "KI-generierte Illustration: eine geschlossene weiße Wohnungstür im hellen Treppenhaus, mit Drücker aus Stahl und grauer Fußmatte.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Zugefallene und abgeschlossene Türen in Wetzlar", "zitat": "Zugefallene und abgeschlossene Türen in Wetzlar"},
-    {"aussage": "Angaben vor dem Einsatz", "zitat": "Sie sagen uns, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt."},
-    {"aussage": "Vor Ort öffnen", "zitat": "Vor Ort öffnen wir die Tür."},
-    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."},
-    {"aussage": "Nummer speichern", "zitat": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Zugefallene und abgeschlossene Türen in Wetzlar",
+      "zitat": "Zugefallene und abgeschlossene Türen in Wetzlar"
+    },
+    {
+      "aussage": "Angaben vor dem Einsatz",
+      "zitat": "Sie sagen uns, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt."
+    },
+    {
+      "aussage": "Vor Ort öffnen",
+      "zitat": "Vor Ort öffnen wir die Tür."
+    },
+    {
+      "aussage": "Nachweis bei geschützten Profilen",
+      "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."
+    },
+    {
+      "aussage": "Nummer speichern",
+      "zitat": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy."
+    },
+    {
+      "aussage": "Laden in Wetzlar",
+      "zitat": "Laden in der Langgasse in Wetzlar"
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "gebaeude"],
-    "kamera": "weit",
-    "camera_angle": "wide eye level view down a narrow lane, the closed door fills the lower two thirds of the frame and the top third stays calm",
-    "subject_main": "a closed solid wooden front door in a narrow old lane in winter, with a brushed steel lever handle on the right side",
+    "objektklassen": [
+      "tuer",
+      "gebaeude"
+    ],
+    "kamera": "halbnah",
+    "camera_angle": "half close eye level view across a stair landing, the closed flat door fills the lower two thirds of the frame and the top third stays calm",
+    "subject_main": "a closed white apartment door on a bright stair landing of a modern block of flats, with a brushed steel lever handle on the right side",
     "subject_details": [
-      "The front door is made of pale oak planks with a plain frame set into a whitewashed wall",
+      "The door leaf is smooth and white with a plain grey steel frame",
       "The lever handle is brushed steel and points towards the hinge side of the door",
       "A round steel escutcheon with a cylinder sits beside the handle at a natural height",
-      "Two worn stone steps lead up to the threshold",
-      "Thin frost lies on the edges of the steps",
-      "The door is fully closed with no gap at the frame"
+      "A plain grey doormat lies in front of the threshold",
+      "The door is fully closed with no gap at the frame",
+      "Soft daylight falls on the door from a stairwell window at the side"
     ],
-    "counts": ["exactly one front door", "exactly one lever handle"],
-    "scene_location": "a narrow lane in the old centre of a small town in central Hesse with closely built houses on both sides",
+    "counts": [
+      "exactly one apartment door",
+      "exactly one lever handle"
+    ],
+    "scene_location": "a clean stair landing in a modern block of flats in winter, light grey stone floor and plain white walls",
     "scene_details": [
-      "A timber framed house corner is visible at the left edge, out of focus",
-      "The cobblestones of the lane are slightly damp",
-      "The lane is empty and quiet"
+      "A steel stair railing runs out of focus at the left edge",
+      "A tall stairwell window shows pale winter light outside",
+      "The landing is empty and quiet"
     ],
-    "props_allowed": ["a small iron boot scraper"],
-    "props_forbidden": ["house numbers", "mailboxes with names", "street signs", "parked cars", "people"],
+    "props_allowed": [
+      "a plain grey doormat"
+    ],
+    "props_forbidden": [
+      "name plates",
+      "door numbers",
+      "mailboxes with names",
+      "shoes",
+      "bicycles"
+    ],
     "haende": false,
-    "aussen": true,
-    "intent_en": "a calm, secure feeling at a closed historic doorway",
-    "story_en": "a closed doorway in a quiet old lane, secured with modern hardware",
+    "aussen": false,
+    "intent_en": "a calm, orderly feeling in front of a closed apartment door",
+    "story_en": "a closed apartment door on a quiet stair landing, the kind of door that falls shut behind you",
     "focus_point_en": "the lever handle and the escutcheon with the cylinder",
-    "pruefen_de": "Genau eine Haustür mit Drücker zur Bandseite, zwei Stufen, keine Hausnummer, kein Schild, kein Auto, obere Drittel ruhig für Text."
+    "pruefen_de": "Genau eine Wohnungstür mit Drücker zur Bandseite, Fußmatte ohne Schrift, kein Namensschild, keine Nummer, oberes Drittel ruhig für Text."
   }
 }

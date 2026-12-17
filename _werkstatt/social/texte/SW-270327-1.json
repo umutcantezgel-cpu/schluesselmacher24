@@ -1,0 +1,51 @@
+{
+  "id": "SW-270327-1",
+  "headline": "Zeitprofile: wann welche Tür öffnet",
+  "unterzeile": "Gruppen und Zeitfenster statt Person für Person festlegen",
+  "slides": [],
+  "caption_instagram": "In der kommenden Nacht stellen die Uhren um. Ein guter Anlass, die Zeiten an Ihren Türen einmal anzusehen.\n\nWer wann welche Tür öffnen darf, legen Sie in Gruppen und Zeitfenstern fest, nicht Person für Person. Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Zum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen.\n\nEine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nBefristete Berechtigungen laufen selbst aus, wenn ein Enddatum hinterlegt ist.\n\nBevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "In der kommenden Nacht stellen die Uhren um. Ein guter Anlass, die Zeiten an Ihren Türen zu prüfen.\n\nWer wann welche Tür öffnen darf, legen Sie in Gruppen und Zeitfenstern fest, nicht Person für Person. Ein Zeitprofil legt zum Beispiel fest, dass die Reinigung nur dienstags und donnerstags am Abend öffnen darf.\n\nBerechtigungsnachweis: Bevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Zur Zeitumstellung in der kommenden Nacht lohnt ein Blick auf die Zeitprofile an Ihren Schließanlagen.\n\nWer wann welche Tür öffnen darf, legen Sie in Gruppen und Zeitfenstern fest, nicht Person für Person. Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen.\n\nEine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Für den Schließplan sind Gruppen wichtiger als einzelne Namen. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden, nicht danach.\n\nBefristete Berechtigungen laufen selbst aus, wenn ein Enddatum hinterlegt ist. Das passt für Handwerk, Reinigung, Praktikum oder befristete Verträge.\n\nFür die zulässige Nutzung eines Protokolls ist der Betreiber der Anlage verantwortlich. Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird.\n\nBevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen. Wir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Wer wann welche Tür öffnen darf, legen Sie in Gruppen und Zeitfenstern fest, nicht Person für Person. Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Bevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zeitumstellung: Zeitprofile an Ihren Türen prüfen",
+  "hashtags_thema": ["Zeitprofile", "Zutrittskontrolle", "Berechtigungsgruppe"],
+  "alt_text": "KI-generierte Illustration: eine schlichte runde Holzuhr ohne Zahlen hängt an einer weiß gekalkten Wand über einer Holzbank in einem hellen Flur im Frühjahr.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Zeiten und Personen über Gruppen und Zeitfenster festlegen", "zitat": "Wer wann welche Tür öffnen darf, legen Sie in Gruppen und Zeitfenstern fest, nicht Person für Person."},
+    {"aussage": "Zeitprofil legt Zeiten für das Öffnen fest", "zitat": "Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf."},
+    {"aussage": "Beispiel Reinigung dienstags und donnerstags", "zitat": "Zum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen."},
+    {"aussage": "Berechtigungsgruppe fasst Personen mit gleichen Rechten zusammen", "zitat": "Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Verwaltung, Werkstatt oder Reinigung."},
+    {"aussage": "Befristete Berechtigung mit Enddatum", "zitat": "Eine Berechtigung kann ein Start- und ein Enddatum bekommen."},
+    {"aussage": "Nachweis der Verfügungsberechtigung vor Arbeiten", "zitat": "Bevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen."}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude", "moebel"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level across a bright hallway, the clock sits in the upper middle of the frame, the wooden bench fills the lower third and stays calm and empty",
+    "subject_main": "a plain round wooden wall clock without numerals hanging on a whitewashed wall above a wooden bench in a bright hallway",
+    "subject_details": [
+      "The clock dial is pale and round with a thin dark rim and small plain dots as hour marks",
+      "Two slim black pointers show a time, and the dial carries no numerals and no other inscription",
+      "The clock hangs from a simple steel hook in the whitewashed wall",
+      "The wooden bench below has a plain seat of pale oak with a worn edge",
+      "The whitewashed wall shows a soft texture and a few faint marks from the plaster",
+      "Soft daylight from a window on the left falls across the wall and the bench"
+    ],
+    "counts": ["exactly one clock", "exactly one bench"],
+    "scene_location": "a bright old hallway in a house in early spring with a whitewashed wall and a wooden floor",
+    "scene_details": [
+      "The wooden floor of the hallway shows light use marks and a few small dents",
+      "A doorway at the far end of the hallway is closed and out of focus",
+      "A small potted plant stands on the floor at the right edge, out of focus"
+    ],
+    "props_allowed": ["a grey cloth out of focus", "a small potted plant out of focus"],
+    "props_forbidden": ["name plates", "keys with logos", "paper documents", "packaging", "people"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm and orderly; a plain clock on a whitewashed wall in a quiet hallway",
+    "story_en": "a plain round wooden clock on a whitewashed wall above a bench in a bright hallway",
+    "focus_point_en": "the plain round clock dial",
+    "pruefen_de": "Genau eine runde Holzuhr ohne Zahlen, genau eine Bank, keine Schrift, keine Personen, untere Bildhälfte ruhig für Text."
+  }
+}

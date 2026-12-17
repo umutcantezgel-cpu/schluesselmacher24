@@ -1,0 +1,51 @@
+{
+  "id": "SW-270209-1",
+  "headline": "Geschütztes Profil: Was der Begriff meint",
+  "unterzeile": "Die Form des Schlüssels ist rechtlich geschützt",
+  "slides": [],
+  "caption_instagram": "Ein geschütztes Profil heißt: Der Hersteller hat die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Was bedeutet das im Alltag?\n\nPassende Rohlinge sind dann nicht frei erhältlich. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen.\n\nWie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wer einen Nachschlüssel braucht, sollte die Karte deshalb bereithalten.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Geschütztes Profil: Der Hersteller hat die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich.\n\nNachschlüssel gibt es nur mit Nachweis. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Ein Begriff, der bei Schließanlagen und Nachbestellungen wichtig wird: das geschützte Profil.\n\nBei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus.\n\nFür die Praxis heißt das: Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Deshalb sollten Sie diese Unterlagen früh sichern.\n\nFragen zu diesem Thema beantworten wir Ihnen gern aus Wetzlar und dem Lahn-Dill-Kreis.",
+  "caption_google": "Bei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Geschütztes Profil: Form rechtlich geschützt",
+  "hashtags_thema": ["Profilschutz", "Sicherungskarte"],
+  "alt_text": "KI-generierte Illustration: ein einzelner Messingschlüssel mit gezacktem Profil liegt in Nahaufnahme auf einem dunklen Holzregal, von unten gesehen, im Winter.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Form des Schlüssels rechtlich geschützt", "zitat": "Bei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent."},
+    {"aussage": "Rohlinge nicht frei erhältlich", "zitat": "Passende Rohlinge sind dann nicht frei erhältlich."},
+    {"aussage": "Dauer hängt vom Hersteller ab", "zitat": "Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab."},
+    {"aussage": "Patent läuft aus", "zitat": "Ein Patent läuft nach einer festen Zeit aus."},
+    {"aussage": "Nachschlüssel nur mit Nachweis", "zitat": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte."},
+    {"aussage": "Beschaffung über den Hersteller", "zitat": "Manche Schlüssel lassen sich nur über den Hersteller beschaffen."}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "moebel"],
+    "kamera": "nah",
+    "camera_angle": "close view from a low angle, the key lies on the shelf in the middle of the frame and the upper third stays calm",
+    "subject_main": "a single nickel silver key with a complex profile lying on a dark wooden shelf, seen from a low angle close to the wood",
+    "subject_details": [
+      "The key has an oval bow with a plain bow without engraving",
+      "The blade shows a complex profile with several notches along its edge",
+      "The cuts on the blade are fine and evenly spaced",
+      "The key rests on its flat side on the wood",
+      "The wood grain runs horizontally below the key",
+      "A soft dark shadow lies beneath the blade"
+    ],
+    "counts": ["exactly one key"],
+    "scene_location": "a dark wooden shelf in a small workshop in winter, the background softly out of focus",
+    "scene_details": [
+      "The background is a wall of pale plaster, out of focus",
+      "A small brass tray stands at the far edge, out of focus",
+      "The wood shows faint traces of use but no dirt"
+    ],
+    "props_allowed": ["a small brass tray"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm explanation; a complex key profile that cannot be copied freely",
+    "story_en": "one complex key lying on a dark shelf in a quiet workshop",
+    "focus_point_en": "the notched profile of the blade",
+    "pruefen_de": "Genau ein Schlüssel, keine Schrift oder Prägung, keine Marke, obere Bildhälfte ruhig für Text."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "SW-270306-3",
+  "headline": "Einzelschließung: jeder Zylinder für sich",
+  "unterzeile": "Die Bürotür öffnet nicht mit dem Kellerschlüssel",
+  "slides": [],
+  "caption_instagram": "Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung. Die Bürotür öffnet dann nicht mit dem Kellerschlüssel.\n\nDas ist das Gegenstück zur gleichschließenden Gruppe. Dort schließen alle Zylinder mit demselben Schlüssel.\n\nBei BKS PZ 88 gibt es den Weg Einzelschließung mit BKS-Servicezylindern, unter anderem für Knaufzylinder und Halbzylinder.\n\nIn unserer Werkstatt in Wetzlar arbeiten wir mit fachlicher Beratung und eigener Fertigung. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung. Die Bürotür öffnet dann nicht mit dem Kellerschlüssel.\n\nDas Gegenstück dazu ist die gleichschließende Gruppe, in der alle Zylinder mit demselben Schlüssel schließen.\n\nBei BKS PZ 88 gibt es den Weg Einzelschließung mit BKS-Servicezylindern, unter anderem für Knaufzylinder und Halbzylinder.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Schließanlagen planen oder erweitern: Die Einzelschließung ist der Gegenpol zur gleichschließenden Gruppe.\n\nBei der Einzelschließung hat jeder Zylinder seine eigene Schließung. Die Bürotür öffnet dann nicht mit dem Kellerschlüssel. In einer gleichschließenden Gruppe schließen dagegen alle Zylinder mit demselben Schlüssel.\n\nBei BKS PZ 88 gibt es den Weg Einzelschließung mit BKS-Servicezylindern, unter anderem für Knaufzylinder und Halbzylinder.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_google": "Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung. Die Bürotür öffnet dann nicht mit dem Kellerschlüssel. Bei BKS PZ 88 gibt es den Weg Einzelschließung mit BKS-Servicezylindern. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Einzelschließung: jeder Zylinder hat seine eigene Schließung",
+  "hashtags_thema": ["Einzelschließung", "Schließzylinder", "Werkstatt"],
+  "alt_text": "KI-generierte Illustration: ein Profilzylinder aus gebürstetem Stahl liegt in einer hellen Holzvorrichtung auf einer Werkbank, daneben liegen winzige Messingstifte in einer flachen Schale.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Jeder Zylinder hat eigene Schließung", "zitat": "Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung."},
+    {"aussage": "Bürotür und Kellerschlüssel", "zitat": "Die Bürotür öffnet dann nicht mit dem Kellerschlüssel."},
+    {"aussage": "Gegenstück gleichschließende Gruppe", "zitat": "In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel."},
+    {"aussage": "BKS PZ 88 Servicezylinder", "zitat": "Bei BKS PZ 88 gibt es den Weg Einzelschließung mit BKS-Servicezylindern, unter anderem für Knaufzylinder und Halbzylinder."},
+    {"aussage": "Werkstatt und eigene Fertigung", "zitat": "Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung."}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "werkzeug"],
+    "kamera": "nah",
+    "camera_angle": "close and slightly from above, the cylinder filling the upper half of the frame, the small pins lying at the lower edge",
+    "subject_main": "a satin steel euro profile cylinder sitting in a pale wooden jig on a workbench, its keyway turned upwards, a few tiny brass pins lying in a shallow dish beside it",
+    "subject_details": [
+      "The cylinder body has a smooth satin finish and a clean round end plate",
+      "The keyway is open and shows the pin channels in fine detail",
+      "The pale wooden jig holds the cylinder firmly with two cut-out cradles",
+      "The tiny brass pins are short, round and of different lengths",
+      "The shallow dish is plain and matt grey",
+      "The workbench surface is clean and free of dust"
+    ],
+    "counts": ["exactly one cylinder", "exactly one wooden jig", "exactly six brass pins"],
+    "scene_location": "a clean workbench in a small precision workshop in late winter",
+    "scene_details": [
+      "The lower third of the frame is calm, plain workbench surface",
+      "A set of precision files hangs far out of focus on a wall behind the bench",
+      "The light is soft and even, coming from the upper left"
+    ],
+    "props_allowed": ["a shallow matt grey dish", "precision files out of focus"],
+    "props_forbidden": ["labels", "paper documents", "price tags", "packaging", "people"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "precise craftsmanship in a clean workshop, careful and calm",
+    "story_en": "a euro profile cylinder held in a jig beside its small brass pins",
+    "focus_point_en": "the open keyway with the pin channels",
+    "pruefen_de": "Genau ein Zylinder, genau eine Holzvorrichtung, genau sechs Stifte, keine Schrift, keine Hände, untere Bildhälfte ruhig für die Textzone."
+  }
+}

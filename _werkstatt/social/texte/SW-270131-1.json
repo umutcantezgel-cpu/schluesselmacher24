@@ -1,0 +1,57 @@
+{
+  "id": "SW-270131-1",
+  "headline": "Mythos oder Fakt: der Schlüsselcode",
+  "unterzeile": "Der Code steht nicht immer auf dem Schlüssel, oft aber am Schloss",
+  "slides": [
+    {"titel": "Mythos: Code immer auf dem Schlüssel", "text": "Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Viele Schlüssel tragen ihn auf dem Kopf oder am Schaft."},
+    {"titel": "Am Schloss oft zuerst", "text": "Bei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses. Sie sehen ihn, sobald die Tür offen ist."},
+    {"titel": "Fotos bei gutem Licht", "text": "Fotografieren Sie den Code bei gutem Licht, damit die Prägung lesbar ist. Bewahren Sie Sicherungskarte und Schließplan getrennt von den Schlüsseln auf."},
+    {"titel": "Ohne Code: nach Vorlage", "text": "Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist."}
+  ],
+  "caption_instagram": "Mythos oder Fakt: Der Code steht immer auf dem Schlüssel.\n\nFakt ist: Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Viele Schlüssel tragen den Code auf dem Kopf oder am Schaft. Oft steht er aber am Schloss.\n\nBei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses. Sie sehen ihn, sobald die Tür offen ist.\n\nBei Schließanlagen und geschützten Systemen steht die Nummer auf der Sicherungskarte oder im Schließplan. Die Sicherungskarte ist zugleich Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen. Bewahren Sie diese Unterlagen getrennt von den Schlüsseln auf.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Wischen Sie durch die Folien für die Schritte. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Mythos oder Fakt: Der Code steht immer auf dem Schlüssel? Nicht unbedingt. Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Bei Möbel-, Spind- und Briefkastenschlössern steht er häufig auf der Vorderseite des Schlosses.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Mythos oder Fakt: Der Schlüsselcode steht immer auf dem Schlüssel. Ein kurzer Überblick, wo Sie den Code finden.\n\nFakt ist: Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Viele Schlüssel tragen den Code auf dem Kopf oder am Schaft. Bei Möbel-, Spind- und Briefkastenschlössern steht er häufig auf der Vorderseite des Schlosses.\n\nBei Schließanlagen und geschützten Systemen steht die Nummer auf der Sicherungskarte oder im Schließplan. Die Sicherungskarte ist zugleich Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen. Bewahren Sie diese Unterlagen getrennt von den Schlüsseln auf.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Beratung gibt es im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Wo finden Sie den Schlüsselcode? Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Bei Möbel-, Spind- und Briefkastenschlössern steht er häufig auf der Vorderseite des Schlosses. Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Mythos oder Fakt: Wo steht der Schlüsselcode?",
+  "hashtags_thema": ["Schlüsselcode", "Schließanlage", "Spind"],
+  "alt_text": "KI-generierte Illustration: eine geschlossene graue Stahl-Spindtür mit einem kleinen Rundschloss in einem schlichten, hellen Flur im Winter.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Wo der Code steht", "zitat": "Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen."},
+    {"aussage": "Code auf dem Schlüssel", "zitat": "Viele Schlüssel tragen den Code auf dem Kopf oder am Schaft."},
+    {"aussage": "Code an Möbel- und Spindschlössern", "zitat": "Bei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite des Schlosses oder rund um das Schlüsselloch."},
+    {"aussage": "Sicherungskarte als Nachweis", "zitat": "Die Sicherungskarte ist zugleich Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen."},
+    {"aussage": "Fotos bei gutem Licht", "zitat": "Fotografieren Sie ihn bei gutem Licht, damit die Prägung lesbar ist."},
+    {"aussage": "Drei Fotos nach Vorlage", "zitat": "Sie schicken uns drei Fotos, und wir prüfen, ob eine Anfertigung möglich ist."},
+    {"aussage": "Berechtigung zum Anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "moebel"],
+    "kamera": "weit",
+    "camera_angle": "wide view at eye level from the middle of a plain pale corridor, the locker door sits in the lower centre of the frame, the upper part of the frame stays calm pale wall",
+    "subject_main": "a single closed grey steel locker door with a small round lock on its front, set in a plain pale corridor in winter",
+    "subject_details": [
+      "The locker door is painted grey steel with a flat front and a slightly raised rim",
+      "A small round cylinder lock sits in the centre of the door with its keyhole facing the camera",
+      "The door shows a few small ventilation slots near the top edge",
+      "The lock escutcheon is brushed steel and sits flush with the door front",
+      "The door is closed and the gap to the frame is narrow and even",
+      "Below the lock a small plain handle is fitted"
+    ],
+    "counts": ["exactly one locker door", "exactly one lock"],
+    "scene_location": "a plain pale corridor of an older building in winter, cool daylight from a window far away",
+    "scene_details": [
+      "The floor is pale grey stone with a faint shine",
+      "The wall beside the door is pale plaster with a smooth finish",
+      "The corridor recedes softly out of focus at the back"
+    ],
+    "props_allowed": ["pale grey floor out of focus"],
+    "props_forbidden": ["house numbers", "name plates", "notice boards", "clothes"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a calm, orderly locker door with a clear lock",
+    "story_en": "a closed steel locker door with a small round lock in a plain corridor",
+    "focus_point_en": "the small round lock in the centre of the locker door",
+    "pruefen_de": "Genau eine Spindtür mit einem Rundschloss, kein Schild, keine Namen, keine Menschen, obere Bildhälfte ruhig für Text."
+  }
+}

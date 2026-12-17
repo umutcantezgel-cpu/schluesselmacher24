@@ -1,0 +1,52 @@
+{
+  "id": "SW-270227-3",
+  "headline": "Buntbartschlüssel, einfach erklärt",
+  "unterzeile": "Er bewegt den Riegel direkt, ohne Profilzylinder",
+  "slides": [],
+  "caption_instagram": "Ein Buntbartschlüssel bewegt den Riegel direkt, ohne Profilzylinder. Bei anderen Schlössern übernimmt ein Profilzylinder diese Aufgabe.\n\nFür die Bestellung zählen deshalb die Maße des Schlosses: Dornmaß, Entfernung und Stulpmaß. Ein Ersatzschloss wählen Sie nach diesen Maßen.\n\nPasst eines dieser Maße nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.\n\nBevor Sie ein Ersatzschloss bestellen, lohnt sich ein Blick auf diese Maße. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Buntbartschlüssel bewegt den Riegel direkt, ohne Profilzylinder. Bei anderen Schlössern übernimmt ein Profilzylinder diese Aufgabe.\n\nFür die Bestellung zählen die Maße des Schlosses: Dornmaß, Entfernung und Stulpmaß. Ein Ersatzschloss wählen Sie nach diesen Maßen. Passt eines dieser Maße nicht, sitzen Drücker oder Zylinder schief.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Begriff aus der Einsteck- und Schlosstechnik: der Buntbartschlüssel.\n\nEin Buntbartschlüssel bewegt den Riegel direkt, ohne Profilzylinder. Bei anderen Schlössern übernimmt ein Profilzylinder diese Aufgabe.\n\nFür die Bestellung zählen die Maße des Schlosses: Dornmaß, Entfernung und Stulpmaß. Ein Ersatzschloss wählen Sie nach diesen Maßen. Passt eines dieser Maße nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.\n\nFür Hausverwaltungen, Betriebe und Planer heißt das: Die Maße des Schlosses gehören vor der Bestellung geklärt.\n\nWir beraten dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_google": "Ein Buntbartschlüssel bewegt den Riegel direkt, ohne Profilzylinder. Für die Bestellung zählen die Maße des Schlosses: Dornmaß, Entfernung und Stulpmaß. Ein Ersatzschloss wählen Sie nach diesen Maßen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Buntbartschlüssel: Maße vor dem Ersatzschloss prüfen",
+  "hashtags_thema": ["Buntbartschlüssel", "Einsteckschloss", "Werkstatt"],
+  "alt_text": "KI-generierte Illustration: Nahaufnahme eines flachen Buntbartschlüssels aus Messing neben einem kleinen Schlossgehäuse aus Stahl auf einer hellen Werkbank.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Bewegt den Riegel direkt", "zitat": "Ein Buntbartschlüssel bewegt den Riegel direkt, ohne Profilzylinder."},
+    {"aussage": "Bei anderen Schlössern übernimmt ein Profilzylinder", "zitat": "Bei anderen Schlössern übernimmt ein Profilzylinder diese Aufgabe."},
+    {"aussage": "Maße für die Bestellung", "zitat": "Für die Bestellung zählen deshalb die Maße des Schlosses: Dornmaß, Entfernung und Stulpmaß."},
+    {"aussage": "Ersatzschloss nach Maßen", "zitat": "Ein Ersatzschloss wählen Sie nach diesen Maßen."},
+    {"aussage": "Folgen bei falschen Maßen", "zitat": "Passt eines davon nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "schloss", "werkzeug"],
+    "kamera": "nah",
+    "camera_angle": "close view from slightly above the bench, the key and the lock case fill the upper and middle part of the frame, the lower third stays free",
+    "subject_main": "a flat brass warded key with a simple bit lying beside a small steel mortise lock case on a pale wooden workbench",
+    "subject_details": [
+      "The key has a flat brass blade with a simple round bow and a plain bit with notches at its end",
+      "The lock case is a small rectangular steel box with a flat latch bolt on one edge",
+      "The latch bolt is retracted and rests level with the edge of the case",
+      "The key lies parallel to the lock case with its bit turned towards the case opening",
+      "Fine machining marks are visible on the steel surface of the case",
+      "The brass of the key shows a faint, even wear shine on its blade",
+      "Both parts stand out sharply against the pale wood of the bench"
+    ],
+    "counts": ["exactly one key", "exactly one lock case"],
+    "scene_location": "a clean workshop bench of pale wood in winter daylight, with a plain grey wall far behind",
+    "scene_details": [
+      "Cool daylight falls evenly across the bench from a window at the left",
+      "A folded dark cloth lies at the far edge of the bench, out of focus",
+      "A small set of files rests far out of focus in the background"
+    ],
+    "props_allowed": ["a folded dark cloth", "small files out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "keys hanging on hooks", "labels"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "close, precise view of a warded key and its lock case in a clean workshop, calm and skilled",
+    "story_en": "a brass warded key and a small steel lock case examined carefully on a clean workbench",
+    "focus_point_en": "the bit of the key next to the lock case opening",
+    "pruefen_de": "Genau ein Buntbartschlüssel, genau ein Schlossgehäuse, keine Schrift oder Prägung, keine Hände, untere Bildhälfte ruhig für Text."
+  }
+}

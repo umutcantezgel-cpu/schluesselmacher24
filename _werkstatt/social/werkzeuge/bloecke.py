@@ -95,9 +95,9 @@ SAISON = {
     "winter": ["Season: winter in central Germany (January or February).",
                "If outdoors or seen through a window: grey or pale winter sky, bare trees, possibly light frost or a thin layer of snow; never deep snow drifts or Christmas decorations.",
                "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."],
-    "spaetwinter": ["Season: late winter in central Germany (early March).",
+    "spaetwinter": ["Season: late winter in central Germany (March, before the first day of spring).",
                     "If outdoors or seen through a window: clear cold light, bare trees with first buds, no snow, damp pavement possible."],
-    "fruehling": ["Season: early spring in central Germany (late March).",
+    "fruehling": ["Season: early spring in central Germany (the last days of March).",
                   "If outdoors or seen through a window: fresh light, first green on hedges and trees, a few early flowers possible, no summer foliage."],
 }
 
@@ -254,4 +254,16 @@ MECHANIK_ALLGEMEIN = [
 NEUVERSUCH = [
     "If this specification is sent again in a new chat, create a new photograph of the same subject with a slightly different camera position and different background details.",
     "Never reuse or copy an earlier image; never add text to fix a problem.",
+]
+
+
+REIHE = [
+    "This photograph is one tile of a long series in a brand feed; it must look like it belongs to the same photographer and the same day of shooting as all others.",
+    "Repeat the restrained palette, the neutral grade and the calm editorial framing of the series, but never repeat a composition literally.",
+    "The subject is shown honestly and plainly, as a craftsperson would show their work to a neighbour.",
+    "The image stays readable as a small thumbnail: one clear subject, clear contrast between subject and calm zone, no tiny clutter.",
+    "Edges of the frame stay clean: no cut off objects at the borders, no distracting bright spots in the corners.",
+    "Nothing in the image dates it to a specific year: no screens with content, no printed matter, no packaging.",
+    "Nothing suggests danger, damage, crime or haste; the mood is orderly, competent and calm.",
+    "When in doubt between two options, choose the simpler, calmer and more realistic one.",
 ]

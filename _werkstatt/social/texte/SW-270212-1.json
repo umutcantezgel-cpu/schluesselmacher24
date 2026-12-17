@@ -1,0 +1,52 @@
+{
+  "id": "SW-270212-1",
+  "headline": "Ist Ihre Tür nur zugezogen?",
+  "unterzeile": "Dann hält allein die Falle, der Riegel fährt erst beim Abschließen aus",
+  "slides": [],
+  "caption_instagram": "Am Wochenende ist die Tür oft nur zugezogen. Dann hält allein die Falle. Wer das weiß, sieht vor dem Gehen kurz nach dem Schloss.\n\nDie Falle ist der schräge, federnde Teil im Schloss. Sie rastet beim Zuziehen von selbst ins Schließblech ein. Der Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen.\n\nKlemmt oder hakt das Schloss, suchen wir zuerst den Fehler. Ein Einsteckschloss tauschen Sie, wenn es klemmt, hakt oder defekt ist. Dann tauschen wir das Teil, das nicht mehr richtig arbeitet. Oft genügt der Austausch einzelner Teile, statt die ganze Tür zu ersetzen.\n\nDornmaß, Entfernung und Stulpmaß entscheiden darüber, welches Schloss passt. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ist die Tür nur zugezogen, hält sie allein die Falle. Der Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen.\n\nKlemmt oder hakt das Schloss, suchen wir zuerst den Fehler. Ein Einsteckschloss tauschen Sie, wenn es klemmt, hakt oder defekt ist. Oft genügt der Austausch einzelner Teile.\n\nDornmaß, Entfernung und Stulpmaß entscheiden darüber, welches Schloss passt. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Einsteckschloss und Schließblech arbeiten zusammen. Beide müssen zur Tür passen, sonst klemmt sie.\n\nDie Falle ist der schräge, federnde Teil im Schloss. Sie rastet beim Zuziehen von selbst ins Schließblech ein. Der Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen. Ist die Tür nur zugezogen, hält sie allein die Falle.\n\nDas Schließblech sitzt im Türrahmen gegenüber dem Schloss, und in seine Öffnungen greifen Falle und Riegel. Sitzt es falsch, klemmt die Tür oder fällt nicht sauber ins Schloss.\n\nEin Einsteckschloss tauschen Sie, wenn es klemmt, hakt oder defekt ist. Zuerst suchen wir den Fehler, dann tauschen wir das Teil, das nicht mehr richtig arbeitet. Dornmaß, Entfernung und Stulpmaß entscheiden darüber, welches Schloss passt.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Ist die Tür nur zugezogen, hält sie allein die Falle. Der Riegel fährt erst aus, wenn Sie abschließen. Klemmt oder hakt das Schloss, suchen wir zuerst den Fehler. Dornmaß, Entfernung und Stulpmaß entscheiden darüber, welches Schloss passt. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Ist die Tür nur zugezogen? Dann hält allein die Falle.",
+  "hashtags_thema": ["Einsteckschloss", "Türsicherheit", "Schließblech"],
+  "alt_text": "KI-generierte Illustration: Nahaufnahme eines Einsteckschlosses aus gebürstetem Stahl in der Kante einer weißen Holztür, die schräge Falle ragt leicht aus dem Gehäuse.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Nur zugezogen, dann hält die Falle", "zitat": "Ist die Tür nur zugezogen, hält sie allein die Falle."},
+    {"aussage": "Riegel fährt erst beim Abschließen aus", "zitat": "Er fährt erst aus, wenn Sie abschließen."},
+    {"aussage": "Falle ist der schräge, federnde Teil", "zitat": "Die Falle ist der schräge, federnde Teil im Schloss."},
+    {"aussage": "Schließblech gegenüber dem Schloss", "zitat": "Das Schließblech sitzt im Türrahmen gegenüber dem Schloss, und in seine Öffnungen greifen Falle und Riegel."},
+    {"aussage": "Wann ein Tausch nötig ist", "zitat": "Ein Einsteckschloss tauschen Sie, wenn es klemmt, hakt oder defekt ist."},
+    {"aussage": "Maße bestimmen das Schloss", "zitat": "Dornmaß, Entfernung und Stulpmaß entscheiden darüber, welches Schloss passt."}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "tuer"],
+    "kamera": "nah",
+    "camera_angle": "close eye level view from the open side of the door, the lock case fills the centre of the frame",
+    "subject_main": "a brushed steel mortise lock set into the edge of a white painted wooden door, with the angled latch bolt slightly out of the case and the lever handle above it",
+    "subject_details": [
+      "The lock case is a flat steel box fitted flush into a rectangular pocket in the door edge",
+      "The angled latch bolt at the front has a smooth rounded tip and springs back under light pressure",
+      "The straight deadbolt stays inside the case with its tip hidden",
+      "The lever handle is brushed steel and points towards the hinge side of the door",
+      "A round steel escutcheon sits on the outer side of the door next to the lock case",
+      "The white paint around the lock case shows small chips where the pocket was cut",
+      "The strike plate on the door frame is a flat steel plate, out of focus at the edge of the frame"
+    ],
+    "counts": ["exactly one lock case", "exactly one lever handle"],
+    "scene_location": "a plain interior hallway of an older apartment in winter daylight, with pale walls",
+    "scene_details": [
+      "A plain wall with a soft shadow runs along the right side of the frame, out of focus",
+      "The floorboards at the bottom of the frame are old and slightly worn",
+      "A small wooden coat hook sits on the wall far out of focus"
+    ],
+    "props_allowed": ["a small wooden coat hook out of focus", "a plain wall out of focus"],
+    "props_forbidden": ["papers", "keys with markings", "name plates", "price tags", "door bells with names"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, practical reassurance about a secure door before leaving home",
+    "story_en": "a steel door lock with its angled latch bolt in a quiet winter hallway",
+    "focus_point_en": "the angled latch bolt in the edge of the door",
+    "pruefen_de": "Genau ein Schloss, genau ein Drücker, keine Schrift oder Prägung, keine Papiere, keine Marken, untere Bildhälfte ruhig für die Textzone."
+  }
+}

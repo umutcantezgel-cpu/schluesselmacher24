@@ -1,0 +1,50 @@
+{
+  "id": "SW-270219-1",
+  "headline": "Entfernung: der Lochabstand in der Tür",
+  "unterzeile": "Der senkrechte Abstand zwischen Drückernuss und Zylinderloch, einfach erklärt",
+  "slides": [],
+  "caption_instagram": "Entfernung klingt nach Bauplan, ist beim Schloss aber ein Maß, das zählt. Hier steht, was es bedeutet.\n\nDie Entfernung ist der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs im Einsteckschloss. Schloss und Beschlag brauchen dieselbe Entfernung. Sonst passt der Beschlag nicht über Drücker und Zylinder.\n\nIm Alltag heißt das: Beim Tausch von Schloss oder Beschlag muss die Entfernung zusammenpassen.\n\nEntfernung, Dornmaß und Stulpmaß bestimmen zusammen, welches Einsteckschloss in die Tür passt.\n\nWenn Sie unsicher sind, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Entfernung: Der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs im Einsteckschloss. Schloss und Beschlag brauchen dieselbe Entfernung, sonst passt der Beschlag nicht über Drücker und Zylinder.\n\nEntfernung, Dornmaß und Stulpmaß bestimmen zusammen, welches Einsteckschloss in die Tür passt. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Die Entfernung gehört zu den Maßen, die beim Schloss zusammenpassen müssen.\n\nDie Entfernung ist der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs im Einsteckschloss. Schloss und Beschlag brauchen dieselbe Entfernung. Sonst passt der Beschlag nicht über Drücker und Zylinder.\n\nFür die Auswahl bestimmen Entfernung, Dornmaß und Stulpmaß zusammen, welches Einsteckschloss in die Tür passt. Wer Schloss oder Beschlag ersetzt, sollte diese Maße vorab prüfen.\n\nFür Planer, Verwalter und Betriebe gilt: Schließtechnik und Beschlag sind eine Einheit. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Entfernung ist der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs im Einsteckschloss. Schloss und Beschlag brauchen dieselbe Entfernung. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Entfernung: Abstand von Drückernuss zu Zylinderloch",
+  "hashtags_thema": ["Einsteckschloss", "Beschlag", "Lochabstand"],
+  "alt_text": "KI-generierte Illustration: ein stählernes Einsteckschloss mit Riegel und Zylinderöffnung liegt flach auf einem dunklen Schieferbrett, aus nächster Nähe fotografiert.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Definition der Entfernung", "zitat": "Die Entfernung ist der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs im Einsteckschloss."},
+    {"aussage": "Schloss und Beschlag gleiche Entfernung", "zitat": "Schloss und Beschlag brauchen dieselbe Entfernung."},
+    {"aussage": "Sonst passt der Beschlag nicht", "zitat": "Sonst passt der Beschlag nicht über Drücker und Zylinder."},
+    {"aussage": "Zusammenspiel der Maße", "zitat": "Entfernung, Dornmaß und Stulpmaß bestimmen zusammen, welches Einsteckschloss in die Tür passt."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "tuer"],
+    "kamera": "makro",
+    "camera_angle": "very close view from slightly above, the lock case fills the frame width and the near edge is slightly out of focus",
+    "subject_main": "a steel mortise lock case lying flat on a dark slate slab, its spindle hole and cylinder opening facing the camera",
+    "subject_details": [
+      "The case is a flat rectangle with rounded corners and a straight front edge",
+      "The spindle hole sits in the middle of the case, the cylinder opening sits above it in a clean round recess",
+      "A bolt with a rounded tip sticks out from the side of the case",
+      "The steel has a fine brushed finish with faint machining marks",
+      "Two small screw holes are countersunk at the corners of the case, plain and clean",
+      "The slate surface shows a fine grain and a cool grey tone"
+    ],
+    "counts": ["exactly one lock case", "exactly one bolt"],
+    "scene_location": "a dark slate slab in a small workshop in winter, soft daylight from the side",
+    "scene_details": [
+      "The slab edge is visible at the bottom of the frame, slightly out of focus",
+      "A dark grey wool cloth lies far back at the top edge, blurred",
+      "The slab surface is clean and smooth"
+    ],
+    "props_allowed": ["a dark grey cloth, blurred"],
+    "props_forbidden": ["packaging", "price tags", "paper", "measuring scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "precise, calm technical detail; the spindle hole and cylinder opening in focus",
+    "story_en": "a steel lock case with its openings laid out clearly on a dark slab",
+    "focus_point_en": "the spindle hole and the cylinder opening in the steel case",
+    "pruefen_de": "Genau ein Einsteckschloss, genau ein Riegel, keine Schrift oder Prägung, Textzone unten, untere Bildhälfte ruhig für Text."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "SW-270315-2",
+  "headline": "Ein Schlüssel für mehrere Türen",
+  "unterzeile": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung",
+  "slides": [],
+  "caption_instagram": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Jeder mitgelieferte Schlüssel sperrt jede dieser Türen. Sie brauchen dann nur noch einen Schlüssel statt eines ganzen Bundes.\n\nMessen Sie jeden vorhandenen Zylinder einzeln aus. Die Bauform wählen Sie für jede Tür einzeln. Für die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen.\n\nWichtig: Bei einer Gleichschließung öffnet jeder Schlüssel jede Tür. Sobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Jeder mitgelieferte Schlüssel sperrt jede dieser Türen, und Sie brauchen nur noch einen Schlüssel statt eines ganzen Bundes.\n\nWichtig: Bei einer Gleichschließung öffnet jeder Schlüssel jede Tür. Sobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Die Gleichschließung ist für viele Objekte der einfachste Weg zu einem Schlüssel für mehrere Türen. Alle Zylinder einer Bestellung bekommen dieselbe Schließung, und jeder mitgelieferte Schlüssel sperrt jede dieser Türen.\n\nFür die Planung gilt: Messen Sie jeden vorhandenen Zylinder einzeln aus. Die Bauform wählen Sie für jede Tür einzeln. Für die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen.\n\nDie Grenze ist klar. Bei einer Gleichschließung öffnet jeder Schlüssel jede Tür. Sobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage. Dann legen Sie fest, wer welche Tür öffnet.\n\nWir beraten Hausverwaltungen, Betriebe und Planer gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Jeder mitgelieferte Schlüssel sperrt jede dieser Türen. Sobald festgelegt werden soll, wer welche Tür öffnet, ist eine Schließanlage der richtige Weg. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Gleichschließung: ein Schlüssel für mehrere Türen",
+  "hashtags_thema": ["Gleichschließung", "Schließanlage", "Zylinder"],
+  "alt_text": "KI-generierte Illustration: drei gleiche Stahlschlüssel mit identischem Schnitt liegen in einer geraden Reihe auf einem hellen Holzbrett.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Dieselbe Schließung", "zitat": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung."},
+    {"aussage": "Jeder Schlüssel sperrt jede Tür", "zitat": "Jeder mitgelieferte Schlüssel sperrt jede dieser Türen."},
+    {"aussage": "Maße je Zylinder", "zitat": "Messen Sie jeden vorhandenen Zylinder einzeln aus."},
+    {"aussage": "Bauform nicht entscheidend", "zitat": "Für die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen."},
+    {"aussage": "Schließanlage nötig", "zitat": "Sobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage."}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel"],
+    "kamera": "weit",
+    "camera_angle": "eye level across a pale board, the keys lie in a straight row across the left two thirds of the frame",
+    "subject_main": "three identical steel keys lying in a straight row on a pale wooden board, each with the same cut pattern",
+    "subject_details": [
+      "Each key has a plain oval bow without any engraving",
+      "The cut patterns are identical and line up along the bit",
+      "The keys lie parallel and evenly spaced on the board",
+      "The steel surface is satin finished with fine machining marks",
+      "The board has a clean surface with faint grain lines",
+      "The right end of the frame stays empty and calm"
+    ],
+    "counts": ["exactly three keys, all identical"],
+    "scene_location": "a plain workshop table in a small workshop in winter, pale wooden board",
+    "scene_details": [
+      "Daylight falls from the left across the table",
+      "A folded dark cloth lies far out of focus at the lower edge",
+      "Tools rest far out of focus at the back of the table"
+    ],
+    "props_allowed": ["a folded dark cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "orderly and precise, one key for several doors",
+    "story_en": "three identical keys from one order lined up on a clean board",
+    "focus_point_en": "the cut patterns of the keys in the left half",
+    "pruefen_de": "Genau drei gleiche Schlüssel in einer Reihe, keine Schrift oder Prägung, keine Personen, rechte Bildhälfte ruhig für Text."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "SW-270202-1",
+  "headline": "Was ist eine Stiftzuhaltung?",
+  "unterzeile": "Das Prinzip im Profilzylinder, das den Kern sperrt",
+  "slides": [],
+  "caption_instagram": "Was ist eine Stiftzuhaltung? Die Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder.\n\nIn mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander. Eine Feder drückt sie in den Kern. Ohne Schlüssel sperren die Stifte den Kern.\n\nDer passende Schlüssel schiebt jedes Stiftpaar so weit, dass die Trennstelle genau an der Trennlinie zwischen Kern und Gehäuse liegt. Erst dann lässt sich der Kern drehen.\n\nDie Tiefe der Einschnitte am Schlüssel bestimmt, welche Stiftlängen passen. Diese Kombination heißt Schließung.\n\nWenn Sie wissen möchten, was in Ihrem Zylinder steckt, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Was ist eine Stiftzuhaltung? Die Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder. In mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander, eine Feder drückt sie in den Kern.\n\nDer passende Schlüssel schiebt jedes Stiftpaar so weit, dass die Trennstelle an der Trennlinie zwischen Kern und Gehäuse liegt. Erst dann lässt sich der Kern drehen.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Fachbegriff der Woche: die Stiftzuhaltung.\n\nDie Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder. In mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander, eine Feder drückt sie in den Kern. Ohne Schlüssel sperren die Stifte den Kern.\n\nDer passende Schlüssel schiebt jedes Stiftpaar so weit, dass die Trennstelle zwischen den beiden Stiften genau an der Trennlinie zwischen Kern und Gehäuse liegt. Erst dann lässt sich der Kern drehen.\n\nFür die Praxis heißt das: Die Tiefe der Einschnitte am Schlüssel bestimmt, welche Stiftlängen passen. Diese Kombination heißt Schließung.\n\nWer Zylinder auswählt oder Schließungen betreut, sollte diese Grundlagen kennen. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Die Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder. Kernstift und Gehäusestift liegen in mehreren Bohrungen übereinander, eine Feder drückt sie in den Kern. Ohne Schlüssel sperren die Stifte den Kern. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Stiftzuhaltung: was im Profilzylinder den Kern sperrt",
+  "hashtags_thema": ["Stiftzuhaltung", "Profilzylinder", "Schließung"],
+  "alt_text": "KI-generierte Illustration: ein aufgeschnittenes Zylinder-Schnittmodell aus Stahl auf dunklem Holz, mit einer Reihe Stifte und kleinen Federn in den Bohrungen.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Verbreitetes Prinzip im Profilzylinder", "zitat": "Die Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder."},
+    {"aussage": "Kernstift und Gehäusestift übereinander", "zitat": "In mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander, eine Feder drückt sie in den Kern."},
+    {"aussage": "Ohne Schlüssel sperren die Stifte den Kern", "zitat": "Ohne Schlüssel sperren die Stifte den Kern."},
+    {"aussage": "Trennstelle an der Trennlinie", "zitat": "die Trennstelle zwischen den beiden Stiften genau an der Trennlinie zwischen Kern und Gehäuse liegt"},
+    {"aussage": "Einschnitte bestimmen die Stiftlängen", "zitat": "Die Tiefe der Einschnitte am Schlüssel bestimmt, welche Stiftlängen passen."},
+    {"aussage": "Begriff Schließung", "zitat": "Diese Kombination heißt Schließung."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "werkzeug"],
+    "kamera": "nah",
+    "camera_angle": "close side view slightly from above, the cut cylinder fills the lower two thirds of the frame, the top area stays calm",
+    "subject_main": "a cross-sectioned steel profile cylinder model lying on a dark bench, the pin chambers open to view and short metal pins standing in a row",
+    "subject_details": [
+      "The cut surface shows several round bores in a straight row, each with a short pin pair one above the other",
+      "Each pin pair sits in its bore with a small coil spring above the top pin, pressing the pins down",
+      "The pins are short cylinders of slightly different lengths, with clean rounded ends",
+      "The steel cut surface is smooth and slightly reflective, with fine machining lines",
+      "A thin dividing line runs along the cut between the inner core and the outer housing",
+      "The bench surface is clean and shows a faint wood grain"
+    ],
+    "counts": ["exactly one cylinder", "exactly one row of bores"],
+    "scene_location": "a dark wooden workbench inside a small workshop in winter",
+    "scene_details": [
+      "Soft daylight falls from the side across the bench",
+      "A folded dark cloth lies far out of focus at the edge of the bench",
+      "The background is a plain wall in a soft neutral tone",
+      "The wood surface shows a few small pale marks from use"
+    ],
+    "props_allowed": ["a folded dark cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "other keys", "printed material"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear explanation of a lock principle; a cut-open cylinder showing its pins and springs",
+    "story_en": "a cut-open steel cylinder model with its pins and springs on a dark workbench",
+    "focus_point_en": "the row of pins and springs in the cut cylinder",
+    "pruefen_de": "Genau ein Zylinder als Schnittmodell, eine Reihe Stiftpaare mit Federn, keine Schrift oder Prägung, obere Bildhälfte ruhig für Text."
+  }
+}

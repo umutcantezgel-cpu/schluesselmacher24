@@ -1,0 +1,52 @@
+{
+  "id": "SW-270303-3",
+  "headline": "Nimmt jedes Fahrzeug jeden Schlüssel an?",
+  "unterzeile": "Ein Blick auf das Steuergerät, den Rechner im Fahrzeug",
+  "slides": [],
+  "caption_instagram": "Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Doch nimmt jedes Fahrzeug jeden Schlüssel an?\n\nDas Steuergerät ist der Rechner im Fahrzeug. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Wir tragen den Schlüssel im Steuergerät ein.\n\nBei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nAuflösung: Nein. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Das Steuergerät ist der Rechner im Fahrzeug, und wir tragen den Schlüssel dort ein.",
+  "caption_facebook": "Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Doch nimmt jedes Fahrzeug jeden Schlüssel an?\n\nDas Steuergerät ist der Rechner im Fahrzeug. Wir tragen den Schlüssel im Steuergerät ein. Bei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Nein. Ein Fahrzeug nimmt nicht jeden Schlüssel an.",
+  "caption_linkedin": "Ein Hinweis für alle, die Fahrzeuge im Betrieb haben: Das Steuergerät bestimmt, welche Schlüssel ein Fahrzeug annimmt.\n\nDas Steuergerät ist der Rechner im Fahrzeug. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Wir tragen den Schlüssel im Steuergerät ein.\n\nWird ein Steuergerät getauscht, müssen die vorhandenen Schlüssel oft neu angelernt werden. Das gehört bei der Planung deshalb mit in den Blick.\n\nBei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können.\n\nUnser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Ein Fahrzeug nimmt nicht jeden Schlüssel an. Das Steuergerät ist der Rechner im Fahrzeug, und wir tragen den Schlüssel dort ein. Wird ein Steuergerät getauscht, müssen vorhandene Schlüssel oft neu angelernt werden. Solche Fälle prüfen wir vorab. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Quiz: Nimmt jedes Fahrzeug jeden Schlüssel an?",
+  "hashtags_thema": ["Autoschlüssel", "Steuergerät", "Fahrzeugtechnik"],
+  "alt_text": "KI-generierte Illustration: ein dunkelgraues Steuergerät aus Kunststoff mit einem schwarzen Steckverbinder liegt auf einem grauen Tuch auf einer Werkbank, im Hintergrund unscharf ein Stahlregal.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Das Steuergerät ist der Rechner im Fahrzeug", "zitat": "Das Steuergerät ist der Rechner im Fahrzeug."},
+    {"aussage": "Nicht jeder Schlüssel wird angenommen", "zitat": "Ein Fahrzeug nimmt nicht jeden Schlüssel an."},
+    {"aussage": "Schlüssel wird im Steuergerät eingetragen", "zitat": "Wir tragen den Schlüssel im Steuergerät ein."},
+    {"aussage": "Neu anlernen nach Tausch", "zitat": "Wird ein Steuergerät getauscht, müssen die vorhandenen Schlüssel oft neu angelernt werden."},
+    {"aussage": "Herstellerzugang bei einzelnen Fahrzeugen", "zitat": "Bei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei."},
+    {"aussage": "Vorabprüfung solcher Fälle", "zitat": "Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können."},
+    {"aussage": "Nachweis Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+  ],
+  "motiv": {
+    "objektklassen": ["elektronik", "fahrzeug"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level across a steel workbench, the control unit in the lower half of the frame, slightly to the right of centre",
+    "subject_main": "a dark grey plastic automotive control unit with a black multi pin connector plugged into one side, resting on a folded light grey cloth on a steel workbench",
+    "subject_details": [
+      "The housing is a rectangular box with rounded corners and a fine matt surface",
+      "The black connector is pushed fully into a socket on the side of the housing and its locking tab is visible",
+      "The contact pins inside the connector are clean and evenly spaced",
+      "Four small steel mounting ears with holes stick out from the base of the housing",
+      "The cloth beneath the unit has soft folds and a clean edge",
+      "The steel workbench behind the cloth shows fine brushed grain"
+    ],
+    "counts": ["exactly one control unit", "exactly one connector plug"],
+    "scene_location": "a tidy steel workbench inside a small automotive workshop in late winter",
+    "scene_details": [
+      "A plain steel shelf stands out of focus at the back of the room",
+      "The workshop floor is pale concrete with no objects on it",
+      "The light is soft and even, falling from the upper left"
+    ],
+    "props_allowed": ["a folded light grey cloth", "a steel shelf out of focus"],
+    "props_forbidden": ["car parts with markings", "vehicle registration papers", "price tags", "tools with scales", "people"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "careful technical work on the vehicle electronics, calm and exact",
+    "story_en": "a control unit lying ready on a clean workbench, its connector in place",
+    "focus_point_en": "the black connector in its socket",
+    "pruefen_de": "Genau ein Steuergerät, genau ein Stecker, keine Schrift, keine Marke, keine Hände, obere Bildhälfte ruhig für die Textzone."
+  }
+}

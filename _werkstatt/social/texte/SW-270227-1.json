@@ -1,0 +1,53 @@
+{
+  "id": "SW-270227-1",
+  "headline": "Motorschloss, einfach erklärt",
+  "unterzeile": "Ein Einsteckschloss mit Motor, das auf ein Signal die Riegel ein- oder ausfährt",
+  "slides": [],
+  "caption_instagram": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus.\n\nDas Signal kommt zum Beispiel vom Wandleser, von einem Taster oder von einer Zutrittskontrolle. Dafür braucht es Strom im Türblatt.\n\nFehlt dieser Strom, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion.\n\nAn Fluchttüren gibt es Motorschlösser mit Panikfunktion. Sie geben den Weg nach draußen frei und schützen verriegelt trotzdem gegen Einbruch.\n\nMöchten Sie wissen, welches Schloss zu Ihrer Tür passt? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus, etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle.\n\nFehlt der Strom im Türblatt, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. An Fluchttüren gibt es Motorschlösser mit Panikfunktion.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Begriff aus der Tür- und Schließtechnik, der in Planung und Betrieb regelmäßig auftaucht: das Motorschloss.\n\nEin Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus. Das Signal kommt zum Beispiel vom Wandleser, von einem Taster oder von einer Zutrittskontrolle.\n\nFür die Planung heißt das: Dafür braucht es Strom im Türblatt. Fehlt dieser, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion.\n\nAn Fluchttüren gibt es Motorschlösser mit Panikfunktion. Sie geben den Weg nach draußen frei und schützen verriegelt trotzdem gegen Einbruch.\n\nWir beraten dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_google": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus, etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Motorschloss: Riegel per Signal, Motor im Schloss",
+  "hashtags_thema": ["Motorschloss", "Zutrittskontrolle", "Schließtechnik"],
+  "alt_text": "KI-generierte Illustration: halbnahe Ansicht eines Einsteckschlosses mit kompaktem Motorgehäuse an der Kante einer hellen Eichenholztür, ein dünnes Kabel führt in das Holz.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Einsteckschloss mit eingebautem Motor", "zitat": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor."},
+    {"aussage": "Riegel per Signal ein- und ausfahren", "zitat": "Auf ein Signal fährt der Motor die Riegel ein oder aus"},
+    {"aussage": "Signalquellen", "zitat": "etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle."},
+    {"aussage": "Strom im Türblatt nötig", "zitat": "Dafür braucht es Strom im Türblatt."},
+    {"aussage": "Antrieb auf vorhandenen Zylinder", "zitat": "lässt sich ein Antrieb auf den vorhandenen Zylinder setzen."},
+    {"aussage": "Panikfunktion an Fluchttüren", "zitat": "An Fluchttüren gibt es Motorschlösser mit Panikfunktion."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schloss", "tuer"],
+    "kamera": "halbnah",
+    "camera_angle": "half close view from the front at eye level, the lock sits in the upper middle of the frame and the lower part stays free",
+    "subject_main": "a mortise lock with a compact dark grey motor housing set into the edge of a light oak door leaf, a thin cable running from the housing into the wood",
+    "subject_details": [
+      "The lock case is a rectangular steel box with rounded corners, set flush into a milled pocket in the door edge",
+      "The compact motor housing sits on one side of the lock case with a short round shaft",
+      "The bolt is retracted and shows as a flat steel tongue at the edge of the door",
+      "A thin cable enters the door leaf through a small drilled hole beside the lock",
+      "The light oak planks of the door run vertically with a fine grain",
+      "Fine machining marks are visible on the steel surface of the lock case",
+      "The surface of the door around the lock is smooth and without scratches"
+    ],
+    "counts": ["exactly one mortise lock", "exactly one motor housing", "exactly one door leaf"],
+    "scene_location": "an interior hallway with pale plaster walls in winter daylight and a wooden floor softly out of focus",
+    "scene_details": [
+      "Soft light falls from the side onto the door edge",
+      "The wall next to the door is smooth plaster without marks",
+      "A folded dark cloth lies out of focus on a wooden chest at the far wall"
+    ],
+    "props_allowed": ["a wooden chest out of focus", "a folded dark cloth"],
+    "props_forbidden": ["keys", "packaging", "price tags", "paper documents", "tools with scales", "wall switches"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a clean close view of a modern lock mechanism in a calm home, technical and reliable",
+    "story_en": "a mortise lock with a small motor housing set into a light oak door in a calm hallway",
+    "focus_point_en": "the motor housing beside the lock case",
+    "pruefen_de": "Genau ein Einsteckschloss, genau ein Motorgehäuse, genau ein Türblatt, keine Schrift oder Prägung, keine Hände, untere Bildhälfte ruhig für Text."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "SW-270321-1",
+  "headline": "Was ist ein Zusatzschloss?",
+  "unterzeile": "Es verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss.",
+  "slides": [],
+  "caption_instagram": "Was ist ein Zusatzschloss? Hier in einfachen Worten, was der Begriff im Alltag bedeutet.\n\nEin Zusatzschloss verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss. Es gibt Zusatzschlösser auch für Fenster und Fenstertüren.\n\nBei Fenstertüren sitzt ein solches Schloss etwa an der Griffseite, mit Drehknauf und Schlüssel. An Ladeneingängen mit Glastür finden Sie oft einen Zylinder und ein Zusatzschloss.\n\nEin Schutzbeschlag deckt den Zylinder gegen Ziehen und Abbrechen ab. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar, welche Lösung zu Ihrer Tür passt.",
+  "caption_facebook": "Was ist ein Zusatzschloss? Ein Zusatzschloss verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss.\n\nEs gibt Zusatzschlösser auch für Fenster und Fenstertüren, etwa an der Griffseite mit Drehknauf und Schlüssel.\n\nEin Schutzbeschlag deckt den Zylinder gegen Ziehen und Abbrechen ab. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Das Zusatzschloss ist ein Begriff aus dem mechanischen Schutz von Türen. Hier die Einordnung für Hausverwaltungen, Betriebe und Planer.\n\nEin Zusatzschloss verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss. Damit ist es eine Ergänzung zur bestehenden Tür und kein Ersatz für sie.\n\nEs gibt Zusatzschlösser auch für Fenster und Fenstertüren, etwa an der Griffseite mit Drehknauf und Schlüssel.\n\nAn Ladeneingängen mit Glastür finden Sie oft einen Zylinder und ein Zusatzschloss. Ein Schutzbeschlag deckt den Zylinder gegen Ziehen und Abbrechen ab.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Was ist ein Zusatzschloss? Ein Zusatzschloss verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss. Es gibt Zusatzschlösser auch für Fenster und Fenstertüren. Ein Schutzbeschlag deckt den Zylinder gegen Ziehen und Abbrechen ab. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Lexikon: Was ist ein Zusatzschloss?",
+  "hashtags_thema": ["Zusatzschloss", "Fenstertür", "Schutzbeschlag"],
+  "alt_text": "KI-generierte Illustration: eine weiß lackierte Holz-Glastür mit messingfarbenem Drehknauf und einem kleinen Schlüsselschloss an der Griffseite, im weichen Frühlingslicht vor einem Garten.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Begriff Zusatzschloss", "zitat": "Ein Zusatzschloss verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss."},
+    {"aussage": "Zusatzschlösser für Fenstertüren", "zitat": "Es gibt Zusatzschlösser auch für Fenster und Fenstertüren, etwa an der Griffseite mit Drehknauf und Schlüssel."},
+    {"aussage": "Ladeneingänge mit Glastür", "zitat": "An Ladeneingängen mit Glastür finden Sie oft einen Zylinder und ein Zusatzschloss."},
+    {"aussage": "Schutzbeschlag deckt den Zylinder ab", "zitat": "Ein Schutzbeschlag deckt den Zylinder gegen Ziehen und Abbrechen ab."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "schloss"],
+    "kamera": "weit",
+    "camera_angle": "wide eye level view of a small house side from across a garden path, the glazed door fills the lower centre of the frame, the upper third stays calm and plain",
+    "subject_main": "a white painted wooden glazed door with a brass turn knob and a small keyed lock on the handle side, closed",
+    "subject_details": [
+      "The upper half of the door has glazed panes set in white painted wooden frames",
+      "The brass turn knob sits on the handle side at a natural height, round and smooth",
+      "A small keyed lock sits just below the knob, its keyhole facing outwards",
+      "A thin shadow of the frame falls onto the wooden threshold",
+      "The lower part of the door is solid white painted wood with a plain panel",
+      "Pale spring sky reflects faintly in the glass"
+    ],
+    "counts": ["exactly one glazed door", "exactly one brass turn knob"],
+    "scene_location": "the side of a small house in a quiet lane in spring, a light grey gravel path in front of the door, young green shrubs in the background",
+    "scene_details": [
+      "The gravel path is light grey and tidy",
+      "Young green shrubs stand out of focus at the left edge",
+      "Soft morning light comes from the left across the wall",
+      "The upper third of the frame stays calm and plain sky"
+    ],
+    "props_allowed": ["clay pot out of focus"],
+    "props_forbidden": ["house numbers", "mailboxes", "parked cars", "name plates", "packaging"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm reassurance; an extra lock on a glazed garden door in spring",
+    "story_en": "a white glazed door with a brass knob and a small lock in a quiet spring garden",
+    "focus_point_en": "the brass turn knob and the small lock on the handle side",
+    "pruefen_de": "Genau eine Glastür mit einem Drehknauf, keine Marken, keine Schrift oder Symbole, keine Ziffern, keine Personen, keine Hausnummer; die obere Bildhälfte bleibt ruhig und leer für Text."
+  }
+}

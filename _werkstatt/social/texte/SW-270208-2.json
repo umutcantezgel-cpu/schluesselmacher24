@@ -1,0 +1,51 @@
+{
+  "id": "SW-270208-2",
+  "headline": "Fluchttüren: von innen öffnen lassen",
+  "unterzeile": "Panikschloss, Beschlag und Zylinder aufeinander abgestimmt",
+  "slides": [],
+  "caption_instagram": "Eine Fluchttür muss sich im Notfall von innen öffnen lassen. Das klingt selbstverständlich, verlangt aber die passende Technik an der richtigen Tür.\n\nWir prüfen die Tür vor Ort und stimmen die Technik darauf ab. Schloss, Beschlag und Zylinder werden aufeinander abgestimmt.\n\nZu unseren Leistungen gehören Panikschlösser und Panikstangen. Die Anforderungen hängen vom Gebäude ab und müssen vorab geklärt werden.\n\nSprechen Sie uns am besten früh an. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar und klären gemeinsam, was an Ihrer Tür nötig ist.",
+  "caption_facebook": "Eine Fluchttür muss sich im Notfall von innen öffnen lassen. Wir prüfen Ihre Tür vor Ort und stimmen die Technik darauf ab.\n\nZu unseren Leistungen gehören Panikschlösser und Panikstangen. Die Anforderungen hängen vom Gebäude ab und müssen vorab geklärt werden.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Betriebe, Objekte und Hausverwaltungen ist die Fluchttür ein Punkt, der früh geklärt werden sollte.\n\nEine Fluchttür muss sich im Notfall von innen öffnen lassen. Dafür muss die Technik zur Tür passen: Schloss, Beschlag und Zylinder werden aufeinander abgestimmt. Wir prüfen die Tür vor Ort, bevor die Technik festgelegt wird.\n\nZu unseren Leistungen gehören Panikschlösser und Panikstangen. Die Anforderungen hängen vom Gebäude ab und müssen vorab geklärt werden. Wer eine Objekttür plant, sollte deshalb früh anfragen.\n\nFragen zur Planung beantworten wir Ihnen gern aus Wetzlar und dem Lahn-Dill-Kreis.",
+  "caption_google": "Fluchttüren müssen sich im Notfall von innen öffnen lassen. Wir prüfen Ihre Tür vor Ort und stimmen Schloss, Beschlag und Zylinder aufeinander ab. Zu unseren Leistungen gehören Panikschlösser und Panikstangen. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Fluchttüren: Technik passend zum Gebäude",
+  "hashtags_thema": ["Fluchttür", "Panikschloss"],
+  "alt_text": "KI-generierte Illustration: eine graue Stahltür mit waagerechter Stange und kleinem Zylinderschloss in einem hellen Flur, Blick von innen, im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Fluchttür muss von innen öffnen lassen", "zitat": "Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen."},
+    {"aussage": "Technik wird vor Ort abgestimmt", "zitat": "Wir prüfen Ihre Tür vor Ort und stimmen die Technik darauf ab."},
+    {"aussage": "Panikschlösser und Panikstangen", "zitat": "Panikschlösser und Panikstangen im Rahmen unserer Leistungen"},
+    {"aussage": "Schloss, Beschlag und Zylinder abgestimmt", "zitat": "Schloss, Beschlag und Zylinder aufeinander abgestimmt"},
+    {"aussage": "Anforderungen hängen vom Gebäude ab", "zitat": "Die Anforderungen hängen vom Gebäude ab und müssen vorab geklärt werden"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "schloss"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level from inside the room, the door sits in the left two thirds of the frame and the right third stays calm",
+    "subject_main": "a grey painted steel fire exit door with a horizontal push bar running across its width and a small cylinder lock at the side of the bar",
+    "subject_details": [
+      "The push bar is a long straight steel tube with rounded ends, mounted at a natural height across the door leaf",
+      "The bar is fixed to the door leaf at plain fixing points",
+      "A small round cylinder lock sits in the door leaf above the bar, its cylinder flush with the steel",
+      "The door frame is a plain steel frame set into a pale wall",
+      "The door leaf is a plain flat panel with no decoration",
+      "The floor in front of the door is grey concrete with a faint sheen",
+      "A door closer arm is mounted at the top of the door"
+    ],
+    "counts": ["exactly one door", "exactly one push bar", "exactly one cylinder lock"],
+    "scene_location": "an interior corridor of a commercial building in winter, the corridor plain and clean",
+    "scene_details": [
+      "The wall beside the door is pale plaster, softly out of focus",
+      "A small wooden bench stands at the far end of the corridor, out of focus",
+      "The floor shows faint marks of foot traffic but no dirt"
+    ],
+    "props_allowed": ["a small wooden bench out of focus"],
+    "props_forbidden": ["house numbers", "parked trolleys", "fire extinguishers", "packaging"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm safety; a clear escape route that opens from inside",
+    "story_en": "a plain steel fire exit door in a quiet building corridor",
+    "focus_point_en": "the push bar across the door leaf",
+    "pruefen_de": "Genau eine Fluchttür, genau eine Stange, genau ein Zylinderschloss, keine Schrift oder Prägung, keine Marke, rechte Bildhälfte ruhig für Text."
+  }
+}

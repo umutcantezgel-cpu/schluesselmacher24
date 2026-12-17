@@ -1,0 +1,52 @@
+{
+  "id": "SW-270130-2",
+  "headline": "Tür an mehreren Punkten schließen",
+  "unterzeile": "Austausch, Einstellung und Nachrüstung für Haus- und Wohnungseingangstüren",
+  "slides": [],
+  "caption_instagram": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten. Ob Sie sie austauschen, einstellen oder nachrüsten lassen möchten, hängt von Ihrer Tür ab.\n\nWir tauschen Mehrfachverriegelungen an Haus- und Wohnungseingangstüren aus, stellen sie ein und rüsten sie nach. Ein Austausch kommt in Betracht, wenn die Verriegelung defekt ist. Eine Nachrüstung ist möglich, wenn Ihre Tür dafür geeignet ist.\n\nZum Einstellen gehören Falle, Riegel und Bolzen. Die Verriegelung wird auf Beschlag und Zylinder abgestimmt.\n\nDen Einstieg bildet eine Anfrage über unsere Seite.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Wir sind im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_facebook": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten. Wir tauschen sie an Haus- und Wohnungseingangstüren aus, stellen sie ein und rüsten sie nach.\n\nEin Austausch kommt in Betracht, wenn die Verriegelung defekt ist. Eine Nachrüstung ist möglich, wenn Ihre Tür dafür geeignet ist.\n\nDie Verriegelung wird auf Beschlag und Zylinder abgestimmt.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Mehrfachverriegelungen an Haus- und Wohnungseingangstüren: Austausch, Einstellung und Nachrüstung.\n\nEine Mehrfachverriegelung schließt die Tür an mehreren Punkten. Dazu gehört das Einstellen von Falle, Riegeln und Bolzen.\n\nWir tauschen Mehrfachverriegelungen aus, stellen sie ein und rüsten sie nach. Ein Austausch kommt in Betracht, wenn die Verriegelung defekt ist. Die Nachrüstung hängt davon ab, ob Ihre Tür dafür geeignet ist.\n\nDie Verriegelung wird auf Beschlag und Zylinder abgestimmt. Den Einstieg bildet eine Anfrage über unsere Seite.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Beratung gibt es im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Wir tauschen Mehrfachverriegelungen an Haus- und Wohnungseingangstüren aus, stellen sie ein und rüsten sie nach. Ein Austausch kommt in Betracht, wenn die Verriegelung defekt ist. Eine Nachrüstung hängt davon ab, ob Ihre Tür dafür geeignet ist. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Mehrfachverriegelung: Tausch, Einstellung, Nachrüstung",
+  "hashtags_thema": ["Mehrfachverriegelung", "Eingangstür", "Türschloss"],
+  "alt_text": "KI-generierte Illustration: zwei nackte Hände stellen an der offenen Kante einer lackierten Holztür eine Stahlverriegelung mit drei Riegeln mit einem flachen Schraubendreher ein.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Verriegelung an mehreren Punkten", "zitat": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten."},
+    {"aussage": "Austausch, Einstellung und Nachrüstung", "zitat": "Wir tauschen sie an Haus- und Wohnungseingangstüren aus, stellen sie ein und rüsten sie nach."},
+    {"aussage": "Austausch bei Defekt", "zitat": "Austausch, wenn die Verriegelung defekt ist"},
+    {"aussage": "Nachrüstung bei Eignung", "zitat": "Nachrüstung, wenn Ihre Tür dafür geeignet ist"},
+    {"aussage": "Einstellen von Falle, Riegeln und Bolzen", "zitat": "Einstellen von Falle, Riegeln und Bolzen"},
+    {"aussage": "Abstimmung auf Beschlag und Zylinder", "zitat": "Abgestimmt auf Beschlag und Zylinder"},
+    {"aussage": "Einstieg über die Anfrage", "zitat": "Anfrage starten"}
+  ],
+  "motiv": {
+    "objektklassen": ["haende", "tuer", "schloss"],
+    "kamera": "haende",
+    "camera_angle": "close view of the hands from the front at table height, the open door edge fills the lower half of the frame, the upper part of the frame stays calm",
+    "subject_main": "two bare hands adjusting a steel locking mechanism in the open edge of a painted wooden door, a flat screwdriver in one hand",
+    "subject_details": [
+      "Only the hands are visible, cropped at the wrist, and no head or body appears in the frame",
+      "The fingers hold a small flat screwdriver with a plain wooden handle",
+      "The open edge of the door shows a flat steel lock case set into the wood",
+      "Three thin steel rods run out of the lock case towards the top and the bottom of the door",
+      "The painted door edge is smooth and shows a few fine brush marks",
+      "The steel rods are bright and clean with a fine machined finish"
+    ],
+    "counts": ["exactly two hands", "exactly one screwdriver"],
+    "scene_location": "a plain wooden workbench beside an open door in a small workshop in winter, soft daylight from a window",
+    "scene_details": [
+      "A folded dark grey cloth lies far out of focus on the bench",
+      "The light falls softly from the left",
+      "The wall behind is pale plaster"
+    ],
+    "props_allowed": ["flat screwdriver", "folded grey cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "a key ring"],
+    "haende": true,
+    "aussen": false,
+    "intent_en": "careful adjustment of a locking mechanism by hand",
+    "story_en": "hands adjusting the steel rods of a multipoint lock in an open door",
+    "focus_point_en": "the steel locking rods in the open door edge",
+    "pruefen_de": "Nur zwei Hände, kein Kopf, kein Körper, eine Tür mit offener Kante, ein Schraubendreher, keine Schrift, keine Prägung, obere Bildhälfte ruhig für Text."
+  }
+}

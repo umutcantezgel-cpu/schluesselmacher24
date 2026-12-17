@@ -1,0 +1,52 @@
+{
+  "id": "SW-270130-3",
+  "headline": "Wendeschlüssel: gleich auf beiden Seiten",
+  "unterzeile": "Warum sich ein Wendeschlüssel in beiden Lagen stecken lässt",
+  "slides": [],
+  "caption_instagram": "Ein Wendeschlüssel lässt sich in beiden Lagen in den Zylinder stecken. Es ist also gleich, wie herum Sie ihn halten.\n\nDafür ist die Codierung auf beiden Seiten gleich angelegt. Bei vielen Wendeschlüsseln sitzt sie als Bohrmulden auf den flachen Seiten, bei anderen als Einschnitte an beiden Kanten.\n\nWir arbeiten bei Schlüsseln nach Vorlage. Dafür gilt: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Wir sind im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_facebook": "Ein Wendeschlüssel lässt sich in beiden Lagen in den Zylinder stecken. Es ist also gleich, wie herum Sie ihn halten.\n\nDie Codierung ist auf beiden Seiten gleich angelegt. Bei vielen Wendeschlüsseln sitzt sie als Bohrmulden auf den flachen Seiten, bei anderen als Einschnitte an beiden Kanten.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Wendeschlüssel: warum die Codierung auf beiden Seiten gleich angelegt ist.\n\nEin Wendeschlüssel lässt sich in beiden Lagen in den Zylinder stecken. Es ist also gleich, wie herum Sie ihn halten. Dafür ist die Codierung auf beiden Seiten gleich angelegt.\n\nBei vielen Wendeschlüsseln sitzt sie als Bohrmulden auf den flachen Seiten, bei anderen als Einschnitte an beiden Kanten.\n\nWir fertigen Schlüssel nach Vorlage. Dabei bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Beratung gibt es im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Ein Wendeschlüssel lässt sich in beiden Lagen in den Zylinder stecken. Die Codierung ist auf beiden Seiten gleich angelegt, als Bohrmulden auf den flachen Seiten oder als Einschnitte an beiden Kanten. Wir fertigen Schlüssel nach Vorlage. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Wendeschlüssel: Codierung auf beiden Seiten",
+  "hashtags_thema": ["Wendeschlüssel", "Schlüsselcodierung", "Schlüsselwerkstatt"],
+  "alt_text": "KI-generierte Illustration: ein flacher Stahl-Wendeschlüssel mit runden Bohrmulden steht in einem kleinen Schraubstock auf einer Holzwerkbank, daneben eine Feile.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Wendeschlüssel in beiden Lagen", "zitat": "Ein Wendeschlüssel lässt sich in beiden Lagen in den Zylinder stecken."},
+    {"aussage": "Codierung auf beiden Seiten gleich", "zitat": "Dafür ist die Codierung auf beiden Seiten gleich angelegt."},
+    {"aussage": "Bohrmulden oder Einschnitte", "zitat": "Bei vielen Wendeschlüsseln sitzt sie als Bohrmulden auf den flachen Seiten, bei anderen als Einschnitte an beiden Kanten."},
+    {"aussage": "Schlüssel nach Vorlage", "zitat": "Schlüssel nach Vorlage"},
+    {"aussage": "Nachweis Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."},
+    {"aussage": "Wer berechtigt ist", "zitat": "Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "werkzeug"],
+    "kamera": "nah",
+    "camera_angle": "close view from slightly above, the key in the small vice fills the upper middle of the frame, the lower third stays calm workbench",
+    "subject_main": "a flat steel double-sided key held upright in a small steel vice on a workbench, its flat side with round shallow dimples facing the camera",
+    "subject_details": [
+      "The key has a plain oval bow and a flat blade with a row of round shallow dimples on its flat side",
+      "The same dimple pattern repeats on the opposite flat side, visible only at the edge of the frame",
+      "The small steel vice has smooth jaws that grip the blade near the bow",
+      "A fine steel file lies on the bench beside the vice with its teeth turned away from the key",
+      "The key shows a fine machined finish with soft light reflections",
+      "The steel is clean and free of scratches along the edge"
+    ],
+    "counts": ["exactly one key", "exactly one vice"],
+    "scene_location": "a wooden workbench in a small key workshop in winter, soft daylight from a window at the side",
+    "scene_details": [
+      "Small tools rest far out of focus in the background",
+      "The bench is clean and shows the wood grain",
+      "The light is soft and even"
+    ],
+    "props_allowed": ["fine steel file", "small tools out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "a second key"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "careful craftsmanship on a double-sided key in a small workshop",
+    "story_en": "a double-sided key held steady in a small vice on a clean workbench",
+    "focus_point_en": "the dimples on the flat side of the key in the vice",
+    "pruefen_de": "Ein Wendeschlüssel in einem kleinen Schraubstock, eine Feile daneben, keine Schrift, keine Prägung, keine Menschen, untere Bildhälfte ruhig für Text."
+  }
+}

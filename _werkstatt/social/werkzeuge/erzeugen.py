@@ -22,6 +22,7 @@ import schreibhilfe as H  # noqa: E402
 LOS_GROESSE = 30
 ONLINE = {"schluessel-nach-code", "schluessel-nach-vorlage", "gleichschliessende-zylinder"}
 BASIS_IG = ["SchlüsselSchmiedeWetzlar", "Wetzlar", "Schlüsseldienst", "LahnDill"]
+JAHRESZEIT = {"winter": "Winter", "spaetwinter": "Spätwinter", "fruehling": "Frühling"}
 ZONE = {"oben": "oben", "unten": "unten", "links": "links", "rechts": "rechts"}
 
 
@@ -91,8 +92,8 @@ def los_kopf(n: int, von: int, bis: int, offen: int) -> list[str]:
             f"Prompt je Zeile: `{ROH}/p/` + ID + `.txt` (scheitert das Einfügen: `-zeile.txt`).", ""]
     if offen:
         kopf += [f"Noch offen (Text in Arbeit, überspringen): {offen} Zeilen sind mit „offen“ markiert.", ""]
-    return kopf + ["| Nr | ID | Ruhige Seite | Hände | Motiv | Besonders prüfen | Korrektur |",
-                   "|---|---|---|---|---|---|---|"]
+    return kopf + ["| Nr | ID | Jahreszeit | Ruhige Seite | Hände | Motiv | Besonders prüfen | Korrektur |",
+                   "|---|---|---|---|---|---|---|---|"]
 
 
 def main() -> int:
@@ -105,7 +106,7 @@ def main() -> int:
         befunde = H.pruefe(sid, still=True)
         if befunde:
             offen.append((sid, befunde))
-            lose.setdefault(los, []).append(f"| {nr} | {sid} | – | – | offen | – | – |")
+            lose.setdefault(los, []).append(f"| {nr} | {sid} | – | – | – | offen | – | – |")
             continue
         post = json.loads((H.TEXTE / f"{sid}.json").read_text(encoding="utf-8"))
         m = post["motiv"]
@@ -117,7 +118,7 @@ def main() -> int:
         zeilen_info.append(prompt_json.zeilen(text))
         motiv_kurz = m["subject_main"] if len(m["subject_main"]) <= 110 else m["subject_main"][:107].rsplit(" ", 1)[0] + " …"
         lose.setdefault(los, []).append(
-            f"| {nr} | {sid} | {ZONE[slot['textzone']]} | {'ja' if m.get('haende') else 'nein'} | {motiv_kurz} | {m['pruefen_de']} | {korrektur(m)} |")
+            f"| {nr} | {sid} | {JAHRESZEIT[slot['saison']]} | {ZONE[slot['textzone']]} | {'ja' if m.get('haende') else 'nein'} | {motiv_kurz} | {m['pruefen_de']} | {korrektur(m)} |")
         plan.append({
             "nr": nr, "id": sid, "datum": slot["datum"], "wochentag": slot["wochentag"], "uhrzeit": slot["uhrzeit"],
             "saeule": slot["saeule"], "serie": slot["serie_genutzt"], "anlass": slot["anlass"], "format": slot["format"],

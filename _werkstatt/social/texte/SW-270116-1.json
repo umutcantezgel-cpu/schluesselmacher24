@@ -1,0 +1,50 @@
+{
+  "id": "SW-270116-1",
+  "headline": "Der Schließbart am Zylinder",
+  "unterzeile": "Der drehbare Mitnehmer im Profilzylinder, nicht der Bart am Schlüssel",
+  "slides": [],
+  "caption_instagram": "Der Schließbart steckt im Zylinder und wird leicht mit dem Schlüsselbart verwechselt. Hier die einfache Fassung.\n\nDer Schließbart ist der drehbare Mitnehmer am Profilzylinder. Beim Doppelzylinder sitzt er in der Mitte, beim Halbzylinder am Ende. Dreht der Schlüssel den Kern, nimmt der Kern den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.\n\nVerwechseln Sie ihn nicht mit dem Bart am Schlüssel. Der Bart ist der Teil mit den Einschnitten. Der Schließbart gehört zum Zylinder.\n\nBeim Aus- und Einbau eines Zylinders muss der Schließbart so stehen, dass er nicht übersteht. Dafür drehen Sie den Schlüssel ein kleines Stück. Fragen dazu beantworten wir gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Der Schließbart ist der drehbare Mitnehmer am Profilzylinder. Beim Doppelzylinder sitzt er in der Mitte, beim Halbzylinder am Ende. Er bewegt im Schloss den Riegel.\n\nEr ist nicht dasselbe wie der Bart am Schlüssel, also der Teil mit den Einschnitten.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Ein Begriff aus dem Alltag der Schließtechnik, der oft verwechselt wird: der Schließbart.\n\nDer Schließbart ist der drehbare Mitnehmer am Profilzylinder. Beim Doppelzylinder sitzt er in der Mitte, beim Halbzylinder am Ende. Dreht der Schlüssel den Kern, nimmt der Kern den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.\n\nWichtig für die Abgrenzung: Der Schließbart gehört zum Zylinder. Er ist nicht dasselbe wie der Bart am Schlüssel, also der Teil mit den Einschnitten.\n\nFür den Aus- und Einbau eines Zylinders gilt: Der Schließbart muss so stehen, dass er nicht übersteht. Dafür drehen Sie den Schlüssel ein kleines Stück.\n\nBei Fragen zu Zylindern beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Der Schließbart ist der drehbare Mitnehmer am Profilzylinder. Beim Doppelzylinder sitzt er in der Mitte, beim Halbzylinder am Ende. Er bewegt im Schloss den Riegel. Er ist nicht der Bart am Schlüssel. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Schließbart: der drehbare Mitnehmer im Zylinder",
+  "hashtags_thema": ["Schließbart", "Profilzylinder", "Schließtechnik"],
+  "alt_text": "KI-generierte Illustration: das Stirnende eines messingfarbenen Halbzylinders mit kleinem drehbarem Mitnehmer in der Mitte, Makroaufnahme auf heller Holzfläche.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Drehbarer Mitnehmer", "zitat": "Der Schließbart ist der drehbare Mitnehmer am Profilzylinder."},
+    {"aussage": "Lage bei Doppel- und Halbzylinder", "zitat": "Beim Doppelzylinder sitzt er in der Mitte, beim Halbzylinder am Ende."},
+    {"aussage": "Bewegt den Riegel", "zitat": "und der Schließbart bewegt im Schloss den Riegel."},
+    {"aussage": "Nicht der Bart am Schlüssel", "zitat": "Er ist nicht dasselbe wie der Bart am Schlüssel, also der Teil mit den Einschnitten."},
+    {"aussage": "Beim Aus- und Einbau nicht überstehen", "zitat": "Zum Aus- und Einbau eines Zylinders muss der Schließbart so stehen, dass er nicht übersteht."}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder"],
+    "kamera": "makro",
+    "camera_angle": "macro view from the front, slightly from above, the cam fills the centre of the frame",
+    "subject_main": "the front end of a brass half cylinder with a small rotating cam in the centre and the keyway above it",
+    "subject_details": [
+      "The cam is a small flat metal tongue in the centre, turned down into its rest position",
+      "The keyway sits above the cam and has clean, straight edges",
+      "The brass body around it is smooth and slightly worn at the edges",
+      "A round steel retaining ring holds the cylinder front",
+      "Fine machining marks show on the front side",
+      "The cylinder rests on a light wooden surface with soft shadows"
+    ],
+    "counts": ["exactly one half cylinder", "exactly one cam"],
+    "scene_location": "a light wooden bench in a small workshop, daylight from the side in winter",
+    "scene_details": [
+      "A dark grey cloth lies far out of focus at the back edge",
+      "The background is blurred into soft neutral grey",
+      "Nothing else stands on the bench"
+    ],
+    "props_allowed": ["a folded cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "keys"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "precise detail, calm teaching clarity; a small part shown up close",
+    "story_en": "the front of a brass half cylinder with its small cam, seen closely on a light bench",
+    "focus_point_en": "the small rotating cam in the centre",
+    "pruefen_de": "Genau ein Halbzylinder, genau ein Mitnehmer, keine Schrift, keine Prägung, keine Personen, untere Bildhälfte ruhig für Text, Textzone unten."
+  }
+}

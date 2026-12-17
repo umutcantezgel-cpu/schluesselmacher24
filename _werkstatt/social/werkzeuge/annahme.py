@@ -58,7 +58,7 @@ def bogen(eintraege: list[dict], ziel: Path) -> None:
         im.thumbnail((360, 480))
         k = Image.new("RGB", (370, 520), "white")
         k.paste(im, ((370 - im.width) // 2, 0))
-        ImageDraw.Draw(k).text((6, 490), f"{e['nr']} {e['id']} {e['format']}", fill="black")
+        ImageDraw.Draw(k).text((6, 490), f"{e['nr']} {e['id']} {e['format']}{' UNSICHER' if e['reihenfolge_unsicher'] else ''}", fill="red" if e["reihenfolge_unsicher"] else "black")
         kacheln.append(k)
     spalten = 6
     zeilen = (len(kacheln) + spalten - 1) // spalten
@@ -85,7 +85,9 @@ def main(argv: list[str]) -> int:
         print("Bilder:", ", ".join(f"{t:%H:%M:%S} {n}" for t, n, _ in bilder))
         return 1
     eintraege, warnungen = [], []
-    for (zeit, name, pfad), (nr, sid, konto, uhr, notiz) in zip(bilder, ok):
+    zeiten = [t for t, _, _ in bilder]
+    gleich = {i for i in range(len(zeiten)) for j in range(len(zeiten)) if i != j and abs((zeiten[i] - zeiten[j]).total_seconds()) <= 2}
+    for i, ((zeit, name, pfad), (nr, sid, konto, uhr, notiz)) in enumerate(zip(bilder, ok)):
         b, h = Image.open(pfad).size
         fmt = format_von(b, h)
         if fmt not in {"3:4", "9:16"}:
@@ -99,7 +101,9 @@ def main(argv: list[str]) -> int:
             ziel.rename(ziel.with_name(f"{sid}.alt-{datetime.now():%H%M%S}{pfad.suffix.lower()}"))
         shutil.copy2(pfad, ziel)
         eintraege.append({"nr": int(nr), "id": sid, "konto": konto, "zeit": uhr, "notiz": notiz.strip(), "datei": ziel.name,
-                          "roh": name, "format": fmt, "masse": [b, h], "geprueft": False})
+                          "roh": name, "format": fmt, "masse": [b, h], "geprueft": False, "reihenfolge_unsicher": i in gleich})
+        if i in gleich:
+            warnungen.append(f"{sid}: Dateizeit gleich mit einem anderen Bild; Zuordnung im Kontaktbogen am Motiv prüfen")
     log = EINGANG / "annahme.json"
     alt = json.loads(log.read_text(encoding="utf-8")) if log.exists() else []
     log.write_text(json.dumps(alt + [{"zip": zip_pfad.name, "bilder": eintraege, "zurueckgestellt": zurueck}], ensure_ascii=False, indent=2), encoding="utf-8")

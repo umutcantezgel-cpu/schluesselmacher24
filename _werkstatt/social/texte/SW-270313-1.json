@@ -1,0 +1,51 @@
+{
+  "id": "SW-270313-1",
+  "headline": "Was ist ein Wandleser?",
+  "unterzeile": "Ein Lesegerät an der Wand, das Karten oder Transponder prüft",
+  "slides": [],
+  "caption_instagram": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder, und gibt bei Berechtigung den Zugang frei.\n\nDafür steuert er ein anderes Gerät an, zum Beispiel einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Einen Zylinder braucht er nicht. Welches Gerät er ansteuern kann, steht in den Unterlagen des Herstellers.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Wenn Sie wissen möchten, ob ein Wandleser zu Ihrer Tür oder Ihrem Tor passt, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft Karte oder Transponder berührungslos und gibt bei Berechtigung den Zugang frei. Dafür steuert er einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke an. Einen Zylinder braucht er nicht.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Fachbegriff, der bei Planungen oft fällt: der Wandleser. Er ist ein Lesegerät an der Wand neben der Tür. Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder, und gibt bei Berechtigung den Zugang frei.\n\nFür die Planung ist wichtig, was er steuert. Er steuert ein anderes Gerät an, zum Beispiel einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Einen Zylinder braucht er dafür nicht. Welches Gerät ein bestimmter Wandleser ansteuern kann, steht in den Unterlagen des Herstellers.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Wer mehrere Türen oder Tore betreut, sollte diese Frage früh klären.\n\nWir beraten Betriebe und Planer gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft Karten oder Transponder berührungslos und steuert darüber etwa einen Türöffner, ein Tor oder eine Schranke an. Welches Gerät er ansteuern kann, steht in den Unterlagen des Herstellers. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Wandleser: prüft Karten berührungslos, steuert Türen und Tore",
+  "hashtags_thema": ["Wandleser", "Zutrittslösung", "Sicherheitstechnik"],
+  "alt_text": "KI-generierte Illustration: ein dunkler Wandleser neben einer hölzernen Haustür an einer hellen Wand im Hausflur.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Lesegerät an der Wand neben der Tür", "zitat": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür."},
+    {"aussage": "Berührungslose Prüfung", "zitat": "Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder"},
+    {"aussage": "Zugang bei Berechtigung", "zitat": "gibt bei Berechtigung den Zugang frei."},
+    {"aussage": "Steuert anderes Gerät an", "zitat": "Dafür steuert er ein anderes Gerät an, zum Beispiel einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke."},
+    {"aussage": "Kein Zylinder nötig", "zitat": "Einen Zylinder braucht er nicht."},
+    {"aussage": "Lokal oder online verwaltet", "zitat": "Je nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet."}
+  ],
+  "motiv": {
+    "objektklassen": ["elektronik", "tuer"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level, slightly to the side of the reader, the reader fills about a quarter of the frame width",
+    "subject_main": "a flat dark wall reader mounted on a pale plaster wall beside a plain wooden door",
+    "subject_details": [
+      "The reader has a smooth rectangular front with rounded corners and no markings on its surface",
+      "It sits at a comfortable height next to the door frame",
+      "Its thin cable runs neatly into a small white box below it",
+      "The door is painted in a muted green and has a simple brass handle that points towards the hinge side",
+      "The wall around the reader is clean with a faint trace of dust",
+      "The reader is mounted straight and level with the door frame"
+    ],
+    "counts": ["exactly one reader", "exactly one wooden door"],
+    "scene_location": "a plain entrance hall of a small older building in a quiet street, pale plaster walls and a wooden floor",
+    "scene_details": [
+      "Soft daylight comes from the left through a small window out of frame",
+      "A coat hook without a coat hangs far to the right",
+      "The floor is clean and polished with no objects on it"
+    ],
+    "props_allowed": ["a coat hook"],
+    "props_forbidden": ["visible cards or badges", "packaging", "price tags"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm and clear, a modern access point in a plain entrance",
+    "story_en": "a discreet card reader next to a traditional wooden door",
+    "focus_point_en": "the smooth front of the reader beside the door frame",
+    "pruefen_de": "Genau ein Lesegerät an der Wand neben der Tür, keine Schrift oder Markierung am Gerät, keine Karten, keine Personen, untere Bildhälfte ruhig für Text."
+  }
+}

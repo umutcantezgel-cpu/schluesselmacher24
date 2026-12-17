@@ -1,0 +1,54 @@
+{
+  "id": "SW-270221-3",
+  "headline": "Ein Schlüssel für mehrere Türen?",
+  "unterzeile": "Jeder gemeinsame Schlüssel sperrt alle Zylinder dieser Bestellung.",
+  "slides": [],
+  "caption_instagram": "Eine gute Frage vor dem Bestellen: Kann ein Schlüssel mehrere Türen öffnen? Bei gleichschließenden Zylindern ist genau das der Gedanke.\n\nJeder gemeinsame Schlüssel sperrt alle Zylinder dieser Bestellung. Ein Hinweis hebt hervor, dass alle Schlüssel gleichwertig sind. Die Zahl der gemeinsamen Schlüssel legen Sie in einem eigenen Schritt fest.\n\nFür jede Tür legen Sie eine eigene Position an. Bauform, Maße und Stückzahl bestimmen Sie je Position getrennt. Alle Zylinder einer Schließung kommen vom selben Hersteller.\n\nBitte prüfen Sie vor allem die Maße, denn die Zylinder werden nach Ihren Angaben gefertigt.\n\nFragen Sie uns gern, bevor Sie bestellen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein gemeinsamer Schlüssel sperrt alle Zylinder dieser Bestellung. Für jede Tür legen Sie eine eigene Position an, mit eigener Bauform, eigenen Maßen und eigener Stückzahl.\n\nAlle Zylinder einer Schließung kommen vom selben Hersteller. Bitte prüfen Sie vor allem die Maße, denn die Zylinder werden nach Ihren Angaben gefertigt.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Gleichschließende Zylinder sind für Hausverwaltungen und Betriebe ein Thema, sobald mehrere Türen mit einer Schlüsselgruppe auskommen sollen. Der Ablauf dafür ist klar strukturiert.\n\nJeder gemeinsame Schlüssel sperrt alle Zylinder dieser Bestellung. Die Zahl der gemeinsamen Schlüssel wird in einem eigenen Schritt festgelegt, und alle Schlüssel sind gleichwertig.\n\nFür jede Tür wird eine eigene Position angelegt. Bauform, Maße und Stückzahl werden je Position getrennt bestimmt. Alle Zylinder einer Schließung stammen vom selben Hersteller.\n\nVor dem Abschluss lohnt der Blick auf die Maße, denn die Zylinder werden nach Angaben gefertigt. Wir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_google": "Jeder gemeinsame Schlüssel sperrt alle Zylinder dieser Bestellung. Für jede Tür wird eine eigene Position angelegt, mit eigener Bauform, eigenen Maßen und eigener Stückzahl. Bitte prüfen Sie vor allem die Maße. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Gleichschließende Zylinder: ein Schlüssel für alle Türen",
+  "hashtags_thema": ["Gleichschließend", "Zylinder", "Schließanlage"],
+  "alt_text": "KI-generierte Illustration: drei gleiche Messingzylinder liegen in einer Reihe auf einem hellen Eichentisch, darunter drei gleiche Schlüssel nebeneinander.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Gemeinsamer Schlüssel sperrt alle Zylinder der Bestellung", "zitat": "Jeder gemeinsame Schlüssel sperrt alle Zylinder dieser Bestellung."},
+    {"aussage": "Schlüssel gleichwertig", "zitat": "dass alle Schlüssel gleichwertig sind"},
+    {"aussage": "Zahl der Schlüssel im eigenen Schritt", "zitat": "Die Zahl der gemeinsamen Schlüssel legen Sie in einem eigenen Schritt fest."},
+    {"aussage": "Eigene Position je Tür", "zitat": "Für jede Tür legen Sie eine eigene Position an."},
+    {"aussage": "Bauform, Maße und Stückzahl je Position", "zitat": "Bauform, Maße und Stückzahl bestimmen Sie je Position getrennt."},
+    {"aussage": "Gleicher Hersteller", "zitat": "Alle Zylinder einer Schließung kommen vom selben Hersteller."},
+    {"aussage": "Maße prüfen", "zitat": "Bitte prüfen Sie vor allem die Maße, denn die Zylinder werden nach Ihren Angaben gefertigt."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "schluessel"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight down from above onto a pale wooden table, the three cylinders in a row fill the middle band of the frame",
+    "subject_main": "three identical brass profile cylinders lying in a neat row on a pale oak table, with three identical keys placed side by side below them",
+    "subject_details": [
+      "Each cylinder has the same euro profile outline with a round top and a narrower lower web",
+      "The three cylinders are exactly the same length and lie parallel to each other",
+      "Each cylinder has a small round fixing hole in the middle of the web",
+      "The three keys are identical, plain oval bows without any engraving, their cuts pointing up",
+      "The keys lie parallel to the cylinders and are evenly spaced",
+      "Fine machining marks are visible on the brass",
+      "The wood grain of the table runs diagonally across the frame"
+    ],
+    "counts": ["exactly three cylinders", "exactly three keys, all identical"],
+    "scene_location": "a pale oak table in a quiet workshop in a small town in central Hesse in winter",
+    "scene_details": [
+      "The lower quarter of the frame is an empty pale table top without objects",
+      "A folded dark grey cloth lies far out of focus at the upper edge",
+      "Faint scratches run across the wood grain"
+    ],
+    "props_allowed": ["a folded dark grey cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "order forms", "phones"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "careful, orderly planning; identical parts laid out ready for one key system",
+    "story_en": "three identical cylinders and keys laid out neatly on a pale table",
+    "focus_point_en": "the three identical keys below the cylinders",
+    "pruefen_de": "Genau drei gleiche Zylinder, genau drei gleiche Schlüssel, keine Schrift oder Prägung, untere Bildfläche ruhig für Text."
+  }
+}

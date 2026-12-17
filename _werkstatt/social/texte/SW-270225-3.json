@@ -1,0 +1,52 @@
+{
+  "id": "SW-270225-3",
+  "headline": "Zylinderabdeckung, einfach erklärt",
+  "unterzeile": "Eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders abdeckt",
+  "slides": [],
+  "caption_instagram": "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab.\n\nDer Kern lässt sich dann von außen kaum greifen. So erschwert sie es, den Zylinderkern herauszuziehen. Man spricht dann von Kernziehschutz.\n\nOb eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab. Wir schauen gern mit Ihnen darauf, bevor Sie etwas bestellen.\n\nSie möchten wissen, ob eine Abdeckung zu Ihrer Tür passt? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab. Der Kern lässt sich dann von außen kaum greifen.\n\nMan spricht dann von Kernziehschutz. Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Begriff aus dem Alltag der Schließtechnik: die Zylinderabdeckung.\n\nGemeint ist eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders bis auf den Schlüsselkanal abdeckt. Der Kern lässt sich dann von außen kaum greifen. So erschwert sie es, den Zylinderkern herauszuziehen. Man spricht dann von Kernziehschutz.\n\nFür Hausverwaltungen, Betriebe und Planer heißt das: Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab. Diese drei Punkte sollten vor einer Entscheidung geklärt sein.\n\nWir beraten dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_google": "Die Zylinderabdeckung ist eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders bis auf den Schlüsselkanal abdeckt. Der Kern lässt sich dann von außen kaum greifen. Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zylinderabdeckung: was der Kernziehschutz bewirkt",
+  "hashtags_thema": ["Zylinderabdeckung", "Kernziehschutz", "Schließtechnik"],
+  "alt_text": "KI-generierte Illustration: ein dunkles Eichenholz-Türblatt steht in einer kleinen Werkstatt, an der Türkante sitzt eine glänzende Stahlabdeckung um den Zylinder.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Begriff und Aufbau der Zylinderabdeckung", "zitat": "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders bis auf den Schlüsselkanal abdeckt."},
+    {"aussage": "Der Kern ist von außen schwer zu greifen", "zitat": "Der Kern lässt sich dann von außen kaum greifen."},
+    {"aussage": "Erschwert das Herausziehen des Kerns", "zitat": "So erschwert sie es, den Zylinderkern herauszuziehen."},
+    {"aussage": "Fachbegriff Kernziehschutz", "zitat": "Man spricht dann von Kernziehschutz."},
+    {"aussage": "Passung hängt von Beschlag, Länge und Tür ab", "zitat": "Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "schloss"],
+    "kamera": "weit",
+    "camera_angle": "wide eye level view from the front, the whole door leaf stands upright and fills the lower two thirds of the frame",
+    "subject_main": "a solid dark oak door leaf standing upright in a small workshop, with a brushed steel cover plate fitted around the cylinder at the door edge",
+    "subject_details": [
+      "The door leaf is made of solid oak planks with a simple frame and a plain surface",
+      "A round brushed steel cover plate sits around the cylinder on the door edge, flush with the wood",
+      "The cover plate has a narrow opening towards the key channel, and the cylinder front lies just behind it",
+      "Two countersunk screw heads hold the plate evenly around its rim",
+      "Fine machining marks are visible on the steel surface of the cover plate",
+      "The lever handle on the door points towards the hinge side",
+      "The upper part of the door leaf stays plain and empty"
+    ],
+    "counts": ["exactly one door leaf", "exactly one cover plate", "exactly one cylinder"],
+    "scene_location": "a small workshop with pale plaster walls and a wooden floor in winter light",
+    "scene_details": [
+      "A wooden workbench stands out of focus against the far wall",
+      "Cool daylight comes through a small window at the back",
+      "Faint wood shavings lie on the floor near the foot of the door leaf"
+    ],
+    "props_allowed": ["a wooden workbench out of focus", "a folded dark cloth on the bench"],
+    "props_forbidden": ["keys hanging on hooks", "packaging", "price tags", "paper documents", "tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a clear view of a protective cover on a solid door, calm and technical",
+    "story_en": "a steel cover plate protecting the cylinder area of a solid oak door in a quiet workshop",
+    "focus_point_en": "the steel cover plate around the cylinder",
+    "pruefen_de": "Genau ein Türblatt, genau eine Stahlabdeckung am Zylinder, keine Schrift oder Prägung, keine Hände, obere Bildhälfte ruhig für Text."
+  }
+}

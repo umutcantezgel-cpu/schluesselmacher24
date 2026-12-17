@@ -1,0 +1,50 @@
+{
+  "id": "SW-270328-3",
+  "headline": "Frohe Ostern aus Wetzlar",
+  "unterzeile": "Ein ruhiger Gruß vom Team der Schlüssel Schmiede",
+  "slides": [],
+  "caption_instagram": "Wir wünschen Ihnen ein frohes Osterfest und eine ruhige Zeit mit Familie und Freunden.\n\nDieser Gruß kommt aus der Schlüssel Schmiede in Wetzlar. Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen tätig und freuen uns über jeden Besuch.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nIhnen und Ihren Liebsten frohe Ostern aus Wetzlar.",
+  "caption_facebook": "Wir wünschen Ihnen ein frohes Osterfest und eine ruhige Zeit mit Familie und Freunden.\n\nDieser Gruß kommt aus der Schlüssel Schmiede in Wetzlar. Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede mit Werkstatt, fachlicher Beratung und eigener Fertigung.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Frohe Ostern aus Wetzlar.",
+  "caption_linkedin": "Zum Osterfest wünschen wir allen Kunden, Partnern sowie Kolleginnen und Kollegen eine ruhige Zeit mit Familie und Freunden.\n\nHinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung. Dieser Gruß ist kein Angebot, sondern ein kurzer Dank an alle, die uns ihr Vertrauen schenken.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nFrohe Ostern aus Wetzlar.",
+  "caption_google": "Frohe Ostern von der Schlüssel Schmiede in Wetzlar. Wir wünschen Ihnen eine ruhige Zeit mit Familie und Freunden. Die Schlüssel Schmiede verbindet Werkstatt, fachliche Beratung und eigene Fertigung. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Frohe Ostern aus der Schlüssel Schmiede Wetzlar",
+  "hashtags_thema": ["Ostern", "Wetzlar", "Werkstatt"],
+  "alt_text": "KI-generierte Illustration: ein heller Eichentisch von oben, mit einem Zweig frischer grüner Blätter und einem alten Messingschlüssel auf weichem Leinen.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Name des Betriebs", "zitat": "Schlüssel Schmiede Wetzlar"},
+    {"aussage": "Werkstatt, Beratung, Fertigung", "zitat": "Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"},
+    {"aussage": "Einzugsgebiet", "zitat": "Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "moebel"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight top-down view onto a pale oak table, the objects sit in the upper half of the frame and the lower half stays calm and empty",
+    "subject_main": "a sprig of fresh green spring leaves and a single old brass key lying on a pale oak table, seen straight from above",
+    "subject_details": [
+      "The sprig carries a few young leaves in a soft light green colour with fine veins",
+      "The thin stem curves gently across the wood",
+      "The brass key has a plain oval bow without any engraving and a simple flat bit",
+      "The key lies with its bit pointing towards the lower edge of the frame",
+      "A small pale linen cloth lies under the key, its folds soft and even",
+      "Fine natural grain lines show in the oak planks"
+    ],
+    "counts": ["exactly one brass key", "exactly one sprig"],
+    "scene_location": "a pale oak table in a bright room in early spring, soft daylight from a window",
+    "scene_details": [
+      "The wood shows fine natural grain and no dirt",
+      "Soft daylight falls evenly across the table",
+      "A blurred edge of a light wall is visible at the top of the frame",
+      "Nothing else lies on the table"
+    ],
+    "props_allowed": ["a pale linen cloth", "a sprig of fresh leaves"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "greeting cards"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "warm spring greeting; calm and friendly, without any product message",
+    "story_en": "a fresh spring sprig and an old key on a pale table, a quiet holiday greeting",
+    "focus_point_en": "the brass key on the pale wood",
+    "pruefen_de": "Genau ein Schlüssel, genau ein Zweig, keine Schrift, keine Karte, untere Bildhälfte ruhig und frei für Text."
+  }
+}

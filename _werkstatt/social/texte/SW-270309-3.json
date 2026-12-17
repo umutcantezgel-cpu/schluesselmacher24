@@ -1,0 +1,53 @@
+{
+  "id": "SW-270309-3",
+  "headline": "Sinn im Dilltal: drei Ortsteile",
+  "unterzeile": "Eine Postleitzahl, 35764, und zwei Vorwahlen in der Gemeinde",
+  "slides": [],
+  "caption_instagram": "Sinn liegt im Dilltal, am Fuß des Westerwalds, etwa drei Kilometer südlich von Herborn. Zur Gemeinde gehören die Ortsteile Sinn, Edingen und Fleisbach. Edingen und Fleisbach kamen 1977 dazu.\n\nFür alle drei Ortsteile gilt dieselbe Postleitzahl: 35764. Unterschiedlich ist die Vorwahl. Edingen wählt 06449, Sinn und Fleisbach 02772. Wenn Sie uns anrufen, nennen Sie uns am besten den Ortsteil dazu.\n\nDer Name Sinn hat noch eine zweite Bedeutung. Auch ein Fluss in Hessen und Bayern heißt so. Am Telefon hilft deshalb der Zusatz im Lahn-Dill-Kreis.\n\nDer alte Ortskern von Sinn ist als Gesamtanlage geschützt. Fachwerk-Hofanlagen aus dem 18. Jahrhundert prägen ihn. In Sinn sitzt außerdem die Glockengießerei Rincker, die als älteste noch arbeitende Kirchenglockengießerei der Welt gilt.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_facebook": "Sinn liegt im Dilltal, etwa drei Kilometer südlich von Herborn. Zur Gemeinde gehören die Ortsteile Sinn, Edingen und Fleisbach.\n\nFür alle drei gilt die Postleitzahl 35764. Die Vorwahl unterscheidet sich: Edingen wählt 06449, Sinn und Fleisbach 02772. Nennen Sie uns deshalb am Telefon bitte immer auch den Ortsteil.\n\nDer alte Ortskern von Sinn ist als Gesamtanlage geschützt, mit Fachwerk-Hofanlagen aus dem 18. Jahrhundert.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk. Heute: Sinn im Dilltal, Lahn-Dill-Kreis.\n\nDie Gemeinde liegt am Fuß des Westerwalds, rund drei Kilometer südlich von Herborn, auf 185 bis 356 Meter Höhe. Zu ihr gehören die Ortsteile Sinn, Edingen und Fleisbach. Edingen und Fleisbach kamen 1977 dazu und sind heute Ortsbezirke.\n\nFür alle drei Ortsteile gilt die Postleitzahl 35764. Unterschiedlich ist die Vorwahl: Edingen wählt 06449, Sinn und Fleisbach 02772. Wer Aufträge vor Ort plant, sollte deshalb den Ortsteil immer mit angeben.\n\nSinn selbst ist seit der Mitte des 19. Jahrhunderts Industrieort. Edingen und Fleisbach bewirtschaften noch einen großen Teil ihrer Agrarflächen. Der alte Ortskern von Sinn ist als Gesamtanlage geschützt, mit Fachwerk-Hofanlagen aus dem 18. Jahrhundert.\n\nAuch ein Hinweis zum Namen: Sinn ist ebenso der Name eines Flusses in Hessen und Bayern. Im Gespräch hilft deshalb der Zusatz im Lahn-Dill-Kreis.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "Sinn im Dilltal: Die Gemeinde hat die Ortsteile Sinn, Edingen und Fleisbach. Alle drei haben die Postleitzahl 35764. Die Vorwahl unterscheidet sich: Edingen wählt 06449, Sinn und Fleisbach 02772. Wir beraten Sie von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen.",
+  "story_text": "Sinn im Dilltal: drei Ortsteile, eine Postleitzahl",
+  "hashtags_thema": ["Dilltal", "Ortskunde", "Westerwald"],
+  "alt_text": "KI-generierte Illustration: ein grauer Steintrog neben einer niedrigen Sandsteinmauer in einer stillen Dorfgasse, dahinter zwei kahle Linden im späten Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Gemeinde mit drei Ortsteilen", "zitat": "Sinn ist eine Gemeinde im Lahn-Dill-Kreis mit den Ortsteilen Sinn, Edingen und Fleisbach"},
+    {"aussage": "Edingen und Fleisbach 1977", "zitat": "Edingen und Fleisbach kamen 1977 dazu und sind Ortsbezirke."},
+    {"aussage": "Eine Postleitzahl", "zitat": "Alle drei Ortsteile haben die Postleitzahl 35764"},
+    {"aussage": "Vorwahlen", "zitat": "Sinn und Fleisbach telefonieren mit 02772, Edingen mit 06449."},
+    {"aussage": "Lage im Dilltal", "zitat": "Sinn liegt in 185 bis 356 Meter Höhe am Fuß des Westerwaldes im Dilltal, drei Kilometer südlich von Herborn."},
+    {"aussage": "Industrieort seit Mitte des 19. Jahrhunderts", "zitat": "Sinn selbst ist seit der Mitte des 19. Jahrhunderts Industrieort"},
+    {"aussage": "Ortskern als Gesamtanlage", "zitat": "Auch der historische Ortskern von Sinn ist Gesamtanlage: Fachwerk-Hofanlagen des 18. Jahrhunderts"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide view along a quiet village lane from the middle of the road at eye level, the stone trough sits in the right third of the frame and the left side stays calm",
+    "subject_main": "a weathered grey stone fountain trough beside a low sandstone wall in a quiet village lane, bare lime trees behind it",
+    "subject_details": [
+      "The trough is a long rectangular block of grey sandstone with a rounded edge and a small worn spout",
+      "Water stands in the trough as a thin still film with no leaves on it",
+      "The low sandstone wall runs along the lane with mossy joints",
+      "Two bare lime trees with thin grey branches stand behind the wall",
+      "The road surface is grey asphalt with a faint frost line along the edge",
+      "The facade of an old half timbered house stands at the far right, out of focus"
+    ],
+    "counts": ["exactly one trough", "exactly two trees"],
+    "scene_location": "a quiet village lane in the Dill valley in central Hesse, in late winter",
+    "scene_details": [
+      "The lane is empty and calm",
+      "Pale late winter light falls from the left",
+      "The houses are low and set back from the road",
+      "The sky is pale grey and cloudless"
+    ],
+    "props_allowed": [],
+    "props_forbidden": ["road signs", "parked cars", "street lamps", "people", "house numbers"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "a calm local feeling; a village in the Dill valley with its old stone fountain",
+    "story_en": "a stone trough and bare lime trees in a quiet village lane",
+    "focus_point_en": "the weathered stone trough in the right part of the frame",
+    "pruefen_de": "Ein Steintrog, zwei kahle Linden, keine Schilder, keine Autos, keine Hausnummern; linkes Drittel ruhig für Text."
+  }
+}

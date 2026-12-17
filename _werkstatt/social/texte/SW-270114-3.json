@@ -1,0 +1,56 @@
+{
+  "id": "SW-270114-3",
+  "headline": "Schlüssel der Schließanlage verloren",
+  "unterzeile": "Erst den Vermieter oder die Hausverwaltung informieren, dann prüfen",
+  "slides": [
+    {"titel": "Zuerst Vermieter oder Verwaltung", "text": "Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid."},
+    {"titel": "Schließplan bereithalten", "text": "Halten Sie den Schließplan bereit, denn er zeigt, welche Türen der verlorene Schlüssel öffnet. Legen Sie die Sicherungskarte daneben."},
+    {"titel": "Sicherungskarte und Maße", "text": "Die Sicherungskarte trägt die Nummer für Nachschlüssel. Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube."},
+    {"titel": "Nachbestellung nur mit Nachweis", "text": "Ersatz bestellen darf, wer berechtigt ist. Bei Schließanlagen ist die Sicherungskarte der Nachweis für Nachschlüssel."},
+    {"titel": "Unser Tipp: erst prüfen, dann anfragen", "text": "Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen. Halten Sie Schließplan und Sicherungskarte bereit."}
+  ],
+  "caption_instagram": "Ein Schlüssel einer Schließanlage kann mehrere Türen öffnen. Welche Türen es sind, zeigt der Schließplan.\n\nZuerst informieren Sie Ihren Vermieter oder die Hausverwaltung. Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nLegen Sie den Schließplan und die Sicherungskarte bereit. Die Karte trägt die Nummer, nach der Nachschlüssel gefertigt werden. Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube.\n\nFür Nachschlüssel ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Bei Fragen beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Schlüssel einer Schließanlage verloren? Er kann mehrere Türen öffnen, und der Schließplan zeigt, welche.\n\nInformieren Sie zuerst Ihren Vermieter oder die Hausverwaltung. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nBei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen ist ein verlorener Schlüssel einer Schließanlage mehr als ein Einzelfall. Ein Schlüssel kann mehrere Türen öffnen, und welche Türen es sind, zeigt der Schließplan.\n\nZuerst informieren Sie den Vermieter oder die Hausverwaltung. Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur eine Tür. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.\n\nDabei gilt: Einen Zylinder einer Schließanlage können Sie nicht einfach durch einen beliebigen ersetzen. Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser.\n\nNeue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Ersatz bestellen darf, wer berechtigt ist. Bei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.\n\nBei Fragen zur Schließanlage beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Schlüssel einer Schließanlage verloren? Informieren Sie zuerst Vermieter oder Hausverwaltung. Halten Sie den Schließplan und die Sicherungskarte bereit. Für Nachschlüssel ist die Sicherungskarte der Nachweis. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Schließanlage verloren: erst prüfen, dann anfragen",
+  "hashtags_thema": ["Schließanlage", "Sicherungskarte", "Schließplan"],
+  "alt_text": "KI-generierte Illustration: ein kleiner Schlüsselbund mit zwei Stahlschlüsseln liegt auf einem hellen Eichentisch vor einer geschlossenen Holztür im Flur.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Schließanlage: mehrere Türen", "zitat": "Ein Schlüssel einer Schließanlage kann mehrere Türen öffnen."},
+    {"aussage": "Vermieter oder Hausverwaltung informieren", "zitat": "Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid"},
+    {"aussage": "Empfohlene Reihenfolge", "zitat": "Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen."},
+    {"aussage": "Sicherungskarte als Nachweis", "zitat": "Bei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen."},
+    {"aussage": "Maß A und Maß B ab Stulpschraube", "zitat": "Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube."}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "tuer"],
+    "kamera": "weit",
+    "camera_angle": "wide view at table height from the hallway, the keys sit in the lower left of the frame",
+    "subject_main": "a small bunch of two steel keys on a plain steel ring lying on a light oak table in front of a closed wooden door",
+    "subject_details": [
+      "The keys hang from a plain steel ring that lies flat on the table",
+      "Both keys are steel keys with normal cuts and no decoration",
+      "The keyring is a simple brass ring with worn edges",
+      "The oak table shows fine grain and light use",
+      "The closed wooden door behind the table is out of focus",
+      "The keys have no ornaments or attachments"
+    ],
+    "counts": ["exactly two keys", "exactly one keyring"],
+    "scene_location": "a narrow entrance hall of an older house in winter, soft grey light from a window",
+    "scene_details": [
+      "An empty coat hook is out of focus at the back wall",
+      "The wall is pale plaster with a faint texture",
+      "A folded dark grey cloth lies at the edge of the table"
+    ],
+    "props_allowed": ["a folded cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "keyring tags"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, orderly planning; a key set placed carefully and checked",
+    "story_en": "a small bunch of steel keys lies on an oak table in an old hallway",
+    "focus_point_en": "the two keys on the ring",
+    "pruefen_de": "Genau zwei Schlüssel an genau einem Ring, keine Schrift, keine Personen, keine Anhänger, obere Bildhälfte ruhig für Text, Textzone oben."
+  }
+}

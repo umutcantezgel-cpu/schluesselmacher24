@@ -1,0 +1,52 @@
+{
+  "id": "SW-270222-2",
+  "headline": "Die Außenhaut eines Hauses sichern",
+  "unterzeile": "Von der Haustür bis zum Kellerfenster: alle Zugänge von außen.",
+  "slides": [],
+  "caption_instagram": "Ein Haus hat mehr Zugänge, als man auf den ersten Blick denkt. Zur Außenhaut gehören alle Stellen, an denen man von außen ins Gebäude kommt.\n\nWir sichern sie ab, von der Haustür bis zum Kellerfenster. Dazu gehören Türen, Fenster und Balkontüren, Zugänge zu Keller, Garage und Nebengebäuden sowie Lichtschächte und Kellerfenster.\n\nMechanik und Meldetechnik sind aufeinander abgestimmt. So wird aus vielen Einzelstellen ein Gesamtbild.\n\nWenn Sie wissen möchten, welche Stellen bei Ihrem Haus zur Außenhaut gehören, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Zur Außenhaut eines Hauses gehören alle Stellen, an denen man von außen ins Gebäude kommt. Wir sichern sie ab, von der Haustür bis zum Kellerfenster.\n\nDazu gehören Türen, Fenster und Balkontüren, Zugänge zu Keller, Garage und Nebengebäuden sowie Lichtschächte und Kellerfenster. Mechanik und Meldetechnik sind dabei aufeinander abgestimmt.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe beginnt Sicherheit oft bei der Frage, welche Stellen überhaupt von außen ins Gebäude führen. Zur Außenhaut gehören alle Stellen, an denen man von außen ins Gebäude kommt.\n\nWir sichern sie ab, von der Haustür bis zum Kellerfenster. Dazu zählen Türen, Fenster und Balkontüren, Zugänge zu Keller, Garage und Nebengebäuden sowie Lichtschächte und Kellerfenster.\n\nEntscheidend ist das Zusammenspiel: Mechanik und Meldetechnik sind aufeinander abgestimmt. Eine Bestandsaufnahme der Außenhaut ist deshalb ein sinnvoller erster Schritt.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_google": "Zur Außenhaut eines Hauses gehören alle Stellen, an denen man von außen ins Gebäude kommt. Wir sichern Türen, Fenster, Balkontüren, Zugänge zu Keller und Garage sowie Lichtschächte und Kellerfenster. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zur Außenhaut gehört alles, was von außen ins Haus führt",
+  "hashtags_thema": ["Außenhaut", "Kellerfenster", "Gebäudesicherheit"],
+  "alt_text": "KI-generierte Illustration: ein kleines Kellerfenster mit Stahlgitter in einer verwitterten Sandsteinwand, davor gefrorener Kies im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Außenhaut: Stellen von außen ins Gebäude", "zitat": "Zur Außenhaut gehören alle Stellen, an denen man von außen ins Gebäude kommt."},
+    {"aussage": "Von der Haustür bis zum Kellerfenster", "zitat": "Wir sichern sie ab, von der Haustür bis zum Kellerfenster."},
+    {"aussage": "Türen, Fenster und Balkontüren", "zitat": "Türen, Fenster und Balkontüren"},
+    {"aussage": "Zugänge zu Keller, Garage und Nebengebäuden", "zitat": "Zugänge zu Keller, Garage und Nebengebäuden"},
+    {"aussage": "Lichtschächte und Kellerfenster", "zitat": "Lichtschächte und Kellerfenster"},
+    {"aussage": "Mechanik und Meldetechnik abgestimmt", "zitat": "Mechanik und Meldetechnik aufeinander abgestimmt"},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level from the garden path in front of the house, the basement window fills the left half of the frame, the right third stays open",
+    "subject_main": "a small basement window set into a weathered sandstone wall at ground level, with a steel grille bolted across the opening and a dark painted wooden frame",
+    "subject_details": [
+      "The window frame is dark green painted wood with a simple inner rebate",
+      "The steel grille has vertical bars welded to a horizontal frame and is fixed into the stone with round anchors",
+      "A small metal lightwell cover lies flat on the ground beside the window",
+      "The sandstone blocks show weathered edges and fine mortar lines",
+      "A thin layer of frost lies on the stone sill",
+      "The window glass is clean and reflects only the grey sky faintly"
+    ],
+    "counts": ["exactly one window", "exactly one steel grille"],
+    "scene_location": "the foot of an old stone house wall on a quiet garden side in a small town in central Hesse in winter",
+    "scene_details": [
+      "The right third of the frame is a plain pale plaster wall with no fixtures",
+      "Bare branches of a shrub reach in from the top edge, out of focus",
+      "A patch of frosted gravel lies in the foreground"
+    ],
+    "props_allowed": ["frosted gravel", "bare shrub branches"],
+    "props_forbidden": ["house numbers", "mailboxes", "signs", "cars", "padlocks", "keys", "packaging", "price tags"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "careful protection of a house; a calm weathered wall with a secured basement window",
+    "story_en": "a steel grille over a basement window in an old stone house wall in winter",
+    "focus_point_en": "the steel grille over the basement window",
+    "pruefen_de": "Genau ein Kellerfenster, genau ein Stahlgitter, keine Schrift oder Prägung, keine Hausnummer, rechte Bildfläche ruhig für Text."
+  }
+}

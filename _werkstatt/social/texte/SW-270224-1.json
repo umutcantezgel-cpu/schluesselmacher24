@@ -1,0 +1,58 @@
+{
+  "id": "SW-270224-1",
+  "headline": "Zylinder richtig ausmessen",
+  "unterzeile": "Bauform prüfen, Maße getrennt notieren, Überstand und Beschlag klären.",
+  "slides": [
+    {"titel": "Erst die Bauform prüfen", "text": "Sehen Sie vor dem Messen nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen."},
+    {"titel": "Zwei Maße, getrennt notiert", "text": "Die Länge eines Profilzylinders wird mit zwei Zahlen angegeben, zuerst außen, dann innen. Notieren Sie die Maße deshalb immer getrennt und in dieser Reihenfolge."},
+    {"titel": "Zylinder ausbauen, wenn nötig", "text": "Sitzt der Zylinder so, dass Sie nicht sauber messen können, bauen Sie ihn aus. Legen Sie ihn an ein Lineal und messen Sie bis zu beiden Enden."},
+    {"titel": "Unser Tipp", "text": "Planen Sie einen neuen Beschlag zusammen mit dem Zylinder. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+  ],
+  "caption_instagram": "Wer einen Zylinder austauschen möchte, misst vorher nach. Die Schritte sind überschaubar, wenn man die Reihenfolge kennt.\n\nSehen Sie zuerst nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen und ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren.\n\nDie Länge eines Profilzylinders wird mit zwei Zahlen angegeben, zuerst außen, dann innen. Notieren Sie die Maße deshalb immer getrennt und in dieser Reihenfolge.\n\nSitzt der Zylinder so, dass Sie nicht sauber messen können, bauen Sie ihn aus. Planen Sie einen neuen Beschlag zusammen mit dem Zylinder.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Wischen Sie durch die Folien für die Schritte.",
+  "caption_facebook": "Vor dem Austausch eines Zylinders lohnt sich das Nachmessen. Sehen Sie zuerst nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen.\n\nDie Länge eines Profilzylinders wird mit zwei Zahlen angegeben, zuerst außen, dann innen. Notieren Sie die Maße getrennt und in dieser Reihenfolge.\n\nPlanen Sie einen neuen Beschlag zusammen mit dem Zylinder. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Beim Austausch eines Profilzylinders kommt es auf wenige Angaben an, und sie müssen sauber erhoben werden. Profilzylinder sind in ihren Maßen genormt, deshalb zählen vor allem die beiden Längen.\n\nZuerst die Bauform prüfen. Ein Doppelzylinder ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Ein Halbzylinder hat nur einen Schlüsselkanal, bei ihm misst man nur die Schlüsselseite.\n\nDie Länge wird mit zwei Zahlen angegeben, zuerst außen, dann innen. Die Maße notiert man getrennt und in dieser Reihenfolge, auch wenn die Gesamtlänge schon bekannt ist. Sitzt der Zylinder so, dass sich nicht sauber messen lässt, wird er ausgebaut und am Lineal gemessen.\n\nFür Hausverwaltungen und Betriebe gilt außerdem: Schutzbeschlag und Zylinder werden zusammen geplant. Wir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_google": "Messen Sie einen Profilzylinder vor dem Austausch nach. Die Länge wird mit zwei Zahlen angegeben, zuerst außen, dann innen. Notieren Sie die Maße getrennt. Planen Sie einen neuen Beschlag zusammen mit dem Zylinder. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zylinder ausmessen: Bauform prüfen, Maße getrennt notieren",
+  "hashtags_thema": ["Profilzylinder", "Zylinder", "Schutzbeschlag"],
+  "alt_text": "KI-generierte Illustration: ein messingfarbener Profilzylinder liegt quer auf einem Stahllineal auf einer dunklen Schieferplatte, von oben gesehen.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Bauform vor dem Messen prüfen", "zitat": "Sehen Sie vor dem Messen nach, welche Bauform in Ihrer Tür sitzt."},
+    {"aussage": "Doppelzylinder von beiden Seiten mit Schlüssel", "zitat": "Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen."},
+    {"aussage": "Länge mit zwei Zahlen, außen dann innen", "zitat": "Die Länge eines Profilzylinders wird mit zwei Zahlen angegeben, zuerst außen, dann innen."},
+    {"aussage": "Maße getrennt in dieser Reihenfolge notieren", "zitat": "Notieren Sie die Maße deshalb immer getrennt und in dieser Reihenfolge"},
+    {"aussage": "Ausbau bei schwerem Messen", "zitat": "Sitzt der Zylinder so, dass Sie nicht sauber messen können, bauen Sie ihn aus."},
+    {"aussage": "Am Lineal bis zu beiden Enden messen", "zitat": "Den ausgebauten Zylinder legen Sie an ein Lineal und messen von der Mitte des Gewindes für die Stulpschraube bis zu beiden Enden."},
+    {"aussage": "Beschlag zusammen mit dem Zylinder planen", "zitat": "Planen Sie einen neuen Beschlag deshalb zusammen mit dem Zylinder."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "werkzeug"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight down from above onto a dark slate board, the cylinder lies across the middle of the frame with the steel ruler running under it",
+    "subject_main": "a single brass profile cylinder lying across a steel ruler on a dark slate board, seen straight from above",
+    "subject_details": [
+      "The cylinder body has the classic euro profile outline with a round top and a narrower lower web",
+      "The steel ruler runs under the cylinder from the left edge to the right edge of the frame",
+      "Thin engraved graduation lines are visible on the ruler, without any printed markings",
+      "The threaded fixing hole sits in the middle of the web and lines up with one graduation line",
+      "The slate board is dark grey with fine natural grain and a clean matt finish",
+      "Fine machining marks are visible on the brass body"
+    ],
+    "counts": ["exactly one cylinder", "exactly one steel ruler"],
+    "scene_location": "a dark slate board on a plain workbench in a small workshop in winter",
+    "scene_details": [
+      "The upper third of the frame is an empty dark slate board, calm and without objects",
+      "Soft winter daylight falls evenly across the board",
+      "A folded grey cloth lies far out of focus at the lower right edge"
+    ],
+    "props_allowed": ["a folded grey cloth"],
+    "props_forbidden": ["calipers", "measuring tools with scales", "packaging", "price tags", "paper documents", "keys", "signs"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "precise, calm measuring; a clean step by step method on a dark board",
+    "story_en": "a profile cylinder laid across a steel ruler on a dark slate board",
+    "focus_point_en": "the cylinder lying on the steel ruler",
+    "pruefen_de": "Genau ein Zylinder, genau ein Lineal ohne Zahlen, keine Schrift oder Prägung, keine Schlüssel, obere Bildfläche ruhig für Text."
+  }
+}

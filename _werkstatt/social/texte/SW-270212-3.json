@@ -1,0 +1,52 @@
+{
+  "id": "SW-270212-3",
+  "headline": "Hohenahr: sechs Dörfer, eine Postleitzahl",
+  "unterzeile": "Ortsteile, Vorwahlen und ein Hinweis zu den alten Ortskernen",
+  "slides": [],
+  "caption_instagram": "Hohenahr hat sechs Ortsteile und eine gemeinsame Postleitzahl: 35644. Für alle sechs Dörfer gilt diese Postleitzahl. Im Gemeindegebiet gibt es zwei Telefonvorwahlen, 06446 und 06444.\n\nDeshalb hilft ein Hinweis am Telefon. Die Gemeinde führt die Dorfgemeinschaftshäuser ihrer Ortsteile nur mit „35644 Hohenahr“. Aus einer solchen Anschrift geht das Dorf nicht hervor. Nennen Sie uns deshalb den Ortsteil ausdrücklich: Ahrdt, Altenkirchen, Erda, Großaltenstädten, Hohensolms oder Mudersbach.\n\nZwei Ortsteilnamen gibt es auch anderswo. Altenkirchen ist ebenso ein Stadtteil von Braunfels, Mudersbach eine Ortsgemeinde im Landkreis Altenkirchen. Fügen Sie bei diesen beiden Namen „bei Hohenahr“ hinzu.\n\nIn Hohensolms stehen der alte Ort mit Burg und Befestigungsmauern unter Denkmalschutz. Klären Sie vorab, ob Sie an einem eingetragenen Haus Tür, Tor oder Beschläge erneuern dürfen. Auskunft gibt die Untere Denkmalschutzbehörde.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_facebook": "Hohenahr hat sechs Ortsteile und eine gemeinsame Postleitzahl: 35644. Nennen Sie uns am Telefon bitte immer auch den Ortsteil, denn die Gemeinde führt ihre Dorfgemeinschaftshäuser nur mit „35644 Hohenahr“.\n\nZwei Ortsteilnamen gibt es auch anderswo: Altenkirchen als Stadtteil von Braunfels und Mudersbach als Gemeinde im Landkreis Altenkirchen. Fügen Sie bei diesen beiden Namen „bei Hohenahr“ hinzu.\n\nKlären Sie vorab, ob Sie an einem eingetragenen Haus Tür, Tor oder Beschläge erneuern dürfen. Auskunft gibt die Untere Denkmalschutzbehörde. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk. Heute: Hohenahr im Lahn-Dill-Kreis.\n\nHohenahr besteht aus sechs Ortsteilen: Ahrdt, Altenkirchen, Erda, Großaltenstädten, Hohensolms und Mudersbach. Für alle sechs Ortsteile gilt die Postleitzahl 35644, im Gemeindegebiet gibt es zwei Telefonvorwahlen, 06446 und 06444.\n\nFür Planer, Hausverwaltungen und Betriebe ist der Ortsteil in der Anschrift wichtig. Die Gemeinde führt ihre Dorfgemeinschaftshäuser nur mit „35644 Hohenahr“, ohne Ortsteilnamen. Nennen Sie deshalb den Ortsteil ausdrücklich.\n\nWichtig bei Bauvorhaben: In Hohensolms steht der alte Ort mit Burg und Befestigungsmauern unter Denkmalschutz, ebenso die Ortskerne von Großaltenstädten, Altenkirchen und Mudersbach. Klären Sie vorab, ob Sie an einem eingetragenen Haus Tür, Tor oder Beschläge erneuern dürfen. Auskunft gibt die Untere Denkmalschutzbehörde.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Hohenahr hat sechs Ortsteile und die Postleitzahl 35644. Nennen Sie uns am Telefon bitte den Ortsteil, denn die Gemeinde führt ihre Dorfgemeinschaftshäuser nur mit „35644 Hohenahr“. Klären Sie bei eingetragenen Häusern vorab, ob Tür, Tor oder Beschläge erneuert werden dürfen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Hohenahr: sechs Ortsteile, eine Postleitzahl 35644",
+  "hashtags_thema": ["Hohenahr", "Ortskunde", "Denkmalschutz"],
+  "alt_text": "KI-generierte Illustration: Ein dunkelgrünes Holztor mit einfachem Eisenriegel in einer niedrigen Mauer am Rand einer Wiese im Winter, im Hintergrund kahle Bäume.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Gemeinde mit sechs Ortsteilen", "zitat": "Hohenahr ist eine Gemeinde im Lahn-Dill-Kreis (Mittelhessen) mit sechs Ortsteilen: Ahrdt, Altenkirchen, Erda, Großaltenstädten, Hohensolms und Mudersbach."},
+    {"aussage": "Eine Postleitzahl", "zitat": "Für alle sechs Ortsteile gilt die Postleitzahl 35644"},
+    {"aussage": "Dorfgemeinschaftshäuser ohne Ortsteilnamen", "zitat": "Die Gemeinde führt die Dorfgemeinschaftshäuser ihrer Ortsteile nur mit „35644 Hohenahr“, ohne Ortsteilnamen"},
+    {"aussage": "Ortsteil am Telefon nennen", "zitat": "Nennen Sie es am Telefon ausdrücklich."},
+    {"aussage": "Namensgleiche Orte", "zitat": "Zwei Ortsteilnamen gibt es auch anderswo"},
+    {"aussage": "Bei diesen Namen bei Hohenahr angeben", "zitat": "Fügen Sie bei diesen beiden Namen „bei Hohenahr“ hinzu."},
+    {"aussage": "Denkmal vorab klären", "zitat": "Klären Sie dort vorab, ob Sie an einem eingetragenen Haus Tür, Tor oder Beschläge erneuern dürfen."}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "gebaeude"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level from the path, the gate fills the left half of the frame height",
+    "subject_main": "a dark green wooden garden gate with a simple iron latch set into a low stone wall beside a meadow path in winter",
+    "subject_details": [
+      "The gate is made of vertical oak boards with two horizontal rails and a plain frame",
+      "A simple black iron latch with a flat lever sits on the inner side of the gate at a natural height",
+      "The gate hangs on two iron hinges that show light rust",
+      "The low stone wall beside it is made of rough grey sandstone blocks with moss in the joints",
+      "The path in front of the gate is packed earth with a few frozen puddles",
+      "A thin layer of frost covers the top of the wall and the lower rails of the gate"
+    ],
+    "counts": ["exactly one gate", "exactly one latch"],
+    "scene_location": "the edge of a small village in the hills of central Hesse in winter, a meadow with dry grass and a few bare trees",
+    "scene_details": [
+      "A bare apple tree stands at the far right, out of focus",
+      "Low hills with bare woods rise behind the meadow in soft grey light",
+      "A few dry hay stalks lie along the path, far out of focus"
+    ],
+    "props_allowed": ["dry hay stalks", "a bare apple tree out of focus"],
+    "props_forbidden": ["house numbers", "name plates", "placards", "parked cars", "street furniture"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "a familiar, quiet village feeling with local knowledge and care",
+    "story_en": "a wooden garden gate and a stone wall at the edge of a quiet village in winter",
+    "focus_point_en": "the iron latch on the wooden gate",
+    "pruefen_de": "Genau ein Tor, genau ein Riegel, kein Hausnummernschild, keine Schrift oder Prägung, kein Auto, linke Bildhälfte mit dem Tor, rechte Bildhälfte ruhig für die Textzone."
+  }
+}

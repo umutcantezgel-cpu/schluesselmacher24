@@ -1,0 +1,51 @@
+{
+  "id": "SW-270314-1",
+  "headline": "Online oder offline verwaltet",
+  "unterzeile": "Ob Berechtigungen an der Tür oder über eine Verwaltungsstelle wirken",
+  "slides": [],
+  "caption_instagram": "Ein Onlinesystem ist mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht.\n\nEin Offlinesystem heißt auch lokal verwaltet. Sie übertragen Berechtigungen direkt an der Tür, mit einem Programmiergerät oder einem Mastermedium, also einer Karte mit Verwaltungsrechten. Eine Sperre muss dann an jede betroffene Tür gebracht werden.\n\nLokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welches System zu Ihrer Anlage passt.",
+  "caption_facebook": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht.\n\nBei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür. Eine Sperre muss dann an jede betroffene Tür gebracht werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Online oder offline verwaltet: eine Entscheidung, die man früh trifft, weil sie den Betrieb einer Anlage bestimmt.\n\nBei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht.\n\nBei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür. Dafür gibt es ein Programmiergerät oder ein Mastermedium, also eine Karte mit Verwaltungsrechten. Eine Sperre muss dann an jede betroffene Tür gebracht werden.\n\nFür die Abwägung gilt: Lokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit.\n\nWir beraten Betriebe und Hausverwaltungen gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden, neue Rechte und Sperren wirken ohne Gang zur Tür. Bei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Online verbunden oder lokal an der Tür: der Unterschied",
+  "hashtags_thema": ["Zutrittssystem", "Onlinesystem", "Offlinesystem"],
+  "alt_text": "KI-generierte Illustration: ein langer ruhiger Bürogang mit vier gleichen hellen Holztüren, neben jeder Tür ein dunkles Lesegerät an der Wand.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Onlinesystem verbunden", "zitat": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden."},
+    {"aussage": "Neue Rechte wirken ohne Gang zur Tür", "zitat": "Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht."},
+    {"aussage": "Offline an der Tür", "zitat": "übertragen Sie Berechtigungen direkt an der Tür"},
+    {"aussage": "Mastermedium", "zitat": "also eine Karte mit Verwaltungsrechten"},
+    {"aussage": "Lokal einfacher", "zitat": "Lokal ist einfacher und unabhängiger."},
+    {"aussage": "Online bei vielen Türen", "zitat": "Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit."}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "elektronik"],
+    "kamera": "weit",
+    "camera_angle": "eye level from the middle of the corridor, the doors line both sides and converge towards a far window",
+    "subject_main": "a long quiet corridor in a modern office building with four identical light oak doors and a small wall reader beside each door",
+    "subject_details": [
+      "The doors have plain frames and no fittings except a simple lever handle",
+      "Each reader sits at the same height on the wall next to its door frame",
+      "The floor is pale grey with a faint sheen from the daylight at the far window",
+      "The ceiling is plain white with no fixtures in view",
+      "The readers have smooth dark fronts without any markings",
+      "The corridor narrows slightly towards the far end"
+    ],
+    "counts": ["exactly four doors", "exactly four readers"],
+    "scene_location": "a quiet corridor in a modern office building on a winter afternoon",
+    "scene_details": [
+      "Soft grey daylight comes through a large window at the far end",
+      "The walls are pale and smooth with no decoration",
+      "A plain bench stands against one wall far in the background"
+    ],
+    "props_allowed": ["a plain bench far in the background"],
+    "props_forbidden": ["visible cards or badges", "packaging", "price tags"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "orderly and calm, many doors managed from one place",
+    "story_en": "a quiet office corridor where each door has its own reader",
+    "focus_point_en": "the row of doors and readers receding down the corridor",
+    "pruefen_de": "Genau vier Türen und vier Lesegeräte, keine Schrift oder Markierung, keine Karten, keine Personen, obere Bildhälfte ruhig für Text."
+  }
+}

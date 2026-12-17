@@ -1,0 +1,51 @@
+{
+  "id": "SW-270206-3",
+  "headline": "Der Schlüsselrohling vor dem Fräsen",
+  "unterzeile": "Ein noch ungefräster Schlüssel mit Kopf und Profil",
+  "slides": [],
+  "caption_instagram": "Ein Schlüsselrohling ist ein noch ungefräster Schlüssel. Er hat schon Kopf und Profil, aber noch keine Einschnitte.\n\nWelcher Rohling passt, ergibt sich aus dem Profil, also der Form im Querschnitt, aus der Form des Schlüssels und aus der Beschriftung auf Kopf oder Bart. Erst danach wird die Schließung eingefräst.\n\nBei Autoschlüsseln kommt noch etwas hinzu: Der Rohling muss zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder.\n\nWenn Sie einen Schlüssel anfertigen lassen möchten, gilt vorab: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Schlüsselrohling ist ein noch ungefräster Schlüssel. Er hat schon Kopf und Profil, aber noch keine Einschnitte. Erst danach wird die Schließung eingefräst.\n\nWelcher Rohling passt, ergibt sich aus dem Profil. Bei Autoschlüsseln muss der Rohling zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder.\n\nFür einen Schlüssel, der angefertigt werden soll, gilt: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Der Schlüsselrohling ist der Ausgangspunkt jeder Schlüsselfertigung. Gemeint ist ein noch ungefräster Schlüssel: Er hat schon Kopf und Profil, aber noch keine Einschnitte.\n\nWelcher Rohling passt, ergibt sich aus drei Dingen: dem Profil, also der Form im Querschnitt, der Form des Schlüssels und der Beschriftung auf Kopf oder Bart. Erst danach wird die Schließung eingefräst. Wer nachfertigen lässt, sollte diese Angaben kennen.\n\nBei Autoschlüsseln kommt eine weitere Anforderung hinzu. Der Rohling muss zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder. Ein Rohling, der nur zum Profil passt, reicht hier nicht aus.\n\nFür Hausverwaltungen und Betriebe, die Schlüssel für eine Anlage verwalten, ist diese Reihenfolge hilfreich: erst der passende Rohling, dann die Schließung.\n\nFragen dazu beantworten wir Ihnen gern aus Wetzlar und dem Lahn-Dill-Kreis.",
+  "caption_google": "Ein Schlüsselrohling ist ein noch ungefräster Schlüssel mit Kopf und Profil, aber ohne Einschnitte. Welcher Rohling passt, ergibt sich aus dem Profil. Bei Autoschlüsseln muss er zusätzlich die nötige Elektronik aufnehmen können. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Schlüsselrohling: noch ohne Einschnitte, mit Profil",
+  "hashtags_thema": ["Schlüsselrohling", "Schlüsselfertigung"],
+  "alt_text": "KI-generierte Illustration: vier unbearbeitete Schlüsselrohlinge aus Messing liegen nebeneinander auf einer Stahlwerkbank, ohne Einschnitte.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Definition Schlüsselrohling", "zitat": "Ein Schlüsselrohling ist ein noch ungefräster Schlüssel."},
+    {"aussage": "Kopf und Profil ohne Einschnitte", "zitat": "Er hat schon Kopf und Profil, aber noch keine Einschnitte."},
+    {"aussage": "Auswahl nach Profil und Beschriftung", "zitat": "Welcher Rohling passt, ergibt sich aus dem Profil, also der Form im Querschnitt"},
+    {"aussage": "Einfräsen erst danach", "zitat": "Erst danach wird die Schließung eingefräst."},
+    {"aussage": "Elektronik bei Autoschlüsseln", "zitat": "Bei Autoschlüsseln muss der Rohling zusätzlich die nötige Elektronik aufnehmen können"},
+    {"aussage": "Nachweis Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "werkzeug"],
+    "kamera": "nah",
+    "camera_angle": "close view slightly from above at table height, the blanks lie in the upper two thirds of the frame and the lower third stays calm",
+    "subject_main": "four uncut key blanks in polished brass lying side by side on a steel workbench, with a fine metal file beside them",
+    "subject_details": [
+      "Each blank has a flat bow with a round hole and a straight blade with the profile shape along its edge",
+      "The blades are smooth, with no cuts or notches along the edge",
+      "The blanks lie parallel to each other, their bows aligned at the same end",
+      "The metal file lies diagonally across the lower left part of the bench, its teeth facing up",
+      "The polished metal shows fine tool marks",
+      "The bench is clean and matt"
+    ],
+    "counts": ["exactly four key blanks", "exactly one file"],
+    "scene_location": "a clean steel workbench in a small workshop in winter, the surroundings out of focus",
+    "scene_details": [
+      "The background is a row of dark wooden drawers, out of focus",
+      "A folded dark grey cloth lies at the far edge of the bench",
+      "A few tiny metal filings lie on the bench near the file"
+    ],
+    "props_allowed": ["a metal file", "a folded cloth", "tiny metal filings"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "careful craftsmanship; blanks prepared before cutting",
+    "story_en": "uncut key blanks prepared on a clean workbench in a small key workshop",
+    "focus_point_en": "the profile of the nearest blank",
+    "pruefen_de": "Genau vier Schlüsselrohlinge ohne Einschnitte, genau eine Feile, keine Schrift oder Prägung, keine Marke, untere Bilddrittel ruhig für Text."
+  }
+}

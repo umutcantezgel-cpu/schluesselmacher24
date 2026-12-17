@@ -1,0 +1,54 @@
+{
+  "id": "SW-270317-3",
+  "headline": "Was heißt Anlernen beim Autoschlüssel?",
+  "unterzeile": "Ein Schlüssel wird dem Fahrzeug elektronisch bekannt gemacht.",
+  "slides": [],
+  "caption_instagram": "Was heißt Anlernen beim Autoschlüssel? Das Wort fällt bei Fahrzeugschlüsseln früher oder später. Denken Sie kurz nach, bevor Sie weiterlesen.\n\nFunk und Wegfahrsperre sind zwei getrennte Dinge. Die Funktasten öffnen und schließen die Türen. Die Wegfahrsperre gibt den Motor frei.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nAuflösung: Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt diesen Vorgang auch Programmieren. Dafür muss das Fahrzeug bei uns stehen.",
+  "caption_facebook": "Was heißt Anlernen beim Autoschlüssel? Das Wort fällt bei Fahrzeugschlüsseln früher oder später.\n\nDie Funktasten öffnen und schließen die Türen. Die Wegfahrsperre gibt den Motor frei. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt diesen Vorgang auch Programmieren. Dafür muss das Fahrzeug bei uns stehen.",
+  "caption_linkedin": "Anlernen ist ein Begriff rund um Fahrzeugschlüssel, der nicht jedem geläufig ist. Hier die Klärung für Betriebe, die solche Aufträge planen oder weitergeben.\n\nAnlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt diesen Vorgang auch Programmieren.\n\nWichtig ist die Trennung: Bei Funk und Wegfahrsperre geht es um zwei getrennte Dinge. Die Funktasten öffnen und schließen die Türen. Die Wegfahrsperre gibt den Motor frei.\n\nFür die Praxis: Dafür muss das Fahrzeug bei uns stehen. Rein mechanische Arbeiten am Bart sind davon nicht betroffen. Bei manchen Fahrzeugen müssen beim Anlernen alle vorhandenen Schlüssel neu eingetragen werden.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Was heißt Anlernen beim Autoschlüssel? Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt diesen Vorgang auch Programmieren. Dafür muss das Fahrzeug bei uns stehen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "story_text": "Quiz: Was heißt Anlernen beim Autoschlüssel?",
+  "hashtags_thema": ["Autoschlüssel", "Wegfahrsperre", "Anlernen"],
+  "alt_text": "KI-generierte Illustration: zwei gleiche schwarze Autoschlüssel mit je drei Tasten liegen nebeneinander auf einer dunklen Holzwerkbank in einer ruhigen Werkstatt.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Begriffsklärung Anlernen", "zitat": "Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird."},
+    {"aussage": "Anderer Name des Vorgangs", "zitat": "Man nennt diesen Vorgang auch Programmieren."},
+    {"aussage": "Funk und Wegfahrsperre getrennt", "zitat": "Bei Funk und Wegfahrsperre geht es um zwei getrennte Dinge."},
+    {"aussage": "Funktasten", "zitat": "Die Funktasten öffnen und schließen die Türen."},
+    {"aussage": "Wegfahrsperre", "zitat": "Die Wegfahrsperre gibt den Motor frei."},
+    {"aussage": "Fahrzeug muss bei uns stehen", "zitat": "Dafür muss das Fahrzeug bei uns stehen."},
+    {"aussage": "Nachweis Autoschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+  ],
+  "motiv": {
+    "objektklassen": ["autoschluessel", "elektronik"],
+    "kamera": "halbnah",
+    "camera_angle": "slightly elevated three quarter view from the front left, the two key fobs fill about half of the frame width in the lower part of the image",
+    "subject_main": "two identical plain black car key fobs lying side by side on a dark oiled oak workbench, the nearer one with its buttons facing up",
+    "subject_details": [
+      "Both fobs have a smooth rounded black plastic housing with a short metal key blade folded into one end",
+      "Each fob has three plain round rubber buttons in a row on the front side",
+      "The buttons carry no markings or symbols at all",
+      "The nearer fob is lit only by soft daylight from a window and casts a gentle shadow on the wood",
+      "The far fob lies at a slight angle, its key blade pointing away from the camera",
+      "Fine scratches run along the grain of the oak bench",
+      "The upper third of the frame is plain pale wall, empty and calm"
+    ],
+    "counts": ["exactly two fobs, both identical", "exactly three buttons on each fob"],
+    "scene_location": "a plain workbench of dark oak inside a small workshop with white walls in late winter",
+    "scene_details": [
+      "A small wooden tray with a few loose screws rests at the far edge of the bench, out of focus",
+      "A wooden tool rack is visible out of focus on the back wall",
+      "Faint morning light comes from a window at the left side of the frame",
+      "The bench surface shows a few light scratches and no dirt"
+    ],
+    "props_allowed": ["a small wooden tray out of focus", "a wooden tool rack out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "car parts", "diagnostic devices"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, clear explanation; two identical keys ready for the car",
+    "story_en": "two identical car key fobs on a workbench, quietly explained",
+    "focus_point_en": "the buttons of the nearer key fob",
+    "pruefen_de": "Genau zwei gleiche Autoschlüssel mit je drei Tasten, keine Marken, keine Schrift oder Symbole auf den Tasten, keine Ziffern, keine Personen; die obere Bildhälfte bleibt ruhig und leer für Text."
+  }
+}

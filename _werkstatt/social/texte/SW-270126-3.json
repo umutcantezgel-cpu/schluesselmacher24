@@ -1,0 +1,52 @@
+{
+  "id": "SW-270126-3",
+  "headline": "Dietzhölztal: vier Ortsteile, eine PLZ",
+  "unterzeile": "Ewersbach, Steinbrücken, Mandeln und Rittershausen teilen sich die 35716",
+  "slides": [],
+  "caption_instagram": "Dietzhölztal besteht aus vier Ortsteilen: Ewersbach, Steinbrücken, Mandeln und Rittershausen. Alle vier haben dieselbe Postleitzahl, 35716, und dieselbe Vorwahl, 02774.\n\nDen Namen trägt die Gemeinde vom Fluss Dietzhölze. Er fließt durch drei der vier Ortsteile und mündet in Dillenburg in die Dill.\n\nVerwaltungssitz ist Ewersbach. Ortsbezirke gibt es in der Gemeinde nicht.\n\nWichtig, wenn Sie uns anrufen: Einen Ort Dietzhölztal gibt es nicht. Am Telefon hilft deshalb nur der Name des Ortsteils weiter. Nennen Sie uns bitte immer auch den Ortsteil.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Dietzhölztal hat vier Ortsteile: Ewersbach, Steinbrücken, Mandeln und Rittershausen. Alle vier teilen sich die Postleitzahl 35716 und die Vorwahl 02774.\n\nDer Name kommt vom Fluss Dietzhölze. Er fließt durch drei der vier Ortsteile. Verwaltungssitz ist Ewersbach.\n\nWenn Sie uns anrufen, nennen Sie bitte immer auch den Ortsteil. Einen Ort Dietzhölztal gibt es nicht, und am Telefon hilft nur der Name des Ortsteils weiter.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk. Heute: Dietzhölztal im Lahn-Dill-Kreis.\n\nDie Gemeinde besteht aus den Ortsteilen Ewersbach, Steinbrücken, Mandeln und Rittershausen. Alle vier haben die Postleitzahl 35716 und die Vorwahl 02774. Verwaltungssitz ist Ewersbach. Ortsbezirke gibt es nicht.\n\nFür Planung und Auftragsvergabe ist das eine praktische Information. Eine Adresse ist ohne Ortsteil nicht eindeutig, denn einen Ort Dietzhölztal gibt es nicht. Am Telefon hilft deshalb nur der Name des Ortsteils weiter.\n\nDer Name geht auf den Fluss Dietzhölze zurück. Er fließt durch drei der vier Ortsteile und mündet in Dillenburg in die Dill.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Dietzhölztal besteht aus den Ortsteilen Ewersbach, Steinbrücken, Mandeln und Rittershausen. Alle vier haben die Postleitzahl 35716. Verwaltungssitz ist Ewersbach. Nennen Sie uns am Telefon bitte immer auch den Ortsteil. Wir sind von Wetzlar aus im Lahn-Dill-Kreis für Sie da.",
+  "story_text": "Dietzhölztal: vier Ortsteile, eine Postleitzahl",
+  "hashtags_thema": ["Dietzhölztal", "Ortsteile", "Ortskunde"],
+  "alt_text": "KI-generierte Illustration: eine alte Natursteinmauer mit einem schmalen Holztor am Rand einer ruhigen Dorfgasse im Winter, Frost am Mauerrand.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Gemeinde aus vier Ortsteilen", "zitat": "Dietzhölztal ist eine Gemeinde im Lahn-Dill-Kreis aus den Ortsteilen Ewersbach, Steinbrücken, Mandeln und Rittershausen"},
+    {"aussage": "Gemeinsame Postleitzahl und Vorwahl", "zitat": "Alle vier Ortsteile haben die Postleitzahl 35716 und die Vorwahl 02774"},
+    {"aussage": "Kein Ort namens Dietzhölztal", "zitat": "Einen Ort Dietzhölztal gibt es nicht."},
+    {"aussage": "Am Telefon zählt der Ortsteil", "zitat": "Am Telefon hilft also nur der Name des Ortsteils weiter."},
+    {"aussage": "Name nach dem Fluss", "zitat": "Ihren Namen verdankt die Gemeinde dem Fluss Dietzhölze"},
+    {"aussage": "Lauf der Dietzhölze", "zitat": "Die Dietzhölze fließt durch drei der vier Ortsteile und mündet in Dillenburg in die Dill."},
+    {"aussage": "Verwaltungssitz in Ewersbach", "zitat": "Sitz der Verwaltung ist Ewersbach, Ortsbezirke gibt es nicht."}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude", "tuer"],
+    "kamera": "weit",
+    "camera_angle": "eye level from the middle of a narrow village lane, the wall and the gate fill the frame from left to right, the horizon sits in the upper third",
+    "subject_main": "an old dry stone wall with a narrow wooden gate set into it at the edge of a quiet village lane in winter",
+    "subject_details": [
+      "The wall is built of rough grey stones with pale mortar between them, and a few stones at the bottom carry moss",
+      "The narrow wooden gate is made of weathered vertical boards with a simple iron latch on the near side",
+      "The gate stands slightly open, its edge pointing towards the lane",
+      "A thin line of frost lies along the top of the wall and at the edge of the lane",
+      "Bare branches of a small shrub hang over the top of the wall on the right",
+      "The lane is paved with worn grey cobblestones that are slightly damp"
+    ],
+    "counts": ["exactly one stone wall", "exactly one wooden gate"],
+    "scene_location": "a narrow village lane at the edge of a small rural town in central Hesse in winter",
+    "scene_details": [
+      "Dry grass stalks grow in the gap at the foot of the wall",
+      "A low hedge with bare twigs runs along the far side of the lane, out of focus",
+      "Pale winter light falls evenly from the left and the sky is overcast"
+    ],
+    "props_allowed": ["bare shrub twigs", "dry grass stalks"],
+    "props_forbidden": ["house numbers", "street furniture", "mailboxes", "parked cars"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "quiet village character and a secure entrance in winter",
+    "story_en": "an old stone wall and a wooden gate at the edge of a small village lane",
+    "focus_point_en": "the iron latch on the wooden gate",
+    "pruefen_de": "Genau eine Mauer und ein Holztor, keine Hausnummer, kein Schild, kein Auto, keine Menschen, linke Bildhälfte ruhig für Text."
+  }
+}

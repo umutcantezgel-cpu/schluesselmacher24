@@ -1,0 +1,53 @@
+{
+  "id": "SW-270206-1",
+  "headline": "Verschlusssicherheit, einfach erklärt",
+  "unterzeile": "Wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet",
+  "slides": [],
+  "caption_instagram": "Verschlusssicherheit klingt technisch, meint aber eine einfache Frage: Wie gut unterscheidet ein Zylinder seinen Schlüssel von anderen?\n\nDie Antwort gibt die Norm DIN EN 1303. Sie ist ein Merkmal in der Klassifizierung von Schließzylindern. Bewertet wird die Zahl möglicher Schließungen und beweglicher Zuhaltungen. Dazu kommt, ob ein Schlüssel mit anderer Schließung den Zylinder schließen kann.\n\nNicht gemeint ist der Widerstand gegen Gewalt. Wie gut ein Zylinder etwa dem Aufbohren oder Ziehen standhält, bewertet die Norm getrennt, als Angriffswiderstand.\n\nWichtig zu wissen: Die Norm ist eine Prüfgrundlage und kein Gesetz. Welche Klasse ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen. Fragen Sie danach, bevor Sie einen Zylinder auswählen.\n\nWir erklären Ihnen die Unterschiede gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Verschlusssicherheit ist ein Merkmal, mit dem die Norm DIN EN 1303 Schließzylinder einordnet. Sie beschreibt, wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet, etwa über die Zahl möglicher Schließungen.\n\nNicht dasselbe ist der Angriffswiderstand. Er beschreibt den Widerstand gegen Gewalt wie Aufbohren oder Ziehen und wird getrennt bewertet.\n\nWelche Klasse ein Zylinder erreicht, steht in den Unterlagen des Herstellers. Fragen Sie dort nach, bevor Sie kaufen. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Ein Begriff, der bei Schließanlagen oft fällt: Verschlusssicherheit.\n\nSie ist ein Merkmal in der Klassifizierung von Schließzylindern nach DIN EN 1303. Die Norm bewertet damit, wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet, etwa über die Zahl möglicher Schließungen und beweglicher Zuhaltungen. Dazu gehört auch die Frage, ob ein Schlüssel mit anderer Schließung den Zylinder schließen kann.\n\nFür die Planung ist die Trennung wichtig. Den Widerstand gegen Gewalt wie Aufbohren oder Ziehen bewertet die Norm getrennt, als Angriffswiderstand. Wer eine Anlage plant, sollte beide Werte nicht verwechseln.\n\nDie Norm ist eine Prüfgrundlage und kein Gesetz. Welche Klassen ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen. Diese Unterlagen sollten Sie vor der Bestellung einsehen.\n\nFragen zu Zylindern beantworten wir Ihnen gern aus Wetzlar und dem Lahn-Dill-Kreis.",
+  "caption_google": "Verschlusssicherheit ist ein Merkmal, mit dem die Norm DIN EN 1303 Schließzylinder einordnet. Sie beschreibt, wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet. Welche Klasse ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen. Wir beraten Sie gern im Laden in Wetzlar.",
+  "story_text": "Verschlusssicherheit: wie gut ein Zylinder unterscheidet",
+  "hashtags_thema": ["Verschlusssicherheit", "Schließzylinder"],
+  "alt_text": "KI-generierte Illustration: zwei Hände halten einen Schlüssel vor einem Schließzylinder auf einer dunklen Holzplatte, im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Merkmal der Klassifizierung nach DIN EN 1303", "zitat": "Verschlusssicherheit ist ein Merkmal in der Klassifizierung von Schließzylindern nach DIN EN 1303."},
+    {"aussage": "Unterscheidung von Schlüsseln", "zitat": "wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet"},
+    {"aussage": "Zahl möglicher Schließungen und Zuhaltungen", "zitat": "Zahl möglicher Schließungen und beweglicher Zuhaltungen"},
+    {"aussage": "Schlüssel mit anderer Schließung", "zitat": "ob ein Schlüssel mit anderer Schließung den Zylinder schließen kann"},
+    {"aussage": "Angriffswiderstand getrennt bewertet", "zitat": "Den Widerstand gegen Gewalt wie Aufbohren oder Ziehen bewertet die Norm getrennt davon als Angriffswiderstand."},
+    {"aussage": "Prüfgrundlage, kein Gesetz", "zitat": "Die Norm ist eine Prüfgrundlage und kein Gesetz."},
+    {"aussage": "Klassen nennt der Hersteller", "zitat": "Welche Klassen ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen."}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "schluessel", "haende"],
+    "kamera": "haende",
+    "camera_angle": "close eye level view from the side, the hands enter the frame from the top edge and the cylinder sits in the upper middle of the frame",
+    "subject_main": "two bare adult hands holding one brass coloured key in front of a satin steel cylinder mounted on a dark oak board",
+    "subject_details": [
+      "The hands rest on the dark oak board, the thumb and index finger hold the key at its bow",
+      "The key is turned so that its cuts point towards the cylinder and is about to enter the keyway",
+      "The cylinder has a plain euro profile with a round top and a narrower lower web",
+      "The cylinder is fixed to the board with two small screws at the fixing points",
+      "The cam in the middle of the cylinder is turned down into its resting position",
+      "The grain of the oak board runs horizontally across the frame",
+      "The key has a plain oval bow without any engraving"
+    ],
+    "counts": ["exactly one cylinder", "exactly one key", "exactly two hands"],
+    "scene_location": "a plain workshop table with a dark oak board in a small workshop in winter, the background softly out of focus",
+    "scene_details": [
+      "The background is a wall of pale plaster, softly out of focus",
+      "A folded dark grey cloth lies at the far edge of the board",
+      "The board shows faint traces of use but no dirt"
+    ],
+    "props_allowed": ["a folded cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": true,
+    "aussen": false,
+    "intent_en": "calm technical clarity; a key being matched to its cylinder",
+    "story_en": "a careful hand checks a key against a cylinder on a clean workbench",
+    "focus_point_en": "the key about to enter the keyway",
+    "pruefen_de": "Genau eine Zylinderabbildung, genau ein Schlüssel, zwei Hände ohne Gesicht, keine Schrift oder Prägung, keine Marke, untere Bildhälfte ruhig für Text."
+  }
+}

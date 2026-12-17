@@ -1,0 +1,53 @@
+{
+  "id": "SW-270223-3",
+  "headline": "Leun im Lahntal, westlich von Wetzlar",
+  "unterzeile": "Fünf Stadtteile, ein denkmalgeschützter Ortskern, eine Postleitzahl.",
+  "slides": [],
+  "caption_instagram": "Leun ist eine Kleinstadt im Lahn-Dill-Kreis in Mittelhessen. Die Stadt liegt rund zehn Kilometer westlich von Wetzlar im Lahntal und gehört zu unserem Einzugsgebiet.\n\nZur Stadt gehören fünf Stadtteile: Biskirchen, Bissenberg, Lahnbahnhof, Leun und Stockhausen. Für die ganze Stadt gilt eine einzige Postleitzahl, 35638. Die Stadtteile haben keine eigene.\n\nWenn Sie uns aus Leun anrufen, nennen Sie bitte auch den Stadtteil. In Anschriften steht der Stadtteil mal als Zusatz, mal fehlt er. Mit dem Stadtteil finden wir die Adresse schneller.\n\nDer historische Ortskern von Leun ist als Gesamtanlage denkmalgeschützt. Entlang von Limburger und Weilburger Straße stehen viele Fachwerkhäuser in geschlossenen Fronten.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Leun ist eine Kleinstadt im Lahn-Dill-Kreis in Mittelhessen und liegt rund zehn Kilometer westlich von Wetzlar im Lahntal.\n\nZur Stadt gehören fünf Stadtteile: Biskirchen, Bissenberg, Lahnbahnhof, Leun und Stockhausen. Für die ganze Stadt gilt eine einzige Postleitzahl, 35638. Die Stadtteile haben keine eigene.\n\nWenn Sie uns aus Leun anrufen, nennen Sie bitte auch den Stadtteil. Das hilft bei der Adresse.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk. Heute: Leun im Lahn-Dill-Kreis, rund zehn Kilometer westlich von Wetzlar im Lahntal.\n\nLeun ist eine Kleinstadt in Mittelhessen. Zur Stadt gehören fünf Stadtteile: Biskirchen, Bissenberg, Lahnbahnhof, Leun und Stockhausen. Für die ganze Stadt gilt eine einzige Postleitzahl, 35638. Die Stadtteile haben keine eigene.\n\nFür alle, die Aufträge vor Ort planen, ist das ein praktischer Hinweis: In Anschriften steht der Stadtteil mal als Zusatz, mal fehlt er. Ohne den Stadtteil ist eine Adresse nicht immer eindeutig zuzuordnen.\n\nDer historische Ortskern von Leun ist als Gesamtanlage denkmalgeschützt. Entlang von Limburger und Weilburger Straße stehen viele Fachwerkhäuser des 17. und 18. Jahrhunderts in geschlossenen Fronten.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis unterwegs und beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Leun ist eine Kleinstadt im Lahn-Dill-Kreis, rund zehn Kilometer westlich von Wetzlar im Lahntal. Für die ganze Stadt gilt die Postleitzahl 35638. Bitte nennen Sie uns am Telefon auch den Stadtteil. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Leun im Lahntal: fünf Stadtteile, eine Postleitzahl",
+  "hashtags_thema": ["Leun", "Lahntal", "Ortskunde"],
+  "alt_text": "KI-generierte Illustration: Dächer eines kleinen Fachwerkorts am Hang über einem nebligen Flusstal an einem Wintermorgen.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Kleinstadt im Lahn-Dill-Kreis", "zitat": "Leun ist eine Kleinstadt im Lahn-Dill-Kreis in Mittelhessen."},
+    {"aussage": "Fünf Stadtteile", "zitat": "Zur Stadt gehören fünf Stadtteile: Biskirchen, Bissenberg, Lahnbahnhof, Leun und Stockhausen."},
+    {"aussage": "Lage westlich von Wetzlar im Lahntal", "zitat": "Die Stadt liegt rund 10 km westlich von Wetzlar im Lahntal"},
+    {"aussage": "Eine Postleitzahl für die ganze Stadt", "zitat": "Für die ganze Stadt gilt eine einzige Postleitzahl, 35638"},
+    {"aussage": "Stadtteile ohne eigene Postleitzahl", "zitat": "die Stadtteile Biskirchen, Bissenberg, Lahnbahnhof und Stockhausen haben keine eigene."},
+    {"aussage": "Stadtteil in Anschriften mal als Zusatz", "zitat": "In Anschriften steht der Stadtteil mal als Zusatz"},
+    {"aussage": "Ortskern als Gesamtanlage denkmalgeschützt", "zitat": "Der historische Ortskern von Leun ist als Gesamtanlage denkmalgeschützt."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide view from a low hillside looking down over the roofs towards a river valley, the roofs fill the right two thirds of the frame, the left third is open misty air",
+    "subject_main": "the pitched roofs of a small old town seen from a hillside, with a narrow river valley and low mist beyond",
+    "subject_details": [
+      "The roofs are steep and covered in dark red clay tiles with a few small dormer windows",
+      "Some timber framed gable walls show dark beams against pale plaster",
+      "Chimneys stand between the roofs, with thin morning smoke rising straight up",
+      "Bare trees line the slope in the middle distance without any leaves",
+      "The river valley below is filled with low mist, only a darker line of trees shows through",
+      "The roof ridges are soft and slightly blurred by the moisture in the air"
+    ],
+    "counts": ["exactly one hillside", "exactly one river valley"],
+    "scene_location": "a hillside above a small old town in a river valley in central Hesse on a misty winter morning",
+    "scene_details": [
+      "The left third of the frame is open misty air with no objects",
+      "A low wooden fence post stands at the bottom edge of the frame",
+      "Cold grey light lies evenly across the scene"
+    ],
+    "props_allowed": ["a low wooden fence post"],
+    "props_forbidden": ["signs", "house numbers", "cars", "flags", "packaging", "price tags"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "familiar, quiet local feeling; a small valley town known to us in misty morning light",
+    "story_en": "the roofs of a small old town in a river valley seen from a hillside in winter",
+    "focus_point_en": "the roof line of the old town",
+    "pruefen_de": "Dachlandschaft mit Nebel, keine erkennbaren Wahrzeichen, keine Schrift, keine Schilder, keine Fahrzeuge, linke Bildfläche ruhig für Text."
+  }
+}

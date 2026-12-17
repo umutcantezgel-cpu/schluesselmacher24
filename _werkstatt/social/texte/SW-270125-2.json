@@ -1,0 +1,52 @@
+{
+  "id": "SW-270125-2",
+  "headline": "Profilzylinder und Spezialzylinder",
+  "unterzeile": "Wir tauschen Zylinder an Haus-, Wohnungs- und Nebentüren und passen sie an.",
+  "slides": [],
+  "caption_instagram": "Ein Zylinder muss zur Tür passen. Wir tauschen Zylinder an Haus-, Wohnungs- und Nebentüren und passen sie an.\n\nDie Länge richtet sich nach der Stärke Ihrer Tür. Zylinder in der Länge, die zur Stärke Ihrer Tür passt, sind die Grundlage für einen sauberen Einbau. Es gibt Doppelzylinder, Knaufzylinder und Halbzylinder.\n\nWir beraten Sie auch zu Sonderbauformen für Möbel, Technik und Außenanlagen. Auf Wunsch schließen mehrere Türen mit demselben Schlüssel.\n\nUnser Tipp: Nennen Sie uns beim Anruf, welche Tür es ist und wie stark sie ist. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Wir tauschen Zylinder an Haus-, Wohnungs- und Nebentüren und passen sie an. Die Länge richtet sich nach der Stärke Ihrer Tür.\n\nEs gibt Doppelzylinder, Knaufzylinder und Halbzylinder. Wir beraten Sie auch zu Sonderbauformen für Möbel, Technik und Außenanlagen. Auf Wunsch schließen mehrere Türen mit demselben Schlüssel.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen, Betriebe und Planer ist die Wahl des Zylinders eine Frage der Tür. Wir tauschen Zylinder an Haus-, Wohnungs- und Nebentüren und passen sie an.\n\nDie Länge richtet sich nach der Stärke der Tür. Zylinder in der Länge, die zur Stärke Ihrer Tür passt, sind die Grundlage. Zur Auswahl stehen Doppelzylinder, Knaufzylinder und Halbzylinder.\n\nNeben dem Standard beraten wir auch zu Sonderbauformen für Möbel, Technik und Außenanlagen. Wer mehrere Türen betreut, kann auf Wunsch festlegen, dass mehrere Türen mit demselben Schlüssel schließen.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen.",
+  "caption_google": "Wir tauschen Zylinder an Haus-, Wohnungs- und Nebentüren und passen sie an. Die Länge richtet sich nach der Stärke Ihrer Tür. Es gibt Doppelzylinder, Knaufzylinder und Halbzylinder, auch Sonderbauformen für Möbel, Technik und Außenanlagen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Profilzylinder: Länge passend zur Türstärke",
+  "hashtags_thema": ["Profilzylinder", "Halbzylinder", "Knaufzylinder"],
+  "alt_text": "KI-generierte Illustration: ein Doppelzylinder und ein kürzerer Halbzylinder stehen nebeneinander auf einer hellen Steinbank, daneben liegt ein einzelner Schlüssel.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Zylinder an Haus-, Wohnungs- und Nebentüren", "zitat": "Wir tauschen Zylinder an Haus-, Wohnungs- und Nebentüren und passen sie an."},
+    {"aussage": "Länge passend zur Türstärke", "zitat": "Zylinder in der Länge, die zur Stärke Ihrer Tür passt"},
+    {"aussage": "Doppelzylinder, Knaufzylinder, Halbzylinder", "zitat": "Doppelzylinder, Knaufzylinder und Halbzylinder"},
+    {"aussage": "Sonderbauformen für Möbel, Technik und Außenanlagen", "zitat": "Sonderbauformen für Möbel, Technik und Außenanlagen"},
+    {"aussage": "Mehrere Türen auf Wunsch mit einem Schlüssel", "zitat": "Auf Wunsch schließen mehrere Türen mit demselben Schlüssel"},
+    {"aussage": "Beratung zu Sonderbauformen", "zitat": "Wir beraten auch zu Sonderbauformen."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "werkzeug"],
+    "kamera": "halbnah",
+    "camera_angle": "half close eye level view across the bench, the two cylinders sit in the left half of the frame and the right half stays calm and empty",
+    "subject_main": "a double cylinder and a shorter half cylinder standing side by side on a plain oak table, with a single key lying in front",
+    "subject_details": [
+      "The double cylinder is long and has a round key opening at each end of its body",
+      "The half cylinder is shorter and has a single round key opening at one end",
+      "Both cylinders have a satin nickel finish with fine machining marks",
+      "Both cylinders stand upright on their flat bases, and their lengths are clearly different",
+      "The oak table has a visible grain and a few faint marks from use",
+      "The single key lies flat in front of the shorter cylinder with its bow pointing to the left"
+    ],
+    "counts": ["exactly one double cylinder", "exactly one half cylinder", "exactly one key"],
+    "scene_location": "a plain oak table in a small stone-walled storeroom in winter",
+    "scene_details": [
+      "A dark cloth lies far out of focus at the back of the table",
+      "Cool daylight from a small high window falls across the table",
+      "The stone wall is rough and pale"
+    ],
+    "props_allowed": ["a dark cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "keys hanging on hooks"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear choice of cylinder forms for different doors, calm and precise",
+    "story_en": "a double cylinder and a half cylinder standing side by side on an oak table",
+    "focus_point_en": "the two cylinders in the left half of the frame",
+    "pruefen_de": "Genau ein Doppelzylinder, genau ein Halbzylinder, genau ein Schlüssel, kein Schild, rechte Bildhälfte ruhig für Text."
+  }
+}

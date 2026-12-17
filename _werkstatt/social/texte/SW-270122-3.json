@@ -1,0 +1,51 @@
+{
+  "id": "SW-270122-3",
+  "headline": "Breitscheid und seine fünf Ortsteile",
+  "unterzeile": "Alle fünf haben die Postleitzahl 35767. Nennen Sie uns deshalb den Ortsteil.",
+  "slides": [],
+  "caption_instagram": "Breitscheid liegt im Lahn-Dill-Kreis, am Osthang des Westerwalds, auf 266 bis 614 Metern Höhe. Ganz im Westen stößt die Gemeinde an das Dreiländereck von Hessen, Rheinland-Pfalz und Nordrhein-Westfalen.\n\nZur Gemeinde gehören der Hauptort Breitscheid sowie die Ortsteile Medenbach, Erdbach, Gusternhain und Rabenscheid. Alle fünf haben die Postleitzahl 35767 und die Vorwahl 02777. Daran lässt sich nicht erkennen, aus welchem Ortsteil jemand anruft.\n\nDarum unser Tipp: Nennen Sie uns am Telefon immer den Ortsteil. Es gibt mehrere Orte mit dem Namen Breitscheid, und Breitscheid (Westerwald) im Landkreis Neuwied hat eine andere Postleitzahl.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis für Sie da. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Breitscheid liegt im Lahn-Dill-Kreis, am Osthang des Westerwalds. Zur Gemeinde gehören der Hauptort sowie Medenbach, Erdbach, Gusternhain und Rabenscheid.\n\nAlle fünf Ortsteile haben die Postleitzahl 35767 und die Vorwahl 02777. Nennen Sie uns deshalb am Telefon bitte immer auch den Ortsteil.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis für Sie da. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk. Heute: Breitscheid im Lahn-Dill-Kreis.\n\nDie Gemeinde liegt auf 266 bis 614 Metern am Osthang des Westerwalds. Ganz im Westen stößt die Gemeindegrenze an das Dreiländereck von Hessen, Rheinland-Pfalz und Nordrhein-Westfalen. Im Norden grenzen Haiger, Dillenburg und das nordrhein-westfälische Burbach an, im Osten Herborn, im Süden Driedorf.\n\nZur Gemeinde gehören der Hauptort Breitscheid sowie die Ortsteile Medenbach, Erdbach, Gusternhain und Rabenscheid. Alle fünf Ortsteile haben die Postleitzahl 35767 und die Vorwahl 02777.\n\nFür jeden, der Aufträge vor Ort plant, ist das ein praktischer Hinweis: Die Postleitzahl allein genügt nicht. Daran lässt sich nicht erkennen, aus welchem Ortsteil jemand anruft. Nennen Sie deshalb immer auch den Ortsteil.\n\nAchten Sie außerdem auf den Namen. Breitscheid (Westerwald) im Landkreis Neuwied in Rheinland-Pfalz ist eine eigene Gemeinde mit der Postleitzahl 53547.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "Breitscheid im Lahn-Dill-Kreis hat den Hauptort und vier Ortsteile: Medenbach, Erdbach, Gusternhain und Rabenscheid. Alle haben die Postleitzahl 35767. Nennen Sie uns am Telefon deshalb bitte immer auch den Ortsteil. Wir sind von Wetzlar aus für Sie da.",
+  "story_text": "Breitscheid: fünf Ortsteile, eine Postleitzahl, 35767",
+  "hashtags_thema": ["Breitscheid", "Westerwald", "Ortskunde"],
+  "alt_text": "KI-generierte Illustration: ruhige Dorfstraße am Hang des Westerwalds im Spätwinter, mit einer Reihe schlichter Wohnhäuser und einem niedrigen Steinmäuerchen davor.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Lage im Lahn-Dill-Kreis, Osthang des Westerwalds, 266 bis 614 m", "zitat": "Breitscheid liegt in 266 bis 614 Meter Höhe am Osthang des Westerwaldes am Dreiländereck Hessen – Rheinland-Pfalz – Nordrhein-Westfalen."},
+    {"aussage": "Dreiländereck im Westen", "zitat": "ganz im Westen stößt die Gemeindegrenze an das Dreiländereck"},
+    {"aussage": "Hauptort und vier Ortsteile", "zitat": "Zur Gemeinde gehören neben dem Hauptort die Ortsteile Erdbach, Gusternhain, Medenbach und Rabenscheid"},
+    {"aussage": "Postleitzahl 35767 und Vorwahl 02777 in allen fünf Ortsteilen", "zitat": "In allen fünf Ortsteilen gelten die Postleitzahl 35767 und die Vorwahl 02777."},
+    {"aussage": "Ortsteil nennen", "zitat": "nennen Sie den Ortsteil ausdrücklich"},
+    {"aussage": "Breitscheid (Westerwald) mit eigener Postleitzahl", "zitat": "Breitscheid (Westerwald) im rheinland-pfälzischen Landkreis Neuwied mit Postleitzahl 53547"},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide view from the middle of a quiet village road, the row of houses sits in the left and centre of the frame and the right side stays open and calm",
+    "subject_main": "a quiet village road on a slope with a row of plain plastered houses with pitched roofs and a low stone wall in front of them, late winter",
+    "subject_details": [
+      "The houses are two storeys high with plain whitewashed or light beige plaster and dark pitched roofs",
+      "Each house has a simple front door set back from the road behind a small porch",
+      "A low natural stone wall runs along the front of the houses at the edge of the road",
+      "The road surface is grey asphalt with a faint dusting of frost at the edges",
+      "A few bare deciduous trees stand between the houses without any leaves"
+    ],
+    "counts": ["exactly three houses", "exactly one stone wall"],
+    "scene_location": "a quiet village road on a slope in the hills of the Westerwald in late winter, with no traffic",
+    "scene_details": [
+      "Pale low winter light lies over the scene from a grey sky",
+      "Far in the distance a line of wooded hills fades into the mist",
+      "The road curves gently uphill to the right out of the frame"
+    ],
+    "props_allowed": ["bare trees", "a low stone wall"],
+    "props_forbidden": ["house numbers", "mailboxes", "street furniture with signage", "parked cars"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "familiar, quiet village feeling in the hills, a local business that knows the place",
+    "story_en": "a quiet village road in the Westerwald hills with a row of plain houses",
+    "focus_point_en": "the middle house with its front door",
+    "pruefen_de": "Genau drei Häuser, eine niedrige Steinmauer, keine Hausnummer, kein Schild, kein Auto, rechte Bildhälfte ruhig für Text."
+  }
+}

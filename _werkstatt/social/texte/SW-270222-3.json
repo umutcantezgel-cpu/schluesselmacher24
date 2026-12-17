@@ -1,0 +1,49 @@
+{
+  "id": "SW-270222-3",
+  "headline": "Vertrauen beginnt mit klaren Absprachen",
+  "unterzeile": "Was wir vorab klären und was nur mit Ihrem Einverständnis geschieht.",
+  "slides": [],
+  "caption_instagram": "Vertrauen entsteht, wenn man vorab weiß, woran man ist. Bei uns gehört dazu, wie wir arbeiten und was wir vorher miteinander klären.\n\nBei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort können Sie Fahrzeug und Fotos angeben, so sehen wir, worum es geht.\n\nMehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis. Das ist unser Grundsatz bei jeder Arbeit.\n\nWenn Sie vorab wissen möchten, wie der Weg zur Anfrage aussieht, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort können Sie Fahrzeug und Fotos angeben.\n\nMehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Für Betriebe und Hausverwaltungen ist Klarheit vor der Arbeit wichtig. Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Dort lassen sich Fahrzeug und Fotos angeben, damit die Anfrage vollständig ist. Der Name des Artikels wird dabei mit übergeben, der Weg führt in die Leistungsanfrage.\n\nAuch vor Ort gilt dieselbe Linie: Mehraufwand wird abgesprochen und nie ohne Einverständnis ausgeführt.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_google": "Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage. Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Vor dem Kauf klären, Mehraufwand nur mit Einverständnis",
+  "hashtags_thema": ["Anfrage", "Ersatzteile", "Vertrauen"],
+  "alt_text": "KI-generierte Illustration: zwei Hände halten ein schlichtes Stahlgehäuse über einer hölzernen Werkbank, der Hintergrund ist eine ruhige helle Wand.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Passung vor dem Kauf über die Anfrage", "zitat": "Bei Gehäusen und Ersatzteilen klären wir die Passung vor dem Kauf über die Anfrage."},
+    {"aussage": "Fahrzeug und Fotos angeben", "zitat": "Dort können Sie Fahrzeug und Fotos angeben."},
+    {"aussage": "Mehraufwand vor Ort abgesprochen", "zitat": "Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["haende", "zylinder"],
+    "kamera": "haende",
+    "camera_angle": "close view from the side at table height, two hands at the lower right, the object held between them fills the middle of the frame",
+    "subject_main": "two hands holding a plain brushed steel cylinder housing above a wooden bench, with no markings on the steel",
+    "subject_details": [
+      "The hands rest on the housing with the fingers gently curled around its edges",
+      "The housing is a plain brushed steel cylinder with a flat front and a round opening at the centre",
+      "The round opening shows a dark hollow, with nothing inserted",
+      "No engraving, printed symbols or markings are on the steel",
+      "The cuffs of a dark grey jumper frame the wrists",
+      "The bench is pale oak with clearly visible grain, lit by soft daylight from the side"
+    ],
+    "counts": ["exactly two hands", "exactly one steel housing"],
+    "scene_location": "a worn wooden bench in a quiet back room of a small town workshop in central Hesse in winter",
+    "scene_details": [
+      "The upper third of the frame is a calm pale wall without objects",
+      "A window to the left throws soft daylight across the bench",
+      "The bench shows faint traces of use but no dirt"
+    ],
+    "props_allowed": ["a folded grey cloth", "a small steel bracket out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "phones", "labels"],
+    "haende": true,
+    "aussen": false,
+    "intent_en": "calm, honest handling; careful hands with a plain steel housing",
+    "story_en": "two hands gently holding a plain steel cylinder housing above a wooden bench",
+    "focus_point_en": "the hands around the steel housing",
+    "pruefen_de": "Nur zwei Hände, kein Gesicht, ein glattes Stahlgehäuse ohne Schrift oder Prägung, keine Schlüssel, obere Bildfläche ruhig für Text."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "SW-270309-2",
+  "headline": "Schließtechnik für Hotels und Kliniken",
+  "unterzeile": "Gäste, Personal und Lieferanten brauchen unterschiedliche Türen",
+  "slides": [
+    {
+      "titel": "Hotel: Gästekarte",
+      "text": "Die Gästekarte öffnet das gebuchte Zimmer. Parkplatz, Fitness, Wellness oder Tagungsraum lassen sich je nach Konfiguration für einzelne Gäste freigeben."
+    },
+    {
+      "titel": "Personal und Lieferanten",
+      "text": "Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Wer liefert, bekommt nur den Lieferanteneingang."
+    },
+    {
+      "titel": "Klinik: Stationen und Räume",
+      "text": "Jede Station hat ihren eigenen Kreis an Berechtigten. Medikamentenräume bleiben einem kleinen, fest benannten Kreis vorbehalten."
+    },
+    {
+      "titel": "Tipp für Ihre Planung",
+      "text": "Nennen Sie uns die Gruppen, die Türen brauchen. Fluchttüren klären wir für jede Tür einzeln. Wir beraten Sie im Laden in der Langgasse in Wetzlar."
+    }
+  ],
+  "caption_instagram": "Hotels und Kliniken haben Türen für sehr unterschiedliche Gruppen. Hier ein kurzer Überblick, was dabei zählt.\n\nIm Hotel öffnet die Gästekarte das gebuchte Zimmer. Parkplatz, Fitness, Wellness oder Tagungsraum lassen sich je nach Konfiguration für einzelne Gäste freigeben.\n\nHousekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Diese Gruppen planen wir getrennt. Wer liefert, bekommt nur den Lieferanteneingang.\n\nIn der Klinik hat jede Station ihren eigenen Kreis an Berechtigten. Wechselt jemand die Station, ändern Sie die Rechte, statt Schlüssel einzusammeln. Medikamentenräume bleiben einem kleinen, fest benannten Kreis vorbehalten.\n\nWischen Sie durch die Folien. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Hotels und Kliniken haben Türen für sehr unterschiedliche Gruppen.\n\nIm Hotel öffnet die Gästekarte das gebuchte Zimmer. Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Wer liefert, bekommt nur den Lieferanteneingang.\n\nIn der Klinik hat jede Station ihren eigenen Kreis an Berechtigten. Wechselt jemand die Station, ändern Sie die Rechte, statt Schlüssel einzusammeln.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Schließtechnik für Hotels und Kliniken: Gruppen, nicht einzelne Schlüssel, bestimmen die Planung.\n\nHotel: Die Gästekarte öffnet das gebuchte Zimmer. Parkplatz, Fitness, Wellness oder Tagungsraum lassen sich je nach Konfiguration für einzelne Gäste freigeben. Bei BKS | hotel hat der Zimmerbeschlag innen einen Schalter für „Bitte nicht stören“.\n\nHousekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Diese Gruppen planen wir getrennt. Am Lieferanteneingang sieht BKS | hotel einen Schutzbeschlag vor.\n\nKlinik und Pflege: Jede Station hat ihren eigenen Kreis an Berechtigten. Umkleiden und Aufenthaltsräume sind nur für Beschäftigte. Rechte, die nur zu bestimmten Zeiten gelten, etwa für Reinigung oder Fremdfirmen, sind je nach System möglich.\n\nBei Fluchttüren und Brandschutztüren gelten besondere Anforderungen an Schloss und Beschlag. Das klären wir für jede Tür einzeln.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "Schließtechnik für Hotels und Kliniken: Die Gästekarte öffnet das gebuchte Zimmer. Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste. In der Klinik hat jede Station ihren eigenen Kreis an Berechtigten. Fluchttüren und Brandschutztüren klären wir für jede Tür einzeln. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Hotel und Klinik: Gruppen brauchen eigene Türen",
+  "hashtags_thema": [
+    "Hotelschließtechnik",
+    "Klinik",
+    "Zutrittslösung"
+  ],
+  "alt_text": "KI-generierte Illustration: ein leerer Hotelflur mit einer Reihe heller Holztüren mit Stahldrückern und kleinen Leseflächen an der Wand, Tageslicht am Ende des Gangs.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {
+      "aussage": "Gästekarte öffnet das gebuchte Zimmer",
+      "zitat": "Die Gästekarte öffnet das gebuchte Zimmer."
+    },
+    {
+      "aussage": "Gruppen getrennt planen",
+      "zitat": "Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Diese Gruppen planen wir getrennt."
+    },
+    {
+      "aussage": "Lieferanteneingang",
+      "zitat": "Wer liefert, bekommt nur diesen Eingang."
+    },
+    {
+      "aussage": "Jede Station hat eigenen Kreis",
+      "zitat": "Jede Station hat ihren eigenen Kreis an Berechtigten."
+    },
+    {
+      "aussage": "Medikamentenraum kleiner Kreis",
+      "zitat": "Nur ein kleiner, fest benannter Kreis darf hinein."
+    },
+    {
+      "aussage": "Fluchttüren einzeln klären",
+      "zitat": "Hier gelten besondere Anforderungen an Schloss und Beschlag. Das klären wir für jede Tür einzeln."
+    },
+    {
+      "aussage": "Laden in Wetzlar",
+      "zitat": "Laden in der Langgasse in Wetzlar"
+    }
+  ],
+  "motiv": {
+    "objektklassen": [
+      "gebaeude",
+      "tuer"
+    ],
+    "kamera": "weit",
+    "camera_angle": "wide view down the length of a quiet corridor from the middle, the doors line the left side, the lower third of the frame stays calm and dark",
+    "subject_main": "a quiet hotel corridor with a row of four pale wooden doors on the left and a plain smooth wall on the right, daylight from a window at the far end",
+    "subject_details": [
+      "The doors are pale oak with simple rectangular frames and brushed steel lever handles",
+      "Each door has a small square reader panel on the wall beside its handle",
+      "The carpet runs along the corridor in a plain dark grey pile",
+      "The walls are smooth and painted in a soft off white",
+      "The corridor is empty and no doors stand open",
+      "The floor shows a faint reflection of the window light"
+    ],
+    "counts": [
+      "exactly one corridor",
+      "exactly four doors"
+    ],
+    "scene_location": "a quiet upper floor of a small hotel in a historic town in central Hesse",
+    "scene_details": [
+      "The corridor is empty and calm",
+      "Soft daylight from the window at the far end falls across the carpet",
+      "The ceiling is plain and white",
+      "A glimpse of wood panelling is visible at the far end, out of focus"
+    ],
+    "props_allowed": [],
+    "props_forbidden": [
+      "luggage",
+      "trolleys",
+      "plates on doors"
+    ],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, orderly access in a hotel; each door is reserved for those who belong there",
+    "story_en": "an empty hotel corridor with brushed steel handles and wall readers",
+    "focus_point_en": "the brushed steel handle of the nearest door on the left",
+    "pruefen_de": "Genau vier Türen links, ein Gang ohne Personen, keine Schrift, keine Prägung; untere Bildhälfte ruhig für Text."
+  }
+}

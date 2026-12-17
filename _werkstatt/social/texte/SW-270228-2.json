@@ -1,0 +1,58 @@
+{
+  "id": "SW-270228-2",
+  "headline": "Digitale Zylinder, kurz erklärt",
+  "unterzeile": "Ein Zylinder für die vorhandene Tür, der auf Karte oder Transponder reagiert",
+  "slides": [
+    {"titel": "Was ist ein digitaler Zylinder?", "text": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür."},
+    {"titel": "Wann er reagiert", "text": "Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen."},
+    {"titel": "Ohne Kabel und Eingriff", "text": "In der Regel ohne Kabel und ohne Eingriff in das Türblatt. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl."},
+    {"titel": "Die Batterie gehört dazu", "text": "Der digitale Zylinder läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung."},
+    {"titel": "Unser Tipp zur Auswahl", "text": "Klären Sie vorab die Maße der Tür und die Beschlagsituation. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+  ],
+  "caption_instagram": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür.\n\nErst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nIn der Regel kommt er ohne Kabel und ohne Eingriff in das Türblatt aus. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung.\n\nWelcher Zylinder zu Ihrer Tür passt, klären wir gern vorab mit Ihnen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Begriff aus der Zutrittstechnik: der digitale Zylinder.\n\nEin digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen.\n\nFür die Planung heißt das: In der Regel ohne Kabel und ohne Eingriff in das Türblatt. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl.\n\nEr läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung. Dieser Punkt gehört von Anfang an in die Planung.\n\nWir beraten dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_google": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können Sie mit dem Knauf schließen. Er läuft mit Batterie. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Digitaler Zylinder: Berechtigung über Karte oder Transponder",
+  "hashtags_thema": ["Digitalzylinder", "Zutrittslösung", "Schließtechnik"],
+  "alt_text": "KI-generierte Illustration: nahe Ansicht eines matt gebürsteten digitalen Zylinders in einer dunklen Holztür, daneben liegt eine dünne weiße Karte auf dem Türblatt.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Kommt statt des mechanischen Zylinders", "zitat": "Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür."},
+    {"aussage": "Erkennt ein berechtigtes Medium", "zitat": "Erst wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder"},
+    {"aussage": "In der Regel ohne Kabel", "zitat": "In der Regel ohne Kabel und ohne Eingriff in das Türblatt"},
+    {"aussage": "Maße und Beschlag entscheiden", "zitat": "Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl"},
+    {"aussage": "Läuft mit Batterie", "zitat": "Läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung"},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "elektronik", "tuer"],
+    "kamera": "nah",
+    "camera_angle": "close eye level view of the cylinder front, the cylinder and the card fill the lower two thirds of the frame, the upper part stays calm",
+    "subject_main": "a satin steel electronic door cylinder set into a dark wooden door, with a thin white card resting on the door surface beside it",
+    "subject_details": [
+      "The cylinder front is a round satin steel disc with a narrow reader ring around its edge",
+      "The reader ring is flush with the disc and shows a fine circular seam",
+      "The cylinder sits in a round opening of the dark wooden door, with a thin dark gap around its rim",
+      "The white card is flat and thin with a smooth surface and rounded corners, lying on the wood",
+      "Fine machining marks are visible on the steel disc",
+      "The wood grain of the door runs horizontally and has a matt finish",
+      "The visible side of the card shows no printing at all"
+    ],
+    "counts": ["exactly one cylinder", "exactly one card"],
+    "scene_location": "a plain entrance door in a quiet residential building in winter daylight, with a pale plaster wall around the door",
+    "scene_details": [
+      "Soft daylight falls from the left, and the wall surface is smooth and pale",
+      "The door surface is clean and free of fingerprints",
+      "The lower corner of the frame shows a faint trace of dust"
+    ],
+    "props_allowed": ["a folded dark cloth out of focus"],
+    "props_forbidden": ["keys", "keyring", "packaging", "price tags", "paper documents", "house numbers", "name panels", "mailboxes"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a close, calm view of a modern electronic door cylinder with its card, clean and trustworthy",
+    "story_en": "a satin steel electronic cylinder in a dark wooden door with a thin white card beside it",
+    "focus_point_en": "the reader ring around the cylinder front",
+    "pruefen_de": "Genau ein Zylinder, genau eine weiße Karte ohne Aufdruck, keine Schrift oder Prägung auf der Karte, keine Hände, obere Bildhälfte ruhig für Text."
+  }
+}

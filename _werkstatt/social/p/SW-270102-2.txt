@@ -15,28 +15,28 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a closed solid wooden front door in a narrow old lane in winter, with a brushed steel lever handle on the right side",
+    "main": "a closed white apartment door on a bright stair landing of a modern block of flats, with a brushed steel lever handle on the right side",
     "details": [
-      "The front door is made of pale oak planks with a plain frame set into a whitewashed wall",
+      "The door leaf is smooth and white with a plain grey steel frame",
       "The lever handle is brushed steel and points towards the hinge side of the door",
       "A round steel escutcheon with a cylinder sits beside the handle at a natural height",
-      "Two worn stone steps lead up to the threshold",
-      "Thin frost lies on the edges of the steps",
-      "The door is fully closed with no gap at the frame"
+      "A plain grey doormat lies in front of the threshold",
+      "The door is fully closed with no gap at the frame",
+      "Soft daylight falls on the door from a stairwell window at the side"
     ],
     "exact_counts": [
-      "exactly one front door",
+      "exactly one apartment door",
       "exactly one lever handle"
     ],
-    "emotional_intent": "a calm, secure feeling at a closed historic doorway",
-    "what_the_image_says": "a closed doorway in a quiet old lane, secured with modern hardware"
+    "emotional_intent": "a calm, orderly feeling in front of a closed apartment door",
+    "what_the_image_says": "a closed apartment door on a quiet stair landing, the kind of door that falls shut behind you"
   },
   "scene": {
-    "location": "a narrow lane in the old centre of a small town in central Hesse with closely built houses on both sides",
+    "location": "a clean stair landing in a modern block of flats in winter, light grey stone floor and plain white walls",
     "details": [
-      "A timber framed house corner is visible at the left edge, out of focus",
-      "The cobblestones of the lane are slightly damp",
-      "The lane is empty and quiet"
+      "A steel stair railing runs out of focus at the left edge",
+      "A tall stairwell window shows pale winter light outside",
+      "The landing is empty and quiet"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,14 +44,14 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a small iron boot scraper"
+      "a plain grey doormat"
     ],
     "props_forbidden": [
-      "house numbers",
+      "name plates",
+      "door numbers",
       "mailboxes with names",
-      "street signs",
-      "parked cars",
-      "people",
+      "shoes",
+      "bicycles",
       "anything with text, numbers or logos",
       "decorative clutter"
     ],
@@ -88,11 +88,11 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 35 mm lens, verticals kept straight",
-    "aperture": "f/5.6 to f/8 with deep focus",
-    "distance": "environmental wide shot, the place is part of the story",
-    "height": "eye level, camera level, no tilt",
-    "angle": "wide eye level view down a narrow lane, the closed door fills the lower two thirds of the frame and the top third stays calm",
+    "type": "full-frame digital camera with a 50 mm lens",
+    "aperture": "f/4",
+    "distance": "medium shot, the subject and its immediate surroundings are visible",
+    "height": "eye level or chest height",
+    "angle": "half close eye level view across a stair landing, the closed flat door fills the lower two thirds of the frame and the top third stays calm",
     "focus_point": "the lever handle and the escutcheon with the cylinder",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
@@ -153,6 +153,16 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "sepia"
     ]
   },
+  "series_consistency": [
+    "This photograph is one tile of a long series in a brand feed; it must look like it belongs to the same photographer and the same day of shooting as all others.",
+    "Repeat the restrained palette, the neutral grade and the calm editorial framing of the series, but never repeat a composition literally.",
+    "The subject is shown honestly and plainly, as a craftsperson would show their work to a neighbour.",
+    "The image stays readable as a small thumbnail: one clear subject, clear contrast between subject and calm zone, no tiny clutter.",
+    "Edges of the frame stay clean: no cut off objects at the borders, no distracting bright spots in the corners.",
+    "Nothing in the image dates it to a specific year: no screens with content, no printed matter, no packaging.",
+    "Nothing suggests danger, damage, crime or haste; the mood is orderly, competent and calm.",
+    "When in doubt between two options, choose the simpler, calmer and more realistic one."
+  ],
   "brand_world": [
     "The brand is an owner-run locksmith workshop with a shop in the old town of Wetzlar: honest craft, precise work, short ways.",
     "Recurring visual world: brushed steel, brass key blanks, a tidy oak workbench, calm grey walls, real German front doors and cars.",

@@ -1,0 +1,53 @@
+{
+  "id": "SW-270301-2",
+  "headline": "Panik- und Alarmtaster, kurz erklärt",
+  "unterzeile": "Ein Taster, der im Notfall eine Benachrichtigung auslöst",
+  "slides": [],
+  "caption_instagram": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus.\n\nWir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält. Es gibt fest montierte oder mobile Taster, abgestimmt auf Ihre vorhandene Alarmtechnik.\n\nFeste Wege für die Benachrichtigung gehören zur Einrichtung. Der Einsatz ist nur für zulässige Zwecke vorgesehen.\n\nSie möchten wissen, was zu Ihrem Gebäude passt? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält.\n\nEs gibt fest montierte oder mobile Taster, abgestimmt auf Ihre vorhandene Alarmtechnik. Der Einsatz ist nur für zulässige Zwecke vorgesehen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Begriff aus der Alarmtechnik: der Panik- oder Alarmtaster.\n\nMit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält. Diese Festlegung gehört vor die Inbetriebnahme.\n\nFür Hausverwaltungen und Betriebe heißt das: Es gibt fest montierte oder mobile Taster. Sie werden auf Ihre vorhandene Alarmtechnik abgestimmt. Feste Wege für die Benachrichtigung gehören zur Einrichtung.\n\nDer Einsatz ist nur für zulässige Zwecke vorgesehen. Diesen Rahmen sollten Betreiber vorab klären.\n\nWir beraten dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
+  "caption_google": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält. Es gibt fest montierte oder mobile Taster. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Panik- und Alarmtaster: Benachrichtigung im Notfall",
+  "hashtags_thema": ["Alarmtaster", "Alarmtechnik", "Sicherheitstechnik"],
+  "alt_text": "KI-generierte Illustration: ein kleiner grauer Taster mit großer runder Fläche liegt auf einem hellen Holzregal im Flur, im Hintergrund unscharf eine helle Wand.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Benachrichtigung im Notfall", "zitat": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus."},
+    {"aussage": "Empfänger vorab festlegen", "zitat": "legen mit Ihnen vorab fest, wer sie erhält."},
+    {"aussage": "Fest montierte oder mobile Taster", "zitat": "Fest montierte oder mobile Taster"},
+    {"aussage": "Feste Wege für die Benachrichtigung", "zitat": "Feste Wege für die Benachrichtigung"},
+    {"aussage": "Nur für zulässige Zwecke", "zitat": "Einsatz nur für zulässige Zwecke"},
+    {"aussage": "Abgestimmt auf vorhandene Alarmtechnik", "zitat": "Abgestimmt auf Ihre vorhandene Alarmtechnik"},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["elektronik", "gebaeude"],
+    "kamera": "halbnah",
+    "camera_angle": "half close view at eye level from slightly above, the transmitter sits in the left half of the frame and the right side stays calm and empty",
+    "subject_main": "a small compact grey push transmitter with one large round button lies on a pale light wooden shelf in a hallway",
+    "subject_details": [
+      "The transmitter is a small compact housing with rounded edges in matt grey plastic",
+      "A large round button sits on the top side, flush with the housing",
+      "A fine dark seam runs around the housing where its two halves meet",
+      "The shelf is light wood with a fine horizontal grain and a clean front edge",
+      "The matt finish of the housing shows no marks, scratches or prints",
+      "Soft daylight from a window at the left touches the top of the housing",
+      "A plain pale wall stands out of focus behind the shelf"
+    ],
+    "counts": ["exactly one push transmitter", "exactly one shelf"],
+    "scene_location": "a plain hallway of a house in late winter, with a pale smooth wall and a light wooden shelf",
+    "scene_details": [
+      "Soft late winter daylight comes through a window at the left",
+      "The wall is smooth, pale and free of marks",
+      "The hallway floor is out of focus at the bottom edge"
+    ],
+    "props_allowed": ["a small plain ceramic bowl out of focus"],
+    "props_forbidden": ["keys", "packaging", "price tags", "paper documents", "warning symbols", "labels"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a calm and clear view of a small push transmitter in a home hallway, simple and reliable",
+    "story_en": "a compact grey push transmitter with one large round button on a light wooden shelf in a hallway",
+    "focus_point_en": "the large round button on top of the transmitter",
+    "pruefen_de": "Genau ein Taster, genau ein Holzregal, keine Schrift oder Prägung, keine Symbole, keine Hände, rechte Bildhälfte ruhig für Text."
+  }
+}

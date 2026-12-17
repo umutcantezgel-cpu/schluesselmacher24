@@ -1,0 +1,51 @@
+{
+  "id": "SW-270113-3",
+  "headline": "Passt die Technik ins neue Gehäuse?",
+  "unterzeile": "Die Platine muss passen, der Bart auch oder er lässt sich neu fräsen",
+  "slides": [],
+  "caption_instagram": "Ein Autoschlüssel mit altem Gehäuse soll ein neueres bekommen. Was entscheidet, ob das geht? Überlegen Sie kurz, bevor Sie weiterlesen.\n\nBeim Gehäuseumbau setzen wir die Technik Ihres Schlüssels in ein anderes, etwa neueres Gehäuse um. Das geht nur, wenn die Technik passend übernommen werden kann. Den Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nAuflösung: Die Platine muss in das neue Gehäuse passen und dort sicher sitzen. Der Bart muss passen oder neu gefräst werden können.",
+  "caption_facebook": "Passt die Technik in ein neues Gehäuse? Das ist die Frage beim Gehäuseumbau.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nAuflösung: Die Platine muss in das neue Gehäuse passen und dort sicher sitzen. Der Bart muss passen oder neu gefräst werden können.",
+  "caption_linkedin": "Ein kurzes Quiz aus der Schlüsseltechnik: Wann lässt sich ein Schlüssel in ein neues Gehäuse umsetzen?\n\nBeim Gehäuseumbau setzen wir die Technik Ihres Schlüssels in ein anderes, etwa neueres Gehäuse um. Das geht nur, wenn die Technik passend übernommen werden kann. Die Platine muss in das neue Gehäuse passen und dort sicher sitzen, und der Bart muss passen oder neu gefräst werden können.\n\nDen Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben. Den Schlüssel schicken Sie erst nach unserer Rückmeldung.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nFragen zum Umbau beantworten wir gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Passt die Technik in ein neues Gehäuse? Beim Gehäuseumbau zählt, ob die Platine passt und der Bart passt oder neu gefräst werden kann. Den Preis nennen wir nach Ihren Fotos. Den Schlüssel schicken Sie erst nach unserer Rückmeldung. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Quiz: passt die Technik ins neue Gehäuse?",
+  "hashtags_thema": ["Autoschlüssel", "Gehäuseumbau", "Transponder"],
+  "alt_text": "KI-generierte Illustration: ein offenes Autoschlüssel-Gehäuse mit sichtbarer grüner Platine und Transponder liegt auf einem hellen Tuch, daneben ein neues glattes Gehäuse.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Gehäuseumbau setzt Technik um", "zitat": "Beim Gehäuseumbau setzen wir die Technik Ihres Schlüssels in ein anderes, etwa neueres Gehäuse um."},
+    {"aussage": "Nur bei passender Übernahme", "zitat": "Das geht nur, wenn die Technik passend übernommen werden kann."},
+    {"aussage": "Platine passt und sitzt sicher", "zitat": "Die Platine muss in das neue Gehäuse passen und dort sicher sitzen."},
+    {"aussage": "Bart passt oder wird gefräst", "zitat": "Der Bart muss passen oder neu gefräst werden können."},
+    {"aussage": "Preis nach den Fotos", "zitat": "Den Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben."},
+    {"aussage": "Nachweis für Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+  ],
+  "motiv": {
+    "objektklassen": ["elektronik", "schluessel"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight top down view onto a pale cloth, the open key housing sits in the centre of the frame",
+    "subject_main": "an older car key with its plastic housing opened, showing a green circuit board with a small transponder chip, next to an empty new housing on a pale cloth",
+    "subject_details": [
+      "The old housing is a dark grey plastic shell with a broken hinge line, the two halves lying apart",
+      "A flat circuit board with small solder points sits in the old housing, its edges clean and unmarked",
+      "A small glass transponder capsule is attached to the board with fine wire",
+      "The buttons are pale grey rubber pads, lying loose beside the board",
+      "The new housing is a smooth, unmarked black shell with an empty cavity and matching contacts",
+      "No markings, engravings or printed parts are on any object"
+    ],
+    "counts": ["exactly one old housing", "exactly one new housing", "exactly one circuit board"],
+    "scene_location": "a clean workbench in a small workshop, pale grey cloth, soft winter daylight",
+    "scene_details": [
+      "A folded dark grey cloth lies at the far edge, out of focus",
+      "The background is blurred into soft neutral grey",
+      "Nothing else stands on the cloth"
+    ],
+    "props_allowed": ["a folded cloth", "loose rubber button pads"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "tools with markings"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "puzzling but calm; a quiz about whether a key housing change fits",
+    "story_en": "an open key housing with its board laid out next to an empty new shell",
+    "focus_point_en": "the circuit board and the transponder chip",
+    "pruefen_de": "Genau ein altes Gehäuse, genau ein neues Gehäuse, genau eine Platine, keine Aufdrucke, keine Schrift, keine Personen, obere Bildhälfte ruhig für Text, Textzone oben."
+  }
+}

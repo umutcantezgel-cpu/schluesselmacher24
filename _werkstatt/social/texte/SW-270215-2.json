@@ -1,0 +1,50 @@
+{
+  "id": "SW-270215-2",
+  "headline": "Montage: eingebaut und genau eingestellt",
+  "unterzeile": "Wir bauen die gelieferten Teile ein und stellen Tür und Schloss genau ein",
+  "slides": [],
+  "caption_instagram": "Gute Technik nützt nur, wenn sie richtig eingebaut ist. Deshalb gehört die Montage zu unserer Arbeit.\n\nWir bauen die gelieferten Teile ein und stellen Tür und Schloss genau ein. Ziel ist, dass die Technik dauerhaft funktioniert.\n\nDer Ablauf im Überblick: Zuerst bauen wir die gelieferten Teile ein. Dann folgt das Einstellen von Tür, Türband und Schließblech. Danach machen wir eine Funktionsprüfung nach dem Einbau.\n\nZum Schluss folgt die Übergabe mit Einweisung. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Wir bauen die gelieferten Teile ein und stellen Tür und Schloss genau ein. Ziel ist, dass die Technik dauerhaft funktioniert.\n\nDer Ablauf: Einbau der gelieferten Teile, Einstellen von Tür, Türband und Schließblech, danach eine Funktionsprüfung nach dem Einbau. Zum Schluss folgt die Übergabe mit Einweisung.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Die Montage entscheidet darüber, ob die gelieferte Technik im Alltag dauerhaft funktioniert. Für Planer, Betriebe und Hausverwaltungen ist sie der Punkt, an dem Planung und Ausführung zusammenkommen.\n\nWir bauen die gelieferten Teile ein und stellen Tür und Schloss genau ein. Dazu gehört das Einstellen von Tür, Türband und Schließblech. Danach folgt eine Funktionsprüfung nach dem Einbau.\n\nZum Abschluss steht die Übergabe mit Einweisung. So ist klar, wie die Technik genutzt wird.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Wir bauen die gelieferten Teile ein und stellen Tür und Schloss genau ein. Ablauf: Einbau, Einstellen von Tür, Türband und Schließblech, Funktionsprüfung nach dem Einbau und Übergabe mit Einweisung. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Montage: eingebaut, eingestellt, geprüft, übergeben",
+  "hashtags_thema": ["Montage", "Türanpassung", "Schließtechnik"],
+  "alt_text": "KI-generierte Illustration: Ein Stahltürband mit einem flachen Schraubendreher mit dunkelbraunem Holzgriff liegt auf der weißen Zarge einer leicht geöffneten Holztür in einem ruhigen Flur im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Einbau und genaue Einstellung", "zitat": "Wir bauen die gelieferten Teile ein und stellen Tür und Schloss genau ein."},
+    {"aussage": "Ziel dauerhafte Funktion", "zitat": "Ziel ist, dass die Technik dauerhaft funktioniert."},
+    {"aussage": "Einstellen von Tür, Türband und Schließblech", "zitat": "Einstellen von Tür, Türband und Schließblech"},
+    {"aussage": "Funktionsprüfung nach dem Einbau", "zitat": "Funktionsprüfung nach dem Einbau"},
+    {"aussage": "Übergabe mit Einweisung", "zitat": "Übergabe mit Einweisung"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "werkzeug"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level from the side of the door, the hinge and the screwdriver fill the left half of the frame",
+    "subject_main": "a brushed steel door hinge on a white painted wooden frame, with a flat screwdriver with a dark brown wooden handle resting across the upper leaf of the hinge",
+    "subject_details": [
+      "The hinge is a brushed steel butt hinge with two leaves and a visible pin between them",
+      "The screwdriver has a flat blade and a plain dark brown wooden handle",
+      "The screw heads in the hinge leaf are round and clean",
+      "The white painted frame around the hinge shows a thin, neat gap to the door",
+      "The door leaf is light oak with fine grain, slightly open",
+      "No markings are visible on the hinge or on the screwdriver"
+    ],
+    "counts": ["exactly one hinge", "exactly one screwdriver"],
+    "scene_location": "an older house corridor in winter, with plain white painted walls and a light wooden floor beyond the door",
+    "scene_details": [
+      "Soft light falls from a window at the left, out of focus",
+      "The skirting board is white and clean",
+      "A plain white wall stretches to the right, out of focus"
+    ],
+    "props_allowed": ["a plain screwdriver"],
+    "props_forbidden": ["papers", "price tags", "packaging", "measuring tools with scales", "name plates"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, careful fitting work that is finished properly",
+    "story_en": "a steel door hinge and a screwdriver at a neatly fitted white frame",
+    "focus_point_en": "the steel hinge with the screwdriver resting on it",
+    "pruefen_de": "Genau ein Türband, genau ein Schraubendreher, keine Schrift oder Prägung, keine Papiere, keine Marken, rechte Bildhälfte ruhig für die Textzone."
+  }
+}

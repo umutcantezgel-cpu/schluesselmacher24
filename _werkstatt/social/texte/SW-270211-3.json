@@ -1,0 +1,57 @@
+{
+  "id": "SW-270211-3",
+  "headline": "Zylinder richtig ausmessen",
+  "unterzeile": "Zwei Maße, gemessen ab der Mitte der Stulpschraube",
+  "slides": [
+    {"titel": "Zwei Maße, ein Bezugspunkt", "text": "Sie messen zwei Längen, Maß A nach außen und Maß B nach innen. Beide messen Sie ab der Mitte der Stulpschraube in der schmalen Stirnseite der Tür."},
+    {"titel": "So gehen Sie vor", "text": "Öffnen Sie die Tür. Messen Sie mit Lineal oder Zollstock von der Schraubenmitte bis zum Ende des Zylinders, einmal außen und einmal innen."},
+    {"titel": "Zwischen zwei Längen", "text": "Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Ein zu kurzer Zylinder lässt sich nicht sicher bedienen."},
+    {"titel": "Unser Tipp", "text": "Der Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen. Sonst braucht es einen Schutzbeschlag. Wir beraten Sie gern im Laden in Wetzlar."}
+  ],
+  "caption_instagram": "Ein zu kurzer Zylinder lässt sich nicht sicher bedienen. Deshalb lohnt sich das Nachmessen, bevor Sie eine Länge bestellen.\n\nGemessen wird immer ab der Mitte der Stulpschraube. Das ist die Schraube in der schmalen Stirnseite der Tür. Von dort nach außen ist Maß A, nach innen Maß B.\n\nMessen Sie mit Lineal oder Zollstock von der Schraubenmitte bis zum Ende des Zylinders, einmal außen und einmal innen. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.\n\nAchten Sie außerdem darauf, dass der Zylinder höchstens 3 Millimeter über den Beschlag außen vorsteht. Sonst braucht es einen Schutzbeschlag. Das ist ein verstärkter Beschlag außen an der Tür.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Wischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Wer einen Schließzylinder austauschen möchte, sollte vorher nachmessen. Gemessen wird ab der Mitte der Stulpschraube, also der Schraube in der schmalen Stirnseite der Tür.\n\nMaß A misst man nach außen, Maß B nach innen. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.\n\nDer Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen. Sonst braucht es einen Schutzbeschlag. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Zylinder ausmessen gehört zur sauberen Vorbereitung jedes Zylindertauschs.\n\nGemessen wird immer ab der Mitte der Stulpschraube, also der Schraube in der schmalen Stirnseite der Tür. Von dort nach außen ist Maß A, nach innen Maß B. Beide Längen messen Sie einmal außen und einmal innen mit Lineal oder Zollstock.\n\nLiegt ein Wert zwischen zwei lieferbaren Längen, wählen Sie die nächste längere. Ein zu kurzer Zylinder lässt sich nicht sicher bedienen. Ein zu langer steht über und bietet unnötig Angriffsfläche.\n\nDer Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen. Sonst braucht es einen Schutzbeschlag, also einen verstärkten Beschlag außen an der Tür.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Zylinder ausmessen: Gemessen wird ab der Mitte der Stulpschraube in der schmalen Stirnseite der Tür, nach außen Maß A, nach innen Maß B. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zylinder ausmessen: zwei Maße ab der Stulpschraube",
+  "hashtags_thema": ["Schließzylinder", "Zylindermaß", "Türschloss"],
+  "alt_text": "KI-generierte Illustration: Eine dunkle Holztür steht schräg offen in einer hellen Werkstatt im Winter, am schmalen Rand der Tür liegt ein zusammengeklappter Holzzollstock.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Zwei Längen, Maß A und Maß B", "zitat": "Sie messen zwei Längen, Maß A nach außen und Maß B nach innen."},
+    {"aussage": "Bezugspunkt Stulpschraube", "zitat": "Beide messen Sie ab der Mitte der Stulpschraube in der schmalen Stirnseite der Tür."},
+    {"aussage": "Vorgehen mit Lineal oder Zollstock", "zitat": "Messen Sie mit Lineal oder Zollstock von der Schraubenmitte bis zum Ende des Zylinders, einmal außen und einmal innen."},
+    {"aussage": "Nächst längere Länge", "zitat": "Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere."},
+    {"aussage": "Zu kurzer Zylinder", "zitat": "Ein zu kurzer Zylinder lässt sich nicht sicher bedienen."},
+    {"aussage": "Höchstens 3 Millimeter überstehend", "zitat": "Der Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen."},
+    {"aussage": "Schutzbeschlag", "zitat": "Sonst braucht es einen Schutzbeschlag."}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "werkzeug", "gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide view from the workshop floor, the open door stands at a slight diagonal in the middle of the frame, the wall and bench fill the rest",
+    "subject_main": "a dark oak interior door standing open at a slight angle in a plain workshop, a folding wooden ruler lying across its narrow edge near the hinge side",
+    "subject_details": [
+      "The door is made of dark oak planks with a clear vertical grain and a simple frame",
+      "Two steel hinges are visible on the far side of the door, one above the other",
+      "The narrow edge of the door shows a plain steel lock cover plate with a few small screws",
+      "The folding wooden ruler lies flat across the narrow edge, its folds slightly open",
+      "The ruler is old and worn, with yellow brown wood and fine edges",
+      "The lower corner of the door rests on a small wooden block on the floor"
+    ],
+    "counts": ["exactly one door", "exactly one folding ruler"],
+    "scene_location": "a plain wooden workshop with pale plaster walls and a low bench at the far side, lit by soft winter daylight",
+    "scene_details": [
+      "A small stack of unused wooden blocks sits on the bench, out of focus",
+      "The floorboards are old and slightly worn, with a few faint marks",
+      "A pale window frame is visible at the upper left, out of focus"
+    ],
+    "props_allowed": ["wooden blocks", "a window frame out of focus"],
+    "props_forbidden": ["papers", "price tags", "measuring tapes with scales", "door numbers", "brand markings on tools"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a calm, careful preparation before choosing a cylinder length",
+    "story_en": "an open oak door and a folding ruler in a quiet plain workshop",
+    "focus_point_en": "the folding ruler lying across the narrow edge of the door",
+    "pruefen_de": "Genau eine Tür, genau ein Zollstock, keine Schrift oder Prägung, keine Papiere, keine Marken, obere Bildhälfte ruhig für die Textzone."
+  }
+}

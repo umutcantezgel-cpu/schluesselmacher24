@@ -1,0 +1,58 @@
+{
+  "id": "SW-270209-2",
+  "headline": "Kliniken: viele Bereiche, eigene Regeln",
+  "unterzeile": "Fluchttüren, Rauchabschnitte und Betäubungsmittel richtig geplant",
+  "slides": [
+    {"titel": "Viele Bereiche, eigene Regeln", "text": "Eine Klinik hat viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke, Technik. Fluchtwege müssen überall frei bleiben."},
+    {"titel": "Fluchttüren mit Elektrik", "text": "Nach der ASR A2.3 lassen sich elektrisch verriegelte Fluchttüren über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei."},
+    {"titel": "Rauchabschnitte im Flur", "text": "Nach der Musterbauordnung teilen Rauchschutztüren Flure in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst."},
+    {"titel": "Betäubungsmittel sicher lagern", "text": "Betäubungsmittel lagern im Wertschutzschrank. Personal öffnet die Station, Gruppen und Bereiche sind im Berechtigungsplan festgelegt."},
+    {"titel": "Der erste Schritt", "text": "Wir schauen uns die Türsituation an. Dazu brauchen wir Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen. Wir beraten Sie gern in Wetzlar."}
+  ],
+  "caption_instagram": "Kliniken haben viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke und Technik. Überall gilt: Fluchtwege müssen frei bleiben.\n\nElektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben. Bei Stromausfall geben sie von selbst frei.\n\nNach der Musterbauordnung teilen Rauchschutztüren Flure in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst und sind nicht abschließbar.\n\nStationen, Behandlungs- und Personalräume, Lager und Technik lassen sich mit Karte oder Transponder sichern. Gruppen und Bereiche sind im Berechtigungsplan festgelegt.\n\nFür den ersten Schritt schauen wir uns die Türsituation an. Dazu brauchen wir Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Kliniken haben viele Bereiche mit eigenen Regeln. Fluchtwege müssen überall frei bleiben.\n\nElektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei.\n\nFür den ersten Schritt schauen wir uns die Türsituation an. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Kliniken und Krankenhäuser sind ein Objekt, in dem jede Tür ihre eigene Regel hat.\n\nEine Klinik hat viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke, Technik. Fluchtwege müssen überall frei bleiben, und notwendige Flure teilt die Musterbauordnung in Rauchabschnitte. Die Türen ordnen wir nach Bereichen und Gruppen.\n\nFluchttüren mit elektrischer Verriegelung lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei. In psychiatrischen Bereichen können abweichende Lösungen nötig sein, festgelegt in der Gefährdungsbeurteilung.\n\nRauchschutztüren schließen von selbst und sind nicht abschließbar. Für Betäubungsmittel auf Stationen kommen Wertschutzschränke zum Einsatz.\n\nFür die Planung brauchen wir Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen sowie die Liste der Gruppen und Bereiche. Fragen dazu beantworten wir Ihnen gern aus Wetzlar und dem Lahn-Dill-Kreis.",
+  "caption_google": "Kliniken haben viele Bereiche mit eigenen Regeln. Fluchtwege müssen überall frei bleiben. Elektrisch verriegelte Fluchttüren lassen sich nach der ASR A2.3 über einen Notöffnungstaster freigeben. Für die Planung schauen wir uns die Türsituation an. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Kliniken: viele Bereiche, eigene Regeln für Türen",
+  "hashtags_thema": ["Krankenhaus", "Fluchttüren"],
+  "alt_text": "KI-generierte Illustration: ein rotbrauner Backsteinbau mit zwei grauen Stahltüren in einer flachen Nische, von einem winterlichen Rasen aus gesehen.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Viele Bereiche mit eigenen Regeln", "zitat": "Eine Klinik hat viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke, Technik."},
+    {"aussage": "Fluchtwege bleiben frei", "zitat": "Fluchtwege müssen überall frei bleiben"},
+    {"aussage": "Elektrisch verriegelte Fluchttüren", "zitat": "Nach der ASR A2.3 lassen sie sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei."},
+    {"aussage": "Rauchabschnitte bis 30 m", "zitat": "Nach der Musterbauordnung teilen Rauchschutztüren sie in Abschnitte, die nicht länger als 30 m sein sollen."},
+    {"aussage": "Betäubungsmittel im Wertschutzschrank", "zitat": "Betäubungsmittel lagern im Wertschutzschrank."},
+    {"aussage": "Personal öffnet die Station", "zitat": "Personal öffnet die Station"},
+    {"aussage": "Zutritt mit Karte oder Transponder", "zitat": "Stationen, Behandlungs- und Personalräume, Lager und Technik mit Karte oder Transponder."}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude", "tuer"],
+    "kamera": "weit",
+    "camera_angle": "wide view across a strip of winter lawn towards the entrance, the building fills the upper two thirds of the frame and the lower third stays calm",
+    "subject_main": "a plain brick building wall with a recessed entrance holding a pair of grey steel doors, seen from a distance across a winter lawn",
+    "subject_details": [
+      "The brick is a muted red with a regular bond and pale mortar lines",
+      "The two grey steel doors stand side by side in the recess, each with a plain push bar at chest height",
+      "The recess has a concrete step with a narrow edge",
+      "A row of plain small windows runs along the wall above the entrance",
+      "The lawn is pale and frosted with a few dry grass stems",
+      "A bare tree stands at the left edge, its branches reaching across the top corner"
+    ],
+    "counts": ["exactly one entrance recess", "exactly two steel doors"],
+    "scene_location": "a quiet institutional campus in central Hesse in winter, the grounds empty and calm",
+    "scene_details": [
+      "The sky above the roofline is pale grey",
+      "A low hedge runs along the far edge of the lawn, out of focus",
+      "A narrow gravel path leads from the foreground to the entrance"
+    ],
+    "props_allowed": ["bare tree branches", "a low hedge"],
+    "props_forbidden": ["vehicles", "bicycles", "house numbers", "flags"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm, orderly institution; secure entrances in a quiet setting",
+    "story_en": "a plain brick entrance with steel doors on a quiet winter lawn",
+    "focus_point_en": "the pair of steel doors in the recessed entrance",
+    "pruefen_de": "Genau ein Gebäude mit einem Eingang, genau zwei Stahltüren, keine Hausnummer, kein Fahrzeug, keine Schrift oder Prägung, keine Marke, untere Bilddrittel ruhig für Text."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "SW-270320-1",
+  "headline": "Was ist eine Bauform beim Zylinder?",
+  "unterzeile": "Die Art des Zylinders, etwa Doppelzylinder, Knaufzylinder oder Halbzylinder.",
+  "slides": [],
+  "caption_instagram": "Was ist eine Bauform? Beim Zylinder begegnet einem dieses Wort früh. Hier in einfachen Worten, was es bedeutet.\n\nDie Bauform ist die Art des Zylinders, etwa als Doppelzylinder, Knaufzylinder oder Halbzylinder.\n\nBevor Sie messen, sehen Sie nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen.\n\nFür die Bestellung zählen Bauform, Maß A und Maß B und die gewünschten Funktionen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, wenn Sie unsicher sind.",
+  "caption_facebook": "Was ist eine Bauform? Die Bauform ist die Art des Zylinders, etwa als Doppelzylinder, Knaufzylinder oder Halbzylinder.\n\nBevor Sie messen, sehen Sie nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Bei Zylindern und Schließanlagen ist die Bauform eine Angabe, die früh geklärt werden sollte. Hier die Begriffsklärung für Hausverwaltungen und Betriebe.\n\nDie Bauform ist die Art des Zylinders, etwa als Doppelzylinder, Knaufzylinder oder Halbzylinder. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen.\n\nBevor Sie messen, sehen Sie nach, welche Bauform in Ihrer Tür sitzt. Für die Bestellung zählen Bauform, Maß A und Maß B und die gewünschten Funktionen.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Was ist eine Bauform? Die Bauform ist die Art des Zylinders, etwa als Doppelzylinder, Knaufzylinder oder Halbzylinder. Bevor Sie messen, sehen Sie nach, welche Bauform in Ihrer Tür sitzt. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Lexikon: Was ist eine Bauform beim Zylinder?",
+  "hashtags_thema": ["Bauform", "Doppelzylinder", "Schließzylinder"],
+  "alt_text": "KI-generierte Illustration: ein Doppelzylinder aus gebürstetem Stahl sitzt in einer dunklen Holztür, im äußeren Schlüsselloch steckt ein Schlüssel, im Frühlingslicht.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Begriff Bauform", "zitat": "Die Bauform ist die Art des Zylinders, etwa als Doppelzylinder, Knaufzylinder oder Halbzylinder."},
+    {"aussage": "Bauform in der Tür nachsehen", "zitat": "Bevor Sie messen, sehen Sie nach, welche Bauform in Ihrer Tür sitzt."},
+    {"aussage": "Doppelzylinder von beiden Seiten", "zitat": "Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen."},
+    {"aussage": "Angaben für die Bestellung", "zitat": "Für die Bestellung zählen Bauform, Maß A und Maß B und die gewünschten Funktionen."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "tuer"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level view from the outside of the door, slightly to the right, the cylinder fills the centre of the frame, the lower third of the frame stays calm and plain",
+    "subject_main": "a brushed steel euro profile double cylinder fitted into a dark wooden front door, a key inserted in the outer keyhole",
+    "subject_details": [
+      "The cylinder sits flush in the door with a thin rim of brushed steel where it meets the wood",
+      "The cylinder has a narrow oval profile with a round top and a flat lower web",
+      "The key is fully inserted into the outer keyhole, its bow pointing towards the viewer and slightly up",
+      "The door planks show dark oak grain running vertically",
+      "Daylight from the left touches the metal rim and the bow of the key"
+    ],
+    "counts": ["exactly one double cylinder", "exactly one key inserted"],
+    "scene_location": "a dark oak front door of a plain house entrance in a quiet street in spring, soft morning light",
+    "scene_details": [
+      "Fresh young green leaves of a shrub are blurred in the far background",
+      "The wall beside the door is plain pale plaster",
+      "Soft spring light comes from the left",
+      "The lower third of the frame stays plain and calm"
+    ],
+    "props_allowed": ["blurred green shrub in the background"],
+    "props_forbidden": ["house numbers", "name plates", "doorbells", "mailboxes", "packaging"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm, clear information; a double cylinder seen from the outside of a door",
+    "story_en": "a brushed steel double cylinder in a dark wooden front door in spring",
+    "focus_point_en": "the key in the outer keyhole of the cylinder",
+    "pruefen_de": "Genau ein Doppelzylinder mit einem eingesteckten Schlüssel, keine Marken, keine Schrift oder Symbole, keine Ziffern, keine Personen, keine Hausnummer; die untere Bildhälfte bleibt ruhig für Text."
+  }
+}

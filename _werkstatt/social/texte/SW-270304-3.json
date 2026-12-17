@@ -1,0 +1,52 @@
+{
+  "id": "SW-270304-3",
+  "headline": "Hauptschlüssel und Generalhauptschlüssel",
+  "unterzeile": "Was die Begriffe bedeuten: ein Schlüssel für viele Türen",
+  "slides": [],
+  "caption_instagram": "HS und GHS sind die Abkürzungen für Hauptschlüssel und Generalhauptschlüssel. Was dahintersteckt, ist einfacher, als es klingt.\n\nIn einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.\n\nEine Generalhauptschlüsselanlage hat mehrere Ebenen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel. Das passt zu größeren Grundstücken mit mehreren Gebäuden.\n\nWichtig beim Verlust: Ein Hauptschlüssel öffnet viele Türen. Geht er bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden.\n\nSie möchten wissen, welche Anlage zu Ihrem Gebäude passt? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "HS und GHS sind die Abkürzungen für Hauptschlüssel und Generalhauptschlüssel.\n\nIn einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\nGeht ein Hauptschlüssel bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Für Verwaltungen und Betriebe, die eine Schließanlage planen: Die Begriffe Hauptschlüssel und Generalhauptschlüssel beschreiben, wie weit ein Schlüssel reicht.\n\nIn einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.\n\nEine Generalhauptschlüsselanlage hat mehrere Ebenen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel. Das passt zu größeren Grundstücken mit mehreren Gebäuden.\n\nFür die Planung ist der Verlustfall wichtig. Ein Hauptschlüssel öffnet viele Türen. Geht er bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
+  "caption_google": "HS und GHS sind die Abkürzungen für Hauptschlüssel und Generalhauptschlüssel. Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Die Generalhauptschlüsselanlage hat mehrere Ebenen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Hauptschlüssel und Generalhauptschlüssel: was die Begriffe bedeuten",
+  "hashtags_thema": ["Hauptschlüssel", "Schließanlage", "Generalhauptschlüssel"],
+  "alt_text": "KI-generierte Illustration: ein hoher grauer Stahlschrank mit schmalen Schubladen, eine Schublade steht ein Stück offen und zeigt einige Messingschlüssel in einem flachen Fach.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Hauptschlüsselanlage: Einzelschlüssel öffnen nur ihre Türen", "zitat": "In einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind."},
+    {"aussage": "Hauptschlüssel öffnet alle zugeordneten Türen", "zitat": "Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage."},
+    {"aussage": "Ebenen der Generalhauptschlüsselanlage", "zitat": "Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel."},
+    {"aussage": "Mehrere Ebenen", "zitat": "Eine Generalhauptschlüsselanlage hat mehrere Ebenen."},
+    {"aussage": "Größere Grundstücke", "zitat": "Das passt zu größeren Grundstücken mit mehreren Gebäuden."},
+    {"aussage": "Viele Türen beim Verlust", "zitat": "Ein Hauptschlüssel öffnet viele Türen."},
+    {"aussage": "Zylinder meist tauschen", "zitat": "Geht er bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden."}
+  ],
+  "motiv": {
+    "objektklassen": ["moebel", "schluessel"],
+    "kamera": "weit",
+    "camera_angle": "eye level from across the room, the full height of the cabinet visible, slightly off centre to the right",
+    "subject_main": "a tall grey steel cabinet with a column of narrow drawers, one drawer pulled out a little, showing a few brass keys lying in a shallow tray",
+    "subject_details": [
+      "The cabinet is made of painted steel with straight vertical edges and a plain front",
+      "The narrow drawers are evenly spaced, with small steel pulls set into their fronts",
+      "The open drawer holds a shallow pale tray with four brass keys lying flat",
+      "The brass keys have plain bows and simple cut blades of equal size",
+      "The cabinet top is clean and free of objects",
+      "A faint reflection of the room runs along the painted steel side"
+    ],
+    "counts": ["exactly one cabinet", "exactly one drawer pulled out", "exactly four brass keys"],
+    "scene_location": "a quiet storeroom with a pale plaster wall and a plain wooden floor in late winter",
+    "scene_details": [
+      "The upper part of the frame is calm pale wall, free of objects",
+      "A plain wooden chair stands far out of focus at the left edge",
+      "The light is soft and even, coming from the left window side"
+    ],
+    "props_allowed": ["a shallow pale tray"],
+    "props_forbidden": ["labels", "paper documents", "price tags", "packaging", "people"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear order and an overview of a larger system of keys",
+    "story_en": "a steel cabinet with one drawer open and brass keys neatly arranged",
+    "focus_point_en": "the open drawer with the brass keys",
+    "pruefen_de": "Genau ein Schrank, genau eine offene Schublade, genau vier Schlüssel, keine Schrift, keine Hände, obere Bildhälfte ruhig für die Textzone."
+  }
+}

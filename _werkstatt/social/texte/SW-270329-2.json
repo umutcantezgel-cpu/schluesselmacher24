@@ -1,0 +1,52 @@
+{
+  "id": "SW-270329-2",
+  "headline": "Was ein Zutrittsmedium ist",
+  "unterzeile": "Karte, Transponder, Schlüsselanhänger, App oder PIN: welches Medium passt",
+  "slides": [],
+  "caption_instagram": "Eine elektronische Tür braucht ein Medium, mit dem sie sich öffnen lässt. Hier steht, was dahintersteckt.\n\nEin Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.\n\nGeht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welche Lösung zu Ihrer Anlage passt.",
+  "caption_facebook": "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Bei elektronischen Zutrittslösungen beginnt die Planung bei den Medien. Welche Medien zu einer Anlage passen, ist eine Planungsfrage.\n\nEin Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Die Tür öffnet, wenn das Medium für sie berechtigt ist.\n\nAls Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.\n\nGeht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind. Für Hausverwaltungen und Betriebe ist dieser Unterschied im Ablauf wichtig.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet im Lahn-Dill-Kreis und den Nachbarkreisen.",
+  "caption_google": "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Zur Wahl stehen Zutrittskarte, Transponder, Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur. Geht ein Medium verloren, wird es gesperrt. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Zutrittsmedium: Karte, Transponder, Schlüsselanhänger oder App",
+  "hashtags_thema": ["Zutrittskontrolle", "Transponder", "Zutrittsmedium"],
+  "alt_text": "KI-generierte Illustration: eine weiße Karte, ein schwarzer Transponder und ein grauer Schlüsselanhänger liegen auf einem hellen Holztisch vor einer unscharfen Holztür.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Begriff Zutrittsmedium", "zitat": "Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen."},
+    {"aussage": "Berechtigung des Mediums", "zitat": "Die Tür öffnet, wenn das Medium für sie berechtigt ist."},
+    {"aussage": "Auswahl der Medien", "zitat": "Als Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl."},
+    {"aussage": "Passende Medien richten sich nach der Anlage", "zitat": "Welche Medien passen, richtet sich nach Ihrer Anlage."},
+    {"aussage": "Verlust führt zur Sperre", "zitat": "Geht ein Medium verloren, wird es gesperrt."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["elektronik", "moebel"],
+    "kamera": "halbnah",
+    "camera_angle": "half close view from slightly above, the objects sit in the left two thirds of the frame and the right third stays soft and empty",
+    "subject_main": "a plain white card, a small black transponder and a grey key fob lying in a loose row on a pale wooden table",
+    "subject_details": [
+      "The card is thin, plain white and shows no print or markings at all",
+      "The transponder is a small flat black housing with rounded edges",
+      "The key fob is a short plastic loop with a plain grey body",
+      "All three objects lie flat with their top sides up towards the lens",
+      "A blurred wooden door with a brass lever handle stands far behind them",
+      "Soft daylight shows the fine grain of the wood"
+    ],
+    "counts": ["exactly one white card", "exactly one transponder", "exactly one key fob"],
+    "scene_location": "a pale wooden table in the entrance area of a small office building, soft daylight from the side",
+    "scene_details": [
+      "A blurred wooden door stands in the background",
+      "The table is clean and empty except for the objects",
+      "A soft shadow of a window frame falls across the pale wall",
+      "The room is calm and bright"
+    ],
+    "props_allowed": ["a soft shadow of a window frame"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "keys hanging on hooks"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, modern access; simple media for an electronic door",
+    "story_en": "a white card and a black transponder laid out beside a quiet door",
+    "focus_point_en": "the white card and the black transponder",
+    "pruefen_de": "Genau eine weiße Karte ohne Aufdruck, genau ein Transponder, genau ein Schlüsselanhänger, keine Beschriftung, rechtes Drittel frei für Text."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "SW-270324-2",
+  "headline": "Widerstandsklasse einfach erklärt",
+  "unterzeile": "Wie eine Einbruchhemmung für Bauteile in Stufen eingeordnet wird",
+  "slides": [],
+  "caption_instagram": "Wenn es um Einbruchschutz geht, hilft ein Begriff beim Verstehen: die Widerstandsklasse.\n\nDie Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nEine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert.\n\nJe nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie deshalb nach dem Nachweis für die genannte Klasse.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar zu Ihrer Tür.",
+  "caption_facebook": "Der Begriff aus unserem Lexikon: die Widerstandsklasse.\n\nSie ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nEine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Fragen Sie deshalb nach dem Nachweis für die genannte Klasse.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Im Lexikon unserer Schlüssel Schmiede erklären wir Begriffe aus dem Einbruchschutz: die Widerstandsklasse.\n\nDie Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6.\n\nWichtig für die Planung: Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert.\n\nJe nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie deshalb nach dem Nachweis für die genannte Klasse.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs und beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Die Widerstandsklasse ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein. DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6. Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also für die Tür mit Rahmen und Beschlägen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Widerstandsklasse: Einbruchhemmung in Stufen",
+  "hashtags_thema": ["Einbruchschutz", "Widerstandsklasse", "Sicherheitstechnik"],
+  "alt_text": "KI-generierte Illustration: Nahaufnahme eines flachen Stahl-Schließblechs im Rand eines dunklen Holztürrahmens, mit einem Riegel im Frühlingslicht.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Einordnung der Einbruchhemmung eines Bauteils in eine Stufe", "zitat": "ordnet die Einbruchhemmung eines Bauteils in eine Stufe ein"},
+    {"aussage": "Klassen nach DIN EN 1627", "zitat": "DIN EN 1627 unterscheidet die Klassen RC 1 N, RC 2 N und RC 2 bis RC 6."},
+    {"aussage": "Klasse gilt für das Bauteil als Ganzes", "zitat": "Eine Klasse gilt für das geprüfte Bauteil als Ganzes"},
+    {"aussage": "Einzelne Beschläge nicht nach dieser Norm klassifiziert", "zitat": "Einzelne Beschläge werden nicht nach dieser Norm klassifiziert."},
+    {"aussage": "Prüfung je nach Klasse unterschiedlich", "zitat": "Je nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft."},
+    {"aussage": "Nachweis für die genannte Klasse erfragen", "zitat": "Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse."}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "schloss"],
+    "kamera": "makro",
+    "camera_angle": "macro view at the height of the lock, almost parallel to the door edge, the steel strike plate fills the upper half of the frame and the lower third stays dark and calm",
+    "subject_main": "a close macro view of a brushed steel strike plate set into the edge of a dark oak door frame, with a square bolt resting in its opening",
+    "subject_details": [
+      "The strike plate is a flat steel plate with two round recesses and a square opening for the bolt",
+      "The bolt is a solid steel bar with a rounded tip, resting in the opening without touching the edge",
+      "The screw heads around the plate are plain, round and slightly worn",
+      "The oak frame shows fine grain and small dark grooves close to the plate",
+      "Fine dust sits in the corner of one recess",
+      "A thin shadow runs along the upper edge of the plate from the light coming from the left"
+    ],
+    "counts": ["exactly one strike plate", "exactly one bolt"],
+    "scene_location": "the edge of an old oak door frame inside a house in early spring, a pale plain wall beside the frame",
+    "scene_details": [
+      "The wall beside the frame is pale and plain, out of focus",
+      "The surface of the frame is smooth and shows light use marks",
+      "Soft daylight from the left side makes the metal look matt"
+    ],
+    "props_allowed": ["a grey cloth out of focus"],
+    "props_forbidden": ["keys with logos", "packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "precise, technical calm; a steel strike plate and bolt in close detail",
+    "story_en": "the steel strike plate and bolt of a sturdy oak door, examined in close detail",
+    "focus_point_en": "the square opening of the steel strike plate",
+    "pruefen_de": "Genau ein Schließblech aus Stahl, genau ein Riegel, keine Schrift, keine Prägung, keine Zeichen, untere Bildhälfte ruhig für Text."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "SW-270207-2",
+  "headline": "So funktioniert ein RFID-Transponder",
+  "unterzeile": "Ein Chip wird per Funk gelesen, am Leser vorgehalten",
+  "slides": [
+    {"titel": "Was ist RFID?", "text": "RFID heißt, dass ein Chip per Funk gelesen wird. Sie halten eine Karte oder einen Transponder vor den Leser. Der Leser prüft, ob Sie hinein dürfen."},
+    {"titel": "Kein Schlüssel zum Nachfeilen", "text": "Das Medium hat keinen Bart und lässt sich nicht nachfeilen. Ein Medium kann mehrere Türen öffnen, ohne dass Schlüssel dazukommen."},
+    {"titel": "Karte, Anhänger oder Aufkleber", "text": "Das Medium gibt es als Karte im Scheckkartenformat, als Schlüsselanhänger oder als Aufkleber."},
+    {"titel": "Unser Tipp", "text": "Ausgeben und Entziehen erledigen Sie in der Verwaltung, nicht an der Tür. Wir beraten Sie gern im Laden in Wetzlar."}
+  ],
+  "caption_instagram": "Ein RFID-Transponder ist ein Medium, bei dem ein Chip per Funk gelesen wird. Sie halten eine Karte oder einen Transponder, also einen kleinen Anhänger mit Chip, vor einen Leser. Der Leser prüft, ob Sie hinein dürfen.\n\nDas Medium hat keinen Bart und lässt sich nicht nachfeilen. Außerdem kann ein Medium mehrere Türen öffnen, ohne dass Schlüssel dazukommen.\n\nEs gibt das Medium als Karte im Scheckkartenformat, als Schlüsselanhänger oder als Aufkleber.\n\nAusgeben und Entziehen erledigen Sie in der Verwaltung, nicht an der Tür.\n\nWenn es um eine Türöffnung geht, gilt: Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.\n\nWenn Sie wissen möchten, ob ein solches System zu Ihrem Objekt passt, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "RFID heißt, dass ein Chip per Funk gelesen wird. Sie halten eine Karte oder einen Transponder vor den Leser. Der Leser prüft, ob Sie hinein dürfen.\n\nDas Medium hat keinen Bart und lässt sich nicht nachfeilen. Ausgeben und Entziehen erledigen Sie in der Verwaltung, nicht an der Tür.\n\nWenn es um eine Türöffnung geht, gilt: Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe heute: wie ein RFID-Transponder funktioniert.\n\nRFID heißt, dass ein Chip per Funk gelesen wird. Der Nutzer hält eine Karte oder einen Transponder, also einen kleinen Anhänger mit Chip, vor einen Leser. Der Leser prüft, ob die Person hinein darf.\n\nFür die Planung zählen drei Punkte. Das Medium hat keinen Bart und lässt sich nicht nachfeilen. Ein Medium kann mehrere Türen öffnen, ohne dass Schlüssel dazukommen. Und Ausgeben und Entziehen erledigen Sie in der Verwaltung, nicht an der Tür.\n\nDas Medium gibt es als Karte im Scheckkartenformat, als Schlüsselanhänger oder als Aufkleber. Wer ein System prüfen möchte, kann sich von uns aus Wetzlar und dem Lahn-Dill-Kreis beraten lassen.",
+  "caption_google": "RFID heißt, dass ein Chip per Funk gelesen wird. Sie halten eine Karte oder einen Transponder vor den Leser, der prüft, ob Sie hinein dürfen. Das Medium lässt sich nicht nachfeilen. Ausgeben und Entziehen erledigen Sie in der Verwaltung. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "RFID-Transponder: Chip per Funk, kein Bart zum Nachfeilen",
+  "hashtags_thema": ["Zutrittssysteme", "Transponder"],
+  "alt_text": "KI-generierte Illustration: eine Karte und ein Schlüsselanhänger mit Chip liegen auf einem hellen Holztisch neben einem dunklen Leser, im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "RFID bedeutet Funklesen eines Chips", "zitat": "RFID heißt, dass ein Chip per Funk gelesen wird."},
+    {"aussage": "Karte oder Transponder vor den Leser halten", "zitat": "Sie halten eine Karte oder einen Transponder, also einen kleinen Anhänger mit Chip, vor einen Leser."},
+    {"aussage": "Der Leser prüft die Berechtigung", "zitat": "Der Leser prüft, ob Sie hinein dürfen."},
+    {"aussage": "Kein Bart, nicht nachfeilbar", "zitat": "Das Medium hat keinen Bart und lässt sich nicht nachfeilen."},
+    {"aussage": "Mehrere Türen mit einem Medium", "zitat": "Ein Medium kann mehrere Türen öffnen, ohne dass Schlüssel dazukommen"},
+    {"aussage": "Bauformen des Mediums", "zitat": "Karten im Scheckkartenformat, Schlüsselanhänger oder Aufkleber"},
+    {"aussage": "Ausgeben und Entziehen in der Verwaltung", "zitat": "Ausgeben und Entziehen erledigen Sie in der Verwaltung, nicht an der Tür"}
+  ],
+  "motiv": {
+    "objektklassen": ["elektronik", "tuer"],
+    "kamera": "nah",
+    "camera_angle": "close view at table height from the front, the objects fill the lower two thirds of the frame and the upper third stays calm",
+    "subject_main": "a plastic key card and a small round key fob with an embedded chip lying on a pale wooden table next to a dark reader panel",
+    "subject_details": [
+      "The card is flat and rectangular with rounded corners and a smooth matt finish",
+      "The key fob is a small disc in dark grey plastic with a metal ring for attaching it to a key ring",
+      "A small chip shape is visible inside the fob as a faint outline",
+      "The reader panel is a flat dark rectangle mounted on a short steel post at the edge of the frame",
+      "The reader panel has a small round indicator area with no markings",
+      "The grain of the wooden table runs diagonally across the frame"
+    ],
+    "counts": ["exactly one card", "exactly one key fob", "exactly one reader panel"],
+    "scene_location": "a pale wooden table in a small office entrance in winter, the background of plain plaster softly out of focus",
+    "scene_details": [
+      "The background is a wall of pale plaster, out of focus",
+      "A folded dark grey cloth lies at the far edge of the table",
+      "A plain wooden door frame stands at the far edge, out of focus"
+    ],
+    "props_allowed": ["a folded cloth", "a plain wooden door frame out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "a second card"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm modern technology; a simple card opening a door without a key",
+    "story_en": "a card and a small chip fob on a clean table next to a door reader",
+    "focus_point_en": "the card lying in front of the reader panel",
+    "pruefen_de": "Genau eine Karte, genau ein Anhänger, genau ein Leser, keine Schrift oder Prägung, keine Marke, obere Bildhälfte ruhig für Text."
+  }
+}

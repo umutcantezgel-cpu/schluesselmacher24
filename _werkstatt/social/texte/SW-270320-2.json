@@ -1,0 +1,51 @@
+{
+  "id": "SW-270320-2",
+  "headline": "Was ist eine Sicherheitsrosette?",
+  "unterzeile": "Ein Mittel des Ziehschutzes am Zylinder, von außen an der Tür.",
+  "slides": [],
+  "caption_instagram": "Was ist eine Sicherheitsrosette? Hier in einfachen Worten, was sie im Alltag bedeutet.\n\nEine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder. Sie erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen.\n\nZiehschutz wirkt nur zusammen mit der ganzen Tür. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig.\n\nDen Ziehschutz erreicht man über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welcher Schutz zu Ihrer Tür passt.",
+  "caption_facebook": "Was ist eine Sicherheitsrosette? Eine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder. Sie erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen.\n\nZiehschutz wirkt nur zusammen mit der ganzen Tür. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Beim Ziehschutz am Zylinder geht es um die ganze Tür, nicht nur um das Schloss. Hier die Begriffsklärung für Hausverwaltungen und Betriebe.\n\nEine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder. Sie erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen.\n\nZiehschutz wirkt nur zusammen mit der ganzen Tür. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig.\n\nDen Ziehschutz erreicht man über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung. Bei der Planung lohnt deshalb der Blick auf die Tür als Ganzes.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Was ist eine Sicherheitsrosette? Eine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder. Sie erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen. Ziehschutz wirkt nur zusammen mit der ganzen Tür. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Lexikon: Was ist eine Sicherheitsrosette?",
+  "hashtags_thema": ["Sicherheitsrosette", "Ziehschutz", "Schutzbeschlag"],
+  "alt_text": "KI-generierte Illustration: zwei Hände ruhen auf einer dunklen Eichentür, eine Fingerkuppe berührt eine runde Sicherheitsrosette aus gebürstetem Stahl im Frühlingslicht.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Begriff Sicherheitsrosette", "zitat": "Eine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder."},
+    {"aussage": "Erschwert das Herausziehen", "zitat": "Sie erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen."},
+    {"aussage": "Ziehschutz nur mit der ganzen Tür", "zitat": "Ziehschutz wirkt nur zusammen mit der ganzen Tür."},
+    {"aussage": "Beschlag abschrauben", "zitat": "Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig."},
+    {"aussage": "Wege zum Ziehschutz", "zitat": "Den Ziehschutz erreicht man über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["haende", "tuer"],
+    "kamera": "haende",
+    "camera_angle": "close eye level view from the side, the hands and the rosette fill the lower two thirds of the frame, the upper third stays calm and empty",
+    "subject_main": "two hands resting on a dark wooden door, one fingertip touching a round brushed steel security rosette fixed around the cylinder",
+    "subject_details": [
+      "The rosette is a flat round plate of brushed steel with a slightly raised rim",
+      "The cylinder in the centre of the rosette is flush and not visible in detail",
+      "The fingers are relaxed and show no rings or bracelets",
+      "The wood shows vertical oak grain beneath the hands",
+      "The fixing screws of the rosette are hidden under the plate",
+      "Soft spring light from the left touches the edge of the rosette"
+    ],
+    "counts": ["exactly two hands", "exactly one rosette"],
+    "scene_location": "a dark oak door in a plain house entrance in spring, soft morning light, the surroundings out of focus",
+    "scene_details": [
+      "The wall beside the door is plain pale plaster",
+      "Soft spring light comes from the left",
+      "The upper third of the frame stays plain and empty"
+    ],
+    "props_allowed": ["blurred green shrub in the far background"],
+    "props_forbidden": ["house numbers", "name plates", "doorbells", "mailboxes", "packaging"],
+    "haende": true,
+    "aussen": true,
+    "intent_en": "calm reassurance; a security rosette protecting a cylinder on a solid door",
+    "story_en": "two hands resting near a brushed steel security rosette on a wooden door in spring",
+    "focus_point_en": "the security rosette around the cylinder",
+    "pruefen_de": "Genau zwei Hände und eine Sicherheitsrosette, nur Hände ohne Gesicht, keine Ringe, keine Marken, keine Schrift oder Symbole, keine Ziffern; die obere Bildhälfte bleibt ruhig und leer für Text."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "SW-270327-2",
+  "headline": "Einzelschlüssel einfach erklärt",
+  "unterzeile": "Er öffnet nur die ihm zugeordneten Türen, nicht die ganze Anlage",
+  "slides": [],
+  "caption_instagram": "Ein Schlüssel, der nur seine Türen öffnet: der Einzelschlüssel.\n\nEin Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\nDas ist typisch für Betriebe und Verwaltungen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.\n\nEine Gleichschließung unterscheidet dagegen nicht zwischen Personen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Der Begriff aus unserem Lexikon: der Einzelschlüssel.\n\nEr öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage.\n\nSollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Im Lexikon unserer Schlüssel Schmiede erklären wir Begriffe der Schließtechnik: den Einzelschlüssel.\n\nEin Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.\n\nSollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Eine Gleichschließung unterscheidet dagegen nicht zwischen Personen.\n\nFür die Planung zählt deshalb die Zuordnung: Welcher Schlüssel welche Türen öffnet. Wir beraten Sie dazu im Laden in der Langgasse in Wetzlar und sind im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Ein Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Einzelschlüssel: öffnet nur die ihm zugeordneten Türen",
+  "hashtags_thema": ["Einzelschlüssel", "Hauptschlüssel", "Schließanlage"],
+  "alt_text": "KI-generierte Illustration: vier schlichte Stahlschlüssel liegen in einer Reihe auf einem dunklen Holztisch, eine Hand legt den letzten Schlüssel dazu, im hellen Tageslicht.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die zugeordneten Türen", "zitat": "Ein Einzelschlüssel öffnet in einer Hauptschlüsselanlage nur die Türen, die ihm zugeordnet sind."},
+    {"aussage": "Hauptschlüssel öffnet alle zugeordneten Türen, meist alle Türen der Anlage", "zitat": "Der Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, meist alle Türen der Anlage."},
+    {"aussage": "Typisch für Betriebe und Verwaltungen", "zitat": "Das ist typisch für Betriebe und Verwaltungen."},
+    {"aussage": "Für einzelne Personen eine Schließanlage nötig", "zitat": "Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage."},
+    {"aussage": "Gleichschließung unterscheidet nicht zwischen Personen", "zitat": "Eine Gleichschließung unterscheidet dagegen nicht zwischen Personen."}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "haende"],
+    "kamera": "haende",
+    "camera_angle": "side view at table height, the row of keys fills the middle of the frame, the upper third stays calm and empty",
+    "subject_main": "a row of four plain steel keys lying on a dark wooden table, with one hand placing the last key into the row",
+    "subject_details": [
+      "The four keys have simple flat bows and no engraving, no marking and no emblem",
+      "Each key has a different cut pattern, and the cuts point upward along the row",
+      "The cuts of the front key are clearly visible as a row of small steps",
+      "The hand rests on the table at the right, with the fingers lightly touching the last key",
+      "The wooden table has a fine grain and a few small worn spots",
+      "Soft daylight from the left falls across the keys and gives a faint sheen to the steel"
+    ],
+    "counts": ["exactly four keys", "exactly one hand"],
+    "scene_location": "a dark wooden table in a bright room in early spring",
+    "scene_details": [
+      "The table edge is straight and clean, out of focus",
+      "A folded grey cloth lies at the far edge of the table, out of focus",
+      "The light is soft and even from the window side"
+    ],
+    "props_allowed": ["a folded grey cloth out of focus"],
+    "props_forbidden": ["key rings with logos", "packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "haende": true,
+    "aussen": false,
+    "intent_en": "clear and orderly; one key in a row of keys, shown calmly on wood",
+    "story_en": "a row of plain steel keys on a dark wooden table, one placed by a hand",
+    "focus_point_en": "the cuts of the front key in the row",
+    "pruefen_de": "Genau vier Schlüssel in einer Reihe, genau eine Hand, keine Schrift, keine Zeichen, nur Hände zu sehen, obere Bildhälfte ruhig für Text."
+  }
+}

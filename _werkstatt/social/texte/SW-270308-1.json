@@ -1,0 +1,88 @@
+{
+  "id": "SW-270308-1",
+  "headline": "Der elektronische Schließzylinder",
+  "unterzeile": "Ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss",
+  "slides": [],
+  "caption_instagram": "Was steckt hinter dem Begriff elektronischer Schließzylinder?\n\nEr hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Ist das Medium berechtigt, gibt er den Zylinder frei, und Sie schließen mit dem Knauf.\n\nGeht ein Medium verloren, wird es gesperrt. Der Zylinder muss dafür nicht getauscht werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welche Lösung zu Ihrer Tür passt.",
+  "caption_facebook": "Was steckt hinter dem Begriff elektronischer Schließzylinder?\n\nEr hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Ist das Medium berechtigt, gibt er den Zylinder frei.\n\nGeht ein Medium verloren, wird es gesperrt. Der Zylinder muss dafür nicht getauscht werden.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und Planer ein Begriff, der bei Zutrittslösungen wichtig ist: der elektronische Schließzylinder.\n\nEr hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind nicht nötig.\n\nStatt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Ist das Medium berechtigt, gibt er den Zylinder frei, und Sie schließen mit dem Knauf.\n\nGeht ein Medium verloren, wird es gesperrt. Der Zylinder muss dafür nicht getauscht werden. Das ist bei der Planung ein Punkt, den Sie vorab klären sollten: welche Medien Ihr System nutzt und wie Verluste gehandhabt werden.\n\nWir besprechen das gern vor Ort. Sie erreichen uns im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_google": "Was ist ein elektronischer Schließzylinder? Er hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie. Statt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Elektronischer Schließzylinder: statt Schlüssel ein Medium",
+  "hashtags_thema": [
+    "Schließzylinder",
+    "Zutrittslösung",
+    "Schließtechnik"
+  ],
+  "alt_text": "KI-generierte Illustration: Nahaufnahme eines Zylinders aus gebürstetem Stahl in einer dunklen Holztür, mit einem kleinen runden dunklen Sensorfenster auf der Frontplatte.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {
+      "aussage": "Bauform eines Profilzylinders",
+      "zitat": "hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss"
+    },
+    {
+      "aussage": "Läuft mit Batterie, ohne Kabel in der Tür",
+      "zitat": "Er läuft mit Batterie, Kabel in der Tür sind nicht nötig."
+    },
+    {
+      "aussage": "Medium statt Schlüssel",
+      "zitat": "Statt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone."
+    },
+    {
+      "aussage": "Freigabe bei berechtigtem Medium",
+      "zitat": "Ist das Medium berechtigt, gibt er den Zylinder frei, und Sie schließen mit dem Knauf."
+    },
+    {
+      "aussage": "Verlorenes Medium wird gesperrt",
+      "zitat": "Geht ein Medium verloren, wird es gesperrt."
+    },
+    {
+      "aussage": "Kein Tausch des Zylinders nötig",
+      "zitat": "Der Zylinder muss dafür nicht getauscht werden."
+    },
+    {
+      "aussage": "Laden in Wetzlar",
+      "zitat": "Laden in der Langgasse in Wetzlar"
+    }
+  ],
+  "motiv": {
+    "objektklassen": [
+      "zylinder"
+    ],
+    "kamera": "makro",
+    "camera_angle": "close macro view from slightly above, the cylinder fills the right third of the frame height, the left two thirds stay soft and dark",
+    "subject_main": "the outer side of a brushed steel electronic cylinder mounted in a dark wooden door, with a small round dark sensor window in the front plate",
+    "subject_details": [
+      "The cylinder front is a flat round plate of brushed steel with fine concentric machining lines",
+      "A small round dark glass window sits in the upper part of the plate, flush with the surface",
+      "The cylinder is set into a dark stained wooden door panel with a clean straight edge",
+      "A thin dark gap separates the steel plate from the wood",
+      "The plate shows no markings of any kind",
+      "A raised rim of the cylinder body is visible at the lower edge of the plate"
+    ],
+    "counts": [
+      "exactly one cylinder",
+      "exactly one small sensor window"
+    ],
+    "scene_location": "a dark stained wooden entrance door of an older house in a quiet street in central Hesse",
+    "scene_details": [
+      "The wood grain runs vertically and is slightly worn",
+      "Soft light from the upper left falls onto the door",
+      "The background is out of focus and dark",
+      "No handle or other fittings are visible beyond the cylinder"
+    ],
+    "props_allowed": [],
+    "props_forbidden": [
+      "house numbers",
+      "door bells",
+      "keys",
+      "street signs"
+    ],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm, precise hardware detail of a modern lock in a traditional door",
+    "story_en": "a brushed steel cylinder in an existing door, ready for an electronic access solution",
+    "focus_point_en": "the small sensor window in the upper part of the steel plate",
+    "pruefen_de": "Genau ein Zylinder aus gebürstetem Stahl, ein kleines dunkles Sensorfenster, keine Schrift, keine Prägung, keine Hausnummer; linkes Drittel des Bildes ruhig für Text."
+  }
+}

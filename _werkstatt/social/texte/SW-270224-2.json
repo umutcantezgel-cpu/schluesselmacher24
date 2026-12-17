@@ -1,0 +1,52 @@
+{
+  "id": "SW-270224-2",
+  "headline": "Mechanik hält auf, Elektronik meldet",
+  "unterzeile": "Zusatzschlösser, Schutzbeschläge und die Sicherung der Bandseite.",
+  "slides": [],
+  "caption_instagram": "Mechanik hält auf, Elektronik meldet. Erst beides zusammen ergibt den Schutz. Darum beginnen wir bei der Mechanik an Türen und Fenstern.\n\nWir sichern Türen und Fenster mechanisch ab. Dazu gehören Zusatzschlösser für Türen und Fenster sowie Schutzbeschläge und Sicherheitszylinder.\n\nGesichert wird auch die Bandseite, also die Seite mit den Türbändern. Gitter und Rollladensicherungen gehören im Rahmen unserer Leistungen dazu.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Wir sichern Türen und Fenster mechanisch ab. Mechanik hält auf, Elektronik meldet, und erst beides zusammen ergibt den Schutz.\n\nDazu gehören Zusatzschlösser für Türen und Fenster, Schutzbeschläge und Sicherheitszylinder. Auch die Bandseite, also die Seite mit den Türbändern, lässt sich sichern.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Mechanischer Schutz ist die Grundlage vieler Sicherheitskonzepte für Hausverwaltungen und Betriebe. Wir sichern Türen und Fenster mechanisch ab. Mechanik hält auf, Elektronik meldet, und erst beides zusammen ergibt den Schutz.\n\nZum Leistungsumfang gehören Zusatzschlösser für Türen und Fenster, Schutzbeschläge und Sicherheitszylinder. Gesichert wird auch die Bandseite, also die Seite mit den Türbändern. Gitter und Rollladensicherungen gehören im Rahmen unserer Leistungen dazu.\n\nDie Aufgaben lassen sich so zusammenfassen: erst die Mechanik an den Zugängen, dann die Abstimmung mit der Meldetechnik. Beides wird aufeinander abgestimmt geplant.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_google": "Wir sichern Türen und Fenster mechanisch ab. Zusatzschlösser, Schutzbeschläge, Sicherheitszylinder und die Sicherung der Bandseite gehören dazu. Gitter und Rollladensicherungen im Rahmen unserer Leistungen. Beratung im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Mechanik hält auf, Elektronik meldet, erst beides schützt",
+  "hashtags_thema": ["Mechanik", "Zusatzschloss", "Bandseite"],
+  "alt_text": "KI-generierte Illustration: ein schwarzes Stahlbankband mit Gelenk und Stift an der Bandseite einer dunkelgrün gestrichenen Holztür, im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Mechanische Absicherung von Türen und Fenstern", "zitat": "Wir sichern Türen und Fenster mechanisch ab."},
+    {"aussage": "Mechanik hält auf, Elektronik meldet", "zitat": "Mechanik hält auf, Elektronik meldet, und erst beides zusammen ergibt den Schutz."},
+    {"aussage": "Zusatzschlösser für Türen und Fenster", "zitat": "Zusatzschlösser für Türen und Fenster"},
+    {"aussage": "Schutzbeschläge und Sicherheitszylinder", "zitat": "Schutzbeschläge und Sicherheitszylinder"},
+    {"aussage": "Sicherung der Bandseite", "zitat": "Sicherung der Bandseite, also der Seite mit den Türbändern"},
+    {"aussage": "Gitter und Rollladensicherungen", "zitat": "Gitter und Rollladensicherungen im Rahmen unserer Leistungen"},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer"],
+    "kamera": "makro",
+    "camera_angle": "extreme close up from the side at the height of the hinge, the knuckle fills the upper middle of the frame, the lower third is plain painted wood",
+    "subject_main": "a black steel door hinge fixed to the hinge side of a dark green painted wooden door, its knuckle and pin seen up close",
+    "subject_details": [
+      "The hinge leaf lies flat against the door edge and is fixed with round countersunk screw heads",
+      "The knuckle is a rounded steel cylinder with a visible seam between the two halves",
+      "The hinge pin sits in the knuckle and is slightly raised at the top",
+      "The painted wood is smooth and slightly worn around the screw heads",
+      "The black paint on the hinge is matt and free of dust",
+      "Soft daylight falls from the side across the knuckle and casts a faint shadow"
+    ],
+    "counts": ["exactly one door hinge", "exactly one hinge pin"],
+    "scene_location": "the hinge side of a painted wooden side door of a farmhouse in central Hesse in winter",
+    "scene_details": [
+      "The lower third of the frame is plain painted wood without fixtures, calm and empty",
+      "A thin layer of frost lies on the outer edge of the door",
+      "Bare twigs of a shrub are blurred at the top edge of the frame"
+    ],
+    "props_allowed": ["a small patch of frost"],
+    "props_forbidden": ["keys", "signs", "house numbers", "packaging", "price tags", "paper documents", "padlocks"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "precise, mechanical protection; the hinge side of a door secured with care",
+    "story_en": "a black steel door hinge seen up close on the hinge side of a painted wooden door",
+    "focus_point_en": "the knuckle and pin of the hinge",
+    "pruefen_de": "Genau ein Türband mit Gelenk und Stift, keine Schrift oder Prägung, keine Schlüssel, keine Hausnummer, untere Bildfläche ruhig für Text."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "SW-270121-1",
+  "headline": "Smart Key ersetzen: Anlernen am Fahrzeug",
+  "unterzeile": "Was Notschlüssel, Anlernen und Nachweis bedeuten und was Sie vorbereiten sollten",
+  "slides": [
+    {"titel": "Ersatz braucht das Fahrzeug", "text": "Ein Smart Key hat keinen herausstehenden Bart, und sein Ersatz braucht das Fahrzeug vor Ort. Anlernen geht nur am Fahrzeug."},
+    {"titel": "Der Notschlüssel öffnet nur die Tür", "text": "Viele Smart Keys haben einen kleinen mechanischen Notschlüssel. Damit öffnen Sie die Tür, zum Starten reicht er in der Regel nicht."},
+    {"titel": "Anlernen am Fahrzeug", "text": "Ein Smart Key lässt sich nicht per Versand einrichten. Das Fahrzeug muss bei uns stehen, und Sie bringen alle Schlüssel mit."},
+    {"titel": "Der Berechtigungsnachweis", "text": "Ausweis und Fahrzeugschein zeigen Sie uns beim Termin. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu."},
+    {"titel": "Tipp: Fotos vorab", "text": "Fotografieren Sie Vorderseite, Rückseite und die Seite mit dem Notschlüssel. Dazu gehören Marke, Modell und Baujahr des Fahrzeugs."}
+  ],
+  "caption_instagram": "Einen Smart Key zu ersetzen ist aufwendiger als bei einem einfachen Funkschlüssel. Was Sie wissen sollten:\n\nEin Smart Key hat keinen herausstehenden Bart. Sein Ersatz braucht das Fahrzeug vor Ort, denn Anlernen geht nur am Fahrzeug. Bringen Sie deshalb alle Schlüssel mit.\n\nViele Smart Keys haben einen kleinen mechanischen Notschlüssel. Damit öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist. Zum Starten reicht er in der Regel nicht.\n\nAusweis und Fahrzeugschein zeigen Sie uns beim Termin. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu, auch bei Leasing und Firmenfahrzeugen. Ohne diesen Nachweis lernen wir keinen Smart Key an.\n\nTipp: Fotografieren Sie Vorderseite, Rückseite und die Seite mit dem Notschlüssel. Wir brauchen dazu Marke, Modell und Baujahr des Fahrzeugs. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Einen Smart Key zu ersetzen ist aufwendiger als bei einem einfachen Funkschlüssel. Anlernen geht nur am Fahrzeug, und Sie bringen alle Schlüssel mit. Ein Smart Key lässt sich nicht per Versand einrichten.\n\nEin kleiner mechanischer Notschlüssel öffnet die Tür, zum Starten reicht er in der Regel nicht.\n\nAusweis und Fahrzeugschein zeigen Sie uns beim Termin. Ohne diesen Nachweis lernen wir keinen Smart Key an.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Smart Key ersetzen: was Betriebe mit Firmenfahrzeugen wissen sollten.\n\nEin Smart Key hat keinen herausstehenden Bart, und das Fahrzeug erkennt ihn in der Nähe. Der Ersatz ist aufwendiger als bei einem einfachen Funkschlüssel, weil Beschaffung und Anlernen zusammenkommen. Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt es auch Programmieren.\n\nEin Smart Key lässt sich nicht per Versand einrichten. Dafür muss das Fahrzeug bei uns stehen, und alle Schlüssel werden mitgebracht. Bei manchen Fahrzeugen müssen beim Anlernen alle vorhandenen Schlüssel neu eingetragen werden.\n\nDer Notschlüssel öffnet die Tür, startet aber in der Regel nicht. Erkennt das Fahrzeug den Schlüssel nicht mehr, ist oft die Batterie schwach. Die Ursache kann im Schlüssel oder im Fahrzeug liegen.\n\nNachweise: Ausweis und Fahrzeugschein zeigen Sie uns beim Termin. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu, auch bei Leasing und Firmenfahrzeugen. Die Vollmacht ersetzt Ausweis und Fahrzeugschein nicht. Ohne diesen Nachweis lernen wir keinen Schlüssel an.\n\nFür die Beschaffung brauchen wir Marke, Modell und Baujahr des Fahrzeugs. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "Smart Key ersetzen: Das Anlernen geht nur am Fahrzeug, und alle Schlüssel werden mitgebracht. Ein Notschlüssel öffnet die Tür, startet aber in der Regel nicht. Ausweis und Fahrzeugschein zeigen Sie uns beim Termin. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Smart Key ersetzen: Anlernen geht nur am Fahrzeug",
+  "hashtags_thema": ["SmartKey", "Anlernen", "Autoschlüssel"],
+  "alt_text": "KI-generierte Illustration: ein Smart Key mit glattem dunkelgrauem Gehäuse und einem eingeklappten Notschlüssel liegt auf einer hellgrauen Schieferplatte.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Kein herausstehender Bart, Ersatz braucht das Fahrzeug vor Ort.", "zitat": "Ein Smart Key hat keinen herausstehenden Bart, und sein Ersatz braucht das Fahrzeug vor Ort."},
+    {"aussage": "Keine Einrichtung per Versand", "zitat": "Ein Smart Key lässt sich nicht per Versand einrichten."},
+    {"aussage": "Alle Schlüssel mitbringen", "zitat": "Bringen Sie alle Schlüssel mit."},
+    {"aussage": "Notschlüssel öffnet die Tür", "zitat": "Mit ihm öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist."},
+    {"aussage": "Zum Starten reicht der Notschlüssel meist nicht", "zitat": "Zum Starten reicht er in der Regel nicht"},
+    {"aussage": "Vollmacht bei fremdem Halter", "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu, auch bei Leasing und Firmenfahrzeugen."},
+    {"aussage": "Ohne Nachweis kein Anlernen", "zitat": "Ohne diesen Nachweis lernen wir keinen Schlüssel an."}
+  ],
+  "motiv": {
+    "objektklassen": ["autoschluessel", "elektronik"],
+    "kamera": "nah",
+    "camera_angle": "close, from the side and slightly above, the key fills the centre of the frame",
+    "subject_main": "a smart key with a smooth dark grey plastic housing and a small folded emergency key tucked into its side, lying on a pale grey slate slab",
+    "subject_details": [
+      "The housing is a smooth, rounded dark grey plastic shape with no buttons visible",
+      "A small mechanical emergency key is folded into the side of the housing, its plain steel bit visible",
+      "The housing edge is soft and evenly moulded",
+      "The housing has no markings of any kind",
+      "A thin pale strip of light reflects along the upper edge of the housing",
+      "The slate shows faint natural grain and no dirt"
+    ],
+    "counts": ["exactly one smart key", "exactly one emergency key"],
+    "scene_location": "a pale grey slate slab in a quiet room in winter",
+    "scene_details": [
+      "Cool winter daylight falls from the upper left across the slab",
+      "The right third of the frame is a calm, plain background, kept quiet",
+      "The background is a soft, blurred grey tone with no objects in view",
+      "A folded dark grey cloth lies far out of focus at the lower left"
+    ],
+    "props_allowed": ["a folded dark grey cloth out of focus"],
+    "props_forbidden": ["vehicle papers", "packaging", "price tags", "a car with visible badges"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm and clear; a modern key shown with care on a quiet stone base",
+    "story_en": "a smooth dark grey smart key with a folded emergency key on a grey slate slab",
+    "focus_point_en": "the folded emergency key tucked into the housing",
+    "pruefen_de": "Genau ein Smart Key mit Notschlüssel, ohne Herstellerzeichen, keine Schrift oder Prägung, rechte Bildhälfte ruhig für Text."
+  }
+}
