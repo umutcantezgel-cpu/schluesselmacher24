@@ -73,8 +73,9 @@ Großansicht ohne Klick ins Bild (Zoomen des Tabs ist erlaubt). Ein Bild besteht
    „ja“ sagt: dann je fünf Finger, keine Ringe, keine Uhr.
 3. **Mechanik und Anzahl stimmen:** „Besonders prüfen“ der Zeile ist erfüllt. Schlüssel haben Reide und gefrästen
    Bart. Nichts schwebt, ist doppelt oder verschmolzen. Ein Türdrücker zeigt zur Bandseite, nie zur Schlossseite.
-4. **Ruhige Seite frei:** Maßgeblich ist die Spalte „Ruhige Seite“. Auf dieser Seite sind etwa 40 Prozent des
-   Bildes ruhig: nur weicher Hintergrund, kein wichtiges Teil, keine starken Kontraste. Dort steht später die Schrift.
+4. **Ruhige Seite frei:** Maßgeblich ist die Spalte „Ruhige Seite“. Diese Bildhälfte ist ruhig: nur weicher
+   Hintergrund, kein wichtiges Teil, keine starken Kontraste. Dort steht später die Schrift. Das Hauptmotiv liegt in
+   der anderen Hälfte; ragt es deutlich über die Mitte, gilt RUHE.
 5. **Genug Rand:** Das Hauptmotiv liegt ganz im Bild, mit Abstand zu allen vier Rändern, nichts Wichtiges ist
    angeschnitten. Aus dem Bild werden später Quadrat, Story und Querformat geschnitten.
 6. **Wirkt echt:** sieht aus wie ein echtes Foto, kein 3D-Render, kein Plastik- oder Wachsglanz, keine Lampen,
@@ -101,10 +102,10 @@ Spalte „Korrektur“ der Zeile steht. Bei RUHE nimmst du die Fassung für die 
 | AUFLAGE | etwas schwebt oder liegt unmöglich | Please edit this image: keep everything exactly as it is, but make sure nothing floats: every object rests on a surface or is mounted in a physically plausible way, with a matching contact shadow. |
 | DRUECKER | Türdrücker zeigt zur Schlossseite | Please edit this image: keep everything exactly as it is, but turn the door lever so that its grip points towards the hinge side of the door, away from the door edge with the lock. |
 | RAND | Motiv angeschnitten oder zu groß | Please edit this image: keep everything exactly as it is, but move the camera back slightly so that the whole subject sits well inside the frame with generous empty space on all four sides. |
-| RUHE oben | obere Seite unruhig | Please edit this image: keep the subject exactly as it is, but keep the upper third of the frame calm and empty: only soft, even background there, no objects and no strong details. |
-| RUHE unten | untere Seite unruhig | Please edit this image: keep the subject exactly as it is, but keep the lower third of the frame calm and empty: only soft, even background there, no objects and no strong details. |
-| RUHE links | linke Seite unruhig | Please edit this image: keep the subject exactly as it is, but keep the left third of the frame calm and empty: only soft, even background there, no objects and no strong details. |
-| RUHE rechts | rechte Seite unruhig | Please edit this image: keep the subject exactly as it is, but keep the right third of the frame calm and empty: only soft, even background there, no objects and no strong details. |
+| RUHE oben | obere Seite unruhig | Please edit this image: keep the subject itself exactly as it is, but place it entirely in the lower half of the frame and keep the upper half calm and empty: only soft, even background there, no objects and no strong details. |
+| RUHE unten | untere Seite unruhig | Please edit this image: keep the subject itself exactly as it is, but place it entirely in the upper half of the frame and keep the lower half calm and empty: only soft, even background there, no objects and no strong details. |
+| RUHE links | linke Seite unruhig | Please edit this image: keep the subject itself exactly as it is, but place it entirely in the right half of the frame and keep the left half calm and empty: only soft, even background there, no objects and no strong details. |
+| RUHE rechts | rechte Seite unruhig | Please edit this image: keep the subject itself exactly as it is, but place it entirely in the left half of the frame and keep the right half calm and empty: only soft, even background there, no objects and no strong details. |
 
 Kein Korrektursatz, sondern gleich der zweite Versuch: falsches Motiv, falsche Anzahl, Marke erkennbar, mehrere
 Fehler zugleich oder ein Fehler, dessen Kürzel nicht in der Zeile steht.

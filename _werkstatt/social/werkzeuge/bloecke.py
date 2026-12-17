@@ -31,14 +31,14 @@ SICHERE_ZONE = [
 ]
 
 TEXTZONE = {
-    "oben": ["The top 30 percent of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
-             "The subject sits in the middle and lower part of the frame, below the calm zone."],
-    "unten": ["The bottom 28 percent of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
-              "The subject sits in the upper and middle part of the frame, above the calm zone."],
-    "links": ["The left 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-              "The subject sits in the right part of the frame and faces slightly towards the calm zone."],
-    "rechts": ["The right 40 percent of the image is a calm zone: soft, even, low-detail background with no important detail.",
-               "The subject sits in the left part of the frame and faces slightly towards the calm zone."],
+    "oben": ["The upper half of the image is a calm zone: soft, low-detail background (out-of-focus surface or plain wall) with even tone and no important detail.",
+             "The subject sits entirely in the lower half of the frame, below the calm zone."],
+    "unten": ["The lower half of the image is a calm zone: a plain, even, low-detail surface (table, floor or out-of-focus foreground) with no important detail.",
+              "The subject sits entirely in the upper half of the frame, above the calm zone."],
+    "links": ["The left half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+              "The subject sits entirely in the right half of the frame and faces slightly towards the calm zone."],
+    "rechts": ["The right half of the image is a calm zone: soft, even, low-detail background with no important detail.",
+               "The subject sits entirely in the left half of the frame and faces slightly towards the calm zone."],
 }
 TEXTZONE_GEMEINSAM = [
     "The calm zone stays free of objects, edges, strong highlights, patterns and busy textures.",
@@ -116,7 +116,7 @@ HARDWARE = {
     "autoschluessel": ["A car key is a modern remote key: either a folding key with a flip-out blade with milled cuts, or a smart key without a blade.",
                        "Buttons on a remote key are completely smooth and blank, without symbols, arrows, letters or dots.",
                        "The key housing has no manufacturer logo, no emblem and no recognisable brand design."],
-    "zylinder": ["A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a keyway on the front face and a cam in the middle.",
+    "zylinder": ["A profile cylinder shows the correct European profile outline: round upper body, narrower lower web, a narrow profiled keyway on the front face; the cam sits in the middle of a double cylinder and at the inner end of a half cylinder, opposite the keyway.",
                  "A cylinder in a door is flush with the escutcheon or protrudes only a few millimetres.",
                  "A key in a cylinder fits the keyway and sits straight in it."],
     "tuer": ["A front door has hinges on one side and the lever handle or pull bar on the opening side; the lever handle points towards the hinge side of the door, never towards the lock edge.",

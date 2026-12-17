@@ -29,8 +29,16 @@ Mina Saad). Jeder Post ist eine JSON-Datei `texte/<ID>.json`. Arbeitsordner: `/h
   Montage beim Kunden). Etiketten aus FAKTEN („Nachweis …:“, „Festpreis …:“) nie in den Text übernehmen.
 - Geht es um Schlüssel anfertigen, nachmachen, nach Code oder Vorlage, Tür-, Auto- oder Tresoröffnung, Autoschlüssel
   oder Zutrittsmedien: `berechtigung_noetig: true` und in Instagram und Facebook den passenden Nachweis-Satz aus FAKTEN
-  nennen (Türöffnung, Autoöffnung, Autoschlüssel und Profile, Schlüssel anfertigen oder Öffnung allgemein für Tresore).
+  nennen: Fahrzeugschlüssel (Auto, Motorrad) nur mit dem Fahrzeug-Satz, Haus- und Zylinderschlüssel mit geschütztem
+  Profil nur mit dem Profil-Satz, Schlüssel nach Code, Vorlage oder Zutrittsmedien mit „Schlüssel anfertigen“, dazu
+  Türöffnung, Autoöffnung und „Öffnung allgemein“ für Tresore. Nie den Profil-Satz in einem Fahrzeug-Post.
 - Quellenhinweise wie „laut Wikipedia“ oder „laut OpenStreetMap“ gehören nicht in den Post; die Belege stehen in `belege`.
+- Nutzen zuerst: kein Meta-Einstieg („Hier steht …“, „Der Begriff dahinter“) und keine Relevanzsätze („Für Betriebe
+  heißt das:“, „ist ein Thema“). Zahlwörter und Ordnungszahlen nur, wenn die Quelle genau diese Menge nennt („drei
+  Fotos“ steht dort, „zwei Vorwahlen“ nicht). Kein Satz doppelt im selben Kanaltext.
+- Der Satz „Hinter SCHLÜSSELMACHER24 steht …“ nur bei Artikeln oder Funktionen des Onlineshops, nie als Füllsatz.
+  Vorbehalte der Quelle bleiben stehen („Wichtig ist, dass alle zusammen gefertigt werden“, „… prüfen, ob eine
+  Anfertigung möglich ist“). Keine weichen Zusagen wie „für Sie da“ oder „für Sie unterwegs“.
 - Die Muster zeigen nur Aufbau und Ton. Übernimm weder ihr Motiv noch ihre Sätze. Der Prüfer meldet Motive, die
   einem Nachbarplatz zu ähnlich sind; dann ein anderes Objekt, eine andere Umgebung oder eine andere Kamera wählen.
   Die Zeile „BILD“ aus `zeige` ist der Vorschlag für Kamera oder Szene.
@@ -67,9 +75,13 @@ woman, technician, locksmith, customer, face), keine Wörter für Schrift (sign,
 brand, poster), keine Marken, keine Licht- oder Studiogeräte.
 
 - `objektklassen`: aus schluessel, autoschluessel, zylinder, tuer, schloss, werkzeug, elektronik, fahrzeug, gebaeude,
-  haende, zweirad, moebel.
+  haende, zweirad, moebel. „werkzeug“ nur, wenn Werkzeug oder Schlüsselfräse das Motiv ist; „autoschluessel“ nur für
+  Funk-Klapp- oder Smart-Keys (mechanische Fahrzeugschlüssel: „schluessel“). Keine Rohlinge im Bild.
 - `kamera`: eine aus makro, nah, halbnah, weit, draufsicht, haende. Wechsle die Kamera von Post zu Post.
-- `camera_angle`, `subject_main`: ein klarer Satz.
+- `camera_angle`, `subject_main`: ein klarer Satz. `camera_angle` nennt die Objekthälfte gegenüber der Textzone
+  (Textzone oben: „the subject sits in the lower half of the frame, the upper half stays calm“), nie Drittel.
+  Draufsicht ohne Hintergrund (nur die Auflagefläche bis zum Bildrand). Profilzylinder: „profile shaped opening“ und
+  „narrow profiled keyway“; Außenbeschläge ohne sichtbare Schrauben.
 - `subject_details`: vier bis acht Sätze mit sichtbaren, physikalisch richtigen Einzelheiten (Türdrücker zeigt zur
   Bandseite; Schlüssel passt zum Zylinder; Autoschlüssel ohne Herstellerzeichen).
 - `counts`: ein bis vier Angaben, jede beginnt mit „exactly“.
