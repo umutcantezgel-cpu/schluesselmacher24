@@ -1,0 +1,51 @@
+{
+  "id": "SW-270110-3",
+  "headline": "Gute Frage: Was heißt gleichschließend?",
+  "unterzeile": "Mehrere Zylinder, ein Schlüssel: was dahintersteckt",
+  "slides": [],
+  "caption_instagram": "Gute Frage: Was heißt gleichschließend?\n\nMehrere gemeinsam bestellte Zylinder lassen sich mit demselben Schlüssel öffnen und schließen, auch in verschiedenen Größen. Das nennt man gleichschließend.\n\nVerschiedenschließend heißt dagegen: Jeder Zylinder besitzt seine eigene Schließung. Die Schlüssel eines Zylinders passen normalerweise nicht zu einem anderen Zylinder.\n\nBei einer späteren Nachbestellung stimmt der Betrieb die passende Schließung vorab mit Ihnen ab.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Gute Frage: Was heißt gleichschließend? Mehrere gemeinsam bestellte Zylinder lassen sich mit demselben Schlüssel öffnen und schließen, auch in verschiedenen Größen.\n\nVerschiedenschließend heißt dagegen: Jeder Zylinder besitzt seine eigene Schließung. Die Schlüssel eines Zylinders passen normalerweise nicht zu einem anderen Zylinder.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Eine typische Frage zur Schließtechnik: Was heißt gleichschließend?\n\nMehrere gemeinsam bestellte Zylinder lassen sich mit demselben Schlüssel öffnen und schließen, auch in verschiedenen Größen. Das ist die Gleichschließung.\n\nDas Gegenteil ist das Verschiedenschließen. Jeder Zylinder besitzt dabei seine eigene Schließung. Die Schlüssel eines Zylinders passen normalerweise nicht zu einem anderen Zylinder.\n\nFür die Praxis heißt das: Bei einer späteren Nachbestellung stimmt der Betrieb die passende Schließung vorab mit Ihnen ab.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Gute Frage: Was heißt gleichschließend? Mehrere gemeinsam bestellte Zylinder lassen sich mit demselben Schlüssel öffnen und schließen, auch in verschiedenen Größen. Verschiedenschließende Zylinder besitzen dagegen jeweils eine eigene Schließung. Bei einer Nachbestellung stimmt der Betrieb die Schließung vorab mit Ihnen ab. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Gleichschließend: ein Schlüssel für mehrere Zylinder",
+  "hashtags_thema": ["Gleichschließend", "Schließanlage", "Zylinder"],
+  "alt_text": "KI-generierte Illustration: drei Messingzylinder unterschiedlicher Größe stehen auf einer hellgrauen Werkbank, rechts liegt ein einzelner Schlüssel.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Mehrere Zylinder mit einem Schlüssel", "zitat": "Mehrere gemeinsam bestellte Zylinder lassen sich mit demselben Schlüssel öffnen und schließen, auch in verschiedenen Größen."},
+    {"aussage": "Verschiedenschließend: eigene Schließung je Zylinder", "zitat": "Jeder Zylinder besitzt seine eigene Schließung."},
+    {"aussage": "Schlüssel passen meist nicht zu anderen Zylindern", "zitat": "Die Schlüssel eines Zylinders passen normalerweise nicht zu einem anderen Zylinder."},
+    {"aussage": "Nachbestellung wird vorab abgestimmt", "zitat": "Bei einer späteren Nachbestellung stimmt der Betrieb die passende Schließung vorab mit Ihnen ab."},
+    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "schluessel"],
+    "kamera": "weit",
+    "camera_angle": "wide view from the front of a workbench at eye level, three cylinders stand in a row across the middle of the frame and the lower third stays calm",
+    "subject_main": "three satin steel euro profile cylinders of different sizes standing in a row on a light grey workbench, one single key lying flat at the right edge beside them",
+    "subject_details": [
+      "The cylinders differ in length and in the size of their bodies, standing upright on their flat bases",
+      "Each cylinder has a plain front with a round keyway and no markings",
+      "All three cylinders show the same keyway shape at the front",
+      "The single key lies flat on the bench at the right edge, its bow pointing away from the cylinders",
+      "The key has a plain steel blade with cut notches and a simple oval bow",
+      "The cylinder bodies show fine machining marks"
+    ],
+    "counts": ["exactly three cylinders", "exactly one key"],
+    "scene_location": "a light grey steel workbench in a small workshop in winter, cool daylight from a window at the far left",
+    "scene_details": [
+      "A folded dark grey cloth lies at the far right edge, out of focus",
+      "The bench is calm and mostly empty",
+      "The background is softly blurred and dark"
+    ],
+    "props_allowed": ["a folded dark grey cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring scales", "further cylinders"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm clarity; several cylinders that share one key shown as one system",
+    "story_en": "three cylinders of different sizes standing ready, one key lying beside them",
+    "focus_point_en": "the keyway fronts of the three cylinders in a row",
+    "pruefen_de": "Genau drei Zylinder unterschiedlicher Größe, genau ein Schlüssel am rechten Rand, keine Schrift, keine Marke, keine Personen, untere Bildzone ruhig für Text freihalten."
+  }
+}

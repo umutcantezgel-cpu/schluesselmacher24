@@ -1,0 +1,57 @@
+{
+  "id": "SW-270106-1",
+  "headline": "Schlüssel richtig fotografieren",
+  "unterzeile": "Drei Aufnahmen für die Anfrage: Vorderseite, Rückseite und die Spitze von vorne",
+  "slides": [
+    {"titel": "Erster Schritt: Untergrund und Licht", "text": "Legen Sie den Schlüssel flach auf einen hellen, einfarbigen Untergrund. Die Fotos sollen scharf und hell sein."},
+    {"titel": "Zweiter Schritt: Vorderseite", "text": "Fotografieren Sie den Schlüssel von oben, vollständig im Bild. Kopf und Bart müssen zusammen zu sehen sein."},
+    {"titel": "Dritter Schritt: Rückseite", "text": "Wenden Sie den Schlüssel und fotografieren Sie ihn erneut von oben, mit gleichem Abstand und gleichem Untergrund."},
+    {"titel": "Vierter Schritt: Spitze und Profil", "text": "Stellen Sie den Schlüssel auf oder lehnen Sie ihn an, damit die Spitze zur Kamera zeigt. Aus dieser Ansicht erkennen wir den Profilquerschnitt."},
+    {"titel": "Fünfter Schritt: Karte nicht vergessen", "text": "Gibt es zu Ihrem Schlüssel eine Sicherungskarte, fotografieren Sie auch die Karte. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen."}
+  ],
+  "caption_instagram": "So geht's: Wir brauchen drei Aufnahmen für Ihre Anfrage. Vorderseite, Rückseite und die Spitze von vorne.\n\nLegen Sie den Schlüssel flach auf einen hellen, einfarbigen Untergrund. Die Fotos sollen scharf und hell sein.\n\nFotografieren Sie die Vorderseite von oben, vollständig im Bild. Kopf und Bart müssen zusammen zu sehen sein. Wenden Sie den Schlüssel danach und fotografieren Sie die Rückseite mit gleichem Abstand und gleichem Untergrund.\n\nFür die Spitze stellen Sie den Schlüssel auf oder lehnen ihn an, damit die Spitze zur Kamera zeigt. Aus dieser Ansicht erkennen wir den Profilquerschnitt.\n\nGibt es zu Ihrem Schlüssel eine Sicherungskarte, fotografieren Sie auch die Karte. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen. Dieser Nachweis gehört zu jeder Anfrage dieser Art.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "So geht's: Für Ihre Anfrage brauchen wir drei Aufnahmen. Vorderseite, Rückseite und die Spitze von vorne.\n\nLegen Sie den Schlüssel flach auf einen hellen, einfarbigen Untergrund und fotografieren Sie von oben. Kopf und Bart müssen zusammen zu sehen sein.\n\nGibt es zu Ihrem Schlüssel eine Sicherungskarte, fotografieren Sie auch die Karte. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für eine Schlüsselanfrage sind gute Fotos die halbe Vorbereitung. Wir brauchen drei Aufnahmen: Vorderseite, Rückseite und die Spitze von vorne.\n\nLegen Sie den Schlüssel flach auf einen hellen, einfarbigen Untergrund. Die Fotos sollen scharf und hell sein. Fotografieren Sie die Vorderseite von oben, vollständig im Bild, mit Kopf und Bart zusammen.\n\nDie Rückseite fotografieren Sie erneut von oben, mit gleichem Abstand und gleichem Untergrund. Viele Schlüssel tragen nur auf einer Seite eine Beschriftung. Für die Spitze stellen Sie den Schlüssel auf oder lehnen ihn an, damit die Spitze zur Kamera zeigt. Aus dieser Ansicht erkennen wir den Profilquerschnitt und damit den passenden Rohling.\n\nZahlen und Buchstaben auf Kopf, Bart oder Schaft helfen uns sehr bei der Bestimmung. Fotografieren Sie kleine Prägungen zusätzlich aus der Nähe.\n\nGibt es zu Ihrem Schlüssel eine Sicherungskarte, fotografieren Sie auch die Karte. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen. Dieser Nachweis gehört zu jeder Anfrage dieser Art.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "So geht's: Für Ihre Anfrage brauchen wir drei Aufnahmen vom Schlüssel. Vorderseite, Rückseite und die Spitze von vorne. Legen Sie den Schlüssel flach auf einen hellen, einfarbigen Untergrund. Gibt es eine Sicherungskarte, fotografieren Sie auch die Karte. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "So geht's: drei Fotos vom Schlüssel für die Anfrage",
+  "hashtags_thema": ["Schlüsselfoto", "Schlüsselanfrage", "Sicherungskarte"],
+  "alt_text": "KI-generierte Illustration: ein Schlüssel liegt flach auf einem hellen, einfarbigen Untergrund, von oben fotografiert, daneben eine kleine helle Karte.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Drei Aufnahmen für die Anfrage", "zitat": "Wir brauchen drei Aufnahmen: Vorderseite, Rückseite und die Spitze von vorne."},
+    {"aussage": "Heller, einfarbiger Untergrund", "zitat": "Legen Sie den Schlüssel flach auf einen hellen, einfarbigen Untergrund"},
+    {"aussage": "Vorderseite von oben, Kopf und Bart", "zitat": "Fotografieren Sie den Schlüssel von oben, vollständig im Bild. Kopf und Bart müssen zusammen zu sehen sein."},
+    {"aussage": "Sicherungskarte fotografieren", "zitat": "Gibt es zu Ihrem Schlüssel eine Sicherungskarte, fotografieren Sie auch die Karte."},
+    {"aussage": "Karte zeigt Berechtigung zum Nachmachen", "zitat": "Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "werkzeug"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight overhead view onto a bright plain surface, the key lies in the lower two thirds of the frame and the top third stays empty",
+    "subject_main": "a steel cylinder key with a clean profile blade and a plain round bow lying flat on a bright white matte surface",
+    "subject_details": [
+      "The bow is a plain round loop with no engraving and a smooth edge",
+      "The blade has a clear profile outline with a row of fine cuts along one edge",
+      "The key lies with its tip pointing towards the lower edge of the frame",
+      "The surface is a pale uniform white with no pattern or texture",
+      "A soft shadow lies under the key on the right side",
+      "Light from above is even and without harsh reflections"
+    ],
+    "counts": ["exactly one key"],
+    "scene_location": "a bright plain table covered by a smooth white surface in soft winter daylight",
+    "scene_details": [
+      "A folded dark grey cloth lies far out of focus at the lower left corner",
+      "The table edge shows a faint grain",
+      "Nothing else is placed on the surface"
+    ],
+    "props_allowed": ["a folded dark grey cloth out of focus"],
+    "props_forbidden": ["writing", "price tags", "packaging", "rulers", "photographs"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear and careful guidance, a good photo of a key for a precise match",
+    "story_en": "a steel key photographed from above on a bright plain surface, sharp and simple",
+    "focus_point_en": "the profile outline of the blade",
+    "pruefen_de": "Genau ein Schlüssel ohne Gravur, Draufsicht, keine Schrift oder Prägung, obere Drittel ruhig für Text."
+  }
+}

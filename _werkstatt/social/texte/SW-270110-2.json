@@ -1,0 +1,56 @@
+{
+  "id": "SW-270110-2",
+  "headline": "Zentralschlossanlage: was sie leistet",
+  "unterzeile": "Mehrere Einzelschlüssel, dieselben gemeinsamen Türen, eigene Wohnungstür",
+  "slides": [
+    {"titel": "Was eine Zentralschlossanlage ist", "text": "Bei einer Zentralschlossanlage öffnen mehrere verschiedene Einzelschlüssel dieselben gemeinsamen Türen. Man sagt auch Zentralschließung."},
+    {"titel": "Die eigene Tür bleibt privat", "text": "Im Mehrfamilienhaus hat jede Partei einen eigenen Schlüssel für die eigene Wohnung. Die Wohnungstüren bleiben voneinander getrennt."},
+    {"titel": "Gemeinsame Türen: jeder Schlüssel", "text": "Derselbe Schlüssel öffnet auch Hauseingang, Keller, Müllraum oder Fahrradraum. Einen Hauptschlüssel gibt es nicht."},
+    {"titel": "Tipp: Schließplan mit Reserven", "text": "Kommen später weitere Parteien dazu? Das geht, wenn der Schließplan Reserven für weitere Parteien vorsieht."}
+  ],
+  "caption_instagram": "Eine Zentralschlossanlage, auch Zentralschließung genannt, passt zu Mehrfamilienhäusern, Wohnanlagen und Bürogemeinschaften mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen. Wischen Sie durch die Folien.\n\nBei einer Zentralschlossanlage öffnen mehrere verschiedene Einzelschlüssel dieselben gemeinsamen Türen. Im Mehrfamilienhaus hat jede Partei einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet auch Hauseingang, Keller, Müllraum oder Fahrradraum.\n\nEinen Schlüssel für alle Wohnungen gibt es hier nicht. Einen Hauptschlüssel gibt es ebenfalls nicht.\n\nDas „Z“ steht für Zentralschloss. Die Zentralschlösser sitzen in den gemeinsamen Türen, und jeder Schlüssel der Anlage öffnet sie. Die Wohnungstüren bleiben voneinander getrennt. So behält jede Partei ihren eigenen Bereich.\n\nWeitere Parteien lassen sich ergänzen, wenn der Schließplan Reserven für weitere Parteien vorsieht.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Bei einer Zentralschlossanlage, auch Zentralschließung genannt, öffnen mehrere Einzelschlüssel dieselben gemeinsamen Türen. Im Mehrfamilienhaus hat jede Partei einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet auch Hauseingang, Keller, Müllraum oder Fahrradraum.\n\nEinen Hauptschlüssel gibt es nicht. Die Wohnungstüren bleiben voneinander getrennt.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen, Wohnanlagen und Bürogemeinschaften ist die Zentralschlossanlage ein Systemthema.\n\nBei einer Zentralschlossanlage, auch Zentralschließung genannt, öffnen mehrere verschiedene Einzelschlüssel dieselben gemeinsamen Türen. Das „Z“ steht für Zentralschloss. Die Zentralschlösser sitzen in den gemeinsamen Türen, und jeder Schlüssel der Anlage öffnet sie.\n\nIm Mehrfamilienhaus hat jede Partei einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet auch Hauseingang, Keller, Müllraum oder Fahrradraum. Die Wohnungstüren bleiben voneinander getrennt, so behält jede Partei ihren eigenen Bereich.\n\nEinen Schlüssel für alle Wohnungen gibt es hier nicht, einen Hauptschlüssel ebenfalls nicht. Weitere Parteien lassen sich ergänzen, wenn der Schließplan Reserven für weitere Parteien vorsieht.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Zentralschlossanlage: Mehrere Einzelschlüssel öffnen dieselben gemeinsamen Türen, zum Beispiel Hauseingang, Keller, Müllraum oder Fahrradraum. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Einen Hauptschlüssel gibt es nicht. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Zentralschlossanlage: gemeinsame Türen, eigene Wohnungstüren",
+  "hashtags_thema": ["Zentralschloss", "Schließanlage", "Mehrfamilienhaus"],
+  "alt_text": "KI-generierte Illustration: drei Stahlschlüssel mit unterschiedlichen Bärten liegen nebeneinander auf einem hellgrauen Tuch auf einem Holztisch.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Mehrere Einzelschlüssel öffnen dieselben gemeinsamen Türen", "zitat": "öffnen mehrere verschiedene Einzelschlüssel dieselben gemeinsamen Türen"},
+    {"aussage": "Jede Partei hat einen eigenen Schlüssel", "zitat": "Im Mehrfamilienhaus hat jede Partei einen eigenen Schlüssel für die eigene Wohnung."},
+    {"aussage": "Derselbe Schlüssel öffnet Hauseingang, Keller, Müllraum, Fahrradraum", "zitat": "Derselbe Schlüssel öffnet auch Hauseingang, Keller, Müllraum oder Fahrradraum."},
+    {"aussage": "Kein Hauptschlüssel", "zitat": "Einen Hauptschlüssel gibt es nicht."},
+    {"aussage": "Weitere Parteien mit Reserven im Schließplan", "zitat": "Reserven für weitere Parteien vorsieht"},
+    {"aussage": "Das Z steht für Zentralschloss", "zitat": "steht für Zentralschloss"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel"],
+    "kamera": "halbnah",
+    "camera_angle": "low angle from the side at table height, the three keys lie in a row across the lower half of the frame, the upper half stays calm",
+    "subject_main": "three steel keys with plain bows of different sizes lying in a row on a light grey cloth, each with its own cut pattern",
+    "subject_details": [
+      "The first key has a small oval bow and a short blade with a few cut notches",
+      "The second key has a larger round bow and a longer blade with a different row of cuts",
+      "The third key has a flat rectangular bow and a blade with deep, evenly spaced notches",
+      "All three keys are plain steel, without any engraving or stamped marks",
+      "The keys lie with their blades pointing the same way, the bows slightly apart",
+      "The cloth is smooth and lightly creased, with no pattern"
+    ],
+    "counts": ["exactly three keys", "exactly three different cut patterns"],
+    "scene_location": "a light wooden table in a small workshop in winter, cool daylight from a window at the far left",
+    "scene_details": [
+      "A folded dark grey cloth lies at the far right edge, out of focus",
+      "The wood grain runs horizontally across the background",
+      "The background is calm and softly blurred"
+    ],
+    "props_allowed": ["a folded dark grey cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring scales", "other keys"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm clarity; several different keys shown side by side as one shared system",
+    "story_en": "three different steel keys laid out in a row on a clean cloth",
+    "focus_point_en": "the cut patterns of the three keys side by side",
+    "pruefen_de": "Genau drei Schlüssel mit verschiedenen Bärten, keine Schrift, keine Marke, keine Personen, obere Bildhälfte ruhig für Text freihalten."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "SW-270102-3",
+  "headline": "Doppelzylinder: zwei Längen für eine Tür",
+  "unterzeile": "Maß A nach außen und Maß B nach innen, beide ab der Mitte der Stulpschraube",
+  "slides": [],
+  "caption_instagram": "Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Das ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren.\n\nBestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Beide messen Sie ab der Mitte der Stulpschraube.\n\nBei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Soll das trotzdem gehen, braucht der Zylinder eine Not- und Gefahrenfunktion.\n\nWerkstatt, fachliche Beratung und eigene Fertigung gehören bei uns zusammen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Der Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Das ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren.\n\nBestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Beide messen Sie ab der Mitte der Stulpschraube.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Der Doppelzylinder ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Für Planer, Hausverwaltungen und Betriebe lohnt es sich, die Maße früh festzuhalten.\n\nBestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Beide messen Sie ab der Mitte der Stulpschraube. Notieren Sie Maß A und Maß B getrennt, je Tür, denn Türstärke und Beschlag können sich unterscheiden.\n\nHinzu kommt die Funktion. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Soll das trotzdem gehen, braucht der Zylinder eine Not- und Gefahrenfunktion. Diese Funktion legen Sie für jede Tür einzeln fest.\n\nWerkstatt, fachliche Beratung und eigene Fertigung gehören bei der Schlüssel Schmiede in Wetzlar zusammen. Wir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Der Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Er ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Bestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Doppelzylinder: zwei Längen, Maß A und Maß B",
+  "hashtags_thema": ["Doppelzylinder", "Schließzylinder", "Haustür"],
+  "alt_text": "KI-generierte Illustration: ein Doppelzylinder aus Messing liegt in Nahaufnahme auf einer Werkbank, daneben eine feine Feile und zwei Schlüssel.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Bedienung von beiden Seiten", "zitat": "Ein Doppelzylinder ist ein Profilzylinder, der sich von beiden Seiten mit einem Schlüssel bedienen lässt."},
+    {"aussage": "Übliche Bauform", "zitat": "Das ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren."},
+    {"aussage": "Zwei Längen", "zitat": "Bestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Beide messen Sie ab der Mitte der Stulpschraube."},
+    {"aussage": "Nicht von außen aufschließbar", "zitat": "Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt."},
+    {"aussage": "Not- und Gefahrenfunktion", "zitat": "Soll das trotzdem gehen, braucht der Zylinder eine Not- und Gefahrenfunktion."},
+    {"aussage": "Werkstatt und eigene Fertigung", "zitat": "Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "werkzeug", "schluessel"],
+    "kamera": "makro",
+    "camera_angle": "macro view from a low side angle across the bench, the cylinder sits in the upper two thirds of the frame and the bottom third stays empty",
+    "subject_main": "a brass double profile cylinder with two keyways lying on a steel workbench, a fine precision file beside it",
+    "subject_details": [
+      "The cylinder body has the classic euro profile outline with a round top and a narrower lower web",
+      "A double cylinder has a keyway at each end, and the visible front end shows a narrow slot in its centre",
+      "Fine machining marks run across the brass surface in parallel lines",
+      "A steel fixing screw sits in the middle of the web at the flat end of the body",
+      "The precision file lies diagonally beside the cylinder with its teeth facing the surface",
+      "The brass has a soft satin shine without scratches on its top"
+    ],
+    "counts": ["exactly one double cylinder", "exactly one precision file"],
+    "scene_location": "a tidy steel workbench in a small workshop in winter light, the surface clean and slightly used",
+    "scene_details": [
+      "A dark grey folded cloth lies at the far edge of the bench, out of focus",
+      "The background is a plain grey wall in soft shadow",
+      "The edge of a small vise is visible at the upper left corner"
+    ],
+    "props_allowed": ["a folded dark grey cloth", "a fine precision file"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "keys on rings"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "precise workshop care and a clear understanding of a standard part",
+    "story_en": "a double cylinder examined carefully on a clean steel bench in a small workshop",
+    "focus_point_en": "the cylinder front and its keyway",
+    "pruefen_de": "Genau ein Doppelzylinder aus Messing, Nahaufnahme, keine Schrift oder Prägung, obere Bildhälfte Motiv, untere Bildhälfte ruhig für Text."
+  }
+}

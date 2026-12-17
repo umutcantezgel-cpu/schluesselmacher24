@@ -1,0 +1,52 @@
+{
+  "id": "SW-270322-3",
+  "headline": "Vollmacht bei Fahrzeugschlüsseln",
+  "unterzeile": "Ein Fachbegriff in einfachen Worten: wann Sie eine Vollmacht brauchen",
+  "slides": [],
+  "caption_instagram": "Ein Fahrzeug läuft nicht auf Ihren Namen? Dann kommt meist eine Vollmacht ins Spiel.\n\nMit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind.\n\nDann brauchen wir eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Begriff aus unserem Lexikon: die Vollmacht.\n\nMit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind. Dann brauchen wir eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Fragen Sie uns gern im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Ein Begriff, der bei Fahrzeugschlüsseln oft Rückfragen auslöst: die Vollmacht.\n\nMit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf den Namen des Nutzers zugelassen sind.\n\nFür uns heißt das konkret: Dann brauchen wir eine Vollmacht oder eine Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDie Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wer Fragen zu Berechtigungen bei Fahrzeugen hat, kann uns im Laden in der Langgasse in Wetzlar ansprechen.",
+  "caption_google": "Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind. Dann brauchen wir eine Vollmacht oder Bestätigung des Halters. Die Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu und ersetzt diese nicht. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "story_text": "Vollmacht: wenn das Auto nicht auf Ihren Namen läuft",
+  "hashtags_thema": ["Autoschlüssel", "Vollmacht", "Fahrzeughalter"],
+  "alt_text": "KI-generierte Illustration: zwei Hände auf einem dunklen Eichentisch, eine hält einen schlichten Autoschlüssel mit ovalem schwarzem Griff, im hellen Frühlingslicht.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Vollmacht erlaubt Handeln für eine andere Person", "zitat": "Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln."},
+    {"aussage": "Bei Schlüsseln meist Fahrzeuge, die nicht auf den Namen zugelassen sind", "zitat": "Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind."},
+    {"aussage": "Vollmacht oder Bestätigung des Halters", "zitat": "Dann brauchen wir eine Vollmacht oder Bestätigung des Halters."},
+    {"aussage": "Gilt auch für Leasing und Firmenfahrzeuge", "zitat": "Das gilt auch für Leasing und Firmenfahrzeuge."},
+    {"aussage": "Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu", "zitat": "Die Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu."},
+    {"aussage": "Vollmacht ersetzt die Unterlagen nicht", "zitat": "Sie ersetzt diese Unterlagen nicht."},
+    {"aussage": "Nachweis für einen Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+  ],
+  "motiv": {
+    "objektklassen": ["autoschluessel", "haende"],
+    "kamera": "haende",
+    "camera_angle": "close view from slightly above and in front, the two hands and the key fill the lower half of the frame, the upper third stays empty and calm",
+    "subject_main": "two hands resting on a dark oak table, one hand holding a plain car key with an oval black plastic bow, the other hand resting flat beside it",
+    "subject_details": [
+      "The key has a plain oval bow in black plastic without any engraving or emblem",
+      "The blade of the key points away from the camera and lies flat in the palm of the holding hand",
+      "The fingers of the holding hand rest lightly around the bow",
+      "The second hand lies open and relaxed on the wood, palm down, with the wrist cut off by the frame",
+      "The oak table shows fine grain and a few small scratches from years of use",
+      "Soft daylight falls from the left and makes the knuckles look natural"
+    ],
+    "counts": ["exactly two hands", "exactly one car key"],
+    "scene_location": "a quiet oak table in a bright room of an old house in early spring",
+    "scene_details": [
+      "A folded dark cloth lies at the far edge of the table, out of focus",
+      "Bare branches of a tree are visible through a window in the far background, out of focus",
+      "The wall behind the table is plain and light, without any decoration"
+    ],
+    "props_allowed": ["a folded dark cloth", "bare branches out of focus"],
+    "props_forbidden": ["paper documents", "vehicle keys with logos", "parked cars", "phones with screens", "packaging"],
+    "haende": true,
+    "aussen": false,
+    "intent_en": "calm, careful explanation; a plain car key resting in trustworthy hands",
+    "story_en": "a car key handled carefully on a quiet wooden table in a bright old house",
+    "focus_point_en": "the hand holding the plain car key",
+    "pruefen_de": "Genau zwei Hände, genau ein schlichter Autoschlüssel ohne Zeichen, keine Schrift, kein Papier, keine Personen im Gesicht, obere Bildhälfte ruhig für Text."
+  }
+}

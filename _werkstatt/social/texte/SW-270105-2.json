@@ -1,0 +1,57 @@
+{
+  "id": "SW-270105-2",
+  "headline": "Wohnanlage: Schlüssel im Überblick",
+  "unterzeile": "Haustür, Keller, Müllraum und Wohnungen: Schließplan und Sicherungskarte",
+  "slides": [
+    {"titel": "Viele Parteien, wenige Türen", "text": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat."},
+    {"titel": "Keller und Treppenraum", "text": "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend."},
+    {"titel": "Wer darf in welche Räume?", "text": "Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung."},
+    {"titel": "Unterlagen vorab", "text": "Liste der Türen mit Lage, etwa Haustür, Keller, Müllraum, Technik und Wohnungen. Zahl der Parteien und der Schlüssel je Partei."}
+  ],
+  "caption_instagram": "Wohnanlagen haben viele Türen, die sich wenige Parteien teilen: Haustür, Keller, Müllraum und Wohnungen. Mieter wechseln, und genau dann zählt der Überblick.\n\nIn einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien.\n\nFür die Tür zwischen Treppenhaus und Keller gilt: Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.\n\nWir beraten Hausverwaltungen und Wohnanlagen gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung.\n\nWir beraten Hausverwaltungen und Wohnanlagen gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen und die Wohnungswirtschaft beginnt Schließtechnik mit einer Liste: Welche Türen gibt es, wer braucht sie, und wie viele Schlüssel fallen an?\n\nIn einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung.\n\nFür die Tür zwischen Treppenhaus und Keller gilt nach der Musterbauordnung: Türen aus dem notwendigen Treppenraum zu Kellergeschossen sind feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.\n\nVor der Planung hilft eine Liste der Türen mit Lage, etwa Haustür, Keller, Müllraum, Technik und Wohnungen. Ergänzen Sie die Zahl der Parteien und der Schlüssel je Partei.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat. Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen. Wir beraten Hausverwaltungen im Laden in Wetzlar.",
+  "story_text": "Wohnanlage: Haustür, Keller und Wohnungen im Schließplan",
+  "hashtags_thema": ["Hausverwaltung", "Wohnanlage", "Schließplan"],
+  "alt_text": "KI-generierte Illustration: eine Stahltür zum Treppenhaus mit sichtbarem Türschließer in einem hellen, ruhigen Hausflur, leer und aufgeräumt.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Viele Parteien teilen wenige Türen", "zitat": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen"},
+    {"aussage": "Schließplan und Sicherungskarte geben Überblick", "zitat": "Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat."},
+    {"aussage": "Wohnungsschlüssel", "zitat": "Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung."},
+    {"aussage": "Gemeinschaftsräume", "zitat": "Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung."},
+    {"aussage": "Treppenraum zum Keller nach Musterbauordnung", "zitat": "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend."},
+    {"aussage": "Türen müssen selbst zufallen", "zitat": "Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das."},
+    {"aussage": "Liste der Türen", "zitat": "Liste der Türen mit Lage, etwa Haustür, Keller, Müllraum, Technik und Wohnungen"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide eye level view of a stairwell hallway, the steel stair door sits in the upper two thirds of the frame and the lower third stays calm",
+    "subject_main": "a grey steel stair door with a visible overhead door closer arm in a bright plain hallway of an apartment building",
+    "subject_details": [
+      "The door is a flush grey steel panel with a simple lever handle on the right side",
+      "A slim metal door closer arm runs from the top of the door to the frame",
+      "The door has a small round escutcheon with a cylinder below the handle",
+      "The door sits closed in its frame with a thin even gap around the edges",
+      "Pale grey stone tiles cover the hallway floor and look clean",
+      "Soft daylight from a window at the far end lights the door from the front"
+    ],
+    "counts": ["exactly one stair door", "exactly one door closer arm"],
+    "scene_location": "a clean bright apartment building hallway in winter, the walls pale and plain with simple wooden handrails",
+    "scene_details": [
+      "The ceiling is plain white",
+      "A row of plain coat hooks is out of focus on the far wall",
+      "No mailboxes are visible anywhere in the hallway"
+    ],
+    "props_allowed": ["a plain wooden handrail"],
+    "props_forbidden": ["mailboxes with names", "house numbers", "nameplates", "people", "bicycles"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a tidy, safe and well kept shared entrance with a quiet, clear feeling",
+    "story_en": "a closed steel stair door in a bright shared hallway, neat and well maintained",
+    "focus_point_en": "the door closer arm and the handle",
+    "pruefen_de": "Genau eine Treppenhaustür aus Stahl mit Türschließer, keine Namen, keine Hausnummer, keine Menschen, untere Drittel ruhig für Text."
+  }
+}

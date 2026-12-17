@@ -1,0 +1,567 @@
+{
+  "kuerzel": "SW",
+  "marke": "Schlüssel Schmiede Wetzlar",
+  "design": {
+    "bildfarben": {
+      "dominant": "neutral steel greys, off-white and natural workshop materials such as brushed steel, brass, oak and stone",
+      "palette": [
+        {
+          "hex": "#0B0F13",
+          "rolle_en": "deep charcoal for shadows and dark surfaces"
+        },
+        {
+          "hex": "#424850",
+          "rolle_en": "graphite grey for metal and mid tones"
+        },
+        {
+          "hex": "#C3C8CD",
+          "rolle_en": "light steel grey for brushed metal"
+        },
+        {
+          "hex": "#F6F7F9",
+          "rolle_en": "cool off-white for walls and bright surfaces"
+        },
+        {
+          "hex": "#D0242B",
+          "rolle_en": "signal red, the single brand accent"
+        }
+      ],
+      "akzentregel_en": "Signal red #D0242B may appear at most once as the natural colour of a real object (for example a key cap, a toolbox, a front door or a cable) and covers at most five percent of the image; leave it out if it does not fit naturally.",
+      "grading_en": "clean, slightly cool neutral grade with true blacks and gentle contrast",
+      "verboten_en": [
+        "orange and teal grading",
+        "purple or pink casts",
+        "neon colours",
+        "large areas of saturated colour",
+        "sepia"
+      ]
+    },
+    "bildwelt_en": [
+      "The brand is an owner-run locksmith workshop with a shop in the old town of Wetzlar: honest craft, precise work, short ways.",
+      "Recurring visual world: brushed steel, brass key blanks, a tidy oak workbench, calm grey walls, real German front doors and cars.",
+      "The look is precise and tidy like a good workshop, never sterile like a laboratory and never rustic like a museum.",
+      "Images feel local and grounded: daylight, real materials, everyday situations of people who need a key, a lock or a door solved.",
+      "Signal red is the only brand colour in the image world and appears rarely and naturally."
+    ],
+    "farben": {
+      "grund_dunkel": "#0B0F13",
+      "grund_hell": "#FFFFFF",
+      "flaeche": "#F6F7F9",
+      "linie": "#DDE0E4",
+      "text": "#0B0F13",
+      "text_gedaempft": "#424850",
+      "akzent": "#D0242B",
+      "akzent_dunkel": "#A91C21",
+      "logo_rot": "#FF3132",
+      "quelle": "ms-schl-sseldienst/app/globals.css:516-526, 174-181"
+    },
+    "schriften": {
+      "titel": {
+        "familie": "Saira",
+        "breite": "68%",
+        "gewicht": 700,
+        "quelle": "ms-schl-sseldienst/app/layout.tsx:21-26"
+      },
+      "text": {
+        "familie": "DM Sans",
+        "quelle": "ms-schl-sseldienst/app/layout.tsx:28-32"
+      }
+    },
+    "logos": {
+      "dunkel": "ms-schl-sseldienst/public/images/logo-brand-dunkel.svg",
+      "wortmarke": "ms-schl-sseldienst/public/images/logo-header.svg",
+      "quelle": "ms-schl-sseldienst/components/Footer.tsx:79-80"
+    }
+  },
+  "orte": [
+    {
+      "slug": "schluesseldienst-asslar",
+      "name": "Aßlar",
+      "art": "Stadt",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-asslar.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:28"
+    },
+    {
+      "slug": "schluesseldienst-solms",
+      "name": "Solms",
+      "art": "Stadt",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-solms.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:48"
+    },
+    {
+      "slug": "schluesseldienst-braunfels",
+      "name": "Braunfels",
+      "art": "Stadt",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-braunfels.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:30"
+    },
+    {
+      "slug": "schluesseldienst-giessen",
+      "name": "Gießen",
+      "art": "Stadt",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-giessen.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:53"
+    },
+    {
+      "slug": "schluesseldienst-dillenburg",
+      "name": "Dillenburg",
+      "art": "Stadt",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-dillenburg.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:33"
+    },
+    {
+      "slug": "schluesseldienst-bischoffen",
+      "name": "Bischoffen",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-bischoffen.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:29"
+    },
+    {
+      "slug": "schluesseldienst-breitscheid",
+      "name": "Breitscheid",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-breitscheid.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:31"
+    },
+    {
+      "slug": "schluesseldienst-dietzhoelztal",
+      "name": "Dietzhölztal",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-dietzhoelztal.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:32"
+    },
+    {
+      "slug": "schluesseldienst-driedorf",
+      "name": "Driedorf",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-driedorf.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:34"
+    },
+    {
+      "slug": "schluesseldienst-eschenburg",
+      "name": "Eschenburg",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-eschenburg.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:36"
+    },
+    {
+      "slug": "schluesseldienst-greifenstein",
+      "name": "Greifenstein",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-greifenstein.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:37"
+    },
+    {
+      "slug": "schluesseldienst-haiger",
+      "name": "Haiger",
+      "art": "Stadt",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-haiger.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:38"
+    },
+    {
+      "slug": "schluesseldienst-hohenahr",
+      "name": "Hohenahr",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-hohenahr.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:40"
+    },
+    {
+      "slug": "schluesseldienst-huettenberg",
+      "name": "Hüttenberg",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-huettenberg.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:41"
+    },
+    {
+      "slug": "schluesseldienst-lahnau",
+      "name": "Lahnau",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-lahnau.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:42"
+    },
+    {
+      "slug": "schluesseldienst-leun",
+      "name": "Leun",
+      "art": "Stadt",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-leun.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:43"
+    },
+    {
+      "slug": "schluesseldienst-mittenaar",
+      "name": "Mittenaar",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-mittenaar.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:44"
+    },
+    {
+      "slug": "schluesseldienst-schoeffengrund",
+      "name": "Schöffengrund",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-schoeffengrund.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:45"
+    },
+    {
+      "slug": "schluesseldienst-siegbach",
+      "name": "Siegbach",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-siegbach.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:46"
+    },
+    {
+      "slug": "schluesseldienst-sinn",
+      "name": "Sinn",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-sinn.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:47"
+    },
+    {
+      "slug": "schluesseldienst-waldsolms",
+      "name": "Waldsolms",
+      "art": "Gemeinde",
+      "landkreis": "Lahn-Dill-Kreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-waldsolms.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:49"
+    },
+    {
+      "slug": "schluesseldienst-biebertal",
+      "name": "Biebertal",
+      "art": "Gemeinde",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-biebertal.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:51"
+    },
+    {
+      "slug": "schluesseldienst-buseck",
+      "name": "Buseck",
+      "art": "Gemeinde",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-buseck.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:52"
+    },
+    {
+      "slug": "schluesseldienst-heuchelheim",
+      "name": "Heuchelheim an der Lahn",
+      "art": "Gemeinde",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-heuchelheim.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:54"
+    },
+    {
+      "slug": "schluesseldienst-lich",
+      "name": "Lich",
+      "art": "Stadt",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-lich.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:55"
+    },
+    {
+      "slug": "schluesseldienst-linden",
+      "name": "Linden",
+      "art": "Stadt",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-linden.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:56"
+    },
+    {
+      "slug": "schluesseldienst-lollar",
+      "name": "Lollar",
+      "art": "Stadt",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-lollar.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:57"
+    },
+    {
+      "slug": "schluesseldienst-pohlheim",
+      "name": "Pohlheim",
+      "art": "Stadt",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-pohlheim.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:58"
+    },
+    {
+      "slug": "schluesseldienst-wettenberg",
+      "name": "Wettenberg",
+      "art": "Gemeinde",
+      "landkreis": "Landkreis Gießen",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-wettenberg.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:59"
+    },
+    {
+      "slug": "schluesseldienst-weilmuenster",
+      "name": "Weilmünster",
+      "art": "Gemeinde",
+      "landkreis": "Landkreis Limburg-Weilburg",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-weilmuenster.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:61"
+    },
+    {
+      "slug": "schluesseldienst-marburg",
+      "name": "Marburg",
+      "art": "Stadt",
+      "landkreis": "Landkreis Marburg-Biedenkopf",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-marburg.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:62"
+    },
+    {
+      "slug": "schluesseldienst-butzbach",
+      "name": "Butzbach",
+      "art": "Stadt",
+      "landkreis": "Wetteraukreis",
+      "quelle": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-butzbach.ts",
+      "beleg_gemeinde": "ms-schl-sseldienst/lib/data/orte/gemeinden.ts:63"
+    }
+  ],
+  "leistungen": [
+    {
+      "slug": "turoeffnung",
+      "name": "Türöffnung",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:17"
+    },
+    {
+      "slug": "autooeffnung",
+      "name": "Autoöffnung",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:59"
+    },
+    {
+      "slug": "schliessanlagen",
+      "name": "Schließanlagen",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:97"
+    },
+    {
+      "slug": "schluessel-nachmachen",
+      "name": "Schlüssel nachmachen",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:132"
+    },
+    {
+      "slug": "sicherheitstechnik",
+      "name": "Sicherheitstechnik",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:167"
+    },
+    {
+      "slug": "einbruchschutz",
+      "name": "Einbruchschutz",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:200"
+    },
+    {
+      "slug": "tresoroeffnung",
+      "name": "Tresoröffnung",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:234"
+    },
+    {
+      "slug": "autoschluessel",
+      "name": "Autoschlüssel",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:310"
+    },
+    {
+      "slug": "uhren-service",
+      "name": "Uhren-Service",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:351"
+    },
+    {
+      "slug": "schliesszylinder-tauschen",
+      "name": "Schließzylinder tauschen",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:392"
+    }
+  ],
+  "hinweis": "Kontensatz der Schlüssel Schmiede Wetzlar: Instagram und Facebook des Betriebs, LinkedIn-Profil des Inhabers. Jede Angabe mit Quelle; Posts nutzen nur diese Angaben.",
+  "fakten": {
+    "name": {
+      "wert": "Schlüssel Schmiede Wetzlar",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:7"
+    },
+    "inhaber": {
+      "wert": "Mina Saad",
+      "quelle": "ms-schl-sseldienst/app/(legal)/impressum/page.tsx:55"
+    },
+    "taetigkeit": {
+      "wert": "Schlüsseldienst & Sicherheitstechnik",
+      "quelle": "ms-schl-sseldienst/app/(legal)/impressum/page.tsx:103"
+    },
+    "telefon": {
+      "wert": "06441 8056279",
+      "link": "tel:+4964418056279",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:18-20"
+    },
+    "web_anzeige": {
+      "wert": "wetzlar-schlüsseldienst.de",
+      "link": "https://www.xn--wetzlar-schlsseldienst-3lc.de",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts (Basisadresse, A-129)"
+    },
+    "laden": {
+      "wert": "Laden in der Langgasse in Wetzlar",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:9-13 und app/(legal)/impressum/page.tsx:81",
+      "hinweis": "Hausnummer bewusst weggelassen: Laden Langgasse 70, Hauptsitz Langgasse 61 (offener Inhaberpunkt A-183 Nr. 5)"
+    },
+    "oeffnungszeiten_laden": {
+      "wert": "Mo–Sa 10–18 Uhr",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:24"
+    },
+    "einzugsgebiet": {
+      "wert": "Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen",
+      "quelle": "ms-schl-sseldienst/lib/data/einsatzgebiet.ts:12"
+    },
+    "gegruendet": {
+      "wert": "2025",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:49",
+      "verwenden": false,
+      "vorbehalt": "lib/schema.ts:75 lässt foundingDate weg, bis der Inhaber das Jahr bestätigt; in Posts nicht nennen."
+    },
+    "onlineshop": {
+      "wert": "SCHLÜSSELMACHER24",
+      "web": "schluesselmacher24.de",
+      "link": "https://www.schluesselmacher24.de",
+      "quelle": "schluesselmacher24/src/app/(site)/page.tsx:70-71",
+      "satz": "Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung."
+    },
+    "festpreis": {
+      "wert": "Den Festpreis samt Anfahrt nennen wir Ihnen vorab am Telefon.",
+      "quelle": "ms-schl-sseldienst/app/(marketing)/preise/page.tsx:189",
+      "gilt_fuer": [
+        "Türöffnung",
+        "Autoöffnung",
+        "Tresoröffnung",
+        "Schließzylinder tauschen",
+        "Sicherheitstechnik",
+        "Einbruchschutz"
+      ]
+    },
+    "mehraufwand": {
+      "wert": "Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:40"
+    },
+    "nummer_speichern": {
+      "wert": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.",
+      "quelle": "ms-schl-sseldienst/app/(marketing)/ueber-uns/page.tsx:125"
+    },
+    "ki_hinweis": {
+      "wert": "KI-generierte Illustration",
+      "quelle": "ms-schl-sseldienst/lib/data/kiBilder.ts:9"
+    },
+    "berechtigung": {
+      "wert": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
+      "quelle": "schluesselmacher24/content/berater/themen/berechtigungsnachweis.md"
+    },
+    "erreichbarkeit": {
+      "wert": null,
+      "freigegeben": false,
+      "quelle": "A-183 offener Inhaberpunkt 7",
+      "hinweis": "Die Seite der Schmiede nennt „Notdienst rund um die Uhr“ und „24/7“; für Posts erst nach Bestätigung des Inhabers. Bis dahin keine Aussage zur Erreichbarkeit außer den Ladenöffnungszeiten."
+    },
+    "berechtigung_tuer": {
+      "wert": "Liegen Ausweis und Papiere in der Wohnung, sagen Sie das beim Anruf und fragen Sie, welcher Nachweis dann reicht.",
+      "quelle": "ms-schl-sseldienst/app/(marketing)/leistungen/turoeffnung/page.tsx:300"
+    },
+    "berechtigung_auto": {
+      "wert": "Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.",
+      "quelle": "ms-schl-sseldienst/app/(marketing)/leistungen/autooeffnung/page.tsx:277-278"
+    },
+    "berechtigung_schluessel": {
+      "wert": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+      "quelle": "schluesselmacher24/content/berater/themen/berechtigungsnachweis.md:14-15"
+    }
+  },
+  "konten": [
+    {
+      "kanal": "instagram",
+      "konto": "schluessel_schmiede_wetzlar",
+      "url": "https://www.instagram.com/schluessel_schmiede_wetzlar/",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:53"
+    },
+    {
+      "kanal": "facebook",
+      "konto": "Seite 61575618662298",
+      "url": "https://www.facebook.com/61575618662298",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:51"
+    },
+    {
+      "kanal": "linkedin",
+      "konto": "Profil Mina Saad (Person, keine Betriebsseite)",
+      "url": "https://www.linkedin.com/in/mina-saad-a218413a9/",
+      "quelle": "ms-schl-sseldienst/lib/data/company.ts:52"
+    },
+    {
+      "kanal": "google_profil",
+      "konto": "nicht belegt",
+      "url": null,
+      "quelle": "Erhebung 17.12.2026: keine URL im Repo",
+      "hinweis": "Fassung 4:3 wird mit erzeugt; Nutzung erst, wenn der Inhaber das Profil nennt"
+    }
+  ],
+  "verbote": [
+    {
+      "regel": "„MS Schlüsseldienst“ nie nennen",
+      "quelle": "ms-schl-sseldienst/__tests__/lib/host.test.ts:76"
+    },
+    {
+      "regel": "schluesseldienst-wetzlar.de nie als Website nennen",
+      "quelle": "ms-schl-sseldienst/__tests__/lib/host.test.ts:75"
+    },
+    {
+      "regel": "keine Ankunftszeiten, Garantien, Zertifikate, Herstellerlisten, kein „zerstörungsfrei“",
+      "quelle": "ms-schl-sseldienst/lib/data/services.ts:8"
+    },
+    {
+      "regel": "keine Beträge und keine Preisangaben außer dem Festpreis-Satz",
+      "quelle": "LEITSTAND R9, FA-23"
+    },
+    {
+      "regel": "keine Aussage zur Erreichbarkeit (24/7, rund um die Uhr, nachts, Feiertage) bis zur Freigabe",
+      "quelle": "A-183 Punkt 7; LEITSTAND R9"
+    },
+    {
+      "regel": "keine erfundenen Kunden, Fälle, Zahlen, Bewertungen, Auszeichnungen",
+      "quelle": "LEITSTAND R4, R5; §11"
+    },
+    {
+      "regel": "Berechtigungsnachweis in jedem Post über Schlüssel anfertigen, Türöffnung oder Autoöffnung",
+      "quelle": "LEITSTAND R13"
+    },
+    {
+      "regel": "Herstellermarken nur sachlich und nur, wenn die Quelle sie nennt",
+      "quelle": "LEITSTAND R12"
+    },
+    {
+      "regel": "Logo nur ohne weißen Kasten auf dunklem Grund, Form unverändert",
+      "quelle": "ms-schl-sseldienst/components/Footer.tsx:79-80"
+    },
+    {
+      "regel": "keine automatische Silbentrennung",
+      "quelle": "ms-schl-sseldienst/app/globals.css:250"
+    },
+    {
+      "regel": "jedes erzeugte Bild trägt sichtbar „KI-generierte Illustration“",
+      "quelle": "ms-schl-sseldienst/lib/data/kiBilder.ts:9; LEITSTAND R7"
+    }
+  ],
+  "stimme": {
+    "anrede": "Sie",
+    "ton": "Anrede Sie; Nutzen vor Merkmal; auf einen langen Satz folgt ein kurzer; Absätze höchstens 6 Sätze; keine Superlative, Floskeln oder erfundenen Kennzahlen",
+    "quelle": "ms-schl-sseldienst/docs/content-guidelines.md:36-54 (Nutzen vor Merkmal, Satz-Rhythmus); schluesselmacher24/docs/gestaltung/KERN.md:35 (Superlative, Floskeln, erfundene Kennzahlen)",
+    "beispiele": [
+      "Den Festpreis samt Anfahrt nennen wir Ihnen vorab am Telefon.",
+      "Mehraufwand wird vor Ort abgesprochen, nie ohne Ihr Einverständnis.",
+      "Sie sagen uns, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt."
+    ],
+    "achtung": "Das Beispiel in content-guidelines.md:48 (zertifiziert, 99 %, zerstörungsfrei, garantiert) ist nur Rhythmus-Muster und in Posts gesperrt."
+  }
+}

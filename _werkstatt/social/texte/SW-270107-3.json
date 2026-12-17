@@ -1,0 +1,58 @@
+{
+  "id": "SW-270107-3",
+  "headline": "Schließanlage im Mehrfamilienhaus planen",
+  "unterzeile": "Welche Türen alle Parteien öffnen und was für Schlüssel und Karten gilt",
+  "slides": [
+    {"titel": "Gemeinsame Türen zuerst erfassen", "text": "Viele Parteien teilen sich wenige gemeinsame Türen. Erfassen Sie zuerst Haustür, Keller, Müllraum und Technik."},
+    {"titel": "Wer öffnet welche Tür?", "text": "Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung."},
+    {"titel": "Zentralschloss: ein Schlüssel je Partei", "text": "Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang."},
+    {"titel": "Nachschlüssel nur mit Nachweis", "text": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Bewahren Sie die Karte getrennt von den Schlüsseln auf."},
+    {"titel": "Tipp: Schließplan mit Haus und Wohnungen", "text": "Halten Sie je Partei fest, wie viele Schlüssel sie erhält. Die Zahl der Schlüssel je Wohnung tragen Sie im Schließplan ein."}
+  ],
+  "caption_instagram": "Im Mehrfamilienhaus teilen sich viele Parteien wenige gemeinsame Türen. Wer eine Schließanlage plant, hält deshalb zuerst die Türen fest.\n\nErfassen Sie Haustür, Keller, Müllraum, Fahrradkeller, Waschküche und Technik. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung.\n\nBei einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht.\n\nNachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Bewahren Sie die Karte getrennt von den Schlüsseln auf.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Im Mehrfamilienhaus teilen sich viele Parteien wenige gemeinsame Türen. Erfassen Sie deshalb zuerst Haustür, Keller, Müllraum und Technik und legen Sie fest, wer welche Tür öffnet.\n\nJede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Für Hausverwaltungen ist die Schließanlage im Mehrfamilienhaus ein Planungsthema. Viele Parteien teilen sich wenige gemeinsame Türen, und Mieter wechseln.\n\nErfassen Sie zuerst die gemeinsamen Türen, also Haustür, Nebeneingang, Keller, Müllraum, Fahrradkeller, Waschküche und Technik. Für jede Tür legen Sie fest, welche Parteien sie öffnen. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung. Wohnungstüren stehen getrennt daneben.\n\nFür Mehrfamilienhäuser ist die Zentralschlossanlage typisch, kurz Z. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht.\n\nDie Zahl der Schlüssel je Wohnung tragen Sie im Schließplan ein. Bei einem Mieterwechsel prüfen Sie die Rückgabe der Schlüssel anhand des Schließplans. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Schließanlage im Mehrfamilienhaus: Viele Parteien teilen sich wenige gemeinsame Türen. Erfassen Sie zuerst Haustür, Keller, Müllraum und Technik. In einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel, der zusätzlich die gemeinsamen Türen öffnet. Nachschlüssel gibt es nur mit Nachweis. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Schließanlage im Mehrfamilienhaus: gemeinsame Türen planen",
+  "hashtags_thema": ["Schließanlage", "Zentralschloss", "Mehrfamilienhaus"],
+  "alt_text": "KI-generierte Illustration: eine graue Stahltür mit langem Griff und Zylinder am Hauseingang eines Mehrfamilienhauses, zwei Stufen davor, im Winter.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Gemeinsame Türen erfassen", "zitat": "Erfassen Sie zuerst die gemeinsamen Türen, also Haustür, Nebeneingang, Keller, Müllraum, Fahrradkeller, Waschküche und Technik."},
+    {"aussage": "Müllraum, Fahrradkeller und Waschküche für alle", "zitat": "Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien."},
+    {"aussage": "Heizung nur für Hausmeister und Verwaltung", "zitat": "Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung."},
+    {"aussage": "Eigener Schlüssel, gemeinsamer Hauseingang", "zitat": "Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang."},
+    {"aussage": "Kein Schlüssel für alle Wohnungen", "zitat": "Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht"},
+    {"aussage": "Nachschlüssel nur mit Nachweis", "zitat": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte."},
+    {"aussage": "Schlüssel je Wohnung im Schließplan", "zitat": "Die Zahl der Schlüssel je Wohnung tragen Sie im Schließplan ein."}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "gebaeude"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level from the foot of the entrance steps, slightly to the right of the door, the door fills about half of the frame height",
+    "subject_main": "a plain grey steel entrance door of a residential building, closed, with a long brushed steel pull handle and a round cylinder escutcheon",
+    "subject_details": [
+      "The door leaf is flat and mid grey, with a narrow strip of frosted safety glass at the upper right",
+      "A long brushed steel pull handle is mounted on the right side of the door, standing straight up and down",
+      "A round satin nickel cylinder escutcheon sits below the handle at a natural height",
+      "A slim stainless steel door closer is visible along the top of the door frame",
+      "Two plain concrete steps lead up to the threshold, each with a light grey rubber edge",
+      "The wall beside the door is pale grey render with a clean, unmarked finish"
+    ],
+    "counts": ["exactly one entrance door", "exactly one pull handle"],
+    "scene_location": "the entrance area of a residential building on a quiet town street in winter, a plain facade with pale grey render",
+    "scene_details": [
+      "A bare small shrub stands in a dark mulch bed to the left of the steps",
+      "Frost lies lightly on the steps and on the mulch",
+      "A pale grey wall at the far left edge is out of focus"
+    ],
+    "props_allowed": ["a bare small shrub"],
+    "props_forbidden": ["doormat with writing", "bell panel", "house numbers", "parked bicycles", "visible people"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm, orderly shared access; a secure entrance that many households use",
+    "story_en": "the shared entrance of a residential building, closed and orderly in winter",
+    "focus_point_en": "the pull handle and the cylinder escutcheon on the door",
+    "pruefen_de": "Genau eine Haustür aus grauem Stahl, genau ein Griff, keine Klingelanlage, keine Hausnummer, keine Personen, obere Bildzone ruhig für Text freihalten."
+  }
+}

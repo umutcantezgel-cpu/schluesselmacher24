@@ -1,0 +1,52 @@
+{
+  "id": "SW-270105-3",
+  "headline": "Solms: fünf Stadtteile, eine Postleitzahl",
+  "unterzeile": "Albshausen, Burgsolms, Niederbiel, Oberbiel und Oberndorf gehören zur Stadt",
+  "slides": [],
+  "caption_instagram": "Solms besteht aus den fünf Stadtteilen Albshausen, Burgsolms, Niederbiel, Oberbiel und Oberndorf. Laut Wikipedia haben alle fünf dieselbe Postleitzahl, 35606.\n\nDas ist gut zu wissen, wenn Sie uns Ihre Adresse nennen. Nennen Sie am Telefon zuerst den Stadtteil, danach Straße und Hausnummer.\n\nEine Braunfelser Straße gibt es laut OpenStreetMap in zwei Städten: in Wetzlar-Steindorf mit der Postleitzahl 35579 und in Solms, dort in Albshausen, Burgsolms und Oberndorf. Wohnen Sie in Solms, sagen Sie also Solms und Ihren Stadtteil.\n\nKraftsolms gehört laut Wikipedia zur Gemeinde Waldsolms mit der Postleitzahl 35647, Hohensolms zur Gemeinde Hohenahr mit 35644. Beide gehören nicht zur Stadt Solms.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Solms besteht aus den fünf Stadtteilen Albshausen, Burgsolms, Niederbiel, Oberbiel und Oberndorf. Die Stadt hat die Postleitzahl 35606.\n\nNennen Sie am Telefon zuerst den Stadtteil, danach Straße und Hausnummer.\n\nEine Braunfelser Straße gibt es laut OpenStreetMap in zwei Städten. Wohnen Sie in Solms, sagen Sie also Solms und Ihren Stadtteil.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Ortskunde gehört zu unserem Handwerk, auch bei der Adresse. Heute: Solms im Lahn-Dill-Kreis.\n\nSolms besteht aus den fünf Stadtteilen Albshausen, Burgsolms, Niederbiel, Oberbiel und Oberndorf. Alle fünf haben laut Wikipedia dieselbe Postleitzahl 35606. Für Planer, Betriebe und Hausverwaltungen heißt das: Die Postleitzahl allein sagt noch nichts über den Stadtteil.\n\nEine Braunfelser Straße gibt es laut OpenStreetMap in zwei Städten: in Wetzlar-Steindorf mit der Postleitzahl 35579 und in Solms, dort in Albshausen, Burgsolms und Oberndorf. Nennen Sie am Telefon zuerst den Stadtteil, danach Straße und Hausnummer.\n\nKraftsolms gehört laut Wikipedia zur Gemeinde Waldsolms mit der Postleitzahl 35647, Hohensolms zur Gemeinde Hohenahr mit 35644. Beide gehören nicht zur Stadt Solms. Nennen Sie am Telefon den vollen Ortsnamen aus Ihrer Anschrift.\n\nDie Stadt Solms listet online die zuletzt im Rathaus abgegebenen Fundsachen mit Datum und Fundort, darunter Schlüssel.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Solms besteht aus den fünf Stadtteilen Albshausen, Burgsolms, Niederbiel, Oberbiel und Oberndorf. Die Stadt hat die Postleitzahl 35606. Nennen Sie uns am Telefon zuerst den Stadtteil, danach Straße und Hausnummer. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Solms: fünf Stadtteile mit der Postleitzahl 35606",
+  "hashtags_thema": ["Solms", "Stadtteile", "Ortskunde"],
+  "alt_text": "KI-generierte Illustration: eine schmale Gasse in einem kleinen Ort im Winter, Fachwerkhäuser beidseits, die Pflastersteine feucht, keine Aufschriften.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Fünf Stadtteile von Solms", "zitat": "Solms besteht aus den fünf Stadtteilen Albshausen, Burgsolms, Niederbiel, Oberbiel und Oberndorf"},
+    {"aussage": "Postleitzahl der Stadt", "zitat": "die Stadt hat die Postleitzahl 35606"},
+    {"aussage": "Gleiche Postleitzahl laut Wikipedia", "zitat": "Alle fünf Stadtteile von Solms haben laut Wikipedia dieselbe Postleitzahl 35606"},
+    {"aussage": "Braunfelser Straße in zwei Städten", "zitat": "Eine Braunfelser Straße gibt es laut OpenStreetMap in zwei Städten"},
+    {"aussage": "Stadtteil zuerst am Telefon", "zitat": "Nennen Sie am Telefon zuerst den Stadtteil, danach Straße und Hausnummer."},
+    {"aussage": "Kraftsolms gehört nicht zu Solms", "zitat": "Nein, Kraftsolms gehört laut Wikipedia zur Gemeinde Waldsolms mit der Postleitzahl 35647"},
+    {"aussage": "Fundsachen online", "zitat": "Die Stadt Solms listet online die zuletzt im Rathaus abgegebenen Fundsachen mit Datum und Fundort, darunter Schlüssel"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude"],
+    "kamera": "halbnah",
+    "camera_angle": "half wide eye level view along a narrow old lane, the timber framed house corner sits in the right half of the frame and the left half stays calm",
+    "subject_main": "a timber framed old house corner in a narrow village lane in winter, the dark beams and whitewashed panels catching soft light",
+    "subject_details": [
+      "The house corner shows dark oak beams in a clear diagonal pattern against whitewashed walls",
+      "A small wooden door with a simple iron latch sits in the wall at the corner",
+      "Two worn sandstone steps lead up to the door",
+      "The lane in front is paved with grey cobblestones that look slightly damp",
+      "Bare branches of a small tree lean over the wall at the upper right",
+      "No plates or marks of any kind are visible on the facade"
+    ],
+    "counts": ["exactly one timber framed house corner", "exactly two stone steps"],
+    "scene_location": "a narrow lane in the old core of a small town in central Hesse in winter, the houses close on both sides and out of focus",
+    "scene_details": [
+      "The lane is empty and quiet",
+      "The sky above is pale and soft",
+      "The lane curves gently out of sight at the far end"
+    ],
+    "props_allowed": ["bare tree branches"],
+    "props_forbidden": ["house numbers", "mailboxes with names", "street signs", "parked cars", "people"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "a calm sense of a small town lane, familiar and quiet",
+    "story_en": "an old house corner in a quiet small town lane, cobbles damp after rain",
+    "focus_point_en": "the timber beams and the small wooden door",
+    "pruefen_de": "Genau eine Hausecke in Fachwerk, zwei Stufen, keine Schilder, keine Hausnummer, keine Autos, linke Bildhälfte ruhig für Text."
+  }
+}

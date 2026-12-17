@@ -1,0 +1,55 @@
+{
+  "id": "SW-270110-1",
+  "headline": "Mythos: Öl hilft bei schwerem Schlüssel",
+  "unterzeile": "Was Öl und Fett am Zylinder bewirken und welches Pflegemittel passt",
+  "slides": [
+    {"titel": "Mythos: Öl hilft bei schwerem Schlüssel", "text": "Geht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht."},
+    {"titel": "Der Grund: Staub bleibt haften", "text": "Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt."},
+    {"titel": "Fakt: Pflegemittel aus der Anleitung", "text": "Viele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung."}
+  ],
+  "caption_instagram": "Mythos oder Fakt: Öl hilft bei einem schwergängigen Schlüssel. Wischen Sie durch die Folien, dann wissen Sie es.\n\nGeht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung.\n\nWann Sie besser vor Ort beraten werden, klären wir gern mit Ihnen. Wir sind im Laden in der Langgasse in Wetzlar für Sie da.",
+  "caption_facebook": "Mythos oder Fakt: Öl hilft bei einem schwergängigen Schlüssel. Geht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Zur Pflege von Profilzylindern gibt es eine Annahme, die man richtigstellen sollte: Öl soll einen schwergängigen Schlüssel wieder leicht machen.\n\nGeht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung.\n\nGehört die Tür zu einer Schließanlage, etwa im Mehrfamilienhaus oder im Betrieb, muss der neue Zylinder zur Anlage passen. Sprechen Sie vorher mit der Hausverwaltung oder der Stelle, die die Anlage verwaltet.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Mythos oder Fakt: Öl hilft bei einem schwergängigen Schlüssel? Meist nicht. Geht ein Schlüssel schwer, liegt es oft am Schmutz im Zylinder. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Welches Pflegemittel passt, steht in der Pflegeanleitung. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Mythos oder Fakt: Öl hilft bei schweren Schlüsseln meist nicht",
+  "hashtags_thema": ["Profilzylinder", "Pflege", "Schließzylinder"],
+  "alt_text": "KI-generierte Illustration: ein Stahlschlüssel liegt auf einem hellgrauen Tuch neben einer flachen Schale mit Öl, feiner Staub haftet an den Einschnitten.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Öl und Fett eignen sich meist nicht", "zitat": "Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt."},
+    {"aussage": "Schwergang liegt oft am Schmutz", "zitat": "Geht er schwer, liegt es oft am Schmutz im Zylinder."},
+    {"aussage": "Pflegemittel laut Pflegeanleitung", "zitat": "Viele Hersteller bieten ein eigenes Pflegemittel an, und welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung."},
+    {"aussage": "Neuer Zylinder muss zur Schließanlage passen", "zitat": "muss der neue Zylinder zur Anlage passen"},
+    {"aussage": "Wann vor Ort beraten wird", "zitat": "wann Sie besser vor Ort beraten werden"},
+    {"aussage": "Laden in der Langgasse in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel", "werkzeug", "schloss"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight top down view onto a workbench, the key lies diagonally across the lower middle of the frame and the upper third stays calm",
+    "subject_main": "a steel key with a dark plastic bow lying diagonally on a light grey cloth beside a shallow round dish of clear oil",
+    "subject_details": [
+      "The key has a plain dark grey plastic bow and a steel blade with a row of cut notches",
+      "Fine dust and grit cling to the blade and to the cut notches, visible as small grey specks",
+      "The shallow round dish sits beside the key with its clear oil still and flat",
+      "A few drops of oil lie on the cloth next to the dish",
+      "The cloth is a light grey woven fabric with a fine texture",
+      "A small brush with a worn wooden handle lies at the lower edge of the frame, out of focus"
+    ],
+    "counts": ["exactly one key", "exactly one shallow dish"],
+    "scene_location": "a light grey workbench in a small workshop in winter, cool daylight from above",
+    "scene_details": [
+      "The bench is clean and mostly empty",
+      "A dark grey folded cloth lies at the far edge, out of focus",
+      "The background is calm and softly blurred"
+    ],
+    "props_allowed": ["a few specks of fine dust", "a small brush out of focus"],
+    "props_forbidden": ["bottles", "packaging", "price tags", "paper documents", "other keys"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm practical clarity; a common assumption about oil on a stiff key, shown neutrally",
+    "story_en": "a steel key and a few specks of dust beside a shallow dish, examined on a clean cloth",
+    "focus_point_en": "the dust specks in the cut notches of the blade",
+    "pruefen_de": "Genau ein Schlüssel, genau eine flache Schale mit Öl, keine Schrift, keine Marke, keine Personen, obere Bildzone ruhig für Text freihalten."
+  }
+}

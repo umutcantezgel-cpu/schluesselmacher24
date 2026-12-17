@@ -1,0 +1,52 @@
+{
+  "id": "SW-270106-3",
+  "headline": "Quiz: Ersetzt die Öffnung den Schlüssel?",
+  "unterzeile": "Eine Frage zur Fahrzeugöffnung, die Sie vorab kennen sollten",
+  "slides": [],
+  "caption_instagram": "Wer ausgesperrt ist, denkt zuerst an die Öffnung. Eine Frage vorab: Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Überlegen Sie kurz, bevor Sie weiterlesen.\n\nDafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Diese Prüfung findet vor Beginn der Arbeit statt. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nAuflösung: Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.",
+  "caption_facebook": "Wer ausgesperrt ist, denkt zuerst an die Öffnung. Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Überlegen Sie kurz.\n\nFür eine Fahrzeugöffnung brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.",
+  "caption_linkedin": "Eine Frage, die man sich besser vor dem Ernstfall stellt: Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel?\n\nDie Antwort ist nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.\n\nVor Beginn der Arbeit steht eine Prüfung. Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Diese Prüfung findet vor Beginn der Arbeit statt. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder. Für eine Fahrzeugöffnung brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Quiz: Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel?",
+  "hashtags_thema": ["Fahrzeugöffnung", "Autoschlüssel", "Ersatzschlüssel"],
+  "alt_text": "KI-generierte Illustration: ein dunkelgrauer Kleinwagen parkt im Winter am Bordstein einer schmalen Altstadtgasse, die Fahrertür ist geschlossen.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Fahrzeugöffnung bei Aussperrung", "zitat": "wenn Sie ausgesperrt sind"},
+    {"aussage": "Die Öffnung ersetzt keinen Ersatzschlüssel", "zitat": "Die Öffnung ersetzt keinen Ersatzschlüssel."},
+    {"aussage": "Schlüssel im Fahrzeug bleibt dem Kunden erhalten", "zitat": "Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder."},
+    {"aussage": "Ausweisdokument und Zulassungsbescheinigung Teil I", "zitat": "Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I."},
+    {"aussage": "Prüfung vor Beginn der Arbeit", "zitat": "Diese Prüfung findet vor Beginn der Arbeit statt."},
+    {"aussage": "Berechtigungsnachweis für einen Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+  ],
+  "motiv": {
+    "objektklassen": ["fahrzeug", "gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide view from the lane at street level, the parked car fills the middle third of the frame width while the half timbered houses frame both sides",
+    "subject_main": "a dark grey compact car parked close to the curb of a narrow old lane in winter, its closed driver door turned slightly towards the camera",
+    "subject_details": [
+      "The car has plain dark grey paint, smooth panels and simple steel wheels without any decorative caps",
+      "The windows are closed and the interior is dark, with no objects visible on the seats",
+      "The driver door has a black lever handle at a natural height and a small lock cylinder below it",
+      "The car stands parallel to the curb with its front wheel turned slightly towards the houses",
+      "Thin frost lies on the roof and on the bonnet, and a little frost remains on the cobblestones under the wheels",
+      "The house walls on both sides are whitewashed, with dark timber beams running across them"
+    ],
+    "counts": ["exactly one car", "exactly one closed driver door"],
+    "scene_location": "a narrow old lane in the historic core of a small town in central Hesse, closely built houses on both sides, cobblestones underfoot",
+    "scene_details": [
+      "Bare branches of a small tree reach over a wall at the upper edge of the frame",
+      "The lane narrows into the distance, with a dark timber framed house corner at the far end",
+      "Damp cobblestones reflect the soft grey winter daylight",
+      "A few dry leaves lie in the gutter at the foot of the wall"
+    ],
+    "props_allowed": ["bare tree branches", "a few dry leaves"],
+    "props_forbidden": ["other vehicles", "house numbers", "street furniture with writing", "mailboxes", "visible people"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "calm, practical reassurance; a quiet lane and a parked car in winter",
+    "story_en": "a car parked in a quiet old lane, closed and waiting for its owner",
+    "focus_point_en": "the closed driver door and its lever handle",
+    "pruefen_de": "Genau ein Fahrzeug ohne Marke und ohne Kennzeichen, genau eine geschlossene Fahrertür, keine Schrift, keine Hausnummer, keine Personen, obere Bildzone ruhig für Text freihalten."
+  }
+}

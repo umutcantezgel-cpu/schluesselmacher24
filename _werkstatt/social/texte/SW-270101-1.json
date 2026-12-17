@@ -1,0 +1,52 @@
+{
+  "id": "SW-270101-1",
+  "headline": "Neujahr: Zweitschlüssel früh anfertigen",
+  "unterzeile": "Solange ein Schlüssel funktioniert, geht der Zweitschlüssel einfacher",
+  "slides": [],
+  "caption_instagram": "Neujahr ist ein guter Moment, an den Zweitschlüssel fürs Auto zu denken.\n\nSolange noch ein Schlüssel funktioniert, ist der Aufwand für den Ersatz deutlich geringer. Mit einem funktionierenden Schlüssel geht es einfacher. Dann schicken Sie uns Fotos davon. Anhand der Fotos erkennen wir Bauform, Profil und Elektronik.\n\nIst dagegen gar kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln. Dann fehlt die Vorlage, und wir stützen uns auf geeignete Fahrzeugdaten.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Neujahr ist ein guter Anlass, an den Zweitschlüssel fürs Auto zu denken. Solange noch ein Schlüssel funktioniert, ist der Aufwand für den Ersatz deutlich geringer.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Zum Jahreswechsel ist ein guter Moment, an den Zweitschlüssel für das eigene Fahrzeug zu denken.\n\nEin Zweitschlüssel lohnt sich vor dem Verlust. Solange noch ein Schlüssel funktioniert, ist der Aufwand für den Ersatz deutlich geringer. Mit einem funktionierenden Schlüssel geht es einfacher. Dann schicken Sie uns Fotos davon. Anhand der Fotos erkennen wir Bauform, Profil und Elektronik.\n\nDer Nachweis gehört dazu: Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge. Die Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu und ersetzt diese Unterlagen nicht.\n\nRohling, Bart und Elektronik sind getrennte Teile. Bei Autoschlüsseln muss der Rohling zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Neujahr ist ein guter Anlass, an den Zweitschlüssel fürs Auto zu denken. Solange noch ein Schlüssel funktioniert, ist der Aufwand für den Ersatz deutlich geringer. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Neujahr: Zweitschlüssel fürs Auto früh anfertigen lassen",
+  "hashtags_thema": ["Autoschlüssel", "Zweitschlüssel", "Fahrzeugschlüssel"],
+  "alt_text": "KI-generierte Illustration: ein schwarzer Autoschlüssel ohne Beschriftung liegt von oben gesehen auf einer hellen, grauen Fläche.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Mit einem funktionierenden Schlüssel geht es einfacher", "zitat": "Mit einem funktionierenden Schlüssel geht es einfacher"},
+    {"aussage": "Aufwand für den Ersatz ist deutlich geringer", "zitat": "ist der Aufwand für den Ersatz deutlich geringer"},
+    {"aussage": "Fotos zeigen Bauform, Profil und Elektronik", "zitat": "Anhand der Fotos erkennen wir Bauform, Profil und Elektronik."},
+    {"aussage": "Ohne Schlüssel: Einzelprüfung", "zitat": "Ist dagegen gar kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln."},
+    {"aussage": "Ausweis und Fahrzeugschein", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
+    {"aussage": "Ohne Nachweis kein Fahrzeugschlüssel", "zitat": "Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an."},
+    {"aussage": "Vollmacht bei fremdem Halter", "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters."}
+  ],
+  "motiv": {
+    "objektklassen": ["autoschluessel", "schluessel"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight overhead view looking down onto a flat light grey surface, the key sits in the upper half of the frame and the lower part stays empty",
+    "subject_main": "a modern car key with a plain black plastic head and a short metal blade lying flat on a pale grey matte surface",
+    "subject_details": [
+      "The key head is a smooth black plastic shell with rounded edges and no printed marks",
+      "The metal blade has a clean cut profile with a row of fine teeth along one edge",
+      "The key lies flat with its blade pointing towards the upper edge of the frame",
+      "A small rectangular housing for the electronic chip sits inside the head and cannot be seen from outside",
+      "The surface is a smooth matte plaster grey with no pattern",
+      "A thin soft shadow falls to the right side of the key"
+    ],
+    "counts": ["exactly one car key"],
+    "scene_location": "a clean bright workshop table in winter light, the surface empty apart from the key",
+    "scene_details": [
+      "Soft daylight from a window falls across the table from the left",
+      "The table surface is pale and slightly worn at the edges",
+      "Only a folded dark grey cloth lies far out of focus at the far edge of the table"
+    ],
+    "props_allowed": ["a folded dark grey cloth far out of focus"],
+    "props_forbidden": ["paper documents", "price tags", "packaging", "vehicle papers", "other keys"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, practical reassurance; a spare key prepared in good time",
+    "story_en": "a single car key photographed calmly on a clean surface, ready for a spare to be made",
+    "focus_point_en": "the key blade and its cut profile",
+    "pruefen_de": "Genau ein Autoschlüssel mit schwarzem Kopf, ohne Schrift oder Prägung, Draufsicht, untere Bildhälfte ruhig für Text."
+  }
+}

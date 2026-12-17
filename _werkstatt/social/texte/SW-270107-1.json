@@ -1,0 +1,57 @@
+{
+  "id": "SW-270107-1",
+  "headline": "Funkschlüssel reagiert nicht: was tun?",
+  "unterzeile": "Batterie, Gehäuse oder Anlernen: so grenzen Sie den Fehler ein",
+  "slides": [
+    {"titel": "Zuerst die Ursache eingrenzen", "text": "Reagiert das Auto nicht auf Knopfdruck, liegt es nicht immer am Schlüssel. Funk und Wegfahrsperre arbeiten getrennt."},
+    {"titel": "Knopfzelle selbst tauschen", "text": "Bei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen. Welche Batterie passt, steht in der Betriebsanleitung Ihres Fahrzeugs."},
+    {"titel": "Notschlüssel bei leerer Batterie", "text": "Mit dem mechanischen Notschlüssel öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist. Zum Starten reicht er in der Regel nicht."},
+    {"titel": "Tipp: Angaben vorher bereitlegen", "text": "Marke, Modell und Baujahr brauchen wir für einen neuen Funkschlüssel. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+  ],
+  "caption_instagram": "Reagiert das Auto nicht auf Knopfdruck, liegt es nicht immer am Schlüssel. Wischen Sie durch die Folien: So grenzen Sie die Ursache ein.\n\nFunk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt.\n\nBei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen. Welche Batterie passt, steht in der Betriebsanleitung Ihres Fahrzeugs. Reagiert das Fahrzeug nach dem Tausch trotzdem nicht, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden.\n\nFür einen neuen Funkschlüssel brauchen wir Marke, Modell und Baujahr des Fahrzeugs. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Reagiert das Auto nicht auf Knopfdruck, liegt es nicht immer am Schlüssel. Funk und Wegfahrsperre arbeiten getrennt, deshalb grenzen wir die Ursache zuerst ein.\n\nBei vielen Funkschlüsseln lässt sich die Knopfzelle selbst tauschen. Welche Batterie passt, steht in der Betriebsanleitung Ihres Fahrzeugs.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Reagiert ein Fahrzeug nicht auf Knopfdruck, liegt es nicht immer am Schlüssel. Funk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt.\n\nBei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen. Welche Batterie passt und wie sich das Gehäuse öffnen lässt, steht in der Betriebsanleitung Ihres Fahrzeugs. Nicht jeder Ausfall liegt an der Batterie, auch eine gelöste Lötstelle kann die Ursache sein.\n\nAnlernen ist etwa nötig, wenn ein Schlüssel dazukommt oder ein Steuergerät getauscht wurde. Das geht über die Diagnoseschnittstelle, einen Anschluss im Fahrzeug. Dafür muss das Fahrzeug bei uns stehen.\n\nFür einen neuen Funkschlüssel brauchen wir Marke, Modell und Baujahr des Fahrzeugs. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Reagiert das Auto nicht auf Knopfdruck, liegt es nicht immer am Schlüssel. Funk und Wegfahrsperre arbeiten getrennt. Bei vielen Funkschlüsseln lässt sich die Knopfzelle selbst tauschen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Funkschlüssel reagiert nicht? Zuerst die Ursache eingrenzen",
+  "hashtags_thema": ["Funkschlüssel", "Autoschlüssel", "Knopfzelle"],
+  "alt_text": "KI-generierte Illustration: ein dunkelgrauer Autoschlüssel mit vier Tasten liegt geöffnet auf einem hellgrauen Tuch, die Knopfzelle daneben.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Funk und Wegfahrsperre arbeiten getrennt", "zitat": "Funk und Wegfahrsperre arbeiten getrennt."},
+    {"aussage": "Tasten gehen, Motor springt nicht an", "zitat": "Umgekehrt können die Tasten gehen, während der Motor nicht anspringt."},
+    {"aussage": "Knopfzelle lässt sich selbst tauschen", "zitat": "Bei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen."},
+    {"aussage": "Batterie laut Betriebsanleitung", "zitat": "steht in der Betriebsanleitung Ihres Fahrzeugs"},
+    {"aussage": "Notschlüssel öffnet die Tür bei leerer Batterie", "zitat": "Mit ihm öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist."},
+    {"aussage": "Anlernen nach neuem Schlüssel", "zitat": "Anlernen ist etwa nötig, wenn ein Schlüssel dazukommt oder ein Steuergerät getauscht wurde."},
+    {"aussage": "Nachweis: Ausweis und Fahrzeugschein", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+  ],
+  "motiv": {
+    "objektklassen": ["autoschluessel", "elektronik"],
+    "kamera": "draufsicht",
+    "camera_angle": "straight top down view onto the bench, the key fob fills about half of the frame width and lies centred slightly to the left",
+    "subject_main": "a dark grey car key fob with four plain rubber buttons lying open on a pale grey cloth, its battery cover removed beside it",
+    "subject_details": [
+      "The key fob has a slim, rounded plastic housing with a soft matt finish and no decoration",
+      "The four buttons are plain, round and raised above the housing, without any markings",
+      "The housing is split open along one edge, showing a small green circuit board inside",
+      "A round silver coin cell lies next to the open housing, flat side up",
+      "A thin metal ring from a key chain lies at the lower edge of the frame",
+      "The cloth beneath is smooth and lightly creased, with no pattern"
+    ],
+    "counts": ["exactly one key fob", "exactly one round coin cell"],
+    "scene_location": "a clean workbench covered with a pale grey cloth in a small workshop, a window with soft winter daylight at the left edge",
+    "scene_details": [
+      "A few small screws lie far out of focus in the background",
+      "The bench top shows faint traces of use",
+      "A folded dark cloth lies at the far edge of the frame"
+    ],
+    "props_allowed": ["a few small screws out of focus", "a folded dark cloth"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring scales", "other keys"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, practical clarity; a key fob opened for a quick check",
+    "story_en": "a car key fob opened on a clean cloth, ready to be looked at carefully",
+    "focus_point_en": "the open housing and the round coin cell",
+    "pruefen_de": "Genau ein Funkschlüssel mit vier Tasten ohne Beschriftung, genau eine Knopfzelle, keine Schrift, keine Marke, keine Personen, rechte Bildhälfte ruhig für Text."
+  }
+}

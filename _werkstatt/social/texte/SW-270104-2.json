@@ -1,0 +1,51 @@
+{
+  "id": "SW-270104-2",
+  "headline": "Schlüssel im Auto eingeschlossen?",
+  "unterzeile": "Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt",
+  "slides": [],
+  "caption_instagram": "Schlüssel im Auto eingeschlossen? Dann hilft ein klarer Ablauf, damit Sie schnell wissen, woran Sie sind.\n\nSie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Dieser Berechtigungsnachweis gehört zu jedem Auftrag dieser Art.\n\nWichtig für den Fall der Fälle: Speichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie im Ernstfall und müssen nicht unter Druck suchen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Schlüssel im Auto eingeschlossen? Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Dieser Berechtigungsnachweis gehört zu jedem Auftrag dieser Art.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Ein Fahrzeug, das verschlossen ist und in dem der Schlüssel liegt, braucht einen Einsatz, der vorher klar beschrieben ist.\n\nSie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto. So entsteht ein Einsatz mit klaren Angaben, bevor wir losfahren.\n\nZum Berechtigungsnachweis gehört: Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir arbeiten von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Schlüssel im Auto eingeschlossen? Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt. Vor Ort öffnen wir Ihr Auto. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Schlüssel im Auto? Wir öffnen vor Ort in Wetzlar",
+  "hashtags_thema": ["Autoöffnung", "Autoschlüssel", "Fahrzeugöffnung"],
+  "alt_text": "KI-generierte Illustration: ein dunkelgraues Auto ohne erkennbare Marke parkt in einer schmalen Gasse im Winter, die Fahrertür ist geschlossen.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Ausgangslage Auto eingeschlossen", "zitat": "Schlüssel im Auto eingeschlossen?"},
+    {"aussage": "Angaben vor dem Einsatz", "zitat": "Sie nennen uns, wo das Auto steht, Marke und Modell und wo der Schlüssel liegt."},
+    {"aussage": "Vor Ort öffnen", "zitat": "Vor Ort öffnen wir Ihr Auto."},
+    {"aussage": "Ausweis und Fahrzeugschein", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
+    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."},
+    {"aussage": "Nummer speichern", "zitat": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy."}
+  ],
+  "motiv": {
+    "objektklassen": ["fahrzeug", "gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide view at eye level down a narrow lane, the parked car sits in the left half of the frame and the right half stays calm",
+    "subject_main": "a dark grey small car without any visible badge or marking parked at the kerb of a narrow lane in winter, the driver door closed",
+    "subject_details": [
+      "The car body is plain dark grey with smooth panels and no visible badge or marking",
+      "The rear plate area is turned away from the camera and not visible",
+      "The side window reflects the pale winter sky softly",
+      "Light frost covers the edge of the kerb in front of the car",
+      "The closed driver door has a plain handle with a small keyhole",
+      "Bare branches of a small tree hang over the pavement at the upper edge"
+    ],
+    "counts": ["exactly one car", "exactly one closed driver door"],
+    "scene_location": "a narrow old lane in a small town in central Hesse in winter, closely built houses on both sides out of focus",
+    "scene_details": [
+      "The cobblestones of the lane are slightly damp",
+      "A timber framed house corner is out of focus on the far left",
+      "The lane is empty and quiet"
+    ],
+    "props_allowed": ["bare tree branches"],
+    "props_forbidden": ["number plates", "street signs", "people", "parked trucks", "house numbers"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "a calm, practical scene of a car locked in a quiet lane",
+    "story_en": "a closed car standing quietly in a narrow winter lane, plain and unmarked",
+    "focus_point_en": "the closed driver door and its handle",
+    "pruefen_de": "Genau ein Auto ohne Marke und ohne Kennzeichen, keine Schrift, kein Schild, linke Bildhälfte Motiv, rechte Bildhälfte ruhig für Text."
+  }
+}

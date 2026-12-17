@@ -1,0 +1,52 @@
+{
+  "id": "SW-270108-3",
+  "headline": "Braunfels: sechs Stadtteile im Überblick",
+  "unterzeile": "Kernstadt, Tiefenbach, Bonbaden, Neukirchen, Philippstein und Altenkirchen",
+  "slides": [],
+  "caption_instagram": "Braunfels gliedert sich in sechs Stadtteile: die Kernstadt, Tiefenbach im Nordwesten, Bonbaden und Neukirchen im Südosten, Philippstein und Altenkirchen im Süden. Die Stadt liegt im Lahn-Dill-Kreis.\n\nFür die Stadt und alle sechs Stadtteile gilt dieselbe Postleitzahl, 35619. Nennen Sie uns deshalb am Telefon immer den Stadtteil dazu, damit die Adresse eindeutig ist.\n\nDas gilt besonders für Altenkirchen. Im Lahn-Dill-Kreis gibt es zwei Orte dieses Namens: den Braunfelser Ortsteil und einen Ortsteil der Gemeinde Hohenahr, dieser mit der Postleitzahl 35644.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_facebook": "Braunfels hat sechs Stadtteile: die Kernstadt, Tiefenbach, Bonbaden, Neukirchen, Philippstein und Altenkirchen. Für die Stadt und alle Stadtteile gilt die Postleitzahl 35619.\n\nNennen Sie uns bei Anfragen bitte immer den Stadtteil dazu. Im Lahn-Dill-Kreis gibt es zwei Orte namens Altenkirchen, den Braunfelser Ortsteil und einen Ortsteil der Gemeinde Hohenahr.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis für Sie da.",
+  "caption_linkedin": "Für Betriebe, Hausverwaltungen und Planer, die Aufträge in Braunfels koordinieren, ein Hinweis zur Adressierung.\n\nBraunfels gliedert sich in sechs Stadtteile: die Kernstadt, Tiefenbach im Nordwesten, Bonbaden und Neukirchen im Südosten, Philippstein und Altenkirchen im Süden. Die Stadt liegt im mittelhessischen Lahn-Dill-Kreis.\n\nFür die Stadt und alle sechs Stadtteile gilt die Postleitzahl 35619. Ohne den Stadtteil ist eine Adresse deshalb nicht eindeutig. Dazu kommt Altenkirchen: Im Lahn-Dill-Kreis gibt es zwei Orte dieses Namens. Der Braunfelser Ortsteil liegt südlich der Kernstadt und direkt an der Kreisgrenze zum Landkreis Limburg-Weilburg. Der andere ist ein Ortsteil der Gemeinde Hohenahr im Gladenbacher Bergland, mit der Postleitzahl 35644.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
+  "caption_google": "Braunfels hat sechs Stadtteile: Kernstadt, Tiefenbach, Bonbaden, Neukirchen, Philippstein und Altenkirchen. Für alle gilt die Postleitzahl 35619. Nennen Sie uns bitte immer den Stadtteil dazu. Wir sind von Wetzlar aus im Lahn-Dill-Kreis für Sie da.",
+  "story_text": "Braunfels: sechs Stadtteile, eine Postleitzahl, 35619",
+  "hashtags_thema": ["Braunfels", "Altenkirchen", "Ortskunde"],
+  "alt_text": "KI-generierte Illustration: Fachwerkhausecke mit einer hölzernen Seitentür in einer schmalen Gasse einer kleinen Stadt im Winter.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Braunfels hat sechs Stadtteile", "zitat": "Braunfels gliedert sich in sechs Stadtteile: die Kernstadt, Tiefenbach im Nordwesten, Bonbaden und Neukirchen im Südosten, Philippstein und Altenkirchen im Süden."},
+    {"aussage": "Postleitzahl 35619 für die Stadt", "zitat": "Wikipedia nennt die Postleitzahl 35619 für die Stadt Braunfels"},
+    {"aussage": "Postleitzahl je Stadtteil", "zitat": "in den Artikeln zu Bonbaden, Neukirchen, Philippstein, Tiefenbach und Altenkirchen für jeden dieser Stadtteile"},
+    {"aussage": "Braunfels liegt im Lahn-Dill-Kreis", "zitat": "Altenkirchen ist ein Ortsteil der Stadt Braunfels im mittelhessischen Lahn-Dill-Kreis"},
+    {"aussage": "Zwei Orte namens Altenkirchen im Kreis", "zitat": "Im Lahn-Dill-Kreis gibt es zwei Orte namens Altenkirchen"},
+    {"aussage": "Altenkirchen bei Hohenahr mit eigener Postleitzahl", "zitat": "dieser liegt im Gladenbacher Bergland und hat die Postleitzahl 35644"},
+    {"aussage": "Einsatzgebiet", "zitat": "Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen"}
+  ],
+  "motiv": {
+    "objektklassen": ["gebaeude", "tuer"],
+    "kamera": "weit",
+    "camera_angle": "wide view from the middle of a small lane at eye level, the timber framed house corner fills the left half of the frame, the right half stays calm",
+    "subject_main": "a timber framed house corner in a small town lane in winter, with a plain wooden side door set into a whitewashed wall between dark beams",
+    "subject_details": [
+      "The timber frame shows dark oak beams in a diagonal pattern on pale whitewashed plaster",
+      "The side door is made of dark stained planks with a simple iron latch, closed",
+      "A worn stone threshold lies in front of the door, slightly damp",
+      "Small window panes with thin frames sit above the door, with no curtains visible",
+      "The roof edge above the house is covered with dark roof tiles",
+      "Thin frost lies along the edges of the cobblestones at the foot of the wall"
+    ],
+    "counts": ["exactly one side door", "exactly one timber framed house corner"],
+    "scene_location": "a narrow old lane in the historic core of a small town in central Hesse, closely built houses, cobblestones underfoot",
+    "scene_details": [
+      "Bare branches of a small tree reach over the wall at the upper edge of the frame",
+      "The lane runs back into soft grey winter daylight",
+      "A pale stone step lies at the foot of the wall, out of focus"
+    ],
+    "props_allowed": ["bare tree branches", "a small iron boot scraper"],
+    "props_forbidden": ["house numbers", "mailboxes", "road markings", "bollards", "parked cars", "visible people"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "familiar local feeling; a quiet historic lane in a small town of the region",
+    "story_en": "a timber framed house corner in a quiet lane, closed and calm in winter",
+    "focus_point_en": "the side door and its iron latch in the whitewashed wall",
+    "pruefen_de": "Genau eine Seitentür, genau eine Fachwerkhausecke, keine Hausnummer, kein Schild, keine Personen, rechte Bildhälfte ruhig für Text."
+  }
+}

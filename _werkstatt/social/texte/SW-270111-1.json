@@ -1,0 +1,57 @@
+{
+  "id": "SW-270111-1",
+  "headline": "Nachbestellung: Nachweis und Ablauf",
+  "unterzeile": "Was Sie für die Anfrage bereithalten sollten und warum die Karte zählt",
+  "slides": [
+    {"titel": "Die Sicherungskarte gehört zur Anlage", "text": "Mit der Sicherungskarte bestellen Sie Nachschlüssel und weitere Zylinder. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden."},
+    {"titel": "Nachweis: Ihre Berechtigung", "text": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung."},
+    {"titel": "Ablauf: Anfrage zuerst", "text": "Eine Nachbestellung nehmen wir zunächst als Anfrage auf. Wir bearbeiten sie erst nach Prüfung Ihrer Berechtigung."},
+    {"titel": "Tipp: Karte bereithalten", "text": "Halten Sie die Sicherungskarte bereit. Auf ihr oder im Schließplan steht die Nummer, nach der Nachschlüssel gefertigt werden."}
+  ],
+  "caption_instagram": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Wischen Sie durch die Folien.\n\nDie Sicherungskarte gehört zur Anlage. Mit ihr bestellen Sie Nachschlüssel und weitere Zylinder. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Bewahren Sie die Karte getrennt von den Schlüsseln auf.\n\nEine Nachbestellung nehmen wir zunächst als Anfrage auf. Für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage. Wir bearbeiten sie erst nach Prüfung Ihrer Berechtigung.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.\n\nEine Nachbestellung nehmen wir zunächst als Anfrage auf. Für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Bei Schließanlagen entscheidet eine Karte über die Nachbestellung: die Sicherungskarte.\n\nEine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Welcher Schlüssel welche Tür öffnet, steht im Schließplan.\n\nFür Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Die Sicherungskarte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.\n\nEine Nachbestellung nehmen wir zunächst als Anfrage auf und bearbeiten sie erst nach Prüfung Ihrer Berechtigung. Danach melden wir uns mit Rückfragen oder einem Vorschlag für den Schließplan.\n\nBewahren Sie die Karte getrennt von den Schlüsseln auf. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Nachbestellung: Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Eine Nachbestellung nehmen wir zunächst als Anfrage auf. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Nachbestellung: Sicherungskarte als Nachweis bereithalten",
+  "hashtags_thema": ["Sicherungskarte", "Schließanlage", "Nachbestellung"],
+  "alt_text": "KI-generierte Illustration: eine helle, unbeschriftete Karte und ein Stahlschlüssel liegen nebeneinander auf einem Holztisch in einer kleinen Werkstatt.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Sicherungskarte als Nachweis, Berechtigung wird geprüft", "zitat": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung."},
+    {"aussage": "Auf der Karte steht die Nummer", "zitat": "Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden."},
+    {"aussage": "Ohne Karte keine Nachbestellung in der Regel", "zitat": "Ohne Karte ist eine Nachbestellung in der Regel nicht möglich."},
+    {"aussage": "Zunächst Anfrage, dann Prüfung der Berechtigung", "zitat": "Zu einer vorhandenen Sicherungskarte nehmen wir sie zunächst als Anfrage auf"},
+    {"aussage": "Foto der Karte zur Bestellung oder Anfrage", "zitat": "gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage"},
+    {"aussage": "Karte getrennt von den Schlüsseln aufbewahren", "zitat": "Bewahren Sie die Karte getrennt von den Schlüsseln auf."},
+    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."}
+  ],
+  "motiv": {
+    "objektklassen": ["schluessel"],
+    "kamera": "nah",
+    "camera_angle": "close view from above at a shallow angle, the card lies in the right two thirds of the frame, the left third stays calm and empty",
+    "subject_main": "a plain pale grey stiff card with a smooth blank front side lying next to a steel key on a light wooden table",
+    "subject_details": [
+      "The card is a stiff rectangle with rounded corners and a smooth matt finish",
+      "The blank front side of the card is plain, with no print, no stripes and no marks",
+      "A fine slightly darker border line runs along the edges of the card",
+      "A steel key lies beside the card with its blade pointing towards the card",
+      "The key has a plain oval bow and a cut blade with a row of notches",
+      "The wood grain of the table runs horizontally across the lower part of the frame"
+    ],
+    "counts": ["exactly one card", "exactly one key"],
+    "scene_location": "a light wooden table in a small workshop in winter, cool daylight from a window at the far right",
+    "scene_details": [
+      "A folded dark grey cloth lies far out of focus at the back",
+      "The background is calm and softly blurred",
+      "Soft winter daylight falls evenly across the table"
+    ],
+    "props_allowed": ["a folded dark grey cloth out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring scales", "other keys", "other cards"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm, orderly preparation; the card and the key kept apart and ready",
+    "story_en": "a blank security card and a key laid out neatly on a wooden table",
+    "focus_point_en": "the smooth front of the card beside the key",
+    "pruefen_de": "Genau eine Karte ohne Aufdruck und ohne Schrift, genau ein Schlüssel, keine Personen, keine Marke, linke Bildzone leer und ruhig für Text."
+  }
+}

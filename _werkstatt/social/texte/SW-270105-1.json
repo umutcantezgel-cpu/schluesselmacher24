@@ -1,0 +1,51 @@
+{
+  "id": "SW-270105-1",
+  "headline": "Halbzylinder: nur eine Schlüsselseite",
+  "unterzeile": "Ein Profilzylinder mit nur einem Schlüsselkanal, bedient von einer Seite",
+  "slides": [],
+  "caption_instagram": "Ein Halbzylinder hat nur einen Schlüsselkanal. Er wird nur von einer Seite bedient.\n\nEin Halbzylinder ist ein Profilzylinder mit nur einem Schlüsselkanal. Der Schließbart sitzt am Ende, dort liegt auch das Loch für die Stulpschraube. Eingesetzt wird er dort, wo nur eine Seite einen Schlüssel braucht.\n\nTypische Beispiele sind Garagentoren, Technikschränke und Nebenklappen.\n\nBeim Maß gibt es einen Unterschied: Gemessen wird nur die Schlüsselseite, von der Mitte der Stulpschraube bis zum Ende. Ein Maß B gibt es beim Halbzylinder nicht.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Halbzylinder ist ein Profilzylinder mit nur einem Schlüsselkanal. Er wird nur von einer Seite bedient. Eingesetzt wird er dort, wo nur eine Seite einen Schlüssel braucht, etwa an Garagentoren, Technikschränken oder Nebenklappen.\n\nGemessen wird nur die Schlüsselseite, von der Mitte der Stulpschraube bis zum Ende. Ein Maß B gibt es beim Halbzylinder nicht.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Der Halbzylinder ist ein Profilzylinder mit nur einem Schlüsselkanal. Für Planer, Betriebe und Hausverwaltungen ist er vor allem dort relevant, wo nur eine Seite einen Schlüssel braucht.\n\nEin Halbzylinder wird nur von einer Seite bedient. Der Schließbart sitzt am Ende, dort liegt auch das Loch für die Stulpschraube.\n\nEingesetzt wird er dort, wo nur eine Seite einen Schlüssel braucht, etwa an Garagentoren, Technikschränken oder Nebenklappen.\n\nBeim Ausmessen gilt eine Besonderheit: Gemessen wird nur die Schlüsselseite, von der Mitte der Stulpschraube bis zum Ende. Ein Maß B fällt beim Halbzylinder also weg.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Ein Halbzylinder ist ein Profilzylinder mit nur einem Schlüsselkanal. Er wird nur von einer Seite bedient und passt dort, wo nur eine Seite einen Schlüssel braucht. Gemessen wird nur die Schlüsselseite. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Halbzylinder: ein Schlüsselkanal, nur eine Seite",
+  "hashtags_thema": ["Halbzylinder", "Profilzylinder", "Garagentor"],
+  "alt_text": "KI-generierte Illustration: ein Halbzylinder aus Messing mit einem einzelnen Schlüssel liegt auf einer grauen Stahlplatte, Nahaufnahme von der Seite.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Halbzylinder: ein Schlüsselkanal", "zitat": "Ein Halbzylinder ist ein Profilzylinder mit nur einem Schlüsselkanal."},
+    {"aussage": "Nur von einer Seite bedient", "zitat": "Er wird nur von einer Seite bedient."},
+    {"aussage": "Einsatzorte", "zitat": "Eingesetzt wird er dort, wo nur eine Seite einen Schlüssel braucht, etwa an Garagentoren, Technikschränken oder Nebenklappen."},
+    {"aussage": "Nur Schlüsselseite messen", "zitat": "Gemessen wird nur die Schlüsselseite, von der Mitte der Stulpschraube bis zum Ende."},
+    {"aussage": "Kein Maß B", "zitat": "Ein Maß B gibt es beim Halbzylinder nicht."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "tuer"],
+    "kamera": "halbnah",
+    "camera_angle": "half close view at a slightly low angle, the cylinder sits in the lower two thirds of the frame and the top third stays calm",
+    "subject_main": "a brass half cylinder with a single keyway, set into the edge of a dark grey steel cabinet door, with its key inserted",
+    "subject_details": [
+      "The half cylinder has a single keyway at its front end and a flat rounded body",
+      "The key inserted in the keyway has a short plain bow and a simple flat blade",
+      "A small steel fixing screw sits at the back end of the cylinder, in the door edge",
+      "The cabinet door edge is smooth steel with a fine brushed finish",
+      "The cylinder body is clean and slightly worn at the edges",
+      "Soft daylight falls from the right, leaving the cylinder front clearly visible"
+    ],
+    "counts": ["exactly one half cylinder", "exactly one key"],
+    "scene_location": "a plain steel cabinet door in a quiet workshop corner in winter light, the floor pale concrete out of focus",
+    "scene_details": [
+      "The back wall is a smooth pale grey surface out of focus",
+      "A grey cloth lies folded at the far edge of the frame",
+      "Nothing else stands near the door"
+    ],
+    "props_allowed": ["a folded grey cloth out of focus"],
+    "props_forbidden": ["price tags", "packaging", "paper documents", "other keys", "labels"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "a calm and clear look at one simple part, easy to understand",
+    "story_en": "a single key in a half cylinder set into a steel cabinet door, plain and clear",
+    "focus_point_en": "the single keyway and the inserted key",
+    "pruefen_de": "Genau ein Halbzylinder mit einem Schlüsselkanal, genau ein Schlüssel, keine Schrift oder Prägung, obere Drittel ruhig für Text."
+  }
+}

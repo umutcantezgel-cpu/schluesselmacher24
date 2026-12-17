@@ -1,0 +1,51 @@
+{
+  "id": "SW-270108-1",
+  "headline": "Knaufzylinder oder Doppelzylinder?",
+  "unterzeile": "Ein Blick auf die Innenseite zeigt, welche Bauform Ihre Tür braucht",
+  "slides": [],
+  "caption_instagram": "Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Ein Knaufzylinder hat auf einer Seite einen Drehknauf, meist innen. Welche Bauform Ihre Tür braucht, entscheidet die Innenseite.\n\nSehen Sie an Ihrer Tür nach, was innen sitzt. Lässt sich die Innenseite mit einem Schlüssel bedienen, ist das ein Doppelzylinder. Ist dort ein Drehknauf montiert, handelt es sich um einen Knaufzylinder. Bestellen Sie erst, wenn Sie diese Frage für jede Tür beantwortet haben.\n\nDer Doppelzylinder ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Der Knauf innen bedient die Tür ohne Schlüssel. Außen bleibt der Schlüssel die einzige Bedienung.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Doppelzylinder oder Knaufzylinder? Der Unterschied liegt auf der zweiten Seite. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Ein Knaufzylinder hat auf einer Seite einen Drehknauf, meist innen.\n\nSehen Sie deshalb an Ihrer Tür nach, was auf der Innenseite sitzt. Bestellen Sie erst, wenn Sie diese Frage für jede Tür beantwortet haben.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Bei der Bestellung eines Profilzylinders entscheidet oft eine Frage: Lässt sich die Innenseite mit einem Schlüssel bedienen? Dann ist es ein Doppelzylinder. Ist dort ein Drehknauf montiert, ist es ein Knaufzylinder.\n\nDer Doppelzylinder ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Der Halbzylinder hat nur einen Schlüsselkanal und wird nur von einer Seite bedient, etwa an Garagentoren, Technikschränken oder Nebenklappen.\n\nZum Messen gilt: Maß A nach außen und Maß B nach innen, jeweils ab der Mitte der Stulpschraube. Notieren Sie beide Werte getrennt. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.\n\nWer Not- und Gefahrenfunktion braucht, legt sie im Konfigurator für jede Tür fest, denn nicht jede Funktion gibt es für jede Bauform. Nicht jeder Zylinder passt in jedes Panikschloss, im Zweifel beraten wir Sie. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Knaufzylinder oder Doppelzylinder? Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Ein Knaufzylinder hat auf einer Seite einen Drehknauf, meist innen. Sehen Sie an Ihrer Tür nach, was auf der Innenseite sitzt. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Knaufzylinder oder Doppelzylinder? Ein Blick auf die Innenseite hilft",
+  "hashtags_thema": ["Doppelzylinder", "Knaufzylinder", "Schließzylinder"],
+  "alt_text": "KI-generierte Illustration: ein Messingzylinder im Europrofil mit eingestecktem Schlüssel auf einem Holztisch in einer kleinen Werkstatt.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Doppelzylinder: Bedienung von beiden Seiten", "zitat": "Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen"},
+    {"aussage": "Knaufzylinder: Drehknauf auf einer Seite, meist innen", "zitat": "Knaufzylinder hat auf einer Seite einen Drehknauf, meist innen"},
+    {"aussage": "Die Innenseite entscheidet über die Bauform", "zitat": "Lässt sich die Innenseite mit einem Schlüssel bedienen, ist das ein Doppelzylinder."},
+    {"aussage": "Übliche Bauform für Haus-, Wohnungs- und Nebentüren", "zitat": "Der Doppelzylinder ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren."},
+    {"aussage": "Maß A außen, Maß B innen", "zitat": "Maß A nach außen und Maß B nach innen"},
+    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "tuer"],
+    "kamera": "makro",
+    "camera_angle": "close view from the front at slightly above eye level, the cylinder body fills most of the frame width",
+    "subject_main": "a brass coloured euro profile cylinder seen from the front, with a key fully inserted in the keyway",
+    "subject_details": [
+      "The cylinder has the classic euro profile outline with a rounded top and a narrower lower web",
+      "The key sits in the keyway with its bow sticking out, the cuts of the blade turned towards the cylinder pins",
+      "The cylinder front is smooth and brushed, with a fine turning mark running around the keyway",
+      "A small fixing hole sits in the middle of the lower web, plain and without a screw",
+      "The key is a plain steel key with a cut blade and a simple oval bow",
+      "A small part of a brushed steel door escutcheon is visible at the lower edge of the frame, out of focus"
+    ],
+    "counts": ["exactly one cylinder", "exactly one key inserted"],
+    "scene_location": "a wooden table in a small workshop in winter, cool daylight from a window at the far left",
+    "scene_details": [
+      "The wood grain of the table runs horizontally across the frame",
+      "A folded cloth in a neutral grey lies at the far edge of the table",
+      "A few steel filings lie at the table edge, far out of focus"
+    ],
+    "props_allowed": ["a folded grey cloth", "a few steel filings out of focus"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "other cylinders"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "calm expertise; a cylinder checked before the choice is made",
+    "story_en": "a cylinder and its key examined carefully on a wooden table",
+    "focus_point_en": "the keyway and the bow of the inserted key",
+    "pruefen_de": "Genau ein Zylinder, genau ein Schlüssel im Schlüsselkanal, keine Schrift, keine Marke, keine Personen, untere Bildzone ruhig für Text freihalten."
+  }
+}

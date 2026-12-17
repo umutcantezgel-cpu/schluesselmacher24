@@ -1,0 +1,51 @@
+{
+  "id": "SW-270102-2",
+  "headline": "Tür zugefallen? So läuft die Öffnung ab",
+  "unterzeile": "Sie sagen uns, wo Sie stehen, und ob die Tür zugefallen oder abgeschlossen ist",
+  "slides": [],
+  "caption_instagram": "Tür zugefallen oder abgeschlossen? Dann hilft ein klarer Ablauf.\n\nZugefallene und abgeschlossene Türen in Wetzlar öffnen wir vor Ort. Sie sagen uns zuerst, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nDanach kommen wir zu Ihnen und öffnen die Tür. Auch bei der Türöffnung gilt der Berechtigungsnachweis. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nSpeichern Sie die Nummer am besten jetzt in Ihrem Handy. Dann haben Sie sie, wenn die Tür zufällt, und müssen nicht unter Druck suchen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Tür zugefallen oder abgeschlossen? Wir öffnen zugefallene und abgeschlossene Türen in Wetzlar vor Ort.\n\nSie sagen uns vorab, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nAuch bei der Türöffnung gilt der Berechtigungsnachweis. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Die Öffnung zugefallener oder abgeschlossener Türen gehört zu den Einsätzen, bei denen ein klarer Ablauf zählt. Auch für Hausverwaltungen und Betriebe, die solche Fälle organisieren, lohnt der Blick auf die Einzelheiten.\n\nWir öffnen zugefallene und abgeschlossene Türen in Wetzlar vor Ort. Vorab klären wir drei Dinge: wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt.\n\nVor Ort öffnen wir die Tür. Auch hier gilt der Berechtigungsnachweis. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir arbeiten von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Zugefallene und abgeschlossene Türen öffnen wir in Wetzlar vor Ort. Sie sagen uns vorab, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Tür zugefallen: wir öffnen vor Ort in Wetzlar",
+  "hashtags_thema": ["Türöffnung", "Schlossöffnung", "Wetzlar"],
+  "alt_text": "KI-generierte Illustration: eine geschlossene Holztür in einer schmalen Gasse im Winter, mit einem Drücker aus Stahl und zwei Stufen davor.",
+  "berechtigung_noetig": true,
+  "belege": [
+    {"aussage": "Zugefallene und abgeschlossene Türen in Wetzlar", "zitat": "Zugefallene und abgeschlossene Türen in Wetzlar"},
+    {"aussage": "Angaben vor dem Einsatz", "zitat": "Sie sagen uns, wo Sie stehen, ob die Tür zugefallen oder abgeschlossen ist und ob innen ein Schlüssel steckt."},
+    {"aussage": "Vor Ort öffnen", "zitat": "Vor Ort öffnen wir die Tür."},
+    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."},
+    {"aussage": "Nummer speichern", "zitat": "Speichern Sie die Nummer am besten jetzt in Ihrem Handy."},
+    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+  ],
+  "motiv": {
+    "objektklassen": ["tuer", "gebaeude"],
+    "kamera": "weit",
+    "camera_angle": "wide eye level view down a narrow lane, the closed door fills the lower two thirds of the frame and the top third stays calm",
+    "subject_main": "a closed solid wooden front door in a narrow old lane in winter, with a brushed steel lever handle on the right side",
+    "subject_details": [
+      "The front door is made of pale oak planks with a plain frame set into a whitewashed wall",
+      "The lever handle is brushed steel and points towards the hinge side of the door",
+      "A round steel escutcheon with a cylinder sits beside the handle at a natural height",
+      "Two worn stone steps lead up to the threshold",
+      "Thin frost lies on the edges of the steps",
+      "The door is fully closed with no gap at the frame"
+    ],
+    "counts": ["exactly one front door", "exactly one lever handle"],
+    "scene_location": "a narrow lane in the old centre of a small town in central Hesse with closely built houses on both sides",
+    "scene_details": [
+      "A timber framed house corner is visible at the left edge, out of focus",
+      "The cobblestones of the lane are slightly damp",
+      "The lane is empty and quiet"
+    ],
+    "props_allowed": ["a small iron boot scraper"],
+    "props_forbidden": ["house numbers", "mailboxes with names", "street signs", "parked cars", "people"],
+    "haende": false,
+    "aussen": true,
+    "intent_en": "a calm, secure feeling at a closed historic doorway",
+    "story_en": "a closed doorway in a quiet old lane, secured with modern hardware",
+    "focus_point_en": "the lever handle and the escutcheon with the cylinder",
+    "pruefen_de": "Genau eine Haustür mit Drücker zur Bandseite, zwei Stufen, keine Hausnummer, kein Schild, kein Auto, obere Drittel ruhig für Text."
+  }
+}

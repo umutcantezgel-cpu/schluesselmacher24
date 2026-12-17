@@ -1,0 +1,52 @@
+{
+  "id": "SW-270109-1",
+  "headline": "Was ist ein Knaufzylinder?",
+  "unterzeile": "Schlüssel auf der einen, Drehknauf auf der anderen Seite",
+  "slides": [],
+  "caption_instagram": "Ein Knaufzylinder hat auf einer Seite einen Schlüssel und auf der anderen einen Drehknauf. Der Knauf sitzt meist innen.\n\nVon innen schließen Sie dann ohne Schlüssel auf und ab.\n\nBeim Messen gilt: Maß A ist die Schlüsselseite außen, Maß B die Knaufseite innen. Beide messen Sie ab der Mitte der Stulpschraube.\n\nBei Türen mit Glasausschnitt in Griffweite ist ein Knauf nicht in jedem Fall die sicherere Wahl. Durch eine eingeschlagene Scheibe ließe sich der Knauf von außen drehen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_facebook": "Ein Knaufzylinder hat auf einer Seite einen Schlüssel und auf der anderen einen Drehknauf. Der Knauf sitzt meist innen. Von innen schließen Sie dann ohne Schlüssel auf und ab.\n\nMaß A ist die Schlüsselseite außen, Maß B die Knaufseite innen. Beide messen Sie ab der Mitte der Stulpschraube.\n\nBei Türen mit Glasausschnitt in Griffweite ist ein Knauf nicht in jedem Fall die sicherere Wahl. Wir beraten Sie gern im Laden in Wetzlar.",
+  "caption_linkedin": "Im Lexikon steht der Knaufzylinder für eine Bauform, die man bei der Bestellung von Anfang an festlegt.\n\nEin Knaufzylinder hat auf einer Seite einen Schlüssel und auf der anderen einen Drehknauf. Der Knauf sitzt meist innen. Von innen schließen Sie dann ohne Schlüssel auf und ab.\n\nFür die Länge zählen zwei Maße. Maß A ist die Schlüsselseite außen, Maß B die Knaufseite innen. Beide messen Sie ab der Mitte der Stulpschraube.\n\nBei Türen mit Glasausschnitt in Griffweite ist ein Knauf nicht in jedem Fall die sicherere Wahl. Durch eine eingeschlagene Scheibe ließe sich der Knauf von außen drehen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_google": "Knaufzylinder: Auf einer Seite ein Schlüssel, auf der anderen ein Drehknauf, meist innen. Von innen schließen Sie ohne Schlüssel auf und ab. Maß A ist die Schlüsselseite außen, Maß B die Knaufseite innen. Beide messen Sie ab der Mitte der Stulpschraube. Wir beraten Sie im Laden in Wetzlar.",
+  "story_text": "Knaufzylinder: Schlüssel außen, Drehknauf meist innen",
+  "hashtags_thema": ["Knaufzylinder", "Profilzylinder", "Schließtechnik"],
+  "alt_text": "KI-generierte Illustration: ein Zylinder aus Messing liegt auf einer hellgrauen Werkbank, links steckt ein Schlüssel, rechts sitzt ein Drehknauf.",
+  "berechtigung_noetig": false,
+  "belege": [
+    {"aussage": "Ein Schlüssel auf einer Seite, Drehknauf auf der anderen", "zitat": "Ein Knaufzylinder hat auf einer Seite einen Schlüssel und auf der anderen einen Drehknauf."},
+    {"aussage": "Der Knauf sitzt meist innen", "zitat": "Der Knauf sitzt meist innen."},
+    {"aussage": "Von innen ohne Schlüssel", "zitat": "Von innen schließen Sie dann ohne Schlüssel auf und ab."},
+    {"aussage": "Maß A außen, Maß B innen", "zitat": "Maß A ist die Schlüsselseite außen, Maß B die Knaufseite innen."},
+    {"aussage": "Messen ab der Stulpschraube", "zitat": "Beide messen Sie ab der Mitte der Stulpschraube."},
+    {"aussage": "Knauf nicht immer die sicherere Wahl", "zitat": "ist ein Knauf nicht in jedem Fall die sicherere Wahl"},
+    {"aussage": "Scheibe lässt den Knauf von außen drehen", "zitat": "Durch eine eingeschlagene Scheibe ließe sich der Knauf von außen drehen."}
+  ],
+  "motiv": {
+    "objektklassen": ["zylinder", "tuer"],
+    "kamera": "halbnah",
+    "camera_angle": "eye level from the side, the cylinder lies horizontally across the lower middle of the frame, its knob end at the right",
+    "subject_main": "a brass coloured cylinder lying horizontally on a light grey steel bench, a key inserted into its keyway at the left end and a round turn knob at the right end",
+    "subject_details": [
+      "The cylinder body is a plain round barrel with a smooth matt finish and fine turning marks",
+      "The key sits in the keyway at the left end, with its bow resting outside the cylinder",
+      "The round turn knob at the right end is smooth black plastic with a flat top",
+      "The knob is fixed to a short square spindle that enters the cylinder body",
+      "A little heap of brass filings lies on the bench just in front of the cylinder",
+      "The bench top shows faint traces of use but no dirt"
+    ],
+    "counts": ["exactly one cylinder", "exactly one turn knob", "exactly one key"],
+    "scene_location": "a clean light grey steel workbench in a small workshop in winter, daylight from a window at the far left",
+    "scene_details": [
+      "A folded dark grey cloth lies far out of focus at the back of the bench",
+      "The bench is calm and empty apart from the cylinder and the filings",
+      "Soft winter daylight falls evenly across the bench"
+    ],
+    "props_allowed": ["a folded dark grey cloth out of focus", "a little heap of brass filings"],
+    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring scales", "other cylinders"],
+    "haende": false,
+    "aussen": false,
+    "intent_en": "clear, calm explanation of a term; one cylinder shown with its two sides",
+    "story_en": "a knob cylinder with its key on one side and its knob on the other, lying on a clean bench",
+    "focus_point_en": "the key in the keyway and the round knob at the other end",
+    "pruefen_de": "Genau ein Zylinder mit einem Schlüssel auf der einen und einem Drehknauf auf der anderen Seite, keine Schrift, keine Marke, keine Personen, untere Bildzone ruhig für Text freihalten."
+  }
+}

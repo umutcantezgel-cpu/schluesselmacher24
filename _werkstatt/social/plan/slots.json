@@ -1,0 +1,5417 @@
+{
+  "von": "2027-01-01",
+  "bis": "2027-03-31",
+  "anzahl": 270,
+  "slots": [
+    {
+      "id": "SW-270101-1",
+      "datum": "2027-01-01",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "anlass",
+      "anlass": "Neujahr",
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "zweitschluessel-auto",
+        "titel": "Zweitschlüssel fürs Auto: früh anfertigen lassen",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270101-2",
+      "datum": "2027-01-01",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-1303",
+        "titel": "DIN EN 1303",
+        "bereich": "zylinder-und-schloss"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270101-3",
+      "datum": "2027-01-01",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-asslar.ts",
+        "id": "schluesseldienst-asslar",
+        "titel": "Aßlar",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270102-1",
+      "datum": "2027-01-02",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "profilzylinder",
+        "titel": "Profilzylinder",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270102-2",
+      "datum": "2027-01-02",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "turoeffnung",
+        "titel": "Türöffnung",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:17"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270102-3",
+      "datum": "2027-01-02",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "doppelzylinder",
+        "titel": "Doppelzylinder",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270103-1",
+      "datum": "2027-01-03",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "mythos-fakt",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "zylinder-sicherheitsmerkmale",
+        "titel": "Sicherer Profilzylinder: Merkmale, die Sie prüfen",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270103-2",
+      "datum": "2027-01-03",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "schliesssysteme/gleichschliessung",
+        "titel": "Gleichschließung",
+        "bereich": "schliesssysteme"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270103-3",
+      "datum": "2027-01-03",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/selbst-gemacht.md",
+        "id": "selbst-gemacht",
+        "titel": "selbst-gemacht",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270104-1",
+      "datum": "2027-01-04",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "schliessanlage-planen",
+        "titel": "Schließanlage planen: Schritt für Schritt zum Schließplan",
+        "bereich": "schliessanlagen"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270104-2",
+      "datum": "2027-01-04",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "autooeffnung",
+        "titel": "Autoöffnung",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:59"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270104-3",
+      "datum": "2027-01-04",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "vertrauen",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/berechtigungsnachweis.md",
+        "id": "berechtigungsnachweis",
+        "titel": "berechtigungsnachweis",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270105-1",
+      "datum": "2027-01-05",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "halbzylinder",
+        "titel": "Halbzylinder",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270105-2",
+      "datum": "2027-01-05",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "wohnungswirtschaft",
+        "titel": "Wohnungswirtschaft und Hausverwaltungen",
+        "bereich": "branche"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270105-3",
+      "datum": "2027-01-05",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-solms.ts",
+        "id": "schluesseldienst-solms",
+        "titel": "Solms",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270106-1",
+      "datum": "2027-01-06",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/tutorials.json",
+        "id": "schluessel-richtig-fotografieren",
+        "titel": "Wie fotografiere ich einen Schlüssel richtig?",
+        "bereich": "schluessel-nach-vorlage"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270106-2",
+      "datum": "2027-01-06",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "schliessanlagen",
+        "titel": "Schließanlagen",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:97"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270106-3",
+      "datum": "2027-01-06",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "fahrzeugoeffnung",
+        "titel": "Fahrzeugöffnung",
+        "bereich": "fahrzeug"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270107-1",
+      "datum": "2027-01-07",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "funkschluessel-reagiert-nicht",
+        "titel": "Funkschlüssel reagiert nicht: erst die Ursache eingrenzen",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270107-2",
+      "datum": "2027-01-07",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/car-key-services.json",
+        "id": "zweitschluessel",
+        "titel": "Zweitschlüssel anfertigen",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270107-3",
+      "datum": "2027-01-07",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "schliessanlage-mehrfamilienhaus",
+        "titel": "Schließanlage im Mehrfamilienhaus: gemeinsame Türen planen",
+        "bereich": "schliessanlagen"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270108-1",
+      "datum": "2027-01-08",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "sicher-wochenende",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "knaufzylinder-oder-doppelzylinder",
+        "titel": "Knaufzylinder oder Doppelzylinder: Wo welcher passt",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270108-2",
+      "datum": "2027-01-08",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-18252",
+        "titel": "DIN 18252",
+        "bereich": "zylinder-und-schloss"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270108-3",
+      "datum": "2027-01-08",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-braunfels.ts",
+        "id": "schluesseldienst-braunfels",
+        "titel": "Braunfels",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270109-1",
+      "datum": "2027-01-09",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "knaufzylinder",
+        "titel": "Knaufzylinder",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270109-2",
+      "datum": "2027-01-09",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "schluessel-nachmachen",
+        "titel": "Schlüssel nachmachen",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:132"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270109-3",
+      "datum": "2027-01-09",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "stulpschraube",
+        "titel": "Stulpschraube",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270110-1",
+      "datum": "2027-01-10",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "mythos-fakt",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "profilzylinder-wechseln",
+        "titel": "Profilzylinder wechseln: Messen, Ausbauen, Prüfen",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270110-2",
+      "datum": "2027-01-10",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "schliesssysteme/z",
+        "titel": "Zentralschlossanlage",
+        "bereich": "schliesssysteme"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270110-3",
+      "datum": "2027-01-10",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/schliessart-und-gefahrenfunktion.md",
+        "id": "schliessart-und-gefahrenfunktion",
+        "titel": "schliessart-und-gefahrenfunktion",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270111-1",
+      "datum": "2027-01-11",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "schluessel-einer-schliessanlage-nachbestellen",
+        "titel": "Schlüssel zu einer Schließanlage nachbestellen: Nachweis und Ablauf",
+        "bereich": "schliessanlagen"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270111-2",
+      "datum": "2027-01-11",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "sicherheitstechnik",
+        "titel": "Sicherheitstechnik",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:167"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270111-3",
+      "datum": "2027-01-11",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "vertrauen",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/vor-ort-und-termin.md",
+        "id": "vor-ort-und-termin",
+        "titel": "vor-ort-und-termin",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270112-1",
+      "datum": "2027-01-12",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "mass-a-und-b",
+        "titel": "Maß A und Maß B",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270112-2",
+      "datum": "2027-01-12",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "schulen",
+        "titel": "Schulen",
+        "bereich": "branche"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270112-3",
+      "datum": "2027-01-12",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-giessen.ts",
+        "id": "schluesseldienst-giessen",
+        "titel": "Gießen",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270113-1",
+      "datum": "2027-01-13",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/tutorials.json",
+        "id": "so-funktioniert-schluessel-nach-code",
+        "titel": "Wie funktioniert Schlüssel nach Code?",
+        "bereich": "schluessel-nach-code"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270113-2",
+      "datum": "2027-01-13",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "einbruchschutz",
+        "titel": "Einbruchschutz",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:200"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270113-3",
+      "datum": "2027-01-13",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "gehaeuseumbau",
+        "titel": "Gehäuseumbau",
+        "bereich": "fahrzeug"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270114-1",
+      "datum": "2027-01-14",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "autoschluessel-gehaeuse-kaputt",
+        "titel": "Gehäuse am Autoschlüssel defekt: Oft reicht ein neues Gehäuse",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270114-2",
+      "datum": "2027-01-14",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/car-key-services.json",
+        "id": "ersatz-bei-verlust",
+        "titel": "Ersatzschlüssel bei Verlust",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270114-3",
+      "datum": "2027-01-14",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "schliessanlagenschluessel-verloren",
+        "titel": "Schließanlagenschlüssel verloren: Risiko und erster Schritt",
+        "bereich": "schliessanlagen"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270115-1",
+      "datum": "2027-01-15",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "sicher-wochenende",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "fluchttuer-richtig-ausstatten",
+        "titel": "Fluchttür richtig ausstatten: Von innen jederzeit offen",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270115-2",
+      "datum": "2027-01-15",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-15684",
+        "titel": "DIN EN 15684",
+        "bereich": "zylinder-und-schloss"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270115-3",
+      "datum": "2027-01-15",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-dillenburg.ts",
+        "id": "schluesseldienst-dillenburg",
+        "titel": "Dillenburg",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270116-1",
+      "datum": "2027-01-16",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schliessbart",
+        "titel": "Schließbart",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270116-2",
+      "datum": "2027-01-16",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "tresoroeffnung",
+        "titel": "Tresoröffnung",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:234"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270116-3",
+      "datum": "2027-01-16",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "not-und-gefahrenfunktion",
+        "titel": "Not- und Gefahrenfunktion",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270117-1",
+      "datum": "2027-01-17",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "mythos-fakt",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "panikfunktionen-erklaert",
+        "titel": "Panikschloss erklärt: Von innen immer offen",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270117-2",
+      "datum": "2027-01-17",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "schliesssysteme/hs",
+        "titel": "Hauptschlüsselanlage",
+        "bereich": "schliesssysteme"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270117-3",
+      "datum": "2027-01-17",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/zylinder-messen.md",
+        "id": "zylinder-messen",
+        "titel": "zylinder-messen",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270118-1",
+      "datum": "2027-01-18",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "elektronischen-zylinder-nachruesten",
+        "titel": "Elektronischer Zylinder nachrüsten: Maße und Medium vorab klären",
+        "bereich": "elektronische-zutrittsloesungen"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270118-2",
+      "datum": "2027-01-18",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "autoschluessel",
+        "titel": "Autoschlüssel",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:310"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270118-3",
+      "datum": "2027-01-18",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "vertrauen",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/notoeffnung-und-service.md",
+        "id": "notoeffnung-und-service",
+        "titel": "notoeffnung-und-service",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270119-1",
+      "datum": "2027-01-19",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "freilauf",
+        "titel": "Freilauf",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270119-2",
+      "datum": "2027-01-19",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "kitas",
+        "titel": "Kindertageseinrichtungen",
+        "bereich": "branche"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270119-3",
+      "datum": "2027-01-19",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-bischoffen.ts",
+        "id": "schluesseldienst-bischoffen",
+        "titel": "Bischoffen",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270120-1",
+      "datum": "2027-01-20",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/tutorials.json",
+        "id": "schluessel-richtig-einschicken",
+        "titel": "Wie sende ich meinen Schlüssel ein?",
+        "bereich": "schluessel-nach-vorlage"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270120-2",
+      "datum": "2027-01-20",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "uhren-service",
+        "titel": "Uhren-Service",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:351"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270120-3",
+      "datum": "2027-01-20",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "customizing",
+        "titel": "Customizing",
+        "bereich": "fahrzeug"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270121-1",
+      "datum": "2027-01-21",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "keyless-smart-key-ersetzen",
+        "titel": "Smart Key ersetzen: Anlernen geht nur am Fahrzeug",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270121-2",
+      "datum": "2027-01-21",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/car-key-services.json",
+        "id": "programmierung",
+        "titel": "Schlüssel programmieren und anlernen",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270121-3",
+      "datum": "2027-01-21",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "transponder-verloren",
+        "titel": "Verlorener Transponder: Medium sperren statt Zylinder tauschen",
+        "bereich": "elektronische-zutrittsloesungen"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270122-1",
+      "datum": "2027-01-22",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "sicher-wochenende",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "brandschutztuer-offen-halten",
+        "titel": "Brandschutztür offen halten: Keile ersetzen keine Feststellanlage",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270122-2",
+      "datum": "2027-01-22",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-12209",
+        "titel": "DIN EN 12209",
+        "bereich": "zylinder-und-schloss"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270122-3",
+      "datum": "2027-01-22",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-breitscheid.ts",
+        "id": "schluesseldienst-breitscheid",
+        "titel": "Breitscheid",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270123-1",
+      "datum": "2027-01-23",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "bohrschutz",
+        "titel": "Bohrschutz",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270123-2",
+      "datum": "2027-01-23",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/services.ts",
+        "id": "schliesszylinder-tauschen",
+        "titel": "Schließzylinder tauschen",
+        "bereich": "leistung-schmiede",
+        "zeile": "ms-schl-sseldienst/lib/data/services.ts:392"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270123-3",
+      "datum": "2027-01-23",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schluesselcode",
+        "titel": "Schlüsselcode",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270124-1",
+      "datum": "2027-01-24",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "mythos-fakt",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/guides.json",
+        "id": "mechanisch-oder-elektronisch",
+        "titel": "Mechanisch oder elektronisch: Was ist sinnvoller?",
+        "bereich": "elektronische-zutrittsloesungen"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270124-2",
+      "datum": "2027-01-24",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "schliesssysteme/ghs",
+        "titel": "Generalhauptschlüsselanlage",
+        "bereich": "schliesssysteme"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270124-3",
+      "datum": "2027-01-24",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/schluessel-einschicken.md",
+        "id": "schluessel-einschicken",
+        "titel": "schluessel-einschicken",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270125-1",
+      "datum": "2027-01-25",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "tuer-elektrisch-oeffnen",
+        "titel": "Tür elektrisch öffnen: Technik und Voraussetzungen",
+        "bereich": "elektronische-zutrittsloesungen"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270125-2",
+      "datum": "2027-01-25",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-profilzylinder-und-spezialzylinder",
+        "titel": "Profilzylinder und Spezialzylinder",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270125-3",
+      "datum": "2027-01-25",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "vertrauen",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/sicherheitscheck.md",
+        "id": "sicherheitscheck",
+        "titel": "sicherheitscheck",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270126-1",
+      "datum": "2027-01-26",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "ziehschutz",
+        "titel": "Ziehschutz",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270126-2",
+      "datum": "2027-01-26",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "hotels-und-pensionen",
+        "titel": "Hotels und Pensionen",
+        "bereich": "branche"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270126-3",
+      "datum": "2027-01-26",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-dietzhoelztal.ts",
+        "id": "schluesseldienst-dietzhoelztal",
+        "titel": "Dietzhölztal",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270127-1",
+      "datum": "2027-01-27",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/tutorials.json",
+        "id": "profilzylinder-messen",
+        "titel": "Wie messe ich einen Profilzylinder?",
+        "bereich": "gleichschliessende-zylinder"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270127-2",
+      "datum": "2027-01-27",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-einsteckschloesser",
+        "titel": "Einsteckschlösser",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270127-3",
+      "datum": "2027-01-27",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "knopfzelle",
+        "titel": "Knopfzelle",
+        "bereich": "fahrzeug"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270128-1",
+      "datum": "2027-01-28",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "motorradschluessel-verloren",
+        "titel": "Motorradschlüssel verloren: Ohne Fahrzeugschein kein Ersatz",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270128-2",
+      "datum": "2027-01-28",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/car-key-services.json",
+        "id": "bart-fraesen",
+        "titel": "Schlüsselbart fräsen",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270128-3",
+      "datum": "2027-01-28",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "briefkastenschluessel-nachbestellen",
+        "titel": "Briefkastenschlüssel nachbestellen: Code und Nachweis klären",
+        "bereich": "schluessel-nach-code"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270129-1",
+      "datum": "2027-01-29",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "sicher-wochenende",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "tuerschliesser-auswaehlen",
+        "titel": "Türschließer auswählen: Größe und Bauform zuerst klären",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270129-2",
+      "datum": "2027-01-29",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-18251",
+        "titel": "DIN 18251",
+        "bereich": "zylinder-und-schloss"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270129-3",
+      "datum": "2027-01-29",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-driedorf.ts",
+        "id": "schluesseldienst-driedorf",
+        "titel": "Driedorf",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270130-1",
+      "datum": "2027-01-30",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schluesselprofil",
+        "titel": "Schlüsselprofil",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270130-2",
+      "datum": "2027-01-30",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-mehrfachverriegelungen",
+        "titel": "Mehrfachverriegelungen",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270130-3",
+      "datum": "2027-01-30",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "wendeschluessel",
+        "titel": "Wendeschlüssel",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270131-1",
+      "datum": "2027-01-31",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "mythos-fakt",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/guides.json",
+        "id": "schluesselcode-finden",
+        "titel": "Wo finde ich den Schlüsselcode?",
+        "bereich": "schluessel-nach-code"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270131-2",
+      "datum": "2027-01-31",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "schliesssysteme/erweiterbar",
+        "titel": "Erweiterbare Anlage",
+        "bereich": "schliesssysteme"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270131-3",
+      "datum": "2027-01-31",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/bks-pz88.md",
+        "id": "bks-pz88",
+        "titel": "bks-pz88",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270201-1",
+      "datum": "2027-02-01",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "moebelschluessel-und-spindschluessel",
+        "titel": "Möbel- und Spindschlüssel nach Nummer: Code richtig lesen",
+        "bereich": "schluessel-nach-code"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270201-2",
+      "datum": "2027-02-01",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-schutzbeschlaege",
+        "titel": "Schutzbeschläge",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270201-3",
+      "datum": "2027-02-01",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "vertrauen",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/standort-und-einsatzgebiet.md",
+        "id": "standort-und-einsatzgebiet",
+        "titel": "standort-und-einsatzgebiet",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270202-1",
+      "datum": "2027-02-02",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "stiftzuhaltung",
+        "titel": "Stiftzuhaltung",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270202-2",
+      "datum": "2027-02-02",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "pflegeheime",
+        "titel": "Pflegeheime",
+        "bereich": "branche"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270202-3",
+      "datum": "2027-02-02",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-eschenburg.ts",
+        "id": "schluesseldienst-eschenburg",
+        "titel": "Eschenburg",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270203-1",
+      "datum": "2027-02-03",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/tutorials.json",
+        "id": "not-und-gefahrenfunktion",
+        "titel": "Was ist die Not- und Gefahrenfunktion?",
+        "bereich": "gleichschliessende-zylinder"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270203-2",
+      "datum": "2027-02-03",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-tuerzusatzschloesser",
+        "titel": "Türzusatzschlösser",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270203-3",
+      "datum": "2027-02-03",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "rollerschluessel",
+        "titel": "Rollerschlüssel",
+        "bereich": "fahrzeug"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270204-1",
+      "datum": "2027-02-04",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "fahrradschluessel-nachmachen",
+        "titel": "Fahrradschlüssel nachmachen: Das Schloss zählt",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270204-2",
+      "datum": "2027-02-04",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/car-key-services.json",
+        "id": "gehaeuse-reparatur",
+        "titel": "Gehäuse, Tasten und Batterie",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270204-3",
+      "datum": "2027-02-04",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "schluessel-nachmachen-lassen",
+        "titel": "Schlüssel nachmachen lassen nach Vorlage: was geht und was nicht",
+        "bereich": "schluessel-nach-vorlage"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270205-1",
+      "datum": "2027-02-05",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "sicher-wochenende",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "schutzbeschlag-auswaehlen",
+        "titel": "Schutzbeschlag auswählen: Was er schützt und worauf es ankommt",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270205-2",
+      "datum": "2027-02-05",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-14846",
+        "titel": "DIN EN 14846",
+        "bereich": "zylinder-und-schloss"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270205-3",
+      "datum": "2027-02-05",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-greifenstein.ts",
+        "id": "schluesseldienst-greifenstein",
+        "titel": "Greifenstein",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270206-1",
+      "datum": "2027-02-06",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "verschlusssicherheit",
+        "titel": "Verschlusssicherheit",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270206-2",
+      "datum": "2027-02-06",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-tuerschliesser",
+        "titel": "Türschließer",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270206-3",
+      "datum": "2027-02-06",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schluesselrohling",
+        "titel": "Schlüsselrohling",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270207-1",
+      "datum": "2027-02-07",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "mythos-fakt",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/guides.json",
+        "id": "welche-schliessanlage-passt",
+        "titel": "Welche Schließanlage passt zu meinem Objekt?",
+        "bereich": "schliessanlagen"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270207-2",
+      "datum": "2027-02-07",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "zutrittsbausteine/rfid",
+        "titel": "RFID-Transponder und Zutrittskarten",
+        "bereich": "zutrittsbausteine"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270207-3",
+      "datum": "2027-02-07",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/abus-magtec.md",
+        "id": "abus-magtec",
+        "titel": "abus-magtec",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270208-1",
+      "datum": "2027-02-08",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "schluessel-einschicken-ablauf",
+        "titel": "Schlüssel einschicken: Ablauf von der Anmeldung bis zur Rücksendung",
+        "bereich": "schluessel-nach-vorlage"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270208-2",
+      "datum": "2027-02-08",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-panik-und-fluchttuertechnik",
+        "titel": "Panik- und Fluchttürtechnik",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270208-3",
+      "datum": "2027-02-08",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "anlass",
+      "anlass": "Rosenmontag",
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-vertiefung.json",
+        "id": "schluessel-verloren-wohnung",
+        "titel": "schluessel-verloren-wohnung",
+        "bereich": "vertiefung"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270209-1",
+      "datum": "2027-02-09",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "geschuetztes-profil",
+        "titel": "Geschütztes Profil",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270209-2",
+      "datum": "2027-02-09",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "kliniken",
+        "titel": "Kliniken und Krankenhäuser",
+        "bereich": "branche"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270209-3",
+      "datum": "2027-02-09",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-haiger.ts",
+        "id": "schluesseldienst-haiger",
+        "titel": "Haiger",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270210-1",
+      "datum": "2027-02-10",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/tutorials.json",
+        "id": "was-bedeutet-gleichschliessend",
+        "titel": "Was bedeutet gleichschließend?",
+        "bereich": "gleichschliessende-zylinder"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270210-2",
+      "datum": "2027-02-10",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-reparatur-und-austausch",
+        "titel": "Reparatur und Austausch von Schließkomponenten",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270210-3",
+      "datum": "2027-02-10",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "motorradschluessel",
+        "titel": "Motorradschlüssel",
+        "bereich": "fahrzeug"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270211-1",
+      "datum": "2027-02-11",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "e-scooter-und-seniorenmobil-schluessel",
+        "titel": "E-Scooter und Seniorenmobil: Schlüssel vorbereiten",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270211-2",
+      "datum": "2027-02-11",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/car-key-services.json",
+        "id": "fahrzeugoeffnung",
+        "titel": "Fahrzeugöffnung",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270211-3",
+      "datum": "2027-02-11",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/guides.json",
+        "id": "zylinder-richtig-ausmessen",
+        "titel": "Zylinder richtig ausmessen",
+        "bereich": "gleichschliessende-zylinder"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270212-1",
+      "datum": "2027-02-12",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "sicher-wochenende",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "einsteckschloss-tauschen",
+        "titel": "Einsteckschloss tauschen: Maße, Bauart und Prüfung",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270212-2",
+      "datum": "2027-02-12",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-179",
+        "titel": "DIN EN 179",
+        "bereich": "flucht-und-brandschutz"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270212-3",
+      "datum": "2027-02-12",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-hohenahr.ts",
+        "id": "schluesseldienst-hohenahr",
+        "titel": "Hohenahr",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270213-1",
+      "datum": "2027-02-13",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "einsteckschloss",
+        "titel": "Einsteckschloss",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270213-2",
+      "datum": "2027-02-13",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-technische-beratung",
+        "titel": "Technische Beratung zu bestehenden Türen",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270213-3",
+      "datum": "2027-02-13",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schluesselkanal",
+        "titel": "Schlüsselkanal",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270214-1",
+      "datum": "2027-02-14",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "mehrfachverriegelung-erklaert",
+        "titel": "Mehrfachverriegelung erklärt: Aufbau, Nachrüstung und Prüfung",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270214-2",
+      "datum": "2027-02-14",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "zutrittsbausteine/smartphone",
+        "titel": "Smartphone- und App-Steuerung",
+        "bereich": "zutrittsbausteine"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270214-3",
+      "datum": "2027-02-14",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "anlass",
+      "anlass": "Valentinstag",
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "gleichschliessend-haus-und-garage",
+        "titel": "Gleichschließende Zylinder: ein Schlüssel für Haus und Garage",
+        "bereich": "gleichschliessende-zylinder"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270215-1",
+      "datum": "2027-02-15",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/guides.json",
+        "id": "einbruchschutz-wo-anfangen",
+        "titel": "Einbruchschutz: Wo fängt man sinnvoll an?",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270215-2",
+      "datum": "2027-02-15",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "tuer-montage-und-anpassung",
+        "titel": "Montage und Anpassung",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270215-3",
+      "datum": "2027-02-15",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "vertrauen",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/bestellen-und-versand.md",
+        "id": "bestellen-und-versand",
+        "titel": "bestellen-und-versand",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270216-1",
+      "datum": "2027-02-16",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "dornmass",
+        "titel": "Dornmaß",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270216-2",
+      "datum": "2027-02-16",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "einzelhandel",
+        "titel": "Einzelhandel",
+        "bereich": "branche"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270216-3",
+      "datum": "2027-02-16",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-huettenberg.ts",
+        "id": "schluesseldienst-huettenberg",
+        "titel": "Hüttenberg",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270217-1",
+      "datum": "2027-02-17",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/tutorials.json",
+        "id": "hs-und-ghs",
+        "titel": "Was ist HS und GHS?",
+        "bereich": "schliessanlagen"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270217-2",
+      "datum": "2027-02-17",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "sicherheit-videoueberwachung",
+        "titel": "Videoüberwachung",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270217-3",
+      "datum": "2027-02-17",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "fahrzeughalter",
+        "titel": "Fahrzeughalter",
+        "bereich": "fahrzeug"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270218-1",
+      "datum": "2027-02-18",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "auto-zugefallen-schluessel-drin",
+        "titel": "Schlüssel im Fahrzeug: Was Sie für die Öffnung bereithalten",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270218-2",
+      "datum": "2027-02-18",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/autoschluessel-leistungen.md",
+        "id": "autoschluessel-leistungen",
+        "titel": "autoschluessel-leistungen",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270218-3",
+      "datum": "2027-02-18",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "ratgeber",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/guides.json",
+        "id": "schluessel-verloren-wohnung",
+        "titel": "Wohnungsschlüssel verloren: Schloss tauschen oder nicht?",
+        "bereich": "tuer-und-schliesstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270219-1",
+      "datum": "2027-02-19",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "lexikon-tuer",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "entfernung",
+        "titel": "Entfernung",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270219-2",
+      "datum": "2027-02-19",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-1125",
+        "titel": "DIN EN 1125",
+        "bereich": "flucht-und-brandschutz"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270219-3",
+      "datum": "2027-02-19",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-lahnau.ts",
+        "id": "schluesseldienst-lahnau",
+        "titel": "Lahnau",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270220-1",
+      "datum": "2027-02-20",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schliessblech",
+        "titel": "Schließblech",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270220-2",
+      "datum": "2027-02-20",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "sicherheit-alarmtechnik",
+        "titel": "Alarmtechnik",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270220-3",
+      "datum": "2027-02-20",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schliesszylinder",
+        "titel": "Schließzylinder",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270221-1",
+      "datum": "2027-02-21",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "falle-und-riegel",
+        "titel": "Falle und Riegel",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270221-2",
+      "datum": "2027-02-21",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "zutrittsbausteine/pin",
+        "titel": "PIN-Code und Tastatur",
+        "bereich": "zutrittsbausteine"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270221-3",
+      "datum": "2027-02-21",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/gleichschliessende-konfigurator.md",
+        "id": "gleichschliessende-konfigurator",
+        "titel": "gleichschliessende-konfigurator",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270222-1",
+      "datum": "2027-02-22",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "mehrfachverriegelung",
+        "titel": "Mehrfachverriegelung",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270222-2",
+      "datum": "2027-02-22",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "sicherheit-aussenhautsicherung",
+        "titel": "Sicherung der Außenhaut",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270222-3",
+      "datum": "2027-02-22",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "vertrauen",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/herstellerartikel-auf-anfrage.md",
+        "id": "herstellerartikel-auf-anfrage",
+        "titel": "herstellerartikel-auf-anfrage",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270223-1",
+      "datum": "2027-02-23",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schutzbeschlag",
+        "titel": "Schutzbeschlag",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270223-2",
+      "datum": "2027-02-23",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "praxen-und-apotheken",
+        "titel": "Arztpraxen und Apotheken",
+        "bereich": "branche"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270223-3",
+      "datum": "2027-02-23",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-leun.ts",
+        "id": "schluesseldienst-leun",
+        "titel": "Leun",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270224-1",
+      "datum": "2027-02-24",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-vertiefung.json",
+        "id": "zylinder-richtig-ausmessen",
+        "titel": "zylinder-richtig-ausmessen",
+        "bereich": "vertiefung"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270224-2",
+      "datum": "2027-02-24",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "sicherheit-mechanischer-schutz",
+        "titel": "Mechanischer Schutz",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270224-3",
+      "datum": "2027-02-24",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "diagnoseschnittstelle",
+        "titel": "Diagnoseschnittstelle",
+        "bereich": "fahrzeug"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270225-1",
+      "datum": "2027-02-25",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/guides.json",
+        "id": "autoschluessel-verloren-was-tun",
+        "titel": "Autoschlüssel verloren: Was jetzt zu tun ist",
+        "bereich": "autoschluessel"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270225-2",
+      "datum": "2027-02-25",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/autoschluessel.md",
+        "id": "autoschluessel",
+        "titel": "autoschluessel",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270225-3",
+      "datum": "2027-02-25",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zylinderabdeckung",
+        "titel": "Zylinderabdeckung",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270226-1",
+      "datum": "2027-02-26",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "lexikon-tuer",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "tuerschliesser",
+        "titel": "Türschließer",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270226-2",
+      "datum": "2027-02-26",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-13637",
+        "titel": "DIN EN 13637",
+        "bereich": "flucht-und-brandschutz"
+      },
+      "saison": "winter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270226-3",
+      "datum": "2027-02-26",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-mittenaar.ts",
+        "id": "schluesseldienst-mittenaar",
+        "titel": "Mittenaar",
+        "bereich": "region"
+      },
+      "saison": "winter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270227-1",
+      "datum": "2027-02-27",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "motorschloss",
+        "titel": "Motorschloss",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270227-2",
+      "datum": "2027-02-27",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "sicherheit-smarte-funktionen",
+        "titel": "Smart-Home-Sicherheitsfunktionen",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270227-3",
+      "datum": "2027-02-27",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "buntbartschluessel",
+        "titel": "Buntbartschlüssel",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270228-1",
+      "datum": "2027-02-28",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "elektrischer-tueroeffner",
+        "titel": "Elektrischer Türöffner",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270228-2",
+      "datum": "2027-02-28",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "zutrittsbausteine/digitale-zylinder",
+        "titel": "Digitale Zylinder",
+        "bereich": "zutrittsbausteine"
+      },
+      "saison": "winter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270228-3",
+      "datum": "2027-02-28",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/schliessanlagen-konfigurator.md",
+        "id": "schliessanlagen-konfigurator",
+        "titel": "schliessanlagen-konfigurator",
+        "bereich": "berater"
+      },
+      "saison": "winter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270301-1",
+      "datum": "2027-03-01",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schliessanlage",
+        "titel": "Schließanlage",
+        "bereich": "schliessanlage"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270301-2",
+      "datum": "2027-03-01",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "sicherheit-panik-und-alarmtaster",
+        "titel": "Panik- und Alarmtaster",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270301-3",
+      "datum": "2027-03-01",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "lexikon-auftrag",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "sicherungskarte",
+        "titel": "Sicherungskarte",
+        "bereich": "auftrag"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270302-1",
+      "datum": "2027-03-02",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "gleichschliessend",
+        "titel": "Gleichschließend",
+        "bereich": "schliessanlage"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270302-2",
+      "datum": "2027-03-02",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/branchen.json",
+        "id": "bueros-und-verwaltungen",
+        "titel": "Büros und Verwaltungen",
+        "bereich": "branche"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270302-3",
+      "datum": "2027-03-02",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-schoeffengrund.ts",
+        "id": "schluesseldienst-schoeffengrund",
+        "titel": "Schöffengrund",
+        "bereich": "region"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270303-1",
+      "datum": "2027-03-03",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-vertiefung.json",
+        "id": "welche-schliessanlage-passt",
+        "titel": "welche-schliessanlage-passt",
+        "bereich": "vertiefung"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270303-2",
+      "datum": "2027-03-03",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/service-pages.json",
+        "id": "sicherheit-kombinierte-konzepte",
+        "titel": "Kombinierte Sicherheitskonzepte",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270303-3",
+      "datum": "2027-03-03",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "steuergeraet",
+        "titel": "Steuergerät",
+        "bereich": "fahrzeug"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270304-1",
+      "datum": "2027-03-04",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/guides.json",
+        "id": "unterschied-kopie-und-programmierung",
+        "titel": "Kopie oder Programmierung: Wo ist der Unterschied?",
+        "bereich": "autoschluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270304-2",
+      "datum": "2027-03-04",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/zweirad-und-kleinfahrzeuge.md",
+        "id": "zweirad-und-kleinfahrzeuge",
+        "titel": "zweirad-und-kleinfahrzeuge",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270304-3",
+      "datum": "2027-03-04",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "hauptschluessel",
+        "titel": "Hauptschlüssel und Generalhauptschlüssel",
+        "bereich": "schliessanlage"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270305-1",
+      "datum": "2027-03-05",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "lexikon-tuer",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "buntbartschloss",
+        "titel": "Buntbartschloss",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270305-2",
+      "datum": "2027-03-05",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-1154",
+        "titel": "DIN EN 1154",
+        "bereich": "flucht-und-brandschutz"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270305-3",
+      "datum": "2027-03-05",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-siegbach.ts",
+        "id": "schluesseldienst-siegbach",
+        "titel": "Siegbach",
+        "bereich": "region"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270306-1",
+      "datum": "2027-03-06",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zentralschloss",
+        "titel": "Zentralschlossanlage",
+        "bereich": "schliessanlage"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270306-2",
+      "datum": "2027-03-06",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/schluessel-nach-code.md",
+        "id": "schluessel-nach-code",
+        "titel": "schluessel-nach-code",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270306-3",
+      "datum": "2027-03-06",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "einzelschliessung",
+        "titel": "Einzelschließung",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270307-1",
+      "datum": "2027-03-07",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schliessplan",
+        "titel": "Schließplan",
+        "bereich": "schliessanlage"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270307-2",
+      "datum": "2027-03-07",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "zutrittsbausteine/beschlaege",
+        "titel": "Elektronische Beschläge und Smart Locks",
+        "bereich": "zutrittsbausteine"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270307-3",
+      "datum": "2027-03-07",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/zutritt-konfigurator.md",
+        "id": "zutritt-konfigurator",
+        "titel": "zutritt-konfigurator",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270308-1",
+      "datum": "2027-03-08",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "elektronischer-zylinder",
+        "titel": "Elektronischer Schließzylinder",
+        "bereich": "elektronik"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270308-2",
+      "datum": "2027-03-08",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/schluessel-nach-vorlage.md",
+        "id": "schluessel-nach-vorlage",
+        "titel": "schluessel-nach-vorlage",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270308-3",
+      "datum": "2027-03-08",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "lexikon-auftrag",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "codekarte",
+        "titel": "Codekarte",
+        "bereich": "auftrag"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270309-1",
+      "datum": "2027-03-09",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "transponder",
+        "titel": "Transponder",
+        "bereich": "elektronik"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270309-2",
+      "datum": "2027-03-09",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/berater/themen/zutritt-branchen.md",
+        "id": "zutritt-branchen",
+        "titel": "zutritt-branchen",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270309-3",
+      "datum": "2027-03-09",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-sinn.ts",
+        "id": "schluesseldienst-sinn",
+        "titel": "Sinn",
+        "bereich": "region"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270310-1",
+      "datum": "2027-03-10",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-vertiefung.json",
+        "id": "schluesselcode-finden",
+        "titel": "schluesselcode-finden",
+        "bereich": "vertiefung"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270310-2",
+      "datum": "2027-03-10",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/schliessanlagen.md",
+        "id": "schliessanlagen",
+        "titel": "schliessanlagen",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270310-3",
+      "datum": "2027-03-10",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zweitschluessel",
+        "titel": "Zweitschlüssel",
+        "bereich": "fahrzeug"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270311-1",
+      "datum": "2027-03-11",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "auto-wissen",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/tutorials.json",
+        "id": "autoschluessel-richtig-fotografieren",
+        "titel": "Wie fotografiere ich einen Autoschlüssel richtig?",
+        "bereich": "autoschluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270311-2",
+      "datum": "2027-03-11",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/e-scooter-und-seniorenmobile.md",
+        "id": "e-scooter-und-seniorenmobile",
+        "titel": "e-scooter-und-seniorenmobile",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270311-3",
+      "datum": "2027-03-11",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zutrittskontrolle",
+        "titel": "Zutrittskontrolle",
+        "bereich": "elektronik"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270312-1",
+      "datum": "2027-03-12",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "lexikon-tuer",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "querriegelschloss",
+        "titel": "Querriegelschloss",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270312-2",
+      "datum": "2027-03-12",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-1155",
+        "titel": "DIN EN 1155",
+        "bereich": "flucht-und-brandschutz"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270312-3",
+      "datum": "2027-03-12",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-waldsolms.ts",
+        "id": "schluesseldienst-waldsolms",
+        "titel": "Waldsolms",
+        "bereich": "region"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270313-1",
+      "datum": "2027-03-13",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "wandleser",
+        "titel": "Wandleser",
+        "bereich": "elektronik"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270313-2",
+      "datum": "2027-03-13",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/elektronische-zutrittsloesungen.md",
+        "id": "elektronische-zutrittsloesungen",
+        "titel": "elektronische-zutrittsloesungen",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270313-3",
+      "datum": "2027-03-13",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "werkstatt",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schluesselkopie",
+        "titel": "Schlüsselkopie",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270314-1",
+      "datum": "2027-03-14",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "online-offline-system",
+        "titel": "Onlinesystem und Offlinesystem",
+        "bereich": "elektronik"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270314-2",
+      "datum": "2027-03-14",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "zutrittsbausteine/zeitlich-begrenzt",
+        "titel": "Zeitlich begrenzte Zugangsberechtigungen",
+        "bereich": "zutrittsbausteine"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270314-3",
+      "datum": "2027-03-14",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zylinderkern",
+        "titel": "Zylinderkern",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270315-1",
+      "datum": "2027-03-15",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zylinderueberstand",
+        "titel": "Zylinderüberstand",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270315-2",
+      "datum": "2027-03-15",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/gleichschliessende-zylinder.md",
+        "id": "gleichschliessende-zylinder",
+        "titel": "gleichschliessende-zylinder",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270315-3",
+      "datum": "2027-03-15",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "lexikon-auftrag",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "berechtigungsnachweis",
+        "titel": "Berechtigungsnachweis",
+        "bereich": "auftrag"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270316-1",
+      "datum": "2027-03-16",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "bartschluessel",
+        "titel": "Bartschlüssel",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270316-2",
+      "datum": "2027-03-16",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/berater/themen/zutritt-branchen-gewerbe.md",
+        "id": "zutritt-branchen-gewerbe",
+        "titel": "zutritt-branchen-gewerbe",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270316-3",
+      "datum": "2027-03-16",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-biebertal.ts",
+        "id": "schluesseldienst-biebertal",
+        "titel": "Biebertal",
+        "bereich": "region"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270317-1",
+      "datum": "2027-03-17",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-vertiefung.json",
+        "id": "einbruchschutz-wo-anfangen",
+        "titel": "einbruchschutz-wo-anfangen",
+        "bereich": "vertiefung"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270317-2",
+      "datum": "2027-03-17",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "schluessel-nach-vorlage",
+        "titel": "Schlüssel nach Vorlage",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270317-3",
+      "datum": "2027-03-17",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "anlernen",
+        "titel": "Anlernen",
+        "bereich": "fahrzeug"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270318-1",
+      "datum": "2027-03-18",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "lexikon-fahrzeug",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "wegfahrsperre",
+        "titel": "Wegfahrsperre",
+        "bereich": "fahrzeug"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270318-2",
+      "datum": "2027-03-18",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "auto-leistung",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/berater/themen/fahrradschluessel.md",
+        "id": "fahrradschluessel",
+        "titel": "fahrradschluessel",
+        "bereich": "berater"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270318-3",
+      "datum": "2027-03-18",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "ersatzschluessel",
+        "titel": "Ersatzschlüssel",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "spaetwinter",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270319-1",
+      "datum": "2027-03-19",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "lexikon-tuer",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "kastenzusatzschloss",
+        "titel": "Kastenzusatzschloss",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "spaetwinter",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270319-2",
+      "datum": "2027-03-19",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-18273",
+        "titel": "DIN 18273",
+        "bereich": "flucht-und-brandschutz"
+      },
+      "saison": "spaetwinter",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270319-3",
+      "datum": "2027-03-19",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-buseck.ts",
+        "id": "schluesseldienst-buseck",
+        "titel": "Buseck",
+        "bereich": "region"
+      },
+      "saison": "spaetwinter",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270320-1",
+      "datum": "2027-03-20",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "bauform",
+        "titel": "Bauform",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270320-2",
+      "datum": "2027-03-20",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "sicherheitsrosette",
+        "titel": "Sicherheitsrosette",
+        "bereich": "zylinder-und-schluessel"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270320-3",
+      "datum": "2027-03-20",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "anlass",
+      "anlass": "Frühlingsanfang",
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "wohnungstuer-nachruesten",
+        "titel": "Wohnungstür nachrüsten: Maßnahmen in der richtigen Reihenfolge",
+        "bereich": "sicherheitstechnik"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270321-1",
+      "datum": "2027-03-21",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zusatzschloss",
+        "titel": "Zusatzschloss",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270321-2",
+      "datum": "2027-03-21",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "zutrittsbausteine/benutzerverwaltung",
+        "titel": "Benutzerverwaltung und Berechtigungsgruppen",
+        "bereich": "zutrittsbausteine"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270321-3",
+      "datum": "2027-03-21",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "bandseitensicherung",
+        "titel": "Bandseitensicherung",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270322-1",
+      "datum": "2027-03-22",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "drueckergarnitur",
+        "titel": "Drückergarnitur",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270322-2",
+      "datum": "2027-03-22",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "wechselgarnitur",
+        "titel": "Wechselgarnitur",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270322-3",
+      "datum": "2027-03-22",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "lexikon-auftrag",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "vollmacht",
+        "titel": "Vollmacht",
+        "bereich": "auftrag"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270323-1",
+      "datum": "2027-03-23",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "elektronischer-tuerbeschlag",
+        "titel": "Elektronischer Türbeschlag",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270323-2",
+      "datum": "2027-03-23",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "branche",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/berater/themen/zutritt-branchen-behoerden.md",
+        "id": "zutritt-branchen-behoerden",
+        "titel": "zutritt-branchen-behoerden",
+        "bereich": "berater"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270323-3",
+      "datum": "2027-03-23",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-heuchelheim.ts",
+        "id": "schluesseldienst-heuchelheim",
+        "titel": "Heuchelheim an der Lahn",
+        "bereich": "region"
+      },
+      "saison": "fruehling",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270324-1",
+      "datum": "2027-03-24",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-vertiefung.json",
+        "id": "mechanisch-oder-elektronisch",
+        "titel": "mechanisch-oder-elektronisch",
+        "bereich": "vertiefung"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270324-2",
+      "datum": "2027-03-24",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "widerstandsklasse",
+        "titel": "Widerstandsklasse",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270324-3",
+      "datum": "2027-03-24",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "obentuerschliesser",
+        "titel": "Obentürschließer",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270325-1",
+      "datum": "2027-03-25",
+      "wochentag": "Do",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "auto-wissen",
+      "serie_genutzt": "lexikon-fahrzeug",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "funkfernbedienung",
+        "titel": "Funkfernbedienung",
+        "bereich": "fahrzeug"
+      },
+      "saison": "fruehling",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270325-2",
+      "datum": "2027-03-25",
+      "wochentag": "Do",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "auto-leistung",
+      "serie_genutzt": "lexikon-fahrzeug",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "klappschluessel",
+        "titel": "Klappschlüssel",
+        "bereich": "fahrzeug"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270325-3",
+      "datum": "2027-03-25",
+      "wochentag": "Do",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "saison",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "einbruchhemmende-tuer",
+        "titel": "Einbruchhemmende Tür",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270326-1",
+      "datum": "2027-03-26",
+      "wochentag": "Fr",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "sicher-wochenende",
+      "serie_genutzt": "lexikon-tuer",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "bodentuerschliesser",
+        "titel": "Bodentürschließer",
+        "bereich": "schloss-und-tuer"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270326-2",
+      "datum": "2027-03-26",
+      "wochentag": "Fr",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "norm-erklaert",
+      "serie_genutzt": "norm-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/normen.json",
+        "id": "din-en-1906",
+        "titel": "DIN EN 1906",
+        "bereich": "beschlag-und-einbruchschutz"
+      },
+      "saison": "fruehling",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270326-3",
+      "datum": "2027-03-26",
+      "wochentag": "Fr",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-lich.ts",
+        "id": "schluesseldienst-lich",
+        "titel": "Lich",
+        "bereich": "region"
+      },
+      "saison": "fruehling",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270327-1",
+      "datum": "2027-03-27",
+      "wochentag": "Sa",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "anlass",
+      "anlass": "Zeitumstellung in der kommenden Nacht",
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "zeitprofile-und-berechtigungsgruppen",
+        "titel": "Zeitprofile und Berechtigungsgruppen planen",
+        "bereich": "elektronische-zutrittsloesungen"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270327-2",
+      "datum": "2027-03-27",
+      "wochentag": "Sa",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "einzelschluessel",
+        "titel": "Einzelschlüssel",
+        "bereich": "schliessanlage"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270327-3",
+      "datum": "2027-03-27",
+      "wochentag": "Sa",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "werkstatt",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "nachbestellung",
+        "titel": "Nachbestellung",
+        "bereich": "schliessanlage"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270328-1",
+      "datum": "2027-03-28",
+      "wochentag": "So",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "mythos-fakt",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "erweiterbarkeit",
+        "titel": "Erweiterbarkeit",
+        "bereich": "schliessanlage"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270328-2",
+      "datum": "2027-03-28",
+      "wochentag": "So",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "system-erklaert",
+      "serie_genutzt": "system-erklaert",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/systemerklaerungen.json",
+        "id": "zutrittsbausteine/zeitprofile",
+        "titel": "Berechtigungen nach Wochentag oder Uhrzeit",
+        "bereich": "zutrittsbausteine"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270328-3",
+      "datum": "2027-03-28",
+      "wochentag": "So",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "gute-frage",
+      "serie_genutzt": "gute-frage",
+      "anlass": "Ostersonntag",
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "",
+        "id": "gruss",
+        "titel": "Ostersonntag",
+        "bereich": "anlass"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270329-1",
+      "datum": "2027-03-29",
+      "wochentag": "Mo",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "ratgeber",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "tuerliste",
+        "titel": "Türliste",
+        "bereich": "schliessanlage"
+      },
+      "saison": "fruehling",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270329-2",
+      "datum": "2027-03-29",
+      "wochentag": "Mo",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zutrittsmedium",
+        "titel": "Zutrittsmedium",
+        "bereich": "elektronik"
+      },
+      "saison": "fruehling",
+      "textzone": "rechts"
+    },
+    {
+      "id": "SW-270329-3",
+      "datum": "2027-03-29",
+      "wochentag": "Mo",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "vertrauen",
+      "serie_genutzt": "lexikon-auftrag",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "vorgangsnummer",
+        "titel": "Vorgangsnummer",
+        "bereich": "auftrag"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270330-1",
+      "datum": "2027-03-30",
+      "wochentag": "Di",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "lexikon",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "zeitprofil",
+        "titel": "Zeitprofil",
+        "bereich": "elektronik"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270330-2",
+      "datum": "2027-03-30",
+      "wochentag": "Di",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "branche",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "medium-sperren",
+        "titel": "Medium sperren",
+        "bereich": "elektronik"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270330-3",
+      "datum": "2027-03-30",
+      "wochentag": "Di",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "region",
+      "serie_genutzt": "region",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "ms-schl-sseldienst/lib/data/orte/inhalte/schluesseldienst-linden.ts",
+        "id": "schluesseldienst-linden",
+        "titel": "Linden",
+        "bereich": "region"
+      },
+      "saison": "fruehling",
+      "textzone": "links"
+    },
+    {
+      "id": "SW-270331-1",
+      "datum": "2027-03-31",
+      "wochentag": "Mi",
+      "platz": 1,
+      "uhrzeit": "07:30",
+      "saeule": "Wissen",
+      "serie": "so-gehts",
+      "serie_genutzt": "so-gehts",
+      "anlass": null,
+      "format": "karussell",
+      "quelle": {
+        "datei": "content/ratgeber-vertiefung.json",
+        "id": "autoschluessel-verloren-was-tun",
+        "titel": "autoschluessel-verloren-was-tun",
+        "bereich": "vertiefung"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    },
+    {
+      "id": "SW-270331-2",
+      "datum": "2027-03-31",
+      "wochentag": "Mi",
+      "platz": 2,
+      "uhrzeit": "12:30",
+      "saeule": "Leistung und Lösung",
+      "serie": "leistung",
+      "serie_genutzt": "lexikon",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "programmiergeraet",
+        "titel": "Programmiergerät",
+        "bereich": "elektronik"
+      },
+      "saison": "fruehling",
+      "textzone": "unten"
+    },
+    {
+      "id": "SW-270331-3",
+      "datum": "2027-03-31",
+      "wochentag": "Mi",
+      "platz": 3,
+      "uhrzeit": "18:30",
+      "saeule": "Nähe und Vertrauen",
+      "serie": "quiz",
+      "serie_genutzt": "quiz",
+      "anlass": null,
+      "format": "einzelbild",
+      "quelle": {
+        "datei": "content/lexikon.json",
+        "id": "fahrzeugidentifizierungsnummer",
+        "titel": "Fahrzeugidentifizierungsnummer",
+        "bereich": "fahrzeug"
+      },
+      "saison": "fruehling",
+      "textzone": "oben"
+    }
+  ]
+}
