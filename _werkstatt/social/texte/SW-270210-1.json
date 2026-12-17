@@ -3,31 +3,84 @@
   "headline": "Gleichschließend: so funktioniert es",
   "unterzeile": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung",
   "slides": [
-    {"titel": "Was bedeutet gleichschließend?", "text": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede dieser Türen."},
-    {"titel": "Ein Schlüssel für mehrere Türen", "text": "Jeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung. Sie brauchen also nur noch einen Schlüssel statt eines ganzen Bundes."},
-    {"titel": "Verschiedene Zylinder sind möglich", "text": "Eine Haustür braucht andere Maße als eine Kellertür. Die Bauform wählen Sie für jede Tür getrennt. Alle Zylinder werden zusammen gefertigt."},
-    {"titel": "Später nachbestellen", "text": "Weitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen. Das wählen Sie im Konfigurator als Option aus."},
-    {"titel": "Wann eine Schließanlage passt", "text": "Eine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage."}
+    {
+      "titel": "Was bedeutet gleichschließend?",
+      "text": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede dieser Türen."
+    },
+    {
+      "titel": "Ein Schlüssel für mehrere Türen",
+      "text": "Jeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung. Sie brauchen also nur noch einen Schlüssel statt eines ganzen Bundes."
+    },
+    {
+      "titel": "Verschiedene Zylinder sind möglich",
+      "text": "Eine Haustür braucht andere Maße als eine Kellertür. Die Bauform wählen Sie für jede Tür getrennt. Alle Zylinder werden zusammen gefertigt."
+    },
+    {
+      "titel": "Später nachbestellen",
+      "text": "Weitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen. Das wählen Sie im Konfigurator als Option aus."
+    },
+    {
+      "titel": "Wann eine Schließanlage passt",
+      "text": "Eine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage."
+    }
   ],
-  "caption_instagram": "Gleichschließend heißt: Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede dieser Türen.\n\nJeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung. Sie brauchen also nur noch einen Schlüssel statt eines ganzen Bundes.\n\nEine Haustür braucht andere Maße als eine Kellertür. Die Bauform wählen Sie für jede Tür getrennt. Alle Zylinder werden zusammen gefertigt.\n\nWeitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen. Für Nachbestellungen gilt: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWichtig zu wissen: Eine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Gleichschließend heißt: Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Jeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung. Sie brauchen also nur noch einen Schlüssel statt eines ganzen Bundes.\n\nFür Nachbestellungen gilt: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nEine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.\n\nWir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Bei der Planung einer Schließung beginnt vieles mit einer Frage: Soll ein Schlüssel alle Türen öffnen?\n\nGleichschließend heißt: Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede dieser Türen. Bauform und Maße dürfen sich von Tür zu Tür unterscheiden.\n\nPraktisch heißt das: Jeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung. Die Bauform wählen Sie für jede Tür getrennt. Wichtig ist, dass alle Zylinder zusammen gefertigt werden. Weitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen.\n\nDie Grenze liegt bei den Personen: Eine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.\n\nFür Hausverwaltungen, Betriebe und Planer beraten wir Sie gern aus Wetzlar und dem Lahn-Dill-Kreis.",
-  "caption_google": "Gleichschließend heißt: Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede dieser Türen. Bauform und Maße dürfen sich unterscheiden. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Gleichschließend heißt: Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede dieser Türen.\n\nJeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung. Sie brauchen also nur noch einen Schlüssel statt eines ganzen Bundes.\n\nEine Haustür braucht andere Maße als eine Kellertür. Die Bauform wählen Sie für jede Tür getrennt. Alle Zylinder werden zusammen gefertigt.\n\nWeitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen. Das wählen Sie im Konfigurator als Option aus. Für Nachbestellungen gilt: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWichtig zu wissen: Eine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.",
+  "caption_facebook": "Gleichschließend heißt: Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Jeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung. Sie brauchen also nur noch einen Schlüssel statt eines ganzen Bundes.\n\nFür Nachbestellungen gilt: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nEine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.",
+  "caption_linkedin": "Bei der Planung einer Schließung beginnt vieles mit einer Frage: Soll ein Schlüssel alle Türen öffnen?\n\nGleichschließend heißt: Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede dieser Türen. Bauform und Maße dürfen sich von Tür zu Tür unterscheiden.\n\nPraktisch heißt das: Jeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung. Die Bauform wählen Sie für jede Tür getrennt. Wichtig ist, dass alle Zylinder zusammen gefertigt werden. Weitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen.\n\nDie Grenze liegt bei den Personen: Eine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.",
+  "caption_google": "Gleichschließend heißt: Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede dieser Türen. Bauform und Maße dürfen sich unterscheiden. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.",
   "story_text": "Gleichschließend: ein Schlüssel für alle Türen einer Bestellung",
-  "hashtags_thema": ["Gleichschließung", "Schließanlage"],
-  "alt_text": "KI-generierte Illustration: mehrere gleiche Messingschlüssel liegen von oben gesehen nebeneinander auf einem hellen Leinentuch, im Winter.",
-  "berechtigung_noetig": false,
+  "hashtags_thema": [
+    "Gleichschließung",
+    "Schließanlage"
+  ],
+  "alt_text": "KI-generierte Illustration: vier gleiche Messingschlüssel mit ovalen Bügeln liegen parallel nebeneinander auf einem hellen Leinentuch, von oben gesehen, im Winter.",
+  "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Alle Zylinder bekommen dieselbe Schließung", "zitat": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung."},
-    {"aussage": "Ein Schlüssel sperrt jede Tür", "zitat": "Jeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung."},
-    {"aussage": "Nur ein Schlüssel statt eines Bundes", "zitat": "Sie brauchen also nur noch einen Schlüssel statt eines ganzen Bundes."},
-    {"aussage": "Verschiedene Bauformen und Maße", "zitat": "Eine Haustür braucht andere Maße als eine Kellertür."},
-    {"aussage": "Zylinder zusammen gefertigt", "zitat": "Wichtig ist nur, dass alle Zylinder zusammen gefertigt werden."},
-    {"aussage": "Später nachbestellen mit hinterlegter Schließung", "zitat": "Weitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen."},
-    {"aussage": "Gleichschließung unterscheidet nicht zwischen Personen", "zitat": "Eine Gleichschließung unterscheidet nicht zwischen Personen."}
+    {
+      "aussage": "Alle Zylinder bekommen dieselbe Schließung",
+      "zitat": "Alle Zylinder einer Bestellung bekommen dieselbe Schließung."
+    },
+    {
+      "aussage": "Ein Schlüssel sperrt jede Tür",
+      "zitat": "Jeder mitgelieferte Schlüssel sperrt jede Tür der Bestellung."
+    },
+    {
+      "aussage": "Nur ein Schlüssel statt eines Bundes",
+      "zitat": "Sie brauchen also nur noch einen Schlüssel statt eines ganzen Bundes."
+    },
+    {
+      "aussage": "Verschiedene Bauformen und Maße",
+      "zitat": "Eine Haustür braucht andere Maße als eine Kellertür."
+    },
+    {
+      "aussage": "Zylinder zusammen gefertigt",
+      "zitat": "Wichtig ist nur, dass alle Zylinder zusammen gefertigt werden."
+    },
+    {
+      "aussage": "Später nachbestellen mit hinterlegter Schließung",
+      "zitat": "Weitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen."
+    },
+    {
+      "aussage": "Gleichschließung unterscheidet nicht zwischen Personen",
+      "zitat": "Eine Gleichschließung unterscheidet nicht zwischen Personen."
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen bei Nachbestellung",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    },
+    {
+      "aussage": "Berechtigung als Eigentümer, Mieter mit Erlaubnis oder im Auftrag",
+      "zitat": "Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag."
+    },
+    {
+      "aussage": "Auswahl der Option im Konfigurator",
+      "zitat": "Das wählen Sie im Konfigurator als Option aus."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schluessel"],
+    "objektklassen": [
+      "schluessel"
+    ],
     "kamera": "draufsicht",
     "camera_angle": "straight down from above onto a pale linen cloth, the keys lie in the middle and lower part of the frame and the upper third stays calm",
     "subject_main": "four identical brass keys with plain oval bows lying side by side on a pale linen cloth, seen from directly above",
@@ -38,15 +91,25 @@
       "The linen cloth has a fine weave and soft folds at the edges",
       "The keys cast only a faint shadow on the cloth"
     ],
-    "counts": ["exactly four identical keys", "exactly one linen cloth"],
+    "counts": [
+      "exactly four identical keys",
+      "exactly one linen cloth"
+    ],
     "scene_location": "a pale linen cloth on a wooden table in a small workshop in winter, the surroundings softly out of focus",
     "scene_details": [
       "The table edge shows at the bottom of the frame, out of focus",
       "A folded dark grey cloth lies at the far edge of the table, out of focus",
       "The linen shows faint creases but no stains"
     ],
-    "props_allowed": ["a folded dark grey cloth"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "props_allowed": [
+      "a folded dark grey cloth"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "clear and orderly; one key that opens every door of an order",

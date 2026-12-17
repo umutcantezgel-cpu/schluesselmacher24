@@ -22,10 +22,14 @@ Mina Saad). Jeder Post ist eine JSON-Datei `texte/<ID>.json`. Arbeitsordner: `/h
   Notdienst), Versprechen (Garantie, sofort, in N Minuten, zerstörungsfrei), Auszeichnungen, Bewertungen, Kundenzahlen,
   Jahre Erfahrung, erfundene Erlebnisse oder Kunden („neulich kam ein Kunde …“), Angstmache, „MS Schlüsseldienst“.
 - Telefonnummer, Webadresse, Öffnungszeiten, Hashtags und KI-Hinweis setzt der Baukasten unter jeden Post. Schreibe sie
-  nicht in die Texte. Erlaubt ist ein ruhiger Satz wie „Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.“
-- Geht es um Schlüssel anfertigen, nachmachen, nach Code oder Vorlage, Tür- oder Autoöffnung oder Autoschlüssel:
-  `berechtigung_noetig: true` und in Instagram und Facebook den passenden Nachweis-Satz aus FAKTEN nennen
-  (Türöffnung, Autoöffnung, Autoschlüssel und Profile oder Schlüssel anfertigen).
+  nicht in die Texte. Auch Laden und Öffnungszeiten stehen schon in der Kontaktzeile: kein Werbesatz zum Laden
+  („Wir beraten Sie gern im Laden …“), der Prüfer sperrt ihn. Ein Laden-Satz ist nur erlaubt, wenn er eine Handlung
+  erklärt („Sie bringen das Original in den Laden“).
+- Den Satz zum Einzugsgebiet nur in Posts der Serie „region“ oder bei Leistungen vor Ort (Tür-, Auto-, Tresoröffnung,
+  Montage beim Kunden). Etiketten aus FAKTEN („Nachweis …:“, „Festpreis …:“) nie in den Text übernehmen.
+- Geht es um Schlüssel anfertigen, nachmachen, nach Code oder Vorlage, Tür-, Auto- oder Tresoröffnung, Autoschlüssel
+  oder Zutrittsmedien: `berechtigung_noetig: true` und in Instagram und Facebook den passenden Nachweis-Satz aus FAKTEN
+  nennen (Türöffnung, Autoöffnung, Autoschlüssel und Profile, Schlüssel anfertigen oder Öffnung allgemein für Tresore).
 - Quellenhinweise wie „laut Wikipedia“ oder „laut OpenStreetMap“ gehören nicht in den Post; die Belege stehen in `belege`.
 - Die Muster zeigen nur Aufbau und Ton. Übernimm weder ihr Motiv noch ihre Sätze. Der Prüfer meldet Motive, die
   einem Nachbarplatz zu ähnlich sind; dann ein anderes Objekt, eine andere Umgebung oder eine andere Kamera wählen.

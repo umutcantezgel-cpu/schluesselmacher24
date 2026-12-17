@@ -3,28 +3,58 @@
   "headline": "Benutzergruppen statt Einzelrechte",
   "unterzeile": "Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person.",
   "slides": [
-    {"titel": "Gruppen statt Einzelrechte", "text": "Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person."},
-    {"titel": "Neue Personen und Änderungen", "text": "Neue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig."},
-    {"titel": "Unser Tipp vor dem Aufbau", "text": "Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+    {
+      "titel": "Gruppen statt Einzelrechte",
+      "text": "Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person."
+    },
+    {
+      "titel": "Neue Personen und Änderungen",
+      "text": "Neue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig."
+    },
+    {
+      "titel": "Unser Tipp vor dem Aufbau",
+      "text": "Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden."
+    }
   ],
-  "caption_instagram": "Benutzergruppen statt Einzelrechte: Hier in Kürze, wie das in einem Schließ- oder Zutrittssystem funktioniert.\n\nSie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.\n\nNeue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Benutzergruppen statt Einzelrechte: Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung.\n\nDie Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die eine elektronische Zutrittslösung planen, ist die Benutzerverwaltung ein Kernpunkt. Hier die Grundidee.\n\nSie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.\n\nNeue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig, deshalb sollte die Gruppenstruktur sauber angelegt sein.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
-  "caption_google": "Benutzergruppen statt Einzelrechte: Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Benutzergruppen statt Einzelrechte: Hier in Kürze, wie das in einem Schließ- oder Zutrittssystem funktioniert.\n\nSie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.\n\nNeue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.",
+  "caption_facebook": "Benutzergruppen statt Einzelrechte: Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung.\n\nDie Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.",
+  "caption_linkedin": "Hier die Grundidee der Benutzerverwaltung für Hausverwaltungen und Betriebe, die eine elektronische Zutrittslösung planen.\n\nSie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.\n\nNeue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken auf alle Mitglieder gleichzeitig, deshalb sollte die Gruppenstruktur sauber angelegt sein.\n\nDie Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden.",
+  "caption_google": "Benutzergruppen statt Einzelrechte: Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe.",
   "story_text": "System erklärt: Benutzergruppen im Zutrittssystem",
-  "hashtags_thema": ["Benutzergruppen", "Zutrittssystem", "Berechtigungen"],
+  "hashtags_thema": [
+    "Benutzergruppen",
+    "Zutrittssystem",
+    "Berechtigungen"
+  ],
   "alt_text": "KI-generierte Illustration: drei schlichte weiße Transponder-Anhänger liegen in einer Reihe auf einem hellen Holzbord neben einem kleinen schwarzen Leseterminal an einer grauen Wand.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Nutzer in Gruppen zusammenfassen", "zitat": "Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung."},
-    {"aussage": "Rechte für die Gruppe pflegen", "zitat": "Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person."},
-    {"aussage": "Neue Personen übernehmen Rechte", "zitat": "Neue Personen übernehmen die Rechte ihrer Gruppe"},
-    {"aussage": "Änderungen wirken auf alle Mitglieder", "zitat": "Änderungen wirken auf alle Mitglieder gleichzeitig"},
-    {"aussage": "Gruppenstruktur vor dem Aufbau", "zitat": "Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden"},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Nutzer in Gruppen zusammenfassen",
+      "zitat": "Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung."
+    },
+    {
+      "aussage": "Rechte für die Gruppe pflegen",
+      "zitat": "Die Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person."
+    },
+    {
+      "aussage": "Neue Personen übernehmen Rechte",
+      "zitat": "Neue Personen übernehmen die Rechte ihrer Gruppe"
+    },
+    {
+      "aussage": "Änderungen wirken auf alle Mitglieder",
+      "zitat": "Änderungen wirken auf alle Mitglieder gleichzeitig"
+    },
+    {
+      "aussage": "Gruppenstruktur vor dem Aufbau",
+      "zitat": "Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden"
+    }
   ],
   "motiv": {
-    "objektklassen": ["elektronik", "gebaeude"],
+    "objektklassen": [
+      "elektronik",
+      "gebaeude"
+    ],
     "kamera": "nah",
     "camera_angle": "close eye level view along a pale wooden shelf from the left, the three tags fill the lower centre of the frame, the upper third stays calm and plain",
     "subject_main": "three plain white plastic transponder tags lying in a row on a pale wooden shelf, next to a small black access reader panel mounted on a grey wall",
@@ -36,7 +66,10 @@
       "A thin cable runs from the back of the panel into the wall and is hidden",
       "Soft daylight from the left touches the edges of the tags and the wood grain"
     ],
-    "counts": ["exactly three tags", "exactly one reader panel"],
+    "counts": [
+      "exactly three tags",
+      "exactly one reader panel"
+    ],
     "scene_location": "a plain grey wall in a quiet corridor of a small building in spring",
     "scene_details": [
       "The grey wall is smooth and plain",
@@ -44,8 +77,16 @@
       "Soft daylight comes from the left side of the corridor, out of focus",
       "The upper third of the frame stays plain grey wall, calm and empty"
     ],
-    "props_allowed": ["light wooden shelf"],
-    "props_forbidden": ["keypads with digits", "door handles", "packaging", "price tags", "paper documents"],
+    "props_allowed": [
+      "light wooden shelf"
+    ],
+    "props_forbidden": [
+      "keypads with digits",
+      "door handles",
+      "packaging",
+      "price tags",
+      "paper documents"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "clear, calm explanation of a building system; tags and reader on a plain wall",

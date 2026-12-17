@@ -3,25 +3,49 @@
   "headline": "Wie viele Fotos braucht die Rolleranfrage?",
   "unterzeile": "Für Roller, Mofa und Moped gibt es eine eigene Anfrage",
   "slides": [],
-  "caption_instagram": "Quiz: Wie viele Fotos gehören zur Anfrage für Ihren Rollerschlüssel?\n\nViele Roller fahren mit einem Versicherungskennzeichen und haben keinen Fahrzeugschein. Für Roller, Mofa und Moped gibt es eine eigene Anfrage.\n\nIn der Anfrage wählen Sie, was auf Ihr Fahrzeug zutrifft. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung. Mit der Anfrage entsteht noch kein Vertrag.",
-  "caption_facebook": "Quiz: Wie viele Fotos gehören zur Anfrage für Ihren Rollerschlüssel?\n\nViele Roller fahren mit einem Versicherungskennzeichen und haben keinen Fahrzeugschein. Für Roller, Mofa und Moped gibt es eine eigene Anfrage.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung.",
-  "caption_linkedin": "Zweirad-Schlüssel haben einen eigenen Weg: Für Roller, Mofa und Moped gibt es bei uns eine eigene Anfrage.\n\nViele dieser Fahrzeuge fahren mit einem Versicherungskennzeichen und haben keinen Fahrzeugschein. In der Anfrage wählen Sie, was auf Ihr Fahrzeug zutrifft. Die Anfrage für Roller hat sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden.\n\nZur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung. Mit der Anfrage entsteht noch kein Vertrag.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Rollerschlüssel: Für Roller, Mofa und Moped gibt es eine eigene Anfrage. Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung. Mit der Anfrage entsteht noch kein Vertrag. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_instagram": "Quiz: Wie viele Fotos gehören zur Anfrage für Ihren Rollerschlüssel?\n\nViele Roller fahren mit einem Versicherungskennzeichen. Für Roller, Mofa und Moped gibt es eine eigene Anfrage.\n\nIn der Anfrage wählen Sie, was auf Ihr Fahrzeug zutrifft. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung. Mit der Anfrage entsteht noch kein Vertrag.",
+  "caption_facebook": "Quiz: Wie viele Fotos gehören zur Anfrage für Ihren Rollerschlüssel?\n\nViele Roller fahren mit einem Versicherungskennzeichen. Für Roller, Mofa und Moped gibt es eine eigene Anfrage.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung.",
+  "caption_linkedin": "Für Verwaltungen und Betriebe, die Roller, Mofas oder Mopeds betreuen: Zweirad-Schlüssel haben einen eigenen Weg. Für Roller, Mofa und Moped gibt es bei uns eine eigene Anfrage.\n\nViele dieser Fahrzeuge fahren mit einem Versicherungskennzeichen. In der Anfrage wählen Sie, was auf Ihr Fahrzeug zutrifft. Die Anfrage für Roller hat sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden.\n\nZur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung. Mit der Anfrage entsteht noch kein Vertrag.",
+  "caption_google": "Rollerschlüssel: Für Roller, Mofa und Moped gibt es eine eigene Anfrage. Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung. Mit der Anfrage entsteht noch kein Vertrag.",
   "story_text": "Rollerschlüssel: drei Fotos für die Anfrage",
-  "hashtags_thema": ["Rollerschlüssel", "Mopedschlüssel", "Zweirad"],
+  "hashtags_thema": [
+    "Rollerschlüssel",
+    "Mopedschlüssel",
+    "Zweirad"
+  ],
   "alt_text": "KI-generierte Illustration: ein einfacher Rollerschlüssel mit schwarzem Kunststoffkopf liegt auf der dunklen Sitzbank eines kleinen Rollers vor einer Steinmauer im Winter.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Eigene Anfrage für Roller, Mofa und Moped", "zitat": "Für Roller, Mofa und Moped gibt es eine eigene Anfrage."},
-    {"aussage": "Versicherungskennzeichen, kein Fahrzeugschein", "zitat": "Viele dieser Fahrzeuge fahren mit einem Versicherungskennzeichen und haben keinen Fahrzeugschein."},
-    {"aussage": "Die Anfrage für Roller hat sechs Schritte", "zitat": "Die Anfrage für Roller hat sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden."},
-    {"aussage": "Drei Fotos des Schlüssels", "zitat": "Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung."},
-    {"aussage": "Mit der Anfrage entsteht kein Vertrag", "zitat": "Mit der Anfrage entsteht noch kein Vertrag."},
-    {"aussage": "Nachweis Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Eigene Anfrage für Roller, Mofa und Moped",
+      "zitat": "Für Roller, Mofa und Moped gibt es eine eigene Anfrage."
+    },
+    {
+      "aussage": "Versicherungskennzeichen, kein Fahrzeugschein",
+      "zitat": "Viele dieser Fahrzeuge fahren mit einem Versicherungskennzeichen und haben keinen Fahrzeugschein."
+    },
+    {
+      "aussage": "Die Anfrage für Roller hat sechs Schritte",
+      "zitat": "Die Anfrage für Roller hat sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden."
+    },
+    {
+      "aussage": "Drei Fotos des Schlüssels",
+      "zitat": "Zur Anfrage gehören drei Fotos des Schlüssels und eine kurze Beschreibung."
+    },
+    {
+      "aussage": "Mit der Anfrage entsteht kein Vertrag",
+      "zitat": "Mit der Anfrage entsteht noch kein Vertrag."
+    },
+    {
+      "aussage": "Nachweis Fahrzeugschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schluessel", "zweirad"],
+    "objektklassen": [
+      "schluessel",
+      "zweirad"
+    ],
     "kamera": "halbnah",
     "camera_angle": "half view from slightly above and to the side, the key rests on the seat in the lower two thirds of the frame, the top third stays calm",
     "subject_main": "a plain small scooter key with a dark rubber key head lying on the worn dark seat cover of a small scooter, the scooter frame in soft focus",
@@ -33,7 +57,10 @@
       "The key lies with its shank pointing to the right, parallel to the seat edge",
       "A light frost covers the outer edge of the seat, showing the winter season"
     ],
-    "counts": ["exactly one key", "exactly one scooter seat"],
+    "counts": [
+      "exactly one key",
+      "exactly one scooter seat"
+    ],
     "scene_location": "a quiet street in front of a plain stone wall in winter, with a small scooter parked at the edge of the frame",
     "scene_details": [
       "The street is empty and calm in cold daylight",
@@ -41,8 +68,18 @@
       "Soft daylight falls from the upper left across the seat",
       "A folded cloth lies far out of focus at the bottom edge of the frame"
     ],
-    "props_allowed": ["a folded cloth out of focus"],
-    "props_forbidden": ["license plates", "badges", "logos", "signs", "house numbers", "paper documents", "packaging"],
+    "props_allowed": [
+      "a folded cloth out of focus"
+    ],
+    "props_forbidden": [
+      "license plates",
+      "badges",
+      "logos",
+      "signs",
+      "house numbers",
+      "paper documents",
+      "packaging"
+    ],
     "haende": false,
     "aussen": true,
     "intent_en": "clear, friendly question about a scooter key; a plain key on a small scooter seat",

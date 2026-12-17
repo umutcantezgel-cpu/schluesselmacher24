@@ -3,31 +3,75 @@
   "headline": "Schlüssel nach Vorlage: was geht",
   "unterzeile": "Ohne Code fertigen wir nach einem vorhandenen Schlüssel",
   "slides": [
-    {"titel": "Wann eine Vorlage reicht", "text": "Ein Schlüssel nach Vorlage entsteht, wenn kein Code vorliegt. Als Vorlage dient dann ein vorhandener Schlüssel."},
-    {"titel": "Drei Fotos für die Prüfung", "text": "Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Legen Sie den Schlüssel auf einen hellen, einfarbigen Untergrund."},
-    {"titel": "Was die Anfertigung bestimmt", "text": "Entscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart."},
-    {"titel": "Geschützte Profile", "text": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Solche Schlüssel fertigen wir nur eingeschränkt nach."},
-    {"titel": "Tipp: Nachweis vorbereiten", "text": "Bewahren Sie die Sicherungskarte getrennt von den Schlüsseln auf. Für Autoschlüssel sind Ausweis und Zulassungsbescheinigung Teil I der Nachweis."}
+    {
+      "titel": "Wann eine Vorlage reicht",
+      "text": "Ein Schlüssel nach Vorlage entsteht, wenn kein Code vorliegt. Als Vorlage dient dann ein vorhandener Schlüssel."
+    },
+    {
+      "titel": "Drei Fotos für die Prüfung",
+      "text": "Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Legen Sie den Schlüssel auf einen hellen, einfarbigen Untergrund."
+    },
+    {
+      "titel": "Was die Anfertigung bestimmt",
+      "text": "Entscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart."
+    },
+    {
+      "titel": "Geschützte Profile",
+      "text": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Solche Schlüssel fertigen wir nur eingeschränkt nach."
+    },
+    {
+      "titel": "Tipp: Nachweis vorbereiten",
+      "text": "Bewahren Sie die Sicherungskarte getrennt von den Schlüsseln auf. Für Autoschlüssel sind Ausweis und Zulassungsbescheinigung Teil I der Nachweis."
+    }
   ],
-  "caption_instagram": "Schlüssel nachmachen lassen nach Vorlage: Was geht und was nicht?\n\nWenn kein Code vorliegt, fertigen wir einen Schlüssel nach Vorlage an. Als Vorlage dient dann ein vorhandener Schlüssel. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen.\n\nEntscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart. Geschützte Profile brauchen einen Nachweis. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte.\n\nDen Nachweis, dass Sie ihn nachmachen lassen dürfen, brauchen wir trotzdem. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nBewahren Sie die Sicherungskarte getrennt von den Schlüsseln auf. Für Autoschlüssel sind Ausweis und Zulassungsbescheinigung Teil I der Nachweis.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Schlüssel nach Vorlage: Wenn kein Code vorliegt, fertigen wir einen Schlüssel nach einem vorhandenen Schlüssel an. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen.\n\nEntscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart.\n\nDen Nachweis, dass Sie ihn nachmachen lassen dürfen, brauchen wir trotzdem. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Schließtechnik betreuen: Schlüssel nach Vorlage, was dabei geht und was nicht.\n\nEin Schlüssel nach Vorlage entsteht, wenn kein Code vorliegt. Als Vorlage dient dann ein vorhandener Schlüssel. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Mit dem Absenden der Anfrage entsteht noch kein Auftrag und kein Vertrag.\n\nEntscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart. Geschützte Profile brauchen einen Nachweis. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Solche Schlüssel fertigen wir nur eingeschränkt nach.\n\nDen Nachweis, dass Sie ihn nachmachen lassen dürfen, brauchen wir trotzdem. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Schlüssel nach Vorlage: Wenn kein Code vorliegt, fertigen wir einen Schlüssel nach einem vorhandenen Schlüssel an. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Geschützte Profile brauchen einen Nachweis. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Schlüssel nachmachen lassen nach Vorlage: Was geht und was nicht?\n\nWenn kein Code vorliegt, fertigen wir einen Schlüssel nach Vorlage an. Als Vorlage dient dann ein vorhandener Schlüssel. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen.\n\nEntscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart. Geschützte Profile brauchen einen Nachweis. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte.\n\nDen Nachweis, dass Sie ihn nachmachen lassen dürfen, brauchen wir trotzdem. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nBewahren Sie die Sicherungskarte getrennt von den Schlüsseln auf. Für Autoschlüssel sind Ausweis und Zulassungsbescheinigung Teil I der Nachweis.",
+  "caption_facebook": "Schlüssel nach Vorlage: Wenn kein Code vorliegt, fertigen wir einen Schlüssel nach einem vorhandenen Schlüssel an. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen.\n\nEntscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart.\n\nDen Nachweis, dass Sie ihn nachmachen lassen dürfen, brauchen wir trotzdem. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Schließtechnik betreuen: Schlüssel nach Vorlage, was dabei geht und was nicht.\n\nEin Schlüssel nach Vorlage entsteht, wenn kein Code vorliegt. Als Vorlage dient dann ein vorhandener Schlüssel. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Mit dem Absenden der Anfrage entsteht noch kein Auftrag und kein Vertrag.\n\nEntscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart. Geschützte Profile brauchen einen Nachweis. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Solche Schlüssel fertigen wir nur eingeschränkt nach.\n\nDen Nachweis, dass Sie ihn nachmachen lassen dürfen, brauchen wir trotzdem. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_google": "Schlüssel nach Vorlage: Wenn kein Code vorliegt, fertigen wir einen Schlüssel nach einem vorhandenen Schlüssel an. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Geschützte Profile brauchen einen Nachweis.",
   "story_text": "Nach Vorlage: drei Fotos für die erste Prüfung",
-  "hashtags_thema": ["Schlüsselvorlage", "Schlüsselrohling", "Nachweis"],
+  "hashtags_thema": [
+    "Schlüsselvorlage",
+    "Schlüsselrohling",
+    "Nachweis"
+  ],
   "alt_text": "KI-generierte Illustration: ein einfacher Stahlschlüssel liegt auf hellem Leinen an einer langen Holzwerkbank in einer hellen kleinen Werkstatt im Winter.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Nach Vorlage ohne Code", "zitat": "Ein Schlüssel nach Vorlage entsteht, wenn kein Code vorliegt."},
-    {"aussage": "Drei Fotos für die erste Prüfung", "zitat": "Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen."},
-    {"aussage": "Profil, Rohling und Beschriftung entscheiden", "zitat": "die Form des Rohlings und die Beschriftung auf Kopf oder Bart"},
-    {"aussage": "Geschützte Profile brauchen einen Nachweis", "zitat": "geschützte Profile brauchen einen Nachweis"},
-    {"aussage": "Nachschlüssel nur mit Nachweis", "zitat": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte."},
-    {"aussage": "Mit der Anfrage entsteht kein Auftrag", "zitat": "Mit dem Absenden der Anfrage entsteht noch kein Auftrag und kein Vertrag."},
-    {"aussage": "Nachweis Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."}
+    {
+      "aussage": "Nach Vorlage ohne Code",
+      "zitat": "Ein Schlüssel nach Vorlage entsteht, wenn kein Code vorliegt."
+    },
+    {
+      "aussage": "Drei Fotos für die erste Prüfung",
+      "zitat": "Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen."
+    },
+    {
+      "aussage": "Profil, Rohling und Beschriftung entscheiden",
+      "zitat": "die Form des Rohlings und die Beschriftung auf Kopf oder Bart"
+    },
+    {
+      "aussage": "Geschützte Profile brauchen einen Nachweis",
+      "zitat": "geschützte Profile brauchen einen Nachweis"
+    },
+    {
+      "aussage": "Nachschlüssel nur mit Nachweis",
+      "zitat": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte."
+    },
+    {
+      "aussage": "Mit der Anfrage entsteht kein Auftrag",
+      "zitat": "Mit dem Absenden der Anfrage entsteht noch kein Auftrag und kein Vertrag."
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schluessel", "werkzeug", "gebaeude"],
+    "objektklassen": [
+      "schluessel",
+      "werkzeug",
+      "gebaeude"
+    ],
     "kamera": "weit",
     "camera_angle": "wide view from the far side of a long workbench, the key sits in the lower part of the frame and the upper part of the frame stays calm",
     "subject_main": "a single plain steel key lying on a light grey linen cloth at the end of a long wooden workbench in a bright workshop",
@@ -39,7 +83,10 @@
       "A wooden shelf with small trays of key blanks stands far out of focus at the back of the room",
       "The room is bright and calm with soft daylight from a window on the left"
     ],
-    "counts": ["exactly one key", "exactly one linen cloth"],
+    "counts": [
+      "exactly one key",
+      "exactly one linen cloth"
+    ],
     "scene_location": "a bright small workshop with a long wooden workbench in winter",
     "scene_details": [
       "The room is tidy and quiet, with an empty floor in the frame",
@@ -47,8 +94,18 @@
       "Soft daylight falls from a window on the left across the workbench",
       "The back wall is plain and muted in a soft neutral tone"
     ],
-    "props_allowed": ["a wooden shelf with trays out of focus", "a folded linen cloth"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "printed material", "other keys on a ring"],
+    "props_allowed": [
+      "a wooden shelf with trays out of focus",
+      "a folded linen cloth"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales",
+      "printed material",
+      "other keys on a ring"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "a calm, careful workshop moment; one plain key on linen, ready to be examined",

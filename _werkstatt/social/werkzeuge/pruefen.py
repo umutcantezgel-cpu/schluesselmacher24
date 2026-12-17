@@ -22,10 +22,16 @@ SPERR = [  # (Muster, Grund)
     (r"Kunden sagen|Kundenstimme|Bewertung|Sterne|Rezension|zufriedene Kunden|\d+ Kunden|Jahre Erfahrung", "keine Bewertungen oder erfundenen Zahlen (R4, R5)"),
     (r"MS Schlüsseldienst|schluesseldienst-wetzlar\.de", "Name oder Adresse nicht verwenden (host.test.ts)"),
     (r"nahtlos|innovativ|revolutionär|einzigartig|unschlagbar|Rundum-sorglos", "Floskel"),
+    (r"ärgerlich|Haben Sie Fragen|Fragen zu Ihre[rm]\b|lohnt sich|Vertrauen entsteht|Sie möchten wissen|unserem Lexikon|Lexikon unserer",
+     "Floskel oder unbelegte Selbstaussage (Jury A-184)"),
     (r"!{2,}|\?{2,}", "keine Zeichenketten aus Ausrufe- oder Fragezeichen"),
     (r"https?://|www\.|\.de\b|#\w", "Adressen und Hashtags setzt der Baukasten, nicht der Text"),
     (r"\b0\d{3,4}[ /-]?\d{4,}|\+49", "Telefonnummern setzt der Baukasten"),
     (r"Einbrecher|Diebe|Kriminelle|Angst|gefährlich|Horror|Albtraum", "keine Angstmache"),
+    (r"(?:beraten|Beratung|Fragen|beantworten|erklären|für Sie da)[^.!?\n]{0,80}\bLaden\b|\bLaden\b[^.!?\n]{0,80}(?:beraten|Beratung|beantworten|erklären|für Sie da)",
+     "Laden und Zeiten stehen schon in der Kontaktzeile des Baukastens; kein Werbesatz zum Laden"),
+    (r"(?m)(?:^|(?<=[.!?] ))(?:Nachweis[^:\n]{0,40}|Festpreis[^:\n]{0,80}|Einzugsgebiet|Öffnungszeiten Laden|KI-Hinweis|Onlineshop|"
+     r"Mehraufwand|Nummer speichern|Name|Laden|Datum): ", "Etikett aus den FAKTEN nicht in den Text übernehmen"),
     (r"letzte Woche|neulich|gestern|vorgestern|ein(e)? Kund(e|in) (kam|rief|stand|hatte)|uns(ere)? Kund(e|in) aus", "keine erfundenen Erlebnisse (R4)"),
 ]
 MARKEN = ["ABUS", "BKS", "BASI", "Burg-Wächter", "DOM", "EVVA", "KABA", "dormakaba", "CES", "Winkhaus", "IKON", "ASSA", "Abloy",
@@ -34,6 +40,18 @@ MARKEN = ["ABUS", "BKS", "BASI", "Burg-Wächter", "DOM", "EVVA", "KABA", "dormak
 NACHWEIS = re.compile(r"Nachweis|Berechtigung|berechtigt|Ausweis|Fahrzeugschein|Sicherungskarte|Vollmacht|Eigentümer", re.I)
 BRAUCHT_NACHWEIS = re.compile(r"nachmach|anfertig|Kopie|nach Code|nach Vorlage|Türöffnung|Autoöffnung|Fahrzeugöffnung|öffnen wir|"
                               r"Ersatzschlüssel|Zweitschlüssel|nachbestell|Schlüssel verloren|Transponder|programmier|Autoschlüssel", re.I)
+
+ZAHLWORT = {"zwei": "2", "drei": "3", "vier": "4", "fünf": "5", "sechs": "6", "sieben": "7", "acht": "8", "neun": "9",
+            "zehn": "10", "elf": "11", "zwölf": "12"}
+NUR_MIT_QUELLE = ["eindeutig"]  # Schlussfolgerungen, die sich aus dem Muster verbreitet haben (Jury A-184)
+FESTPREIS_FREMD = re.compile(r"Tresor|Zylinder|Schließanlage|Autoschlüssel|Gehäuse|Schlüssel nach|Kopie|nachmach")
+NACHWEIS_FAKTEN = ["Für einen Fahrzeugschlüssel zeigen Sie", "Bei geschützten Profilen fragen wir", "Liegen Ausweis und Papiere in der Wohnung",
+                   "Bei der Autoöffnung weisen Sie sich", "Bei einer Öffnung weisen Sie sich", "Sie bestätigen, dass Sie berechtigt sind"]
+BELEG_STOPP = {"wetzlar", "schlüssel", "schmiede", "unser", "unsere", "ihren", "ihrer", "einen", "einem", "einer", "werden", "wird",
+               "nicht", "durch", "diese", "dieser", "dieses", "sowie", "oder", "und", "mit", "für", "auch", "dann", "wenn"}
+WEBFUNKTION = re.compile(r"Konfigurator|Artikelseite|Schaltfläche|auf unserer (?:Web)?[Ss]eite|auf unserer Website|"
+                         r"Anfrage (?:starten|stellen|senden)|Projekt erfassen|Sicherheitscheck|Begleitschein|Warenkorb")
+
 
 KLASSEN = {"schluessel", "autoschluessel", "zylinder", "tuer", "schloss", "werkzeug", "elektronik", "fahrzeug", "gebaeude", "haende", "zweirad", "moebel"}
 KAMERAS = {"makro", "nah", "halbnah", "weit", "draufsicht", "haende"}
@@ -92,8 +110,60 @@ def prüfe_post(post: dict, slot: dict, quelltext: str, fakten_text: str) -> lis
         zitat = (bel.get("zitat") or "").strip()
         if zitat and _norm(zitat) not in _norm(erlaubt):
             b.append(f"Beleg nicht wörtlich in der Quelle: „{zitat[:60]}“")
-    b += prüfe_motiv(post.get("motiv") or {})
+    for satz in re.findall(r"[^.!?\n]*Festpreis[^.!?\n]*", alles):
+        if FESTPREIS_FREMD.search(satz):
+            b.append(f"Festpreis nur bei Türöffnung, Autoöffnung, Sicherheitstechnik, Einbruchschutz: „{satz.strip()[:70]}“ (R9)")
+    for m in re.finditer(r"\b(zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\b", alles, re.I):
+        w = m.group(1).lower()
+        if not re.search(rf"\b{w}\b", erlaubt, re.I) and not re.search(rf"\b{ZAHLWORT[w]}\b", erlaubt):
+            b.append(f"Zahlwort „{m.group(1)}“ steht nicht in der Quelle (R4)")
+    for w in NUR_MIT_QUELLE:
+        if re.search(w, alles, re.I) and not re.search(w, quelltext, re.I):
+            b.append(f"„{w}“ ist eine Schlussfolgerung ohne Quelle (R4)")
+    for i, s in enumerate(post.get("slides", []), 1):
+        if len((s.get("titel") or "").strip()) < 3 or len((s.get("text") or "").strip()) < 20:
+            b.append(f"Folie {i}: Titel und Text dürfen nicht leer sein (Text mindestens 20 Zeichen)")
+    if any(n in alles for n in NACHWEIS_FAKTEN) and not post.get("berechtigung_noetig"):
+        b.append("berechtigung_noetig auf true setzen: der Text nennt einen Nachweis (R13)")
+    norm_alles = _norm(alles)
+    for bel in post.get("belege", []):
+        worte = {w for w in re.findall(r"[a-zäöüß-]{5,}", _norm(bel.get("zitat") or "")) if w not in BELEG_STOPP}
+        if worte and not any(w in norm_alles for w in worte):
+            b.append(f"Beleg ohne passende Aussage im Text: „{(bel.get('zitat') or '')[:50]}“")
+    zone = slot.get("textzone")
+    motiv = post.get("motiv") or {}
+    lage = " ".join([motiv.get("camera_angle", ""), motiv.get("subject_main", "")])
+    if zone in ("links", "rechts") and re.search(r"\b(?:centre|center|middle)\b[^.]{0,30}\bframe\b|fills the (?:centre|center|middle)", lage, re.I):
+        b.append(f"motiv.camera_angle: Hauptobjekt in der Bildmitte, die Textzone liegt aber {zone}; Objekt in die Gegenhälfte setzen")
+    b += prüfe_motiv(motiv)
     return b
+
+
+def hinweise(post: dict, slot: dict) -> list[str]:
+    """Weiche Hinweise aus der Jury A-184: kein Befund, aber jeder Treffer wird am Thema geprüft."""
+    h: list[str] = []
+    texte = _texte(post)
+    alles = "\n".join(texte.values())
+    bereich, titel = slot["quelle"].get("bereich", ""), slot["quelle"].get("titel", "")
+    vor_ort = bereich in ("leistung-schmiede", "region")
+    fahrzeug = bereich in ("autoschluessel", "fahrzeug") or re.search(r"Auto|Fahrzeug|Motorrad|Roller|Moped", titel + texte["headline"])
+    if "Mehraufwand wird vor Ort abgesprochen" in alles and bereich != "leistung-schmiede":
+        h.append("Mehraufwand-Satz nur bei Leistungen beim Kunden (Öffnung, Zylindertausch, Montage); bei Versand, Shop, Artikeln, Wissen streichen")
+    if re.search(r"von Wetzlar aus|Einzugsgebiet|in den Nachbarkreisen", alles) and not vor_ort:
+        h.append("Einzugsgebiet-Satz nur in der Serie region oder bei Leistungen beim Kunden; sonst streichen")
+    if WEBFUNKTION.search(alles) and not re.search(r"SCHLÜSSELMACHER24|schluesselmacher24|Onlineshop", alles):
+        h.append("Website-Funktion genannt: sie gehört zu schluesselmacher24.de; „im Onlineshop SCHLÜSSELMACHER24“ nennen oder den Aufruf streichen")
+    if "Bei geschützten Profilen fragen wir" in alles and fahrzeug:
+        h.append("Profil-Satz (Sicherungskarte) gehört zu Hausschlüsseln; im Fahrzeug-Post nur der Fahrzeugschlüssel-Satz")
+    if "Für einen Fahrzeugschlüssel zeigen Sie" in alles and (titel == "Autoöffnung" or not fahrzeug):
+        h.append("Fahrzeugschlüssel-Satz passt nicht zum Thema; bei Autoöffnung „Nachweis Autoöffnung“, bei Haus- und Zylinderschlüsseln „Schlüssel anfertigen“")
+    motiv = post.get("motiv") or {}
+    mtext = " ".join(" ".join(v) if isinstance(v, list) else str(v) for k, v in motiv.items() if k in MOTIV_TEXT)
+    if re.search(r"\bbit\b", mtext) and re.search(r"cylinder|profile", mtext, re.I):
+        h.append("Motiv: bei Zylinder- und Profilschlüsseln „blade“ statt „bit“ (bit nur für Bartschlüssel)")
+    if re.search(r"chip (?:is )?visible|visible inside|inside (?:its|the) head|two hinges|underneath the cover|door[^.]{0,40}lying flat|lying flat[^.]{0,40}door|folded on", mtext, re.I):
+        h.append("Motiv: verdeckte oder unmögliche Teile prüfen (eingebaute Teile sind nicht sichtbar, Makro zeigt ein Objekt)")
+    return h
 
 
 def _norm(s: str) -> str:

@@ -3,30 +3,62 @@
   "headline": "DIN EN 1155 kurz erklärt",
   "unterzeile": "Anforderungen an elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren",
   "slides": [
-    {"titel": "Was regelt die Norm?", "text": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest."},
-    {"titel": "Was die Vorrichtung tut", "text": "Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird."},
-    {"titel": "An Feuerschutztüren", "text": "An Feuerschutztüren und Rauchschutztüren ist sie Teil einer Feststellanlage. Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm auf, damit die Tür schließt."},
-    {"titel": "Für Käufer wichtig", "text": "Für die Anlage als Ganzes gibt es eigene Anforderungen. Dazu beraten wir Sie, bevor Sie sich festlegen."},
-    {"titel": "Unser Angebot", "text": "Welche Vorrichtung zu Ihrer Tür passt, besprechen wir im Laden in der Langgasse in Wetzlar."}
+    {
+      "titel": "Was regelt die Norm?",
+      "text": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest."
+    },
+    {
+      "titel": "Was die Vorrichtung tut",
+      "text": "Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird."
+    },
+    {
+      "titel": "An Feuerschutztüren",
+      "text": "An Feuerschutztüren und Rauchschutztüren ist sie Teil einer Feststellanlage. Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm auf, damit die Tür schließt."
+    },
+    {
+      "titel": "Für Käufer wichtig",
+      "text": "Für die Anlage als Ganzes gibt es eigene Anforderungen."
+    }
   ],
-  "caption_instagram": "Eine Norm, die bei Feststellvorrichtungen zählt: DIN EN 1155 kurz erklärt.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest. Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird.\n\nAn Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm auf, damit die Tür schließt.\n\nFür Käufer heißt das: Für die Anlage als Ganzes gibt es eigene Anforderungen. Die Vorrichtung allein ist also nicht die ganze Anlage.\n\nWischen Sie durch die Folien. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "DIN EN 1155 legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest.\n\nEine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird. An Feuerschutztüren und Rauchschutztüren ist sie Teil einer Feststellanlage, die die Feststellung zum Beispiel bei Brandalarm aufhebt, damit die Tür schließt.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Normen für Feststellvorrichtungen: DIN EN 1155 im Überblick.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest. Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird.\n\nAn Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm, Störung oder Auslösung von Hand auf, damit die Tür schließt.\n\nFür Planer, Hausverwaltungen und Betriebe ist der Unterschied wichtig: Für die Anlage als Ganzes gibt es eigene Anforderungen. Die Vorrichtung allein beschreibt also noch nicht die Anlage.\n\nWelche Vorrichtung zu einer bestimmten Tür passt, klären wir gemeinsam vor Ort. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
-  "caption_google": "DIN EN 1155: Die Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest. An Feuerschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Für die Anlage als Ganzes gibt es eigene Anforderungen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Eine Norm für Feststellvorrichtungen: DIN EN 1155 kurz erklärt.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest. Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird.\n\nAn Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm auf, damit die Tür schließt.\n\nFür Käufer heißt das: Für die Anlage als Ganzes gibt es eigene Anforderungen. Die Vorrichtung allein ist also nicht die ganze Anlage.\n\nWischen Sie durch die Folien.",
+  "caption_facebook": "DIN EN 1155 legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest.\n\nEine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird. An Feuerschutztüren und Rauchschutztüren ist sie Teil einer Feststellanlage, die die Feststellung zum Beispiel bei Brandalarm aufhebt, damit die Tür schließt.",
+  "caption_linkedin": "Normen für Feststellvorrichtungen: DIN EN 1155 im Überblick.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest. Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird.\n\nAn Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm, Störung oder Auslösung von Hand auf, damit die Tür schließt.\n\nFür Planer, Hausverwaltungen und Betriebe ist der Unterschied wichtig: Für die Anlage als Ganzes gibt es eigene Anforderungen. Die Vorrichtung allein beschreibt also noch nicht die Anlage.",
+  "caption_google": "DIN EN 1155: Die Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest. An Feuerschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Für die Anlage als Ganzes gibt es eigene Anforderungen.",
   "story_text": "DIN EN 1155 kurz erklärt: Feststellvorrichtungen an Türen",
-  "hashtags_thema": ["DINEN1155", "Feststellvorrichtung", "Feuerschutztür"],
+  "hashtags_thema": [
+    "DINEN1155",
+    "Feststellvorrichtung",
+    "Feuerschutztür"
+  ],
   "alt_text": "KI-generierte Illustration: von oben gesehen liegt eine flache runde Feststellvorrichtung aus dunkelgrauem Stahl in einem hellen Steinboden neben der unteren Kante einer Stahltür.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Anforderungen und Prüfverfahren", "zitat": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest."},
-    {"aussage": "Feststellvorrichtung hält die Tür offen", "zitat": "Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird."},
-    {"aussage": "Teil einer Feststellanlage", "zitat": "An Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage."},
-    {"aussage": "Aufhebung bei Brandalarm", "zitat": "Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm, Störung oder Auslösung von Hand auf, damit die Tür schließt."},
-    {"aussage": "Eigene Anforderungen für die Anlage", "zitat": "Für die Anlage als Ganzes gibt es eigene Anforderungen."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Anforderungen und Prüfverfahren",
+      "zitat": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest."
+    },
+    {
+      "aussage": "Feststellvorrichtung hält die Tür offen",
+      "zitat": "Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird."
+    },
+    {
+      "aussage": "Teil einer Feststellanlage",
+      "zitat": "An Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage."
+    },
+    {
+      "aussage": "Aufhebung bei Brandalarm",
+      "zitat": "Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm, Störung oder Auslösung von Hand auf, damit die Tür schließt."
+    },
+    {
+      "aussage": "Eigene Anforderungen für die Anlage",
+      "zitat": "Für die Anlage als Ganzes gibt es eigene Anforderungen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "elektronik"],
+    "objektklassen": [
+      "tuer",
+      "elektronik"
+    ],
     "kamera": "draufsicht",
     "camera_angle": "straight top down view onto a pale stone floor, the holder and the foot of the door sit in the right two thirds of the frame and the left third stays plain stone",
     "subject_main": "a flat round dark grey door holder set into a pale stone floor beside the bottom edge of a steel door, seen from directly above",
@@ -38,7 +70,10 @@
       "The stone tiles are pale grey with fine veining and a matte surface",
       "A small square of grey rubber sits at the foot of the door"
     ],
-    "counts": ["exactly one door holder", "exactly one steel door edge"],
+    "counts": [
+      "exactly one door holder",
+      "exactly one steel door edge"
+    ],
     "scene_location": "a plain stone floor in a clean entrance hall of an older building in central Hesse",
     "scene_details": [
       "The floor is clean and empty except for the holder",
@@ -47,7 +82,12 @@
       "The edge of a wooden skirting board is visible, out of focus"
     ],
     "props_allowed": [],
-    "props_forbidden": ["door stops", "fire extinguishers", "people", "cables"],
+    "props_forbidden": [
+      "door stops",
+      "fire extinguishers",
+      "people",
+      "cables"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm, precise technical detail; a door holder set flat into the floor",

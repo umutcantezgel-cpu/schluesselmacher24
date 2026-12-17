@@ -3,29 +3,82 @@
   "headline": "Schulen: Fluchtwege bleiben frei",
   "unterzeile": "Welche Regeln für Türen im Rettungsweg gelten und was Schulen planen",
   "slides": [
-    {"titel": "Viele Bereiche, eine Anlage", "text": "In einer Schule gibt es viele Bereiche mit eigenen Zuständigkeiten. Fluchtwege müssen trotzdem jederzeit frei sein."},
-    {"titel": "Türen im Rettungsweg", "text": "Türen im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf, ausgenommen Türen von Unterrichtsräumen und Lernbereichen."},
-    {"titel": "Fachräume nur für Fachkräfte", "text": "Chemie, Physik oder Werkraum öffnen nur die Fachlehrkräfte. Das gehört als eigene Gruppe in den Schließplan."},
-    {"titel": "Unser Tipp: Schließplan vorab", "text": "Legen Sie Nutzergruppen und ihre Türen vorab fest. Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."}
+    {
+      "titel": "Viele Bereiche, eine Anlage",
+      "text": "In einer Schule gibt es viele Bereiche mit eigenen Zuständigkeiten. Fluchtwege müssen trotzdem jederzeit frei sein."
+    },
+    {
+      "titel": "Türen im Rettungsweg",
+      "text": "Türen im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf, ausgenommen Türen von Unterrichtsräumen und Lernbereichen."
+    },
+    {
+      "titel": "Fachräume nur für Fachlehrkräfte",
+      "text": "Chemie, Physik oder Werkraum öffnen nur die Fachlehrkräfte. Das gehört als eigene Gruppe in den Schließplan."
+    },
+    {
+      "titel": "Unser Tipp: Schließplan vorab",
+      "text": "Legen Sie Nutzergruppen und ihre Türen im Schließplan fest. Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."
+    }
   ],
-  "caption_instagram": "In einer Schule gibt es viele Bereiche mit eigenen Zuständigkeiten: Unterrichtsräume, Fachräume, Verwaltung, Turnhalle und Mensa. Fluchtwege müssen trotzdem jederzeit frei sein.\n\nTüren im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf. Ausgenommen sind Türen von Unterrichtsräumen und Lernbereichen. Sie lassen sich von innen leicht in voller Breite öffnen.\n\nFachräume wie Chemie, Physik oder Werkraum öffnen nur die Fachlehrkräfte. Rauchschutztüren teilen lange Flure in Abschnitte. Sie schließen von selbst und sind nicht abschließbar.\n\nUnser Tipp: Legen Sie vorab den Schließplan fest. So sehen Sie, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar. Wischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Schulen haben viele Bereiche mit eigenen Zuständigkeiten, und Fluchtwege müssen trotzdem jederzeit frei sein. Deshalb gelten für Türen klare Regeln.\n\nTüren im Zuge von Rettungswegen schlagen in Fluchtrichtung auf, außer bei Unterrichtsräumen und Lernbereichen. Rauchschutztüren im Flur sind nicht abschließbar.\n\nUnser Tipp: Legen Sie den Schließplan vorab fest. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Schulen sind Gebäude mit vielen Bereichen und klaren Vorgaben. Für Planer, Schulträger und Hausmeister ist die Schließtechnik deshalb mehr als ein Schlüsselthema.\n\nTüren im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf. Ausgenommen sind Türen von Unterrichtsräumen und Lernbereichen. Sie lassen sich von innen leicht in voller Breite öffnen. Der Öffnungsradius von Türen darf außerdem die nutzbare Breite der Rettungswege nicht einengen.\n\nRauchschutztüren teilen lange Flure in Abschnitte. Sie schließen von selbst und sind nicht abschließbar.\n\nFür die Planung hilft ein Schließplan, in dem Nutzergruppen wie Kollegium, Fachbereiche, Verwaltung, Hausmeister und Vereine ihre Türen festgelegt haben. Dann sehen Sie, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird.\n\nWelche Fassung der Muster-Schulbau-Richtlinie bei Ihrem Projekt gilt, klärt die Bauaufsicht oder der Brandschutzplaner. Wir beraten Sie zur Schließtechnik in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Schulen brauchen klare Regeln für Türen: Türen im Zuge von Rettungswegen schlagen in Fluchtrichtung auf, außer bei Unterrichtsräumen und Lernbereichen. Legen Sie den Schließplan vorab fest. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "In einer Schule gibt es viele Bereiche mit eigenen Zuständigkeiten: Unterrichtsräume, Fachräume, Verwaltung, Turnhalle und Mensa. Fluchtwege müssen trotzdem jederzeit frei sein.\n\nTüren im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf. Ausgenommen sind Türen von Unterrichtsräumen und Lernbereichen. Sie lassen sich von innen leicht in voller Breite öffnen.\n\nFachräume wie Chemie, Physik oder Werkraum öffnen nur die Fachlehrkräfte. Rauchschutztüren teilen lange Flure in Abschnitte. Sie schließen von selbst und sind nach der Musterbauordnung nicht abschließbar.\n\nUnser Tipp: Legen Sie vorab den Schließplan fest. So sehen Sie, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird. Wischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Schulen haben viele Bereiche mit eigenen Zuständigkeiten, und Fluchtwege müssen trotzdem jederzeit frei sein. Deshalb gelten für Türen klare Regeln.\n\nTüren im Zuge von Rettungswegen schlagen in Fluchtrichtung auf, außer bei Unterrichtsräumen und Lernbereichen. Rauchschutztüren im Flur sind nicht abschließbar.\n\nUnser Tipp: Legen Sie den Schließplan vorab fest.",
+  "caption_linkedin": "Schulen sind Gebäude mit vielen Bereichen und klaren Vorgaben. Für Planer, Schulträger und Hausmeister sind dabei vor allem die Regeln für Rettungswege wichtig.\n\nTüren im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf. Ausgenommen sind Türen von Unterrichtsräumen und Lernbereichen. Sie lassen sich von innen leicht in voller Breite öffnen. Der Öffnungsradius von Türen darf außerdem die nutzbare Breite der Rettungswege nicht einengen.\n\nRauchschutztüren teilen lange Flure in Abschnitte. Sie schließen von selbst und sind nach der Musterbauordnung nicht abschließbar.\n\nFür die Planung hilft ein Schließplan, in dem Nutzergruppen wie Kollegium, Fachbereiche, Verwaltung, Hausmeister und Vereine ihre Türen im Schließplan festgelegt haben. Dann sehen Sie, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird.\n\nWelche Fassung der Muster-Schulbau-Richtlinie bei Ihrem Projekt gilt, klärt die Bauaufsicht oder der Brandschutzplaner.",
+  "caption_google": "Schulen brauchen klare Regeln für Türen: Türen im Zuge von Rettungswegen schlagen in Fluchtrichtung auf, außer bei Unterrichtsräumen und Lernbereichen. Legen Sie den Schließplan vorab fest.",
   "story_text": "Schulen: Fluchtwege bleiben immer frei",
-  "hashtags_thema": ["Schulen", "Schließanlage", "Fluchttür"],
+  "hashtags_thema": [
+    "Schulen",
+    "Schließanlage",
+    "Fluchttür"
+  ],
   "alt_text": "KI-generierte Illustration: eine helle Holztür mit Stoßstange in einem langen Schulflur, die Tür steht leicht offen, der Boden ist glatt und sauber.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Viele Bereiche mit eigenen Zuständigkeiten", "zitat": "In einer Schule gibt es viele Bereiche mit eigenen Zuständigkeiten."},
-    {"aussage": "Fluchtwege bleiben frei", "zitat": "Fluchtwege müssen trotzdem jederzeit frei sein."},
-    {"aussage": "Türen im Rettungsweg", "zitat": "Türen im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf, ausgenommen Türen von Unterrichtsräumen und Lernbereichen."},
-    {"aussage": "Fachräume nur für Fachlehrkräfte", "zitat": "Chemie, Physik oder Werkraum öffnen nur die Fachlehrkräfte."},
-    {"aussage": "Rauchschutztüren", "zitat": "Rauchschutztüren teilen lange Flure in Abschnitte."},
-    {"aussage": "Schließplan vor der Fertigung", "zitat": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."}
+    {
+      "aussage": "Viele Bereiche mit eigenen Zuständigkeiten",
+      "zitat": "In einer Schule gibt es viele Bereiche mit eigenen Zuständigkeiten."
+    },
+    {
+      "aussage": "Fluchtwege bleiben frei",
+      "zitat": "Fluchtwege müssen trotzdem jederzeit frei sein."
+    },
+    {
+      "aussage": "Türen im Rettungsweg",
+      "zitat": "Türen im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf, ausgenommen Türen von Unterrichtsräumen und Lernbereichen."
+    },
+    {
+      "aussage": "Fachräume nur für Fachlehrkräfte",
+      "zitat": "Chemie, Physik oder Werkraum öffnen nur die Fachlehrkräfte."
+    },
+    {
+      "aussage": "Rauchschutztüren",
+      "zitat": "Rauchschutztüren teilen lange Flure in Abschnitte."
+    },
+    {
+      "aussage": "Schließplan vor der Fertigung",
+      "zitat": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."
+    },
+    {
+      "aussage": "Rauchschutztüren nach der Musterbauordnung nicht abschließbar",
+      "zitat": "sind nach der Musterbauordnung nicht abschließbar."
+    },
+    {
+      "aussage": "Öffnungsradius darf Rettungswege nicht einengen",
+      "zitat": "Der Öffnungsradius von Türen darf die nutzbare Breite der Rettungswege nicht einengen."
+    },
+    {
+      "aussage": "Nutzergruppen im Schließplan festlegen",
+      "zitat": "Nutzergruppen und ihre Türen im Schließplan festgelegt"
+    },
+    {
+      "aussage": "Bauaufsicht oder Brandschutzplaner klären die Fassung",
+      "zitat": "Welche Fassung gilt, sagt Ihnen die Bauaufsicht oder Ihr Brandschutzplaner."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "gebaeude"],
+    "objektklassen": [
+      "tuer",
+      "gebaeude"
+    ],
     "kamera": "halbnah",
     "camera_angle": "eye level in a long corridor, the door fills the right half of the frame",
     "subject_main": "a light wooden school door with a steel push bar, standing slightly open in a long corridor",
@@ -37,15 +90,27 @@
       "The corridor floor is smooth grey linoleum with a faint sheen",
       "The wall beside the door is painted pale cream and has a simple wooden handrail"
     ],
-    "counts": ["exactly one door", "exactly one push bar"],
+    "counts": [
+      "exactly one door",
+      "exactly one push bar"
+    ],
     "scene_location": "a long empty school corridor with pale walls and daylight from windows at the far end, winter",
     "scene_details": [
       "The pale ceiling lights are switched off",
       "Far down the corridor other doors are blurred and out of focus",
       "The floor reflects a faint glow from the windows"
     ],
-    "props_allowed": ["a rubber door stop"],
-    "props_forbidden": ["signs", "notice boards", "lockers", "fire extinguishers", "packaging", "price tags"],
+    "props_allowed": [
+      "a rubber door stop"
+    ],
+    "props_forbidden": [
+      "signs",
+      "notice boards",
+      "lockers",
+      "fire extinguishers",
+      "packaging",
+      "price tags"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm order and clear rules; a safe escape route kept free",

@@ -3,30 +3,70 @@
   "headline": "Erweiterbare Schließanlage planen",
   "unterzeile": "Plätze im Schließplan für Türen und Nutzer, die später dazukommen",
   "slides": [
-    {"titel": "Kein eigenes Schließsystem", "text": "Eine erweiterbare Anlage ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Das geht bei jedem der vier Systeme."},
-    {"titel": "Reserve im Schließplan", "text": "Im Schließplan bleiben Plätze frei. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden."},
-    {"titel": "Für wen die Planung passt", "text": "Alle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen. Ebenso wachsende Betriebe und Verwaltungen mit Zukäufen."},
-    {"titel": "Was wir zu Beginn festlegen", "text": "Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können."}
+    {
+      "titel": "Kein eigenes Schließsystem",
+      "text": "Eine erweiterbare Anlage ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Das geht bei jedem der vier Systeme."
+    },
+    {
+      "titel": "Reserve im Schließplan",
+      "text": "Im Schließplan bleiben Plätze frei. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden."
+    },
+    {
+      "titel": "Für wen die Planung passt",
+      "text": "Alle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen. Ebenso wachsende Betriebe und Verwaltungen mit Zukäufen."
+    },
+    {
+      "titel": "Was wir zu Beginn festlegen",
+      "text": "Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können."
+    }
   ],
-  "caption_instagram": "Eine erweiterbare Anlage ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Wer später mehr Türen braucht, plant die Reserve gleich mit ein.\n\nIm Schließplan bleiben Plätze frei. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nAlle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen, sollten das früh klären. Ebenso wachsende Betriebe und Verwaltungen mit Zukäufen.\n\nBeim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Sagen Sie uns dafür, was Sie in den nächsten Jahren vorhaben. Das gilt auch, wenn noch nichts entschieden ist.\n\nWischen Sie durch die Folien. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Eine erweiterbare Anlage ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Das geht bei jedem der vier Systeme.\n\nIm Schließplan bleiben Plätze frei. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nSagen Sie uns, was Sie in den nächsten Jahren vorhaben. Das gilt auch, wenn noch nichts entschieden ist.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Erweiterbare Schließanlage: eine Entscheidung bei der Planung, kein eigenes System.\n\nEine erweiterbare Anlage ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Das geht bei jedem der vier Systeme.\n\nIm Schließplan bleiben Plätze frei für Türen und Nutzer, die es heute noch nicht gibt. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nFür wen das passt: Alle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen. Ebenso wachsende Betriebe, Bauvorhaben in Abschnitten und Verwaltungen mit Zukäufen.\n\nBeim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Dafür sagen Sie uns, was Sie in den nächsten Jahren vorhaben. Das gilt auch, wenn noch nichts entschieden ist.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Beratung gibt es im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Erweiterbare Schließanlage: Das ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Im Schließplan bleiben Plätze frei für spätere Türen und Nutzer. Sagen Sie uns, was Sie in den nächsten Jahren vorhaben. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Eine erweiterbare Anlage ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Wer später mehr Türen braucht, plant die Reserve gleich mit ein.\n\nIm Schließplan bleiben Plätze frei. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nAlle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen. Ebenso wachsende Betriebe und Verwaltungen mit Zukäufen.\n\nBeim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Sagen Sie uns dafür, was Sie in den nächsten Jahren vorhaben. Das gilt auch, wenn noch nichts entschieden ist.\n\nWischen Sie durch die Folien.",
+  "caption_facebook": "Eine erweiterbare Anlage ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Das geht bei jedem der vier Systeme.\n\nIm Schließplan bleiben Plätze frei. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nSagen Sie uns, was Sie in den nächsten Jahren vorhaben. Das gilt auch, wenn noch nichts entschieden ist.",
+  "caption_linkedin": "Erweiterbare Schließanlage: eine Entscheidung bei der Planung, kein eigenes System.\n\nEine erweiterbare Anlage ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Das geht bei jedem der vier Systeme.\n\nIm Schließplan bleiben Plätze frei für Türen und Nutzer, die es heute noch nicht gibt. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.\n\nFür wen das passt: Alle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen. Ebenso wachsende Betriebe, Bauvorhaben in Abschnitten und Verwaltungen mit Zukäufen.\n\nBeim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Dafür sagen Sie uns, was Sie in den nächsten Jahren vorhaben. Das gilt auch, wenn noch nichts entschieden ist.",
+  "caption_google": "Erweiterbare Schließanlage: Das ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Im Schließplan bleiben Plätze frei für spätere Türen und Nutzer. Sagen Sie uns, was Sie in den nächsten Jahren vorhaben.",
   "story_text": "Erweiterbare Schließanlage: Plätze für später",
-  "hashtags_thema": ["Schließanlage", "Schließplan", "Planung"],
+  "hashtags_thema": [
+    "Schließanlage",
+    "Schließplan",
+    "Planung"
+  ],
   "alt_text": "KI-generierte Illustration: drei gleiche Stahlzylinder liegen nebeneinander in einer flachen Holzschale, einer mit eingestecktem Schlüssel, am Ende bleibt ein freier Platz.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Keine eigene Schließung, sondern Planung", "zitat": "Das ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung."},
-    {"aussage": "Freie Plätze im Schließplan", "zitat": "Im Schließplan bleiben Plätze frei für Türen und Nutzer, die es heute noch nicht gibt."},
-    {"aussage": "Gilt für alle vier Systeme", "zitat": "Das geht bei jedem der vier Systeme."},
-    {"aussage": "Neuaufbau ohne Reserve", "zitat": "Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden."},
-    {"aussage": "Wer mit Erweiterung rechnet", "zitat": "Alle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen."},
-    {"aussage": "Festlegung beim Anlegen", "zitat": "Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können."},
-    {"aussage": "Auch ohne Entscheidung", "zitat": "Das gilt auch, wenn noch nichts entschieden ist."}
+    {
+      "aussage": "Keine eigene Schließung, sondern Planung",
+      "zitat": "Das ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung."
+    },
+    {
+      "aussage": "Freie Plätze im Schließplan",
+      "zitat": "Im Schließplan bleiben Plätze frei für Türen und Nutzer, die es heute noch nicht gibt."
+    },
+    {
+      "aussage": "Gilt für alle vier Systeme",
+      "zitat": "Das geht bei jedem der vier Systeme."
+    },
+    {
+      "aussage": "Neuaufbau ohne Reserve",
+      "zitat": "Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden."
+    },
+    {
+      "aussage": "Wer mit Erweiterung rechnet",
+      "zitat": "Alle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen."
+    },
+    {
+      "aussage": "Festlegung beim Anlegen",
+      "zitat": "Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können."
+    },
+    {
+      "aussage": "Auch ohne Entscheidung",
+      "zitat": "Das gilt auch, wenn noch nichts entschieden ist."
+    }
   ],
   "motiv": {
-    "objektklassen": ["zylinder", "schluessel"],
+    "objektklassen": [
+      "zylinder",
+      "schluessel"
+    ],
     "kamera": "nah",
     "camera_angle": "close view at table height from the front, the three cylinders fill the lower half of the frame, the upper part of the frame stays calm",
     "subject_main": "three identical satin steel profile cylinders lined up in a shallow wooden tray, one of them with a key inserted, a free place at the end of the tray",
@@ -38,15 +78,26 @@
       "The tray is made of pale oak with a fine grain and a plain edge",
       "The cylinders are matt steel with fine machining marks"
     ],
-    "counts": ["exactly three cylinders", "exactly one key"],
+    "counts": [
+      "exactly three cylinders",
+      "exactly one key"
+    ],
     "scene_location": "a pale oak table in a small workshop in winter, soft daylight from the side",
     "scene_details": [
       "A dark grey cloth lies folded far out of focus at the back",
       "The light is soft and even",
       "The wood grain runs calmly across the frame"
     ],
-    "props_allowed": ["folded dark grey cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "a second key"],
+    "props_allowed": [
+      "folded dark grey cloth out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales",
+      "a second key"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "an orderly, planned set of cylinders with room for the future",

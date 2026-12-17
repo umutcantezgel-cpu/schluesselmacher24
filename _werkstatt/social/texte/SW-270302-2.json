@@ -3,30 +3,78 @@
   "headline": "Schließtechnik für Büros und Verwaltungen",
   "unterzeile": "Gruppen, Zeiten und Fluchtwege, die im Notfall frei bleiben",
   "slides": [
-    {"titel": "Büros und Verwaltungen", "text": "Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei."},
-    {"titel": "Wer darf wohin?", "text": "Eingang: Öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten. Archiv und Personalakten: Nur für Personalabteilung oder Leitung."},
-    {"titel": "Fluchtwege bleiben offen", "text": "Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind."},
-    {"titel": "Unser Tipp für die Planung", "text": "Hilfreich sind ein Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen sowie eine Liste der Abteilungen und ihrer Räume."}
+    {
+      "titel": "Büros und Verwaltungen",
+      "text": "Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei."
+    },
+    {
+      "titel": "Wer darf wohin?",
+      "text": "Eingang: Öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten. Archiv und Personalakten: Nur für Personalabteilung oder Leitung."
+    },
+    {
+      "titel": "Fluchtwege bleiben offen",
+      "text": "Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind."
+    },
+    {
+      "titel": "Unser Tipp für die Planung",
+      "text": "Hilfreich sind ein Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen sowie eine Liste der Abteilungen und ihrer Räume."
+    }
   ],
-  "caption_instagram": "Büros, Besprechung, Archiv und Serverraum: Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen.\n\nWir planen Gruppen und Türen und halten die Fluchtwege frei. Der Eingang steht allen Beschäftigten offen, Besucher kommen nur mit Begleitung oder zu festen Zeiten hinein.\n\nArchiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Der Serverraum ist einem kleinen Kreis aus IT und Haustechnik vorbehalten.\n\nFluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nHilfreich für die Planung sind ein Grundriss mit Fluchtwegen und eine Liste der Abteilungen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei.\n\nArchiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Schließtechnik für Büros und Verwaltungen beginnt mit der Frage, wer wohin darf und wer im Notfall hinauskommen muss.\n\nNicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei. Der Eingang steht allen Beschäftigten offen, Besucher kommen nur mit Begleitung oder zu festen Zeiten hinein.\n\nFür Archiv und Personalakten gilt: Nur für Personalabteilung oder Leitung. Der Serverraum bleibt einem kleinen Kreis aus IT und Haustechnik vorbehalten. Bei elektronischem Zutritt sollten Zugriff auf Zutrittsdaten und Speicherdauer geregelt sein.\n\nFluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nHilfreich für die Planung sind ein Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen sowie eine Liste der Abteilungen und ihrer Räume. Wir beraten dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
-  "caption_google": "Wir planen Schließtechnik für Büros und Verwaltungen mit Gruppen und Türen. Archiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Büros, Besprechung, Archiv und Serverraum: Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen.\n\nWir planen Gruppen und Türen und halten die Fluchtwege frei. Der Eingang steht allen Beschäftigten offen, Besucher kommen nur mit Begleitung oder zu festen Zeiten hinein.\n\nArchiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Der Serverraum ist einem kleinen Kreis aus IT und Haustechnik vorbehalten.\n\nFluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nHilfreich für die Planung sind ein Grundriss mit Fluchtwegen und eine Liste der Abteilungen.",
+  "caption_facebook": "Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei.\n\nArchiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.",
+  "caption_linkedin": "Schließtechnik für Büros und Verwaltungen beginnt mit der Frage, wer wohin darf und wer im Notfall hinauskommen muss.\n\nNicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei. Der Eingang steht allen Beschäftigten offen, Besucher kommen nur mit Begleitung oder zu festen Zeiten hinein.\n\nFür Archiv und Personalakten gilt: Nur für Personalabteilung oder Leitung. Der Serverraum bleibt einem kleinen Kreis aus IT und Haustechnik vorbehalten. Bei elektronischem Zutritt sollten Zugriff auf Zutrittsdaten und Speicherdauer geregelt sein.\n\nFluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.\n\nHilfreich für die Planung sind ein Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen sowie eine Liste der Abteilungen und ihrer Räume.",
+  "caption_google": "Wir planen Schließtechnik für Büros und Verwaltungen mit Gruppen und Türen. Archiv und Personalakten sind nur für Personalabteilung oder Leitung vorgesehen. Fluchttüren lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind.",
   "story_text": "Büros und Verwaltungen: Gruppen, Zeiten und freie Fluchtwege",
-  "hashtags_thema": ["Schließtechnik", "Fluchtwege", "Verwaltung"],
+  "hashtags_thema": [
+    "Schließtechnik",
+    "Fluchtwege",
+    "Verwaltung"
+  ],
   "alt_text": "KI-generierte Illustration: weite Ansicht eines hellen Bürofluers mit einer Tür aus hellem Eichenholz mit Glasfüllung und einem Drücker aus gebürstetem Stahl.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Nicht jeder überall, aber jeder muss hinaus", "zitat": "Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen."},
-    {"aussage": "Gruppen und Türen planen, Fluchtwege frei", "zitat": "Wir planen Gruppen und Türen und halten die Fluchtwege frei."},
-    {"aussage": "Eingang für alle Beschäftigten, Besucher mit Begleitung", "zitat": "Öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten."},
-    {"aussage": "Archiv und Personalakten nur für den zuständigen Kreis", "zitat": "Nur für Personalabteilung oder Leitung."},
-    {"aussage": "Fluchttüren von innen ohne Hilfsmittel", "zitat": "Lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind."},
-    {"aussage": "Grundriss mit Fluchtwegen als Unterlage", "zitat": "Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen"},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Nicht jeder überall, aber jeder muss hinaus",
+      "zitat": "Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen."
+    },
+    {
+      "aussage": "Gruppen und Türen planen, Fluchtwege frei",
+      "zitat": "Wir planen Gruppen und Türen und halten die Fluchtwege frei."
+    },
+    {
+      "aussage": "Eingang für alle Beschäftigten, Besucher mit Begleitung",
+      "zitat": "Öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten."
+    },
+    {
+      "aussage": "Archiv und Personalakten nur für den zuständigen Kreis",
+      "zitat": "Nur für Personalabteilung oder Leitung."
+    },
+    {
+      "aussage": "Fluchttüren von innen ohne Hilfsmittel",
+      "zitat": "Lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind."
+    },
+    {
+      "aussage": "Grundriss mit Fluchtwegen als Unterlage",
+      "zitat": "Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen"
+    },
+    {
+      "aussage": "Serverraum nur für IT und Haustechnik",
+      "zitat": "Serverraum nur für IT und Haustechnik"
+    },
+    {
+      "aussage": "Bei elektronischem Zutritt: Zugriff und Speicherdauer",
+      "zitat": "Bei elektronischem Zutritt: Zugriff auf Zutrittsdaten und Speicherdauer geregelt"
+    },
+    {
+      "aussage": "Liste der Abteilungen und Räume",
+      "zitat": "Liste der Abteilungen und ihrer Räume"
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "gebaeude"],
+    "objektklassen": [
+      "tuer",
+      "gebaeude"
+    ],
     "kamera": "weit",
     "camera_angle": "wide eye level view down a bright office corridor, a glass-panelled door with a steel lever handle sits on the right, the lower part of the frame stays calm",
     "subject_main": "a pale oak office door with a clear glass panel and a brushed steel lever handle in a bright corridor of a modern building",
@@ -39,15 +87,27 @@
       "The glass panel shows a faint reflection of the ceiling light",
       "Fine machining marks are visible on the steel handle"
     ],
-    "counts": ["exactly one door", "exactly one lever handle"],
+    "counts": [
+      "exactly one door",
+      "exactly one lever handle"
+    ],
     "scene_location": "a bright office corridor in a modern building in winter daylight, with a pale grey floor and white walls",
     "scene_details": [
       "Soft daylight falls from a window at the far end of the corridor",
       "The ceiling is white and plain, with a row of simple light panels out of focus",
       "A closed plain wooden door stands out of focus at the far end"
     ],
-    "props_allowed": ["a potted plant out of focus", "a plain grey bench"],
-    "props_forbidden": ["paper documents", "packaging", "price tags", "wall notices", "parked cars"],
+    "props_allowed": [
+      "a potted plant out of focus",
+      "a plain grey bench"
+    ],
+    "props_forbidden": [
+      "paper documents",
+      "packaging",
+      "price tags",
+      "wall notices",
+      "parked cars"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "a bright calm office corridor with a secure door and a clear escape route, orderly and trustworthy",

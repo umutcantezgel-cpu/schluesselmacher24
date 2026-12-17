@@ -3,25 +3,49 @@
   "headline": "Smart-Home für mehr Sicherheit",
   "unterzeile": "Anwesenheitssimulation, Sicherheitsbeleuchtung und gesicherte Fernsteuerung",
   "slides": [],
-  "caption_instagram": "Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist.\n\nDazu gehören eine Anwesenheitssimulation, wenn Sie nicht zu Hause sind, und Sicherheitsbeleuchtung im Außenbereich. Passende Schaltmodule gehören ebenfalls dazu.\n\nDie Bedienung erfolgt per Fernsteuerung über gesicherte Zugänge. Sie können dazu einen Sicherheitscheck starten.\n\nFragen zu Ihrem Gebäude? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist.\n\nZu unserem Angebot gehören eine Anwesenheitssimulation, Sicherheitsbeleuchtung im Außenbereich und passende Schaltmodule. Die Bedienung erfolgt per Fernsteuerung über gesicherte Zugänge.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen und Eigentümer: Smart-Home-Funktionen, die beim Schutz helfen.\n\nWir richten Smart-Home-Funktionen ein. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist. Dazu gehören eine Anwesenheitssimulation, wenn Sie nicht zu Hause sind, und Sicherheitsbeleuchtung im Außenbereich.\n\nPassende Schaltmodule gehören zur Umsetzung. Die Bedienung erfolgt per Fernsteuerung über gesicherte Zugänge.\n\nAls Einstieg können Sie einen Sicherheitscheck starten. Wir beraten dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
-  "caption_google": "Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist. Anwesenheitssimulation und Sicherheitsbeleuchtung gehören dazu. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist.\n\nDazu gehören eine Anwesenheitssimulation, wenn Sie nicht zu Hause sind, und Sicherheitsbeleuchtung im Außenbereich. Passende Schaltmodule gehören ebenfalls dazu.\n\nDie Bedienung erfolgt per Fernsteuerung über gesicherte Zugänge. Sie können dazu einen Sicherheitscheck starten.\n\nFragen zu Ihrem Gebäude?",
+  "caption_facebook": "Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist.\n\nZu unserem Angebot gehören eine Anwesenheitssimulation, Sicherheitsbeleuchtung im Außenbereich und passende Schaltmodule. Die Bedienung erfolgt per Fernsteuerung über gesicherte Zugänge.",
+  "caption_linkedin": "Für Hausverwaltungen und Eigentümer: Smart-Home-Funktionen, die beim Schutz helfen.\n\nWir richten Smart-Home-Funktionen ein. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist. Dazu gehören eine Anwesenheitssimulation, wenn Sie nicht zu Hause sind, und Sicherheitsbeleuchtung im Außenbereich.\n\nPassende Schaltmodule gehören zur Umsetzung. Die Anwesenheitssimulation kommt zum Einsatz, wenn Sie nicht zu Hause sind. Die Bedienung erfolgt per Fernsteuerung über gesicherte Zugänge.\n\nAls Einstieg können Sie einen Sicherheitscheck starten.",
+  "caption_google": "Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist. Anwesenheitssimulation und Sicherheitsbeleuchtung gehören dazu.",
   "story_text": "Smart-Home-Sicherheit: Licht und Schaltmodule im Einsatz",
-  "hashtags_thema": ["Smarthome", "Sicherheitstechnik", "Anwesenheitssimulation"],
+  "hashtags_thema": [
+    "Smarthome",
+    "Sicherheitstechnik",
+    "Anwesenheitssimulation"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Hände, im Bild nur bis zum Handgelenk, setzen ein kleines weißes Schaltmodul an eine helle Wand neben einem Türrahmen.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Smart-Home-Funktionen gegen Schutz", "zitat": "Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen."},
-    {"aussage": "Licht und Schaltmodule wirken bewohnt", "zitat": "Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist."},
-    {"aussage": "Anwesenheitssimulation", "zitat": "Anwesenheitssimulation, wenn Sie nicht zu Hause sind"},
-    {"aussage": "Sicherheitsbeleuchtung im Außenbereich", "zitat": "Sicherheitsbeleuchtung im Außenbereich"},
-    {"aussage": "Fernsteuerung über gesicherte Zugänge", "zitat": "Fernsteuerung über gesicherte Zugänge"},
-    {"aussage": "Sicherheitscheck als Schritt", "zitat": "Sicherheitscheck starten"},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Smart-Home-Funktionen gegen Schutz",
+      "zitat": "Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen."
+    },
+    {
+      "aussage": "Licht und Schaltmodule wirken bewohnt",
+      "zitat": "Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist."
+    },
+    {
+      "aussage": "Anwesenheitssimulation",
+      "zitat": "Anwesenheitssimulation, wenn Sie nicht zu Hause sind"
+    },
+    {
+      "aussage": "Sicherheitsbeleuchtung im Außenbereich",
+      "zitat": "Sicherheitsbeleuchtung im Außenbereich"
+    },
+    {
+      "aussage": "Fernsteuerung über gesicherte Zugänge",
+      "zitat": "Fernsteuerung über gesicherte Zugänge"
+    },
+    {
+      "aussage": "Sicherheitscheck als Schritt",
+      "zitat": "Sicherheitscheck starten"
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "elektronik"],
+    "objektklassen": [
+      "haende",
+      "elektronik"
+    ],
     "kamera": "haende",
     "camera_angle": "close view at chest height, two hands only, cropped at the wrists, filling the lower two thirds of the frame while the upper part stays calm",
     "subject_main": "two hands, cropped at the wrists, press a small flat white switch module against a plain pale wall beside a door frame",
@@ -34,15 +58,29 @@
       "Fine seams of the wall plaster are visible, without any marks",
       "The sleeves are plain dark grey wool and end at the wrists"
     ],
-    "counts": ["exactly two hands", "exactly one switch module"],
+    "counts": [
+      "exactly two hands",
+      "exactly one switch module"
+    ],
     "scene_location": "a plain interior wall beside a wooden door frame in a quiet home in winter daylight",
     "scene_details": [
       "Soft daylight falls from the left side across the wall",
       "The wall surface is smooth plaster with a pale matt finish",
       "Nothing else is attached to the wall apart from the module"
     ],
-    "props_allowed": ["a dark wool sleeve", "a wooden door frame out of focus"],
-    "props_forbidden": ["keys", "tools", "phones", "packaging", "price tags", "paper documents", "wall switches with markings"],
+    "props_allowed": [
+      "a dark wool sleeve",
+      "a wooden door frame out of focus"
+    ],
+    "props_forbidden": [
+      "keys",
+      "tools",
+      "phones",
+      "packaging",
+      "price tags",
+      "paper documents",
+      "wall switches with markings"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "calm close view of hands setting up a small home control module, careful and trustworthy",

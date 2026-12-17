@@ -1,30 +1,64 @@
 {
   "id": "SW-270307-2",
   "headline": "Elektronische Beschläge statt Zylinder",
-  "unterzeile": "Leser und Griff bilden eine Einheit, passend zur Tür",
+  "unterzeile": "Leser und Griff bilden eine Einheit; ob sie passen, hängt von der Tür ab",
   "slides": [
-    {"titel": "Was hier getauscht wird", "text": "Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich."},
-    {"titel": "Leser und Griff als Einheit", "text": "Leser und Griff bilden eine Einheit. Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen."},
-    {"titel": "Was über den Einbau entscheidet", "text": "Ob er passt, hängt von Türstärke, Schlossart und Dornmaß ab, dem Abstand von der Türkante zur Mitte des Zylinders."},
-    {"titel": "Unser Tipp", "text": "Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung. Halten Sie Türstärke, Schlossart und Dornmaß bereit."}
+    {
+      "titel": "Was hier getauscht wird",
+      "text": "Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich."
+    },
+    {
+      "titel": "Leser und Griff als Einheit",
+      "text": "Leser und Griff bilden eine Einheit. Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen."
+    },
+    {
+      "titel": "Was über den Einbau entscheidet",
+      "text": "Ob er passt, hängt von Türstärke, Schlossart und Dornmaß ab, dem Abstand von der Türkante zur Mitte des Zylinders."
+    },
+    {
+      "titel": "Brand- und Fluchttüren",
+      "text": "Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung."
+    }
   ],
-  "caption_instagram": "Nicht immer muss der Zylinder getauscht werden. Bei elektronischen Beschlägen und Smart Locks wird der Beschlag mit dem ganzen Griffbereich getauscht.\n\nLeser und Griff bilden dabei eine Einheit. Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen.\n\nOb der Beschlag passt, hängt von Türstärke, Schlossart und Dornmaß ab. Dazu kommt der Abstand von der Türkante zur Mitte des Zylinders.\n\nBei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung. Halten Sie Türstärke, Schlossart und Dornmaß bereit, wenn Sie uns anfragen.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Bei elektronischen Beschlägen und Smart Locks wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich. Leser und Griff bilden eine Einheit.\n\nOb er passt, hängt von Türstärke, Schlossart und Dornmaß ab. Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Wenn in einem Gebäude der Zutritt elektronisch geregelt werden soll, lohnt ein genauer Blick auf den Beschlag. Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich.\n\nLeser und Griff bilden eine Einheit. Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen.\n\nOb der Beschlag passt, hängt von Türstärke, Schlossart und Dornmaß ab, dem Abstand von der Türkante zur Mitte des Zylinders. Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung.\n\nFür die Planung heißt das: Erfassen Sie vorab Türstärke, Schlossart, Dornmaß und den Abstand zur Mitte des Zylinders. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
-  "caption_google": "Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich. Leser und Griff bilden eine Einheit. Ob er passt, hängt von Türstärke, Schlossart und Dornmaß ab. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Nicht immer muss der Zylinder getauscht werden. Bei elektronischen Beschlägen und Smart Locks wird der Beschlag mit dem ganzen Griffbereich getauscht.\n\nLeser und Griff bilden dabei eine Einheit. Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen.\n\nOb der Beschlag passt, hängt von Türstärke, Schlossart und Dornmaß ab. Dazu kommt der Abstand von der Türkante zur Mitte des Zylinders.\n\nBei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Bei elektronischen Beschlägen und Smart Locks wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich. Leser und Griff bilden eine Einheit.\n\nOb er passt, hängt von Türstärke, Schlossart und Dornmaß ab. Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung.",
+  "caption_linkedin": "Wenn in einem Gebäude der Zutritt elektronisch geregelt werden soll, lohnt ein genauer Blick auf den Beschlag. Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich.\n\nLeser und Griff bilden eine Einheit. Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen.\n\nOb der Beschlag passt, hängt von Türstärke, Schlossart und Dornmaß ab, dem Abstand von der Türkante zur Mitte des Zylinders. Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung.\n\nFür die Planung zählen Türstärke, Schlossart, Dornmaß und der Abstand zur Mitte des Zylinders.",
+  "caption_google": "Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich. Leser und Griff bilden eine Einheit. Ob er passt, hängt von Türstärke, Schlossart und Dornmaß ab.",
   "story_text": "Elektronische Beschläge: Leser und Griff als Einheit",
-  "hashtags_thema": ["Elektronikbeschlag", "Zutrittslösung", "Türbeschlag"],
-  "alt_text": "KI-generierte Illustration: ein Griff aus gebürstetem Stahl mit einem flachen dunklen Leser an der Rosette, montiert an einem hellen Stahlrahmen einer Tür in einem schlichten Flur.",
+  "hashtags_thema": [
+    "Elektronikbeschlag",
+    "Zutrittslösung",
+    "Türbeschlag"
+  ],
+  "alt_text": "KI-generierte Illustration: ein langer Griff aus gebürstetem Stahl und ein flacher dunkler Leser, mit zwei kleinen Schrauben an einem grauen Stahlrahmen in einem hellen Flur.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Beschlag statt Zylinder", "zitat": "Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich."},
-    {"aussage": "Leser und Griff als Einheit", "zitat": "Leser und Griff bilden eine Einheit"},
-    {"aussage": "Sinnvoll bei anderem Griff oder Schutzbeschlag", "zitat": "Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen."},
-    {"aussage": "Einbaukriterien", "zitat": "Ob er passt, hängt von Türstärke, Schlossart und Dornmaß ab, dem Abstand von der Türkante zur Mitte des Zylinders"},
-    {"aussage": "Brand- und Fluchttüren", "zitat": "Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung"}
+    {
+      "aussage": "Beschlag statt Zylinder",
+      "zitat": "Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich."
+    },
+    {
+      "aussage": "Leser und Griff als Einheit",
+      "zitat": "Leser und Griff bilden eine Einheit"
+    },
+    {
+      "aussage": "Sinnvoll bei anderem Griff oder Schutzbeschlag",
+      "zitat": "Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag brauchen."
+    },
+    {
+      "aussage": "Einbaukriterien",
+      "zitat": "Ob er passt, hängt von Türstärke, Schlossart und Dornmaß ab, dem Abstand von der Türkante zur Mitte des Zylinders"
+    },
+    {
+      "aussage": "Brand- und Fluchttüren",
+      "zitat": "Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung"
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "elektronik"],
+    "objektklassen": [
+      "tuer",
+      "elektronik"
+    ],
     "kamera": "nah",
     "camera_angle": "close and from the side, the handle and reader filling the lower half of the frame, the steel door frame running diagonally behind",
     "subject_main": "a brushed steel pull handle and a flat dark reader panel fixed to a plain grey steel door frame, seen close from the side",
@@ -36,15 +70,27 @@
       "A thin rubber seal runs along the inside of the frame",
       "The metal surfaces show a soft matt reflection"
     ],
-    "counts": ["exactly one pull handle", "exactly one reader panel", "exactly two small screws"],
+    "counts": [
+      "exactly one pull handle",
+      "exactly one reader panel",
+      "exactly two small screws"
+    ],
     "scene_location": "a plain bright corridor with pale plaster walls in a modern building in winter",
     "scene_details": [
       "The upper part of the frame is calm, pale plaster wall without objects",
       "A closed grey steel door stands out of focus at the far end of the corridor",
       "The light is soft and even, coming from the side"
     ],
-    "props_allowed": ["a closed grey steel door out of focus"],
-    "props_forbidden": ["signage", "labels", "price tags", "packaging", "people"],
+    "props_allowed": [
+      "a closed grey steel door out of focus"
+    ],
+    "props_forbidden": [
+      "signage",
+      "labels",
+      "price tags",
+      "packaging",
+      "people"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "modern access technology explained clearly, calm and precise",

@@ -3,25 +3,49 @@
   "headline": "Funkschlüssel: erst die Ursache finden",
   "unterzeile": "Tasten, Motor oder Batterie: Wir suchen zuerst das Teil, das ausgefallen ist",
   "slides": [],
-  "caption_instagram": "Funkschlüssel gehen nicht mehr, aber der Motor startet? Dann liegt es oft am Funk. Hier steht, wie wir vorgehen.\n\nAußen sitzen Gehäuse und Tasten. Innen liegen eine Platine mit Sender, eine Batterie und der Transponder, dazu kommt der Bart. Der Sender arbeitet getrennt von Bart und Transponder.\n\nGehen die Tasten nicht, der Motor startet aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt.\n\nOft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg.\n\nWir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Funkschlüssel: Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt.\n\nOft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Funkschlüssel bestehen aus mehreren Teilen. Wer die Ursache sucht, sollte die Teile einzeln betrachten.\n\nAußen sitzen Gehäuse und Tasten. Innen liegen eine Platine mit Sender, eine Batterie und der Transponder, dazu kommt der Bart. Der Sender arbeitet getrennt von Bart und Transponder.\n\nDaraus folgt eine einfache Prüfung: Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt. Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann.\n\nOft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg. Muss der Schlüssel danach am Fahrzeug angelernt werden, brauchen Sie einen Termin mit Fahrzeug.\n\nFür Betriebe mit Fahrzeugen heißt das: Prüfen Sie den Schlüssel und die Unterlagen, bevor Sie einen Auftrag geben. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Funkschlüssel: Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann. Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Gehen die Tasten nicht, der Motor startet aber? Dann liegt es am Funk. Hier steht, wie wir vorgehen.\n\nAußen sitzen Gehäuse und Tasten. Innen liegen eine Platine mit Sender, eine Batterie und der Transponder, dazu kommt der Bart. Der Sender arbeitet getrennt von Bart und Transponder.\n\nGehen die Tasten nicht, der Motor startet aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt.\n\nOft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg.\n\nWir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_facebook": "Funkschlüssel: Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt.\n\nOft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Funkschlüssel bestehen aus mehreren Teilen. Wer die Ursache sucht, sollte die Teile einzeln betrachten.\n\nAußen sitzen Gehäuse und Tasten. Innen liegen eine Platine mit Sender, eine Batterie und der Transponder, dazu kommt der Bart. Der Sender arbeitet getrennt von Bart und Transponder.\n\nDaraus folgt eine einfache Prüfung: Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt. Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann.\n\nOft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg. Muss der Schlüssel danach am Fahrzeug angelernt werden, brauchen Sie einen Termin mit Fahrzeug.\n\nFür Betriebe mit Fahrzeugen heißt das: Prüfen Sie den Schlüssel und die Unterlagen, bevor Sie einen Auftrag geben.",
+  "caption_google": "Funkschlüssel: Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann. Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Funkschlüssel: erst die Teile prüfen, dann tauschen",
-  "hashtags_thema": ["Funkschlüssel", "Autoschlüssel", "Transponder"],
-  "alt_text": "KI-generierte Illustration: ein aufgeklappter schwarzer Funkschlüssel auf einer hellgrauen Werkbank, daneben ein unbearbeiteter Rohling und ein kleines Gehäuseteil.",
+  "hashtags_thema": [
+    "Funkschlüssel",
+    "Autoschlüssel",
+    "Transponder"
+  ],
+  "alt_text": "KI-generierte Illustration: ein aufgeklappter schwarzer Funkschlüssel mit grüner Platine auf einer hellgrauen Werkbank, daneben eine flache Batterie und ein unbearbeiteter Rohling.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Platine, Batterie und Transponder im Innern", "zitat": "Innen liegen eine Platine mit Sender, eine Batterie und der Transponder, dazu kommt der Bart."},
-    {"aussage": "Sender getrennt von Bart und Transponder", "zitat": "Der Sender arbeitet getrennt von Bart und Transponder."},
-    {"aussage": "Tasten oder Motor als Hinweis auf den Funk", "zitat": "Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk."},
-    {"aussage": "Neues Gehäuse oder neue Batterie reicht oft", "zitat": "Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie."},
-    {"aussage": "Teil suchen, dann tauschen", "zitat": "Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann."},
-    {"aussage": "Nachweis für Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Platine, Batterie und Transponder im Innern",
+      "zitat": "Innen liegen eine Platine mit Sender, eine Batterie und der Transponder, dazu kommt der Bart."
+    },
+    {
+      "aussage": "Sender getrennt von Bart und Transponder",
+      "zitat": "Der Sender arbeitet getrennt von Bart und Transponder."
+    },
+    {
+      "aussage": "Tasten oder Motor als Hinweis auf den Funk",
+      "zitat": "Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk."
+    },
+    {
+      "aussage": "Neues Gehäuse oder neue Batterie reicht oft",
+      "zitat": "Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie."
+    },
+    {
+      "aussage": "Teil suchen, dann tauschen",
+      "zitat": "Wir suchen zuerst das Teil, das ausgefallen ist, und tauschen dann."
+    },
+    {
+      "aussage": "Nachweis für Fahrzeugschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    }
   ],
   "motiv": {
-    "objektklassen": ["autoschluessel", "werkzeug"],
+    "objektklassen": [
+      "autoschluessel",
+      "werkzeug"
+    ],
     "kamera": "nah",
     "camera_angle": "close view from the front, slightly elevated, the open key housing fills the left two thirds of the frame",
     "subject_main": "a black car key fob with its two plastic halves lying open on a light grey steel workbench, a plain blank key blade lies beside it",
@@ -33,15 +57,26 @@
       "Two rubber buttons lie in the housing, slightly raised",
       "The steel bench shows fine scratches from use"
     ],
-    "counts": ["exactly one key fob", "exactly one blank key blade"],
+    "counts": [
+      "exactly one key fob",
+      "exactly one blank key blade"
+    ],
     "scene_location": "a wooden workbench near a window in a small repair room in winter, daylight from the side",
     "scene_details": [
       "A small grey tray with tiny screws lies out of focus at the far edge",
       "The window at the left edge is blurred, showing pale winter light",
       "The rest of the bench is clean and calm"
     ],
-    "props_allowed": ["a small grey tray", "tiny screws out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper", "measuring scales"],
+    "props_allowed": [
+      "a small grey tray",
+      "tiny screws out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper",
+      "measuring scales"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "clear technical explanation; the parts of a radio key shown separately",

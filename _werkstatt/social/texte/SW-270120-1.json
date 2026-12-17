@@ -3,30 +3,71 @@
   "headline": "So senden Sie Ihren Schlüssel ein",
   "unterzeile": "Anmelden, einpacken, versenden, zurück zu Ihnen",
   "slides": [
-    {"titel": "Einsendung anmelden", "text": "Name und Anschrift eingeben, dann den Begleitschein ausdrucken. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen."},
-    {"titel": "Was in die Sendung gehört", "text": "Den Begleitschein mit Vorgangsnummer und Rücksendeanschrift. Nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger."},
-    {"titel": "Verpacken und abschicken", "text": "Gepolstert oder stabil verpacken, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung."},
-    {"titel": "Zurück zu Ihnen", "text": "Wir prüfen den Schlüssel und fertigen die Kopie. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander."}
+    {
+      "titel": "Einsendung anmelden",
+      "text": "Name und Anschrift eingeben, dann den Begleitschein ausdrucken. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen."
+    },
+    {
+      "titel": "Was in die Sendung gehört",
+      "text": "Den Begleitschein mit Vorgangsnummer und Rücksendeanschrift. Nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger."
+    },
+    {
+      "titel": "Verpacken und abschicken",
+      "text": "Gepolstert oder stabil verpacken, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung."
+    },
+    {
+      "titel": "Zurück zu Ihnen",
+      "text": "Wir prüfen den Schlüssel und nennen Ihnen den Preis. Nach Ihrer Zahlung fertigen wir die Kopie. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander."
+    }
   ],
-  "caption_instagram": "Ein Schlüssel per Post? So geht es in wenigen Schritten.\n\nZuerst melden Sie die Einsendung an und geben Sie Name und Anschrift ein. Drucken Sie den Begleitschein aus. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nDann legen Sie den Begleitschein mit Vorgangsnummer und Rücksendeanschrift bei. Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nDanach verpacken Sie den Schlüssel gepolstert oder stabil, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar.\n\nZum Schluss prüfen wir den Schlüssel und fertigen die Kopie. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nFragen beantworten wir gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "So senden Sie Ihren Schlüssel ein: Melden Sie die Einsendung an und drucken Sie den Begleitschein aus. Legen Sie ihn mit Vorgangsnummer und Rücksendeanschrift bei, und schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil und wählen Sie einen Versand mit Sendungsverfolgung. Original und Kopien kommen zu Ihnen zurück.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Schlüssel einsenden: der Ablauf im Überblick.\n\nDer Ablauf beginnt mit der Anmeldung. Sie melden die Einsendung an, geben Name und Anschrift ein und drucken den Begleitschein aus. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nZum Paket gehören der Begleitschein mit Vorgangsnummer und Rücksendeanschrift sowie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Bei Schlüsseln mit Sicherungskarte gehört eine Kopie der Karte dazu, falls Sie bei der Anmeldung kein Foto hochgeladen haben. Die Karte selbst behalten Sie.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar. Die Anschrift steht auf Ihrem Begleitschein.\n\nBei uns werden die Schlüssel geprüft, und die Kopie wird gefertigt. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da. Fragen beantworten wir gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "So senden Sie Ihren Schlüssel ein: Melden Sie die Einsendung an und drucken Sie den Begleitschein aus. Legen Sie nur die betreffenden Schlüssel bei, ohne Schlüsselring und Anhänger. Verpacken Sie sie gepolstert und wählen Sie einen Versand mit Sendungsverfolgung. Original und Kopien kommen zu Ihnen zurück. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Ein Schlüssel per Post? So geht es in wenigen Schritten.\n\nZuerst melden Sie die Einsendung an und geben Sie Name und Anschrift ein. Drucken Sie den Begleitschein aus. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nDann legen Sie den Begleitschein mit Vorgangsnummer und Rücksendeanschrift bei. Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nDanach verpacken Sie den Schlüssel gepolstert oder stabil, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar.\n\nZum Schluss prüfen wir den Schlüssel und nennen Ihnen den Preis. Nach Ihrer Zahlung fertigen wir die Kopie. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "So senden Sie Ihren Schlüssel ein: Melden Sie die Einsendung an und drucken Sie den Begleitschein aus. Legen Sie ihn mit Vorgangsnummer und Rücksendeanschrift bei, und schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil und wählen Sie einen Versand mit Sendungsverfolgung. Original und Kopien kommen zu Ihnen zurück.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Schlüssel einsenden: der Ablauf im Überblick.\n\nDer Ablauf beginnt mit der Anmeldung. Sie melden die Einsendung an, geben Name und Anschrift ein und drucken den Begleitschein aus. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nZum Paket gehören der Begleitschein mit Vorgangsnummer und Rücksendeanschrift sowie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Bei Schlüsseln mit Sicherungskarte gehört eine Kopie der Karte dazu, falls Sie bei der Anmeldung kein Foto hochgeladen haben. Die Karte selbst behalten Sie.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil, nicht lose in einen einfachen Papierumschlag. Wählen Sie einen Versand mit Sendungsverfolgung. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar. Die Anschrift steht auf Ihrem Begleitschein.\n\nBei uns werden die Schlüssel geprüft, Sie erhalten den Preis, und nach Ihrer Zahlung wird die Kopie gefertigt. Original und Kopien kommen zu Ihnen zurück, auf Wunsch getrennt voneinander.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_google": "So senden Sie Ihren Schlüssel ein: Melden Sie die Einsendung an und drucken Sie den Begleitschein aus. Legen Sie nur die betreffenden Schlüssel bei, ohne Schlüsselring und Anhänger. Verpacken Sie sie gepolstert und wählen Sie einen Versand mit Sendungsverfolgung. Original und Kopien kommen zu Ihnen zurück.",
   "story_text": "Schlüssel einsenden: der Weg bis zur Rücksendung",
-  "hashtags_thema": ["Schlüsseleinsendung", "Sendungsverfolgung", "Schlüsselkopie"],
+  "hashtags_thema": [
+    "Schlüsseleinsendung",
+    "Sendungsverfolgung",
+    "Schlüsselkopie"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Hände wickeln einen einfachen Stahlschlüssel behutsam in ein weiches graues Tuch auf einer hellgrauen Werkbank.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Einsendung anmelden und Begleitschein erhalten", "zitat": "Sie melden die Einsendung an und erhalten einen Begleitschein."},
-    {"aussage": "Ohne Begleitschein keine Zuordnung", "zitat": "Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen."},
-    {"aussage": "Nur die betreffenden Schlüssel senden", "zitat": "Nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger."},
-    {"aussage": "Nicht lose verpacken", "zitat": "Schlüssel nicht lose in einen einfachen Papierumschlag legen, sondern gepolstert beziehungsweise stabil verpacken."},
-    {"aussage": "Unverfolgter Brief ist riskant", "zitat": "Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar."},
-    {"aussage": "Rücksendung von Original und Kopien", "zitat": "Original und Kopien kommen zu Ihnen zurück."},
-    {"aussage": "Berechtigungsnachweis beim Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."}
+    {
+      "aussage": "Einsendung anmelden und Begleitschein erhalten",
+      "zitat": "Sie melden die Einsendung an und erhalten einen Begleitschein."
+    },
+    {
+      "aussage": "Ohne Begleitschein keine Zuordnung",
+      "zitat": "Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen."
+    },
+    {
+      "aussage": "Nur die betreffenden Schlüssel senden",
+      "zitat": "Nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger."
+    },
+    {
+      "aussage": "Nicht lose verpacken",
+      "zitat": "Schlüssel nicht lose in einen einfachen Papierumschlag legen, sondern gepolstert beziehungsweise stabil verpacken."
+    },
+    {
+      "aussage": "Unverfolgter Brief ist riskant",
+      "zitat": "Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar."
+    },
+    {
+      "aussage": "Rücksendung von Original und Kopien",
+      "zitat": "Original und Kopien kommen zu Ihnen zurück."
+    },
+    {
+      "aussage": "Berechtigungsnachweis beim Schlüssel anfertigen",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "schluessel", "werkzeug"],
+    "objektklassen": [
+      "haende",
+      "schluessel",
+      "werkzeug"
+    ],
     "kamera": "haende",
     "camera_angle": "close, from the front and slightly above, the hands and the key fill the lower middle of the frame",
     "subject_main": "two bare hands wrapping a single steel key in a folded soft grey cloth on a light grey steel workbench",
@@ -38,7 +79,10 @@
       "A small stack of folded grey cloths lies at the edge of the bench, out of focus",
       "The bench is clean with faint traces of use"
     ],
-    "counts": ["exactly two hands", "exactly one key"],
+    "counts": [
+      "exactly two hands",
+      "exactly one key"
+    ],
     "scene_location": "a clean light grey steel workbench inside a small workshop in winter",
     "scene_details": [
       "Soft winter daylight comes from the upper left across the bench",
@@ -46,8 +90,15 @@
       "The background is softly blurred and empty",
       "A pale wooden stool stands out of focus at the far right"
     ],
-    "props_allowed": ["folded grey cloths out of focus"],
-    "props_forbidden": ["paper envelopes", "price tags", "a printed form", "cardboard boxes"],
+    "props_allowed": [
+      "folded grey cloths out of focus"
+    ],
+    "props_forbidden": [
+      "paper envelopes",
+      "price tags",
+      "a printed form",
+      "cardboard boxes"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "careful, calm handling; a key wrapped with care before it is sent",

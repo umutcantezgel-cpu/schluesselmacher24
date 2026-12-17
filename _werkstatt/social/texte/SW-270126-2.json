@@ -3,31 +3,74 @@
   "headline": "Hotels: Gäste, Personal, Rettungswege",
   "unterzeile": "Die Zimmerkarte öffnet nur das gebuchte Zimmer, Notausgänge bleiben frei.",
   "slides": [
-    {"titel": "Gäste, Personal, Rettungswege", "text": "Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben."},
-    {"titel": "Gästezimmer und Flure", "text": "Die Karte oder der Schlüssel öffnet nur das gebuchte Zimmer. Türen zu den Fluren sollen Rauch und Feuer aus den Zimmern zurückhalten."},
-    {"titel": "Notausgänge", "text": "Notausgänge lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf. In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig."},
-    {"titel": "Personal und Lieferung", "text": "Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Wer liefert, bekommt nur diesen Eingang."},
-    {"titel": "Unser Tipp vorab", "text": "Zählen Sie Zimmer, Gastbetten und Notausgänge und bringen Sie Grundrisse mit. Wir schauen uns die Türsituation an."}
+    {
+      "titel": "Gäste, Personal, Rettungswege",
+      "text": "Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben."
+    },
+    {
+      "titel": "Gästezimmer und Flure",
+      "text": "Die Karte oder der Schlüssel öffnet nur das gebuchte Zimmer. Nach der Begründung zur Muster-Verordnung sollen Türen zu den Fluren Rauch und Feuer aus den Zimmern zurückhalten."
+    },
+    {
+      "titel": "Notausgänge",
+      "text": "Notausgänge lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf. In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig."
+    },
+    {
+      "titel": "Personal und Lieferung",
+      "text": "Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Wer liefert, bekommt nur diesen Eingang."
+    },
+    {
+      "titel": "Unser Tipp vorab",
+      "text": "Nennen Sie uns die Zahl der Zimmer und Gastbetten und halten Sie Grundrisse mit Zimmern, Fluren, Notausgängen und Personalbereichen bereit. Wir schauen uns die Türsituation an."
+    }
   ],
-  "caption_instagram": "Ein Hotel braucht Schließtechnik, die drei Aufgaben zugleich erfüllt: Gäste erreichen ihr Zimmer, das Personal kommt an viele Türen, und die Rettungswege bleiben frei.\n\nDie Karte oder der Schlüssel öffnet nur das gebuchte Zimmer. Personalbereiche, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten.\n\nNotausgänge lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf. In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig.\n\nDie Muster-Beherbergungsstättenverordnung gilt erst von 13 Gastbetten an. Ihr Land kann davon abweichen. Welche Fassung bei Ihnen gilt, sagt die Bauaufsicht.\n\nWir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und klären mit Ihnen das passende System. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben. Die Karte oder der Schlüssel öffnet nur das gebuchte Zimmer.\n\nNotausgänge lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf. Die Muster-Beherbergungsstättenverordnung gilt erst von 13 Gastbetten an. Welche Fassung bei Ihnen gilt, sagt die Bauaufsicht.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Für Hotels und Pensionen verbindet die Schließtechnik drei Aufgaben: Gästezimmer, Personalbereiche und Rettungswege. Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben.\n\nDie Karte oder der Schlüssel öffnet nur das gebuchte Zimmer. Personalbereiche, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Wer liefert, bekommt nur den Lieferanteneingang.\n\nFür Notausgänge gilt: Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei. Türen im Verlauf von Fluchtwegen lassen sich von innen ohne besondere Hilfsmittel jederzeit leicht öffnen, solange Beschäftigte im Haus sind. In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig.\n\nDie Muster-Beherbergungsstättenverordnung gilt erst von 13 Gastbetten an. Ihr Land kann davon abweichen. Welche Fassung bei Ihnen gilt, sagt die Bauaufsicht.\n\nWir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und klären mit Ihnen das passende System. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Hotel und Pension brauchen Schließtechnik für Gästezimmer, Personalbereiche und Rettungswege. Die Karte öffnet nur das gebuchte Zimmer. Notausgänge lassen sich von innen ohne Schlüssel öffnen. Welche Muster-Vorschriften von 13 Gastbetten an gelten, klärt die Bauaufsicht. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Ein Hotel braucht Schließtechnik, die drei Aufgaben zugleich erfüllt: Gäste erreichen ihr Zimmer, das Personal kommt an viele Türen, und die Rettungswege bleiben frei.\n\nDie Karte oder der Schlüssel öffnet nur das gebuchte Zimmer. Personalbereiche, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten.\n\nNotausgänge lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf. In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig.\n\nDie Muster-Beherbergungsstättenverordnung gilt erst von 13 Gastbetten an. Ihr Land kann davon abweichen. Welche Fassung bei Ihnen gilt, sagt die Bauaufsicht.\n\nWir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und klären mit Ihnen das passende System.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben. Die Karte oder der Schlüssel öffnet nur das gebuchte Zimmer.\n\nNotausgänge lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf. Die Muster-Beherbergungsstättenverordnung gilt erst von 13 Gastbetten an. Welche Fassung bei Ihnen gilt, sagt die Bauaufsicht.",
+  "caption_linkedin": "Für Hotels und Pensionen verbindet die Schließtechnik drei Aufgaben: Gästezimmer, Personalbereiche und Rettungswege. Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben.\n\nDie Karte oder der Schlüssel öffnet nur das gebuchte Zimmer. Personalbereiche, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Wer liefert, bekommt nur den Lieferanteneingang.\n\nFür Notausgänge gilt: Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei. Türen im Verlauf von Fluchtwegen lassen sich von innen ohne besondere Hilfsmittel jederzeit leicht öffnen, solange Beschäftigte im Haus sind. In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig.\n\nDie Muster-Beherbergungsstättenverordnung gilt erst von 13 Gastbetten an. Ihr Land kann davon abweichen. Welche Fassung bei Ihnen gilt, sagt die Bauaufsicht.\n\nWir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und klären mit Ihnen das passende System.",
+  "caption_google": "Hotel und Pension brauchen Schließtechnik für Gästezimmer, Personalbereiche und Rettungswege. Die Karte öffnet nur das gebuchte Zimmer. Notausgänge lassen sich von innen ohne Schlüssel öffnen. Welche Muster-Vorschriften von 13 Gastbetten an gelten, klärt die Bauaufsicht.",
   "story_text": "Hotel und Pension: Gäste, Personal, Rettungswege",
-  "hashtags_thema": ["Hotelschließtechnik", "Rettungswege", "Beherbergung"],
+  "hashtags_thema": [
+    "Hotelschließtechnik",
+    "Rettungswege",
+    "Beherbergung"
+  ],
   "alt_text": "KI-generierte Illustration: ein heller Hotelflur mit einer Zimmertür aus Holz und am Ende eine graue Notausgangstür mit Stangenbeschlag.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Gäste, Personal und Rettungswege", "zitat": "Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben."},
-    {"aussage": "Karte öffnet nur das gebuchte Zimmer", "zitat": "Die Karte oder der Schlüssel öffnet nur das gebuchte Zimmer."},
-    {"aussage": "Notausgänge von innen ohne Schlüssel, nach außen", "zitat": "Lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf."},
-    {"aussage": "Keine Karussell- oder Schiebetür im reinen Notausgang", "zitat": "In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig."},
-    {"aussage": "Muster-Verordnung gilt ab 13 Gastbetten", "zitat": "Die Muster-Beherbergungsstättenverordnung gilt erst ab 13 Gastbetten."},
-    {"aussage": "Personal braucht andere Türen", "zitat": "Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten."},
-    {"aussage": "Fluchtwege ständig frei", "zitat": "Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei"}
+    {
+      "aussage": "Gäste, Personal und Rettungswege",
+      "zitat": "Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben."
+    },
+    {
+      "aussage": "Karte öffnet nur das gebuchte Zimmer",
+      "zitat": "Die Karte oder der Schlüssel öffnet nur das gebuchte Zimmer."
+    },
+    {
+      "aussage": "Notausgänge von innen ohne Schlüssel, nach außen",
+      "zitat": "Lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf."
+    },
+    {
+      "aussage": "Keine Karussell- oder Schiebetür im reinen Notausgang",
+      "zitat": "In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig."
+    },
+    {
+      "aussage": "Muster-Verordnung gilt ab 13 Gastbetten",
+      "zitat": "Die Muster-Beherbergungsstättenverordnung gilt erst ab 13 Gastbetten."
+    },
+    {
+      "aussage": "Personal braucht andere Türen",
+      "zitat": "Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten."
+    },
+    {
+      "aussage": "Fluchtwege ständig frei",
+      "zitat": "Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei"
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "gebaeude"],
+    "objektklassen": [
+      "tuer",
+      "gebaeude"
+    ],
     "kamera": "weit",
     "camera_angle": "wide view down a plain hotel corridor, the room door on the left and the grey emergency exit door at the far end sit in the middle of the frame, the lower third stays calm",
     "subject_main": "a light oak room door on the left of a plain hotel corridor and a grey steel emergency exit door with a push bar at the far end",
@@ -39,15 +82,26 @@
       "The corridor floor is plain light grey carpet with a fine woven texture",
       "The walls are pale and smooth, with a faint soft shadow along the ceiling"
     ],
-    "counts": ["exactly one room door", "exactly one emergency exit door"],
+    "counts": [
+      "exactly one room door",
+      "exactly one emergency exit door"
+    ],
     "scene_location": "a plain quiet hotel corridor in a small guesthouse in central Hesse in winter, calm and tidy",
     "scene_details": [
       "Soft daylight falls from a window far out of view at the end of the corridor",
       "A small wooden cabinet stands far out of focus at the side",
       "The ceiling is smooth and white and undecorated"
     ],
-    "props_allowed": ["a small wooden cabinet out of focus"],
-    "props_forbidden": ["keys hanging on hooks", "price tags", "paper documents", "name plates", "wheeled laundry carts"],
+    "props_allowed": [
+      "a small wooden cabinet out of focus"
+    ],
+    "props_forbidden": [
+      "keys hanging on hooks",
+      "price tags",
+      "paper documents",
+      "name plates",
+      "wheeled laundry carts"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm, clear escape routes and guest rooms that open only for their guests",

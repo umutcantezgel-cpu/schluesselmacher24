@@ -3,29 +3,105 @@
   "headline": "Gehäuse am Autoschlüssel defekt?",
   "unterzeile": "Oft reicht ein neues Gehäuse, wenn die vorhandene Elektronik passt",
   "slides": [
-    {"titel": "Oft reicht ein neues Gehäuse", "text": "Ist das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle. Die vorhandene Elektronik bleibt erhalten, wenn sie in das neue Gehäuse passt."},
-    {"titel": "Was im Gehäuse sitzt", "text": "Im Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder. Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie."},
-    {"titel": "Drei Fotos und der Fahrzeugschein", "text": "Zur Anfrage gehören Fahrzeug, drei Fotos und der Fahrzeugschein. Dafür zeigen Sie auch ein amtliches Ausweisdokument. Die Rückseite zeigt Teilenummern."},
-    {"titel": "Zusammengefasst", "text": "Den Schlüssel schicken Sie erst nach unserer Rückmeldung. Geht es bei Ihrem Schlüssel nicht, sagen wir Ihnen das, bevor Sie etwas einschicken."}
+    {
+      "titel": "Oft reicht ein neues Gehäuse",
+      "text": "Ist das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle. Die vorhandene Elektronik bleibt erhalten, wenn sie in das neue Gehäuse passt."
+    },
+    {
+      "titel": "Was im Gehäuse sitzt",
+      "text": "Im Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg."
+    },
+    {
+      "titel": "Drei Fotos und der Fahrzeugschein",
+      "text": "Sie geben das Fahrzeug an und senden den Fahrzeugschein und drei Fotos: die Tastenseite, die Rückseite mit allen Aufdrucken und die Spitze von vorne."
+    },
+    {
+      "titel": "Nachweis auch beim Gehäuse",
+      "text": "Auch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Sie zeigen Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "titel": "Erst Rückmeldung, dann einschicken",
+      "text": "Den Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben. Den Schlüssel schicken Sie erst nach unserer Rückmeldung."
+    }
   ],
-  "caption_instagram": "Das Gehäuse am Autoschlüssel ist gebrochen, oder die Tasten klemmen. Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt.\n\nIm Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg. Ob ein Teil sich tauschen lässt, sehen wir an Ihren Fotos.\n\nFür die Anfrage brauchen wir das Fahrzeug, drei Fotos Ihres Schlüssels und den Fahrzeugschein. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nDen Schlüssel schicken Sie erst nach unserer Rückmeldung. Geht es bei Ihrem Schlüssel nicht, sagen wir Ihnen das, bevor Sie etwas einschicken.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Gehäuse am Autoschlüssel gebrochen oder Tasten klemmen? Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nDen Schlüssel schicken Sie erst nach unserer Rückmeldung. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Ein defektes Gehäuse am Autoschlüssel ist oft kein Totalschaden. Für Fuhrparks, Firmen und Leasingnehmer lohnt der Blick auf die Reihenfolge.\n\nIst das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle. Die vorhandene Elektronik bleibt erhalten, wenn sie in das neue Gehäuse passt. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg.\n\nFür die Anfrage gehören das Fahrzeug, drei Fotos des Schlüssels und der Fahrzeugschein dazu. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nDen Schlüssel schicken Sie erst nach unserer Rückmeldung. Geht es nicht, sagen wir Ihnen das, bevor Sie etwas einschicken.\n\nFragen beantworten wir gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Gehäuse am Autoschlüssel defekt? Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt. Für Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Den Schlüssel schicken Sie erst nach unserer Rückmeldung. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Das Gehäuse am Autoschlüssel ist gebrochen, oder die Tasten klemmen. Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt.\n\nIm Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg. Ob ein Teil sich tauschen lässt, sehen wir an Ihren Fotos und am Schlüssel.\n\nIn der Anfrage geben Sie das Fahrzeug an und senden drei Fotos Ihres Schlüssels sowie den Fahrzeugschein. Den Preis nennen wir Ihnen, wenn wir die Fotos gesehen haben. Den Schlüssel schicken Sie erst nach unserer Rückmeldung.\n\nAuch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_facebook": "Gehäuse am Autoschlüssel gebrochen oder Tasten klemmen? Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt. Ob das bei Ihrem Schlüssel geht, prüfen wir vorher anhand Ihrer Fotos.\n\nAuch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nDen Schlüssel schicken Sie erst nach unserer Rückmeldung.",
+  "caption_linkedin": "Ein defektes Gehäuse am Autoschlüssel bedeutet nicht immer einen neuen Schlüssel. Für Fuhrparks, Firmen und Leasingnehmer lohnt der Blick auf die Reihenfolge.\n\nIst das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle. Die vorhandene Elektronik bleibt erhalten, wenn sie in das neue Gehäuse passt. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg.\n\nSo läuft es ab: Fahrzeug und Fotos senden, Preis erhalten, Schlüssel einschicken, Rückversand. Den Schlüssel schicken Sie erst nach unserer Rückmeldung. Für Schlüssel mit Elektronik empfehlen wir einen Versand mit Sendungsverfolgung.\n\nAuch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.",
+  "caption_google": "Gehäuse am Autoschlüssel defekt? Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt. Ob das geht, prüfen wir vorher anhand Ihrer Fotos. Den Schlüssel schicken Sie erst nach unserer Rückmeldung. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Autoschlüssel-Gehäuse defekt: oft reicht ein neues",
-  "hashtags_thema": ["Autoschlüssel", "Funkschlüssel", "Gehäuse"],
-  "alt_text": "KI-generierte Illustration: ein Autoschlüssel mit gebrochenem dunkelgrauem Gehäuse liegt auf einem hellen Tuch, daneben ein neues glattes schwarzes Gehäuse.",
+  "hashtags_thema": [
+    "Autoschlüssel",
+    "Funkschlüssel",
+    "Gehäuse"
+  ],
+  "alt_text": "KI-generierte Illustration: ein Autoschlüssel mit Riss im dunkelgrauen Gehäuse und losen Gummitasten auf einem hellen Tuch, davor ein neues glattes schwarzes Gehäuse.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Neues Gehäuse oft ausreichend", "zitat": "Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt."},
-    {"aussage": "Platine, Batterie, Transponder", "zitat": "Im Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder."},
-    {"aussage": "Platine kaputt: neuer Schlüssel", "zitat": "Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg."},
-    {"aussage": "Fahrzeugschlüssel: Ausweis und Fahrzeugschein", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
-    {"aussage": "Bei geschützten Profilen Nachweis", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."},
-    {"aussage": "Schlüssel erst nach Rückmeldung", "zitat": "Den Schlüssel schicken Sie erst nach unserer Rückmeldung"}
+    {
+      "aussage": "Neues Gehäuse oft ausreichend",
+      "zitat": "Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt."
+    },
+    {
+      "aussage": "Hülle tauschen",
+      "zitat": "Ist das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle."
+    },
+    {
+      "aussage": "Platine, Batterie, Transponder",
+      "zitat": "Im Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder."
+    },
+    {
+      "aussage": "Platine kaputt: neuer Schlüssel",
+      "zitat": "Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg."
+    },
+    {
+      "aussage": "Fotos und Schlüssel zeigen, was sich tauschen lässt",
+      "zitat": "Ob ein Teil sich tauschen lässt, sehen wir an Ihren Fotos und am Schlüssel."
+    },
+    {
+      "aussage": "Zur Anfrage: Fahrzeug, drei Fotos, Fahrzeugschein",
+      "zitat": "Darin geben Sie das Fahrzeug an und senden drei Fotos Ihres Schlüssels sowie den Fahrzeugschein."
+    },
+    {
+      "aussage": "Welche drei Fotos",
+      "zitat": "Die Vorderseite zeigt die Tastenseite vollständig, die Rückseite alle Aufdrucke."
+    },
+    {
+      "aussage": "Spitze von vorne",
+      "zitat": "Das dritte Bild zeigt die Spitze von vorne"
+    },
+    {
+      "aussage": "Preis nach den Fotos",
+      "zitat": "Den Preis nennen wir Ihnen, wenn wir die Fotos Ihres Schlüssels gesehen haben."
+    },
+    {
+      "aussage": "Schlüssel erst nach Rückmeldung",
+      "zitat": "Den Schlüssel schicken Sie erst nach unserer Rückmeldung"
+    },
+    {
+      "aussage": "Ablauf",
+      "zitat": "Fahrzeug und Fotos senden, Preis erhalten, Schlüssel einschicken, Rückversand."
+    },
+    {
+      "aussage": "Versand mit Sendungsverfolgung",
+      "zitat": "Für Schlüssel mit Elektronik empfehlen wir einen Versand mit Sendungsverfolgung."
+    },
+    {
+      "aussage": "Nachweis auch beim Gehäuse",
+      "zitat": "Auch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen."
+    },
+    {
+      "aussage": "Fahrzeugschlüssel: Ausweis und Fahrzeugschein",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "aussage": "Vollmacht bei fremdem Halter",
+      "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge."
+    }
   ],
   "motiv": {
-    "objektklassen": ["autoschluessel"],
+    "objektklassen": [
+      "autoschluessel"
+    ],
     "kamera": "makro",
     "camera_angle": "close view from the side at table height, the objects sit in the left half of the frame",
     "subject_main": "a car key with a cracked dark grey plastic housing lying on the left half of a pale cloth, a smooth new black housing lying in front of it",
@@ -37,15 +113,27 @@
       "The cloth is pale and smooth with soft folds",
       "No markings, engravings or printed parts are on any object"
     ],
-    "counts": ["exactly one car key", "exactly one new housing"],
+    "counts": [
+      "exactly one car key",
+      "exactly one new housing"
+    ],
     "scene_location": "a plain bench in a small workshop in winter, soft daylight from the side",
     "scene_details": [
       "A folded dark grey cloth lies at the far edge, out of focus",
       "The background is blurred into soft neutral grey",
       "No tools or packaging are visible"
     ],
-    "props_allowed": ["a folded cloth", "rubber button pads"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "vehicle parts with markings"],
+    "props_allowed": [
+      "a folded cloth",
+      "rubber button pads"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales",
+      "vehicle parts with markings"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "careful, practical honesty; a broken shell and a sound new one",

@@ -47,8 +47,9 @@ def slots() -> dict[str, dict]:
 
 
 FAKTEN = [("Name", "name"), ("Laden", "laden"), ("Öffnungszeiten Laden", "oeffnungszeiten_laden"), ("Einzugsgebiet", "einzugsgebiet"),
-          ("Festpreis (nur Türöffnung, Autoöffnung, Tresoröffnung, Zylindertausch, Sicherheitstechnik, Einbruchschutz)", "festpreis"),
-          ("Mehraufwand", "mehraufwand"), ("Nummer speichern", "nummer_speichern"), ("Nachweis Autoschlüssel und Profile", "berechtigung"),
+          ("Festpreis (nur Türöffnung, Autoöffnung, Sicherheitstechnik, Einbruchschutz)", "festpreis"),
+          ("Mehraufwand", "mehraufwand"), ("Nummer speichern", "nummer_speichern"), ("Nachweis Fahrzeugschlüssel (Auto, Motorrad)", "berechtigung_fahrzeug"),
+          ("Nachweis geschützte Profile (Haus- und Zylinderschlüssel)", "berechtigung_profil"),
           ("Nachweis Türöffnung", "berechtigung_tuer"), ("Nachweis Autoöffnung", "berechtigung_auto"),
           ("Nachweis Öffnung allgemein (Tresor und andere Öffnungen)", "berechtigung_oeffnung"),
           ("Nachweis Schlüssel anfertigen", "berechtigung_schluessel"), ("KI-Hinweis", "ki_hinweis")]
@@ -163,7 +164,17 @@ def pruefe(sid: str, still: bool = False) -> list[str]:
             b.append(f"Motiv unvollständig für den Prompt: {e}")
     if not still:
         print("OK" if not b else "\n".join(f"- {x}" for x in b))
+        for x in hinweise_zu(sid):
+            print(f"Hinweis: {x}")
     return b
+
+
+def hinweise_zu(sid: str) -> list[str]:
+    datei = TEXTE / f"{sid}.json"
+    try:
+        return pruefen.hinweise(json.loads(datei.read_text(encoding="utf-8")), slots()[sid])
+    except (OSError, json.JSONDecodeError, KeyError):
+        return []
 
 
 def main(argv: list[str]) -> int:
@@ -190,7 +201,14 @@ def main(argv: list[str]) -> int:
         for sid, b in fehler.items():
             print(sid, "·", "; ".join(b[:4]))
         print(f"{vorhanden} Texte, {vorhanden - len(fehler)} ohne Befund, {len(fehler)} mit Befund, {len(slots()) - vorhanden} fehlen")
+        mit_hinweis = {sid: h for sid in slots() if (h := hinweise_zu(sid))}
+        print(f"{len(mit_hinweis)} Texte mit weichem Hinweis (`hinweise` listet sie)")
         return 1 if fehler else 0
+    if argv[:1] == ["hinweise"]:
+        for sid in slots():
+            for x in hinweise_zu(sid):
+                print(sid, "·", x)
+        return 0
     print(__doc__)
     return 2
 

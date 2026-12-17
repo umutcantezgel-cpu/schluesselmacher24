@@ -3,24 +3,58 @@
   "headline": "Schlüssel nachmachen: so läuft es ab",
   "unterzeile": "Original mitbringen, Kopie im Laden, zu Hause ausprobieren",
   "slides": [],
-  "caption_instagram": "Die Kopie entsteht nach Ihrem Original. Sie bringen das Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original.\n\nWollen Sie vorher wissen, ob der passende Rohling da ist, erfragen Sie ihn am besten vorab am Telefon. Der Rohling lässt sich so auf Wunsch vorab klären, bevor Sie in den Laden kommen.\n\nZu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nBei Fragen beraten wir Sie gern im Laden in Wetzlar.",
-  "caption_facebook": "Schlüssel nachmachen: Sie bringen Ihr Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original.\n\nWollen Sie vorher wissen, ob der passende Rohling da ist, fragen Sie am besten vorab am Telefon nach. Zu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe ein kurzer Blick auf den Ablauf, wenn ein Schlüssel nachgemacht werden soll.\n\nDer Ablauf ist überschaubar. Sie bringen das Original in den Laden in der Langgasse in Wetzlar. Wir machen die Kopie nach Ihrem Original. Ob der passende Rohling vorhanden ist, klären Sie vorab am Telefon.\n\nZu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Schlüssel nachmachen: Bringen Sie Ihr Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original. Ob der passende Rohling da ist, erfragen Sie vorab am Telefon. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Die Kopie entsteht nach Ihrem Original. Sie bringen das Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original.\n\nWollen Sie vorher wissen, ob der passende Rohling da ist, erfragen Sie ihn am besten vorab am Telefon.\n\nZu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Schlüssel nachmachen: Sie bringen Ihr Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original.\n\nWollen Sie vorher wissen, ob der passende Rohling da ist, fragen Sie am besten vorab am Telefon nach. Zu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe ein kurzer Blick auf den Ablauf, wenn ein Schlüssel nachgemacht werden soll.\n\nDer Ablauf ist überschaubar. Sie bringen das Original in den Laden in der Langgasse in Wetzlar. Wir machen die Kopie nach Ihrem Original. Ob der passende Rohling vorhanden ist, klären Sie vorab am Telefon.\n\nZu Hause probieren Sie den neuen Schlüssel im Schloss aus.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_google": "Schlüssel nachmachen: Bringen Sie Ihr Original in den Laden in der Langgasse in Wetzlar. Dort machen wir die Kopie nach Ihrem Original. Ob der passende Rohling da ist, erfragen Sie vorab am Telefon. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
   "story_text": "Schlüssel nachmachen: Original bringen, Kopie im Laden",
-  "hashtags_thema": ["Schlüsselkopie", "Rohling", "Originalschlüssel"],
+  "hashtags_thema": [
+    "Schlüsselkopie",
+    "Rohling",
+    "Originalschlüssel"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Hände in grauen Ärmeln legen einen alten Hausschlüssel neben einen ungefrästen Rohling auf eine helle Holztheke.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Original in den Laden bringen", "zitat": "Sie bringen das Original in den Laden"},
-    {"aussage": "Kopie nach dem Original", "zitat": "Wir machen die Kopie nach Ihrem Original."},
-    {"aussage": "Rohling vorab am Telefon erfragen", "zitat": "Rohling auf Wunsch vorab am Telefon erfragen"},
-    {"aussage": "Probe im Schloss zu Hause", "zitat": "Zu Hause probieren Sie den neuen Schlüssel im Schloss aus."},
-    {"aussage": "Nachweis bei geschützten Profilen", "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."},
-    {"aussage": "Nachgemacht im Laden nach dem Original", "zitat": "Nachgemacht im Laden nach Ihrem Original"}
+    {
+      "aussage": "Original in den Laden bringen",
+      "zitat": "Sie bringen das Original in den Laden"
+    },
+    {
+      "aussage": "Kopie nach dem Original",
+      "zitat": "Wir machen die Kopie nach Ihrem Original."
+    },
+    {
+      "aussage": "Rohling vorab am Telefon erfragen",
+      "zitat": "Rohling auf Wunsch vorab am Telefon erfragen"
+    },
+    {
+      "aussage": "Probe im Schloss zu Hause",
+      "zitat": "Zu Hause probieren Sie den neuen Schlüssel im Schloss aus."
+    },
+    {
+      "aussage": "Nachweis bei geschützten Profilen",
+      "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."
+    },
+    {
+      "aussage": "Nachgemacht im Laden nach dem Original",
+      "zitat": "Nachgemacht im Laden nach Ihrem Original"
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    },
+    {
+      "aussage": "Eigentümer, Mieter mit Erlaubnis oder Auftrag",
+      "zitat": "Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schluessel", "haende", "werkzeug"],
+    "objektklassen": [
+      "schluessel",
+      "haende",
+      "werkzeug"
+    ],
     "kamera": "haende",
     "camera_angle": "close view from slightly above the counter, the hands enter from the bottom edge of the frame and are cut off at the wrists, the keys sit in the middle third",
     "subject_main": "two hands in plain grey sleeves placing an old house key next to an unmilled blank key on a light wooden counter",
@@ -32,15 +66,27 @@
       "The two keys lie parallel to each other with their blades pointing the same way",
       "A plain steel ring lies at the lower edge of the frame, out of focus"
     ],
-    "counts": ["exactly two hands", "exactly two keys"],
+    "counts": [
+      "exactly two hands",
+      "exactly two keys"
+    ],
     "scene_location": "a light wooden counter in a small workshop in winter, cool daylight from a window at the far left",
     "scene_details": [
       "A folded dark grey cloth lies at the far right edge, out of focus",
       "A few fine steel filings are scattered near the keys",
       "The background is calm and softly blurred"
     ],
-    "props_allowed": ["a folded dark grey cloth out of focus", "a few fine steel filings"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring scales", "other keys"],
+    "props_allowed": [
+      "a folded dark grey cloth out of focus",
+      "a few fine steel filings"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring scales",
+      "other keys"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "careful, practical copy of a key; the original brought in for a copy",

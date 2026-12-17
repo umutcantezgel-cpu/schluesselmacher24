@@ -3,25 +3,49 @@
   "headline": "Falle oder Riegel: was hält die Tür?",
   "unterzeile": "Die Falle rastet beim Zuziehen ein, der Riegel fährt beim Abschließen aus.",
   "slides": [],
-  "caption_instagram": "Die Tür ist zugezogen. Hält sie deshalb schon? Das hängt davon ab, was im Schloss arbeitet.\n\nDie Falle ist der schräge, federnde Teil im Schloss. Beim Zuziehen der Tür rastet sie von selbst ins Schließblech ein. Mit dem Drücker ziehen Sie sie zurück.\n\nDer Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen, und hält die Tür dann fest verschlossen. Ist die Tür nur zugezogen, hält sie allein die Falle.\n\nBei einer Mehrfachverriegelung greifen zusätzlich Riegel oder Bolzen an weiteren Punkten der Tür.\n\nWenn Sie wissen möchten, wie Ihre Tür verriegelt ist, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Zugezogen heißt nicht automatisch abgeschlossen. Im Schloss arbeiten zwei Teile unterschiedlich.\n\nDie Falle ist der schräge, federnde Teil im Schloss. Sie rastet beim Zuziehen der Tür von selbst ins Schließblech ein.\n\nDer Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen. Ist die Tür nur zugezogen, hält sie allein die Falle.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Ein Blick auf die Schlosstechnik lohnt sich, bevor es um Sicherheit an der Tür geht. Zwei Teile wirken beim Verschließen zusammen, und sie haben unterschiedliche Aufgaben.\n\nDie Falle ist der schräge, federnde Teil im Schloss. Beim Zuziehen der Tür rastet sie von selbst ins Schließblech ein. Mit dem Drücker ziehen Sie sie zurück.\n\nDer Riegel ist gerade und federt nicht. Er fährt erst aus, wenn abgeschlossen wird, und hält die Tür dann fest verschlossen. Ist die Tür nur zugezogen, hält sie allein die Falle.\n\nBei einer Mehrfachverriegelung greifen zusätzlich Riegel oder Bolzen an weiteren Punkten der Tür. Für Hausverwaltungen und Betriebe ist das ein Punkt, den man bei der Begehung im Blick behalten sollte.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
-  "caption_google": "Die Falle ist der schräge, federnde Teil im Schloss. Sie rastet beim Zuziehen der Tür ins Schließblech ein. Der Riegel fährt erst aus, wenn Sie abschließen. Ist die Tür nur zugezogen, hält allein die Falle. Beratung im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Die Tür ist zugezogen. Hält sie deshalb schon? Das hängt davon ab, was im Schloss arbeitet.\n\nDie Falle ist der schräge, federnde Teil im Schloss. Beim Zuziehen der Tür rastet sie von selbst ins Schließblech ein. Mit dem Drücker ziehen Sie sie zurück.\n\nDer Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen, und hält die Tür dann fest verschlossen. Ist die Tür nur zugezogen, hält sie allein die Falle.\n\nBei einer Mehrfachverriegelung greifen zusätzlich Riegel oder Bolzen an weiteren Punkten der Tür.",
+  "caption_facebook": "Zugezogen heißt nicht automatisch abgeschlossen. Im Schloss arbeiten zwei Teile unterschiedlich.\n\nDie Falle ist der schräge, federnde Teil im Schloss. Sie rastet beim Zuziehen der Tür von selbst ins Schließblech ein.\n\nDer Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen. Ist die Tür nur zugezogen, hält sie allein die Falle.",
+  "caption_linkedin": "Ein Blick auf die Schlosstechnik lohnt sich, bevor es um Sicherheit an der Tür geht. Zwei Teile wirken beim Verschließen zusammen, und sie haben unterschiedliche Aufgaben.\n\nDie Falle ist der schräge, federnde Teil im Schloss. Beim Zuziehen der Tür rastet sie von selbst ins Schließblech ein. Mit dem Drücker ziehen Sie sie zurück.\n\nDer Riegel ist gerade und federt nicht. Er fährt erst aus, wenn abgeschlossen wird, und hält die Tür dann fest verschlossen. Ist die Tür nur zugezogen, hält sie allein die Falle.\n\nBei einer Mehrfachverriegelung greifen zusätzlich Riegel oder Bolzen an weiteren Punkten der Tür.",
+  "caption_google": "Die Falle ist der schräge, federnde Teil im Schloss. Sie rastet beim Zuziehen der Tür ins Schließblech ein. Der Riegel fährt erst aus, wenn Sie abschließen. Ist die Tür nur zugezogen, hält allein die Falle.",
   "story_text": "Die Falle rastet ein, der Riegel fährt beim Abschließen aus",
-  "hashtags_thema": ["Schlosstechnik", "Haustür", "Sicherheitstechnik"],
-  "alt_text": "KI-generierte Illustration: eine Holztür in einem alten Flur mit Blick auf die Schmalseite, daneben das Schließblech im Rahmen, weiße Wand oben im Bild.",
+  "hashtags_thema": [
+    "Schlosstechnik",
+    "Haustür",
+    "Sicherheitstechnik"
+  ],
+  "alt_text": "KI-generierte Illustration: die Schmalseite einer alten Holztür mit einem gebürsteten Stahl-Schlossgehäuse, gegenüber im Rahmen das Schließblech, weiße Wand oben im Bild.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Falle als schräger, federnder Teil", "zitat": "Die Falle ist der schräge, federnde Teil im Schloss."},
-    {"aussage": "Falle rastet beim Zuziehen ein", "zitat": "Beim Zuziehen der Tür rastet sie von selbst ins Schließblech ein."},
-    {"aussage": "Riegel gerade und federt nicht", "zitat": "Der Riegel ist gerade und federt nicht."},
-    {"aussage": "Riegel fährt beim Abschließen aus", "zitat": "Er fährt erst aus, wenn Sie abschließen, und hält die Tür dann fest verschlossen."},
-    {"aussage": "Nur zugezogen hält die Falle allein", "zitat": "Ist die Tür nur zugezogen, hält sie allein die Falle."},
-    {"aussage": "Mehrfachverriegelung", "zitat": "Bei einer Mehrfachverriegelung greifen zusätzlich Riegel oder Bolzen an weiteren Punkten der Tür."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Falle als schräger, federnder Teil",
+      "zitat": "Die Falle ist der schräge, federnde Teil im Schloss."
+    },
+    {
+      "aussage": "Falle rastet beim Zuziehen ein",
+      "zitat": "Beim Zuziehen der Tür rastet sie von selbst ins Schließblech ein."
+    },
+    {
+      "aussage": "Riegel gerade und federt nicht",
+      "zitat": "Der Riegel ist gerade und federt nicht."
+    },
+    {
+      "aussage": "Riegel fährt beim Abschließen aus",
+      "zitat": "Er fährt erst aus, wenn Sie abschließen, und hält die Tür dann fest verschlossen."
+    },
+    {
+      "aussage": "Nur zugezogen hält die Falle allein",
+      "zitat": "Ist die Tür nur zugezogen, hält sie allein die Falle."
+    },
+    {
+      "aussage": "Mehrfachverriegelung",
+      "zitat": "Bei einer Mehrfachverriegelung greifen zusätzlich Riegel oder Bolzen an weiteren Punkten der Tür."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "schloss"],
+    "objektklassen": [
+      "tuer",
+      "schloss"
+    ],
     "kamera": "weit",
     "camera_angle": "wide shot from the hallway, the closed door edge with its lock case runs diagonally across the lower half of the frame",
     "subject_main": "the narrow edge of a closed old wooden door with a brushed steel lock case, and the matching strike plate in the door frame opposite",
@@ -33,15 +57,30 @@
       "Two round brass-coloured screws hold the strike plate in the wooden frame",
       "A thin dark gap runs between the door edge and the frame"
     ],
-    "counts": ["exactly one door", "exactly one lock case", "exactly one strike plate"],
+    "counts": [
+      "exactly one door",
+      "exactly one lock case",
+      "exactly one strike plate"
+    ],
     "scene_location": "the stone floored hallway of an old house in a small town in central Hesse in winter",
     "scene_details": [
       "The upper part of the frame is a plain whitewashed wall without any fixtures",
       "A worn wooden threshold lies along the bottom edge of the frame",
       "A coat hook without coats is out of focus on the far right"
     ],
-    "props_allowed": ["a worn wooden threshold", "a coat hook"],
-    "props_forbidden": ["keys", "padlocks", "house numbers", "mailboxes", "packaging", "price tags", "paper documents"],
+    "props_allowed": [
+      "a worn wooden threshold",
+      "a coat hook"
+    ],
+    "props_forbidden": [
+      "keys",
+      "padlocks",
+      "house numbers",
+      "mailboxes",
+      "packaging",
+      "price tags",
+      "paper documents"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm clarity about how a door latch holds; a closed door in a quiet hallway",

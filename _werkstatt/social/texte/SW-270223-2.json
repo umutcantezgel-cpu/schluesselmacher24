@@ -3,31 +3,74 @@
   "headline": "Wer öffnet in der Praxis welche Tür?",
   "unterzeile": "Empfang, Behandlung, Akten und Betäubungsmittel liegen dicht beieinander.",
   "slides": [
-    {"titel": "Praxis und Apotheke im Alltag", "text": "Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen in einer Praxis dicht beieinander. Wir planen, wer welche Tür öffnet."},
-    {"titel": "Praxiseingang und Behandlungsräume", "text": "Der Praxiseingang öffnet für alle Beschäftigten. Behandlungs- und Untersuchungsräume sind im Tagesbetrieb offen und nach Feierabend verschlossen."},
-    {"titel": "Akten, Server und Betäubungsmittel", "text": "Akten und Server sind nur für einen kleinen Kreis gedacht. Betäubungsmittel bewahren Praxen in einem Wertschutzschrank auf."},
-    {"titel": "Unser Tipp", "text": "Lassen Sie sich vor der Fertigung einen Schließplan zeigen. Dann sehen Sie, welcher Schlüssel welche Tür öffnet. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+    {
+      "titel": "Praxis und Apotheke im Alltag",
+      "text": "Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen in einer Praxis dicht beieinander. Wir planen, wer welche Tür öffnet."
+    },
+    {
+      "titel": "Praxiseingang und Behandlungsräume",
+      "text": "Der Praxiseingang öffnet für alle Beschäftigten. Behandlungs- und Untersuchungsräume sind im Tagesbetrieb offen und nach Feierabend verschlossen."
+    },
+    {
+      "titel": "Akten, Server und Betäubungsmittel",
+      "text": "Akten und Server sind nur für einen kleinen Kreis gedacht. Für Betäubungsmittel nutzen Arztpraxen einen Wertschutzschrank mit Widerstandsgrad 0 oder höher."
+    },
+    {
+      "titel": "Unser Tipp",
+      "text": "Lassen Sie sich vor der Fertigung einen Schließplan zeigen. Dann sehen Sie, welcher Schlüssel welche Tür öffnet."
+    }
   ],
-  "caption_instagram": "In einer Praxis oder Apotheke liegt vieles dicht beieinander: Empfang, Behandlungsräume, Akten und Betäubungsmittel. Deshalb planen wir vorab, wer welche Tür öffnet.\n\nDer Praxiseingang öffnet für alle Beschäftigte. In einem Haus mit mehreren Parteien lässt er sich in die Anlage des Hauses einbinden. Behandlungs- und Untersuchungsräume sind im Tagesbetrieb offen und nach Feierabend verschlossen.\n\nAkten und Server sind nur für einen kleinen Kreis gedacht. Betäubungsmittel bewahren Praxen in einem Wertschutzschrank auf. Apotheken schützen ihre Betriebsräume gegen unbefugten Zutritt.\n\nUnser Tipp: Lassen Sie sich vor der Fertigung einen Schließplan zeigen. Dann sehen Sie, welcher Schlüssel welche Tür öffnet.\n\nWir beraten Praxen und Apotheken gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen in einer Praxis dicht beieinander. Deshalb planen wir vorab, wer welche Tür öffnet.\n\nDer Praxiseingang öffnet für alle Beschäftigte. Behandlungs- und Untersuchungsräume sind im Tagesbetrieb offen und nach Feierabend verschlossen. Akten und Server sind nur für einen kleinen Kreis gedacht.\n\nApotheken schützen ihre Betriebsräume gegen unbefugten Zutritt. Wir beraten Praxen und Apotheken gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Für Arztpraxen und Apotheken beginnt Schließtechnik mit einer Frage: Wer darf wohin? Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen oft dicht beieinander. Deshalb planen wir vorab, wer welche Tür öffnet.\n\nDer Praxiseingang öffnet für alle Beschäftigte. In einem Haus mit mehreren Parteien lässt er sich in die Anlage des Hauses einbinden. Behandlungs- und Untersuchungsräume sind im Tagesbetrieb offen und nach Feierabend verschlossen.\n\nAkten und Server sind nur für einen kleinen Kreis gedacht. Betäubungsmittel bewahren Praxen in einem Wertschutzschrank auf. Apotheken schützen ihre Betriebsräume gegen unbefugten Zutritt.\n\nVor der Fertigung lohnt sich ein Schließplan, den man vorab prüfen kann. Sie sehen dann, welcher Schlüssel welche Tür öffnet. Wir beraten Praxen, Apotheken und Hausverwaltungen gern im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
-  "caption_google": "Für Arztpraxen und Apotheken planen wir vorab, wer welche Tür öffnet. Der Praxiseingang öffnet für alle Beschäftigte, Akten und Server sind nur für einen kleinen Kreis gedacht. Beratung im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "In einer Praxis oder Apotheke liegt vieles dicht beieinander: Empfang, Behandlungsräume, Akten und Betäubungsmittel. Deshalb planen wir vorab, wer welche Tür öffnet.\n\nDer Praxiseingang öffnet für alle Beschäftigte. In einem Haus mit mehreren Parteien lässt er sich in die Anlage des Hauses einbinden. Behandlungs- und Untersuchungsräume sind im Tagesbetrieb offen und nach Feierabend verschlossen.\n\nAkten und Server sind nur für einen kleinen Kreis gedacht. Für Betäubungsmittel nutzen Arztpraxen einen Wertschutzschrank mit Widerstandsgrad 0 oder höher. Apotheken schützen ihre Betriebsräume gegen unbefugten Zutritt.\n\nUnser Tipp: Lassen Sie sich vor der Fertigung einen Schließplan zeigen. Dann sehen Sie, welcher Schlüssel welche Tür öffnet.",
+  "caption_facebook": "Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen in einer Praxis dicht beieinander. Deshalb planen wir vorab, wer welche Tür öffnet.\n\nDer Praxiseingang öffnet für alle Beschäftigte. Behandlungs- und Untersuchungsräume sind im Tagesbetrieb offen und nach Feierabend verschlossen. Akten und Server sind nur für einen kleinen Kreis gedacht.\n\nApotheken schützen ihre Betriebsräume gegen unbefugten Zutritt.",
+  "caption_linkedin": "Für Arztpraxen und Apotheken beginnt Schließtechnik mit einer Frage: Wer darf wohin? Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen dicht beieinander. Deshalb planen wir vorab, wer welche Tür öffnet.\n\nDer Praxiseingang öffnet für alle Beschäftigte. In einem Haus mit mehreren Parteien lässt er sich in die Anlage des Hauses einbinden. Behandlungs- und Untersuchungsräume sind im Tagesbetrieb offen und nach Feierabend verschlossen.\n\nAkten und Server sind nur für einen kleinen Kreis gedacht. Für Betäubungsmittel nutzen Arztpraxen einen Wertschutzschrank mit Widerstandsgrad 0 oder höher. Apotheken schützen ihre Betriebsräume gegen unbefugten Zutritt.\n\nVor der Fertigung lohnt sich ein Schließplan, den man vorab prüfen kann. Sie sehen dann, welcher Schlüssel welche Tür öffnet.",
+  "caption_google": "Für Arztpraxen und Apotheken planen wir vorab, wer welche Tür öffnet. Der Praxiseingang öffnet für alle Beschäftigte, Akten und Server sind nur für einen kleinen Kreis gedacht.",
   "story_text": "Praxis und Apotheke: vorab planen, wer welche Tür öffnet",
-  "hashtags_thema": ["Arztpraxis", "Apotheke", "Schließplan"],
-  "alt_text": "KI-generierte Illustration: ein langer, leerer Klinikflur mit einer Reihe geschlossener heller Holztüren und gebürsteten Stahlgriffen.",
+  "hashtags_thema": [
+    "Arztpraxis",
+    "Apotheke",
+    "Schließplan"
+  ],
+  "alt_text": "KI-generierte Illustration: ein langer, leerer Klinikflur mit sechs geschlossenen hellen Holztüren und gebürsteten Stahlgriffen.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Empfang, Behandlung, Akten, Betäubungsmittel dicht beieinander", "zitat": "Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen in einer Praxis dicht beieinander."},
-    {"aussage": "Planung, wer welche Tür öffnet", "zitat": "Wir planen, wer welche Tür öffnet."},
-    {"aussage": "Praxiseingang für alle Beschäftigten", "zitat": "Öffnen alle Beschäftigten."},
-    {"aussage": "Behandlungsräume tagsüber offen", "zitat": "Tagsüber offen, nach Feierabend verschlossen."},
-    {"aussage": "Akten und Server nur für kleinen Kreis", "zitat": "Nur für einen kleinen Kreis."},
-    {"aussage": "Betäubungsmittel im Wertschutzschrank", "zitat": "Wertschutzschrank"},
-    {"aussage": "Schließplan zeigt Schlüssel und Tür", "zitat": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Empfang, Behandlung, Akten, Betäubungsmittel dicht beieinander",
+      "zitat": "Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen in einer Praxis dicht beieinander."
+    },
+    {
+      "aussage": "Planung, wer welche Tür öffnet",
+      "zitat": "Wir planen, wer welche Tür öffnet."
+    },
+    {
+      "aussage": "Praxiseingang für alle Beschäftigten",
+      "zitat": "Öffnen alle Beschäftigten."
+    },
+    {
+      "aussage": "Behandlungsräume tagsüber offen",
+      "zitat": "Tagsüber offen, nach Feierabend verschlossen."
+    },
+    {
+      "aussage": "Akten und Server nur für kleinen Kreis",
+      "zitat": "Nur für einen kleinen Kreis."
+    },
+    {
+      "aussage": "Betäubungsmittel im Wertschutzschrank",
+      "zitat": "Wertschutzschrank"
+    },
+    {
+      "aussage": "Schließplan zeigt Schlüssel und Tür",
+      "zitat": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."
+    },
+    {
+      "aussage": "Zertifizierter Wertschutzschrank in Arztpraxen",
+      "zitat": "Arztpraxen, Alten- und Pflegeheime und Teileinheiten von Krankenhäusern wie Stationen nutzen für Betäubungsmittel zertifizierte Wertschutzschränke"
+    }
   ],
   "motiv": {
-    "objektklassen": ["gebaeude", "tuer"],
+    "objektklassen": [
+      "gebaeude",
+      "tuer"
+    ],
     "kamera": "weit",
     "camera_angle": "wide shot down the length of the corridor from one end, the row of doors runs along the right side and the vanishing point sits in the upper middle of the frame",
     "subject_main": "a long empty clinic corridor with a row of closed pale timber doors on the right, each with a brushed steel lever handle",
@@ -37,17 +80,30 @@
       "The floor is pale grey linoleum with a faint sheen and no objects on it",
       "The ceiling is plain white without any fixtures",
       "The walls are pale and smooth, with a narrow dark skirting board along the floor",
-      "At the far end a single closed door closes the view"
+      "At the far end the corridor closes on a plain pale wall"
     ],
-    "counts": ["exactly one long corridor", "exactly six closed doors"],
+    "counts": [
+      "exactly one long corridor",
+      "exactly six closed doors"
+    ],
     "scene_location": "a quiet clinic corridor in a small medical building in central Hesse in winter",
     "scene_details": [
       "The lower third of the frame is an empty pale grey floor without objects",
       "Soft winter daylight comes from a window at the far end",
       "No one is in the corridor and nothing is parked along the walls"
     ],
-    "props_allowed": ["a rolled grey mat by the wall"],
-    "props_forbidden": ["signs", "carts", "cables", "packaging", "price tags", "paper documents", "keys"],
+    "props_allowed": [
+      "a rolled grey mat by the wall"
+    ],
+    "props_forbidden": [
+      "signs",
+      "carts",
+      "cables",
+      "packaging",
+      "price tags",
+      "paper documents",
+      "keys"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm and orderly protected rooms; a corridor of closed doors",

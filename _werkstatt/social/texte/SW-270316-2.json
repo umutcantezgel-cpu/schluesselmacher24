@@ -3,29 +3,66 @@
   "headline": "Schließtechnik für Gewerbe und Betriebe",
   "unterzeile": "Tore, Büros und externe Dienstleister mit unterschiedlichen Rechten",
   "slides": [
-    {"titel": "Wo Tore gesteuert werden", "text": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest."},
-    {"titel": "Büros mit eigenen Rechten", "text": "Büros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung."},
-    {"titel": "Externe Dienstleister", "text": "Wartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet."},
-    {"titel": "Unser Tipp: vorher planen", "text": "Sollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an. Sprechen Sie uns im Laden in Wetzlar an."}
+    {
+      "titel": "Wo Tore gesteuert werden",
+      "text": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest."
+    },
+    {
+      "titel": "Büros mit eigenen Rechten",
+      "text": "Büros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung."
+    },
+    {
+      "titel": "Externe Dienstleister",
+      "text": "Wartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet."
+    },
+    {
+      "titel": "Mehrere Standorte",
+      "text": "Sollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an."
+    }
   ],
-  "caption_instagram": "Lager, Tore und Büros brauchen unterschiedliche Lösungen. Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest.\n\nBüros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nSollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an. Ein Wandleser braucht keinen Türzylinder. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest. Büros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge, und die Rechte gelten je Abteilung.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Gewerbliche Schließtechnik folgt anderen Regeln als die Haustür. Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest.\n\nBüros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung. Ein Wandleser braucht dabei keinen Türzylinder, er prüft das Medium berührungslos und steuert darüber Tore, Schranken oder barrierefreie Zugänge an.\n\nExterne Dienstleister sind ein eigener Fall. Wartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nSollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an. Das klären wir vor der Umsetzung. Wir beraten Betriebe und Planer gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Die Rechte gelten je Abteilung, und externe Dienstleister bekommen nur die Türen, die sie brauchen. Wir beraten Gewerbekunden im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Lager, Tore und Büros brauchen unterschiedliche Lösungen. Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest.\n\nBüros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nSollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an. Ein Wandleser braucht keinen Türzylinder.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest. Büros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge, und die Rechte gelten je Abteilung.\n\nWartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.",
+  "caption_linkedin": "Gewerbliche Schließtechnik folgt anderen Regeln als die Haustür. Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Wer welches Tor öffnet, legen Sie je Gruppe fest.\n\nBüros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge. Die Rechte gelten je Abteilung. Ein Wandleser braucht dabei keinen Türzylinder, er prüft das Medium berührungslos und steuert darüber Tore, Schranken oder barrierefreie Zugänge an.\n\nExterne Dienstleister sind ein eigener Fall. Wartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet.\n\nSollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an. Das klären wir vor der Umsetzung.",
+  "caption_google": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern. Die Rechte gelten je Abteilung, und externe Dienstleister bekommen nur die Türen, die sie brauchen.",
   "story_text": "Gewerbe: Tore, Büros und Dienstleister mit eigenen Rechten",
-  "hashtags_thema": ["Gewerbe", "Zutrittstechnik", "Wandleser"],
+  "hashtags_thema": [
+    "Gewerbe",
+    "Zutrittstechnik",
+    "Wandleser"
+  ],
   "alt_text": "KI-generierte Illustration: der Rolltorhof eines kleinen Betriebs mit einem Lesegerät an einem Betonpfeiler neben dem grauen Tor, bei Winterwetter.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Wandleser steuert Tore", "zitat": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern."},
-    {"aussage": "Rechte je Gruppe", "zitat": "Wer welches Tor öffnet, legen Sie je Gruppe fest."},
-    {"aussage": "Büros mit elektronischen Zylindern", "zitat": "Büros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge."},
-    {"aussage": "Externe befristet", "zitat": "Wartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet."},
-    {"aussage": "Mehrere Standorte planen", "zitat": "Sollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an."},
-    {"aussage": "Kein Türzylinder nötig", "zitat": "Ein Wandleser braucht keinen Türzylinder."}
+    {
+      "aussage": "Wandleser steuert Tore",
+      "zitat": "Rolltore, Tiefgaragen und Schranken lassen sich über einen Wandleser ansteuern."
+    },
+    {
+      "aussage": "Rechte je Gruppe",
+      "zitat": "Wer welches Tor öffnet, legen Sie je Gruppe fest."
+    },
+    {
+      "aussage": "Büros mit elektronischen Zylindern",
+      "zitat": "Büros, Besprechung und Sozialräume bekommen elektronische Zylinder oder Beschläge."
+    },
+    {
+      "aussage": "Externe befristet",
+      "zitat": "Wartung, Reinigung oder Handwerk bekommen nur die Türen, die sie brauchen, und je nach System nur befristet."
+    },
+    {
+      "aussage": "Kein Türzylinder nötig",
+      "zitat": "Ein Wandleser braucht keinen Türzylinder."
+    },
+    {
+      "aussage": "Mehrere Standorte planen",
+      "zitat": "Sollen Beschäftigte an mehreren Standorten mit demselben Medium hinein, planen wir das von Anfang an."
+    }
   ],
   "motiv": {
-    "objektklassen": ["gebaeude", "elektronik"],
+    "objektklassen": [
+      "gebaeude",
+      "elektronik"
+    ],
     "kamera": "weit",
     "camera_angle": "wide eye level view across the yard, the gate runs across the middle of the frame",
     "subject_main": "a wide view of a small commercial yard with a closed grey roller shutter gate and a wall mounted reader on a concrete pillar beside it",
@@ -37,15 +74,25 @@
       "The building behind the gate is a plain flat roofed structure with no markings",
       "A bare tree stands at the far edge of the yard"
     ],
-    "counts": ["exactly one roller shutter gate", "exactly one reader"],
+    "counts": [
+      "exactly one roller shutter gate",
+      "exactly one reader"
+    ],
     "scene_location": "a small commercial yard at the edge of a town in late winter",
     "scene_details": [
       "Grey overcast sky above the flat roofs",
       "Puddles reflect the grey sky on the ground",
       "A stack of plain grey pallets stands far out of focus at the right"
     ],
-    "props_allowed": ["grey pallets out of focus"],
-    "props_forbidden": ["vehicles", "packaging", "price tags", "shop fronts"],
+    "props_allowed": [
+      "grey pallets out of focus"
+    ],
+    "props_forbidden": [
+      "vehicles",
+      "packaging",
+      "price tags",
+      "shop fronts"
+    ],
     "haende": false,
     "aussen": true,
     "intent_en": "robust and calm, access control for a business yard",

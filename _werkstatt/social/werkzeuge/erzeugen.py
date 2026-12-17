@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -39,7 +40,7 @@ def tag(wort: str) -> str:
     return "#" + "".join(t[:1].upper() + t[1:] for t in wort.replace("-", " ").split())
 
 
-def abschluss(slot: dict, kanal: str) -> str:
+def abschluss(slot: dict, kanal: str, post: dict | None = None) -> str:
     f = marke()["fakten"]
     zeilen = []
     titel = slot["quelle"]["titel"]
@@ -52,6 +53,8 @@ def abschluss(slot: dict, kanal: str) -> str:
                   f"Telefon {f['telefon']['wert']} · {f['web_anzeige']['wert']}")
     if slot["quelle"]["bereich"] in ONLINE:
         zeilen.append(f"Online bestellen: {f['onlineshop']['web']}")
+    elif post and re.search(r"SCHLÜSSELMACHER24|Onlineshop", post.get(f"caption_{kanal}", "")):
+        zeilen.append(f"Onlineshop: {f['onlineshop']['web']}")
     zeilen.append(f"Bild: {f['ki_hinweis']['wert']}")
     return "\n\n".join(zeilen)
 
@@ -71,7 +74,7 @@ def hashtags(slot: dict, post: dict, kanal: str) -> list[str]:
 
 def fertig(slot: dict, post: dict, kanal: str) -> str:
     text = post[f"caption_{kanal}"].strip()
-    teile = [text, abschluss(slot, kanal)]
+    teile = [text, abschluss(slot, kanal, post)]
     tags = hashtags(slot, post, kanal)
     if tags:
         teile.append(" ".join(tags))
@@ -84,6 +87,21 @@ def bilder(sid: str, slot: dict, post: dict) -> dict:
         b["folien"] = [f"bilder/{sid}/folie-{i}.jpg" for i in range(1, len(post["slides"]) + 3)]
         b["karussell_pdf"] = f"bilder/{sid}/karussell.pdf"
     return b
+
+
+VORAB = [
+    (re.compile(r"§|Bauordnung|\bMBO\b|\bASR\b|Arbeitsstätten|\bBGB\b|\bWEG\b|Wohnungseigentum|Mietrecht|Gesetz|Verordnung|"
+                r"Richtlinie|Haftung|haftet|verpflichtet|vorgeschrieben"), "Rechtsaussage: vor Veröffentlichung prüfen (R10)"),
+    (re.compile(r"Schaltfläche|Konfigurator|auf unserer (?:Web)?[Ss]eite|im Ratgeber|Begleitschein|Projekt erfassen|im Shop"),
+     "Verweis auf eine Funktion der Webseite (Konfigurator, Begleitschein, Shop): vor Veröffentlichung prüfen, ob sie live ist und welche Seite gemeint ist"),
+]
+
+
+def vorab_pruefen(post: dict) -> list[str]:
+    alles = "\n".join([post.get("headline", ""), post.get("unterzeile", ""), post.get("caption_instagram", ""),
+                        post.get("caption_facebook", ""), post.get("caption_linkedin", ""), post.get("caption_google", "")]
+                       + [f"{s.get('titel', '')} {s.get('text', '')}" for s in post.get("slides", [])])
+    return [grund for muster, grund in VORAB if muster.search(alles)]
 
 
 def los_kopf(n: int, von: int, bis: int, offen: int) -> list[str]:
@@ -127,6 +145,7 @@ def main() -> int:
             "text": {k: fertig(slot, post, k) for k in ("instagram", "facebook", "linkedin", "google")},
             "bilder": bilder(sid, slot, post), "textzone": slot["textzone"],
             "quelle": slot["quelle"], "belege": post["belege"], "prompt": f"p/{sid}.txt",
+            "vorab_pruefen": vorab_pruefen(post),
         })
     for n, reihen in sorted(lose.items()):
         von, bis = (n - 1) * LOS_GROESSE + 1, min(n * LOS_GROESSE, len(alle))
@@ -138,14 +157,16 @@ def main() -> int:
         w = csv.writer(f, delimiter=";")
         w.writerow(["nr", "id", "datum", "wochentag", "uhrzeit", "saeule", "serie", "format", "headline", "unterzeile",
                     "instagram", "facebook", "linkedin", "google", "story_text", "alt_text", "bild_feed", "bild_story",
-                    "bild_google", "karussell_pdf", "quelle"])
+                    "bild_google", "karussell_pdf", "quelle", "vorab_pruefen"])
         for p in plan:
             w.writerow([p["nr"], p["id"], p["datum"], p["wochentag"], p["uhrzeit"], p["saeule"], p["serie"], p["format"],
                         p["headline"], p["unterzeile"], p["text"]["instagram"], p["text"]["facebook"], p["text"]["linkedin"],
                         p["text"]["google"], p["story_text"], p["alt_text"], p["bilder"]["feed"], p["bilder"]["story"],
-                        p["bilder"]["google"], p["bilder"].get("karussell_pdf", ""), p["quelle"]["datei"]])
+                        p["bilder"]["google"], p["bilder"].get("karussell_pdf", ""), p["quelle"]["datei"],
+                        " | ".join(p["vorab_pruefen"])])
     if zeilen_info:
-        print(f"{len(plan)} Prompts (Zeilen {min(zeilen_info)} bis {max(zeilen_info)}), {len(offen)} offen, {len(lose)} Lose")
+        print(f"{len(plan)} Prompts (Zeilen {min(zeilen_info)} bis {max(zeilen_info)}), {len(offen)} offen, {len(lose)} Lose, "
+              f"{sum(1 for p in plan if p['vorab_pruefen'])} mit Hinweis vor Veröffentlichung")
     for sid, b in offen[:10]:
         print("offen", sid, "·", "; ".join(b[:3]))
     return 0

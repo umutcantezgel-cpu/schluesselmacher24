@@ -3,55 +3,113 @@
   "headline": "Profilzylinder messen: zwei Maße",
   "unterzeile": "Maß A nach außen, Maß B nach innen, ab der Mitte der Stulpschraube",
   "slides": [
-    {"titel": "Zuerst die Stulpschraube", "text": "Das ist die Schraube in der Türkante, die den Zylinder hält. Von ihrer Mitte aus messen Sie beide Maße."},
-    {"titel": "Maß A nach außen", "text": "Messen Sie von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür."},
-    {"titel": "Maß B nach innen", "text": "Messen Sie von der Mitte der Stulpschraube bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht."},
-    {"titel": "Tipp: jede Tür einzeln", "text": "Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie sie getrennt. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere."}
+    {
+      "titel": "Zuerst die Stulpschraube",
+      "text": "Das ist die Schraube in der Türkante, die den Zylinder hält. Von ihrer Mitte aus messen Sie beide Maße."
+    },
+    {
+      "titel": "Maß A nach außen",
+      "text": "Messen Sie von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür."
+    },
+    {
+      "titel": "Maß B nach innen",
+      "text": "Messen Sie von der Mitte der Stulpschraube bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht."
+    },
+    {
+      "titel": "Tipp: jede Tür einzeln",
+      "text": "Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie sie getrennt. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere."
+    }
   ],
-  "caption_instagram": "Wer einen Profilzylinder neu bestellen will, misst zwei Längen. So gehen Sie vor.\n\nSie messen zwei Längen ab der Mitte der Stulpschraube. Das ist die Schraube in der Türkante, die den Zylinder hält.\n\nMaß A ist die Länge nach außen, von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite. Maß B ist die Länge nach innen, bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht.\n\nTipp: Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie jede Tür einzeln. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.\n\nWischen Sie durch die Folien für die Kurzfassung. Haben Sie Fragen zu Ihrer Tür? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "So messen Sie einen Profilzylinder: Sie brauchen zwei Längen, jeweils ab der Mitte der Stulpschraube gemessen.\n\nMaß A ist die Länge nach außen, Maß B die Länge nach innen. Ein Halbzylinder hat kein Maß B.\n\nTüren desselben Gebäudes haben oft verschiedene Maße. Notieren Sie jede Tür einzeln. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.\n\nFragen zu Ihrer Tür? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Hier die Kurzanleitung, wie Sie Profilzylinder richtig messen.\n\nZuerst die Stulpschraube suchen: Das ist die Schraube in der Türkante, die den Zylinder hält. Sie messen zwei Längen ab der Mitte der Stulpschraube.\n\nMaß A ist die Länge nach außen, von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür. Maß B ist die Länge nach innen, bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht.\n\nFür Hausverwaltungen und Planer mit mehreren Türen gilt: Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie sie getrennt, bevor Sie bestellen. Messen Sie jede Tür einzeln.\n\nLiegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Bei Fragen zu Ihrer Anlage beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "So messen Sie einen Profilzylinder: Messen Sie zwei Längen ab der Mitte der Stulpschraube. Maß A nach außen, Maß B nach innen. Messen Sie jede Tür einzeln. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Wer einen Profilzylinder neu bestellen will, misst zwei Längen. So gehen Sie vor.\n\nSuchen Sie zuerst die Stulpschraube. Das ist die Schraube in der Türkante, die den Zylinder hält. Von ihrer Mitte aus messen Sie beide Maße.\n\nMaß A ist die Länge nach außen, von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür. Maß B ist die Länge nach innen, bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht.\n\nLiegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Türen desselben Gebäudes haben oft verschiedene Maße. Messen Sie deshalb jede Tür einzeln und notieren Sie die Maße getrennt.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "So messen Sie einen Profilzylinder: Sie brauchen zwei Längen, jeweils ab der Mitte der Stulpschraube gemessen. Das ist die Schraube in der Türkante, die den Zylinder hält.\n\nMaß A ist die Länge nach außen, Maß B die Länge nach innen. Ein Halbzylinder hat kein Maß B.\n\nTüren desselben Gebäudes haben oft verschiedene Maße. Messen Sie jede Tür einzeln. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.",
+  "caption_linkedin": "Hier die Kurzanleitung, wie Sie Profilzylinder richtig messen.\n\nZuerst die Stulpschraube suchen: Das ist die Schraube in der Türkante, die den Zylinder hält. Sie messen zwei Längen ab der Mitte der Stulpschraube.\n\nMaß A ist die Länge nach außen, von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür. Maß B ist die Länge nach innen, bis zum Ende auf der Innenseite. Ein Halbzylinder hat dieses Maß nicht.\n\nFür Hausverwaltungen und Planer mit mehreren Türen gilt: Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie sie getrennt, bevor Sie den Konfigurator öffnen. Messen Sie jede Tür einzeln.\n\nLiegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.",
+  "caption_google": "So messen Sie einen Profilzylinder: Messen Sie zwei Längen ab der Mitte der Stulpschraube. Maß A nach außen, Maß B nach innen. Messen Sie jede Tür einzeln. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.",
   "story_text": "Profilzylinder messen: Maß A und Maß B",
-  "hashtags_thema": ["Profilzylinder", "Schließzylinder", "Zylindermaße"],
-  "alt_text": "KI-generierte Illustration: die Kante einer unlackierten Kiefertür liegt von oben gesehen auf einer hellen Werkbank, daneben ein Stahlmaßstab.",
+  "hashtags_thema": [
+    "Profilzylinder",
+    "Schließzylinder",
+    "Zylindermaße"
+  ],
+  "alt_text": "KI-generierte Illustration: ein Profilzylinder aus Messing mit ungleich langen Hälften liegt von oben gesehen auf einer hellen Werkbank, darunter die lange Stulpschraube.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Zwei Längen ab der Stulpschraube", "zitat": "Sie messen zwei Längen ab der Mitte der Stulpschraube"},
-    {"aussage": "Was die Stulpschraube ist", "zitat": "Das ist die Schraube in der Türkante, die den Zylinder hält."},
-    {"aussage": "Maß A nach außen", "zitat": "Maß A ist die Länge nach außen."},
-    {"aussage": "Maß B nach innen", "zitat": "Maß B ist die Länge nach innen."},
-    {"aussage": "Halbzylinder ohne Maß B", "zitat": "Ein Halbzylinder hat dieses Maß nicht."},
-    {"aussage": "Verschiedene Maße je Tür", "zitat": "Türen desselben Gebäudes haben oft verschiedene Maße."},
-    {"aussage": "Nächste längere Länge", "zitat": "Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere."}
+    {
+      "aussage": "Zwei Längen ab der Stulpschraube",
+      "zitat": "Sie messen zwei Längen ab der Mitte der Stulpschraube"
+    },
+    {
+      "aussage": "Was die Stulpschraube ist",
+      "zitat": "Das ist die Schraube in der Türkante, die den Zylinder hält."
+    },
+    {
+      "aussage": "Beide Maße ab der Mitte",
+      "zitat": "Von ihrer Mitte aus messen Sie beide Maße."
+    },
+    {
+      "aussage": "Maß A nach außen",
+      "zitat": "Messen Sie von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür."
+    },
+    {
+      "aussage": "Maß B nach innen",
+      "zitat": "Maß B ist die Länge nach innen."
+    },
+    {
+      "aussage": "Halbzylinder ohne Maß B",
+      "zitat": "Ein Halbzylinder hat dieses Maß nicht."
+    },
+    {
+      "aussage": "Verschiedene Maße je Tür",
+      "zitat": "Türen desselben Gebäudes haben oft verschiedene Maße."
+    },
+    {
+      "aussage": "Jede Tür einzeln",
+      "zitat": "Messen Sie jede Tür einzeln."
+    },
+    {
+      "aussage": "Nächste längere Länge",
+      "zitat": "Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "werkzeug"],
+    "objektklassen": [
+      "zylinder"
+    ],
     "kamera": "draufsicht",
-    "camera_angle": "straight top down view over the edge of a pine door lying flat on a bench, the door edge runs across the middle of the frame",
-    "subject_main": "the edge of an unpainted pine door lying flat on a light wooden workbench, seen straight from above, with a small steel rule lying across the door edge",
+    "camera_angle": "straight overhead view onto a pale wooden workbench, the cylinder and the screw lie in the lower half of the frame and the upper half stays calm and empty",
+    "subject_main": "a brass double profile cylinder lying on its side on a pale wooden workbench, with its long steel fixing screw lying parallel just below it",
     "subject_details": [
-      "The door edge shows the end grain of the planks and a narrow strip of worn varnish",
-      "A round hole for a lock is drilled into the door edge near its middle",
-      "The steel rule lies across the door edge at a right angle, its scale turned away from the camera",
-      "The rule is folded on one hinge and shows smooth brushed steel with no marks visible",
-      "Fine saw marks run across the planks of the door edge",
-      "The bench top is clean and shows faint traces of use"
+      "The cylinder body is brushed brass with a small steel cam sitting in a slot between its two halves",
+      "One half of the cylinder is visibly longer than the other, so the cam sits off centre",
+      "A small threaded hole for the fixing screw sits in the lower web directly below the cam",
+      "The long fixing screw is plain steel with a flat slotted head and a fine thread",
+      "Both parts lie flat and parallel to the lower edge of the frame",
+      "A soft shadow falls to the lower right of both parts"
     ],
-    "counts": ["exactly one door", "exactly one steel rule"],
-    "scene_location": "a clean wooden workbench inside a small workshop in winter, with soft daylight from a window at the side",
+    "counts": [
+      "exactly one profile cylinder",
+      "exactly one fixing screw"
+    ],
+    "scene_location": "a pale wooden workbench in a small workshop in winter, the surface clean and empty apart from the cylinder and the screw",
     "scene_details": [
-      "A folded dark grey cloth lies at the far edge of the bench, out of focus",
-      "A row of hand tools rests far in the background, out of focus",
-      "The light is even and soft, and the wood grain looks warm"
+      "Soft daylight comes from a window on the left",
+      "The wood grain of the bench runs from left to right",
+      "The upper half of the frame is plain bench surface without any objects"
     ],
-    "props_allowed": ["folded grey cloth", "hand tools out of focus"],
-    "props_forbidden": ["readable scales and numbers", "packaging", "price tags", "paper documents"],
+    "props_allowed": [
+      "a plain pale wooden bench surface"
+    ],
+    "props_forbidden": [
+      "rulers or tape measures with scales",
+      "keys",
+      "packaging",
+      "price tags",
+      "paper documents"
+    ],
     "haende": false,
     "aussen": false,
-    "intent_en": "careful preparation before ordering the right cylinder",
-    "story_en": "a wooden door edge measured carefully on a clean workbench",
-    "focus_point_en": "the steel rule across the door edge",
-    "pruefen_de": "Eine Tür und ein Stahlmaßstab, Maßstab zum Betrachter abgewandt, keine Zahlen, keine Schrift, keine Menschen, obere Bildhälfte ruhig für Text."
+    "intent_en": "clear orientation before measuring; the two halves of a cylinder at a glance",
+    "story_en": "a profile cylinder and its fixing screw laid out calmly on a workbench before measuring",
+    "focus_point_en": "the cam and the screw hole between the two halves of the cylinder",
+    "pruefen_de": "Genau ein Profilzylinder mit ungleich langen Hälften und genau eine Stulpschraube, keine Schlüssel, kein Maßband, keine Schrift oder Zahlen, obere Bildhälfte ruhig für Text."
   }
 }

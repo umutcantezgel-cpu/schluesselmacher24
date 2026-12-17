@@ -3,29 +3,66 @@
   "headline": "DIN 18252 kurz erklärt",
   "unterzeile": "Was die Norm für Profilzylinder festlegt und wo ihre Grenzen liegen",
   "slides": [
-    {"titel": "Was regelt DIN 18252?", "text": "Die Norm legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest."},
-    {"titel": "Austauschbar durch genormte Maße", "text": "Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind."},
-    {"titel": "Zwei Längen zählen", "text": "Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube."},
-    {"titel": "Tipp: Klassen und Ausnahmen prüfen", "text": "Für Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen. Rundzylinder und Ovalzylinder sind nicht erfasst."}
+    {
+      "titel": "Was regelt DIN 18252?",
+      "text": "Die Norm legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest."
+    },
+    {
+      "titel": "Austauschbar durch genormte Maße",
+      "text": "Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind."
+    },
+    {
+      "titel": "Zwei Längen zählen",
+      "text": "Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube."
+    },
+    {
+      "titel": "Tipp: Klassen und Ausnahmen prüfen",
+      "text": "Für Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen. Rundzylinder und Ovalzylinder sind nicht erfasst."
+    }
   ],
-  "caption_instagram": "DIN 18252 ist die Norm für Profilzylinder. Sie legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest.\n\nDas Ziel ist Austauschbarkeit. Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind. Die Norm ergänzt DIN EN 1303.\n\nFür den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube.\n\nFür Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen. Rundzylinder und Ovalzylinder sind nicht erfasst.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "DIN 18252 legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für Profilzylinder fest. Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind.\n\nFür den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube. Für Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen.\n\nRundzylinder und Ovalzylinder sind nicht erfasst. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen, Betriebe und Planer ist DIN 18252 eine Norm, die man kennen sollte, wenn Zylinder ausgetauscht werden.\n\nDie Norm legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest. Sie ergänzt DIN EN 1303 und soll sichern, dass Profilzylinder in passend vorgerichtete Schlösser und Beschläge austauschbar sind.\n\nWeil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind. Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube.\n\nFür Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen. Rundzylinder und Ovalzylinder sind nicht erfasst, die Norm gilt für sie also nicht.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "DIN 18252 legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für Profilzylinder fest. Weil die Maße genormt sind, passen Profilzylinder nach dieser Norm in vorgerichtete Schlösser. Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "DIN 18252 ist die Norm für Profilzylinder. Sie legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest.\n\nDas Ziel ist Austauschbarkeit. Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind. Die Norm ergänzt DIN EN 1303.\n\nFür den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube.\n\nFür Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen. Rundzylinder und Ovalzylinder sind nicht erfasst.",
+  "caption_facebook": "DIN 18252 legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für Profilzylinder fest. Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind.\n\nFür den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube. Für Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen.\n\nRundzylinder und Ovalzylinder sind nicht erfasst.",
+  "caption_linkedin": "Für Hausverwaltungen, Betriebe und Planer ist DIN 18252 eine Norm, die man kennen sollte, wenn Zylinder ausgetauscht werden.\n\nDie Norm legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest. Sie ergänzt DIN EN 1303 und soll sichern, dass Profilzylinder in passend vorgerichtete Schlösser und Beschläge austauschbar sind.\n\nWeil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind. Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube.\n\nFür Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen. Rundzylinder und Ovalzylinder sind nicht erfasst, die Norm gilt für sie also nicht.",
+  "caption_google": "DIN 18252 legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für Profilzylinder fest. Weil die Maße genormt sind, passen Profilzylinder nach dieser Norm in vorgerichtete Schlösser. Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube.",
   "story_text": "DIN 18252: was die Norm für Profilzylinder festlegt",
-  "hashtags_thema": ["Profilzylinder", "Schließzylinder", "DIN18252"],
+  "hashtags_thema": [
+    "Profilzylinder",
+    "Schließzylinder",
+    "DIN18252"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Profilzylinder aus Stahl mit unterschiedlicher Länge liegen nebeneinander auf einer hellgrauen Werkbank.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Die Norm legt Begriffe, Maße, Anforderungen und Kennzeichnung fest", "zitat": "Die Norm legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest."},
-    {"aussage": "Die Norm ergänzt DIN EN 1303", "zitat": "Sie ergänzt DIN EN 1303"},
-    {"aussage": "Austausch in vorgerichtete Schlösser", "zitat": "Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind."},
-    {"aussage": "Zwei Längen ab der Mitte der Stulpschraube", "zitat": "Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube."},
-    {"aussage": "Eigene Klassen für Panik und Schließanlagen", "zitat": "Für Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen."},
-    {"aussage": "Rundzylinder und Ovalzylinder sind nicht erfasst", "zitat": "Rundzylinder und Ovalzylinder sind nicht erfasst."}
+    {
+      "aussage": "Die Norm legt Begriffe, Maße, Anforderungen und Kennzeichnung fest",
+      "zitat": "Die Norm legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest."
+    },
+    {
+      "aussage": "Die Norm ergänzt DIN EN 1303",
+      "zitat": "Sie ergänzt DIN EN 1303"
+    },
+    {
+      "aussage": "Austausch in vorgerichtete Schlösser",
+      "zitat": "Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind."
+    },
+    {
+      "aussage": "Zwei Längen ab der Mitte der Stulpschraube",
+      "zitat": "Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube."
+    },
+    {
+      "aussage": "Eigene Klassen für Panik und Schließanlagen",
+      "zitat": "Für Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen."
+    },
+    {
+      "aussage": "Rundzylinder und Ovalzylinder sind nicht erfasst",
+      "zitat": "Rundzylinder und Ovalzylinder sind nicht erfasst."
+    }
   ],
   "motiv": {
-    "objektklassen": ["zylinder", "schloss"],
+    "objektklassen": [
+      "zylinder",
+      "schloss"
+    ],
     "kamera": "halbnah",
     "camera_angle": "low side view at the height of the bench top, both cylinders lie parallel in the right two thirds of the frame, the left third is empty bench",
     "subject_main": "two satin steel euro profile cylinders of different lengths lying side by side on a light grey bench, the longer one at the front",
@@ -37,15 +74,27 @@
       "The metal bodies show fine machining marks along their length",
       "A few small metal chips lie on the bench near the shorter cylinder"
     ],
-    "counts": ["exactly two cylinders", "exactly one longer cylinder"],
+    "counts": [
+      "exactly two cylinders",
+      "exactly one longer cylinder"
+    ],
     "scene_location": "a light grey steel workbench in a small workshop in winter, daylight from the far right, a calm dark background",
     "scene_details": [
       "The bench shows faint traces of use but no dirt",
       "A dark grey cloth lies folded at the far end of the bench",
       "The background is softly out of focus and dark"
     ],
-    "props_allowed": ["a folded dark grey cloth", "small metal chips"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring scales", "keys"],
+    "props_allowed": [
+      "a folded dark grey cloth",
+      "small metal chips"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring scales",
+      "keys"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm, precise explanation of a standard; two cylinders compared side by side",

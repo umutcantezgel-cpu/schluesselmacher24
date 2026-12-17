@@ -3,25 +3,54 @@
   "headline": "Alarmtechnik: Melder an Tür und Fenster",
   "unterzeile": "Die Anlage erkennt, wenn an Tür, Fenster oder im Raum etwas geschieht",
   "slides": [],
-  "caption_instagram": "Eine Alarmanlage erkennt, wenn an Tür, Fenster oder im Raum etwas geschieht. Hier steht, wie wir sie planen.\n\nWir planen Alarmanlagen mit Meldern und Kontakten. Zur Anlage gehören eine Alarmzentrale mit Bedienteil oder App, Bewegungsmelder für Innenräume und Glasbruchsensoren an gefährdeten Scheiben.\n\nKontakte an Türen und Fenstern, die von außen erreichbar sind, gehören ebenfalls zur Planung.\n\nDen ersten Schritt machen Sie mit dem Sicherheitscheck auf unserer Website. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Alarmanlagen erkennen, wenn an Tür, Fenster oder im Raum etwas geschieht. Wir planen sie mit Meldern und Kontakten.\n\nZur Anlage gehören eine Alarmzentrale mit Bedienteil oder App, Bewegungsmelder für Innenräume und Glasbruchsensoren an gefährdeten Scheiben.\n\nStarten Sie den Sicherheitscheck auf unserer Website. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Alarmtechnik ist Planung. Eine gute Anlage erkennt früh, was an Tür, Fenster oder im Raum geschieht.\n\nWir planen Alarmanlagen mit Meldern und Kontakten. Zur Anlage gehören eine Alarmzentrale mit Bedienteil oder App, Bewegungsmelder für Innenräume und Glasbruchsensoren an gefährdeten Scheiben.\n\nKontakte an Türen und Fenstern, die von außen erreichbar sind, gehören zur Planung, ebenso die Glasbruchsensoren an gefährdeten Scheiben.\n\nFür Hausverwaltungen, Planer und Betriebe ist diese Auswahl der Ausgangspunkt. Den Einstieg bietet der Sicherheitscheck auf unserer Website. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Wir planen Alarmanlagen mit Meldern und Kontakten. Zur Anlage gehören eine Alarmzentrale mit Bedienteil oder App, Bewegungsmelder für Innenräume und Glasbruchsensoren. Den Sicherheitscheck starten Sie auf unserer Website. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Eine Alarmanlage erkennt, wenn an Tür, Fenster oder im Raum etwas geschieht. Hier steht, wie wir sie planen.\n\nWir planen Alarmanlagen mit Meldern und Kontakten. Zur Anlage gehören eine Alarmzentrale mit Bedienteil oder App, Bewegungsmelder für Innenräume und Glasbruchsensoren an gefährdeten Scheiben.\n\nKontakte an Türen und Fenstern, die von außen erreichbar sind, gehören ebenfalls zur Planung.\n\nDen ersten Schritt machen Sie mit dem Sicherheitscheck auf unserer Website.",
+  "caption_facebook": "Alarmanlagen erkennen, wenn an Tür, Fenster oder im Raum etwas geschieht. Wir planen sie mit Meldern und Kontakten.\n\nZur Anlage gehören eine Alarmzentrale mit Bedienteil oder App, Bewegungsmelder für Innenräume und Glasbruchsensoren an gefährdeten Scheiben.\n\nStarten Sie den Sicherheitscheck auf unserer Website.",
+  "caption_linkedin": "Alarmtechnik ist Planung. Die Anlage erkennt, was an Tür, Fenster oder im Raum geschieht.\n\nWir planen Alarmanlagen mit Meldern und Kontakten. Zur Anlage gehören eine Alarmzentrale mit Bedienteil oder App, Bewegungsmelder für Innenräume und Glasbruchsensoren an gefährdeten Scheiben.\n\nKontakte an Türen und Fenstern, die von außen erreichbar sind, gehören zur Planung, ebenso die Glasbruchsensoren an gefährdeten Scheiben.\n\nFür Hausverwaltungen, Planer und Betriebe ist diese Auswahl der Ausgangspunkt. Den Einstieg bietet der Sicherheitscheck auf unserer Website.",
+  "caption_google": "Wir planen Alarmanlagen mit Meldern und Kontakten. Zur Anlage gehören eine Alarmzentrale mit Bedienteil oder App, Bewegungsmelder für Innenräume und Glasbruchsensoren. Den Sicherheitscheck starten Sie auf unserer Website.",
   "story_text": "Alarmtechnik: Melder für Tür, Fenster und Raum",
-  "hashtags_thema": ["Alarmanlage", "Bewegungsmelder", "Glasbruchsensor"],
+  "hashtags_thema": [
+    "Alarmanlage",
+    "Bewegungsmelder",
+    "Glasbruchsensor"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Hände in dunkelgrauen Arbeitshandschuhen setzen einen kleinen weißen Magnetkontakt an den Rahmen eines Fensters.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Alarmanlagen mit Meldern und Kontakten", "zitat": "Wir planen Alarmanlagen mit Meldern und Kontakten."},
-    {"aussage": "Erkennung an Tür, Fenster oder im Raum", "zitat": "Die Anlage erkennt, wenn an Tür, Fenster oder im Raum etwas geschieht."},
-    {"aussage": "Alarmzentrale mit Bedienteil oder App", "zitat": "Alarmzentrale mit Bedienteil oder App"},
-    {"aussage": "Bewegungsmelder für Innenräume", "zitat": "Bewegungsmelder für Innenräume"},
-    {"aussage": "Glasbruchsensoren an gefährdeten Scheiben", "zitat": "Glasbruchsensoren an gefährdeten Scheiben"},
-    {"aussage": "Kontakte an Türen und Fenstern", "zitat": "Kontakte an Türen und Fenstern, die von außen erreichbar sind"},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Alarmanlagen mit Meldern und Kontakten",
+      "zitat": "Wir planen Alarmanlagen mit Meldern und Kontakten."
+    },
+    {
+      "aussage": "Erkennung an Tür, Fenster oder im Raum",
+      "zitat": "Die Anlage erkennt, wenn an Tür, Fenster oder im Raum etwas geschieht."
+    },
+    {
+      "aussage": "Alarmzentrale mit Bedienteil oder App",
+      "zitat": "Alarmzentrale mit Bedienteil oder App"
+    },
+    {
+      "aussage": "Bewegungsmelder für Innenräume",
+      "zitat": "Bewegungsmelder für Innenräume"
+    },
+    {
+      "aussage": "Glasbruchsensoren an gefährdeten Scheiben",
+      "zitat": "Glasbruchsensoren an gefährdeten Scheiben"
+    },
+    {
+      "aussage": "Kontakte an Türen und Fenstern",
+      "zitat": "Kontakte an Türen und Fenstern, die von außen erreichbar sind"
+    },
+    {
+      "aussage": "Sicherheitscheck als Einstieg",
+      "zitat": "Sicherheitscheck starten"
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "elektronik", "gebaeude"],
+    "objektklassen": [
+      "haende",
+      "elektronik",
+      "gebaeude"
+    ],
     "kamera": "haende",
     "camera_angle": "close view at the height of the window frame, slightly from the side, the hands and the contact fill the right half of the frame",
     "subject_main": "two hands in dark grey work gloves fitting a small white magnetic door contact onto the frame of a window",
@@ -33,15 +62,25 @@
       "The gloves are slightly worn at the fingertips",
       "Behind the frame the glass shows a soft reflection of grey winter daylight"
     ],
-    "counts": ["exactly two hands", "exactly one magnetic contact"],
+    "counts": [
+      "exactly two hands",
+      "exactly one magnetic contact"
+    ],
     "scene_location": "the inside of a house window in winter, a plain room in soft daylight from the side",
     "scene_details": [
       "A pale plaster wall is visible at the edge, out of focus",
       "The window sill is a plain light wooden board with a few faint marks",
       "The room behind is empty and calm"
     ],
-    "props_allowed": ["a plain black screwdriver"],
-    "props_forbidden": ["packaging", "price tags", "paper", "measuring scales"],
+    "props_allowed": [
+      "a plain black screwdriver"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper",
+      "measuring scales"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "quiet, careful work; a small contact fitted neatly to a window frame",

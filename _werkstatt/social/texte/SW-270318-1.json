@@ -3,25 +3,53 @@
   "headline": "Was ist eine Wegfahrsperre?",
   "unterzeile": "Eine elektronische Sperre, die den Motor nur für einen bekannten Schlüssel freigibt.",
   "slides": [],
-  "caption_instagram": "Wegfahrsperre: ein Begriff aus unserem Lexikon, hier einfach erklärt.\n\nDie Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Dafür sitzt im Schlüssel ein Transponder.\n\nBeim Starten fragt das Fahrzeug den Transponder ab. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt und sich die Tür öffnen lässt.\n\nEin neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden. Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Wegfahrsperre: ein Begriff aus unserem Lexikon, hier einfach erklärt.\n\nDie Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Dafür sitzt im Schlüssel ein Transponder.\n\nBeim Starten fragt das Fahrzeug den Transponder ab. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt und sich die Tür öffnen lässt.\n\nEin neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden. Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_facebook": "Was ist eine Wegfahrsperre? Die Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Dafür sitzt im Schlüssel ein Transponder.\n\nBeim Starten fragt das Fahrzeug den Transponder ab. Passt die Antwort nicht, bleibt der Motor aus.\n\nFunk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
-  "caption_linkedin": "Die Wegfahrsperre gehört zu jedem modernen Fahrzeugschlüssel. Hier die Begriffsklärung für Betriebe, die solche Aufträge planen oder weitergeben.\n\nDie Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Dafür sitzt im Schlüssel ein Transponder.\n\nIn der Praxis heißt das: Beim Starten fragt das Fahrzeug den Transponder ab. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt und sich die Tür öffnen lässt.\n\nDeshalb muss ein neuer Schlüssel meist am Fahrzeug angelernt werden. Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_linkedin": "Hier die Begriffsklärung für Betriebe, die solche Aufträge planen oder weitergeben.\n\nDie Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Dafür sitzt im Schlüssel ein Transponder.\n\nIn der Praxis heißt das: Beim Starten fragt das Fahrzeug den Transponder ab. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt und sich die Tür öffnen lässt.\n\nDeshalb muss ein neuer Schlüssel meist am Fahrzeug angelernt werden. Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "caption_google": "Die Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Lexikon: Was ist eine Wegfahrsperre?",
-  "hashtags_thema": ["Wegfahrsperre", "Transponder", "Autoschlüssel"],
+  "hashtags_thema": [
+    "Wegfahrsperre",
+    "Transponder",
+    "Autoschlüssel"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Hände halten einen schwarzen Autoschlüssel auf einer dunklen Holzplatte, links fällt weiches Winterlicht ein, rechts bleibt die helle Wand ruhig.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Begriffsklärung Wegfahrsperre", "zitat": "Die Wegfahrsperre ist eine elektronische Sperre im Fahrzeug."},
-    {"aussage": "Motor nur bei bekanntem Schlüssel", "zitat": "Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt."},
-    {"aussage": "Transponder im Schlüssel", "zitat": "Dafür sitzt im Schlüssel ein Transponder."},
-    {"aussage": "Motor bleibt bei falscher Antwort aus", "zitat": "Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt und sich die Tür öffnen lässt."},
-    {"aussage": "Neuer Schlüssel wird angelernt", "zitat": "Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden."},
-    {"aussage": "Funk und Wegfahrsperre getrennt", "zitat": "Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt."},
-    {"aussage": "Nachweis Autoschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+    {
+      "aussage": "Begriffsklärung Wegfahrsperre",
+      "zitat": "Die Wegfahrsperre ist eine elektronische Sperre im Fahrzeug."
+    },
+    {
+      "aussage": "Motor nur bei bekanntem Schlüssel",
+      "zitat": "Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt."
+    },
+    {
+      "aussage": "Transponder im Schlüssel",
+      "zitat": "Dafür sitzt im Schlüssel ein Transponder."
+    },
+    {
+      "aussage": "Motor bleibt bei falscher Antwort aus",
+      "zitat": "Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt und sich die Tür öffnen lässt."
+    },
+    {
+      "aussage": "Neuer Schlüssel wird angelernt",
+      "zitat": "Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden."
+    },
+    {
+      "aussage": "Funk und Wegfahrsperre getrennt",
+      "zitat": "Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt."
+    },
+    {
+      "aussage": "Nachweis Autoschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "autoschluessel"],
+    "objektklassen": [
+      "haende",
+      "autoschluessel"
+    ],
     "kamera": "haende",
     "camera_angle": "close eye level view from the right side, the hands and the key fill the left half of the frame, the right half stays calm and empty",
     "subject_main": "two hands resting on a dark wooden table, one hand holding a plain black car key fob with a short metal key blade",
@@ -33,7 +61,10 @@
       "Soft daylight from a window on the left casts a gentle shadow of the fob across the wood",
       "The key blade points to the right, towards the calm empty side of the frame"
     ],
-    "counts": ["exactly two hands", "exactly one car key fob"],
+    "counts": [
+      "exactly two hands",
+      "exactly one car key fob"
+    ],
     "scene_location": "a dark wooden table top inside a small workshop with pale plaster walls in late winter",
     "scene_details": [
       "A folded leather mat lies far out of focus at the lower left",
@@ -41,8 +72,15 @@
       "The right half of the frame is plain pale wall, empty and calm",
       "The wood shows faint grain and no dirt"
     ],
-    "props_allowed": ["a folded leather mat out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "props_allowed": [
+      "a folded leather mat out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "clear, calm explanation of a basic term; hands resting near a car key",

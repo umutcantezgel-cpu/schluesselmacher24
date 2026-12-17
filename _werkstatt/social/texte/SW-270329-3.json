@@ -3,24 +3,45 @@
   "headline": "Vorgangsnummer nicht vergessen",
   "unterzeile": "Wozu die Nummer dient und was in die Sendung gehört",
   "slides": [],
-  "caption_instagram": "Wer etwas an uns schickt, sollte die Vorgangsnummer im Blick haben. Hier steht, wozu sie dient.\n\nDie Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Bei Aufträgen und Anfragen zählt die richtige Zuordnung. Die Vorgangsnummer hilft dabei.\n\nDie Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nFür Hausverwaltungen und Betriebe, die Sendungen an uns schicken, gilt: Der Begleitschein mit der Vorgangsnummer gehört in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet im Lahn-Dill-Kreis und den Nachbarkreisen.",
-  "caption_google": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein. Mit ihr und Ihrer Mailadresse rufen Sie den Stand ab. Beratung im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Wer etwas an uns schickt, sollte die Vorgangsnummer im Blick haben. Hier steht, wozu sie dient.\n\nDie Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
+  "caption_facebook": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nSchicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
+  "caption_linkedin": "Bei Aufträgen und Anfragen zählt die richtige Zuordnung. Die Vorgangsnummer hilft dabei.\n\nDie Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.\n\nMit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.\n\nFür Hausverwaltungen und Betriebe, die Sendungen an uns schicken, gilt: Der Begleitschein mit der Vorgangsnummer gehört in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen.",
+  "caption_google": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein. Mit ihr und Ihrer Mailadresse rufen Sie den Stand ab.",
   "story_text": "Vorgangsnummer: mit Begleitschein der Sendung zuordnen",
-  "hashtags_thema": ["Vorgangsnummer", "Begleitschein", "Auftrag"],
+  "hashtags_thema": [
+    "Vorgangsnummer",
+    "Begleitschein",
+    "Auftrag"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Hände schieben einen kleinen Messingschlüssel über einen hellen Holztisch, im Hintergrund eine ruhige helle Wand.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Begriff Vorgangsnummer", "zitat": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen."},
-    {"aussage": "Wo die Nummer steht", "zitat": "Sie steht unter anderem in der Freigabe und auf dem Begleitschein."},
-    {"aussage": "Stand abrufen", "zitat": "Mit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab."},
-    {"aussage": "Begleitschein in der Sendung", "zitat": "Schicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung."},
-    {"aussage": "Ohne Begleitschein keine Zuordnung", "zitat": "Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Begriff Vorgangsnummer",
+      "zitat": "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen."
+    },
+    {
+      "aussage": "Wo die Nummer steht",
+      "zitat": "Sie steht unter anderem in der Freigabe und auf dem Begleitschein."
+    },
+    {
+      "aussage": "Stand abrufen",
+      "zitat": "Mit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab."
+    },
+    {
+      "aussage": "Begleitschein in der Sendung",
+      "zitat": "Schicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung."
+    },
+    {
+      "aussage": "Ohne Begleitschein keine Zuordnung",
+      "zitat": "Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "schluessel"],
+    "objektklassen": [
+      "haende",
+      "schluessel"
+    ],
     "kamera": "haende",
     "camera_angle": "close view at table height, the hands and the key fill the lower two thirds of the frame and the upper third stays calm and empty",
     "subject_main": "two bare hands sliding a small brass key across a pale wooden table towards the lens, as if handing it over",
@@ -32,15 +53,25 @@
       "The pale wooden table shows fine natural grain",
       "Soft light falls from the side and makes the brass warm"
     ],
-    "counts": ["exactly two hands", "exactly one brass key"],
+    "counts": [
+      "exactly two hands",
+      "exactly one brass key"
+    ],
     "scene_location": "a pale wooden table in a small workshop, soft daylight from the side, a plain warm wall in the background",
     "scene_details": [
       "The table is clean and empty except for the key",
       "A folded dark grey cloth lies far out of focus at the edge of the frame",
       "The background wall is pale and calm"
     ],
-    "props_allowed": ["a folded dark grey cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "envelopes"],
+    "props_allowed": [
+      "a folded dark grey cloth out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "envelopes"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "trustworthy handover; a calm and careful exchange of a key to the workshop",

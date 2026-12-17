@@ -3,23 +3,45 @@
   "headline": "Schlüsselkopie: was die Kopie leistet",
   "unterzeile": "Die Einschnitte werden auf einen Rohling übertragen, die Elektronik nicht",
   "slides": [],
-  "caption_instagram": "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling, also einen noch ungefrästen Schlüssel. So entsteht ein zweiter Schlüssel, der mechanisch wie das Original arbeitet.\n\nBeim Autoschlüssel arbeitet die Kopie mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht. Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel.\n\nNachweis: Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling. Beim Autoschlüssel öffnet die Kopie bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht.\n\nNachweis: Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Die Schlüsselkopie ist ein Handwerk mit klaren Grenzen. Sie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling, also einen noch ungefrästen Schlüssel.\n\nBeim Autoschlüssel arbeitet die Kopie mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht. Wer das weiß, vermeidet Enttäuschungen am Fahrzeug.\n\nBei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel. Ob das für Ihr Fahrzeug gilt, klären wir vorab.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling. Beim Autoschlüssel öffnet die Kopie bei vielen Fahrzeugen die Tür, die Elektronik wird jedoch nicht mitkopiert. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
-  "story_text": "Schlüsselkopie: mechanisch wie das Original, Elektronik nicht",
-  "hashtags_thema": ["Autoschlüssel", "Schlüsselkopie", "Werkstatt"],
+  "caption_instagram": "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling, also einen noch ungefrästen Schlüssel.\n\nBeim Autoschlüssel arbeitet die Kopie mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht. Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
+  "caption_facebook": "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling. Beim Autoschlüssel öffnet die Kopie bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Die Schlüsselkopie ist ein Handwerk mit klaren Grenzen. Sie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling, also einen noch ungefrästen Schlüssel.\n\nBeim Autoschlüssel arbeitet die Kopie mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür. Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht.\n\nBei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
+  "caption_google": "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling. Beim Autoschlüssel öffnet die Kopie bei vielen Fahrzeugen die Tür, die Elektronik wird jedoch nicht mitkopiert. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "story_text": "Schlüsselkopie: Einschnitte übertragen, Elektronik nicht",
+  "hashtags_thema": [
+    "Autoschlüssel",
+    "Schlüsselkopie",
+    "Werkstatt"
+  ],
   "alt_text": "KI-generierte Illustration: ein gebrauchter Stahlschlüssel liegt neben einem ungefrästen Rohling auf einer aufgeräumten Werkbank.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Kopie überträgt die Einschnitte", "zitat": "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling"},
-    {"aussage": "Mechanisch wie das Original", "zitat": "Beim Autoschlüssel arbeitet die Kopie mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür."},
-    {"aussage": "Elektronik nicht kopiert", "zitat": "Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht."},
-    {"aussage": "Ohne Wegfahrsperre vollwertig", "zitat": "Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel."},
-    {"aussage": "Nachweis für Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+    {
+      "aussage": "Kopie überträgt die Einschnitte",
+      "zitat": "Eine Schlüsselkopie überträgt die Einschnitte eines vorhandenen Schlüssels auf einen Rohling"
+    },
+    {
+      "aussage": "Mechanisch wie das Original",
+      "zitat": "Beim Autoschlüssel arbeitet die Kopie mechanisch wie das Original und öffnet bei vielen Fahrzeugen die Tür."
+    },
+    {
+      "aussage": "Elektronik nicht kopiert",
+      "zitat": "Die Elektronik wird nicht mitkopiert, deshalb startet die Kopie den Motor oft nicht."
+    },
+    {
+      "aussage": "Ohne Wegfahrsperre vollwertig",
+      "zitat": "Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger Schlüssel."
+    },
+    {
+      "aussage": "Nachweis für Fahrzeugschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    }
   ],
   "motiv": {
-    "objektklassen": ["werkzeug", "schluessel"],
+    "objektklassen": [
+      "werkzeug",
+      "schluessel"
+    ],
     "kamera": "nah",
     "camera_angle": "low angle close to the bench top, the two keys fill the middle of the frame",
     "subject_main": "an existing steel key lying next to an uncut blank on a clean workbench, a small set of files in the background",
@@ -31,15 +53,26 @@
       "The bench surface is clean except for the filings",
       "A small machine vise stands at the far edge, out of focus"
     ],
-    "counts": ["exactly one existing key", "exactly one uncut blank"],
+    "counts": [
+      "exactly one existing key",
+      "exactly one uncut blank"
+    ],
     "scene_location": "a tidy small workshop bench in winter with a light grey steel top",
     "scene_details": [
       "Cool daylight falls from a window at the left, out of focus",
       "A folded dark cloth lies at the far edge of the bench",
       "A plain steel rack with tools stands far out of focus in the background"
     ],
-    "props_allowed": ["a folded dark cloth", "small files out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "car remote controls"],
+    "props_allowed": [
+      "a folded dark cloth",
+      "small files out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "car remote controls"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "careful craft and a clean workshop, a copy made from an existing key",

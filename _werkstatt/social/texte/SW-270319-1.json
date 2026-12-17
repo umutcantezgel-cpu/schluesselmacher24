@@ -3,24 +3,45 @@
   "headline": "Was ist ein Kastenzusatzschloss?",
   "unterzeile": "Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal.",
   "slides": [],
-  "caption_instagram": "Was ist ein Kastenzusatzschloss? Hier in einfachen Worten, was der Begriff im Alltag bedeutet.\n\nEin Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal.\n\nDie Tür selbst bleibt, wie sie ist. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage.\n\nDie Bauart ist ein Kastenschloss, innen aufgesetzt, für Wohnungstüren und Nebentüren vorgesehen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Was ist ein Kastenzusatzschloss? Ein Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal.\n\nDie Tür selbst bleibt, wie sie ist. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage.\n\nWir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Das Kastenzusatzschloss ist ein Begriff aus der Türsicherung. Hier die Einordnung für Hausverwaltungen und Betriebe, die Wohnungstüren und Nebentüren betreuen.\n\nEin Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal.\n\nDie Tür selbst bleibt, wie sie ist. Die Bauart ist ein Kastenschloss, innen aufgesetzt, für Wohnungstüren und Nebentüren vorgesehen.\n\nVor der Auswahl sollte man deshalb klären, ob die Tür dafür geeignet ist. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
-  "caption_google": "Was ist ein Kastenzusatzschloss? Ein Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Was ist ein Kastenzusatzschloss? Hier in einfachen Worten, was der Begriff im Alltag bedeutet.\n\nEin Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal.\n\nDie Tür selbst bleibt, wie sie ist. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage.\n\nDie Bauart ist ein Kastenschloss, innen aufgesetzt, für Wohnungstüren und Nebentüren vorgesehen.",
+  "caption_facebook": "Was ist ein Kastenzusatzschloss? Ein Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal.\n\nDie Tür selbst bleibt, wie sie ist. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage.",
+  "caption_linkedin": "Das Kastenzusatzschloss ist ein Begriff aus der Türsicherung. Hier die Einordnung für Hausverwaltungen und Betriebe, die Wohnungstüren und Nebentüren betreuen.\n\nEin Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal.\n\nDie Tür selbst bleibt, wie sie ist. Die Bauart ist ein Kastenschloss, innen aufgesetzt, für Wohnungstüren und Nebentüren vorgesehen.\n\nVor der Auswahl sollte man deshalb klären, ob die Tür dafür geeignet ist. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage.",
+  "caption_google": "Was ist ein Kastenzusatzschloss? Ein Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage.",
   "story_text": "Lexikon: Was ist ein Kastenzusatzschloss?",
-  "hashtags_thema": ["Kastenzusatzschloss", "Türzusatzschloss", "Wohnungstür"],
+  "hashtags_thema": [
+    "Kastenzusatzschloss",
+    "Türzusatzschloss",
+    "Wohnungstür"
+  ],
   "alt_text": "KI-generierte Illustration: ein rechteckiges Stahlgehäuse eines Kastenschlosses ist innen auf eine Holztür geschraubt, der Riegel reicht in ein Schließblech am Türrahmen.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Begriff Kastenzusatzschloss", "zitat": "Ein Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise."},
-    {"aussage": "Innen auf die Tür, zweite Verriegelung", "zitat": "Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal."},
-    {"aussage": "Tür bleibt unverändert", "zitat": "Die Tür selbst bleibt, wie sie ist."},
-    {"aussage": "Eignung vor der Montage", "zitat": "Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage."},
-    {"aussage": "Bauart und Einsatzbereich", "zitat": "Die Bauart ist ein Kastenschloss, innen aufgesetzt, für Wohnungstüren und Nebentüren vorgesehen."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Begriff Kastenzusatzschloss",
+      "zitat": "Ein Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise."
+    },
+    {
+      "aussage": "Innen auf die Tür, zweite Verriegelung",
+      "zitat": "Es wird innen auf die Tür gesetzt und verriegelt sie ein zweites Mal."
+    },
+    {
+      "aussage": "Tür bleibt unverändert",
+      "zitat": "Die Tür selbst bleibt, wie sie ist."
+    },
+    {
+      "aussage": "Eignung vor der Montage",
+      "zitat": "Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage."
+    },
+    {
+      "aussage": "Bauart und Einsatzbereich",
+      "zitat": "Die Bauart ist ein Kastenschloss, innen aufgesetzt, für Wohnungstüren und Nebentüren vorgesehen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "schloss"],
+    "objektklassen": [
+      "tuer",
+      "schloss"
+    ],
     "kamera": "nah",
     "camera_angle": "close eye level view from the room side, slightly from the left, the box lock fills the centre of the frame, the lower third of the frame stays calm and plain",
     "subject_main": "a rectangular steel box lock with a sliding bolt, screwed onto the inside of a wooden front door, the bolt reaching into a metal strike plate on the door frame",
@@ -32,7 +53,10 @@
       "A thin dark gap between the door and the frame casts a shadow line",
       "Light from a window on the right touches the edges of the steel housing"
     ],
-    "counts": ["exactly one box lock", "exactly one sliding bolt"],
+    "counts": [
+      "exactly one box lock",
+      "exactly one sliding bolt"
+    ],
     "scene_location": "the inside of a front door in a small apartment hallway with whitewashed plaster beside the frame, winter light",
     "scene_details": [
       "The wall beside the door frame is plain whitewashed plaster",
@@ -40,8 +64,16 @@
       "Cool winter light comes from a window on the right",
       "The lower third of the frame stays plain and calm"
     ],
-    "props_allowed": ["small coat hook out of focus"],
-    "props_forbidden": ["house numbers", "name plates", "packaging", "price tags", "measuring tools with scales"],
+    "props_allowed": [
+      "small coat hook out of focus"
+    ],
+    "props_forbidden": [
+      "house numbers",
+      "name plates",
+      "packaging",
+      "price tags",
+      "measuring tools with scales"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm reassurance; a sturdy extra lock on a plain wooden door",

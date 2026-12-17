@@ -3,25 +3,49 @@
   "headline": "Videoüberwachung: Planung, Montage, App",
   "unterzeile": "Wir planen die Kameras und montieren sie. Die Bilder sehen Sie per App.",
   "slides": [],
-  "caption_instagram": "Videoüberwachung von der Planung bis zur App: So läuft das bei uns ab.\n\nWir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Die Aufzeichnung läuft vor Ort oder im Netzwerk. Der Zugriff per App funktioniert im eigenen Netz oder über eine gesicherte Verbindung.\n\nBei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben. Den ersten Schritt machen Sie mit dem Sicherheitscheck auf unserer Website.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Videoüberwachung: Wir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Die Aufzeichnung läuft vor Ort oder im Netzwerk. Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben.\n\nDen Sicherheitscheck starten Sie auf unserer Website. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Videoüberwachung ist Planungssache. Wir planen zuerst und montieren danach die Kameras.\n\nWir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen. Die Aufzeichnung läuft vor Ort oder im Netzwerk.\n\nFür die Nutzung gilt: Sie sehen die Bilder per App. Der Zugriff funktioniert im eigenen Netz oder über eine gesicherte Verbindung.\n\nBei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben. Den Einstieg bietet der Sicherheitscheck auf unserer Website.\n\nFür Hausverwaltungen, Planer und Betriebe beraten wir Sie gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Wir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen. Sie sehen die Bilder per App, die Aufzeichnung läuft vor Ort oder im Netzwerk. Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Videoüberwachung von der Planung bis zur App: So läuft das bei uns ab.\n\nWir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Die Aufzeichnung läuft vor Ort oder im Netzwerk. Der Zugriff per App funktioniert im eigenen Netz oder über eine gesicherte Verbindung.\n\nBei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben. Den ersten Schritt machen Sie mit dem Sicherheitscheck auf unserer Website.",
+  "caption_facebook": "Videoüberwachung: Wir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen.\n\nSie sehen die Bilder per App und können sie aufzeichnen. Die Aufzeichnung läuft vor Ort oder im Netzwerk. Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben.\n\nDen Sicherheitscheck starten Sie auf unserer Website.",
+  "caption_linkedin": "Bei der Videoüberwachung planen wir zuerst und montieren danach die Kameras.\n\nWir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen. Die Aufzeichnung läuft vor Ort oder im Netzwerk.\n\nFür die Nutzung gilt: Sie sehen die Bilder per App und können sie aufzeichnen. Der Zugriff funktioniert im eigenen Netz oder über eine gesicherte Verbindung.\n\nBei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben. Den Einstieg bietet der Sicherheitscheck auf unserer Website.",
+  "caption_google": "Wir planen Ihre Videoüberwachung und montieren die Kameras. Es gibt Kameras für innen und außen. Sie sehen die Bilder per App, die Aufzeichnung läuft vor Ort oder im Netzwerk. Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben.",
   "story_text": "Videoüberwachung: Bilder per App, Planung zuerst",
-  "hashtags_thema": ["Videoüberwachung", "Kameratechnik", "Sicherheitstechnik"],
-  "alt_text": "KI-generierte Illustration: eine kleine graue Kamera mit rundem Objektiv und kurzer Blende nahe einem hellen Fensterrahmen, ein schwarzes Kabel liegt daneben.",
+  "hashtags_thema": [
+    "Videoüberwachung",
+    "Kameratechnik",
+    "Sicherheitstechnik"
+  ],
+  "alt_text": "KI-generierte Illustration: eine kleine graue Kamera mit runder Objektivhaube an einer Wand nahe einem hellen Fensterrahmen, ein schwarzes Kabel führt in das Gehäuse.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Planung und Montage der Kameras", "zitat": "Wir planen Ihre Videoüberwachung und montieren die Kameras."},
-    {"aussage": "Bilder per App sehen", "zitat": "Sie sehen die Bilder per App und können sie aufzeichnen."},
-    {"aussage": "Kameras innen und außen", "zitat": "Kameras für innen und außen"},
-    {"aussage": "Aufzeichnung vor Ort oder im Netzwerk", "zitat": "Aufzeichnung vor Ort oder im Netzwerk"},
-    {"aussage": "Zugriff im eigenen Netz oder gesichert", "zitat": "Zugriff per App im eigenen Netz oder über eine gesicherte Verbindung"},
-    {"aussage": "Rechtliche Vorgaben bei den Blickfeldern", "zitat": "Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben"},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Planung und Montage der Kameras",
+      "zitat": "Wir planen Ihre Videoüberwachung und montieren die Kameras."
+    },
+    {
+      "aussage": "Bilder per App sehen",
+      "zitat": "Sie sehen die Bilder per App und können sie aufzeichnen."
+    },
+    {
+      "aussage": "Kameras innen und außen",
+      "zitat": "Kameras für innen und außen"
+    },
+    {
+      "aussage": "Aufzeichnung vor Ort oder im Netzwerk",
+      "zitat": "Aufzeichnung vor Ort oder im Netzwerk"
+    },
+    {
+      "aussage": "Zugriff im eigenen Netz oder gesichert",
+      "zitat": "Zugriff per App im eigenen Netz oder über eine gesicherte Verbindung"
+    },
+    {
+      "aussage": "Rechtliche Vorgaben bei den Blickfeldern",
+      "zitat": "Bei der Planung der Blickfelder beachten wir die rechtlichen Vorgaben"
+    }
   ],
   "motiv": {
-    "objektklassen": ["elektronik", "gebaeude"],
+    "objektklassen": [
+      "elektronik",
+      "gebaeude"
+    ],
     "kamera": "makro",
     "camera_angle": "close macro view from slightly below, the camera housing fills most of the frame width",
     "subject_main": "a small matte grey camera housing with a round lens hood, mounted in front of a pale window frame in winter light",
@@ -33,15 +57,26 @@
       "A black cable enters the base at the back, bent in a gentle curve",
       "The window frame behind is white painted wood, slightly out of focus"
     ],
-    "counts": ["exactly one camera", "exactly one lens"],
+    "counts": [
+      "exactly one camera",
+      "exactly one lens"
+    ],
     "scene_location": "the outside wall of a small brick building in winter, next to a window",
     "scene_details": [
       "The pale painted wood of the window frame is slightly out of focus",
       "Grey brick joints with light frost in the cracks",
       "The scene stays empty apart from the camera and the window, with no vehicles in the picture"
     ],
-    "props_allowed": ["a short black cable", "frost on brick"],
-    "props_forbidden": ["packaging", "price tags", "paper", "measuring scales"],
+    "props_allowed": [
+      "a short black cable",
+      "frost on brick"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper",
+      "measuring scales"
+    ],
     "haende": false,
     "aussen": true,
     "intent_en": "calm, precise security planning; a well-mounted camera on a quiet house wall",

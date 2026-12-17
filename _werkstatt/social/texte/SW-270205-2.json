@@ -3,31 +3,71 @@
   "headline": "DIN EN 14846 kurz erklärt",
   "unterzeile": "Prüfgrundlage für elektromechanische Schlösser an Türen",
   "slides": [
-    {"titel": "Was die Norm regelt", "text": "Die Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest."},
-    {"titel": "Was geprüft wird", "text": "Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile."},
-    {"titel": "Was nicht dazugehört", "text": "Rein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu."},
-    {"titel": "Karte und Zahlencode", "text": "Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm. Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209."},
-    {"titel": "Wozu die Norm dient", "text": "Wenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss."}
+    {
+      "titel": "Was die Norm regelt",
+      "text": "Die Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest."
+    },
+    {
+      "titel": "Was die Norm betrifft",
+      "text": "Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile."
+    },
+    {
+      "titel": "Was nicht dazugehört",
+      "text": "Rein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu."
+    },
+    {
+      "titel": "Karte und Zahlencode",
+      "text": "Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm. Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209."
+    },
+    {
+      "titel": "Wozu die Norm dient",
+      "text": "Wenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss."
+    }
   ],
-  "caption_instagram": "Wer ein elektrisch betätigtes Schloss plant, sollte die Norm DIN EN 14846 kennen. Hier steht, was sie regelt.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest. Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile.\n\nRein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu. Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm. Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209.\n\nWenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss.\n\nFragen zur Zutrittstechnik beantworten wir Ihnen gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "DIN EN 14846 kurz erklärt: Die Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest.\n\nRein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu. Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm.\n\nWenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss.\n\nWir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Betriebe, Planer und Hausverwaltungen, die Zutrittstechnik vorbereiten: Was die Norm DIN EN 14846 regelt und was nicht.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest. Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile.\n\nNicht dazu gehören rein magnetische Schlösser, Schließzylinder und Türdrücker. Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm. Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209.\n\nWenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss. Wer Zutrittslösungen plant, sollte diese Abgrenzung kennen.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet im Lahn-Dill-Kreis.",
-  "caption_google": "DIN EN 14846 legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest. Schließzylinder und Türdrücker gehören nicht dazu. Wenn ein Schloss elektrisch verriegelt, ist diese Norm die Prüfgrundlage. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Für ein elektrisch verriegelndes Schloss ist die Norm DIN EN 14846 die Prüfgrundlage. Hier steht, was sie regelt.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest. Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile.\n\nRein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu. Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm. Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209.\n\nWenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss.",
+  "caption_facebook": "DIN EN 14846 kurz erklärt: Die Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest.\n\nRein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu. Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm.\n\nWenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss.",
+  "caption_linkedin": "Für Betriebe, Planer und Hausverwaltungen, die Zutrittstechnik vorbereiten: Was die Norm DIN EN 14846 regelt und was nicht.\n\nDie Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest. Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile.\n\nNicht dazu gehören rein magnetische Schlösser, Schließzylinder und Türdrücker. Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm. Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209.\n\nWenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss.",
+  "caption_google": "DIN EN 14846 legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest. Schließzylinder und Türdrücker gehören nicht dazu. Wenn ein Schloss elektrisch verriegelt, ist diese Norm die Prüfgrundlage.",
   "story_text": "DIN EN 14846: Prüfgrundlage für elektromechanische Schlösser",
-  "hashtags_thema": ["Zutrittskontrolle", "Schließtechnik", "Sicherheitstechnik"],
+  "hashtags_thema": [
+    "Zutrittskontrolle",
+    "Schließtechnik",
+    "Sicherheitstechnik"
+  ],
   "alt_text": "KI-generierte Illustration: ein flaches Elektroschloss aus gebürstetem Stahl mit Kabeldurchführung und einem passenden Schließblech auf dunklem Stahl, von oben gesehen.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Anforderungen und Prüfverfahren für elektromechanische Schlösser", "zitat": "Die Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest."},
-    {"aussage": "Festigkeit, Schutzwirkung, Dauerfunktion", "zitat": "Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile."},
-    {"aussage": "Ausgenommen: magnetische Schlösser, Schließzylinder, Türdrücker", "zitat": "Rein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu."},
-    {"aussage": "Karte oder Zahlencode nicht Teil der Norm", "zitat": "Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm."},
-    {"aussage": "Aufbohrsicherheit nach DIN EN 12209", "zitat": "Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209."},
-    {"aussage": "Prüfgrundlage bei elektrischer Verriegelung", "zitat": "ist diese Norm die Prüfgrundlage für das Schloss."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Anforderungen und Prüfverfahren für elektromechanische Schlösser",
+      "zitat": "Die Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest."
+    },
+    {
+      "aussage": "Festigkeit, Schutzwirkung, Dauerfunktion",
+      "zitat": "Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile."
+    },
+    {
+      "aussage": "Ausgenommen: magnetische Schlösser, Schließzylinder, Türdrücker",
+      "zitat": "Rein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu."
+    },
+    {
+      "aussage": "Karte oder Zahlencode nicht Teil der Norm",
+      "zitat": "Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm."
+    },
+    {
+      "aussage": "Aufbohrsicherheit nach DIN EN 12209",
+      "zitat": "Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209."
+    },
+    {
+      "aussage": "Prüfgrundlage bei elektrischer Verriegelung",
+      "zitat": "ist diese Norm die Prüfgrundlage für das Schloss."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schloss", "elektronik", "tuer"],
+    "objektklassen": [
+      "schloss",
+      "elektronik",
+      "tuer"
+    ],
     "kamera": "draufsicht",
     "camera_angle": "straight down onto a dark grey steel surface, the electric lock body fills the right half of the frame, the left third stays calm",
     "subject_main": "a flat electric door lock housing in brushed steel with a matching steel strike plate lying on a dark grey steel surface, seen from above",
@@ -39,7 +79,10 @@
       "The surface shows a fine brushed texture and a few light scratches",
       "The cable runs in a soft curve across the steel surface"
     ],
-    "counts": ["exactly one lock housing", "exactly one strike plate"],
+    "counts": [
+      "exactly one lock housing",
+      "exactly one strike plate"
+    ],
     "scene_location": "a clean dark steel workbench in a bright workshop in winter",
     "scene_details": [
       "The workbench surface is smooth and cool in tone",
@@ -47,8 +90,18 @@
       "Soft daylight falls from the upper right across the bench",
       "The background is a plain wall in a soft neutral tone"
     ],
-    "props_allowed": ["a folded dark cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "printed material", "card readers", "keypads", "keys"],
+    "props_allowed": [
+      "a folded dark cloth out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "printed material",
+      "card readers",
+      "keypads",
+      "keys"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "a calm, technical look at an electric lock; a flat housing and its steel strike plate",

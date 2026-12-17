@@ -3,30 +3,70 @@
   "headline": "Autoschlüssel verloren: so geht es",
   "unterzeile": "Welche Unterlagen Sie für die Anfrage brauchen und wie sie abläuft",
   "slides": [
-    {"titel": "Welcher Schlüssel es war", "text": "Für die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Beim Funkschlüssel sitzen Sender, Batterie und meist der Transponder im Gehäuse."},
-    {"titel": "Warum der neue Schlüssel angelernt wird", "text": "Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden."},
-    {"titel": "Welche Unterlagen Sie brauchen", "text": "Ein amtlicher Ausweis und der Fahrzeugschein, die Zulassungsbescheinigung Teil I. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht dazu."},
-    {"titel": "So läuft die Anfrage", "text": "Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch. Zum Termin zeigen Sie Ausweis und Fahrzeugschein."}
+    {
+      "titel": "Welcher Schlüssel es war",
+      "text": "Für die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Beim Funkschlüssel sitzen Sender, Batterie und meist der Transponder im Gehäuse."
+    },
+    {
+      "titel": "Warum der neue Schlüssel angelernt wird",
+      "text": "Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden."
+    },
+    {
+      "titel": "Welche Unterlagen Sie brauchen",
+      "text": "Ein amtlicher Ausweis und der Fahrzeugschein, die Zulassungsbescheinigung Teil I. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht dazu."
+    },
+    {
+      "titel": "So läuft die Anfrage",
+      "text": "Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch. Zum Termin zeigen Sie Ausweis und Fahrzeugschein."
+    }
   ],
-  "caption_instagram": "Ein verlorener Autoschlüssel ist ärgerlich. Hier steht, was für die Anfrage wichtig ist.\n\nFür die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Ein Funkschlüssel verriegelt per Taste, im Gehäuse sitzen Sender, Batterie und meist der Transponder. Bei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse.\n\nDie Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nSie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Für die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Ein Funkschlüssel verriegelt per Taste, im Gehäuse sitzen Sender, Batterie und meist der Transponder.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Für eine Anfrage zu einem verlorenen Autoschlüssel helfen klare Angaben. Hier sind die wichtigsten Punkte.\n\nFür die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Bei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Bei Keyless öffnen und starten Sie, ohne den Schlüssel in die Hand zu nehmen. Beschaffung und Anlernen sind dabei aufwendiger als bei einem einfachen Funkschlüssel.\n\nDie Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden.\n\nSteht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht oder Bestätigung des Halters dazu. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet im Lahn-Dill-Kreis und den Nachbarkreisen.",
-  "caption_google": "Für die Anfrage zu einem verlorenen Autoschlüssel hilft es zu wissen, welche Art Schlüssel verloren ging. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch. Beratung im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Ein verlorener Autoschlüssel ist ärgerlich. Hier steht, was für die Anfrage wichtig ist.\n\nFür die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Ein Funkschlüssel verriegelt per Taste, im Gehäuse sitzen Sender, Batterie und meist der Transponder. Bei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse.\n\nDie Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nSie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch.",
+  "caption_facebook": "Für die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Ein Funkschlüssel verriegelt per Taste, im Gehäuse sitzen Sender, Batterie und meist der Transponder.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.",
+  "caption_linkedin": "Für eine Anfrage zu einem verlorenen Autoschlüssel helfen klare Angaben. Hier sind die wichtigsten Punkte.\n\nFür die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Bei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Bei Keyless öffnen und starten Sie, ohne den Schlüssel in die Hand zu nehmen. Beschaffung und Anlernen sind dabei aufwendiger als bei einem einfachen Funkschlüssel.\n\nDie Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden.\n\nSteht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht oder Bestätigung des Halters dazu. Das gilt auch für Leasing und Firmenfahrzeuge.",
+  "caption_google": "Für die Anfrage zu einem verlorenen Autoschlüssel hilft es zu wissen, welche Art Schlüssel verloren ging. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch.",
   "story_text": "Autoschlüssel verloren: Art des Schlüssels und Fahrzeugschein",
-  "hashtags_thema": ["Autoschlüssel", "Wegfahrsperre", "Fahrzeugschein"],
+  "hashtags_thema": [
+    "Autoschlüssel",
+    "Wegfahrsperre",
+    "Fahrzeugschein"
+  ],
   "alt_text": "KI-generierte Illustration: ein schwarzer Funkschlüssel mit schlichten Tasten, von oben auf einem hellen Holztisch, daneben eine kurze Schlüsselklinge aus Stahl.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Art des Schlüssels klären", "zitat": "Für die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging."},
-    {"aussage": "Funkschlüssel", "zitat": "Ein Funkschlüssel verriegelt per Taste, im Gehäuse sitzen Sender, Batterie und meist der Transponder."},
-    {"aussage": "Wegfahrsperre und Anlernen", "zitat": "Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt."},
-    {"aussage": "Nachweis: Ausweis und Fahrzeugschein", "zitat": "Der Nachweis besteht aus einem amtlichen Ausweisdokument und der Zulassungsbescheinigung Teil I, dem Fahrzeugschein."},
-    {"aussage": "Vollmacht bei fremdem Halter", "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht oder Bestätigung des Halters dazu."},
-    {"aussage": "Ablauf der Anfrage", "zitat": "Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Art des Schlüssels klären",
+      "zitat": "Für die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging."
+    },
+    {
+      "aussage": "Funkschlüssel",
+      "zitat": "Ein Funkschlüssel verriegelt per Taste, im Gehäuse sitzen Sender, Batterie und meist der Transponder."
+    },
+    {
+      "aussage": "Wegfahrsperre und Anlernen",
+      "zitat": "Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt."
+    },
+    {
+      "aussage": "Nachweis: Ausweis und Fahrzeugschein",
+      "zitat": "Der Nachweis besteht aus einem amtlichen Ausweisdokument und der Zulassungsbescheinigung Teil I, dem Fahrzeugschein."
+    },
+    {
+      "aussage": "Vollmacht bei fremdem Halter",
+      "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht oder Bestätigung des Halters dazu."
+    },
+    {
+      "aussage": "Ablauf der Anfrage",
+      "zitat": "Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch."
+    },
+    {
+      "aussage": "Laden in Wetzlar",
+      "zitat": "Laden in der Langgasse in Wetzlar"
+    }
   ],
   "motiv": {
-    "objektklassen": ["autoschluessel", "moebel"],
+    "objektklassen": [
+      "autoschluessel",
+      "moebel"
+    ],
     "kamera": "draufsicht",
     "camera_angle": "straight top-down view onto a pale wooden table, the key fob sits in the lower half of the frame and the upper half stays calm and empty",
     "subject_main": "a black radio car key fob with plain buttons lying on a pale wooden table, seen straight from above, with a short steel key blade lying beside it",
@@ -39,15 +79,26 @@
       "The wood shows fine grain and a warm tone",
       "Soft daylight falls from the side and casts a faint shadow"
     ],
-    "counts": ["exactly one key fob", "exactly one key blade"],
+    "counts": [
+      "exactly one key fob",
+      "exactly one key blade"
+    ],
     "scene_location": "a pale wooden table in a small workshop in early spring, soft daylight from the side",
     "scene_details": [
       "The table is clean and calm",
       "A folded dark grey cloth lies at the lower edge of the frame, out of focus",
       "No other objects lie on the table"
     ],
-    "props_allowed": ["a folded dark grey cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "vehicle papers", "car parts"],
+    "props_allowed": [
+      "a folded dark grey cloth out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "vehicle papers",
+      "car parts"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "clear, calm help for a lost car key; orderly first steps",

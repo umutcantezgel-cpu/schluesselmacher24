@@ -44,8 +44,9 @@ Gemini liefert ein Master-Foto im Format 3:4 mit ruhiger Textzone und Rand für 
 ## Offen beim Inhaber
 
 1. Wortlaut der Erreichbarkeit (bis dahin keine Notdienst- oder Zeitangaben in Posts).
-2. Hausnummer des Ladens (61 oder 70); Posts nennen nur „Laden in der Langgasse in Wetzlar“.
+2. Hausnummer: Vorgabe vom 15.12.2026 ist Langgasse 61, die Schmiede-Daten nennen teils 70. Posts nennen nur „Laden in der Langgasse in Wetzlar“, bis die Schmiede-Seite überall 61 zeigt.
 3. Adresse des Google-Profils; ohne sie bleiben die Google-Texte vorbereitet.
 4. Gründungsjahr 2025 bestätigen (bis dahin nicht in Posts).
 5. Welches Logo in Posts gilt (gesetzt ist das Emblem `logo-brand-dunkel.svg`) und ob es einen Slogan gibt.
 6. LinkedIn: drei Posts am Tag auf einem persönlichen Profil sind viel; Vorschlag ein Post am Tag (Platz 2).
+7. Tresoröffnung: Reicht der Ausweis (AGB 2.4), oder braucht es einen Eigentumsnachweis (Schmiede-Frage M-77 (8))? Bis dahin nennt der Tresor-Post nur den Ausweis.

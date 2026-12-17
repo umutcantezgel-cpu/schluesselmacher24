@@ -3,28 +3,61 @@
   "headline": "Berechtigungen mit Ablaufdatum",
   "unterzeile": "Für Handwerk, Reinigung, Praktikum oder befristete Verträge",
   "slides": [
-    {"titel": "Was ist eine befristete Berechtigung?", "text": "Eine Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat."},
-    {"titel": "Wofür sie passt", "text": "Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge. Die Berechtigung endet, wenn der Zeitraum endet."},
-    {"titel": "Alte Rechte bleiben nicht stehen", "text": "Sie verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben. Der Ablauf wird bei der Einrichtung festgelegt."},
-    {"titel": "Unser Tipp zur Einrichtung", "text": "Der Ablauf lässt sich später ändern. Sprechen Sie uns im Laden in Wetzlar an, bevor Sie die Berechtigungen festlegen."}
+    {
+      "titel": "Was ist eine befristete Berechtigung?",
+      "text": "Eine Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat."
+    },
+    {
+      "titel": "Wofür sie passt",
+      "text": "Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge. Die Berechtigung endet, wenn der Zeitraum endet."
+    },
+    {
+      "titel": "Alte Rechte bleiben nicht stehen",
+      "text": "Sie verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben. Der Ablauf wird bei der Einrichtung festgelegt."
+    },
+    {
+      "titel": "Später änderbar",
+      "text": "Der Ablauf lässt sich später ändern."
+    }
   ],
-  "caption_instagram": "Eine befristete Berechtigung hat einen Start und ein Ende. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nPassend ist das für Handwerk, Reinigung, Praktikum oder befristete Verträge. So bleibt nicht unbemerkt eine alte Berechtigung bestehen, die niemand mehr braucht.\n\nDer Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern. Wenn Sie wissen möchten, wie das in Ihrem Betrieb aussehen kann, sprechen Sie uns an.\n\nWischen Sie durch die Folien für die Kurzfassung. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Eine befristete Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nPassend für Handwerk, Reinigung, Praktikum oder befristete Verträge. Sie verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Befristete Zugangsberechtigungen sind ein Thema für jeden Betrieb, in dem Menschen wechseln. Eine Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nDas passt für Handwerk, Reinigung, Praktikum oder befristete Verträge. Der wichtigste Effekt ist ein organisatorischer: Es verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.\n\nDer Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern. Wer das früh klärt, muss später weniger nachsteuern.\n\nWir beraten Hausverwaltungen, Betriebe und Planer gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Eine befristete Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat. Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Eine befristete Berechtigung hat einen Start und ein Ende. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nPassend ist das für Handwerk, Reinigung, Praktikum oder befristete Verträge. So bleibt eine alte Berechtigung nicht unbemerkt bestehen.\n\nDer Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern. Wenn Sie wissen möchten, wie das in Ihrem Betrieb aussehen kann, sprechen Sie uns an.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "Eine befristete Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat.\n\nPassend für Handwerk, Reinigung, Praktikum oder befristete Verträge. Sie verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.",
+  "caption_linkedin": "Befristete Zugangsberechtigungen im Überblick. Eine Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat. Die Berechtigung endet, wenn der Zeitraum endet. Start- und Enddatum legen den Zeitraum fest, in dem das Medium öffnet.\n\nDas passt für Handwerk, Reinigung, Praktikum oder befristete Verträge. Sie verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben.\n\nDer Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern.",
+  "caption_google": "Eine befristete Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat. Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge.",
   "story_text": "Zugang mit Start- und Enddatum: danach öffnet das Medium nicht",
-  "hashtags_thema": ["Zugangsberechtigung", "Zutrittssystem", "Handwerk"],
+  "hashtags_thema": [
+    "Zugangsberechtigung",
+    "Zutrittssystem",
+    "Handwerk"
+  ],
   "alt_text": "KI-generierte Illustration: ein kleiner schwarzer Transponder liegt flach auf einem hellen Holztisch in nahem Bildausschnitt.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Start- und Enddatum", "zitat": "Eine Berechtigung bekommt ein Start- und ein Enddatum."},
-    {"aussage": "Medium öffnet danach nicht", "zitat": "Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat."},
-    {"aussage": "Passend für", "zitat": "Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge"},
-    {"aussage": "Alte Berechtigungen", "zitat": "Verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben"},
-    {"aussage": "Ablauf bei der Einrichtung", "zitat": "Der Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern"}
+    {
+      "aussage": "Start- und Enddatum",
+      "zitat": "Eine Berechtigung bekommt ein Start- und ein Enddatum."
+    },
+    {
+      "aussage": "Medium öffnet danach nicht",
+      "zitat": "Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat."
+    },
+    {
+      "aussage": "Passend für",
+      "zitat": "Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge"
+    },
+    {
+      "aussage": "Alte Berechtigungen",
+      "zitat": "Verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben"
+    },
+    {
+      "aussage": "Ablauf bei der Einrichtung",
+      "zitat": "Der Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern"
+    }
   ],
   "motiv": {
-    "objektklassen": ["elektronik"],
+    "objektklassen": [
+      "elektronik"
+    ],
     "kamera": "makro",
     "camera_angle": "low angle close to the table top, the fob fills most of the frame width",
     "subject_main": "a small black transponder fob with a round shape lying flat on a clean pale wooden table",
@@ -36,15 +69,24 @@
       "The edge of the table is visible at the bottom of the frame",
       "No markings or printing are visible on the fob"
     ],
-    "counts": ["exactly one transponder fob", "exactly one wooden table"],
+    "counts": [
+      "exactly one transponder fob",
+      "exactly one wooden table"
+    ],
     "scene_location": "a clean wooden table in a plain bright room in late winter",
     "scene_details": [
       "Soft daylight falls from the left and fades into a pale wall behind the table",
       "The wood has a light natural finish with a few faint grain lines",
       "A folded dark cloth lies far out of focus at the top edge of the frame"
     ],
-    "props_allowed": ["a folded dark cloth out of focus"],
-    "props_forbidden": ["key cards with printing", "packaging", "price tags"],
+    "props_allowed": [
+      "a folded dark cloth out of focus"
+    ],
+    "props_forbidden": [
+      "key cards with printing",
+      "packaging",
+      "price tags"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "clear and simple, a time limited access medium",

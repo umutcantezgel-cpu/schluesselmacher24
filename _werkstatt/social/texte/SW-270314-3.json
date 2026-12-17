@@ -3,23 +3,45 @@
   "headline": "Der Zylinderkern im Überblick",
   "unterzeile": "Der drehbare Teil im Zylinder, den ein passender Schlüssel dreht",
   "slides": [],
-  "caption_instagram": "Der Zylinderkern ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich im Zylinder drehen.\n\nBeim Drehen nimmt der Kern den Schließbart mit. Der Schließbart bewegt im Schloss den Riegel. So hängen Schlüssel, Zylinder und Schloss zusammen.\n\nGegen Gewalt helfen Zieh- und Schutzmechanik. Ziehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen. Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar, welcher Zylinder zu Ihrer Tür passt.",
-  "caption_facebook": "Der Zylinderkern ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich drehen. Beim Drehen nimmt der Kern den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.\n\nZiehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen. Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Der Zylinderkern ist das Bauteil, über das ein Schließsystem seine Sicherheit gewinnt. Er ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich im Zylinder drehen.\n\nBeim Drehen nimmt der Kern den Schließbart mit. Der Schließbart bewegt im Schloss den Riegel. Damit ist der Kern das Verbindungsstück zwischen Schlüssel und Schloss.\n\nFür die Praxis zählt der Schutz gegen Gewalt. Ziehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen. Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer.\n\nBei der Auswahl sollten Sie diese Punkte gemeinsam mit der Tür betrachten. Wir beraten Betriebe und Hausverwaltungen gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Der Zylinderkern ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich drehen und bewegt im Schloss den Riegel. Ziehschutz und ein Schutzbeschlag mit Zylinderabdeckung erschweren das Ziehen des Kerns mit Gewalt. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Der Zylinderkern ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich im Zylinder drehen.\n\nBeim Drehen nimmt der Kern den Schließbart mit. Der Schließbart bewegt im Schloss den Riegel. So hängen Schlüssel, Zylinder und Schloss zusammen.\n\nGegen Gewalt helfen Ziehschutz und Schutzbeschläge. Ziehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen. Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer.",
+  "caption_facebook": "Der Zylinderkern ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich drehen. Beim Drehen nimmt der Kern den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.\n\nZiehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen. Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer.",
+  "caption_linkedin": "Der Zylinderkern ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich im Zylinder drehen.\n\nBeim Drehen nimmt der Kern den Schließbart mit. Der Schließbart bewegt im Schloss den Riegel. Damit ist der Kern das Verbindungsstück zwischen Schlüssel und Schloss.\n\nFür die Praxis zählt auch der Schutz gegen Gewalt. Ziehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen. Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer.",
+  "caption_google": "Der Zylinderkern ist der drehbare Teil im Zylinder. Passt der Schlüssel, lässt er sich drehen und bewegt im Schloss den Riegel. Ziehschutz und ein Schutzbeschlag mit Zylinderabdeckung erschweren das Ziehen des Kerns mit Gewalt.",
   "story_text": "Der Zylinderkern: der drehbare Teil im Zylinder",
-  "hashtags_thema": ["Zylinderkern", "Schließzylinder", "Schutzbeschlag"],
+  "hashtags_thema": [
+    "Zylinderkern",
+    "Schließzylinder",
+    "Schutzbeschlag"
+  ],
   "alt_text": "KI-generierte Illustration: ein Schließzylinder aus gebürstetem Stahl liegt von oben gesehen auf einem grauen Tuch, die Schlüsselöffnung ist frei.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Drehbarer Teil im Zylinder", "zitat": "Der Zylinderkern ist der drehbare Teil im Zylinder."},
-    {"aussage": "Schließbart bewegt den Riegel", "zitat": "Der Schließbart bewegt im Schloss den Riegel."},
-    {"aussage": "Mitnahme des Schließbarts", "zitat": "Beim Drehen nimmt der Kern den Schließbart mit."},
-    {"aussage": "Ziehschutz", "zitat": "Ziehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen."},
-    {"aussage": "Kernziehschutz", "zitat": "Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer."}
+    {
+      "aussage": "Drehbarer Teil im Zylinder",
+      "zitat": "Der Zylinderkern ist der drehbare Teil im Zylinder."
+    },
+    {
+      "aussage": "Schließbart bewegt den Riegel",
+      "zitat": "Der Schließbart bewegt im Schloss den Riegel."
+    },
+    {
+      "aussage": "Mitnahme des Schließbarts",
+      "zitat": "Beim Drehen nimmt der Kern den Schließbart mit."
+    },
+    {
+      "aussage": "Ziehschutz",
+      "zitat": "Ziehschutz erschwert es, den Kern mit Gewalt aus der Tür zu ziehen."
+    },
+    {
+      "aussage": "Kernziehschutz",
+      "zitat": "Ein Schutzbeschlag mit Zylinderabdeckung, der sogenannte Kernziehschutz, macht das von außen zusätzlich schwer."
+    }
   ],
   "motiv": {
-    "objektklassen": ["zylinder", "schloss"],
+    "objektklassen": [
+      "zylinder",
+      "schloss"
+    ],
     "kamera": "draufsicht",
     "camera_angle": "straight from directly above, the cylinder fills the centre of the frame",
     "subject_main": "a brushed steel euro profile cylinder lying on a folded grey cloth, seen from directly above with its keyway at the top",
@@ -31,15 +53,24 @@
       "The cloth beneath is soft and dark grey with a few folds",
       "No key is inserted and the keyway is empty"
     ],
-    "counts": ["exactly one cylinder"],
+    "counts": [
+      "exactly one cylinder"
+    ],
     "scene_location": "a tidy grey workbench in a small workshop in winter",
     "scene_details": [
       "Daylight falls from the left across the bench",
       "A small set of precision files rests far out of focus",
       "The bench surface is clean with only faint traces of use"
     ],
-    "props_allowed": ["a folded grey cloth", "precision files out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents"],
+    "props_allowed": [
+      "a folded grey cloth",
+      "precision files out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "precise and calm, a closer look at the inner core of a cylinder",

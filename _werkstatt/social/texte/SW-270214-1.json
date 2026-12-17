@@ -3,30 +3,102 @@
   "headline": "Mehrfachverriegelung: vier Stellen prüfen",
   "unterzeile": "Wie eine Tür an mehreren Punkten verriegelt wird und was zuerst zu prüfen ist",
   "slides": [
-    {"titel": "Eine Tür, mehrere Punkte", "text": "Ein einfaches Einsteckschloss hält die Tür an einem Punkt. Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante."},
-    {"titel": "Vier Stellen zuerst prüfen", "text": "Der Zylinder steht außen zu weit über und lässt sich greifen. Der Beschlag lässt sich von außen abschrauben."},
-    {"titel": "Schließblech und Schutzbeschlag", "text": "Das Schließblech im Rahmen ist schwach befestigt. Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür, der den Zylinder umgibt."},
-    {"titel": "Unser Tipp", "text": "Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar."}
+    {
+      "titel": "Eine Tür, mehrere Punkte",
+      "text": "Ein einfaches Einsteckschloss hält die Tür an einem Punkt. Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante."
+    },
+    {
+      "titel": "Vier Stellen zuerst prüfen",
+      "text": "Der Zylinder steht außen zu weit über und lässt sich greifen. Der Beschlag lässt sich von außen abschrauben."
+    },
+    {
+      "titel": "Schließblech und Schutzbeschlag",
+      "text": "Das Schließblech im Rahmen ist schwach befestigt. Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür, der den Zylinder umgibt."
+    },
+    {
+      "titel": "Unser Tipp",
+      "text": "Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab."
+    }
   ],
-  "caption_instagram": "Eine Tür, die nur an einem Punkt verriegelt ist, sollten Sie zuerst prüfen. Eine Mehrfachverriegelung schließt die Tür dagegen an mehreren Punkten entlang der Türkante.\n\nNeben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker. So verteilt sich die Kraft über die ganze Türhöhe.\n\nPrüfen Sie vier Stellen zuerst. Der Zylinder steht außen zu weit über und lässt sich greifen. Der Beschlag lässt sich von außen abschrauben. Das Schließblech im Rahmen ist schwach befestigt. Und die Tür ist nur an einem Punkt verriegelt.\n\nDer Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen. Sonst hilft ein Schutzbeschlag, ein verstärkter Beschlag außen an der Tür.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen.\n\nPrüfen Sie an Ihrer Tür zuerst: Steht der Zylinder außen zu weit über? Lässt sich der Beschlag von außen abschrauben? Ist das Schließblech im Rahmen schwach befestigt? Ist die Tür nur an einem Punkt verriegelt?\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Mehrfachverriegelungen sind für Haus- und Wohnungseingangstüren ein sinnvolles Thema, wenn es um die Schließtechnik geht.\n\nEine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker.\n\nFür die Prüfung vor Ort zählen vier Stellen: der Zylinder, der außen zu weit übersteht, ein Beschlag, der sich von außen abschrauben lässt, ein schwach befestigtes Schließblech und eine Tür, die nur an einem Punkt verriegelt ist. Der Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
-  "caption_google": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Prüfen Sie zuerst, ob der Zylinder außen zu weit übersteht, ob der Beschlag sich von außen abschrauben lässt und ob das Schließblech schwach befestigt ist. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Eine Tür, die nur an einem Punkt verriegelt ist, sollten Sie zuerst prüfen. Eine Mehrfachverriegelung schließt die Tür dagegen an mehreren Punkten entlang der Türkante.\n\nNeben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker. So verteilt sich die Kraft über die ganze Türhöhe.\n\nPrüfen Sie vier Stellen zuerst. Der Zylinder steht außen zu weit über und lässt sich greifen. Der Beschlag lässt sich von außen abschrauben. Das Schließblech im Rahmen ist schwach befestigt. Und die Tür ist nur an einem Punkt verriegelt.\n\nDer Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen. Sonst hilft ein Schutzbeschlag, ein verstärkter Beschlag außen an der Tür.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab.",
+  "caption_facebook": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen.\n\nPrüfen Sie an Ihrer Tür zuerst: Steht der Zylinder außen zu weit über? Lässt sich der Beschlag von außen abschrauben? Ist das Schließblech im Rahmen schwach befestigt? Ist die Tür nur an einem Punkt verriegelt?\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab.",
+  "caption_linkedin": "Unsere Leistung für Mehrfachverriegelungen richtet sich an Haus- und Wohnungseingangstüren.\n\nEine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker.\n\nFür die Prüfung vor Ort zählen vier Stellen: der Zylinder, der außen zu weit übersteht, ein Beschlag, der sich von außen abschrauben lässt, ein schwach befestigtes Schließblech und eine Tür, die nur an einem Punkt verriegelt ist. Der Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen.\n\nOb sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
+  "caption_google": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Prüfen Sie zuerst, ob der Zylinder außen zu weit übersteht, ob der Beschlag sich von außen abschrauben lässt und ob das Schließblech schwach befestigt ist.",
   "story_text": "Mehrfachverriegelung: vier Stellen zuerst prüfen",
-  "hashtags_thema": ["Mehrfachverriegelung", "Türsicherheit", "Einbruchschutz"],
+  "hashtags_thema": [
+    "Mehrfachverriegelung",
+    "Türsicherheit",
+    "Einbruchschutz"
+  ],
   "alt_text": "KI-generierte Illustration: Eine graue Stahltür in einem schlichten Treppenhaus mit hellem Fliesenboden, der Drücker sitzt rechts auf Höhe der Hand, im Winter.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Mehrfachverriegelung an mehreren Punkten", "zitat": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante."},
-    {"aussage": "Einsteckschloss hält an einem Punkt", "zitat": "Ein einfaches Einsteckschloss hält die Tür an einem Punkt."},
-    {"aussage": "Zylinder zu weit überstehend", "zitat": "Der Zylinder steht außen zu weit über und lässt sich greifen."},
-    {"aussage": "Beschlag von außen abschraubbar", "zitat": "Der Beschlag lässt sich von außen abschrauben."},
-    {"aussage": "Schließblech schwach befestigt", "zitat": "Das Schließblech im Rahmen ist schwach befestigt."},
-    {"aussage": "Nur ein Verriegelungspunkt", "zitat": "Und die Tür ist nur an einem Punkt verriegelt."},
-    {"aussage": "Höchstens 3 Millimeter überstehend", "zitat": "Er sollte höchstens 3 Millimeter über den Beschlag außen vorstehen."}
+    {
+      "aussage": "Mehrfachverriegelung an mehreren Punkten",
+      "zitat": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante."
+    },
+    {
+      "aussage": "Einsteckschloss hält an einem Punkt",
+      "zitat": "Ein einfaches Einsteckschloss hält die Tür an einem Punkt."
+    },
+    {
+      "aussage": "Zylinder zu weit überstehend",
+      "zitat": "Der Zylinder steht außen zu weit über und lässt sich greifen."
+    },
+    {
+      "aussage": "Beschlag von außen abschraubbar",
+      "zitat": "Der Beschlag lässt sich von außen abschrauben."
+    },
+    {
+      "aussage": "Schließblech schwach befestigt",
+      "zitat": "Das Schließblech im Rahmen ist schwach befestigt."
+    },
+    {
+      "aussage": "Nur ein Verriegelungspunkt",
+      "zitat": "Und die Tür ist nur an einem Punkt verriegelt."
+    },
+    {
+      "aussage": "Höchstens 3 Millimeter überstehend",
+      "zitat": "Er sollte höchstens 3 Millimeter über den Beschlag außen vorstehen."
+    },
+    {
+      "aussage": "Leistung für Haus- und Wohnungseingangstüren",
+      "zitat": "Unsere Leistung dafür richtet sich an Haus- und Wohnungseingangstüren."
+    },
+    {
+      "aussage": "Weitere Riegel greifen in den Rahmen",
+      "zitat": "Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen."
+    },
+    {
+      "aussage": "Stange in der Türkante",
+      "zitat": "Bewegt werden sie über eine Stange in der Türkante."
+    },
+    {
+      "aussage": "Kraft verteilt sich über die Türhöhe",
+      "zitat": "So verteilt sich die Kraft über die ganze Türhöhe"
+    },
+    {
+      "aussage": "Schutzbeschlag als verstärkter Beschlag",
+      "zitat": "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür"
+    },
+    {
+      "aussage": "Nachrüstung hängt von Tür und Rahmen ab",
+      "zitat": "Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab."
+    },
+    {
+      "aussage": "Vor Ort prüfen wir Tür, Beschlag und Zylinder",
+      "zitat": "Vor Ort prüfen wir Tür, Beschlag und Zylinder"
+    },
+    {
+      "aussage": "Einzugsgebiet",
+      "zitat": "Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen"
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "gebaeude"],
+    "objektklassen": [
+      "tuer",
+      "gebaeude"
+    ],
     "kamera": "weit",
     "camera_angle": "wide view from the stairwell floor, the whole door stands in the middle of the frame with the floor in the lower part",
     "subject_main": "a grey painted steel entrance door in a plain stairwell, with a brushed steel lever handle on the right side and a round cylinder escutcheon above it",
@@ -38,15 +110,28 @@
       "A narrow dark gap runs along the lock edge of the door next to the frame",
       "The tiled floor in front of the door is pale and clean"
     ],
-    "counts": ["exactly one door", "exactly one lever handle"],
+    "counts": [
+      "exactly one door",
+      "exactly one lever handle"
+    ],
     "scene_location": "a plain stairwell in an older apartment building in winter, with pale plaster walls and a tiled floor",
     "scene_details": [
       "A stair railing is visible at the far left edge, out of focus",
       "Soft daylight comes from a small window high on the side wall",
       "The upper part of the back wall is plain and empty"
     ],
-    "props_allowed": ["a stair railing out of focus", "a small window high on the side wall"],
-    "props_forbidden": ["house numbers", "name plates", "door bells", "mailboxes", "papers", "price tags"],
+    "props_allowed": [
+      "a stair railing out of focus",
+      "a small window high on the side wall"
+    ],
+    "props_forbidden": [
+      "house numbers",
+      "name plates",
+      "door bells",
+      "mailboxes",
+      "papers",
+      "price tags"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "a calm, practical view of a solid entrance door with several points of locking",

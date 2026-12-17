@@ -1,32 +1,71 @@
 {
   "id": "SW-270208-1",
-  "headline": "Schlüssel einschicken in fünf Schritten",
+  "headline": "Schlüssel einschicken: so läuft es ab",
   "unterzeile": "Vom Begleitschein über die Verpackung bis zur Rücksendung",
   "slides": [
-    {"titel": "Erst anmelden, dann einschicken", "text": "Die Einsendung melden Sie online an, in fünf Schritten. Danach laden Sie den Begleitschein als PDF herunter und drucken ihn aus."},
-    {"titel": "Gepolstert verpacken", "text": "Legen Sie den Schlüssel nicht lose in einen einfachen Papierumschlag. Verpacken Sie ihn gepolstert beziehungsweise stabil. Legen Sie den Begleitschein bei."},
-    {"titel": "Nur die betreffenden Schlüssel", "text": "Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Mit Sicherungskarte fertigen wir nur gegen die Karte."},
-    {"titel": "Original und Kopien kommen zurück", "text": "Nach einer Anfertigung kommt Ihr Original zusammen mit den Kopien zurück. Legen Sie Ihre Vorgangsnummer der Rücksendung bei."},
-    {"titel": "Unser Tipp", "text": "Für wertvolle Originalschlüssel empfehlen wir DHL Paket mit Sendungsverfolgung. Wir beraten Sie gern im Laden in Wetzlar."}
+    {
+      "titel": "Erst anmelden, dann einschicken",
+      "text": "Die Einsendung melden Sie online an, in fünf Schritten. Danach laden Sie den Begleitschein als PDF herunter und drucken ihn aus."
+    },
+    {
+      "titel": "Gepolstert verpacken",
+      "text": "Legen Sie den Schlüssel nicht lose in einen einfachen Papierumschlag. Verpacken Sie ihn gepolstert beziehungsweise stabil. Legen Sie den Begleitschein bei."
+    },
+    {
+      "titel": "Nur die betreffenden Schlüssel",
+      "text": "Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur gegen die Karte."
+    },
+    {
+      "titel": "Original und Kopien kommen zurück",
+      "text": "Nach einer Anfertigung kommt Ihr Original zusammen mit den Kopien zurück. Legen Sie Ihre Vorgangsnummer der Rücksendung bei."
+    },
+    {
+      "titel": "Unser Tipp",
+      "text": "Für wertvolle Originalschlüssel empfehlen wir DHL Paket mit Sendungsverfolgung."
+    }
   ],
-  "caption_instagram": "Ein Schlüssel soll eingeschickt werden? Dann hilft es, den Ablauf vorher zu kennen.\n\nErst anmelden, dann einschicken: Die Einsendung melden Sie online an, in fünf Schritten. Danach laden Sie den Begleitschein als PDF herunter und drucken ihn aus. Der Begleitschein trägt Ihre Vorgangsnummer. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nVerpacken Sie den Schlüssel gepolstert beziehungsweise stabil, nicht lose in einem einfachen Papierumschlag. Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nNach einer Anfertigung kommen Original und Kopien zu Ihnen zurück. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Schlüssel einschicken: So geht es. Melden Sie die Einsendung online an und drucken Sie den Begleitschein aus. Er trägt Ihre Vorgangsnummer. Ohne sie können wir eine Sendung keinem Auftrag zuordnen.\n\nVerpacken Sie den Schlüssel gepolstert, schicken Sie nur die betreffenden Schlüssel und legen Sie den Begleitschein bei.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Betriebe und Hausverwaltungen, die einen Schlüssel einsenden möchten: Der Ablauf ist klar geregelt, wenn man ihn kennt.\n\nDie Einsendung wird online angemeldet, in fünf Schritten. Dabei geben Sie an, was Sie einschicken, welchen Nachweis Sie haben, welche Versandart Sie wählen und wohin die Rücksendung soll. Danach laden Sie den Begleitschein als PDF herunter.\n\nDer Begleitschein trägt die Vorgangsnummer und die Rücksendeanschrift. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen. Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur gegen die Karte.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil. Für wertvolle Originalschlüssel empfehlen wir DHL Paket mit Sendungsverfolgung. Nach einer Anfertigung kommen Original und Kopien zurück, auf Wunsch getrennt voneinander.\n\nFragen zum Ablauf beantworten wir Ihnen gern aus Wetzlar und dem Lahn-Dill-Kreis.",
-  "caption_google": "Schlüssel einschicken: Melden Sie die Einsendung online an und drucken Sie den Begleitschein aus. Er trägt Ihre Vorgangsnummer. Verpacken Sie den Schlüssel gepolstert und legen Sie den Begleitschein bei. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Ein Schlüssel soll eingeschickt werden? Dann hilft es, den Ablauf vorher zu kennen.\n\nErst anmelden, dann einschicken: Die Einsendung melden Sie online an, in fünf Schritten. Danach laden Sie den Begleitschein als PDF herunter und drucken ihn aus. Der Begleitschein trägt Ihre Vorgangsnummer. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen.\n\nVerpacken Sie den Schlüssel gepolstert beziehungsweise stabil, nicht lose in einem einfachen Papierumschlag. Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger.\n\nBei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nNach einer Anfertigung kommen Original und Kopien zu Ihnen zurück.",
+  "caption_facebook": "Schlüssel einschicken: So geht es. Melden Sie die Einsendung online an und drucken Sie den Begleitschein aus. Er trägt Ihre Vorgangsnummer. Ohne sie können wir eine Sendung keinem Auftrag zuordnen.\n\nVerpacken Sie den Schlüssel gepolstert, schicken Sie nur die betreffenden Schlüssel und legen Sie den Begleitschein bei.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Für Betriebe und Hausverwaltungen, die einen Schlüssel einsenden möchten: Der Ablauf in Kürze.\n\nDie Einsendung wird online angemeldet, in fünf Schritten. Dabei geben Sie an, was Sie einschicken, welchen Nachweis Sie haben, welche Versandart Sie wählen und wohin die Rücksendung soll. Danach laden Sie den Begleitschein als PDF herunter.\n\nDer Begleitschein trägt die Vorgangsnummer und die Rücksendeanschrift. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen. Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur gegen die Karte.\n\nVerpacken Sie den Schlüssel gepolstert oder stabil. Für wertvolle Originalschlüssel empfehlen wir DHL Paket mit Sendungsverfolgung. Nach einer Anfertigung kommen Original und Kopien zurück, auf Wunsch getrennt voneinander.",
+  "caption_google": "Schlüssel einschicken: Melden Sie die Einsendung online an und drucken Sie den Begleitschein aus. Er trägt Ihre Vorgangsnummer. Verpacken Sie den Schlüssel gepolstert und legen Sie den Begleitschein bei.",
   "story_text": "Schlüssel einschicken: vom Begleitschein bis zur Rücksendung",
-  "hashtags_thema": ["Schlüsseleinsendung", "Begleitschein"],
+  "hashtags_thema": [
+    "Schlüsseleinsendung",
+    "Begleitschein"
+  ],
   "alt_text": "KI-generierte Illustration: ein einzelner Messingschlüssel mit ovalem Bart liegt in Nahaufnahme auf einem hellen Holztisch, im Winter.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Einsendung online anmelden", "zitat": "Die Einsendung melden Sie online an, in fünf Schritten."},
-    {"aussage": "Begleitschein trägt die Vorgangsnummer", "zitat": "Der Begleitschein trägt Ihre Vorgangsnummer und Ihre Rücksendeanschrift."},
-    {"aussage": "Ohne Begleitschein keine Zuordnung", "zitat": "Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen."},
-    {"aussage": "Keine lose Verpackung", "zitat": "Legen Sie den Schlüssel nicht lose in einen einfachen Papierumschlag."},
-    {"aussage": "Nur die betreffenden Schlüssel", "zitat": "Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger."},
-    {"aussage": "Fertigung nur gegen die Sicherungskarte", "zitat": "Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur gegen die Karte."}
+    {
+      "aussage": "Einsendung online anmelden",
+      "zitat": "Die Einsendung melden Sie online an, in fünf Schritten."
+    },
+    {
+      "aussage": "Begleitschein trägt die Vorgangsnummer",
+      "zitat": "Der Begleitschein trägt Ihre Vorgangsnummer und Ihre Rücksendeanschrift."
+    },
+    {
+      "aussage": "Ohne Begleitschein keine Zuordnung",
+      "zitat": "Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen."
+    },
+    {
+      "aussage": "Keine lose Verpackung",
+      "zitat": "Legen Sie den Schlüssel nicht lose in einen einfachen Papierumschlag."
+    },
+    {
+      "aussage": "Nur die betreffenden Schlüssel",
+      "zitat": "Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger."
+    },
+    {
+      "aussage": "Fertigung nur gegen die Sicherungskarte",
+      "zitat": "Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur gegen die Karte."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schluessel", "werkzeug"],
+    "objektklassen": [
+      "schluessel",
+      "werkzeug"
+    ],
     "kamera": "makro",
     "camera_angle": "extreme close macro view from the side at table height, the key bow and blade fill the right side of the frame, the left third stays calm",
     "subject_main": "a single brass key with a plain oval bow lying on a pale wooden table, its blade filling the right side of the frame in extreme close up",
@@ -38,15 +77,24 @@
       "The wooden grain runs horizontally behind the key",
       "A soft shadow lies under the blade"
     ],
-    "counts": ["exactly one key"],
+    "counts": [
+      "exactly one key"
+    ],
     "scene_location": "a pale wooden table in a small office in winter, the background softly out of focus",
     "scene_details": [
       "The background is a wall of pale plaster, out of focus",
       "A folded dark grey cloth lies at the far edge of the table, out of focus",
       "The wood shows faint traces of use but no dirt"
     ],
-    "props_allowed": ["a folded cloth"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "props_allowed": [
+      "a folded cloth"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "careful, honest handling of a key; a calm step by step process",

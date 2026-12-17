@@ -3,30 +3,67 @@
   "headline": "Wohnungsschlüssel weg: Schloss tauschen?",
   "unterzeile": "Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann",
   "slides": [
-    {"titel": "Die entscheidende Frage", "text": "Entscheidend ist, ob ein Finder den Schlüssel zuordnen kann. Hing eine Adresse oder ein beschrifteter Anhänger am Bund, sollten Sie handeln."},
-    {"titel": "Bei einer Schließanlage", "text": "Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid."},
-    {"titel": "Oft genügt ein Zylinder", "text": "Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen. Der Zylinder ist der Teil des Schlosses, in den Sie den Schlüssel stecken."},
-    {"titel": "Unser Tipp: gleichschließend", "text": "Sind mehrere Türen betroffen, lohnt der Blick auf gleichschließende Zylinder. Gleichschließend heißt, ein Schlüssel öffnet alle diese Türen."}
+    {
+      "titel": "Die entscheidende Frage",
+      "text": "Entscheidend ist, ob ein Finder den Schlüssel zuordnen kann. Hing eine Adresse oder ein beschrifteter Anhänger am Bund, sollten Sie handeln."
+    },
+    {
+      "titel": "Bei einer Schließanlage",
+      "text": "Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid."
+    },
+    {
+      "titel": "Oft genügt ein Zylinder",
+      "text": "Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen. Der Zylinder ist der Teil des Schlosses, in den Sie den Schlüssel stecken."
+    },
+    {
+      "titel": "Unser Tipp: gleichschließend",
+      "text": "Sind mehrere Türen betroffen, lohnt der Blick auf gleichschließende Zylinder. Gleichschließend heißt, ein Schlüssel öffnet alle diese Türen."
+    }
   ],
-  "caption_instagram": "Wohnungsschlüssel verloren: Schloss tauschen oder nicht? Das hängt davon ab, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann.\n\nHing eine Adresse oder ein beschrifteter Anhänger am Bund, sollten Sie handeln. Oft genügt es dann, an der betroffenen Tür den Zylinder zu tauschen.\n\nGehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid.\n\nSind mehrere Türen betroffen, lohnt der Blick auf gleichschließende Zylinder. Gleichschließend heißt, ein Schlüssel öffnet alle diese Türen. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nUnsicher, welcher Weg zu Ihrer Tür passt? Wir beraten Sie gern im Laden in der Langgasse in Wetzlar. Die Folien zeigen die Kurzfassung.",
-  "caption_facebook": "Wohnungsschlüssel verloren: Schloss tauschen oder nicht? Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann.\n\nHing eine Adresse oder ein beschrifteter Anhänger am Bund, sollten Sie handeln. Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen.\n\nGehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Ein verlorener Wohnungsschlüssel betrifft bei einer Schließanlage mehr als eine Tür.\n\nEntscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann. Hing am Schlüsselbund eine Adresse oder ein beschrifteter Anhänger, sollten Sie handeln.\n\nGehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Dann sagen Sie es Ihrem Vermieter oder der Hausverwaltung.\n\nOft genügt es, an der betroffenen Tür den Zylinder zu tauschen. Der Zylinder ist der Teil des Schlosses, in den Sie den Schlüssel stecken.\n\nSind mehrere Türen betroffen, lohnt der Blick auf gleichschließende Zylinder. Gleichschließend heißt, ein Schlüssel öffnet alle diese Türen. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Wohnungsschlüssel verloren? Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann. Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen. Gehört der Schlüssel zu einer Schließanlage, sagen Sie es dem Vermieter. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Wohnungsschlüssel verloren: Schloss tauschen oder nicht? Das hängt davon ab, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann.\n\nHing eine Adresse oder ein beschrifteter Anhänger am Bund, sollten Sie handeln. Oft genügt es dann, an der betroffenen Tür den Zylinder zu tauschen.\n\nGehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid.\n\nSind mehrere Türen betroffen, lohnt der Blick auf gleichschließende Zylinder. Gleichschließend heißt, ein Schlüssel öffnet alle diese Türen. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nUnsicher, welcher Weg zu Ihrer Tür passt? Die Folien zeigen die Kurzfassung.",
+  "caption_facebook": "Wohnungsschlüssel verloren: Schloss tauschen oder nicht? Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann.\n\nHing eine Adresse oder ein beschrifteter Anhänger am Bund, sollten Sie handeln. Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen.\n\nGehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Ein verlorener Wohnungsschlüssel betrifft bei einer Schließanlage mehr als eine Tür.\n\nEntscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann. Hing am Schlüsselbund eine Adresse oder ein beschrifteter Anhänger, sollten Sie handeln.\n\nGehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Dann sagen Sie es Ihrem Vermieter oder der Hausverwaltung.\n\nOft genügt es, an der betroffenen Tür den Zylinder zu tauschen. Der Zylinder ist der Teil des Schlosses, in den Sie den Schlüssel stecken.\n\nSind mehrere Türen betroffen, lohnt der Blick auf gleichschließende Zylinder. Gleichschließend heißt, ein Schlüssel öffnet alle diese Türen.",
+  "caption_google": "Wohnungsschlüssel verloren? Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann. Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen. Gehört der Schlüssel zu einer Schließanlage, sagen Sie es dem Vermieter.",
   "story_text": "Schlüssel verloren: Adresse am Bund? Dann handeln",
-  "hashtags_thema": ["Wohnungsschlüssel", "Zylindertausch", "Gleichschließend"],
-  "alt_text": "KI-generierte Illustration: ein Hauseingang mit heller Glastür und Messingzylinder, davor auf einer grauen Betonstufe ein kleiner Schlüsselbund ohne Anhänger.",
+  "hashtags_thema": [
+    "Wohnungsschlüssel",
+    "Zylindertausch",
+    "Gleichschließend"
+  ],
+  "alt_text": "KI-generierte Illustration: ein hellgrauer Eingang mit schmalem Glaseinsatz in roter Backsteinfassade, unten ein Messingzylinder, auf einer grauen Betonstufe ein Schlüsselbund mit vier Schlüsseln ohne Anhänger.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Finder muss den Schlüssel zuordnen können", "zitat": "Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann."},
-    {"aussage": "Adresse am Bund: handeln", "zitat": "Hing am Schlüsselbund eine Adresse oder ein beschrifteter Anhänger, sollten Sie handeln."},
-    {"aussage": "Schließanlage betrifft mehr als Ihre Tür", "zitat": "Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür."},
-    {"aussage": "Zylinder tauschen genügt oft", "zitat": "Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen."},
-    {"aussage": "Zylinder als Teil zum Stecken", "zitat": "Der Zylinder ist der Teil des Schlosses, in den Sie den Schlüssel stecken."},
-    {"aussage": "Gleichschließend", "zitat": "Gleichschließend heißt, ein Schlüssel öffnet alle diese Türen."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Finder muss den Schlüssel zuordnen können",
+      "zitat": "Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann."
+    },
+    {
+      "aussage": "Adresse am Bund: handeln",
+      "zitat": "Hing am Schlüsselbund eine Adresse oder ein beschrifteter Anhänger, sollten Sie handeln."
+    },
+    {
+      "aussage": "Schließanlage betrifft mehr als Ihre Tür",
+      "zitat": "Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür."
+    },
+    {
+      "aussage": "Zylinder tauschen genügt oft",
+      "zitat": "Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen."
+    },
+    {
+      "aussage": "Zylinder als Teil zum Stecken",
+      "zitat": "Der Zylinder ist der Teil des Schlosses, in den Sie den Schlüssel stecken."
+    },
+    {
+      "aussage": "Gleichschließend",
+      "zitat": "Gleichschließend heißt, ein Schlüssel öffnet alle diese Türen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "gebaeude", "schluessel"],
+    "objektklassen": [
+      "tuer",
+      "gebaeude",
+      "schluessel"
+    ],
     "kamera": "weit",
     "camera_angle": "wide view from the pavement across a small forecourt, the entrance door in the right third of the frame",
     "subject_main": "a modern light grey apartment entrance door with a glass panel in a red brick facade, a small bunch of plain keys lying on the stone step in front of it",
@@ -38,15 +75,26 @@
       "The step has a clean edge and no dirt",
       "Two small planters with bare stems stand far to the left, out of focus"
     ],
-    "counts": ["exactly one entrance door", "exactly four keys on one ring"],
+    "counts": [
+      "exactly one entrance door",
+      "exactly four keys on one ring"
+    ],
     "scene_location": "the front of a small apartment building in a quiet residential street in late winter, a pale sky above",
     "scene_details": [
       "A narrow strip of grey paving runs along the front of the building",
       "A row of plain window frames is visible on the upper floor, out of focus",
       "The street behind is dry, with no vehicles in view"
     ],
-    "props_allowed": ["bare planters", "grey paving"],
-    "props_forbidden": ["mailboxes", "doorbell panels", "parked cars", "packaging"],
+    "props_allowed": [
+      "bare planters",
+      "grey paving"
+    ],
+    "props_forbidden": [
+      "mailboxes",
+      "doorbell panels",
+      "parked cars",
+      "packaging"
+    ],
     "haende": false,
     "aussen": true,
     "intent_en": "a calm, practical moment: a lost bunch of keys beside a closed door",

@@ -3,31 +3,75 @@
   "headline": "Fahrradschlüssel: Das Schloss zählt",
   "unterzeile": "Hersteller, Schlüsselnummer und Nachweis des Schlosses",
   "slides": [
-    {"titel": "Das Schloss bestimmt den Schlüssel", "text": "Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad. Gemeint sind etwa Rahmen-, Bügel- oder Faltschloss."},
-    {"titel": "Hersteller und Schlüsselnummer", "text": "Nennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen."},
-    {"titel": "Der Nachweis", "text": "Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses."},
-    {"titel": "Drei Fotos des Schlüssels", "text": "Die Anfrage verlangt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne."},
-    {"titel": "Tipp: Vor dem Absenden prüfen", "text": "Vor dem Absenden prüfen Sie Hersteller und Schlüsselnummer des Schlosses, Ihren Nachweis und alle drei Fotos."}
+    {
+      "titel": "Das Schloss bestimmt den Schlüssel",
+      "text": "Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad. Gemeint sind etwa Rahmen-, Bügel- oder Faltschloss."
+    },
+    {
+      "titel": "Hersteller und Schlüsselnummer",
+      "text": "Nennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen."
+    },
+    {
+      "titel": "Der Nachweis",
+      "text": "Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses."
+    },
+    {
+      "titel": "Drei Fotos des Schlüssels",
+      "text": "Die Anfrage verlangt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Fehlt der Schlüssel, entfallen die Fotos."
+    },
+    {
+      "titel": "Tipp: Vor dem Absenden prüfen",
+      "text": "Vor dem Absenden prüfen Sie Hersteller und Schlüsselnummer des Schlosses, Ihren Nachweis und alle drei Fotos."
+    }
   ],
-  "caption_instagram": "Fahrradschlüssel nachmachen: Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad.\n\nZuerst nennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen.\n\nDann brauchen Sie einen Nachweis. Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses. Bewahren Sie die Codekarte getrennt vom Schlüssel auf.\n\nZuletzt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Vor dem Absenden prüfen Sie Hersteller und Schlüsselnummer des Schlosses, Ihren Nachweis und alle drei Fotos.\n\nBei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Fahrradschlüssel nachmachen: Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad.\n\nNennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses.\n\nBei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Betriebe und Verwaltungen, die Fahrräder mit Schlössern betreuen: Ein Fahrradschlüssel wird über das Schloss bestimmt, nicht über das Fahrrad.\n\nFür einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad. Gemeint sind etwa Rahmen-, Bügel- oder Faltschloss. Nennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen. Die Codekarte trägt sie ebenfalls.\n\nFür ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses. Bewahren Sie die Codekarte getrennt vom Schlüssel auf.\n\nDie Anfrage verlangt drei Fotos Ihres Schlüssels. Ohne Nachweis bleibt die Anfrage unvollständig.\n\nBei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Wir fertigen Schlüssel nur für Berechtigte. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Fahrradschlüssel nachmachen: Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad. Nennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Fahrradschlüssel nachmachen: Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad.\n\nZuerst nennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen.\n\nDann brauchen Sie einen Nachweis. Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses. Bewahren Sie die Codekarte getrennt vom Schlüssel auf.\n\nZuletzt drei Fotos Ihres Schlüssels, falls Sie noch einen haben: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Vor dem Absenden prüfen Sie Hersteller und Schlüsselnummer des Schlosses, Ihren Nachweis und alle drei Fotos.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Fahrradschlüssel nachmachen: Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad.\n\nNennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Für Betriebe und Verwaltungen, die Fahrräder mit Schlössern betreuen: Ein Fahrradschlüssel wird über das Schloss bestimmt, nicht über das Fahrrad.\n\nFür einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad. Gemeint sind etwa Rahmen-, Bügel- oder Faltschloss. Nennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen. Die Codekarte trägt sie ebenfalls.\n\nFür ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses. Bewahren Sie die Codekarte getrennt vom Schlüssel auf.\n\nIst der Schlüssel noch vorhanden, verlangt die Anfrage drei Fotos. Ohne Nachweis bleibt die Anfrage unvollständig.\n\nBei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Wir fertigen Schlüssel nur für Berechtigte.",
+  "caption_google": "Fahrradschlüssel nachmachen: Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad. Nennen Sie den Hersteller und die Schlüsselnummer des Schlosses. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses.",
   "story_text": "Fahrradschlüssel: Das Schloss zählt, nicht das Fahrrad",
-  "hashtags_thema": ["Fahrradschlüssel", "Schlüsselcode", "Rahmenschloss"],
-  "alt_text": "KI-generierte Illustration: zwei Hände halten ein kleines schwarzes Stahl-Rahmenschloss mit einem einfachen eingesteckten Schlüssel an einem grauen Fahrradrahmen im Winter draußen.",
+  "hashtags_thema": [
+    "Fahrradschlüssel",
+    "Schlüsselcode",
+    "Rahmenschloss"
+  ],
+  "alt_text": "KI-generierte Illustration: zwei Hände halten ein kleines schwarzes Stahl-Fahrradschloss mit einem einfachen eingesteckten Schlüssel an einem grauen Fahrradrahmen im Winter draußen.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Das Schloss zählt, nicht das Fahrrad", "zitat": "Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad."},
-    {"aussage": "Hersteller und Schlüsselnummer des Schlosses", "zitat": "Bitte nennen Sie uns den Hersteller des Schlosses und die Schlüsselnummer."},
-    {"aussage": "Lage der Schlüsselnummer je nach Schloss", "zitat": "Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen."},
-    {"aussage": "Kein Fahrzeugschein beim Fahrrad", "zitat": "Für ein Fahrrad gibt es keinen Fahrzeugschein."},
-    {"aussage": "Kaufbeleg oder Codekarte als Nachweis", "zitat": "Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses."},
-    {"aussage": "Drei Fotos des Schlüssels", "zitat": "Die Anfrage verlangt drei Fotos Ihres Schlüssels"},
-    {"aussage": "Nachweis Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."}
+    {
+      "aussage": "Das Schloss zählt, nicht das Fahrrad",
+      "zitat": "Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad."
+    },
+    {
+      "aussage": "Hersteller und Schlüsselnummer des Schlosses",
+      "zitat": "Bitte nennen Sie uns den Hersteller des Schlosses und die Schlüsselnummer."
+    },
+    {
+      "aussage": "Lage der Schlüsselnummer je nach Schloss",
+      "zitat": "Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen."
+    },
+    {
+      "aussage": "Kein Fahrzeugschein beim Fahrrad",
+      "zitat": "Für ein Fahrrad gibt es keinen Fahrzeugschein."
+    },
+    {
+      "aussage": "Kaufbeleg oder Codekarte als Nachweis",
+      "zitat": "Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses."
+    },
+    {
+      "aussage": "Drei Fotos des Schlüssels",
+      "zitat": "Die Anfrage verlangt drei Fotos Ihres Schlüssels"
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "schloss", "zweirad"],
+    "objektklassen": [
+      "haende",
+      "schloss",
+      "zweirad"
+    ],
     "kamera": "haende",
     "camera_angle": "close view at hand height from the side, the hands and the lock fill the left two thirds of the frame, the right third stays calm",
     "subject_main": "two hands holding a small black steel bike lock with a plain key inserted, the lock resting on a dark grey bicycle frame tube",
@@ -39,7 +83,11 @@
       "The frame tube under the lock has a matt dark grey finish with a fine satin sheen",
       "Small droplets of cold water sit on the black steel surface"
     ],
-    "counts": ["exactly two hands", "exactly one lock", "exactly one key"],
+    "counts": [
+      "exactly two hands",
+      "exactly one lock",
+      "exactly one key"
+    ],
     "scene_location": "a quiet bicycle rack beside a plain brick wall in winter, with cool daylight",
     "scene_details": [
       "The street behind is empty and out of focus",
@@ -47,8 +95,18 @@
       "Cool daylight falls from the upper left across the lock",
       "A folded cloth lies far out of focus at the bottom edge of the frame"
     ],
-    "props_allowed": ["a folded cloth out of focus"],
-    "props_forbidden": ["brand badges", "logos", "signs", "price tags", "paper documents", "packaging", "identity cards"],
+    "props_allowed": [
+      "a folded cloth out of focus"
+    ],
+    "props_forbidden": [
+      "brand badges",
+      "logos",
+      "signs",
+      "price tags",
+      "paper documents",
+      "packaging",
+      "identity cards"
+    ],
     "haende": true,
     "aussen": true,
     "intent_en": "a clear, practical question about a bicycle lock; hands at work on a plain steel lock",

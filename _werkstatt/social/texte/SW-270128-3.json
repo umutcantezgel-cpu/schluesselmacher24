@@ -3,30 +3,70 @@
   "headline": "Briefkastenschlüssel: Code und Nachweis",
   "unterzeile": "Wie Sie Einzelbriefkasten und Anlage unterscheiden und was Sie bereithalten",
   "slides": [
-    {"titel": "Erst die Codelinie klären", "text": "Klären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Beide Formen gehören zu verschiedenen Codelinien."},
-    {"titel": "Den Code finden", "text": "Bei Briefkastenschlössern steht der Code häufig vorn am Schloss. Ist er dort nicht lesbar, lohnt der Blick auf den Schlüsselkopf."},
-    {"titel": "Nachweis bereithalten", "text": "Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Bewahren Sie die Karte getrennt von den Schlüsseln auf."},
-    {"titel": "Ohne Nummer: nach Vorlage", "text": "Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen."}
+    {
+      "titel": "Erst die Codelinie klären",
+      "text": "Klären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Beide Formen gehören zu verschiedenen Codelinien."
+    },
+    {
+      "titel": "Den Code finden",
+      "text": "Bei Briefkastenschlössern steht der Code häufig vorn am Schloss. Ist er dort nicht lesbar, lohnt der Blick auf den Schlüsselkopf."
+    },
+    {
+      "titel": "Nachweis bereithalten",
+      "text": "Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Bewahren Sie die Karte getrennt von den Schlüsseln auf."
+    },
+    {
+      "titel": "Ohne Nummer: nach Vorlage",
+      "text": "Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen."
+    }
   ],
-  "caption_instagram": "Für eine Nachbestellung bereiten Sie drei Dinge vor: den Code, die Stückzahl und den Nachweis.\n\nKlären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe. Beide Formen gehören also zu verschiedenen Codelinien.\n\nBei Briefkastenschlössern steht der Code häufig vorn am Schloss. Ist er dort nicht lesbar, lohnt der Blick auf den Schlüsselkopf.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Wischen Sie durch die Folien für die Schritte. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Briefkastenschlüssel nachbestellen: Bereiten Sie drei Dinge vor, den Code, die Stückzahl und den Nachweis.\n\nKlären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Beide Formen gehören zu verschiedenen Codelinien.\n\nBei Briefkastenschlössern steht der Code häufig vorn am Schloss. Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Nachschlüssel für Briefkästen in Wohnanlagen: Was Hausverwaltungen vorab klären sollten.\n\nKlären Sie zuerst, ob ein Einzelbriefkasten oder eine Briefkastenanlage vorliegt. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe. Beide Formen gehören also zu verschiedenen Codelinien.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Die Bestätigung gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Klären Sie bei der Planung, wo die Sicherungskarte liegt und wer Nachschlüssel bestellen darf.\n\nGehört der Schlüssel zu einer Schließanlage, sagen Sie Ihrem Vermieter oder der Hausverwaltung Bescheid. Im Schließplan sehen Sie, welche Türen ein Schlüssel öffnet.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs. Beratung gibt es im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Briefkastenschlüssel nachbestellen: Der Code steht häufig vorn am Schloss. Ein Einzelbriefkasten hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage steht vor den 4 Ziffern ein Buchstabe. Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis. Fehlt die Nummer, hilft Schlüssel nach Vorlage. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Für eine Nachbestellung bereiten Sie drei Dinge vor: den Code, die Stückzahl und den Nachweis.\n\nKlären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe. Beide Formen gehören also zu verschiedenen Codelinien.\n\nBei Briefkastenschlössern steht der Code häufig vorn am Schloss. Ist er dort nicht lesbar, lohnt der Blick auf den Schlüsselkopf.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Ob eine Anfertigung möglich ist, prüfen wir zuerst; das ist noch keine Zusage. Wischen Sie durch die Folien für die Schritte.",
+  "caption_facebook": "Briefkastenschlüssel nachbestellen: Bereiten Sie drei Dinge vor, den Code, die Stückzahl und den Nachweis.\n\nKlären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Beide Formen gehören zu verschiedenen Codelinien.\n\nBei Briefkastenschlössern steht der Code häufig vorn am Schloss. Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Nachschlüssel für Briefkästen in Wohnanlagen: Was Hausverwaltungen vorab klären sollten.\n\nKlären Sie zuerst, ob ein Einzelbriefkasten oder eine Briefkastenanlage vorliegt. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe. Beide Formen gehören also zu verschiedenen Codelinien.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Die Bestätigung gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Klären Sie bei der Planung, wo die Sicherungskarte liegt und wer Nachschlüssel bestellen darf.\n\nGehört der Schlüssel zu einer Schließanlage, sagen Sie Ihrem Vermieter oder der Hausverwaltung Bescheid. Im Schließplan sehen Sie, welche Türen ein Schlüssel öffnet.\n\nFinden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen.",
+  "caption_google": "Briefkastenschlüssel nachbestellen: Der Code steht häufig vorn am Schloss. Ein Einzelbriefkasten hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage steht vor den 4 Ziffern ein Buchstabe. Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis. Fehlt die Nummer, hilft Schlüssel nach Vorlage.",
   "story_text": "Briefkastenschlüssel: Code und Nachweis klären",
-  "hashtags_thema": ["Briefkastenschlüssel", "Schlüsselcode", "Codelinie"],
-  "alt_text": "KI-generierte Illustration: ein graugrauer Stahlbriefkasten mit kleinem Rundschloss an einer hellen Putzwand, davor eine verwitterte Steinstufe im Winter.",
+  "hashtags_thema": [
+    "Briefkastenschlüssel",
+    "Schlüsselcode",
+    "Codelinie"
+  ],
+  "alt_text": "KI-generierte Illustration: ein grauer Stahlbriefkasten mit kleinem Rundschloss an einer hellen Putzwand, davor eine verwitterte Steinstufe im Winter.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Code aus 3 bis 5 Ziffern beim Einzelbriefkasten", "zitat": "Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern."},
-    {"aussage": "Buchstabe bei der Briefkastenanlage", "zitat": "Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe."},
-    {"aussage": "Verschiedene Codelinien", "zitat": "Beide Formen gehören also zu verschiedenen Codelinien."},
-    {"aussage": "Code meist vorn am Schloss", "zitat": "Bei Briefkastenschlössern steht der Code häufig vorn am Schloss."},
-    {"aussage": "Nachweis in Wohnanlagen", "zitat": "Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte."},
-    {"aussage": "Drei Dinge vorbereiten", "zitat": "Bereiten Sie drei Dinge vor: den Code, die Stückzahl und den Nachweis."},
-    {"aussage": "Nachweis Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."}
+    {
+      "aussage": "Code aus 3 bis 5 Ziffern beim Einzelbriefkasten",
+      "zitat": "Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern."
+    },
+    {
+      "aussage": "Buchstabe bei der Briefkastenanlage",
+      "zitat": "Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe."
+    },
+    {
+      "aussage": "Verschiedene Codelinien",
+      "zitat": "Beide Formen gehören also zu verschiedenen Codelinien."
+    },
+    {
+      "aussage": "Code meist vorn am Schloss",
+      "zitat": "Bei Briefkastenschlössern steht der Code häufig vorn am Schloss."
+    },
+    {
+      "aussage": "Nachweis in Wohnanlagen",
+      "zitat": "Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte."
+    },
+    {
+      "aussage": "Drei Dinge vorbereiten",
+      "zitat": "Bereiten Sie drei Dinge vor: den Code, die Stückzahl und den Nachweis."
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schloss", "gebaeude"],
+    "objektklassen": [
+      "schloss",
+      "gebaeude"
+    ],
     "kamera": "weit",
     "camera_angle": "wide view from the pavement at eye level, the letter box sits in the centre left of the frame, the upper part of the frame is calm pale wall",
     "subject_main": "a single grey steel letter box with a small round lock on its front flap, mounted on a pale rendered wall in winter light",
@@ -38,15 +78,27 @@
       "The wall is pale rendered plaster with a few faint weather marks",
       "Below the box a worn stone step leads to a doorway that is out of focus at the edge"
     ],
-    "counts": ["exactly one letter box", "exactly one lock"],
+    "counts": [
+      "exactly one letter box",
+      "exactly one lock"
+    ],
     "scene_location": "a plain residential entrance wall in a small town in central Hesse in winter",
     "scene_details": [
       "A bare winter shrub stands far out of focus at the left edge",
       "Frost lies lightly on the stone step",
       "The light is soft and grey from above"
     ],
-    "props_allowed": ["bare winter shrub out of focus", "worn stone step"],
-    "props_forbidden": ["house numbers", "names", "mailboxes in a row", "street furniture", "parked cars"],
+    "props_allowed": [
+      "bare winter shrub out of focus",
+      "worn stone step"
+    ],
+    "props_forbidden": [
+      "house numbers",
+      "names",
+      "mailboxes in a row",
+      "street furniture",
+      "parked cars"
+    ],
     "haende": false,
     "aussen": true,
     "intent_en": "a calm, orderly entrance where the right code is easy to find",

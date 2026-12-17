@@ -1,33 +1,124 @@
 {
   "id": "SW-270310-1",
   "headline": "Schlüssel nach Code: so geht's",
-  "unterzeile": "Codekarte, Sicherungskarte und Unterlagen Schritt für Schritt",
+  "unterzeile": "Code finden, Linie wählen, bestellen: Schritt für Schritt",
   "slides": [
-    {"titel": "Schritt 1: Die Nummer", "text": "Der Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt."},
-    {"titel": "Schritt 2: Die Codekarte", "text": "Manchen Schlössern liegt beim Kauf eine Codekarte bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer."},
-    {"titel": "Schritt 3: Der Nachweis", "text": "Die Sicherungskarte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne sie ist eine Nachbestellung in der Regel nicht möglich."},
-    {"titel": "Schritt 4: Getrennt aufbewahren", "text": "Sicherungskarte, Codekarte und Schließplan gehören nicht an den Schlüsselbund. Bewahren Sie sie getrennt von den Schlüsseln auf."},
-    {"titel": "Unser Tipp", "text": "Für das Anfertigen bestätigen Sie Ihre Berechtigung. Wir beraten Sie im Laden in der Langgasse in Wetzlar."}
+    {
+      "titel": "Schritt 1: Die Schlüsselnummer",
+      "text": "Der Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt. Manchen Schlössern liegt beim Kauf eine Codekarte bei. Auf ihr steht die Schlüsselnummer."
+    },
+    {
+      "titel": "Schritt 2: Codelinie wählen",
+      "text": "Auf der Seite Schlüssel nach Code stehen alle Codelinien, die wir fertigen. Wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt."
+    },
+    {
+      "titel": "Schritt 3: Bestellen",
+      "text": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen. Sie geben den Code ein, wählen die Stückzahl und bezahlen."
+    },
+    {
+      "titel": "Schritt 4: Geschützte Profile",
+      "text": "Bei geschützten Profilen laden Sie zusätzlich ein Foto der Sicherungskarte hoch. Ohne Sicherungskarte ist eine Nachbestellung in der Regel nicht möglich."
+    },
+    {
+      "titel": "Zum Schluss: Fertigung und Post",
+      "text": "Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen. Sicherungskarte und Codekarte bewahren Sie getrennt von den Schlüsseln auf."
+    }
   ],
-  "caption_instagram": "So geht's: ein Schlüssel nach Code, Schritt für Schritt.\n\nDer Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Sie müssen Ihren Schlüssel dafür weder einschicken noch fotografieren.\n\nManchen Schlössern liegt beim Kauf eine Codekarte bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer.\n\nBei geschützten Profilen hat der Hersteller die Form des Schlüssels rechtlich schützen lassen. Nachschlüssel gibt es dann nur mit Nachweis, meist mit der Sicherungskarte.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Sicherungskarte, Codekarte und Schließplan bewahren Sie am besten getrennt vom Schlüsselbund auf.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "So geht's: ein Schlüssel nach Code, Schritt für Schritt.\n\nDer Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Ihren Schlüssel müssen Sie dafür weder einschicken noch fotografieren.\n\nBei geschützten Profilen gibt es Nachschlüssel nur mit Nachweis, meist mit der Sicherungskarte. Sicherungskarte und Codekarte bewahren Sie getrennt vom Schlüsselbund auf.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Schlüssel nach Code: Was Betriebe und Hausverwaltungen vorab wissen sollten.\n\nDer Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Ein Schlüssel muss dafür weder eingeschickt noch fotografiert werden.\n\nBei geschützten Profilen hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen.\n\nDie Sicherungskarte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Sicherungskarte ist eine Nachbestellung in der Regel nicht möglich. Deshalb lohnt es sich, die Unterlagen früh zu sichern.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
-  "caption_google": "So geht's, Schlüssel nach Code: Der Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Sicherungskarte, Codekarte und Schließplan bewahren Sie getrennt vom Schlüsselbund auf. Für das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Schlüssel nach Code: Ihren Schlüssel müssen Sie dafür weder einschicken noch fotografieren. So geht es Schritt für Schritt.\n\nDer Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Manchen Schlössern liegt beim Kauf eine Codekarte bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer.\n\nAuf der Seite Schlüssel nach Code stehen alle Codelinien, die wir fertigen, mit Hersteller, Codebereich und Preis. Wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt. Dann geben Sie den Code ein, wählen die Stückzahl und bezahlen. Bei geschützten Profilen laden Sie zusätzlich ein Foto der Sicherungskarte hoch.\n\nWir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen. Wischen Sie durch die Folien, dort steht jeder Schritt einzeln.\n\nSicherungskarte, Codekarte und Schließplan gehören nicht an den Schlüsselbund. Bewahren Sie sie getrennt von den Schlüsseln auf.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Schlüssel nach Code: Ihren Schlüssel müssen Sie dafür weder einschicken noch fotografieren.\n\nDer Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Auf der Seite Schlüssel nach Code wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt. Dann geben Sie den Code ein, wählen die Stückzahl und bezahlen. Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen.\n\nBei geschützten Profilen laden Sie zusätzlich ein Foto der Sicherungskarte hoch.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Schlüssel nach Code: Was Betriebe und Hausverwaltungen vorab wissen sollten.\n\nDer Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Ein Schlüssel muss dafür weder eingeschickt noch fotografiert werden. Bestellt wird über die Codelinie, die zu Hersteller und Code des Schlüssels passt.\n\nBei geschützten Profilen hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Bei der Bestellung nach Code laden Sie dafür ein Foto der Sicherungskarte hoch. Manche Schlüssel lassen sich nur über den Hersteller beschaffen.\n\nSicherungskarte, Codekarte und Schließplan gehören nicht an den Schlüsselbund. Bewahren Sie sie getrennt von den Schlüsseln auf. Dann gehen sie bei einem Verlust nicht mit verloren. Ohne Sicherungskarte ist eine Nachbestellung in der Regel nicht möglich.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_google": "Schlüssel nach Code: Wählen Sie auf der Seite Schlüssel nach Code die Linie, die zu Hersteller und Code Ihres Schlüssels passt. Dann geben Sie den Code ein, wählen die Stückzahl und bezahlen. Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen. Bei jeder Bestellung bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen.",
   "story_text": "Schlüssel nach Code: Schritt für Schritt erklärt",
-  "hashtags_thema": ["Schlüsselcode", "Sicherungskarte", "Codekarte"],
-  "alt_text": "KI-generierte Illustration: ein schwarzes Stahlschloss mit einem Messingschlüssel daneben liegt auf hellem Betonboden, von oben gesehen.",
+  "hashtags_thema": [
+    "Schlüsselcode",
+    "Sicherungskarte",
+    "Codekarte"
+  ],
+  "alt_text": "KI-generierte Illustration: ein schwarzes Vorhängeschloss aus Stahl und daneben ein Messingschlüssel auf hellgrauem Betonboden, von oben gesehen.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Schlüsselcode ist eine Nummer", "zitat": "Der Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt."},
-    {"aussage": "Codekarte bei Fahrradschlössern", "zitat": "Manchen Schlössern liegt beim Kauf eine Codekarte bei, zum Beispiel Fahrradschlössern."},
-    {"aussage": "Geschützte Profile nur mit Nachweis", "zitat": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte."},
-    {"aussage": "Sicherungskarte als Nachweis", "zitat": "Die Sicherungskarte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen."},
-    {"aussage": "Getrennt aufbewahren", "zitat": "Bewahren Sie sie getrennt von den Schlüsseln auf."},
-    {"aussage": "Nachweis Schlüssel anfertigen", "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Schlüsselcode ist eine Nummer",
+      "zitat": "Der Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt."
+    },
+    {
+      "aussage": "Nicht einschicken, nicht fotografieren",
+      "zitat": "Sie müssen Ihren Schlüssel dafür weder einschicken noch fotografieren."
+    },
+    {
+      "aussage": "Codekarte bei Fahrradschlössern",
+      "zitat": "Manchen Schlössern liegt beim Kauf eine Codekarte bei, zum Beispiel Fahrradschlössern."
+    },
+    {
+      "aussage": "Schlüsselnummer auf der Codekarte",
+      "zitat": "Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen."
+    },
+    {
+      "aussage": "Codelinien auf der Seite",
+      "zitat": "Auf der Seite Schlüssel nach Code stehen alle Codelinien, die wir fertigen, mit Hersteller, Codebereich und Preis."
+    },
+    {
+      "aussage": "Passende Linie wählen",
+      "zitat": "Wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt."
+    },
+    {
+      "aussage": "Berechtigung bei jeder Bestellung",
+      "zitat": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen."
+    },
+    {
+      "aussage": "Code, Stückzahl, bezahlen",
+      "zitat": "Sie geben den Code ein, wählen die Stückzahl und bezahlen."
+    },
+    {
+      "aussage": "Foto der Sicherungskarte",
+      "zitat": "Bei geschützten Profilen laden Sie zusätzlich ein Foto der Sicherungskarte hoch."
+    },
+    {
+      "aussage": "Werkstatt und Post",
+      "zitat": "Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen."
+    },
+    {
+      "aussage": "Geschütztes Profil",
+      "zitat": "Bei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent."
+    },
+    {
+      "aussage": "Rohlinge nicht frei erhältlich",
+      "zitat": "Passende Rohlinge sind dann nicht frei erhältlich."
+    },
+    {
+      "aussage": "Geschützte Profile nur mit Nachweis",
+      "zitat": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte."
+    },
+    {
+      "aussage": "Nur über den Hersteller",
+      "zitat": "Manche Schlüssel lassen sich nur über den Hersteller beschaffen."
+    },
+    {
+      "aussage": "Nicht an den Schlüsselbund",
+      "zitat": "Sicherungskarte, Codekarte und Schließplan gehören nicht an den Schlüsselbund."
+    },
+    {
+      "aussage": "Getrennt aufbewahren",
+      "zitat": "Bewahren Sie sie getrennt von den Schlüsseln auf."
+    },
+    {
+      "aussage": "Nicht mit verloren",
+      "zitat": "Dann gehen sie bei einem Verlust nicht mit verloren."
+    },
+    {
+      "aussage": "Ohne Sicherungskarte keine Nachbestellung",
+      "zitat": "Ohne Sicherungskarte ist eine Nachbestellung in der Regel nicht möglich."
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schloss", "schluessel"],
+    "objektklassen": [
+      "schloss",
+      "schluessel"
+    ],
     "kamera": "draufsicht",
     "camera_angle": "straight top down view onto pale grey concrete, the lock and key sit in the lower two thirds of the frame and the upper third stays empty concrete",
     "subject_main": "a black steel padlock with a brass key beside it on a pale grey concrete floor, seen from directly above",
@@ -39,7 +130,10 @@
       "The concrete shows fine pores and a few faint hairline marks",
       "A soft shadow falls to the lower right of the lock"
     ],
-    "counts": ["exactly one padlock", "exactly one key"],
+    "counts": [
+      "exactly one padlock",
+      "exactly one key"
+    ],
     "scene_location": "a pale grey concrete floor in a plain cellar room with bare walls",
     "scene_details": [
       "The floor is clean and empty except for the lock and key",
@@ -48,7 +142,12 @@
       "The room is calm and tidy"
     ],
     "props_allowed": [],
-    "props_forbidden": ["paper documents", "price tags", "packaging", "cables"],
+    "props_forbidden": [
+      "paper documents",
+      "price tags",
+      "packaging",
+      "cables"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "a clear, practical step by step explanation; a lock and its key laid out side by side",

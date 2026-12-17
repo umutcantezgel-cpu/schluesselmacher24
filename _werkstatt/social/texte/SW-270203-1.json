@@ -3,31 +3,71 @@
   "headline": "So geht's: die Not- und Gefahrenfunktion",
   "unterzeile": "Von außen aufschließen, auch wenn innen ein Schlüssel steckt",
   "slides": [
-    {"titel": "1. Was die Funktion bewirkt", "text": "Mit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt."},
-    {"titel": "2. Ohne die Funktion", "text": "Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt."},
-    {"titel": "3. Mit der Funktion", "text": "Die Tür lässt sich von außen auch dann öffnen, wenn innen ein Schlüssel steckt."},
-    {"titel": "4. Wo sie hilft", "text": "An Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss."},
-    {"titel": "Tipp: Für jede Tür wählen", "text": "Die Funktion legen Sie im Konfigurator für jede Tür fest. Nicht jede Funktion gibt es für jede Bauform."}
+    {
+      "titel": "1. Was die Funktion bewirkt",
+      "text": "Mit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt."
+    },
+    {
+      "titel": "2. Ohne die Funktion",
+      "text": "Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt."
+    },
+    {
+      "titel": "3. Mit der Funktion",
+      "text": "Die Tür lässt sich von außen auch dann öffnen, wenn innen ein Schlüssel steckt."
+    },
+    {
+      "titel": "4. Wo sie hilft",
+      "text": "An Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss."
+    },
+    {
+      "titel": "Tipp: Für jede Tür wählen",
+      "text": "Die Funktion legen Sie im Konfigurator für jede Tür fest. Nicht jede Funktion gibt es für jede Bauform."
+    }
   ],
-  "caption_instagram": "So geht's: Was die Not- und Gefahrenfunktion bei Ihrer Tür leistet, Schritt für Schritt.\n\nMit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Für die meisten Innen- und Nebentüren reicht das aus.\n\nSinnvoll ist die Funktion für Wohnungstüren, für Pflegesituationen und überall dort, wo im Notfall von außen geöffnet werden muss. Auch ein Antrieb, der auf den vorhandenen Zylinder gesetzt wird, braucht einen Zylinder mit Not- und Gefahrenfunktion.\n\nDie Funktion legen Sie im Konfigurator für jede Tür fest. Nicht jede Funktion gibt es für jede Bauform. Der Konfigurator zeigt Ihnen, wo sie wählbar ist.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "So geht's: Was die Not- und Gefahrenfunktion leistet.\n\nMit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt.\n\nSinnvoll ist die Funktion für Wohnungstüren, für Pflegesituationen und überall dort, wo im Notfall von außen geöffnet werden muss.\n\nDie Funktion legen Sie im Konfigurator für jede Tür fest. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe: die Not- und Gefahrenfunktion im Zylinder.\n\nMit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Für die meisten Innen- und Nebentüren reicht das aus.\n\nSinnvoll ist die Funktion an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Auch ein Antrieb, der auf den vorhandenen Zylinder gesetzt wird, braucht einen Zylinder mit Not- und Gefahrenfunktion.\n\nDie Funktion legen Sie im Konfigurator für jede Tür fest. Nicht jede Funktion gibt es für jede Bauform. Der Konfigurator zeigt Ihnen, wo sie wählbar ist.\n\nWir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Not- und Gefahrenfunktion: Mit ihr können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Die Funktion legen Sie im Konfigurator für jede Tür fest. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "So geht's: Was die Not- und Gefahrenfunktion bei Ihrer Tür leistet, Schritt für Schritt.\n\nMit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Für die meisten Innen- und Nebentüren reicht das aus.\n\nSinnvoll ist die Funktion für Wohnungstüren, für Pflegesituationen und überall dort, wo im Notfall von außen geöffnet werden muss. Auch ein Antrieb, der auf den vorhandenen Zylinder gesetzt wird, braucht einen Zylinder mit Not- und Gefahrenfunktion.\n\nDie Funktion legen Sie im Konfigurator für jede Tür fest. Nicht jede Funktion gibt es für jede Bauform. Der Konfigurator zeigt Ihnen, wo sie wählbar ist.",
+  "caption_facebook": "So geht's: Was die Not- und Gefahrenfunktion leistet.\n\nMit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt.\n\nSinnvoll ist die Funktion für Wohnungstüren, für Pflegesituationen und überall dort, wo im Notfall von außen geöffnet werden muss.\n\nDie Funktion legen Sie im Konfigurator für jede Tür fest.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe: die Not- und Gefahrenfunktion im Zylinder.\n\nMit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Für die meisten Innen- und Nebentüren reicht das aus.\n\nSinnvoll ist die Funktion an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Auch ein Antrieb, der auf den vorhandenen Zylinder gesetzt wird, braucht einen Zylinder mit Not- und Gefahrenfunktion.\n\nDie Funktion legen Sie im Konfigurator für jede Tür fest. Nicht jede Funktion gibt es für jede Bauform. Der Konfigurator zeigt Ihnen, wo sie wählbar ist.",
+  "caption_google": "Not- und Gefahrenfunktion: Mit ihr können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Die Funktion legen Sie im Konfigurator für jede Tür fest.",
   "story_text": "Not- und Gefahrenfunktion: von außen aufschließen",
-  "hashtags_thema": ["Gefahrenfunktion", "Wohnungstür", "Schließzylinder"],
+  "hashtags_thema": [
+    "Gefahrenfunktion",
+    "Wohnungstür",
+    "Schließzylinder"
+  ],
   "alt_text": "KI-generierte Illustration: eine Drückergarnitur aus gebürstetem Stahl mit zwei Rosetten und einem einfachen Schlüssel auf einem hellen Holztisch, von oben gesehen.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Von außen aufschließen, auch wenn innen ein Schlüssel steckt", "zitat": "Mit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt."},
-    {"aussage": "Ohne Funktion nicht von außen aufschließbar", "zitat": "lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt."},
-    {"aussage": "Für die meisten Innen- und Nebentüren reicht das aus", "zitat": "Für die meisten Innen- und Nebentüren reicht das aus."},
-    {"aussage": "Wo die Funktion hilft", "zitat": "An Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss."},
-    {"aussage": "Funktion im Konfigurator je Tür", "zitat": "Die Funktion legen Sie im Konfigurator für jede Tür fest."},
-    {"aussage": "Nicht jede Funktion gibt es für jede Bauform", "zitat": "Nicht jede Funktion gibt es für jede Bauform."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Von außen aufschließen, auch wenn innen ein Schlüssel steckt",
+      "zitat": "Mit der Not- und Gefahrenfunktion können Sie von außen aufschließen, selbst wenn innen ein Schlüssel steckt."
+    },
+    {
+      "aussage": "Ohne Funktion nicht von außen aufschließbar",
+      "zitat": "lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt."
+    },
+    {
+      "aussage": "Für die meisten Innen- und Nebentüren reicht das aus",
+      "zitat": "Für die meisten Innen- und Nebentüren reicht das aus."
+    },
+    {
+      "aussage": "Wo die Funktion hilft",
+      "zitat": "An Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss."
+    },
+    {
+      "aussage": "Funktion im Konfigurator je Tür",
+      "zitat": "Die Funktion legen Sie im Konfigurator für jede Tür fest."
+    },
+    {
+      "aussage": "Nicht jede Funktion gibt es für jede Bauform",
+      "zitat": "Nicht jede Funktion gibt es für jede Bauform."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "schloss", "werkzeug"],
+    "objektklassen": [
+      "tuer",
+      "schloss",
+      "werkzeug"
+    ],
     "kamera": "draufsicht",
     "camera_angle": "straight down onto a pale wooden table, the handle set fills the lower two thirds of the frame and the top third stays calm",
     "subject_main": "a brushed steel door handle set with two round rosettes lying flat on a pale wooden table, next to a plain key",
@@ -39,7 +79,11 @@
       "The rosettes have fine machining lines and a plain unmarked surface",
       "The table edge is slightly out of focus at the bottom of the frame"
     ],
-    "counts": ["exactly one lever handle", "exactly two rosettes", "exactly one key"],
+    "counts": [
+      "exactly one lever handle",
+      "exactly two rosettes",
+      "exactly one key"
+    ],
     "scene_location": "a pale wooden table in a bright hallway of a flat in winter",
     "scene_details": [
       "Soft daylight falls from the side across the table",
@@ -47,8 +91,17 @@
       "The table surface is clean and smooth",
       "The background is a plain pale wall in a soft neutral tone"
     ],
-    "props_allowed": ["a folded linen cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "printed material", "other keys"],
+    "props_allowed": [
+      "a folded linen cloth out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales",
+      "printed material",
+      "other keys"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "clear, practical step-by-step explanation; door hardware with a plain key on a pale table",

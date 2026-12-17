@@ -3,29 +3,70 @@
   "headline": "Schließanlage planen in vier Schritten",
   "unterzeile": "Erst die Türen und Nutzer, dann der Schließplan mit Reserven",
   "slides": [
-    {"titel": "Erster Schritt: Wer braucht welche Tür?", "text": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven. Erstens, wer welche Tür braucht."},
-    {"titel": "Zweiter Schritt: Reserven einplanen", "text": "Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben."},
-    {"titel": "Dritter Schritt: Berechtigungsgruppen", "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung."},
-    {"titel": "Vierter Schritt: Unterlagen vorbereiten", "text": "Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Eine Handskizze mit eingezeichneten Türen genügt."}
+    {
+      "titel": "Erster Schritt: Wer braucht welche Tür?",
+      "text": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven. Erstens, wer welche Tür braucht."
+    },
+    {
+      "titel": "Zweiter Schritt: Reserven einplanen",
+      "text": "Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben."
+    },
+    {
+      "titel": "Dritter Schritt: Berechtigungsgruppen",
+      "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung."
+    },
+    {
+      "titel": "Vierter Schritt: Unterlagen vorbereiten",
+      "text": "Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Eine Handskizze mit eingezeichneten Türen genügt."
+    }
   ],
-  "caption_instagram": "Eine Schließanlage planen Sie in klaren Schritten. Erst kommen die Türen und Nutzer, dann der Schließplan mit Reserven.\n\nErster Schritt: Erstens, wer welche Tür braucht. Zweitens, welche Türen alle gemeinsam nutzen, etwa Hauseingang, Keller oder Müllraum. Drittens, ob in den nächsten Jahren Türen, Nutzer oder Gebäude dazukommen.\n\nZweiter Schritt: Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben.\n\nDritter Schritt: Planen Sie mit Berechtigungsgruppen statt mit Namen. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung.\n\nVierter Schritt: Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Eine Handskizze mit eingezeichneten Türen genügt.\n\nDie Sicherungskarte ist der Nachweis für Nachbestellungen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven.\n\nKlären Sie zuerst, wer welche Tür braucht. Planen Sie mit Berechtigungsgruppen statt mit Namen. Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen.\n\nDie Sicherungskarte ist der Nachweis für Nachbestellungen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.\n\nWir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen, Betriebe und Planer beginnt eine Schließanlage nicht beim Zylinder, sondern bei der Frage, wer welche Tür braucht.\n\nEine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven. Erstens, wer welche Tür braucht. Zweitens, welche Türen alle gemeinsam nutzen, etwa Hauseingang, Keller oder Müllraum. Drittens, ob in den nächsten Jahren Türen, Nutzer oder Gebäude dazukommen.\n\nPlanen Sie mit Berechtigungsgruppen statt mit Namen. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung. Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben.\n\nLegen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Eine Handskizze mit eingezeichneten Türen genügt.\n\nDie Sicherungskarte ist der Nachweis für Nachbestellungen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Wir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven. Planen Sie mit Berechtigungsgruppen statt mit Namen. Die Sicherungskarte ist der Nachweis für Nachbestellungen. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Eine Schließanlage planen Sie in klaren Schritten. Erst kommen die Türen und Nutzer, dann der Schließplan mit Reserven.\n\nErster Schritt: Wer welche Tür braucht. Zweitens, welche Türen alle gemeinsam nutzen, etwa Hauseingang, Keller oder Müllraum. Drittens, ob in den nächsten Jahren Türen, Nutzer oder Gebäude dazukommen.\n\nZweiter Schritt: Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben.\n\nDritter Schritt: Planen Sie mit Berechtigungsgruppen statt mit Namen. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung.\n\nVierter Schritt: Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Eine Handskizze mit eingezeichneten Türen genügt.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nDie Sicherungskarte ist der Nachweis für Nachbestellungen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.",
+  "caption_facebook": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven.\n\nKlären Sie zuerst, wer welche Tür braucht. Planen Sie mit Berechtigungsgruppen statt mit Namen. Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nDie Sicherungskarte ist der Nachweis für Nachbestellungen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.",
+  "caption_linkedin": "Für Hausverwaltungen, Betriebe und Planer beginnt eine Schließanlage nicht beim Zylinder, sondern bei der Frage, wer welche Tür braucht.\n\nEine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven. Erstens, wer welche Tür braucht. Zweitens, welche Türen alle gemeinsam nutzen, etwa Hauseingang, Keller oder Müllraum. Drittens, ob in den nächsten Jahren Türen, Nutzer oder Gebäude dazukommen.\n\nPlanen Sie mit Berechtigungsgruppen statt mit Namen. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung. Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben.\n\nLegen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Eine Handskizze mit eingezeichneten Türen genügt.\n\nDie Sicherungskarte ist der Nachweis für Nachbestellungen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.",
+  "caption_google": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven. Planen Sie mit Berechtigungsgruppen statt mit Namen. Die Sicherungskarte ist der Nachweis für Nachbestellungen.",
   "story_text": "Schließanlage planen: erst Türen und Nutzer, dann der Plan",
-  "hashtags_thema": ["Schließanlage", "Schließplan", "Berechtigungsgruppen"],
+  "hashtags_thema": [
+    "Schließanlage",
+    "Schließplan",
+    "Berechtigungsgruppen"
+  ],
   "alt_text": "KI-generierte Illustration: ein Blatt kariertes Papier mit einem Bleistift und zwei Schlüsseln auf einem hellen Holztisch, von oben gesehen.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Klare Schritte: Türen und Nutzer zuerst", "zitat": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven."},
-    {"aussage": "Wer welche Tür braucht", "zitat": "Erstens, wer welche Tür braucht."},
-    {"aussage": "Reserven im Schließplan", "zitat": "Reserven legen Sie beim Anlegen des Schließplans fest."},
-    {"aussage": "Berechtigungsgruppen statt Namen", "zitat": "Planen Sie mit Berechtigungsgruppen statt mit Namen."},
-    {"aussage": "Sicherungskarte als Nachweis", "zitat": "Die Sicherungskarte ist der Nachweis für Nachbestellungen"},
-    {"aussage": "Ohne Karte keine Nachbestellung", "zitat": "Ohne Karte ist eine Nachbestellung in der Regel nicht möglich."}
+    {
+      "aussage": "Klare Schritte: Türen und Nutzer zuerst",
+      "zitat": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven."
+    },
+    {
+      "aussage": "Wer welche Tür braucht",
+      "zitat": "Erstens, wer welche Tür braucht."
+    },
+    {
+      "aussage": "Reserven im Schließplan",
+      "zitat": "Reserven legen Sie beim Anlegen des Schließplans fest."
+    },
+    {
+      "aussage": "Berechtigungsgruppen statt Namen",
+      "zitat": "Planen Sie mit Berechtigungsgruppen statt mit Namen."
+    },
+    {
+      "aussage": "Sicherungskarte als Nachweis",
+      "zitat": "Die Sicherungskarte ist der Nachweis für Nachbestellungen"
+    },
+    {
+      "aussage": "Ohne Karte keine Nachbestellung",
+      "zitat": "Ohne Karte ist eine Nachbestellung in der Regel nicht möglich."
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schluessel", "moebel"],
+    "objektklassen": [
+      "schluessel",
+      "moebel"
+    ],
     "kamera": "draufsicht",
     "camera_angle": "straight overhead view onto a wooden table, the grid paper and keys sit in the right half of the frame and the left half stays calm",
     "subject_main": "a sheet of blank squared grid paper with a sharp pencil and two keys lying on a light wooden table, seen from directly above",
@@ -37,15 +78,26 @@
       "The paper is slightly curled at one corner",
       "The keys are loose and not bound together"
     ],
-    "counts": ["exactly one sheet of grid paper", "exactly two keys"],
+    "counts": [
+      "exactly one sheet of grid paper",
+      "exactly two keys"
+    ],
     "scene_location": "a light wooden table in a bright plain room in winter daylight, the rest of the table surface empty",
     "scene_details": [
       "Soft daylight comes in from the upper left",
       "The table edge is slightly worn",
       "No cups or devices are on the table"
     ],
-    "props_allowed": ["a sharp grey pencil"],
-    "props_forbidden": ["printed forms", "writing of any kind", "price tags", "packaging", "laptops"],
+    "props_allowed": [
+      "a sharp grey pencil"
+    ],
+    "props_forbidden": [
+      "printed forms",
+      "writing of any kind",
+      "price tags",
+      "packaging",
+      "laptops"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "an orderly first step, planned calmly on paper before the keys are made",

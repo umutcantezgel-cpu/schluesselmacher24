@@ -3,30 +3,71 @@
   "headline": "Motorradschlüssel: ohne Fahrzeugschein",
   "unterzeile": "Was zum Chip, zur Fahrzeugangabe und zum Nachweis zählt, in vier Schritten",
   "slides": [
-    {"titel": "Zuerst der Fahrzeugschein", "text": "Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht."},
-    {"titel": "Den Chip klären", "text": "Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“."},
-    {"titel": "Fotos und Beschreibung", "text": "Verlangt sind drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Dazu kommt eine kurze Beschreibung."},
-    {"titel": "Vor dem Absenden prüfen", "text": "Prüfen Sie, ob Hersteller, Typ, Baujahr, Chipangabe und alle Fotos vollständig sind. Das Baujahr ist für das Motorrad Pflicht."}
+    {
+      "titel": "Zuerst der Fahrzeugschein",
+      "text": "Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht."
+    },
+    {
+      "titel": "Den Chip klären",
+      "text": "Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“."
+    },
+    {
+      "titel": "Fotos und Beschreibung",
+      "text": "Verlangt sind drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Dazu kommt eine kurze Beschreibung."
+    },
+    {
+      "titel": "Vor dem Absenden prüfen",
+      "text": "Prüfen Sie, ob Hersteller, Typ, Baujahr, Chipangabe und alle Fotos vollständig sind. Das Baujahr ist für das Motorrad Pflicht."
+    }
   ],
-  "caption_instagram": "Motorradschlüssel verloren? Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein ist Pflicht.\n\nDer Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht. Ein Motorrad gehört nicht zu den Ausnahmen mit Ersatznachweis. Prüfen Sie deshalb vorab, auf wen das Motorrad zugelassen ist.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Das Baujahr ist für das Motorrad Pflicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWischen Sie durch die Folien: drei Fotos des Schlüssels, eine kurze Beschreibung und die Fehler, die sich vermeiden lassen. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Motorradschlüssel verloren? Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist Pflicht.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“.\n\nDie Anfrage verlangt außerdem das Baujahr, das für das Motorrad Pflicht ist, drei Fotos Ihres Schlüssels und eine kurze Beschreibung.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Motorradschlüssel: ohne Fahrzeugschein kein Ersatz. Ein Überblick für Halter, Fuhrparks und Firmen mit Zweirädern.\n\nFür ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht. Ein Motorrad gehört nicht zu den Ausnahmen.\n\nHalter und Fahrzeugschein müssen zusammenpassen. Im Fahrzeugschein steht der Halter. Steht das Motorrad nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder eine Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nOb ein Chip im Schlüssel steckt, klären Sie zuerst. Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.\n\nPrüfen Sie vor dem Absenden, ob Hersteller, Typ, Baujahr, Chipangabe und alle Fotos vollständig sind. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
-  "caption_google": "Motorradschlüssel verloren? Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein ist Pflicht. Das Baujahr ist für das Motorrad Pflicht. Die Anfrage verlangt drei Fotos des Schlüssels und eine kurze Beschreibung. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Motorradschlüssel verloren? Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein ist Pflicht.\n\nDer Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht. Ein Motorrad gehört nicht zu den Ausnahmen mit Ersatznachweis. Prüfen Sie deshalb vorab, auf wen das Motorrad zugelassen ist.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Das Baujahr ist für das Motorrad Pflicht.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWischen Sie durch die Folien: drei Fotos des Schlüssels, eine kurze Beschreibung und die Fehler, die sich vermeiden lassen.",
+  "caption_facebook": "Motorradschlüssel verloren? Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist Pflicht.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“.\n\nDie Anfrage verlangt außerdem das Baujahr, das für das Motorrad Pflicht ist, drei Fotos Ihres Schlüssels und eine kurze Beschreibung.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
+  "caption_linkedin": "Motorradschlüssel: ohne Fahrzeugschein kein Ersatz. Ein Überblick für Halter, Fuhrparks und Firmen mit Zweirädern.\n\nFür ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht. Ein Motorrad gehört nicht zu den Ausnahmen.\n\nHalter und Fahrzeugschein müssen zusammenpassen. Im Fahrzeugschein steht der Halter. Steht das Motorrad nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder eine Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.\n\nOb ein Chip im Schlüssel steckt, klären Sie zuerst. Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.\n\nPrüfen Sie vor dem Absenden, ob Hersteller, Typ, Baujahr, Chipangabe und alle Fotos vollständig sind.",
+  "caption_google": "Motorradschlüssel verloren? Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein ist Pflicht. Das Baujahr ist für das Motorrad Pflicht. Die Anfrage verlangt drei Fotos des Schlüssels und eine kurze Beschreibung.",
   "story_text": "Motorradschlüssel: ohne Fahrzeugschein kein Ersatz",
-  "hashtags_thema": ["Motorradschlüssel", "Fahrzeugschein", "Zweirad"],
+  "hashtags_thema": [
+    "Motorradschlüssel",
+    "Fahrzeugschein",
+    "Zweirad"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Hände halten einen schlichten Stahlschlüssel mit schwarzem Gummigriff über einem hellen Holztisch in einer Werkstatt im Winter.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Kein Ersatznachweis für Motorräder", "zitat": "Für ein Motorrad gibt es keinen Ersatznachweis"},
-    {"aussage": "Fahrzeugschein als Pflicht", "zitat": "Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht."},
-    {"aussage": "Chip und Wegfahrsperre", "zitat": "Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an."},
-    {"aussage": "Weiß ich nicht als Antwort", "zitat": "Wissen Sie es nicht, wählen Sie „Weiß ich nicht“."},
-    {"aussage": "Baujahr ist Pflicht", "zitat": "Das Baujahr ist für das Motorrad Pflicht."},
-    {"aussage": "Drei Fotos und Beschreibung", "zitat": "Die Anfrage zum Motorrad verlangt drei Fotos Ihres Schlüssels"},
-    {"aussage": "Nachweis für Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+    {
+      "aussage": "Kein Ersatznachweis für Motorräder",
+      "zitat": "Für ein Motorrad gibt es keinen Ersatznachweis"
+    },
+    {
+      "aussage": "Fahrzeugschein als Pflicht",
+      "zitat": "Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht."
+    },
+    {
+      "aussage": "Chip und Wegfahrsperre",
+      "zitat": "Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an."
+    },
+    {
+      "aussage": "Weiß ich nicht als Antwort",
+      "zitat": "Wissen Sie es nicht, wählen Sie „Weiß ich nicht“."
+    },
+    {
+      "aussage": "Baujahr ist Pflicht",
+      "zitat": "Das Baujahr ist für das Motorrad Pflicht."
+    },
+    {
+      "aussage": "Drei Fotos und Beschreibung",
+      "zitat": "Die Anfrage zum Motorrad verlangt drei Fotos Ihres Schlüssels"
+    },
+    {
+      "aussage": "Nachweis für Fahrzeugschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "schluessel", "zweirad"],
+    "objektklassen": [
+      "haende",
+      "schluessel",
+      "zweirad"
+    ],
     "kamera": "haende",
     "camera_angle": "close view of the hands from the front at table height, the hands and the key fill the left two thirds of the frame, the right third stays calm",
     "subject_main": "two bare hands holding a plain steel motorcycle key over a light wooden table, the key lying across the open palm",
@@ -38,15 +79,27 @@
       "A thin sleeve of dark wool is visible at the wrist of the right hand",
       "The wooden table shows a clean grain and a few faint scratches"
     ],
-    "counts": ["exactly two hands", "exactly one key"],
+    "counts": [
+      "exactly two hands",
+      "exactly one key"
+    ],
     "scene_location": "a plain wooden table in a small workshop in winter, daylight from a window at the side",
     "scene_details": [
       "A dark grey cloth lies folded out of focus at the far edge of the table",
       "The light falls softly from the left and the background is calm",
       "A small ceramic dish stands far out of focus in the background"
     ],
-    "props_allowed": ["folded grey cloth out of focus", "small ceramic dish out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "motorcycle parts", "keys on a ring"],
+    "props_allowed": [
+      "folded grey cloth out of focus",
+      "small ceramic dish out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "motorcycle parts",
+      "keys on a ring"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "calm, careful handling of a motorcycle key",

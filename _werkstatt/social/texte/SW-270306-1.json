@@ -3,25 +3,49 @@
   "headline": "Zentralschlossanlage, einfach erklärt",
   "unterzeile": "Jede Partei hat ihren eigenen Schlüssel, der Hauseingang ist gemeinsam",
   "slides": [],
-  "caption_instagram": "Eine Zentralschlossanlage ist typisch für Mehrfamilienhäuser. Jede Partei hat dabei einen eigenen Schlüssel für die eigene Tür.\n\nDerselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an diesen gemeinsamen Türen heißen Zentralschlösser.\n\nWichtig zu wissen: In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Anlage wird deshalb mit Z abgekürzt.\n\nWenn Sie eine solche Anlage planen oder erweitern möchten, beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "In einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang.\n\nDie Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Diese Anlage ist typisch für Mehrfamilienhäuser.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen, die Schließtechnik in Mehrfamilienhäusern betreuen: ein Blick auf die Zentralschlossanlage.\n\nIn einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an diesen gemeinsamen Türen heißen Zentralschlösser.\n\nDiese Anlage ist typisch für Mehrfamilienhäuser. Für die Abgrenzung gilt: In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Anlage wird mit Z abgekürzt.\n\nOb eine Zentralschlossanlage zu Ihrem Gebäude passt, klären wir gern gemeinsam. Wir beraten Sie in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
-  "caption_google": "In einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Diese Anlage ist typisch für Mehrfamilienhäuser. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Eine Zentralschlossanlage ist typisch für Mehrfamilienhäuser. Jede Partei hat dabei einen eigenen Schlüssel für die eigene Tür.\n\nDerselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an diesen gemeinsamen Türen heißen Zentralschlösser.\n\nWichtig zu wissen: In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Anlage wird mit Z abgekürzt.",
+  "caption_facebook": "In einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang.\n\nDie Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Diese Anlage ist typisch für Mehrfamilienhäuser.",
+  "caption_linkedin": "Für Hausverwaltungen, die Schließtechnik in Mehrfamilienhäusern betreuen: ein Blick auf die Zentralschlossanlage.\n\nIn einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an diesen gemeinsamen Türen heißen Zentralschlösser.\n\nDiese Anlage ist typisch für Mehrfamilienhäuser. Für die Abgrenzung gilt: In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Anlage wird mit Z abgekürzt.\n\nOb eine Zentralschlossanlage zu Ihrem Gebäude passt, klären wir gern gemeinsam.",
+  "caption_google": "In einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Diese Anlage ist typisch für Mehrfamilienhäuser.",
   "story_text": "Zentralschlossanlage: jede Partei hat ihren eigenen Schlüssel",
-  "hashtags_thema": ["Zentralschloss", "Mehrfamilienhaus", "Schließanlage"],
+  "hashtags_thema": [
+    "Zentralschloss",
+    "Mehrfamilienhaus",
+    "Schließanlage"
+  ],
   "alt_text": "KI-generierte Illustration: drei Messingschlüssel mit unterschiedlichen Bärten liegen in einer Reihe auf einer hellen Steinfensterbank neben einem runden Messingzylinder.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Jede Partei hat einen eigenen Schlüssel", "zitat": "In einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür."},
-    {"aussage": "Gemeinsame Türen mit demselben Schlüssel", "zitat": "Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang."},
-    {"aussage": "Zentralschlösser an gemeinsamen Türen", "zitat": "Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser."},
-    {"aussage": "Typisch für Mehrfamilienhäuser", "zitat": "Diese Anlage ist typisch für Mehrfamilienhäuser."},
-    {"aussage": "Kein Schlüssel für alle Wohnungstüren", "zitat": "In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet."},
-    {"aussage": "Abkürzung Z", "zitat": "Abgekürzt wird die Anlage mit Z."},
-    {"aussage": "Einzugsgebiet", "zitat": "Wetzlar, im Lahn-Dill-Kreis und in den Nachbarkreisen"}
+    {
+      "aussage": "Jede Partei hat einen eigenen Schlüssel",
+      "zitat": "In einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür."
+    },
+    {
+      "aussage": "Gemeinsame Türen mit demselben Schlüssel",
+      "zitat": "Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang."
+    },
+    {
+      "aussage": "Zentralschlösser an gemeinsamen Türen",
+      "zitat": "Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser."
+    },
+    {
+      "aussage": "Typisch für Mehrfamilienhäuser",
+      "zitat": "Diese Anlage ist typisch für Mehrfamilienhäuser."
+    },
+    {
+      "aussage": "Kein Schlüssel für alle Wohnungstüren",
+      "zitat": "In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet."
+    },
+    {
+      "aussage": "Abkürzung Z",
+      "zitat": "Abgekürzt wird die Anlage mit Z."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schluessel", "zylinder"],
+    "objektklassen": [
+      "schluessel",
+      "zylinder"
+    ],
     "kamera": "halbnah",
     "camera_angle": "slightly raised, across a pale grey stone sill, the keys in the upper half of the frame and the cylinder at the right",
     "subject_main": "three brass keys with plain bows of slightly different shapes lying in a row on a pale grey stone window sill, next to a round brass cylinder",
@@ -33,15 +57,26 @@
       "The keys show soft reflections along their edges",
       "The cylinder front turns slightly towards the camera"
     ],
-    "counts": ["exactly three keys", "exactly one brass cylinder"],
+    "counts": [
+      "exactly three keys",
+      "exactly one brass cylinder"
+    ],
     "scene_location": "a pale grey stone window sill in a quiet old stairwell in winter",
     "scene_details": [
       "The lower part of the frame is calm, plain pale stone without objects",
       "A plain wooden window frame stands out of focus at the back",
       "The light is soft and even, falling from the side"
     ],
-    "props_allowed": ["a plain wooden window frame out of focus"],
-    "props_forbidden": ["labels", "paper documents", "price tags", "packaging", "people"],
+    "props_allowed": [
+      "a plain wooden window frame out of focus"
+    ],
+    "props_forbidden": [
+      "labels",
+      "paper documents",
+      "price tags",
+      "packaging",
+      "people"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "quiet explanation of shared access; a few keys with clear differences",

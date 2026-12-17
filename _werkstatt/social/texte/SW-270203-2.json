@@ -3,51 +3,88 @@
   "headline": "Ein Zusatzschloss für Ihre Tür",
   "unterzeile": "Verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht wird",
   "slides": [],
-  "caption_instagram": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nQuerriegelschlösser und Kastenzusatzschlösser sichern die Bandseite, also die Seite mit den Türbändern. Geeignet sind sie für Wohnungstüren und Nebentüren.\n\nDas Zusatzschloss lässt sich mit weiterem mechanischem Schutz kombinieren. Den Weg dorthin starten Sie mit einer Anfrage.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nQuerriegelschlösser und Kastenzusatzschlösser sichern die Bandseite, also die Seite mit den Türbändern. Geeignet für Wohnungstüren und Nebentüren.\n\nDen Weg dorthin starten Sie mit einer Anfrage. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Türen betreuen: Türzusatzschlösser als zweite Verriegelung.\n\nEin Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nQuerriegelschlösser und Kastenzusatzschlösser sichern die Bandseite, also die Seite mit den Türbändern. Geeignet sind sie für Wohnungstüren und Nebentüren.\n\nDas Zusatzschloss lässt sich mit weiterem mechanischem Schutz kombinieren. Den Weg dorthin starten Sie mit einer Anfrage.\n\nUnser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Türzusatzschlösser: Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal, ohne dass die Tür getauscht werden muss. Querriegelschlösser und Kastenzusatzschlösser sichern die Bandseite. Geeignet für Wohnungstüren und Nebentüren. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser. Dazu kommt die Sicherung der Bandseite, also der Seite mit den Türbändern.\n\nGeeignet ist das für Wohnungstüren und Nebentüren. Ein Zusatzschloss lässt sich außerdem mit weiterem mechanischem Schutz kombinieren.",
+  "caption_facebook": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser, dazu die Sicherung der Bandseite, also der Seite mit den Türbändern. Geeignet ist das für Wohnungstüren und Nebentüren.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die Türen betreuen: Türzusatzschlösser als zweite Verriegelung.\n\nEin Zusatzschloss verriegelt die Tür ein zweites Mal. Die Tür selbst muss dafür nicht getauscht werden.\n\nZur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser. Dazu kommt die Sicherung der Bandseite, also der Seite mit den Türbändern. Geeignet ist das für Wohnungstüren und Nebentüren.\n\nEin Zusatzschloss lässt sich mit weiterem mechanischem Schutz kombinieren. Eine bestehende Tür bekommt so eine zweite Verriegelung, ohne dass sie getauscht wird.",
+  "caption_google": "Türzusatzschlösser: Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal, ohne dass die Tür getauscht werden muss. Zur Auswahl gehören Querriegelschlösser und Kastenzusatzschlösser, dazu die Sicherung der Bandseite. Geeignet für Wohnungstüren und Nebentüren.",
   "story_text": "Zusatzschloss: die Tür ein zweites Mal verriegeln",
-  "hashtags_thema": ["Zusatzschloss", "Türsicherung", "Wohnungstür"],
-  "alt_text": "KI-generierte Illustration: ein Querriegelschloss aus gebürstetem Stahl an der Bandseite einer dunklen Holztür, daneben ein Türband, Nahaufnahme.",
+  "hashtags_thema": [
+    "Zusatzschloss",
+    "Türsicherung",
+    "Wohnungstür"
+  ],
+  "alt_text": "KI-generierte Illustration: ein Kastenzusatzschloss aus Stahl innen auf einer dunklen Holztür, sein Riegel greift in einen Schließkasten am Türrahmen, Nahaufnahme.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Zusatzschloss verriegelt ein zweites Mal", "zitat": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal."},
-    {"aussage": "Tür muss nicht getauscht werden", "zitat": "Die Tür selbst muss dafür nicht getauscht werden."},
-    {"aussage": "Sicherung der Bandseite", "zitat": "Sicherung der Bandseite, also der Seite mit den Türbändern"},
-    {"aussage": "Geeignet für Wohnungs- und Nebentüren", "zitat": "Geeignet für Wohnungstüren und Nebentüren"},
-    {"aussage": "Mit weiterem mechanischem Schutz kombinierbar", "zitat": "Lässt sich mit weiterem mechanischem Schutz kombinieren"},
-    {"aussage": "Anfrage starten", "zitat": "Anfrage starten"},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Zusatzschloss verriegelt ein zweites Mal",
+      "zitat": "Ein Zusatzschloss verriegelt Ihre Tür ein zweites Mal."
+    },
+    {
+      "aussage": "Tür muss nicht getauscht werden",
+      "zitat": "Die Tür selbst muss dafür nicht getauscht werden."
+    },
+    {
+      "aussage": "Querriegel- und Kastenzusatzschlösser",
+      "zitat": "Querriegelschlösser und Kastenzusatzschlösser"
+    },
+    {
+      "aussage": "Sicherung der Bandseite als eigener Punkt",
+      "zitat": "Sicherung der Bandseite, also der Seite mit den Türbändern"
+    },
+    {
+      "aussage": "Geeignet für Wohnungs- und Nebentüren",
+      "zitat": "Geeignet für Wohnungstüren und Nebentüren"
+    },
+    {
+      "aussage": "Mit weiterem mechanischem Schutz kombinierbar",
+      "zitat": "Lässt sich mit weiterem mechanischem Schutz kombinieren"
+    }
   ],
   "motiv": {
-    "objektklassen": ["schloss", "tuer"],
-    "kamera": "makro",
-    "camera_angle": "close macro view from slightly below, the steel bolt of the cross-bar lock fills the upper two thirds of the frame, the lower third stays calm",
-    "subject_main": "a satin steel cross-bar lock with a sliding bolt mounted on the hinge side of a dark wooden door, with a steel hinge leaf beside it",
-    "subject_details": [
-      "The bolt is a flat steel bar that slides into a matching steel keeper in the door frame",
-      "The lock body is a plain rectangular steel housing with rounded corners and a smooth finish",
-      "Two screws fix the housing to the door edge, their heads plain and clean",
-      "The hinge leaf sits beside the lock, showing its knuckle and the fine grain of the dark wood",
-      "The bolt is pulled back and the edge of the frame is in soft focus behind it",
-      "A few small fine machining marks are visible on the steel surface"
+    "objektklassen": [
+      "schloss",
+      "tuer"
     ],
-    "counts": ["exactly one cross-bar lock", "exactly one hinge leaf"],
-    "scene_location": "the inside edge of an apartment door in a quiet hallway in winter",
+    "kamera": "makro",
+    "camera_angle": "close macro view from slightly below, the bolt between lock box and keeper box fills the upper two thirds of the frame, the lower third stays calm",
+    "subject_main": "a satin steel rim lock box mounted on the inner surface of a dark wooden apartment door, its solid bolt extended into a matching steel keeper box on the door frame",
+    "subject_details": [
+      "The lock box is a plain rectangular steel housing with rounded corners, screwed flat onto the inner surface of the door next to the frame",
+      "The keeper box is a smaller closed steel housing screwed onto the front of the door frame, level with the lock box",
+      "A solid square steel bolt reaches across the narrow gap between door and frame into the keeper box",
+      "A plain round steel thumb turn sits on the front of the lock box",
+      "Plain screw heads fix both housings to the wood",
+      "A few fine machining marks are visible on the steel surface"
+    ],
+    "counts": [
+      "exactly one lock box",
+      "exactly one keeper box",
+      "exactly one thumb turn"
+    ],
+    "scene_location": "the inner side of an apartment door in a quiet hallway in winter",
     "scene_details": [
       "Soft daylight falls from the side across the door edge",
       "The door surface is dark stained wood with a fine grain",
       "The wall beside the frame is plain and pale in a soft neutral tone",
       "A folded cloth lies far out of focus at the bottom edge of the frame"
     ],
-    "props_allowed": ["a folded cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales", "printed material", "keys"],
+    "props_allowed": [
+      "a folded cloth out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales",
+      "printed material",
+      "keys"
+    ],
     "haende": false,
     "aussen": false,
-    "intent_en": "solid, practical additional protection for a door; a steel cross-bar lock close up",
-    "story_en": "a steel cross-bar lock on the hinge side of a dark wooden door in a quiet hallway",
-    "focus_point_en": "the steel bolt of the cross-bar lock on the hinge side",
-    "pruefen_de": "Genau ein Querriegelschloss an der Bandseite, genau ein Türband, keine Schrift oder Prägung, untere Bildhälfte ruhig für Text."
+    "intent_en": "solid, practical additional protection for a door; a steel rim lock close up",
+    "story_en": "a steel rim lock on the inner side of a dark wooden door locks it a second time",
+    "focus_point_en": "the steel bolt entering the keeper box",
+    "pruefen_de": "Genau ein Kastenzusatzschloss innen auf dem Türblatt, der Riegel greift in genau einen Schließkasten am Rahmen, keine Schrift oder Prägung, keine Schlüssel, untere Bildhälfte ruhig für Text."
   }
 }

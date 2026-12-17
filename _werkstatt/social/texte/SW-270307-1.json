@@ -3,25 +3,52 @@
   "headline": "Was ist ein Schließplan?",
   "unterzeile": "Die Übersicht, die zeigt, welcher Schlüssel welche Tür öffnet",
   "slides": [],
-  "caption_instagram": "Der Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel.\n\nEin Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet.\n\nDer Plan wird vor der Fertigung abgestimmt. Danach ist er die Grundlage für die Anlage und für jede Erweiterung.\n\nIm Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie ihn wie die Sicherungskarte getrennt von den Schlüsseln auf.\n\nNachweis Schlüssel anfertigen: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nDen Schließplan erhalten Sie bei uns über den Konfigurator. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Der Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet.\n\nDer Plan wird vor der Fertigung abgestimmt und ist danach die Grundlage für jede Erweiterung.\n\nNachweis Schlüssel anfertigen: Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die eine Schließanlage planen oder erweitern: der Schließplan ist die Grundlage jeder Anlage.\n\nDer Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet.\n\nDer Plan wird vor der Fertigung abgestimmt. Danach ist er die Grundlage für die Anlage und für jede Erweiterung.\n\nIm Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie ihn wie die Sicherungskarte getrennt von den Schlüsseln auf.\n\nDen Schließplan erhalten Sie bei uns über den Konfigurator. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar. Unser Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise.",
-  "caption_google": "Der Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Der Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel.\n\nEin Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet.\n\nDer Plan wird vor der Fertigung abgestimmt. Danach ist er die Grundlage für die Anlage und für jede Erweiterung.\n\nIm Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie ihn wie die Sicherungskarte getrennt von den Schlüsseln auf.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Der Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet.\n\nDer Plan wird vor der Fertigung abgestimmt und ist danach die Grundlage für jede Erweiterung.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe, die eine Schließanlage planen oder erweitern, ist der Schließplan die Grundlage.\n\nDer Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet.\n\nDer Plan wird vor der Fertigung abgestimmt. Danach ist er die Grundlage für die Anlage und für jede Erweiterung.\n\nIm Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie ihn wie die Sicherungskarte getrennt von den Schlüsseln auf.",
+  "caption_google": "Der Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet.",
   "story_text": "Schließplan: Zeilen sind Türen, Spalten sind Schlüssel",
-  "hashtags_thema": ["Schließplan", "Schließanlage", "Konfigurator"],
+  "hashtags_thema": [
+    "Schließplan",
+    "Schließanlage",
+    "Konfigurator"
+  ],
   "alt_text": "KI-generierte Illustration: ein hohes helles Eichenpult mit schräger Platte in einem ruhigen Raum, auf der unteren Kante liegt ein langes Stahllineal.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Der Schließplan als Übersicht", "zitat": "Der Schließplan ist die Übersicht einer Schließanlage."},
-    {"aussage": "Zeilen und Spalten", "zitat": "In den Zeilen stehen die Türen, in den Spalten die Schlüssel."},
-    {"aussage": "Kreuz zeigt Zuordnung", "zitat": "Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet."},
-    {"aussage": "Abstimmung vor der Fertigung", "zitat": "Der Plan wird vor der Fertigung abgestimmt."},
-    {"aussage": "Grundlage für Erweiterungen", "zitat": "Danach ist er die Grundlage für die Anlage und für jede Erweiterung."},
-    {"aussage": "Nummer für Nachschlüssel", "zitat": "Im Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden."},
-    {"aussage": "Getrennt aufbewahren", "zitat": "Bewahren Sie ihn wie die Sicherungskarte getrennt von den Schlüsseln auf."}
+    {
+      "aussage": "Der Schließplan als Übersicht",
+      "zitat": "Der Schließplan ist die Übersicht einer Schließanlage."
+    },
+    {
+      "aussage": "Zeilen und Spalten",
+      "zitat": "In den Zeilen stehen die Türen, in den Spalten die Schlüssel."
+    },
+    {
+      "aussage": "Kreuz zeigt Zuordnung",
+      "zitat": "Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet."
+    },
+    {
+      "aussage": "Abstimmung vor der Fertigung",
+      "zitat": "Der Plan wird vor der Fertigung abgestimmt."
+    },
+    {
+      "aussage": "Grundlage für Erweiterungen",
+      "zitat": "Danach ist er die Grundlage für die Anlage und für jede Erweiterung."
+    },
+    {
+      "aussage": "Nummer für Nachschlüssel",
+      "zitat": "Im Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden."
+    },
+    {
+      "aussage": "Getrennt aufbewahren",
+      "zitat": "Bewahren Sie ihn wie die Sicherungskarte getrennt von den Schlüsseln auf."
+    }
   ],
   "motiv": {
-    "objektklassen": ["moebel"],
+    "objektklassen": [
+      "moebel"
+    ],
     "kamera": "weit",
     "camera_angle": "eye level from across the room, the desk filling the centre of the frame, the window light coming from the left",
     "subject_main": "a tall pale oak planning desk with a slanted top in a bright quiet room, a long steel ruler lying across its lower edge",
@@ -33,15 +60,26 @@
       "The desk legs are slim and square with simple wooden joints",
       "The surface is otherwise empty and free of objects"
     ],
-    "counts": ["exactly one planning desk", "exactly one steel ruler"],
+    "counts": [
+      "exactly one planning desk",
+      "exactly one steel ruler"
+    ],
     "scene_location": "a bright quiet room with pale plaster walls in a small office in late winter",
     "scene_details": [
       "The upper part of the frame is calm, pale plaster wall without objects",
       "A plain wooden chair stands far out of focus at the right edge",
       "The light is soft and even, falling in from a window on the left"
     ],
-    "props_allowed": ["a plain wooden chair out of focus"],
-    "props_forbidden": ["paper documents", "labels", "price tags", "packaging", "people"],
+    "props_allowed": [
+      "a plain wooden chair out of focus"
+    ],
+    "props_forbidden": [
+      "paper documents",
+      "labels",
+      "price tags",
+      "packaging",
+      "people"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "orderly planning and a calm overview before a larger task",

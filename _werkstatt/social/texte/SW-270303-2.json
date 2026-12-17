@@ -3,25 +3,49 @@
   "headline": "Ein Konzept für alle Bereiche",
   "unterzeile": "Mechanik, Elektronik, Zutritt, Kamera und Alarm gemeinsam planen",
   "slides": [],
-  "caption_instagram": "Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm greifen oft ineinander. Wir planen diese Bereiche gemeinsam in einem Konzept, damit alles zusammenpasst.\n\nSo ist für jedes beteiligte Handwerk klar, wer zuständig ist. Gemeinsame Planung aller Bereiche ist die Grundlage.\n\nDer Ausbau ist in Schritten möglich. Am Ende steht eine Übergabe mit Dokumentation.\n\nSie können mit einem Sicherheitscheck starten. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm planen wir gemeinsam in einem Konzept. So ist für jedes beteiligte Handwerk klar, wer zuständig ist.\n\nDer Ausbau ist in Schritten möglich, und am Ende steht eine Übergabe mit Dokumentation.\n\nSie können mit einem Sicherheitscheck starten. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Sicherheit im Gebäude wird selten von einem Gewerk allein gelöst. Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm greifen ineinander.\n\nWir planen diese Bereiche gemeinsam in einem Konzept. Gemeinsame Planung aller Bereiche heißt: Für jedes beteiligte Handwerk ist klar, wer zuständig ist.\n\nDer Ausbau ist in Schritten möglich. Am Ende steht die Übergabe mit Dokumentation.\n\nDen Einstieg bildet ein Sicherheitscheck, den Sie bei uns starten können. Das Einzugsgebiet umfasst Wetzlar, den Lahn-Dill-Kreis und die Nachbarkreise. Wir beraten Sie dazu gern in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Wir planen Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm gemeinsam in einem Konzept. Für jedes beteiligte Handwerk ist klar, wer zuständig ist. Der Ausbau ist in Schritten möglich. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Wir planen Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm gemeinsam in einem Konzept.\n\nSo ist für jedes beteiligte Handwerk klar, wer zuständig ist. Gemeinsame Planung aller Bereiche ist die Grundlage.\n\nDer Ausbau ist in Schritten möglich, also nicht alles auf einmal. Am Ende steht eine Übergabe mit Dokumentation.\n\nSie können mit einem Sicherheitscheck starten.",
+  "caption_facebook": "Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm planen wir gemeinsam in einem Konzept. So ist für jedes beteiligte Handwerk klar, wer zuständig ist.\n\nDer Ausbau ist in Schritten möglich, und am Ende steht eine Übergabe mit Dokumentation.\n\nSie können mit einem Sicherheitscheck starten.",
+  "caption_linkedin": "Für Betriebe und Hausverwaltungen mit mehreren Gewerken: Wir planen Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm gemeinsam in einem Konzept.\n\nGemeinsame Planung aller Bereiche heißt: Für jedes beteiligte Handwerk ist klar, wer zuständig ist. Die Bereiche werden in einem Konzept zusammen geplant und nicht getrennt voneinander betrachtet.\n\nDer Ausbau ist in Schritten möglich, also nicht alles auf einmal. Am Ende steht die Übergabe mit Dokumentation.\n\nDen Einstieg bildet ein Sicherheitscheck, den Sie bei uns starten können.",
+  "caption_google": "Wir planen Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm gemeinsam in einem Konzept. Für jedes beteiligte Handwerk ist klar, wer zuständig ist. Der Ausbau ist in Schritten möglich.",
   "story_text": "Ein Sicherheitskonzept, alle Bereiche gemeinsam geplant",
-  "hashtags_thema": ["Sicherheitskonzept", "Zutrittskontrolle", "Sicherheitstechnik"],
-  "alt_text": "KI-generierte Illustration: ein kleines graues Lesegerät mit schmalem Stahlrahmen liegt auf einer hellen Holzplatte, im Vordergrund ein dünnes weißes Kabel, die untere Bildhälfte bleibt ruhig.",
+  "hashtags_thema": [
+    "Sicherheitskonzept",
+    "Zutrittskontrolle",
+    "Sicherheitstechnik"
+  ],
+  "alt_text": "KI-generierte Illustration: ein kleines graues Lesegerät mit schmalem Stahlrahmen liegt auf einer hellen Holzplatte, am hinteren Rand ein dünnes weißes Kabel, die untere Bildhälfte bleibt ruhig.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Gemeinsame Planung der Bereiche", "zitat": "Wir planen Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm gemeinsam in einem Konzept."},
-    {"aussage": "Gemeinsame Planung aller Bereiche", "zitat": "Gemeinsame Planung aller Bereiche"},
-    {"aussage": "Klare Zuständigkeit je Handwerk", "zitat": "Für jedes beteiligte Handwerk ist klar, wer zuständig ist"},
-    {"aussage": "Ausbau in Schritten", "zitat": "Ausbau in Schritten möglich"},
-    {"aussage": "Übergabe mit Dokumentation", "zitat": "Übergabe mit Dokumentation"},
-    {"aussage": "Sicherheitscheck als Einstieg", "zitat": "Sicherheitscheck starten"},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Gemeinsame Planung der Bereiche",
+      "zitat": "Wir planen Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm gemeinsam in einem Konzept."
+    },
+    {
+      "aussage": "Gemeinsame Planung aller Bereiche",
+      "zitat": "Gemeinsame Planung aller Bereiche"
+    },
+    {
+      "aussage": "Klare Zuständigkeit je Handwerk",
+      "zitat": "Für jedes beteiligte Handwerk ist klar, wer zuständig ist"
+    },
+    {
+      "aussage": "Ausbau in Schritten",
+      "zitat": "Ausbau in Schritten möglich"
+    },
+    {
+      "aussage": "Übergabe mit Dokumentation",
+      "zitat": "Übergabe mit Dokumentation"
+    },
+    {
+      "aussage": "Sicherheitscheck als Einstieg",
+      "zitat": "Sicherheitscheck starten"
+    }
   ],
   "motiv": {
-    "objektklassen": ["elektronik", "zylinder"],
+    "objektklassen": [
+      "elektronik",
+      "zylinder"
+    ],
     "kamera": "makro",
     "camera_angle": "very close, slightly from the side, the reader front filling most of the upper frame",
     "subject_main": "a small grey electronic reader module with a brushed steel frame lying flat on a light wooden board, seen very close, with a thin white cable running out of its back edge",
@@ -33,15 +57,26 @@
       "Two small steel screw heads are visible at the corners of the frame",
       "The wood shows a soft matt finish with faint growth rings"
     ],
-    "counts": ["exactly one reader module", "exactly one thin cable"],
+    "counts": [
+      "exactly one reader module",
+      "exactly one thin cable"
+    ],
     "scene_location": "a clean light wooden board on a plain workbench in a small workshop in late winter",
     "scene_details": [
       "The lower part of the frame is an empty stretch of plain pale wood, calm and free of objects",
       "A blurred plain wall in soft neutral tones forms the background",
       "The light is soft and even, coming from the upper left"
     ],
-    "props_allowed": ["a thin white cable"],
-    "props_forbidden": ["labels", "logos", "packaging", "price tags", "people"],
+    "props_allowed": [
+      "a thin white cable"
+    ],
+    "props_forbidden": [
+      "labels",
+      "logos",
+      "packaging",
+      "price tags",
+      "people"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "careful planning and a clear overview of several connected systems",

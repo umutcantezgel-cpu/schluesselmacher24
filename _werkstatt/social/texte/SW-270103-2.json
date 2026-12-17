@@ -3,30 +3,66 @@
   "headline": "Gleichschließung: ein Schlüssel für alle",
   "unterzeile": "Alle Zylinder haben dieselbe Schließung. Das ist die einfachste Form.",
   "slides": [
-    {"titel": "Was Gleichschließung bedeutet", "text": "Alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört."},
-    {"titel": "Ein Schlüssel für alle Türen", "text": "Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen. Wer den Schlüssel hat, kommt überall hinein."},
-    {"titel": "Typische Einsatzfälle", "text": "Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und nur einer Nutzergruppe."},
-    {"titel": "Gut zu wissen", "text": "Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus."}
+    {
+      "titel": "Was Gleichschließung bedeutet",
+      "text": "Alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört."
+    },
+    {
+      "titel": "Ein Schlüssel für alle Türen",
+      "text": "Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen. Wer den Schlüssel hat, kommt überall hinein."
+    },
+    {
+      "titel": "Typische Einsatzfälle",
+      "text": "Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und nur einer Nutzergruppe."
+    },
+    {
+      "titel": "Gut zu wissen",
+      "text": "Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus."
+    }
   ],
-  "caption_instagram": "Gleichschließung heißt: alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört.\n\nDas ist die einfachste Form, ganz ohne Stufen im Schließplan. Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen. Wer den Schlüssel hat, kommt überall hinein.\n\nTypische Einsatzfälle sind Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und nur einer Nutzergruppe. Die Lösung ist schnell geplant und braucht wenige Angaben.\n\nWichtig zu wissen: Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Gleichschließung heißt: alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört.\n\nTypische Einsatzfälle sind Einfamilienhaus, Wohnung mit Keller und Garage und kleine Einheiten mit wenigen Türen. Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus.\n\nWir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Gleichschließung ist die einfachste Form der Schließtechnik. Alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört.\n\nFür Planer und Betriebe ist das übersichtlich: Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen. Wer den Schlüssel hat, kommt überall hinein. Die Lösung ist schnell geplant und braucht wenige Angaben.\n\nTypische Einsatzfälle sind Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und nur einer Nutzergruppe. Haus, Wohnung, Garage, Gartenhaus gehören zu den passenden Fällen.\n\nDie Grenze liegt früh: Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus. Diese Frage sollte deshalb vor der Planung geklärt sein.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Gleichschließung heißt: alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört. Typische Einsatzfälle sind Einfamilienhaus, Wohnung mit Keller und Garage. Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Gleichschließung heißt: alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört.\n\nDas ist die einfachste Form, ganz ohne Stufen im Schließplan. Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen. Wer den Schlüssel hat, kommt überall hinein.\n\nTypische Einsatzfälle sind Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und nur einer Nutzergruppe. Die Lösung ist schnell geplant und braucht wenige Angaben.\n\nWichtig zu wissen: Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus.",
+  "caption_facebook": "Gleichschließung heißt: alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört.\n\nTypische Einsatzfälle sind Einfamilienhaus, Wohnung mit Keller und Garage und kleine Einheiten mit wenigen Türen. Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus.",
+  "caption_linkedin": "Bei der Gleichschließung haben alle Zylinder dieselbe Schließung. Das ist die einfachste Form, ganz ohne Stufen im Schließplan. Ein Schlüssel sperrt jede Tür, die dazugehört.\n\nFür Planer und Betriebe ist das übersichtlich: Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen. Wer den Schlüssel hat, kommt überall hinein. Die Lösung ist schnell geplant und braucht wenige Angaben.\n\nTypische Einsatzfälle sind Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und nur einer Nutzergruppe. Haus, Wohnung, Garage, Gartenhaus gehören zu den passenden Fällen.\n\nDie Grenze liegt früh: Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus. Diese Frage sollte deshalb vor der Planung geklärt sein.",
+  "caption_google": "Gleichschließung heißt: alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört. Typische Einsatzfälle sind Einfamilienhaus, Wohnung mit Keller und Garage. Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus.",
   "story_text": "Gleichschließung: alle Zylinder, eine Schließung",
-  "hashtags_thema": ["Gleichschließung", "Schließanlage", "Schließzylinder"],
+  "hashtags_thema": [
+    "Gleichschließung",
+    "Schließanlage",
+    "Schließzylinder"
+  ],
   "alt_text": "KI-generierte Illustration: zwei Hände halten einen Bund mit vier gleichen Schlüsseln, im Hintergrund unscharf eine Holztür.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Gleiche Schließung und ein Schlüssel für jede Tür", "zitat": "Alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört."},
-    {"aussage": "Keine Rechte-Abstufung", "zitat": "Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen."},
-    {"aussage": "Typische Einsatzfälle", "zitat": "Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und nur einer Nutzergruppe."},
-    {"aussage": "Grenze der Gleichschließung", "zitat": "Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus."},
-    {"aussage": "Einfachste Form, schnell geplant", "zitat": "Das ist die einfachste Form, ganz ohne Stufen im Schließplan."},
-    {"aussage": "Wenige Angaben nötig", "zitat": "Schnell geplant, wenige Angaben nötig"},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Gleiche Schließung und ein Schlüssel für jede Tür",
+      "zitat": "Alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört."
+    },
+    {
+      "aussage": "Keine Rechte-Abstufung",
+      "zitat": "Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen."
+    },
+    {
+      "aussage": "Typische Einsatzfälle",
+      "zitat": "Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und nur einer Nutzergruppe."
+    },
+    {
+      "aussage": "Grenze der Gleichschließung",
+      "zitat": "Sollen später einzelne Personen nur einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus."
+    },
+    {
+      "aussage": "Einfachste Form, schnell geplant",
+      "zitat": "Das ist die einfachste Form, ganz ohne Stufen im Schließplan."
+    },
+    {
+      "aussage": "Wenige Angaben nötig",
+      "zitat": "Schnell geplant, wenige Angaben nötig"
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "schluessel"],
+    "objektklassen": [
+      "haende",
+      "schluessel"
+    ],
     "kamera": "haende",
     "camera_angle": "close view of two hands from slightly above, the key ring sits in the lower two thirds of the frame and the top part stays calm",
     "subject_main": "two bare hands holding a steel key ring with four identical brass keys hanging from it",
@@ -38,15 +74,26 @@
       "The brass keys catch soft light at their edges",
       "Only the two hands are visible in the frame"
     ],
-    "counts": ["exactly two hands", "exactly four identical keys"],
+    "counts": [
+      "exactly two hands",
+      "exactly four identical keys"
+    ],
     "scene_location": "a plain light grey wooden surface in soft winter daylight, the background blurred",
     "scene_details": [
       "A wooden door stands far out of focus in the background",
       "The light comes softly from the left side",
       "The grey surface shows no marks"
     ],
-    "props_allowed": ["a wooden door out of focus"],
-    "props_forbidden": ["sleeves", "watches", "paper documents", "price tags", "packaging"],
+    "props_allowed": [
+      "a wooden door out of focus"
+    ],
+    "props_forbidden": [
+      "sleeves",
+      "watches",
+      "paper documents",
+      "price tags",
+      "packaging"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "a calm and clear feeling of one key for all doors",

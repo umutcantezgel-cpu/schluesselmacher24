@@ -3,25 +3,61 @@
   "headline": "Was braucht der Motorradschlüssel?",
   "unterzeile": "Eine kurze Quizfrage zu Schlüsseln für Motorräder",
   "slides": [],
-  "caption_instagram": "Welche Unterlagen braucht ein Motorradschlüssel? Überlegen Sie kurz, bevor Sie weiterlesen.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie nicht, ob ein Chip darin steckt, wählen Sie bei uns in der Anfrage „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Für ein Motorrad gibt es keinen Ersatznachweis.\n\nAuflösung: Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein. Dazu kommen drei Fotos Ihres Schlüssels. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Welche Unterlagen braucht ein Motorradschlüssel? Raten Sie kurz, bevor Sie weiterlesen.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein. Dazu kommen drei Fotos Ihres Schlüssels. Für ein Motorrad gibt es keinen Ersatznachweis.",
-  "caption_linkedin": "Ein Quiz aus dem Alltag der Schlüsselwerkstatt: Was braucht ein Motorradschlüssel, wenn er verloren ging?\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wer nicht sicher ist, ob ein Chip darin steckt, nennt das bei der Anfrage. Wir klären es dann anhand der Fotos.\n\nFür ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein ist dafür Pflicht.\n\nAuflösung: Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein, dazu drei Fotos des Schlüssels. Wir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen unterwegs.",
-  "caption_google": "Was braucht ein Motorradschlüssel, wenn er verloren ging? Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein, dazu drei Fotos des Schlüssels. Für ein Motorrad gibt es keinen Ersatznachweis. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Welche Unterlagen braucht ein Motorradschlüssel? Überlegen Sie kurz, bevor Sie weiterlesen.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wissen Sie nicht, ob ein Chip darin steckt, wählen Sie bei uns in der Anfrage „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nAuflösung: Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein. Dazu kommen drei Fotos Ihres Schlüssels. Für ein Motorrad gibt es keinen Ersatznachweis.",
+  "caption_facebook": "Welche Unterlagen braucht ein Motorradschlüssel? Raten Sie kurz, bevor Sie weiterlesen.\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nAuflösung: Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein. Dazu kommen drei Fotos Ihres Schlüssels. Für ein Motorrad gibt es keinen Ersatznachweis.",
+  "caption_linkedin": "Ein Quiz zum Motorradschlüssel: Welche Unterlagen braucht er?\n\nEin Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Wer nicht sicher ist, ob ein Chip darin steckt, wählt in der Anfrage „Weiß ich nicht“. Wir klären es dann anhand der Fotos.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.\n\nFür ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein ist dafür Pflicht.\n\nAuflösung: Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein, dazu drei Fotos des Schlüssels.",
+  "caption_google": "Welche Unterlagen braucht ein Motorradschlüssel? Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein, dazu drei Fotos des Schlüssels. Für ein Motorrad gibt es keinen Ersatznachweis.",
   "story_text": "Quiz: Was braucht ein Motorradschlüssel? Auflösung im Beitrag.",
-  "hashtags_thema": ["Motorradschlüssel", "Zweirad", "Fahrzeugschlüssel"],
+  "hashtags_thema": [
+    "Motorradschlüssel",
+    "Zweirad",
+    "Fahrzeugschlüssel"
+  ],
   "alt_text": "KI-generierte Illustration: Ein schwarzer Motorradzündschlüssel mit Gummikopf liegt auf dem braunen Ledersitz eines abgestellten Motorrads in einer kühlen Werkstatt im Winter.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Fahrzeugschein für Motorrad", "zitat": "Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein."},
-    {"aussage": "Drei Fotos des Schlüssels", "zitat": "Dazu kommen drei Fotos Ihres Schlüssels."},
-    {"aussage": "Wegfahrsperre", "zitat": "Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an."},
-    {"aussage": "Weiß ich nicht bei Chip", "zitat": "wählen Sie in der Anfrage „Weiß ich nicht“."},
-    {"aussage": "Kein Ersatznachweis", "zitat": "Für ein Motorrad gibt es keinen Ersatznachweis."},
-    {"aussage": "Nachweis Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Fahrzeugschein für Motorrad",
+      "zitat": "Für ein Motorrad brauchen wir die Zulassungsbescheinigung Teil I, also den Fahrzeugschein."
+    },
+    {
+      "aussage": "Drei Fotos des Schlüssels",
+      "zitat": "Dazu kommen drei Fotos Ihres Schlüssels."
+    },
+    {
+      "aussage": "Wegfahrsperre",
+      "zitat": "Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an."
+    },
+    {
+      "aussage": "Weiß ich nicht bei Chip",
+      "zitat": "wählen Sie in der Anfrage „Weiß ich nicht“."
+    },
+    {
+      "aussage": "Wir klären es anhand der Fotos",
+      "zitat": "Wir klären es dann anhand Ihrer Fotos."
+    },
+    {
+      "aussage": "Kein Ersatznachweis",
+      "zitat": "Für ein Motorrad gibt es keinen Ersatznachweis."
+    },
+    {
+      "aussage": "Der Fahrzeugschein ist Pflicht",
+      "zitat": "Der Fahrzeugschein ist dafür Pflicht."
+    },
+    {
+      "aussage": "Nachweis Fahrzeugschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "aussage": "Geschützte Profile: Nachweis etwa Sicherungskarte",
+      "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."
+    }
   ],
   "motiv": {
-    "objektklassen": ["zweirad", "schluessel"],
+    "objektklassen": [
+      "zweirad",
+      "schluessel"
+    ],
     "kamera": "halbnah",
     "camera_angle": "low angle from the left side of the seat, the key fills about a quarter of the frame width",
     "subject_main": "a black motorcycle ignition key with a rubber head lying on the worn brown leather seat of a parked motorcycle",
@@ -33,15 +69,27 @@
       "The handlebar is visible at the upper edge of the frame, out of focus",
       "No engraving or marking is visible on the key head or on the seat"
     ],
-    "counts": ["exactly one key", "exactly one motorcycle seat"],
+    "counts": [
+      "exactly one key",
+      "exactly one motorcycle seat"
+    ],
     "scene_location": "a cold workshop garage with bare concrete walls and a roller door partly open at the back",
     "scene_details": [
       "A stack of folded old rags rests on a wooden crate at the far edge of the frame",
       "Thin frost lines run along the bottom of the open roller door",
       "Faint oil spots are visible on the concrete floor, out of focus"
     ],
-    "props_allowed": ["folded old rags", "a wooden crate"],
-    "props_forbidden": ["papers", "vehicle documents", "price tags", "helmets with markings", "plates with characters"],
+    "props_allowed": [
+      "folded old rags",
+      "a wooden crate"
+    ],
+    "props_forbidden": [
+      "papers",
+      "vehicle documents",
+      "price tags",
+      "helmets with markings",
+      "plates with characters"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "a quiet moment of doubt, a small everyday question with a clear answer",

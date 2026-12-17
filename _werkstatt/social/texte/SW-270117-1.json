@@ -3,30 +3,71 @@
   "headline": "Mythos oder Fakt: Passt jeder Zylinder?",
   "unterzeile": "Nicht jeder Zylinder passt in jedes Panikschloss, die Unterlagen klären es",
   "slides": [
-    {"titel": "Mythos oder Fakt?", "text": "Die Annahme: Jeder Zylinder passt in ein Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers."},
-    {"titel": "Fakt: Nicht jeder passt", "text": "Nicht jeder Zylinder passt in jedes Panikschloss. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile."},
-    {"titel": "Freilauf ist nicht dasselbe", "text": "Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt. Er ist nicht die Not- und Gefahrenfunktion."},
-    {"titel": "Unser Tipp zur Tür", "text": "Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Welche Funktion und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung."}
+    {
+      "titel": "Mythos oder Fakt?",
+      "text": "Die Annahme: Jeder Zylinder passt in ein Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers."
+    },
+    {
+      "titel": "Fakt: Nicht jeder passt",
+      "text": "Nicht jeder Zylinder passt in jedes Panikschloss. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile."
+    },
+    {
+      "titel": "Freilauf ist nicht dasselbe",
+      "text": "Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt. Er ist nicht die Not- und Gefahrenfunktion."
+    },
+    {
+      "titel": "Unser Tipp zur Tür",
+      "text": "Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Welche Funktion und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung."
+    }
   ],
-  "caption_instagram": "Ein Panikschloss öffnet von innen, auch wenn die Tür abgeschlossen ist. Passt deshalb jeder Zylinder hinein? Nein.\n\nNicht jeder Zylinder passt in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile.\n\nVerwechseln Sie außerdem den Freilauf nicht mit der Not- und Gefahrenfunktion. Freilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion. Gebraucht wird er bei manchen Panikschlössern und Getriebeschlössern an Fluchttüren.\n\nWischen Sie durch die Folien für die Kurzfassung. Wir klären mit Ihnen, welche Funktion und welcher Zylinder zu Ihrer Tür und ihrer Zulassung passen. Im Laden in der Langgasse in Wetzlar beraten wir Sie gern dazu.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
-  "caption_facebook": "Ein Panikschloss öffnet von innen, auch wenn die Tür abgeschlossen ist. Nicht jeder Zylinder passt aber in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers.\n\nFreilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion. Gebraucht wird Freilauf bei manchen Panikschlössern an Fluchttüren.\n\nIm Laden in der Langgasse in Wetzlar beraten wir Sie gern, welche Funktion und welcher Zylinder zu Ihrer Tür passen.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
-  "caption_linkedin": "Panikschloss und Zylinder: Warum die Zulassung zählt.\n\nEin Panikschloss ist ein Einsteckschloss für Türen in Rettungswegen. Von innen öffnet es mit einer Bewegung von Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Die Panikfunktion legt fest, wie sich die Tür von außen verhält.\n\nFür Planer und Betreiber ist wichtig: Nicht jeder Zylinder passt in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile, denn wird etwa eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen.\n\nEin Begriff, der nicht verwechselt werden sollte: Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt. Freilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion. Gebraucht wird er bei manchen Panikschlössern und Getriebeschlössern an Fluchttüren.\n\nMessen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar. Bei Fluchttüren klären wir Änderungen vorher mit Ihnen.",
-  "caption_google": "Ein Panikschloss öffnet von innen, auch wenn die Tür abgeschlossen ist. Nicht jeder Zylinder passt jedoch in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Ein Panikschloss öffnet von innen, auch wenn die Tür abgeschlossen ist. Passt deshalb jeder Zylinder hinein? Nein.\n\nNicht jeder Zylinder passt in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile.\n\nDer Freilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion. Er wird bei manchen Panikschlössern und Getriebeschlössern an Fluchttüren gebraucht.\n\nWischen Sie durch die Folien für die Kurzfassung. Wir klären mit Ihnen, welche Funktion und welcher Zylinder zu Ihrer Tür und ihrer Zulassung passen.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_facebook": "Ein Panikschloss öffnet von innen, auch wenn die Tür abgeschlossen ist. Nicht jeder Zylinder passt aber in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers.\n\nFreilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion. Gebraucht wird Freilauf bei manchen Panikschlössern an Fluchttüren.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Panikschloss und Zylinder: Warum die Zulassung zählt.\n\nEin Panikschloss ist ein Einsteckschloss für Türen in Rettungswegen. Von innen öffnet es mit einer Bewegung von Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Die Panikfunktion legt fest, wie sich die Tür von außen verhält.\n\nFür Planer und Betreiber ist wichtig: Nicht jeder Zylinder passt in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile, denn wird etwa eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen.\n\nEin Begriff, der nicht verwechselt werden sollte: Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt. Freilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion. Gebraucht wird er bei manchen Panikschlössern und Getriebeschlössern an Fluchttüren.\n\nMessen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Bei Fluchttüren klären wir Änderungen vorher mit Ihnen.",
+  "caption_google": "Ein Panikschloss öffnet von innen, auch wenn die Tür abgeschlossen ist. Nicht jeder Zylinder passt jedoch in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers.",
   "story_text": "Mythos oder Fakt: Passt jeder Zylinder ins Panikschloss?",
-  "hashtags_thema": ["Panikschloss", "Fluchttür", "Zylinder"],
+  "hashtags_thema": [
+    "Panikschloss",
+    "Fluchttür",
+    "Zylinder"
+  ],
   "alt_text": "KI-generierte Illustration: eine graue Stahltür in einem schlichten Flur im Winterlicht, auf der Innenseite eine waagerechte Stange, Blick aus der Weite.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Von innen öffnet das Panikschloss, auch wenn die Tür abgeschlossen ist.", "zitat": "Ein Panikschloss öffnet von innen mit Drücker oder Stange, auch wenn die Tür abgeschlossen ist."},
-    {"aussage": "Welcher Zylinder passt, steht in den Unterlagen des Herstellers.", "zitat": "Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers."},
-    {"aussage": "Nicht jeder Zylinder passt in jedes Panikschloss.", "zitat": "Nicht jeder Zylinder passt in jedes Panikschloss."},
-    {"aussage": "Nur zugelassene Teile verwenden.", "zitat": "Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile."},
-    {"aussage": "Freilauf ist nicht die Not- und Gefahrenfunktion.", "zitat": "Freilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion."},
-    {"aussage": "Wirkung des Freilaufs", "zitat": "Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt."},
-    {"aussage": "Jede Tür einzeln messen", "zitat": "Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden."}
+    {
+      "aussage": "Von innen öffnet das Panikschloss, auch wenn die Tür abgeschlossen ist.",
+      "zitat": "Ein Panikschloss öffnet von innen mit Drücker oder Stange, auch wenn die Tür abgeschlossen ist."
+    },
+    {
+      "aussage": "Welcher Zylinder passt, steht in den Unterlagen des Herstellers.",
+      "zitat": "Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers."
+    },
+    {
+      "aussage": "Nicht jeder Zylinder passt in jedes Panikschloss.",
+      "zitat": "Nicht jeder Zylinder passt in jedes Panikschloss."
+    },
+    {
+      "aussage": "Nur zugelassene Teile verwenden.",
+      "zitat": "Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile."
+    },
+    {
+      "aussage": "Freilauf ist nicht die Not- und Gefahrenfunktion.",
+      "zitat": "Freilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion."
+    },
+    {
+      "aussage": "Wirkung des Freilaufs",
+      "zitat": "Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt."
+    },
+    {
+      "aussage": "Jede Tür einzeln messen",
+      "zitat": "Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "schloss", "gebaeude"],
+    "objektklassen": [
+      "tuer",
+      "schloss",
+      "gebaeude"
+    ],
     "kamera": "weit",
     "camera_angle": "wide shot from the far end of a plain corridor, the steel door fills the centre of the frame, the camera at eye level",
     "subject_main": "a grey steel fire door in a plain corridor, with a horizontal push bar across its inner side and a lock case set into the door edge",
@@ -38,7 +79,10 @@
       "The door is closed and its leaf sits straight in the frame with even gaps",
       "The floor is pale linoleum with a faint reflection of the window light"
     ],
-    "counts": ["exactly one door", "exactly one horizontal push bar"],
+    "counts": [
+      "exactly one door",
+      "exactly one horizontal push bar"
+    ],
     "scene_location": "a plain steel corridor in an older public building in central Hesse in winter",
     "scene_details": [
       "Pale winter light falls through a window at the far end of the corridor",
@@ -46,8 +90,15 @@
       "The upper third of the frame stays calm and empty, a plain wall area",
       "The corridor is quiet and tidy, with no objects along the walls"
     ],
-    "props_allowed": ["a potted plant far out of focus"],
-    "props_forbidden": ["paper documents", "packaging", "price tags", "parked cars"],
+    "props_allowed": [
+      "a potted plant far out of focus"
+    ],
+    "props_forbidden": [
+      "paper documents",
+      "packaging",
+      "price tags",
+      "parked cars"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm reassurance; a safe, unobstructed escape route in a plain building",

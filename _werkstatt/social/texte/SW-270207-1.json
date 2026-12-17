@@ -3,31 +3,74 @@
   "headline": "Welche Schließanlage passt?",
   "unterzeile": "Die Frage lautet: Wer soll welche Türen öffnen?",
   "slides": [
-    {"titel": "Die erste Frage", "text": "Das hängt davon ab, wer welche Türen öffnen soll. Öffnet ein Schlüssel alle Türen, ist das eine Gleichschließung."},
-    {"titel": "Gleichschließung", "text": "Alle Zylinder öffnen mit demselben Schlüssel. Das passt für ein Einfamilienhaus oder einen klar abgegrenzten Bereich."},
-    {"titel": "Hauptschlüsselanlage", "text": "Jeder Einzelschlüssel öffnet nur seine Türen. Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen. Typisch für Betriebe und Verwaltungen."},
-    {"titel": "Gut zu wissen: Zukunft planen", "text": "Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen."},
-    {"titel": "Unser Tipp", "text": "Beschreiben Sie uns Ihr Objekt, dann sprechen wir über die passende Anlage. Wir beraten Sie im Laden in der Langgasse in Wetzlar."}
+    {
+      "titel": "Die erste Frage",
+      "text": "Das hängt davon ab, wer welche Türen öffnen soll. Öffnet ein Schlüssel alle Türen, ist das eine Gleichschließung."
+    },
+    {
+      "titel": "Gleichschließung",
+      "text": "Alle Zylinder öffnen mit demselben Schlüssel. Das passt für ein Einfamilienhaus oder einen klar abgegrenzten Bereich."
+    },
+    {
+      "titel": "Hauptschlüsselanlage",
+      "text": "Jeder Einzelschlüssel öffnet nur seine Türen. Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen. Typisch für Betriebe und Verwaltungen."
+    },
+    {
+      "titel": "Gut zu wissen: Zukunft planen",
+      "text": "Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen."
+    },
+    {
+      "titel": "Unser Tipp",
+      "text": "Ihr Objekt beschreiben Sie über „Projekt erfassen“ auf unserer Seite."
+    }
   ],
-  "caption_instagram": "Welche Schließanlage passt zu Ihrem Objekt? Die Antwort hängt davon ab, wer welche Türen öffnen soll.\n\nÖffnet ein Schlüssel alle Türen, ist das eine Gleichschließung. Alle Zylinder öffnen dann mit demselben Schlüssel. Das passt für ein Einfamilienhaus oder einen klar abgegrenzten Bereich.\n\nBrauchen Personen unterschiedliche Rechte, passt eine Schließanlage. Bei der Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur seine Türen, ein Hauptschlüssel öffnet alle ihm zugeordneten Türen. Das ist typisch für Betriebe und Verwaltungen.\n\nGut zu wissen: Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen. Sie müssen dann nicht alles tauschen.\n\nBeschreiben Sie uns Ihr Objekt, dann sprechen wir über die passende Anlage. Wir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Welche Schließanlage passt zu Ihrem Objekt? Das hängt davon ab, wer welche Türen öffnen soll.\n\nÖffnet ein Schlüssel alle Türen, spricht man von einer Gleichschließung. Brauchen Personen unterschiedliche Rechte, passt eine Schließanlage.\n\nGut zu wissen: Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für Hausverwaltungen, Betriebe und Planer beginnt jede Schließplanung mit einer Frage: Wer soll welche Türen öffnen?\n\nÖffnet ein Schlüssel alle Türen, ist das eine Gleichschließung. Sie passt zu einem Einfamilienhaus oder einem klar abgegrenzten Bereich, denn alle Zylinder öffnen mit demselben Schlüssel.\n\nBrauchen Personen unterschiedliche Rechte, passt eine Schließanlage. Bei der Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen. Das ist typisch für Betriebe und Verwaltungen.\n\nDie Generalhauptschlüsselanlage hat mehrere Ebenen: unten Schlüssel für einzelne Abteilungen oder Bereiche, darüber Hauptschlüssel, ganz oben ein Generalhauptschlüssel. Sie passt zu größeren Grundstücken mit mehreren Gebäuden.\n\nGut zu wissen: Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen. Sie müssen dann nicht alles tauschen. Wir beraten Sie gern dazu aus Wetzlar und dem Lahn-Dill-Kreis.",
-  "caption_google": "Welche Schließanlage passt? Das hängt davon ab, wer welche Türen öffnen soll. Öffnet ein Schlüssel alle Türen, ist das eine Gleichschließung. Brauchen Personen unterschiedliche Rechte, passt eine Schließanlage. Planen Sie früh, ob später Türen dazukommen. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Welche Schließanlage passt zu Ihrem Objekt? Die Antwort hängt davon ab, wer welche Türen öffnen soll.\n\nÖffnet ein Schlüssel alle Türen, ist das eine Gleichschließung. Alle Zylinder öffnen dann mit demselben Schlüssel. Das passt für ein Einfamilienhaus oder einen klar abgegrenzten Bereich.\n\nBrauchen Personen unterschiedliche Rechte, passt eine Schließanlage. Bei der Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur seine Türen, ein Hauptschlüssel öffnet alle ihm zugeordneten Türen. Das ist typisch für Betriebe und Verwaltungen.\n\nGut zu wissen: Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen. Sie müssen dann nicht alles tauschen.\n\nIhr Objekt beschreiben Sie über „Projekt erfassen“ auf unserer Seite.",
+  "caption_facebook": "Welche Schließanlage passt zu Ihrem Objekt? Das hängt davon ab, wer welche Türen öffnen soll.\n\nÖffnet ein Schlüssel alle Türen, spricht man von einer Gleichschließung. Brauchen Personen unterschiedliche Rechte, passt eine Schließanlage.\n\nGut zu wissen: Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen.",
+  "caption_linkedin": "Für Hausverwaltungen, Betriebe und Planer hängt die Schließanlage an einer Frage: Wer soll welche Türen öffnen?\n\nÖffnet ein Schlüssel alle Türen, ist das eine Gleichschließung. Alle Zylinder öffnen dann mit demselben Schlüssel. Sie passt zu einem Einfamilienhaus oder einem klar abgegrenzten Bereich.\n\nBrauchen Personen unterschiedliche Rechte, passt eine Schließanlage. Bei der Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen. Das ist typisch für Betriebe und Verwaltungen.\n\nDie Generalhauptschlüsselanlage hat mehrere Ebenen: unten Schlüssel für einzelne Abteilungen oder Bereiche, darüber Hauptschlüssel, ganz oben ein Generalhauptschlüssel. Sie passt zu größeren Grundstücken mit mehreren Gebäuden.\n\nGut zu wissen: Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen. Sie müssen dann nicht alles tauschen.",
+  "caption_google": "Welche Schließanlage passt? Das hängt davon ab, wer welche Türen öffnen soll. Öffnet ein Schlüssel alle Türen, ist das eine Gleichschließung. Brauchen Personen unterschiedliche Rechte, passt eine Schließanlage. Planen Sie früh, ob später Türen dazukommen.",
   "story_text": "Welche Schließanlage passt? Wer öffnet welche Tür?",
-  "hashtags_thema": ["Schließanlage", "Hauptschlüsselanlage"],
-  "alt_text": "KI-generierte Illustration: langer, ruhiger Flur eines älteren Bürogebäudes mit mehreren gleichen Holztüren und einem Schlüssel an einem Haken, im Winter.",
+  "hashtags_thema": [
+    "Schließanlage",
+    "Hauptschlüsselanlage"
+  ],
+  "alt_text": "KI-generierte Illustration: langer, ruhiger Flur eines älteren Bürogebäudes mit vier gleichen Holztüren und einem Schlüssel an einem Haken, im Winter.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Es kommt darauf an, wer welche Türen öffnen soll", "zitat": "Das hängt davon ab, wer welche Türen öffnen soll."},
-    {"aussage": "Gleichschließung bei einem Schlüssel für alle Türen", "zitat": "Öffnet ein Schlüssel alle Türen, ist das eine Gleichschließung."},
-    {"aussage": "Alle Zylinder mit demselben Schlüssel", "zitat": "Alle Zylinder öffnen mit demselben Schlüssel."},
-    {"aussage": "Einzelschlüssel nur seine Türen", "zitat": "Jeder Einzelschlüssel öffnet nur die Türen, die ihm zugeordnet sind."},
-    {"aussage": "Hauptschlüssel alle zugeordneten Türen", "zitat": "Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen"},
-    {"aussage": "Später dazukommende Türen, Nutzer oder Gebäude planen", "zitat": "Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen."},
-    {"aussage": "Reserve in der Anlage", "zitat": "Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen."}
+    {
+      "aussage": "Es kommt darauf an, wer welche Türen öffnen soll",
+      "zitat": "Das hängt davon ab, wer welche Türen öffnen soll."
+    },
+    {
+      "aussage": "Gleichschließung bei einem Schlüssel für alle Türen",
+      "zitat": "Öffnet ein Schlüssel alle Türen, ist das eine Gleichschließung."
+    },
+    {
+      "aussage": "Alle Zylinder mit demselben Schlüssel",
+      "zitat": "Alle Zylinder öffnen mit demselben Schlüssel."
+    },
+    {
+      "aussage": "Einzelschlüssel nur seine Türen",
+      "zitat": "Jeder Einzelschlüssel öffnet nur die Türen, die ihm zugeordnet sind."
+    },
+    {
+      "aussage": "Hauptschlüssel alle zugeordneten Türen",
+      "zitat": "Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen"
+    },
+    {
+      "aussage": "Später dazukommende Türen, Nutzer oder Gebäude planen",
+      "zitat": "Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen."
+    },
+    {
+      "aussage": "Reserve in der Anlage",
+      "zitat": "Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["tuer", "gebaeude", "schluessel"],
+    "objektklassen": [
+      "tuer",
+      "gebaeude",
+      "schluessel"
+    ],
     "kamera": "weit",
     "camera_angle": "wide view from the far end of a plain corridor, looking straight down the middle, the upper part of the frame stays calm",
     "subject_main": "a long plain corridor in an older office building with several identical wooden doors on one side and tall windows on the other",
@@ -39,15 +82,28 @@
       "The floor is light grey linoleum with a faint sheen",
       "The walls are pale plaster and the ceiling is plain white"
     ],
-    "counts": ["exactly four identical doors", "exactly one key", "exactly one hook"],
+    "counts": [
+      "exactly four identical doors",
+      "exactly one key",
+      "exactly one hook"
+    ],
     "scene_location": "a quiet corridor of an older office building in central Hesse in winter, the corridor empty",
     "scene_details": [
       "Winter daylight comes in softly through the windows at the far end",
       "A simple wooden bench stands along the wall, out of focus",
       "A folded dark grey cloth lies on a small shelf near the nearest door"
     ],
-    "props_allowed": ["a small hook", "a single key", "a folded cloth"],
-    "props_forbidden": ["house numbers", "mailboxes", "wall clocks", "trolleys"],
+    "props_allowed": [
+      "a small hook",
+      "a single key",
+      "a folded cloth"
+    ],
+    "props_forbidden": [
+      "house numbers",
+      "mailboxes",
+      "wall clocks",
+      "trolleys"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm orderly building; a clear overview of who may open which door",

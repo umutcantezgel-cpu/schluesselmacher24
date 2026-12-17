@@ -3,10 +3,10 @@
   "headline": "Was ist ein Transponder?",
   "unterzeile": "Ein kleiner Chip, der per Funk auf eine Abfrage antwortet",
   "slides": [],
-  "caption_instagram": "Was ist eigentlich ein Transponder?\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger.\n\nPassive Transponder beziehen ihre Energie aus dem Feld des Lesers. Aktive Transponder haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Geht er verloren, wird er gesperrt. Dann muss der Zylinder dafür nicht getauscht werden.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWenn Sie sich zu einer Zutrittslösung beraten lassen möchten, kommen Sie gern in unseren Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Was ist eigentlich ein Transponder?\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers, aktive haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Geht er verloren, wird er gesperrt.\n\nFür das Anfertigen bestätigen Sie, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Ein Begriff, der in Zutrittsanlagen eine Rolle spielt: der Transponder.\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger.\n\nTechnisch wichtig ist der Unterschied zwischen passiven und aktiven Transpondern. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers. Aktive Transponder haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Geht er verloren, wird er gesperrt. Für die Planung heißt das: Fragen Sie vorab, welche Medien Ihr System nutzt und wie Verluste gehandhabt werden.\n\nWir sind von Wetzlar aus im Lahn-Dill-Kreis und in den Nachbarkreisen für Sie da.",
-  "caption_google": "Was ist ein Transponder? Ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger. In Zutrittsanlagen dient er als Medium. Geht er verloren, wird er gesperrt. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Was ist eigentlich ein Transponder?\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger.\n\nPassive Transponder beziehen ihre Energie aus dem Feld des Lesers. Aktive Transponder haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Geht er verloren, wird er gesperrt.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_facebook": "Was ist eigentlich ein Transponder?\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers, aktive haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Geht er verloren, wird er gesperrt.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
+  "caption_linkedin": "Ein Begriff, der in Zutrittsanlagen eine Rolle spielt: der Transponder.\n\nEin Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger.\n\nEs gibt passive und aktive Transponder. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers. Aktive Transponder haben eine eigene Batterie.\n\nIn Zutrittsanlagen dient der Transponder als Medium. Die Tür öffnet, wenn er für diese Tür berechtigt ist. Geht er verloren, wird er gesperrt.",
+  "caption_google": "Was ist ein Transponder? Ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt in einer Karte oder in einem Schlüsselanhänger. In Zutrittsanlagen dient er als Medium. Geht er verloren, wird er gesperrt.",
   "story_text": "Transponder: ein kleiner Chip, der per Funk antwortet",
   "hashtags_thema": [
     "Transponder",
@@ -39,10 +39,6 @@
     {
       "aussage": "Verloren, dann gesperrt",
       "zitat": "Geht er verloren, wird er gesperrt."
-    },
-    {
-      "aussage": "Laden in Wetzlar",
-      "zitat": "Laden in der Langgasse in Wetzlar"
     },
     {
       "aussage": "Nachweis Schlüssel anfertigen",

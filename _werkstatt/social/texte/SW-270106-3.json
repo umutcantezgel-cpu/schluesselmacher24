@@ -3,24 +3,57 @@
   "headline": "Quiz: Ersetzt die Öffnung den Schlüssel?",
   "unterzeile": "Eine Frage zur Fahrzeugöffnung, die Sie vorab kennen sollten",
   "slides": [],
-  "caption_instagram": "Wer ausgesperrt ist, denkt zuerst an die Öffnung. Eine Frage vorab: Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Überlegen Sie kurz, bevor Sie weiterlesen.\n\nDafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Diese Prüfung findet vor Beginn der Arbeit statt. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.\n\nAuflösung: Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.",
-  "caption_facebook": "Wer ausgesperrt ist, denkt zuerst an die Öffnung. Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Überlegen Sie kurz.\n\nFür eine Fahrzeugöffnung brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.",
-  "caption_linkedin": "Eine Frage, die man sich besser vor dem Ernstfall stellt: Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel?\n\nDie Antwort ist nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.\n\nVor Beginn der Arbeit steht eine Prüfung. Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Diese Prüfung findet vor Beginn der Arbeit statt. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder. Für eine Fahrzeugöffnung brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Wer ausgesperrt ist, denkt zuerst an die Öffnung. Eine Frage vorab: Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Überlegen Sie kurz, bevor Sie weiterlesen.\n\nDafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Diese Prüfung findet vor Beginn der Arbeit statt. Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nAuflösung: Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.",
+  "caption_facebook": "Wer ausgesperrt ist, denkt zuerst an die Öffnung. Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Überlegen Sie kurz.\n\nFür eine Fahrzeugöffnung brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.\n\nAuflösung: Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.",
+  "caption_linkedin": "Eine Frage, die man sich besser vor dem Ernstfall stellt: Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel?\n\nDie Antwort ist nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder.\n\nVor Beginn der Arbeit steht eine Prüfung. Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus. Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf.",
+  "caption_google": "Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel? Nein. Die Öffnung ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder. Für eine Fahrzeugöffnung brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I.",
   "story_text": "Quiz: Ersetzt eine Fahrzeugöffnung den Ersatzschlüssel?",
-  "hashtags_thema": ["Fahrzeugöffnung", "Autoschlüssel", "Ersatzschlüssel"],
+  "hashtags_thema": [
+    "Fahrzeugöffnung",
+    "Autoschlüssel",
+    "Ersatzschlüssel"
+  ],
   "alt_text": "KI-generierte Illustration: ein dunkelgrauer Kleinwagen parkt im Winter am Bordstein einer schmalen Altstadtgasse, die Fahrertür ist geschlossen.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Fahrzeugöffnung bei Aussperrung", "zitat": "wenn Sie ausgesperrt sind"},
-    {"aussage": "Die Öffnung ersetzt keinen Ersatzschlüssel", "zitat": "Die Öffnung ersetzt keinen Ersatzschlüssel."},
-    {"aussage": "Schlüssel im Fahrzeug bleibt dem Kunden erhalten", "zitat": "Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder."},
-    {"aussage": "Ausweisdokument und Zulassungsbescheinigung Teil I", "zitat": "Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I."},
-    {"aussage": "Prüfung vor Beginn der Arbeit", "zitat": "Diese Prüfung findet vor Beginn der Arbeit statt."},
-    {"aussage": "Berechtigungsnachweis für einen Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."}
+    {
+      "aussage": "Fahrzeugöffnung bei Aussperrung",
+      "zitat": "wenn Sie ausgesperrt sind"
+    },
+    {
+      "aussage": "Die Öffnung ersetzt keinen Ersatzschlüssel",
+      "zitat": "Die Öffnung ersetzt keinen Ersatzschlüssel."
+    },
+    {
+      "aussage": "Schlüssel im Fahrzeug bleibt dem Kunden erhalten",
+      "zitat": "Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder."
+    },
+    {
+      "aussage": "Ausweisdokument und Zulassungsbescheinigung Teil I",
+      "zitat": "Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I."
+    },
+    {
+      "aussage": "Prüfung vor Beginn der Arbeit",
+      "zitat": "Diese Prüfung findet vor Beginn der Arbeit statt."
+    },
+    {
+      "aussage": "Berechtigungsnachweis für einen Fahrzeugschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "aussage": "Nachweis Autoöffnung",
+      "zitat": "Bei der Autoöffnung weisen Sie sich mit einem gültigen amtlichen Ausweis aus."
+    },
+    {
+      "aussage": "Liegen Ausweis oder Fahrzeugpapiere im Auto: beim Anruf sagen",
+      "zitat": "Liegen Ihr Ausweis oder die Fahrzeugpapiere im Auto, sagen Sie das beim Anruf."
+    }
   ],
   "motiv": {
-    "objektklassen": ["fahrzeug", "gebaeude"],
+    "objektklassen": [
+      "fahrzeug",
+      "gebaeude"
+    ],
     "kamera": "weit",
     "camera_angle": "wide view from the lane at street level, the parked car fills the middle third of the frame width while the half timbered houses frame both sides",
     "subject_main": "a dark grey compact car parked close to the curb of a narrow old lane in winter, its closed driver door turned slightly towards the camera",
@@ -32,7 +65,10 @@
       "Thin frost lies on the roof and on the bonnet, and a little frost remains on the cobblestones under the wheels",
       "The house walls on both sides are whitewashed, with dark timber beams running across them"
     ],
-    "counts": ["exactly one car", "exactly one closed driver door"],
+    "counts": [
+      "exactly one car",
+      "exactly one closed driver door"
+    ],
     "scene_location": "a narrow old lane in the historic core of a small town in central Hesse, closely built houses on both sides, cobblestones underfoot",
     "scene_details": [
       "Bare branches of a small tree reach over a wall at the upper edge of the frame",
@@ -40,8 +76,17 @@
       "Damp cobblestones reflect the soft grey winter daylight",
       "A few dry leaves lie in the gutter at the foot of the wall"
     ],
-    "props_allowed": ["bare tree branches", "a few dry leaves"],
-    "props_forbidden": ["other vehicles", "house numbers", "street furniture with writing", "mailboxes", "visible people"],
+    "props_allowed": [
+      "bare tree branches",
+      "a few dry leaves"
+    ],
+    "props_forbidden": [
+      "other vehicles",
+      "house numbers",
+      "street furniture with writing",
+      "mailboxes",
+      "visible people"
+    ],
     "haende": false,
     "aussen": true,
     "intent_en": "calm, practical reassurance; a quiet lane and a parked car in winter",

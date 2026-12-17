@@ -3,24 +3,41 @@
   "headline": "Schlüssel geht schwer: pflegen oder ölen?",
   "unterzeile": "Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt",
   "slides": [],
-  "caption_instagram": "Gute Frage: Der Schlüssel geht schwer. Hilft Öl?\n\nOft liegt das an Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an. Welches für Ihren Zylinder geeignet ist, steht in der Pflegeanleitung des Herstellers.\n\nÖl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein. Eine Kopie würde diesen Fehler übernehmen.\n\nBei Fragen zu Ihrem Zylinder beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Gute Frage: Der Schlüssel geht schwer. Oft liegt das an Schmutz im Zylinder.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches für Ihren Zylinder geeignet ist, steht in der Pflegeanleitung des Herstellers.\n\nÖl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein.\n\nWir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Ein Schlüssel, der schwer geht, ist im Alltag ärgerlich, und in Wohnanlagen oder Betrieben fällt es schnell auf. Die häufigste Frage dazu lautet: Hilft Öl?\n\nOft liegt es an Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an. Welches für Ihren Zylinder geeignet ist, steht in der Pflegeanleitung des Herstellers.\n\nÖl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein. Eine Kopie würde diesen Fehler übernehmen. Deshalb lohnt der Blick auf den Schlüssel selbst, bevor eine Kopie entsteht.\n\nGern beraten wir Sie dazu im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Schlüssel geht schwer? Oft liegt das an Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an, und die Pflegeanleitung nennt das passende. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Gute Frage: Der Schlüssel geht schwer. Hilft Öl?\n\nOft liegt das an Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an. Welches für Ihren Zylinder geeignet ist, steht in der Pflegeanleitung des Herstellers.\n\nÖl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein.",
+  "caption_facebook": "Gute Frage: Der Schlüssel geht schwer. Oft liegt das an Schmutz im Zylinder.\n\nViele Hersteller bieten ein eigenes Pflegemittel an. Welches für Ihren Zylinder geeignet ist, steht in der Pflegeanleitung des Herstellers.\n\nÖl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein.",
+  "caption_linkedin": "Ein Schlüssel, der schwer geht, ist im Alltag ärgerlich. Eine naheliegende Frage dazu lautet: Hilft Öl?\n\nOft liegt es an Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an. Welches für Ihren Zylinder geeignet ist, steht in der Pflegeanleitung des Herstellers.\n\nÖl und Fett eignen sich meist nicht, weil Staub daran haften bleibt. Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein. Eine Kopie würde diesen Fehler übernehmen. Deshalb lohnt der Blick auf den Schlüssel selbst, bevor eine Kopie entsteht.",
+  "caption_google": "Schlüssel geht schwer? Oft liegt das an Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an, und die Pflegeanleitung nennt das passende. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.",
   "story_text": "Schlüssel geht schwer? Öl und Fett eignen sich meist nicht.",
-  "hashtags_thema": ["Schließzylinder", "Schlüsselpflege", "Profilzylinder"],
+  "hashtags_thema": [
+    "Schließzylinder",
+    "Schlüsselpflege",
+    "Profilzylinder"
+  ],
   "alt_text": "KI-generierte Illustration: ein Messingschlüssel steckt halb im Zylinder einer hellen Tür, im Hintergrund ein ruhiger Flur.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Schmutz als häufige Ursache", "zitat": "Geht ein Schlüssel schwer, liegt das oft an Schmutz im Zylinder."},
-    {"aussage": "Pflegemittel der Hersteller", "zitat": "Viele Hersteller bieten ein eigenes Pflegemittel an; welches für Ihren Zylinder geeignet ist, steht in der Pflegeanleitung des Herstellers."},
-    {"aussage": "Öl und Fett eher ungeeignet", "zitat": "Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt."},
-    {"aussage": "Schlüssel selbst kann abgenutzt sein", "zitat": "Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein."},
-    {"aussage": "Kopie übernimmt den Fehler", "zitat": "Eine Kopie würde diesen Fehler übernehmen."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Schmutz als häufige Ursache",
+      "zitat": "Geht ein Schlüssel schwer, liegt das oft an Schmutz im Zylinder."
+    },
+    {
+      "aussage": "Pflegemittel der Hersteller",
+      "zitat": "Viele Hersteller bieten ein eigenes Pflegemittel an; welches für Ihren Zylinder geeignet ist, steht in der Pflegeanleitung des Herstellers."
+    },
+    {
+      "aussage": "Öl und Fett eher ungeeignet",
+      "zitat": "Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt."
+    },
+    {
+      "aussage": "Schlüssel selbst kann abgenutzt sein",
+      "zitat": "Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein."
+    }
   ],
   "motiv": {
-    "objektklassen": ["schluessel", "zylinder"],
+    "objektklassen": [
+      "schluessel",
+      "zylinder"
+    ],
     "kamera": "nah",
     "camera_angle": "close view at eye level, the cylinder and key sit in the upper two thirds of the frame and the lower third stays calm",
     "subject_main": "a steel profile cylinder in a plain light painted door edge with a brass key half inserted into the keyway",
@@ -32,15 +49,26 @@
       "A small fixing screw sits in the middle of the web at the door edge",
       "The lighting is soft daylight from the left"
     ],
-    "counts": ["exactly one cylinder", "exactly one key"],
+    "counts": [
+      "exactly one cylinder",
+      "exactly one key"
+    ],
     "scene_location": "a plain interior door in a quiet hallway in winter light, the wall beside it pale and simple",
     "scene_details": [
       "The floor is pale wooden planks out of focus",
       "A small wooden coat hook is visible at the far right edge, out of focus",
       "The hallway is empty and calm"
     ],
-    "props_allowed": ["a small wooden coat hook out of focus"],
-    "props_forbidden": ["keys on rings", "paper documents", "price tags", "packaging", "cleaning spray bottle"],
+    "props_allowed": [
+      "a small wooden coat hook out of focus"
+    ],
+    "props_forbidden": [
+      "keys on rings",
+      "paper documents",
+      "price tags",
+      "packaging",
+      "cleaning spray bottle"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "a practical and reassuring look at a stiff key in a calm home",

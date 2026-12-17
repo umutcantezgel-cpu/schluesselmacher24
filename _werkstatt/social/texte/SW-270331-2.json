@@ -3,24 +3,45 @@
   "headline": "Was ein Programmiergerät tut",
   "unterzeile": "Berechtigungen direkt an der Tür übertragen, bei lokal verwalteten Anlagen",
   "slides": [],
-  "caption_instagram": "Bei manchen elektronischen Anlagen werden Berechtigungen nicht online, sondern direkt an der Tür übertragen. Hier steht, wie das funktioniert.\n\nEin Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden.\n\nBei Fragen zu Nachweisen für Ihre Anlage beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.\n\nBei Fragen zu Nachweisen für Ihre Anlage beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Ob eine Anlage lokal oder online verwaltet wird, ist eine Grundsatzfrage für die Planung. Das Programmiergerät gehört zur lokalen Seite.\n\nEin Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden. Für Hausverwaltungen und Betriebe ist dieser Unterschied im Ablauf wichtig.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet im Lahn-Dill-Kreis und den Nachbarkreisen.",
-  "caption_google": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, auch Offlinesysteme genannt. Statt eines Programmiergeräts gibt es ein Mastermedium, eine Karte mit Verwaltungsrechten. Beratung im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Bei manchen elektronischen Anlagen werden Berechtigungen nicht online, sondern direkt an der Tür übertragen. Hier steht, wie das funktioniert.\n\nEin Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden.",
+  "caption_facebook": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.",
+  "caption_linkedin": "Ob eine Anlage lokal oder online verwaltet wird, ist eine Grundsatzfrage für die Planung. Das Programmiergerät gehört zur lokalen Seite.\n\nEin Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen.\n\nStatt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.\n\nJe nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden.",
+  "caption_google": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen. Es gehört zu lokal verwalteten Anlagen, auch Offlinesysteme genannt. Statt eines Programmiergeräts gibt es ein Mastermedium, eine Karte mit Verwaltungsrechten.",
   "story_text": "Programmiergerät: Berechtigungen direkt an der Tür übertragen",
-  "hashtags_thema": ["Programmiergerät", "Offlinesysteme", "Zutrittstechnik"],
+  "hashtags_thema": [
+    "Programmiergerät",
+    "Offlinesysteme",
+    "Zutrittstechnik"
+  ],
   "alt_text": "KI-generierte Illustration: ein kompaktes graues Programmiergerät mit kurzem Kabel auf einer grauen Stahlwerkbank, Nahaufnahme bei weichem Tageslicht.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Zweck des Programmiergeräts", "zitat": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen."},
-    {"aussage": "Lokale Anlagen, Offlinesysteme", "zitat": "Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen."},
-    {"aussage": "Mastermedium als Alternative", "zitat": "Statt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten."},
-    {"aussage": "Lokal oder online je nach System", "zitat": "Je nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet."},
-    {"aussage": "Sperre an jede Tür bei lokaler Anlage", "zitat": "Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Zweck des Programmiergeräts",
+      "zitat": "Ein Programmiergerät dient dazu, Berechtigungen direkt an der Tür zu übertragen."
+    },
+    {
+      "aussage": "Lokale Anlagen, Offlinesysteme",
+      "zitat": "Es gehört zu lokal verwalteten Anlagen, die auch Offlinesysteme heißen."
+    },
+    {
+      "aussage": "Mastermedium als Alternative",
+      "zitat": "Statt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten."
+    },
+    {
+      "aussage": "Lokal oder online je nach System",
+      "zitat": "Je nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet."
+    },
+    {
+      "aussage": "Sperre an jede Tür bei lokaler Anlage",
+      "zitat": "Bei einer lokalen Anlage muss eine Sperre an jede betroffene Tür gebracht werden."
+    }
   ],
   "motiv": {
-    "objektklassen": ["elektronik", "werkzeug"],
+    "objektklassen": [
+      "elektronik",
+      "werkzeug"
+    ],
     "kamera": "makro",
     "camera_angle": "close macro view from slightly above, the device fills the upper two thirds of the frame and the lower third stays calm and soft",
     "subject_main": "a compact grey handheld programming device with a short coiled cable lying on a grey steel workbench",
@@ -32,15 +53,26 @@
       "Fine scratches run across the steel of the workbench",
       "Soft daylight from the side makes the grey housing look matt"
     ],
-    "counts": ["exactly one programming device", "exactly one short cable"],
+    "counts": [
+      "exactly one programming device",
+      "exactly one short cable"
+    ],
     "scene_location": "a grey steel workbench in a small technical room, soft daylight from the side, plain pale wall behind",
     "scene_details": [
       "The bench is clean with faint traces of use",
       "A folded dark grey cloth lies far out of focus at the back",
       "The wall behind is pale and plain"
     ],
-    "props_allowed": ["a short coiled cable", "a folded dark grey cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "printed cards"],
+    "props_allowed": [
+      "a short coiled cable",
+      "a folded dark grey cloth out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "printed cards"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "technical precision; a compact device for setting rights at the door",

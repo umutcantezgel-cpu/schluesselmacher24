@@ -3,31 +3,94 @@
   "headline": "Autoschlüssel verloren: die Reihenfolge",
   "unterzeile": "Erst prüfen, dann sichern, dann anfragen.",
   "slides": [
-    {"titel": "Zuerst gründlich suchen", "text": "Suchen Sie zuerst gründlich nach dem Schlüssel. Sehen Sie an den üblichen Stellen nach und fragen Sie dort nach, wo Sie zuletzt waren."},
-    {"titel": "Prüfen, ob noch ein Schlüssel da ist", "text": "Haben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer. Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit."},
-    {"titel": "Was wir von Ihnen brauchen", "text": "Wir brauchen Marke, Modell und Baujahr des Fahrzeugs. Als Nachweis zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
-    {"titel": "Erst prüfen, dann sichern, dann anfragen", "text": "Wir beraten Sie gern im Laden in der Langgasse in Wetzlar, bevor Sie eine Anfrage für den Ersatzschlüssel starten."}
+    {
+      "titel": "Zuerst gründlich suchen",
+      "text": "Suchen Sie zuerst gründlich nach dem Schlüssel. Sehen Sie an den üblichen Stellen nach und fragen Sie dort nach, wo Sie zuletzt waren."
+    },
+    {
+      "titel": "Prüfen, ob noch ein Schlüssel da ist",
+      "text": "Haben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer. Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit."
+    },
+    {
+      "titel": "Klären, ob etwas gesperrt werden sollte",
+      "text": "Lagen beim Schlüssel Unterlagen mit Ihrer Adresse, sprechen Sie mit uns über das Vorgehen. In manchen Fällen ist es sinnvoll, den verlorenen Schlüssel aus dem Fahrzeug zu entfernen."
+    },
+    {
+      "titel": "Was wir von Ihnen brauchen",
+      "text": "Marke, Modell und Baujahr des Fahrzeugs. Als Nachweis zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, dazu eine Vollmacht des Halters."
+    },
+    {
+      "titel": "Noch ein Schlüssel da? Fotos schicken",
+      "text": "Gibt es noch einen Schlüssel, schicken Sie uns Fotos davon. Damit können wir Machbarkeit und Preis einordnen."
+    }
   ],
-  "caption_instagram": "Autoschlüssel verloren? Gehen Sie Schritt für Schritt vor: erst prüfen, dann sichern, dann anfragen.\n\nSuchen Sie zuerst gründlich nach dem Schlüssel. Sehen Sie an den üblichen Stellen nach und fragen Sie dort nach, wo Sie zuletzt waren.\n\nHaben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer. Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir brauchen außerdem Marke, Modell und Baujahr des Fahrzeugs.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Autoschlüssel verloren? Erst gründlich suchen, dann prüfen, ob noch ein Schlüssel da ist. Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir brauchen außerdem Marke, Modell und Baujahr des Fahrzeugs.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Für Betriebe mit Fahrzeugen ist ein verlorener Autoschlüssel ein Vorgang mit Schritten, die man kennen sollte. Zuerst gründlich suchen, dann prüfen, ob noch ein funktionierender Schlüssel vorhanden ist. Haben Sie einen, ist der Aufwand für den Ersatz deutlich geringer.\n\nIst kein Schlüssel mehr da, braucht es mehr Vorarbeit. Wir brauchen Marke, Modell und Baujahr des Fahrzeugs. Als Nachweis zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nGibt es noch einen Schlüssel, lassen sich Fotos davon mitschicken. Lagen beim Schlüssel Unterlagen mit einer Adresse, sprechen wir vorher über das weitere Vorgehen.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
-  "caption_google": "Autoschlüssel verloren? Suchen Sie zuerst gründlich. Haben Sie noch einen funktionierenden Schlüssel, ist der Ersatz deutlich einfacher. Wir brauchen Marke, Modell und Baujahr des Fahrzeugs. Beratung im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Autoschlüssel verloren? Gehen Sie Schritt für Schritt vor: erst prüfen, dann sichern, dann anfragen.\n\nSuchen Sie zuerst gründlich nach dem Schlüssel. Sehen Sie an den üblichen Stellen nach und fragen Sie dort nach, wo Sie zuletzt waren.\n\nHaben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer. Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit.\n\nVielleicht lagen beim Schlüssel Unterlagen, aus denen sich Ihre Adresse ergibt. Dann sprechen Sie mit uns über das weitere Vorgehen. In manchen Fällen ist es sinnvoll, den verlorenen Schlüssel aus dem Fahrzeug zu entfernen.\n\nWir brauchen Marke, Modell und Baujahr des Fahrzeugs. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
+  "caption_facebook": "Autoschlüssel verloren? Erst gründlich suchen, dann prüfen, ob noch ein Schlüssel da ist. Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit.\n\nLagen beim Schlüssel Unterlagen mit Ihrer Adresse, sprechen Sie mit uns über das weitere Vorgehen.\n\nWir brauchen Marke, Modell und Baujahr des Fahrzeugs. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.",
+  "caption_linkedin": "Für Betriebe mit Fahrzeugen ist ein verlorener Autoschlüssel ein Vorgang mit Schritten, die man kennen sollte. Zuerst gründlich suchen, dann prüfen, ob noch ein funktionierender Schlüssel vorhanden ist. Haben Sie einen, ist der Aufwand für den Ersatz deutlich geringer.\n\nLagen beim Schlüssel Unterlagen mit einer Adresse, sprechen Sie mit uns über das weitere Vorgehen. In manchen Fällen ist es sinnvoll, den verlorenen Schlüssel aus dem Fahrzeug zu entfernen.\n\nIst kein Schlüssel mehr da, braucht es mehr Vorarbeit. Wir brauchen Marke, Modell und Baujahr des Fahrzeugs. Als Nachweis zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.\n\nGibt es noch einen Schlüssel, schicken Sie uns Fotos davon. Damit können wir Machbarkeit und Preis einordnen.",
+  "caption_google": "Autoschlüssel verloren? Suchen Sie zuerst gründlich. Haben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer. Wir brauchen Marke, Modell und Baujahr des Fahrzeugs. Als Nachweis zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Autoschlüssel verloren: erst prüfen, dann sichern, dann anfragen",
-  "hashtags_thema": ["Autoschlüssel", "Ersatzschlüssel", "Fahrzeugschein"],
-  "alt_text": "KI-generierte Illustration: zwei Hände legen einen schlichten schwarzen Autoschlüssel auf einen hellen Holztisch, daneben eine geschlossene Geldbörse.",
+  "hashtags_thema": [
+    "Autoschlüssel",
+    "Ersatzschlüssel",
+    "Fahrzeugschein"
+  ],
+  "alt_text": "KI-generierte Illustration: zwei Hände legen einen schlichten Autoschlüssel mit schwarzem Kopf und Stahlklinge auf einen hellen Holztisch.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Zuerst gründlich suchen", "zitat": "Suchen Sie zuerst gründlich nach dem Schlüssel."},
-    {"aussage": "Noch ein funktionierender Schlüssel verringert den Aufwand", "zitat": "Haben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer."},
-    {"aussage": "Ohne Schlüssel mehr Vorarbeit", "zitat": "Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit."},
-    {"aussage": "Marke, Modell und Baujahr", "zitat": "Wir brauchen Marke, Modell und Baujahr des Fahrzeugs."},
-    {"aussage": "Nachweis Ausweis und Fahrzeugschein", "zitat": "Als Nachweis, dass Sie den Schlüssel bekommen dürfen, zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
-    {"aussage": "Vollmacht des Halters", "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters."},
-    {"aussage": "Reihenfolge erst prüfen, dann sichern, dann anfragen", "zitat": "Erst prüfen, dann sichern, dann anfragen."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Reihenfolge erst prüfen, dann sichern, dann anfragen",
+      "zitat": "Erst prüfen, dann sichern, dann anfragen."
+    },
+    {
+      "aussage": "Zuerst gründlich suchen",
+      "zitat": "Suchen Sie zuerst gründlich nach dem Schlüssel."
+    },
+    {
+      "aussage": "Übliche Stellen, zuletzt besuchte Orte",
+      "zitat": "Sehen Sie an den üblichen Stellen nach. Fragen Sie dort nach, wo Sie zuletzt waren."
+    },
+    {
+      "aussage": "Noch ein funktionierender Schlüssel verringert den Aufwand",
+      "zitat": "Haben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer."
+    },
+    {
+      "aussage": "Ohne Schlüssel mehr Vorarbeit",
+      "zitat": "Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit."
+    },
+    {
+      "aussage": "Unterlagen mit Adresse",
+      "zitat": "Vielleicht lagen beim Schlüssel Unterlagen, aus denen sich Ihre Adresse ergibt. Dann sprechen Sie mit uns über das weitere Vorgehen."
+    },
+    {
+      "aussage": "Verlorenen Schlüssel aus dem Fahrzeug entfernen",
+      "zitat": "In manchen Fällen ist es sinnvoll, den verlorenen Schlüssel aus dem Fahrzeug zu entfernen."
+    },
+    {
+      "aussage": "Marke, Modell und Baujahr",
+      "zitat": "Wir brauchen Marke, Modell und Baujahr des Fahrzeugs."
+    },
+    {
+      "aussage": "Nachweis Ausweis und Fahrzeugschein",
+      "zitat": "Als Nachweis, dass Sie den Schlüssel bekommen dürfen, zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "aussage": "Nachweis Fahrzeugschlüssel (Fakten)",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "aussage": "Vollmacht des Halters",
+      "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters."
+    },
+    {
+      "aussage": "Fotos vom vorhandenen Schlüssel",
+      "zitat": "Gibt es noch einen Schlüssel, schicken Sie uns Fotos davon. Damit können wir Machbarkeit und Preis einordnen."
+    }
   ],
   "motiv": {
-    "objektklassen": ["haende", "autoschluessel"],
+    "objektklassen": [
+      "haende",
+      "autoschluessel"
+    ],
     "kamera": "haende",
     "camera_angle": "view from above at a slight angle, the hands enter the frame from the left and the key lies in the middle of the table",
     "subject_main": "two hands placing a plain black plastic car key with a brushed steel blade on a pale wooden kitchen table, seen from above at a slight angle",
@@ -38,15 +101,31 @@
       "The table is worn wood with the grain running diagonally across the frame",
       "Soft daylight falls from the left across the hands and the key"
     ],
-    "counts": ["exactly two hands", "exactly one car key"],
+    "counts": [
+      "exactly two hands",
+      "exactly one car key"
+    ],
     "scene_location": "a worn wooden kitchen table in a quiet house in central Hesse in winter",
     "scene_details": [
-      "The right third of the frame is a plain pale wall, empty and calm",
+      "The right third of the frame is empty pale tabletop, calm and free of objects",
       "A ceramic cup stands far out of focus at the upper left",
       "Cold winter daylight comes through a window at the left"
     ],
-    "props_allowed": ["a small leather wallet, closed", "a ceramic cup out of focus"],
-    "props_forbidden": ["vehicle papers", "paper documents", "logos", "badges", "number plates", "packaging", "price tags", "phones", "signs"],
+    "props_allowed": [
+      "a small leather wallet, closed",
+      "a ceramic cup out of focus"
+    ],
+    "props_forbidden": [
+      "vehicle papers",
+      "paper documents",
+      "logos",
+      "badges",
+      "number plates",
+      "packaging",
+      "price tags",
+      "phones",
+      "signs"
+    ],
     "haende": true,
     "aussen": false,
     "intent_en": "calm, careful help; two hands setting a plain car key down on a wooden table",

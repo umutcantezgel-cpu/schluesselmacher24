@@ -3,29 +3,62 @@
   "headline": "DIN EN 1303 kurz erklärt",
   "unterzeile": "Die europäische Prüfgrundlage für Schließzylinder, seit August 2026 neu",
   "slides": [
-    {"titel": "Was regelt DIN EN 1303?", "text": "Die Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest. Sie ist die europäische Prüfgrundlage."},
-    {"titel": "Neu seit August 2026", "text": "Die neue Ausgabe ersetzt die Ausgabe von 2015 und erweitert den Anwendungsbereich auf Zylinder in Schließanlagen."},
-    {"titel": "Auch für Schließanlagen", "text": "Gemeint sind Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen, kurz HS-Anlagen."},
-    {"titel": "Unser Tipp beim Kauf", "text": "Fragen Sie, nach welcher Ausgabe ein Zylinder geprüft ist. In unserem Laden in der Langgasse in Wetzlar beraten wir Sie dazu."}
+    {
+      "titel": "Was regelt DIN EN 1303?",
+      "text": "Die Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest. Sie ist die europäische Prüfgrundlage."
+    },
+    {
+      "titel": "Neu seit August 2026",
+      "text": "Die neue Ausgabe ersetzt die Ausgabe von 2015 und erweitert den Anwendungsbereich auf Zylinder in Schließanlagen."
+    },
+    {
+      "titel": "Auch für Schließanlagen",
+      "text": "Gemeint sind Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen, kurz HS-Anlagen."
+    },
+    {
+      "titel": "Unser Tipp beim Kauf",
+      "text": "Fragen Sie, nach welcher Ausgabe ein Zylinder geprüft ist."
+    }
   ],
-  "caption_instagram": "Wer einen Schließzylinder auswählt, sollte eine Norm kennen: DIN EN 1303.\n\nDie Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest. Sie ist die europäische Prüfgrundlage für Schließzylinder. Kurz gesagt: Hier steht, wie ein Zylinder geprüft wird.\n\nSeit August 2026 gibt es eine neue Ausgabe. Sie ersetzt die Ausgabe von 2015 und erweitert den Anwendungsbereich auf Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen.\n\nUnser Tipp: Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist. Wir erklären Ihnen das gern bei uns im Laden in der Langgasse in Wetzlar.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "DIN EN 1303 ist die europäische Prüfgrundlage für Schließzylinder. Die Norm legt Anforderungen und Prüfverfahren für Zylinder und ihre Schlüssel fest.\n\nSeit August 2026 gibt es eine neue Ausgabe. Sie ersetzt die Ausgabe von 2015 und gilt jetzt auch für Zylinder in Schließanlagen.\n\nUnser Tipp: Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist. Wir beraten Sie gern im Laden in Wetzlar.",
-  "caption_linkedin": "Für alle, die Schließanlagen planen, betreuen oder erweitern: DIN EN 1303 hat eine neue Ausgabe.\n\nDie Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest. Sie ist die europäische Prüfgrundlage für Schließzylinder.\n\nWas sich geändert hat: Die Ausgabe von August 2026 ersetzt die Ausgabe von 2015. Sie erweitert den Anwendungsbereich auf Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen (HS-Anlagen).\n\nWas das für die Praxis heißt: Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist. Gerade bei Anlagen, die über Jahre wachsen, lohnt sich dieser Blick.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar.",
-  "caption_google": "DIN EN 1303 ist die europäische Prüfgrundlage für Schließzylinder. Seit August 2026 gibt es eine neue Ausgabe, die auch Zylinder in Schließanlagen umfasst. Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist. Wir beraten Sie im Laden in Wetzlar.",
+  "caption_instagram": "Wer einen Schließzylinder auswählt, sollte eine Norm kennen: DIN EN 1303.\n\nDie Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest. Sie ist die europäische Prüfgrundlage für Schließzylinder. Kurz gesagt: Hier steht, wie ein Zylinder geprüft wird.\n\nSeit August 2026 gibt es eine neue Ausgabe. Sie ersetzt die Ausgabe von 2015 und erweitert den Anwendungsbereich auf Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen.\n\nUnser Tipp: Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist.\n\nWischen Sie durch die Folien für die Kurzfassung.",
+  "caption_facebook": "DIN EN 1303 ist die europäische Prüfgrundlage für Schließzylinder. Die Norm legt Anforderungen und Prüfverfahren für Zylinder und ihre Schlüssel fest.\n\nSeit August 2026 gibt es eine neue Ausgabe. Sie ersetzt die Ausgabe von 2015 und gilt jetzt auch für Zylinder in Schließanlagen.\n\nUnser Tipp: Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist.",
+  "caption_linkedin": "Für alle, die Schließanlagen planen, betreuen oder erweitern: DIN EN 1303 hat eine neue Ausgabe.\n\nDie Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest. Sie ist die europäische Prüfgrundlage für Schließzylinder.\n\nWas sich geändert hat: Die Ausgabe von August 2026 ersetzt die Ausgabe von 2015. Sie erweitert den Anwendungsbereich auf Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen (HS-Anlagen).\n\nWas das für die Praxis heißt: Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist.",
+  "caption_google": "DIN EN 1303 ist die europäische Prüfgrundlage für Schließzylinder. Seit August 2026 gibt es eine neue Ausgabe, die auch Zylinder in Schließanlagen umfasst. Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist.",
   "story_text": "DIN EN 1303: seit August 2026 gilt eine neue Ausgabe",
-  "hashtags_thema": ["Schließzylinder", "Schließanlage", "Sicherheitstechnik"],
+  "hashtags_thema": [
+    "Schließzylinder",
+    "Schließanlage",
+    "Sicherheitstechnik"
+  ],
   "alt_text": "KI-generierte Illustration: ein silberner Schließzylinder mit eingestecktem Schlüssel und einem zweiten Schlüssel daneben auf einer hellgrauen Werkbank.",
   "berechtigung_noetig": false,
   "belege": [
-    {"aussage": "Die Norm regelt Anforderungen und Prüfverfahren für Zylinder und Schlüssel.", "zitat": "Die Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest."},
-    {"aussage": "Europäische Prüfgrundlage", "zitat": "Die Norm ist die europäische Prüfgrundlage für Schließzylinder."},
-    {"aussage": "Neue Ausgabe ersetzt die von 2015", "zitat": "Sie ersetzt die Ausgabe von 2015."},
-    {"aussage": "Erweiterung auf Schließanlagen", "zitat": "erweitert den Anwendungsbereich auf Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen"},
-    {"aussage": "Tipp beim Kauf", "zitat": "Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Die Norm regelt Anforderungen und Prüfverfahren für Zylinder und Schlüssel.",
+      "zitat": "Die Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest."
+    },
+    {
+      "aussage": "Europäische Prüfgrundlage",
+      "zitat": "Die Norm ist die europäische Prüfgrundlage für Schließzylinder."
+    },
+    {
+      "aussage": "Neue Ausgabe ersetzt die von 2015",
+      "zitat": "Sie ersetzt die Ausgabe von 2015."
+    },
+    {
+      "aussage": "Erweiterung auf Schließanlagen",
+      "zitat": "erweitert den Anwendungsbereich auf Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen"
+    },
+    {
+      "aussage": "Tipp beim Kauf",
+      "zitat": "Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist."
+    }
   ],
   "motiv": {
-    "objektklassen": ["zylinder", "schluessel"],
+    "objektklassen": [
+      "zylinder",
+      "schluessel"
+    ],
     "kamera": "nah",
     "camera_angle": "slightly elevated three quarter view from the front right, the cylinder fills about a third of the frame width",
     "subject_main": "a single satin nickel euro profile double cylinder lying on a light grey steel workbench, one key inserted, a second identical key lying beside it",
@@ -37,15 +70,26 @@
       "The cam in the middle of the cylinder is turned down into its resting position",
       "Fine machining marks are visible on the front surfaces of the cylinder"
     ],
-    "counts": ["exactly one cylinder", "exactly two keys, both identical"],
+    "counts": [
+      "exactly one cylinder",
+      "exactly two keys, both identical"
+    ],
     "scene_location": "a tidy workshop bench made of light grey steel inside a small workshop in winter",
     "scene_details": [
       "A folded dark grey cloth lies at the far edge of the bench",
       "A small set of precision files rests far out of focus in the background",
       "The bench surface shows faint traces of use but no dirt"
     ],
-    "props_allowed": ["a folded cloth", "precision files out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "props_allowed": [
+      "a folded cloth",
+      "precision files out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "precise, calm expertise; a checked cylinder ready to be fitted",

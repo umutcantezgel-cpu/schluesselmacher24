@@ -3,24 +3,53 @@
   "headline": "Verlorene Karte sperren",
   "unterzeile": "Was nach dem Verlust eines Mediums zu tun ist und was bleibt",
   "slides": [],
-  "caption_instagram": "Eine verlorene Karte ist ärgerlich. Hier steht, was Sie tun können und was dabei bleibt.\n\nGeht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben.\n\nBei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür.\n\nDie Zylinder bleiben dabei, wie sie sind. Ganze Schließungen müssen Sie nicht austauschen.\n\nBei Fragen zu Nachweisen und zur Verwaltung Ihrer Anlage beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben.\n\nBei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür.\n\nDie Zylinder bleiben dabei, wie sie sind. Bei Fragen zu Nachweisen beraten wir Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Ein verlorenes Medium kann im Alltag jedem passieren. Entscheidend ist, wie die Anlage verwaltet wird.\n\nGeht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben.\n\nBei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür.\n\nDie Zylinder bleiben dabei, wie sie sind. Ganze Schließungen müssen Sie nicht austauschen. Dieser Unterschied gehört in jede Planung elektronischer Zutrittslösungen.\n\nWir beraten Sie dazu in unserem Laden in der Langgasse in Wetzlar und im Einzugsgebiet im Lahn-Dill-Kreis und den Nachbarkreisen.",
-  "caption_google": "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird mit denselben Rechten ausgegeben. Bei online verwalteten Anlagen wirkt die Sperre ohne Gang zur Tür. Die Zylinder bleiben, wie sie sind. Beratung im Laden in der Langgasse in Wetzlar.",
+  "caption_instagram": "Karte oder Transponder verloren? Ganze Schließungen müssen Sie deshalb nicht austauschen.\n\nGeht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben. Die Zylinder bleiben dabei, wie sie sind.\n\nWie die Sperre an die Türen kommt, hängt von der Verwaltung ab. Bei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_facebook": "Karte oder Transponder verloren? Sie sperren das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben.\n\nBei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür. Die Zylinder bleiben dabei, wie sie sind.\n\nSie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.",
+  "caption_linkedin": "Für Hausverwaltungen und Betriebe mit Karten oder Transpondern: Was nach dem Verlust eines Mediums zu tun ist, hängt davon ab, wie die Anlage verwaltet wird.\n\nGeht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben.\n\nBei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür.\n\nDie Zylinder bleiben dabei, wie sie sind. Ganze Schließungen müssen Sie nicht austauschen.",
+  "caption_google": "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird mit denselben Rechten ausgegeben. Bei online verwalteten Anlagen wirkt die Sperre ohne Gang zur Tür. Die Zylinder bleiben, wie sie sind.",
   "story_text": "Verlorene Karte: Medium sperren, Zylinder bleiben",
-  "hashtags_thema": ["Zutrittsmedium", "Sperre", "Ersatzmedium"],
+  "hashtags_thema": [
+    "Zutrittsmedium",
+    "Sperre",
+    "Ersatzmedium"
+  ],
   "alt_text": "KI-generierte Illustration: eine leere helle Holzschale mit einer einzelnen weißen Karte an ihrem Rand auf einer langen, aufgeräumten Werkbank bei Tageslicht.",
-  "berechtigung_noetig": false,
+  "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Medium selbst sperren", "zitat": "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst."},
-    {"aussage": "Ersatzmedium mit gleichen Rechten", "zitat": "Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben."},
-    {"aussage": "Lokale Anlage: Sperre an die Türen", "zitat": "Bei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden."},
-    {"aussage": "Online-Anlage: ohne Gang zur Tür", "zitat": "Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür."},
-    {"aussage": "Zylinder bleiben", "zitat": "Die Zylinder bleiben dabei, wie sie sind."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Medium selbst sperren",
+      "zitat": "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst."
+    },
+    {
+      "aussage": "Ersatzmedium mit gleichen Rechten",
+      "zitat": "Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben."
+    },
+    {
+      "aussage": "Lokale Anlage: Sperre an die Türen",
+      "zitat": "Bei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden."
+    },
+    {
+      "aussage": "Online-Anlage: ohne Gang zur Tür",
+      "zitat": "Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür."
+    },
+    {
+      "aussage": "Zylinder bleiben",
+      "zitat": "Die Zylinder bleiben dabei, wie sie sind."
+    },
+    {
+      "aussage": "Keine ganzen Schließungen tauschen",
+      "zitat": "Ganze Schließungen müssen Sie nicht austauschen."
+    },
+    {
+      "aussage": "Nachweis Schlüssel anfertigen bei Ersatzmedium",
+      "zitat": "Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag."
+    }
   ],
   "motiv": {
-    "objektklassen": ["elektronik", "moebel"],
+    "objektklassen": [
+      "elektronik",
+      "moebel"
+    ],
     "kamera": "weit",
     "camera_angle": "wide view across a long workbench from slightly to the side, the tray sits in the middle third of the frame and the bottom third stays calm and empty",
     "subject_main": "a shallow empty wooden tray with a single plain white card leaning against its edge on a long pale workbench",
@@ -32,7 +61,10 @@
       "A small steel vise stands out of focus at the far end",
       "Soft daylight falls evenly across the bench"
     ],
-    "counts": ["exactly one tray", "exactly one white card"],
+    "counts": [
+      "exactly one tray",
+      "exactly one white card"
+    ],
     "scene_location": "a long pale workbench in a bright workshop in early spring, a tall window at the left",
     "scene_details": [
       "Soft daylight from the tall window at the left fills the room",
@@ -40,8 +72,16 @@
       "A folded dark grey cloth lies far out of focus at the back",
       "The air is calm and the room is tidy"
     ],
-    "props_allowed": ["a small steel vise out of focus", "a folded dark grey cloth out of focus"],
-    "props_forbidden": ["packaging", "price tags", "paper documents", "measuring tools with scales"],
+    "props_allowed": [
+      "a small steel vise out of focus",
+      "a folded dark grey cloth out of focus"
+    ],
+    "props_forbidden": [
+      "packaging",
+      "price tags",
+      "paper documents",
+      "measuring tools with scales"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "calm reaction to a loss; clear steps and an orderly workshop",

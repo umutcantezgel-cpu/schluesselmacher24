@@ -3,25 +3,48 @@
   "headline": "Was braucht es bei einem fremden Halter?",
   "unterzeile": "Ein kurzes Quiz zum Fahrzeugschein und zur Vollmacht, für Ihren Autoschlüssel",
   "slides": [],
-  "caption_instagram": "Ein Fahrzeugschlüssel soll nachgemacht werden? Dann klären wir zuerst eine Frage: Was braucht es bei einem fremden Halter?\n\nIm Fahrzeugschein steht der Halter. Der Fahrzeugschein ist die Zulassungsbescheinigung Teil I. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nWir beraten Sie dazu gern im Laden in der Langgasse in Wetzlar.\n\nAuflösung: Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.",
+  "caption_instagram": "Ein Fahrzeugschlüssel soll nachgemacht werden? Dann klären wir zuerst eine Frage: Was braucht es bei einem fremden Halter?\n\nIm Fahrzeugschein steht der Halter. Der Fahrzeugschein ist die Zulassungsbescheinigung Teil I. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nAuflösung: Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.",
   "caption_facebook": "Ein Fahrzeugschlüssel soll nachgemacht werden? Dann klären wir zuerst die Frage nach dem Halter. Was braucht es bei einem fremden Halter?\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Im Fahrzeugschein steht der Halter.\n\nAuflösung: Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge.",
-  "caption_linkedin": "Bei Firmen- und Leasingfahrzeugen stellt sich eine Frage, die man nicht übergehen sollte: Wer ist im Fahrzeugschein als Halter eingetragen?\n\nIm Fahrzeugschein steht der Halter. Der Fahrzeugschein ist die Zulassungsbescheinigung Teil I. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nSteht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.\n\nFür Betriebe heißt das: Klären Sie die Halterfrage vor dem Auftrag. Wir beraten Sie dazu gern im Laden in der Langgasse in Wetzlar.",
-  "caption_google": "Steht ein Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Das gilt auch für Firmen- und Leasingfahrzeuge. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Wir beraten Sie im Laden in der Langgasse in Wetzlar.",
+  "caption_linkedin": "Bei Firmen- und Leasingfahrzeugen stellt sich die Frage: Wer ist im Fahrzeugschein als Halter eingetragen?\n\nIm Fahrzeugschein steht der Halter. Der Fahrzeugschein ist die Zulassungsbescheinigung Teil I. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.\n\nSteht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.\n\nFür Betriebe heißt das: Steht ein Firmenfahrzeug nicht auf Ihren Namen, brauchen wir eine Vollmacht des Halters.",
+  "caption_google": "Steht ein Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Das gilt auch für Firmen- und Leasingfahrzeuge. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.",
   "story_text": "Fahrzeugschein, Halter, Vollmacht: was wir brauchen",
-  "hashtags_thema": ["Fahrzeughalter", "Vollmacht", "Autoschlüssel"],
+  "hashtags_thema": [
+    "Fahrzeughalter",
+    "Vollmacht",
+    "Autoschlüssel"
+  ],
   "alt_text": "KI-generierte Illustration: die untere Kante einer dunkelgrauen Autotür mit schlichtem Griff, davor eine nasse Straße im Winter, ohne Kennzeichen.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Im Fahrzeugschein steht der Halter", "zitat": "Im Fahrzeugschein steht der Halter."},
-    {"aussage": "Fahrzeugschein ist die Zulassungsbescheinigung Teil I", "zitat": "Der Fahrzeugschein ist die Zulassungsbescheinigung Teil I."},
-    {"aussage": "Vollmacht bei fremdem Halter", "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters."},
-    {"aussage": "Gilt auch für Firmen- und Leasingfahrzeuge", "zitat": "Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge."},
-    {"aussage": "Ohne Nachweis kein Fahrzeugschlüssel", "zitat": "Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an."},
-    {"aussage": "Nachweis für Fahrzeugschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Im Fahrzeugschein steht der Halter",
+      "zitat": "Im Fahrzeugschein steht der Halter."
+    },
+    {
+      "aussage": "Fahrzeugschein ist die Zulassungsbescheinigung Teil I",
+      "zitat": "Der Fahrzeugschein ist die Zulassungsbescheinigung Teil I."
+    },
+    {
+      "aussage": "Vollmacht bei fremdem Halter",
+      "zitat": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters."
+    },
+    {
+      "aussage": "Gilt auch für Firmen- und Leasingfahrzeuge",
+      "zitat": "Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge."
+    },
+    {
+      "aussage": "Ohne Nachweis kein Fahrzeugschlüssel",
+      "zitat": "Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an."
+    },
+    {
+      "aussage": "Nachweis für Fahrzeugschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    }
   ],
   "motiv": {
-    "objektklassen": ["fahrzeug"],
+    "objektklassen": [
+      "fahrzeug"
+    ],
     "kamera": "halbnah",
     "camera_angle": "eye level from the kerb, the car door fills about two thirds of the frame height",
     "subject_main": "the lower part of the front door of a dark grey car with a plain door handle and the sill below it, on a wet street in winter",
@@ -33,15 +56,26 @@
       "The street surface in front is wet and dark, with a soft reflection",
       "No plate, no badge and no emblem is visible on the car"
     ],
-    "counts": ["exactly one car door", "exactly one door handle"],
+    "counts": [
+      "exactly one car door",
+      "exactly one door handle"
+    ],
     "scene_location": "a narrow dry street in winter, a wet road in front of a car parked at the kerb",
     "scene_details": [
       "A strip of grey gravel at the kerb, slightly out of focus",
       "A blurred grey concrete wall at the far right edge",
       "The air is cold and the light is flat"
     ],
-    "props_allowed": ["a small puddle", "gravel"],
-    "props_forbidden": ["registration plates", "emblems", "other cars", "packaging"],
+    "props_allowed": [
+      "a small puddle",
+      "gravel"
+    ],
+    "props_forbidden": [
+      "registration plates",
+      "emblems",
+      "other cars",
+      "packaging"
+    ],
     "haende": false,
     "aussen": true,
     "intent_en": "calm, clear information about car paperwork; a quiet street and an ordinary car door",

@@ -3,28 +3,64 @@
   "headline": "Bart und Transponder sind verschieden",
   "unterzeile": "Der Bart passt ins Schloss, der Chip wird beim Starten abgefragt.",
   "slides": [],
-  "caption_instagram": "Ein Autoschlüssel hat zwei Teile, die man auseinanderhalten sollte. Der Bart ist der Teil aus Metall, der ins Schloss passt. Mit der Elektronik im Schlüssel hat er nichts zu tun.\n\nIm Schlüssel sitzt ein kleiner Chip, der Transponder. Beim Starten fragt das Fahrzeug diesen Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv. Dann springt der Motor nicht an, auch wenn der Bart passt und die Tür aufgeht.\n\nDer Funk zum Öffnen und Schließen per Taste arbeitet getrennt von der Wegfahrsperre.\n\nZum Programmieren und Anlernen brauchen wir Ihr Fahrzeug, per Versand geht das nicht. Sie bringen das Fahrzeug zum Termin in unsere Werkstatt in Wetzlar.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.\n\nFragen Sie uns gern vorab im Laden in der Langgasse in Wetzlar.",
-  "caption_facebook": "Der Bart eines Autoschlüssels ist der Teil aus Metall, der ins Schloss passt. Mit der Elektronik im Schlüssel hat er nichts zu tun.\n\nIm Schlüssel sitzt ein kleiner Chip, der Transponder. Beim Starten fragt das Fahrzeug diesen Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.\n\nWir beraten Sie gern im Laden in der Langgasse in Wetzlar.",
-  "caption_linkedin": "Für Betriebe mit Fahrzeugen lohnt der Blick auf den Unterschied zwischen Bart und Elektronik. Der Bart ist der Teil aus Metall, der ins Schloss passt. Wir fräsen ihn nach einer Vorlage oder nach passenden Fahrzeugdaten. Mit der Elektronik im Schlüssel hat er nichts zu tun.\n\nIm Schlüssel sitzt ein kleiner Chip, der Transponder. Beim Starten fragt das Fahrzeug diesen Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv. Der Funk zum Öffnen und Schließen arbeitet getrennt davon.\n\nZum Programmieren und Anlernen brauchen wir das Fahrzeug selbst. Per Versand geht das nicht, Sie bringen es zum Termin in unsere Werkstatt in Wetzlar.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.\n\nWir beraten Sie dazu im Laden in der Langgasse in Wetzlar und im Lahn-Dill-Kreis.",
+  "caption_instagram": "Beim Autoschlüssel sollte man Bart und Transponder auseinanderhalten. Der Bart ist der Teil aus Metall, der ins Schloss passt. Mit der Elektronik im Schlüssel hat er nichts zu tun.\n\nIm Schlüssel sitzt ein kleiner Chip, der Transponder. Beim Starten fragt das Fahrzeug diesen Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv. Dann springt der Motor nicht an, auch wenn der Bart passt und die Tür aufgeht.\n\nDer Funk zum Öffnen und Schließen per Taste arbeitet getrennt von der Wegfahrsperre.\n\nZum Programmieren und Anlernen brauchen wir Ihr Fahrzeug, per Versand geht das nicht. Sie bringen das Fahrzeug zum Termin in unsere Werkstatt in Wetzlar.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.",
+  "caption_facebook": "Der Bart eines Autoschlüssels ist der Teil aus Metall, der ins Schloss passt. Mit der Elektronik im Schlüssel hat er nichts zu tun.\n\nIm Schlüssel sitzt ein kleiner Chip, der Transponder. Beim Starten fragt das Fahrzeug diesen Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.",
+  "caption_linkedin": "Für Betriebe mit Fahrzeugen lohnt der Blick auf den Unterschied zwischen Bart und Elektronik. Der Bart ist der Teil aus Metall, der ins Schloss passt. Wir fräsen ihn nach einer Vorlage oder nach passenden Fahrzeugdaten. Mit der Elektronik im Schlüssel hat er nichts zu tun.\n\nIm Schlüssel sitzt ein kleiner Chip, der Transponder. Beim Starten fragt das Fahrzeug diesen Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv. Der Funk zum Öffnen und Schließen arbeitet getrennt davon.\n\nZum Programmieren und Anlernen brauchen wir das Fahrzeug selbst. Per Versand geht das nicht, Sie bringen es zum Termin in unsere Werkstatt in Wetzlar.\n\nFür einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.",
   "caption_google": "Der Bart eines Autoschlüssels passt ins Schloss. Der Transponder im Schlüssel wird beim Starten vom Fahrzeug abgefragt. Zum Programmieren bringen Sie das Fahrzeug in unsere Werkstatt in Wetzlar. Für einen Fahrzeugschlüssel zeigen Sie Ausweis und Fahrzeugschein.",
   "story_text": "Bart ins Schloss, Transponder beim Starten",
-  "hashtags_thema": ["Autoschlüssel", "Transponder", "Wegfahrsperre"],
+  "hashtags_thema": [
+    "Autoschlüssel",
+    "Transponder",
+    "Wegfahrsperre"
+  ],
   "alt_text": "KI-generierte Illustration: ein schlichter Autoschlüssel mit gefrästem Stahlbart liegt auf einem dunkelgrünen Tuch, der schwarze Kunststoffkopf ist glatt.",
   "berechtigung_noetig": true,
   "belege": [
-    {"aussage": "Der Bart passt ins Schloss", "zitat": "Der Bart ist der Teil aus Metall, der ins Schloss passt."},
-    {"aussage": "Bart hat nichts mit der Elektronik zu tun", "zitat": "Mit der Elektronik im Schlüssel hat er nichts zu tun."},
-    {"aussage": "Transponder im Schlüssel", "zitat": "Im Schlüssel sitzt ein kleiner Chip, der Transponder."},
-    {"aussage": "Fahrzeug fragt beim Starten ab", "zitat": "Beim Starten fragt das Fahrzeug diesen Chip ab."},
-    {"aussage": "Wegfahrsperre bleibt aktiv", "zitat": "Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv."},
-    {"aussage": "Funk getrennt von der Wegfahrsperre", "zitat": "Der Funk arbeitet getrennt von der Wegfahrsperre."},
-    {"aussage": "Programmieren nur am Fahrzeug", "zitat": "Zum Programmieren und Anlernen brauchen wir Ihr Fahrzeug, per Versand geht das nicht."},
-    {"aussage": "Nachweis Autoschlüssel", "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."},
-    {"aussage": "Ohne Nachweis keine Anfertigung", "zitat": "Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an."},
-    {"aussage": "Laden in Wetzlar", "zitat": "Laden in der Langgasse in Wetzlar"}
+    {
+      "aussage": "Der Bart passt ins Schloss",
+      "zitat": "Der Bart ist der Teil aus Metall, der ins Schloss passt."
+    },
+    {
+      "aussage": "Bart hat nichts mit der Elektronik zu tun",
+      "zitat": "Mit der Elektronik im Schlüssel hat er nichts zu tun."
+    },
+    {
+      "aussage": "Transponder im Schlüssel",
+      "zitat": "Im Schlüssel sitzt ein kleiner Chip, der Transponder."
+    },
+    {
+      "aussage": "Fahrzeug fragt beim Starten ab",
+      "zitat": "Beim Starten fragt das Fahrzeug diesen Chip ab."
+    },
+    {
+      "aussage": "Wegfahrsperre bleibt aktiv",
+      "zitat": "Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv."
+    },
+    {
+      "aussage": "Funk getrennt von der Wegfahrsperre",
+      "zitat": "Der Funk arbeitet getrennt von der Wegfahrsperre."
+    },
+    {
+      "aussage": "Programmieren nur am Fahrzeug",
+      "zitat": "Zum Programmieren und Anlernen brauchen wir Ihr Fahrzeug, per Versand geht das nicht."
+    },
+    {
+      "aussage": "Nachweis Autoschlüssel",
+      "zitat": "Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein."
+    },
+    {
+      "aussage": "Ohne Nachweis keine Anfertigung",
+      "zitat": "Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an."
+    },
+    {
+      "aussage": "Nachweis bei geschützten Profilen",
+      "zitat": "Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte."
+    }
   ],
   "motiv": {
-    "objektklassen": ["autoschluessel"],
+    "objektklassen": [
+      "autoschluessel"
+    ],
     "kamera": "nah",
     "camera_angle": "close side view at table height, the key lies diagonally across the lower two thirds of the frame, the upper third is a softly blurred background",
     "subject_main": "a plain car key lying on a dark green cloth, with its metal blade clearly showing and the black plastic head to one side",
@@ -36,15 +72,31 @@
       "The brushed steel shows soft reflections along its edge",
       "The green cloth has a fine woven texture and a soft fold near the head"
     ],
-    "counts": ["exactly one car key", "exactly one blade"],
+    "counts": [
+      "exactly one car key",
+      "exactly one blade"
+    ],
     "scene_location": "a folded dark green cloth on a dark wooden bench in a quiet workshop in central Hesse in winter",
     "scene_details": [
       "The upper third of the frame is softly blurred dark wood, calm and empty",
       "A small steel file lies far out of focus at the far right",
       "Soft daylight from the side lies across the cloth"
     ],
-    "props_allowed": ["a small steel file out of focus"],
-    "props_forbidden": ["vehicle papers", "paper documents", "logos", "badges", "number plates", "packaging", "price tags", "phones", "signs", "measuring tools with scales"],
+    "props_allowed": [
+      "a small steel file out of focus"
+    ],
+    "props_forbidden": [
+      "vehicle papers",
+      "paper documents",
+      "logos",
+      "badges",
+      "number plates",
+      "packaging",
+      "price tags",
+      "phones",
+      "signs",
+      "measuring tools with scales"
+    ],
     "haende": false,
     "aussen": false,
     "intent_en": "clear technical detail; the cut blade of a car key shown close and calm",
