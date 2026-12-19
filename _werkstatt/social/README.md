@@ -12,7 +12,8 @@ Gemini erzeugt nur das Foto ohne Schrift. Schrift, Logo, Kontaktzeile und KI-Hin
 | 2 Texte | Workflow mit `vorlagen/SCHREIBEN.md`; je Platz `werkzeuge/schreibhilfe.py zeige/pruefe` | `texte/<ID>.json` |
 | 3 Prompts und Lose | `python3 -I werkzeuge/erzeugen.py` | `p/<ID>.txt` (300–750 Zeilen), `p/<ID>-zeile.txt`, `lose/L01–L09.md`, `plan/plan-2027-q1.json/.csv` |
 | 4 Bilder | `START-CHROME.md` in Claude in Chrome, alle Gemini-Konten gleichzeitig | ZIP je Los mit Protokoll |
-| 5 Annahme | `python3 -I werkzeuge/annahme.py social-L01.zip` | `eingang/<ID>.png`, Kontaktbogen zum Prüfen |
+| 5 Annahme | `python3 -I werkzeuge/annahme.py social-L01.zip`; ohne Protokoll `annahme.py --zuordnung liste.tsv` (Bild, ID, Notiz je Zeile) | `eingang/<ID>.<ext>`, Kontaktbogen zum Prüfen; Abgelehntes nach `eingang/abgelehnt/` |
+| 5b Rest | `python3 -I werkzeuge/rest.py` | `lose/R01.md` … nur Zeilen ohne angenommenes Bild, mit Ablehnungsgrund |
 | 6 Setzen | `node werkzeuge/komponieren.mjs [ID …]` (Node 26, Playwright) | `bilder/<ID>/`: feed, story, google, Folien, Karussell-PDF |
 | 7 Veröffentlichen | nur nach ausdrücklichem OK des Inhabers | Plan-CSV mit fertigen Texten je Kanal und Bildpfaden |
 

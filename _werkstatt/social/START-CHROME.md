@@ -155,3 +155,8 @@ Motiv, Besonders prüfen und Korrektur. Adresse: `https://raw.githubusercontent.
 | L07.md | 181–210 | 02.03. bis 11.03.2027 |
 | L08.md | 211–240 | 12.03. bis 21.03.2027 |
 | L09.md | 241–270 | 22.03. bis 31.03.2027 |
+
+**Restlose:** Liegen im selben Ordner Dateien `R01.md`, `R02.md` usw., enthalten sie nur die Zeilen, für die noch
+kein Bild angenommen ist. Dann arbeitest du nur die Restlose ab, in dieser Reihenfolge und nach denselben Regeln;
+ZIP und Protokoll heißen dann `social-R01.zip` und `protokoll-R01.txt`. Steht in „Besonders prüfen“ der Zusatz
+„Beim letzten Mal: …“, wurde ein früheres Bild genau daran abgelehnt: darauf achtest du besonders.

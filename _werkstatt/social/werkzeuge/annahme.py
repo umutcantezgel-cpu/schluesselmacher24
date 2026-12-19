@@ -5,6 +5,10 @@ prüft Maße und legt die Master als eingang/<ID>.<ext> ab. Dazu ein Kontaktboge
 
 Das Protokoll liegt im ZIP (.txt oder .md) oder wird als zweite Datei übergeben. Zuordnung: Die ok-Zeilen in
 Protokollreihenfolge entsprechen den Bildern in Download-Reihenfolge (Zeitstempel im ZIP, dann Name).
+
+Ohne Protokoll (Bilder kamen lose, Zuordnung nach Bildinhalt):
+  python3 -I werkzeuge/annahme.py --zuordnung zuordnung.tsv
+Je Zeile: Pfad zum Rohbild, Tab, SW-ID, Tab, Notiz. Die Notiz landet in annahme.json.
 """
 from __future__ import annotations
 
@@ -68,10 +72,71 @@ def bogen(eintraege: list[dict], ziel: Path) -> None:
     blatt.save(ziel, quality=85)
 
 
+def lege_ab(pfad: Path, sid: str) -> tuple[str, str, list[int]]:
+    """Kopiert ein Rohbild als Master eingang/<ID>.<ext>; jeder vorhandene Master der ID (gleich welche Endung) wird
+    unter einem freien Namen .alt-HHMMSS[-n] beiseitegelegt, nie überschrieben."""
+    b, h = Image.open(pfad).size
+    for alt in [p for p in EINGANG.glob(f"{sid}.*") if p.suffix.lower() in BILD and p.stem == sid]:
+        stempel, n = f"{sid}.alt-{datetime.now():%H%M%S}", 1
+        while (ablage := alt.with_name(f"{stempel}{'' if n == 1 else f'-{n}'}{alt.suffix.lower()}")).exists():
+            n += 1
+        alt.rename(ablage)
+    ziel = EINGANG / f"{sid}{pfad.suffix.lower()}"
+    shutil.copy2(pfad, ziel)
+    return ziel.name, format_von(b, h), [b, h]
+
+
+def nach_zuordnung(liste: Path) -> int:
+    """Erst alles prüfen und jede Quelle in eine Zwischenablage kopieren, dann ablegen: so bleiben Tausch und
+    Zuordnungen auf vorhandene Master richtig, und eine kaputte Zeile ändert nichts."""
+    eintraege, warnungen = [], []
+    for nr, zeile in enumerate(liste.read_text(encoding="utf-8").splitlines(), 1):
+        if not zeile.strip():
+            continue
+        teile = zeile.split("\t")
+        pfad, sid, notiz = (teile + [""])[:3] if len(teile) >= 2 else ("", "", "")
+        try:
+            gueltig = Path(pfad).suffix.lower() in BILD and Image.open(pfad).verify() is None
+        except (OSError, ValueError):
+            gueltig = False
+        if not re.fullmatch(r"SW-\d{6}-[123]", sid) or not gueltig:
+            print(f"ABBRUCH in Zeile {nr} (Bild, Tab, ID, Tab, Notiz; nur {', '.join(sorted(BILD))}): {zeile!r}; nichts übernommen.")
+            return 1
+        eintraege.append((Path(pfad), sid, notiz.strip()))
+    if len({s for _, s, _ in eintraege}) != len(eintraege):
+        print("ABBRUCH: eine ID kommt doppelt vor; nichts übernommen.")
+        return 1
+    stufe = EINGANG / f".stufe-{datetime.now():%Y%m%d-%H%M%S}"
+    stufe.mkdir(parents=True)
+    kopien = []
+    for i, (pfad, sid, notiz) in enumerate(eintraege):
+        kopie = stufe / f"{i:04d}{pfad.suffix.lower()}"
+        shutil.copy2(pfad, kopie)
+        kopien.append(kopie)
+    fertig = []
+    for i, ((pfad, sid, notiz), kopie) in enumerate(zip(eintraege, kopien), 1):
+        datei, fmt, masse = lege_ab(kopie, sid)
+        if fmt not in {"3:4", "9:16"}:
+            warnungen.append(f"{sid}: Format {fmt}")
+        fertig.append({"nr": i, "id": sid, "konto": "", "zeit": "", "notiz": notiz, "datei": datei, "roh": pfad.name,
+                       "format": fmt, "masse": masse, "geprueft": True, "reihenfolge_unsicher": False})
+    shutil.rmtree(stufe)
+    log = EINGANG / "annahme.json"
+    alt = json.loads(log.read_text(encoding="utf-8")) if log.exists() else []
+    log.write_text(json.dumps(alt + [{"zuordnung": liste.name, "bilder": fertig, "zurueckgestellt": []}], ensure_ascii=False, indent=2), encoding="utf-8")
+    bogen(fertig, EINGANG / f"bogen-{liste.stem}.jpg")
+    for w in warnungen:
+        print("WARNUNG", w)
+    print(f"{len(fertig)} Master in eingang/ · Kontaktbogen eingang/bogen-{liste.stem}.jpg · danach: node werkzeuge/komponieren.mjs")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 2
+    if argv[0] == "--zuordnung" and len(argv) == 2:
+        return nach_zuordnung(Path(argv[1]))
     zip_pfad = Path(argv[0])
     roh = EINGANG / "roh" / f"{zip_pfad.stem}-{datetime.now():%Y%m%d-%H%M%S}"
     bilder, protokoll = entpacke(zip_pfad, roh)
@@ -88,20 +153,15 @@ def main(argv: list[str]) -> int:
     zeiten = [t for t, _, _ in bilder]
     gleich = {i for i in range(len(zeiten)) for j in range(len(zeiten)) if i != j and abs((zeiten[i] - zeiten[j]).total_seconds()) <= 2}
     for i, ((zeit, name, pfad), (nr, sid, konto, uhr, notiz)) in enumerate(zip(bilder, ok)):
-        b, h = Image.open(pfad).size
-        fmt = format_von(b, h)
+        datei, fmt, masse = lege_ab(pfad, sid)
         if fmt not in {"3:4", "9:16"}:
             warnungen.append(f"{sid}: Format {fmt}")
         p_uhr = datetime.strptime(uhr.zfill(8), "%H:%M:%S").time()
         abstand = abs((zeit.hour * 3600 + zeit.minute * 60 + zeit.second) - (p_uhr.hour * 3600 + p_uhr.minute * 60 + p_uhr.second))
         if abstand > 180:
             warnungen.append(f"{sid}: Dateizeit {zeit:%H:%M:%S} weicht {abstand} s von der Protokollzeit {uhr} ab")
-        ziel = EINGANG / f"{sid}{pfad.suffix.lower()}"
-        if ziel.exists():
-            ziel.rename(ziel.with_name(f"{sid}.alt-{datetime.now():%H%M%S}{pfad.suffix.lower()}"))
-        shutil.copy2(pfad, ziel)
-        eintraege.append({"nr": int(nr), "id": sid, "konto": konto, "zeit": uhr, "notiz": notiz.strip(), "datei": ziel.name,
-                          "roh": name, "format": fmt, "masse": [b, h], "geprueft": False, "reihenfolge_unsicher": i in gleich})
+        eintraege.append({"nr": int(nr), "id": sid, "konto": konto, "zeit": uhr, "notiz": notiz.strip(), "datei": datei,
+                          "roh": name, "format": fmt, "masse": masse, "geprueft": False, "reihenfolge_unsicher": i in gleich})
         if i in gleich:
             warnungen.append(f"{sid}: Dateizeit gleich mit einem anderen Bild; Zuordnung im Kontaktbogen am Motiv prüfen")
     log = EINGANG / "annahme.json"

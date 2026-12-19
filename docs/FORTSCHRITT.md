@@ -70,6 +70,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-19 · A-185, Social-Bilder F5i: 119 von 253 Posts haben jetzt fertige Bilder (Feed, Story, Google, Karussell);
+  9 Bilder abgelehnt, Restlose R01–R05 mit 134 Posts für den nächsten Chrome-Lauf. Veröffentlichen erst nach OK.
 - 2026-12-17 · A-184, Social-Media-Paket der Schmiede: 270 Posts für Q1 2027 mit Belegen, Gemini-Prompts und
   Chrome-Startprompt (`_werkstatt/social/`); 253 fertig geprüft, 17 offen. Veröffentlichen erst nach OK des Inhabers.
 - 2026-12-16 · A-183, Ranking Herborn und Ehringshausen: Technisch ohne Rückstand; die Lücke zu Limburg und Wetzlar

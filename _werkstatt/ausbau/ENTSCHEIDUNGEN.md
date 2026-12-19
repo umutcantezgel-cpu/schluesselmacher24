@@ -3349,3 +3349,27 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Beim Inhaber: Erreichbarkeit, Hausnummer, Google-Profil, Gründungsjahr, Logo, LinkedIn-Takt, Tresor-Nachweis,
   Nachweis für Zutrittsmedien, Roller und E-Scooter, Rechtsaussagen (MBO, ASR, Denkmalschutz) vor Veröffentlichung
   prüfen (Spalte vorab_pruefen).
+
+## A-185: F5i, 128 Social-Bilder ohne Chrome-Protokoll angenommen, 119 Posts fertig gesetzt (2026-12-19 16:30 MEZ, Orchestrator)
+
+- Anlass: Der Nutzer hat 128 Gemini-Bilder („Neuer Ordner mit Objekten 9“) auf main gelegt (06078ba8), ohne Protokoll.
+  Alle sind 3:4 und gehören zum Social-Paket A-184, nicht zur Website.
+- Zuordnung nach Bildinhalt gegen alle 270 Motive; 19 unsichere Fälle mit Kandidaten. Annahme ohne Protokoll über den
+  neuen Modus `annahme.py --zuordnung` (Bild, ID, Notiz je Zeile).
+- Prüfung in drei Stufen: Runde 1 mit vier Prüfern auf das Rohbild, Runde 2 mit acht Prüfern auf Rohbild, fertigen Feed und
+  Story, danach eine Jury mit vier Prüfern für 66 Fälle (alle ohne zweifaches „bestanden“ und alle unsicheren Zuordnungen).
+  Ergebnis: 119 angenommen, 9 abgelehnt (doppelte oder zerlaufene Schlüssel, unmögliche Zylinder- und Schließermechanik,
+  falsche Anzahl), zwei Bilder getauscht (058 und 066 zwischen SW-270131-1 und SW-270201-1).
+- Werkzeuge: `komponieren.mjs` setzt den Feed-Text bei ruhiger Seite „unten“ jetzt unten (vorher ungültiges CSS), die Story
+  folgt der ruhigen Seite statt immer unten, Titel werden eingepasst (bis 44 px) und lange Fachwörter an Wortfugen weich
+  getrennt. Neu `rest.py`: schreibt die Restlose R01 bis R05 mit allen Zeilen ohne angenommenes Bild und dem
+  Ablehnungsgrund („Beim letzten Mal: …“) und bilder/BEREIT.csv mit den fertigen Posts. START-CHROME.md Abschnitt 9
+  nennt die Restlose.
+- Gegenprüfung der Werkzeuge (zwei Prüfer, Befunde widerlegt oder bestätigt): sechs echte Befunde behoben. annahme.py
+  kopiert im Modus --zuordnung erst alle Quellen in eine Zwischenablage (Tausch und Zuordnung auf vorhandene Master
+  bleiben richtig), prüft Bild und Endung vorab, legt alte Master jeder Endung unter freiem Namen beiseite; Storys mit
+  ruhiger Seite oben oder unten haben eine weiche Bildkante statt einer harten Linie im Titel; keine Trennstelle näher
+  als vier Buchstaben hinter der letzten („Mehrfach·verriegelung“ statt „Mehrfachver·riegelung“).
+- Stand: 119 von 253 Posts mit Bild (Januar 57/92, Februar 29/77, März 33/84), 134 im nächsten Chrome-Lauf, 17 offen.
+- Ablage: Master und gesetzte Bilder bleiben außerhalb des Arbeitsbranchs (gitignored); die fertigen Bilder liegen im Branch
+  claude/social-posts (A-184), damit das Website-Repo schlank bleibt. Kein Posten ohne ausdrückliches OK.

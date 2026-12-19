@@ -21,6 +21,13 @@ const SERIE = {
   werkstatt: 'Aus der Werkstatt', 'gute-frage': 'Gute Frage', anlass: '',
 }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+// Weiche Trennstellen an den Fugen langer Fachwörter, damit Titel auch in schmalen Spalten umbrechen
+// (General·haupt·schlüssel·anlage); ohne Umbruch bleiben sie unsichtbar.
+const FUGEN = ['schlüssel', 'schloss', 'schlösser', 'anlagen', 'anlage', 'haupt', 'nachweis', 'verriegelung', 'kasten', 'sicherheit',
+  'sicherung', 'schnittstelle', 'kontrolle', 'riegel', 'zusatz', 'rosette', 'seiten', 'klasse', 'fernbedienung', 'anleitung',
+  'gehäuse', 'mechanische', 'schließende', 'konzept', 'konfigurator', 'vorrichtungen', 'anhänger']
+const trenn = (s) => esc(s).replace(/[A-Za-zÄÖÜäöüß]{14,}/g, (w) =>
+  FUGEN.reduce((r, f) => r.replace(new RegExp(`(?<=[a-zäöüß]{3})(?<!\\u00AD[a-zäöüß]{0,3})(${f})(?=\\u00AD|[a-zäöüß]{3}|$)`, 'gi'), '\u00AD$1'), w))
 const serie = (p) => p.anlass || SERIE[p.serie] || SERIE[p.serie.split('-')[0]] || ''
 
 const kopf = (b, h) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
@@ -47,7 +54,7 @@ function feed(p, bild, zaehler = '') {
   const z = p.textzone, quer = z === 'links' || z === 'rechts'
   const block = quer
     ? `left:${z === 'links' ? 72 : 1080 - 72 - 520}px;width:520px;top:0;bottom:0;justify-content:center`
-    : `left:72px;right:72px;${z}:96px`
+    : `left:72px;right:72px;${z === 'oben' ? 'top' : 'bottom'}:96px`
   const ki = z === 'unten' ? 'top:40px;right:40px' : 'bottom:40px;right:40px'
   const stufen = quer ? '0%,rgba(11,15,19,.9) 34%,rgba(11,15,19,.55) 56%,rgba(11,15,19,0) 76%' : '0%,rgba(11,15,19,.85) 30%,rgba(11,15,19,.4) 50%,rgba(11,15,19,0) 66%'
   return kopf(1080, 1350) + `<img class="foto" src="${bild}" style="object-position:${fokus[z]}" alt="">
@@ -55,20 +62,32 @@ function feed(p, bild, zaehler = '') {
 <div style="position:absolute;${block};display:flex;flex-direction:column;gap:30px">
  ${markeHtml(104)}
  ${serie(p) ? `<div class="kicker" style="font-size:24px">${esc(serie(p))}</div>` : ''}
- <div class="titel" style="font-size:${p.headline.length > 30 ? 92 : 108}px">${esc(p.headline)}</div>
+ <div class="titel" style="font-size:${p.headline.length > 30 ? 92 : 108}px">${trenn(p.headline)}</div>
  <div style="font-size:34px;line-height:1.3;color:${F.hell};max-width:880px">${esc(p.unterzeile)}</div>
  ${zaehler ? `<div style="font-size:24px;color:${F.hell};letter-spacing:.1em">${zaehler}</div>` : ''}
 </div><div class="ki" style="${ki}">${esc(fakten.ki_hinweis.wert)}</div></body></html>`
 }
 
+// Story 1080×1920: das ganze 3:4-Foto (1080×1440) liegt auf der ruhigen Seite gegenüber dem Text, darunter eine
+// unscharfe, abgedunkelte Fassung als Grund. Text bleibt aus den Bedienzonen (oben 250 px, unten 300 px).
 function story(p, bild) {
-  return kopf(1080, 1920) + `<img class="foto" src="${bild}" style="object-position:${fokus[p.textzone]}" alt="">
-<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(11,15,19,.95) 0%,rgba(11,15,19,.75) 30%,rgba(11,15,19,0) 55%)"></div>
-<div style="position:absolute;left:80px;right:80px;bottom:300px;display:flex;flex-direction:column;gap:34px">
- ${markeHtml(96)}
+  const z = p.textzone, quer = z === 'links' || z === 'rechts'
+  const oben = { oben: 480, unten: 0 }[z] ?? 240
+  const block = quer
+    ? `left:${z === 'links' ? 64 : 1080 - 64 - 500}px;width:500px;top:${oben}px;height:1440px;justify-content:center`
+    : z === 'oben' ? 'left:80px;right:80px;top:260px' : 'left:80px;right:80px;bottom:300px'
+  const stufen = quer ? '0%,rgba(11,15,19,.9) 34%,rgba(11,15,19,.55) 56%,rgba(11,15,19,0) 76%' : '0%,rgba(11,15,19,.75) 30%,rgba(11,15,19,0) 55%'
+  // Weiche Bildkante zur Textseite hin, damit keine harte Linie durch den Titel läuft
+  const maske = ';-webkit-mask-image:linear-gradient(to bottom,' + (quer ? 'transparent 0,#000 160px,#000 1280px,transparent 100%)'
+    : z === 'oben' ? 'transparent 0,#000 320px)' : '#000 0,#000 1120px,transparent 100%)')
+  return kopf(1080, 1920) + `<img class="foto" src="${bild}" style="filter:blur(40px) brightness(.45);transform:scale(1.15)" alt="">
+<img src="${bild}" style="position:absolute;left:0;top:${oben}px;width:1080px;height:1440px;object-fit:cover${maske}" alt="">
+<div style="position:absolute;inset:0;background:linear-gradient(${scrim[z]},rgba(11,15,19,.95) ${stufen})"></div>
+<div style="position:absolute;${block};display:flex;flex-direction:column;gap:34px">
+ ${markeHtml(quer ? 80 : 96)}
  ${serie(p) ? `<div class="kicker" style="font-size:28px">${esc(serie(p))}</div>` : ''}
- <div class="titel" style="font-size:104px">${esc(p.story_text)}</div>
-</div><div class="ki" style="top:270px;right:60px">${esc(fakten.ki_hinweis.wert)}</div></body></html>`
+ <div class="titel" style="font-size:${quer ? 84 : 104}px">${trenn(p.story_text)}</div>
+</div><div class="ki" style="${z === 'oben' ? 'bottom:300px' : 'top:270px'};right:60px">${esc(fakten.ki_hinweis.wert)}</div></body></html>`
 }
 
 function google(p, bild) {
@@ -78,7 +97,7 @@ function google(p, bild) {
  ${markeHtml(72)}
  <div style="display:flex;flex-direction:column;gap:26px">
   ${serie(p) ? `<div class="kicker" style="font-size:20px">${esc(serie(p))}</div>` : ''}
-  <div class="titel" style="font-size:72px">${esc(p.headline)}</div>
+  <div class="titel" style="font-size:72px">${trenn(p.headline)}</div>
   <div style="font-size:26px;line-height:1.35;color:${F.hell}">${esc(p.unterzeile)}</div>
  </div>
  <div style="font-size:24px;line-height:1.5;color:${F.hell}">Telefon ${esc(fakten.telefon.wert)}<br>${esc(fakten.laden.wert)}</div>
@@ -90,8 +109,8 @@ function folie(p, bild, s, i, n) {
 <div style="position:absolute;left:0;right:0;top:0;height:460px;background:linear-gradient(to bottom,rgba(11,15,19,0) 40%,${F.dunkel} 100%)"></div>
 <div class="ki" style="top:32px;right:32px">${esc(fakten.ki_hinweis.wert)}</div>
 <div style="position:absolute;left:80px;right:80px;top:500px;bottom:150px;display:flex;flex-direction:column;gap:40px">
- <div class="kicker" style="font-size:24px">${esc(p.headline)}</div>
- <div class="titel" style="font-size:96px">${esc(s.titel)}</div>
+ <div class="kicker" style="font-size:24px">${trenn(p.headline)}</div>
+ <div class="titel" style="font-size:96px">${trenn(s.titel)}</div>
  <div style="font-size:42px;line-height:1.38;color:${F.weiss}">${esc(s.text)}</div>
 </div>
 <div style="position:absolute;left:80px;right:80px;bottom:60px;display:flex;justify-content:space-between;align-items:center">
@@ -117,6 +136,19 @@ async function render(seite, html, b, h, ziel, art = 'jpeg') {
   await seite.setViewportSize({ width: b, height: h })
   await seite.goto(pathToFileURL(tmp).href, { waitUntil: 'load' })
   await seite.evaluate(() => document.fonts.ready)
+  // Lange Wörter oder Zeilen: Titel schrittweise verkleinern, bis er in seine Spalte und ins Bild passt.
+  const klein = await seite.evaluate(() => {
+    const raus = (el) => el.scrollWidth > el.clientWidth + 1 || [...el.parentElement.children].some((k) => {
+      const r = k.getBoundingClientRect()
+      return r.top < 0 || r.bottom > innerHeight
+    })
+    return [...document.querySelectorAll('.titel')].map((el) => {
+      let gr = parseFloat(el.style.fontSize)
+      while (raus(el) && gr > 44) el.style.fontSize = `${(gr -= 4)}px`
+      return raus(el) ? -gr : gr
+    })
+  })
+  if (klein.some((g) => g < 0)) console.warn(`WARNUNG ${path.basename(path.dirname(ziel))}/${path.basename(ziel)}: Titel passt auch mit 44 px nicht`)
   if (art === 'html') return tmp
   await seite.screenshot({ path: ziel, type: 'jpeg', quality: 90 })
   fs.unlinkSync(tmp)
