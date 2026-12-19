@@ -3434,3 +3434,15 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Fragezeichen im Kacheltext, Canonical als Literal, `text-primary` im Eingang nach CSS), Build, Fotos und echter
   Klickdurchlauf bei 390 und 1440 px.
 
+## Livegang 80: A-187 auf main (2026-12-19 19:40 MEZ, Orchestrator)
+
+- main d0bda68f → c89d12e8 per Fast-Forward nach grünen Prüfungen (tsc, ESLint, 8631 Tests, Build 394 Seiten,
+  Browser 390/1440); Deployment ausgeliefert ab 19:33.
+- Abgleich gegen die Grundlinie (244 Seiten + Beispiele): Messwerte gleich bis auf die neue Seite
+  `/informationsportal/schluesselarten-erkennen` (Sitemap 237 → 238, Suchindex), robots.txt gleich, fünf
+  Nebendomains 308. Sichtbarer Text gleich auf 239 von 245 Seiten; anders nur Portal, Dokumente, Lexikon, Normen,
+  Selbst gemacht (Verweis auf die neue Seite) und die Suche nach „Schlüssel“ (neuer Treffer).
+- Produktion: neue Seite 200 mit Canonical und noindex wie alle Seiten; echter Klick mit Blende auf Tür- und
+  Schließtechnik und Elektronische Zutrittslösungen bei 1440 px: Blende schließt, Zeichnung und Name, öffnet über der
+  neuen Seite, danach entfernt, 0 Seitenfehler. Keine Laufzeitfehler bei Vercel.
+
