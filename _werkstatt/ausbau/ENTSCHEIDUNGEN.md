@@ -3401,3 +3401,14 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   EXIF-Drehung in der Pipeline, sizes der Kacheln, leere vierte Spalte der Motivreihe). Dazu: `breit` höchstens
   32 rem, „· Symbolbild“ mit geschütztem Leerzeichen statt nowrap (A-068).
 - Wirkung auf die Suche erst nach Freigabe der Indexierung (MA-23 beim Inhaber).
+
+## Livegang 79: A-186 auf main (2026-12-19 17:30 MEZ, Orchestrator)
+
+- main 06078ba8 → a31fb265 per Fast-Forward nach grünen Prüfungen (tsc, ESLint, 8597 Tests, Build, Browser 390/1440);
+  Deployment ausgeliefert ab 17:21.
+- Abgleich gegen die Grundlinie (244 Seiten + Beispiele): Messwerte gleich (noindex, KI-Satz, Register-IDs, 1075
+  Beträge, 404), robots.txt gleich, fünf Nebendomains 308. Neues Stylesheet auf allen Seiten (neue Klassen);
+  sichtbarer Text ändert sich nur auf den Motivseiten (58 indexierbare und `/schluessel-nach-code?code=C214`, dieselbe
+  Seite) um die Motive mit Unterschrift.
+- Produktion: alle 102 Motive genau einmal sichtbar mit genau einem ImageObject, Sitemap je Seite deckungsgleich;
+  ausgelieferter Master mit IPTC trainedAlgorithmicMedia und Alt-Text; keine Laufzeitfehler bei Vercel.
