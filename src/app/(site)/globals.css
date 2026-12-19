@@ -7,6 +7,9 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/preflight.css' layer(utilities);
 @import './tailwind-theme.css';
+@import './pixel.css';
+@import './eingang.css';
+@import './uebergaenge.css';
 
 /* Klassen nur aus dem Quelltext unter src/ (wie bisher `content` der Tailwind-Konfiguration) */
 @source '../../**/*.{ts,tsx}';
@@ -1200,8 +1203,8 @@ header a[aria-label$='Startseite'] > span {
   pointer-events: none;
 }
 
-/* Weicher Seitenwechsel (A-176, `SeitenUebergang`): Die alte Seite blendet schnell aus, die neue steigt 14 px
-   weich ein. Topbar, Kopf, Aktionsleiste und Schwebeknöpfe stehen fest (Next-Doku „View transitions“,
+/* Weicher Seitenwechsel ohne Blende (A-176; Zurück, Vor und Wechsel aus dem Code, A-187): Die alte Seite blendet
+   schnell aus, die neue steigt 14 px weich ein. Topbar, Kopf, Aktionsleiste und Schwebeknöpfe stehen fest (Next-Doku „View transitions“,
    „Anchoring the header“): ohne alte Aufnahme, ohne Animation, über dem Inhalt. */
 @keyframes sm24-seite-aus {
   to { opacity: 0; }
@@ -1264,81 +1267,7 @@ header a[aria-label$='Startseite'] > span {
   animation: none;
 }
 
-/* Eingangsvorhang der Startseite (A-176, `EingangVorhang`, `INTROSKRIPT`): Wortmarke steigt aus der Maske,
-   das Schlüsselprofil zeichnet sich, dann hebt sich die dunkle Fläche nach oben. Die Ladebewegung im Hero und
-   in den Kacheln (`.sm24-nach-vorhang`) und die Aktionsleiste warten so lange. Ohne `html.sm24-intro` ist der
-   Vorhang nicht da; jede Berührung nimmt die Klasse und damit den Vorhang sofort weg. */
-:root {
-  --vorhang-heben: 1.05s;
-  --vorhang-dauer: 850ms;
-  --vorhang-verzug: 1.3s;
-}
-
-.sm24-vorhang {
-  display: none;
-}
-
-:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang,
-:where(:root.sm24-intro[data-bewegung='an']) body::before {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  /* Zwei Animationen (A-177): Das Heben ist reines transform und läuft auf dem Compositor, auch während die Seite
-     noch hydriert; `visibility` in denselben Keyframes zwang es auf den Hauptthread, gedrosselt stockte es um bis
-     zu 200 ms. Das Verbergen folgt als eigene Stufe am Ende. */
-  animation:
-    sm24-vorhang-heben var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both,
-    sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) both;
-}
-
-:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 2px solid oklch(var(--accent));
-}
-
-/* Deckung ab dem ersten Bild (A-177): Der Vorhang steht im HTML erst nach Topbar und Kopf; gedrosselt malte das
-   Telefon diese sonst kurz auf Weiß. Dieselbe Fläche hebt sich mit denselben Zeiten; da sie früher beginnt, liegt
-   sie danach ganz unter dem Vorhang. Das gilt, solange er binnen 1,05 s nach dem Body ankommt: Layout und Startseite
-   gehen in einem Zug hinaus (kein Suspense, keine loading.tsx). */
-:where(:root.sm24-intro[data-bewegung='an']) body::before {
-  content: '';
-  background-color: oklch(var(--surface-ink));
-}
-
-.sm24-vorhang-marke {
-  font-size: clamp(1.5rem, 7vw, 2.5rem);
-  line-height: 1.1;
-}
-
-:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-marke {
-  animation: sm24-maske 700ms var(--kurve-enter) 100ms both;
-}
-
-:where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-inhalt {
-  animation: sm24-vorhang-inhalt 450ms var(--kurve-exit) var(--vorhang-heben) both;
-}
-
-@keyframes sm24-vorhang-heben {
-  to { transform: translate3d(0, -100%, 0); }
-}
-
-@keyframes sm24-vorhang-weg {
-  to { visibility: hidden; }
-}
-
-@keyframes sm24-vorhang-inhalt {
-  to { opacity: 0; transform: translate3d(0, -48px, 0); }
-}
-
-:root.sm24-intro[data-bewegung='an'] .sm24-nach-vorhang :is(.sm24-reveal, .sm24-maske-wort, .sm24-draw, .sm24-kachel-ein) {
-  animation-delay: calc(var(--sm24-delay, 0s) + var(--vorhang-verzug));
-}
-
-:root.sm24-intro[data-bewegung='an'] .sm24-leiste-ein {
-  animation-delay: calc(250ms + var(--vorhang-verzug));
-}
+/* Eingangsvorhang der Startseite: eingang.css (A-187). */
 
 /* Hinweis auf die Kacheln am Fuß des Telefon-Heros (A-176): der Winkel wippt zweimal, dann ruht er. */
 @keyframes sm24-weiter-wippen {

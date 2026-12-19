@@ -242,6 +242,8 @@ const OHNE_SAMMLUNGS_SEO = [
   'informationsportal/lexikon/page.tsx',
   'informationsportal/normen/page.tsx',
   'informationsportal/selbst-gemacht/page.tsx',
+  // Spiel am Schlüsselbrett (A-187): feste Texte aus Lexikon und Ratgeber, keine Sammlung.
+  'informationsportal/schluesselarten-erkennen/page.tsx',
   'ratgeber/page.tsx',
   'rechtliches/versand-und-zahlung/page.tsx',
   'schliessanlagen/konfigurator/schliessplan/page.tsx',

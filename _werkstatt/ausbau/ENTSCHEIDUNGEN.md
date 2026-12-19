@@ -3412,3 +3412,25 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Seite) um die Motive mit Unterschrift.
 - Produktion: alle 102 Motive genau einmal sichtbar mit genau einem ImageObject, Sitemap je Seite deckungsgleich;
   ausgelieferter Master mit IPTC trainedAlgorithmicMedia und Alt-Text; keine Laufzeitfehler bei Vercel.
+
+## A-187: Pixelfiguren-Spiel, Eingang und Übergangsblende je Rubrik (2026-12-19 19:30 MEZ, Orchestrator)
+
+- Auftrag des Nutzers: neun Pixelbilder ausschneiden und als Spiel im Designsystem einbauen; Eingangsanimation und
+  Seitenwechsel je Rubrik aufwerten; danach live. Nachtrag: keine weiteren Prüfrunden, kreativ neu bauen, weil die
+  ersten Wischer billig wirkten.
+- Figuren: `pixel-figuren.mjs` liest das Raster der Vorlagen (Magenta = leer), rastet auf eine gemeinsame Palette ein
+  und schreibt `src/components/pixel/figuren.ts` (SVG-Pfade je Farbrolle); die Farben kommen aus Tokens (`pixel.css`).
+  Keine Bilddatei der Vorlagen wird ausgeliefert.
+- Spiel „Schlüsselbrett“ unter `/informationsportal/schluesselarten-erkennen`: fünf Runden, jede Antwort erklärt das
+  Erkennungsmerkmal; darunter dieselben Merkmale als Text für Mensch und Bot (R1). Verweise aus Portal, Lexikon, 404
+  und Berater-Wissen.
+- Seitenwechsel: statt View-Transition-Wischern eine Übergangsblende. Ein Klick auf einen eigenen Link hält die
+  Navigation an, die Blende schließt in der Form der Zielrubrik (Tür, Riegel, Schließplan, Scan, Kalender, Buch …),
+  zeigt deren Handwerk als Strichzeichnung mit Passermarken, den Rubriknamen in Maskentypografie und die orange
+  Schlüsselprofil-Kante, dann `router.push`, dann öffnet sie über der neuen Seite. Eigene Klick-Handler (Warenkorb,
+  Seitenzahlen) behalten den Klick; Zurück, Vor, neue Tabs und Bewegung „aus“ bleiben ohne Blende. Meide-Liste in
+  DESIGN.md ergänzt.
+- Prüfungen: tsc 0, ESLint 0 (ein setState im Effekt des Spiels behoben), volle Testreihe grün (vier Befunde behoben:
+  Fragezeichen im Kacheltext, Canonical als Literal, `text-primary` im Eingang nach CSS), Build, Fotos und echter
+  Klickdurchlauf bei 390 und 1440 px.
+

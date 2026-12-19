@@ -77,15 +77,27 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   draw `(0.65,0,0.35,1)`.
 - **Ladebewegung (eine, inszeniert):** Im ersten Bildschirm der Startseite zeichnet sich das Schlüsselprofil als
   Linie nach, danach erscheinen die Aufgaben-Kacheln. Sonst gibt es keine Bühnenbewegung beim Laden.
-- **Eingangsvorhang (A-176):** Nur beim Aufruf der Startseite von außen: dunkle Fläche, Wortmarke aus der Maske,
-  Schlüsselprofil, dann hebt sich die Fläche (gut 1,9 s); die Ladebewegung folgt darunter. Kein Speicher im Gerät,
-  jede Berührung beendet ihn, bei „ruhig“ und ohne JavaScript fehlt er. Kein Ladebildschirm, der auf Daten wartet.
-  Die Fläche deckt ab dem ersten Bild, auch bevor das Element im HTML ankommt (`body::before`, A-177).
-- **Seitenwechsel (A-176):** Bei Navigation über Links blendet die Seite weich über (alt 200 ms aus, neu 400 ms mit
-  14 px Anstieg); Topbar, Kopf, Aktionsleiste und Schwebeknöpfe stehen fest. Leisten einzelner Seiten (Kauf-,
-  Ablaufleiste) gehören zur Seite und blenden mit ihr über. Die neue Seite beginnt mit vollem Kopf, auch wenn er auf
-  der alten weggeglitten war; nach Zurück oder Neuladen mitten auf der Seite steht er kompakt, bis man selbst scrollt.
-  Zurück und Vor springen sofort an die alte Stelle, ohne über die Seite zu gleiten (A-177).
+- **Eingangsvorhang (A-176, A-187):** Nur beim Aufruf der Startseite von außen: Auf der dunklen Fläche zeichnet sich
+  ein Profilzylinder im Schnitt, der Schlüssel fährt ein und hebt die Stifte gestaffelt auf die Trennlinie, die Linie
+  blitzt orange, die Wortmarke steigt aus der Maske; dann öffnet sich der Vorhang genau an der Trennlinie (obere
+  Hälfte nach oben, untere nach unten, gut 2 s, `eingang.css`). Kein Speicher im Gerät, jede Berührung beendet ihn,
+  bei „ruhig“ und ohne JavaScript fehlt er. Kein Ladebildschirm, der auf Daten wartet. Die Fläche deckt ab dem
+  ersten Bild, auch bevor das Element im HTML ankommt (`body::before` oben, `body::after` unten, A-177).
+- **Seitenwechsel (A-176, A-187):** Jeder Wechsel per Link läuft durch die Übergangsblende seiner Zielrubrik
+  (`UebergangsBlende`, `src/lib/uebergang.ts`, `uebergaenge.css`, Zeichnungen in `blende-zeichnungen.tsx`): Eine
+  dunkle Fläche mit Punktraster schließt sich über der Seite, darauf zeichnet sich das Handwerk der Rubrik zwischen
+  Passermarken, ihr Name steigt aus der Maske, und die orange Kante mit dem Schlüsselprofil zieht sich über die ganze
+  Breite. Erst die geschlossene Blende navigiert; steht die neue Seite und die Zeichnung, öffnet sie sich in derselben
+  Logik. Form und Richtung folgen dem Handwerk: Fahrzeuge fahren von rechts durch (Funkschlüssel), Code und Vorlage
+  fräst eine Zahnkante frei (Bart mit Fräser), Zylinder schließen und öffnen an der Trennlinie wie der Eingang
+  (Profilzylinder), Schließanlagen kommen in sechs Spalten wie ein Plan (Schließplan mit Hauptschlüsselzeile),
+  Zutritt liest von oben mit leuchtender Leselinie (Leser und Karte), Tür- und Schließtechnik schwenkt in zwei
+  Flügeln (Tür mit Drücker), Sicherheitstechnik schießt wie ein Riegel mit hartem Anschlag, Service klappt als
+  Kalenderblatt, Wissen schlägt als Buchdeckel zu und auf, Kaufen steigt kurz auf und sinkt zurück, die Startseite
+  und Ziele ohne eigenen Typ zeigen Schlüssel und Wortmarke. Neue Rubriken bekommen Typ, Zeichnung und Titel;
+  Nebenseiten (Recht, Bestellung, Partner) nehmen den Typ ihres Handwerks. Übernimmt ein eigener Klick-Handler den
+  Link (Warenkorb-Schublade), bleibt die Blende weg. Leisten einzelner Seiten gehören zur Seite. Zurück und Vor
+  springen ohne Blende sofort an die alte Stelle (A-177); „ruhig“ wechselt sofort.
 - **Vor dem ersten Bild entscheiden (A-177):** Was vom Scrollstand oder von der Seite abhängt (Kopf, Schwebeknöpfe,
   Vorhang), steht beim Laden per Startskript (im Kopf oder direkt vor dem Element) und beim Seitenwechsel per
   Layout-Effekt fest, bevor das Bild gemalt oder für den Übergang aufgenommen wird. Die echte Lage prüft das nächste
@@ -93,8 +105,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - **Compositor zuerst (A-177):** Flächen, die beim Laden oder Seitenwechsel als Ganzes bewegt werden (Vorhang,
   Seitenübergang, Leisten), ändern in ihren Keyframes nur `transform` und `opacity`; nur so laufen sie weiter, solange
   die Seite hydriert. `visibility`, `display` oder Maße stehen in einer eigenen Stufe am Ende. Ausnahmen sind die
-  Signaturmomente: Linien, die sich zeichnen (`stroke-dashoffset`), die Iris im Seitenkopf und das Aufdecken
-  (`clip-path`).
+  Signaturmomente: Linien, die sich zeichnen (`stroke-dashoffset`, auch auf der Übergangsblende), die Iris im
+  Seitenkopf und das Aufdecken (`clip-path`).
 - **Signaturmomente:** Linien zeichnen sich nach (Abläufe, Schließplan, Maße). Zahlen rollen nur bei echten,
   belegten Werten. Ein Bild öffnet sich wie eine Blende (Iris) nur im Seitenkopf.
 - Einblendungen hängen von der Art des Abschnitts ab: Überschrift mit Maske nur im ersten Abschnittskopf einer
@@ -102,6 +114,13 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   jedem Abschnitt.
 - Reduzierte Bewegung: `html[data-bewegung]`, ohne JavaScript ruhig; alle Animationen 0,01 ms, Inhalte sofort
   sichtbar. Hover nur bei feinem Zeiger.
+
+## Pixelfiguren (A-187)
+- Spielerischer Nebenton nur im Spiel am Schlüsselbrett und in kleinen Verweisen darauf (Lexikon, Fehlerseite):
+  Figuren aus `src/components/pixel` (erzeugt aus Vorlagen, nie von Hand), als SVG mit `crispEdges` und ganzzahliger
+  Zellgröße. Farben über Rollen-Tokens `--px-*` (`pixel.css`): Kontur in Tinte, Stahl im Grauton des Markenblaus,
+  Signal in der Handlungsfarbe. Messing ist Werkstofffarbe und gilt nur für Pixelfiguren, nie für Flächen, Text
+  oder Knöpfe. Bedienung, Schrift und Knöpfe im Spiel bleiben die der Seite; Bewegung nur bei „an“.
 
 ## Komponenten
 - Knopf (`ui/button.tsx`): primary (Orange, einer je Gruppe), secondary, outline, ghost, danger; 40/44/48 px;
@@ -174,6 +193,8 @@ Ant Design und MUI für Zustände und Abstandsstufen. `docs/CREDITS.md` führt �
 - weitere schwebende Knöpfe oder Blasen (Rückruf, Gutschein, Chat-Teaser) neben den zwei Schwebeknöpfen
 - Zustände, die erst nach dem ersten Bild per `useEffect` umschalten (Knöpfe blinken auf und wieder weg, der Kopf
   gleitet nach); sie gehören ins Startskript oder in einen Layout-Effekt
+- Seitenwechsel als bloße Wischer, Slides oder Überblendungen der ganzen Seite (A-187, wirkten billig); der Wechsel
+  zeigt auf der Blende das Handwerk der Zielrubrik
 - `visibility`, `top` oder `height` in denselben Keyframes wie eine bewegte Fläche (Vorhang, Leiste, Seitenübergang);
   das zwingt sie auf den Hauptthread, gedrosselt stockt sie
 - Floskeln wie „nahtlos“, „innovativ“, „rund um die Uhr“ (Erreichbarkeit nur im Wortlaut des Inhabers)

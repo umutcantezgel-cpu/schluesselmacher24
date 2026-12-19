@@ -6,44 +6,86 @@ import { describe, expect, it } from 'vitest';
 
 import { EingangVorhang } from './eingang-vorhang';
 
-const css = readFileSync(join(__dirname, '..', '..', 'app', '(site)', 'globals.css'), 'utf8');
+const SITE = join(__dirname, '..', '..', 'app', '(site)');
+const css = readFileSync(join(SITE, 'eingang.css'), 'utf8');
+const globals = readFileSync(join(SITE, 'globals.css'), 'utf8');
+const INTRO = ":where(:root.sm24-intro[data-bewegung='an'])";
 
-describe('EingangVorhang (A-176)', () => {
+function keyframes(name: string) {
+  return css.match(new RegExp(`@keyframes ${name} \\{([\\s\\S]*?)\\n {2}\\}`))?.[1] ?? '';
+}
+
+describe('EingangVorhang (A-176, A-187)', () => {
   it('ist rein dekorativ: verborgen für Leser, ohne Links und Fokusziele', () => {
     const html = renderToStaticMarkup(<EingangVorhang />);
-    expect(html).toMatch(/^<div aria-hidden="true" class="sm24-vorhang flaeche-dunkel">/);
-    expect(html).not.toMatch(/<a |<button|tabindex/);
+    expect(html).toMatch(/^<div aria-hidden="true" class="sm24-vorhang">/);
+    expect(html).not.toMatch(/<a |<button|tabindex|<title/);
     expect(html.replace(/<[^>]+>/g, '')).toBe('SCHLÜSSELMACHER24');
-    expect(html).toContain('sm24-draw');
   });
 
-  it('erscheint nur mit html.sm24-intro bei Bewegung „an“ und hebt sich danach weg', () => {
-    expect(css).toMatch(/\n\.sm24-vorhang \{\n {2}display: none;\n\}/);
-    expect(css).toContain(":where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang {");
-    expect(css).toMatch(/@keyframes sm24-vorhang-heben \{\n {2}to \{ transform: translate3d\(0, -100%, 0\); \}\n\}/);
-    expect(css).toMatch(/@keyframes sm24-vorhang-weg \{\n {2}to \{ visibility: hidden; \}\n\}/);
+  it('zwei Hälften mit derselben Zeichnung; ihre Mitte, die Trennlinie, liegt auf der Kante', () => {
+    const html = renderToStaticMarkup(<EingangVorhang />);
+    expect(html.match(/class="sm24-vorhang-haelfte flaeche-dunkel" data-haelfte="(oben|unten)"/g)).toEqual([
+      'class="sm24-vorhang-haelfte flaeche-dunkel" data-haelfte="oben"',
+      'class="sm24-vorhang-haelfte flaeche-dunkel" data-haelfte="unten"',
+    ]);
+    // Nur die Hälften sind dunkle Fläche: In der Lücke zwischen ihnen erscheint die Seite
+    expect(css).not.toMatch(/\.sm24-vorhang \{[^}]*background/);
+    const szenen = html.match(/<svg[\s\S]*?<\/svg>/g) ?? [];
+    expect(szenen).toHaveLength(2);
+    expect(szenen[0]).toBe(szenen[1]);
+    expect(szenen[0]).toContain('viewBox="0 0 320 200"');
+    expect(szenen[0]).toMatch(/class="sm24-auftakt-blitz[^"]*"[^>]*|y1="100" y2="100"/);
+    expect(css).toMatch(/\[data-haelfte='oben'\] > \.sm24-auftakt-szene \{\n {4}top: 100%;/);
+    expect(css).toMatch(/\[data-haelfte='unten'\] > \.sm24-auftakt-szene \{\n {4}top: 0;/);
+    expect(css).toContain('transform: translate(-50%, -50%);');
   });
 
-  it('hebt nur per transform (Compositor), verborgen wird in einer eigenen Stufe am Ende (A-177)', () => {
-    const heben = css.match(/@keyframes sm24-vorhang-heben \{[^}]*\}/)?.[0] ?? '';
-    expect(heben).toContain('transform');
-    expect(heben).not.toMatch(/visibility|opacity|clip|top|height/);
-    expect(css).toContain(
-      'sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) both;',
+  it('erscheint nur mit html.sm24-intro bei Bewegung „an“ und öffnet sich danach an der Trennlinie', () => {
+    expect(globals).toContain("@import './eingang.css';");
+    expect(css).toMatch(/\n {2}\.sm24-vorhang \{\n {4}display: none;\n {2}\}/);
+    expect(css).toContain(`${INTRO} .sm24-vorhang {`);
+    expect(keyframes('sm24-vorhang-oben').trim()).toBe('to { transform: translate3d(0, -100%, 0); }');
+    expect(keyframes('sm24-vorhang-unten').trim()).toBe('to { transform: translate3d(0, 100%, 0); }');
+    // Verborgen an beiden Enden und nur vorwärts gefüllt: Der Rundungsrest der calc()-Verzögerung (Fortschritt
+    // 0,999…) ließe einen Sprung von visible nach hidden sonst sichtbar stehen.
+    expect(keyframes('sm24-vorhang-weg').trim()).toBe('from, to { visibility: hidden; }');
+    expect(css.match(/sm24-vorhang-weg 1ms linear calc\(var\(--vorhang-heben\) \+ var\(--vorhang-dauer\)\) (\w+)/g)).toEqual(
+      Array(3).fill('sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards'),
     );
   });
 
-  it('deckt ab dem ersten Bild, bevor der Vorhang im HTML ankommt, und hebt sich mit ihm (A-177)', () => {
-    const gemeinsam = css.match(
-      /:where\(:root\.sm24-intro\[data-bewegung='an'\]\) \.sm24-vorhang,\n:where\(:root\.sm24-intro\[data-bewegung='an'\]\) body::before \{[^}]*\}/,
-    )?.[0];
-    expect(gemeinsam).toContain('position: fixed;');
-    expect(gemeinsam).toContain('z-index: 80;');
-    expect(gemeinsam).toContain('sm24-vorhang-heben var(--vorhang-dauer)');
-    expect(gemeinsam).toContain('sm24-vorhang-weg 1ms');
-    expect(css).toMatch(
-      /:where\(:root\.sm24-intro\[data-bewegung='an'\]\) body::before \{\n {2}content: '';\n {2}background-color: oklch\(var\(--surface-ink\)\);\n\}/,
-    );
+  it('bewegte Flächen nur per transform (Compositor), verborgen wird in einer eigenen Stufe am Ende (A-177)', () => {
+    for (const name of ['sm24-vorhang-oben', 'sm24-vorhang-unten', 'sm24-auftakt-heben', 'sm24-auftakt-feder', 'sm24-auftakt-schluessel', 'sm24-auftakt-blitz', 'sm24-auftakt-ein']) {
+      const inhalt = keyframes(name);
+      expect(inhalt, name).not.toBe('');
+      expect(inhalt, name).not.toMatch(/visibility|clip|top|height|width/);
+    }
+    expect(css).toContain('animation: sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;');
+    // Nur die Linien zeichnen sich (Signaturmoment)
+    expect(keyframes('sm24-auftakt-linie')).toContain('stroke-dashoffset');
+  });
+
+  it('deckt ab dem ersten Bild mit zwei Hälften, bevor der Vorhang im HTML ankommt (A-177)', () => {
+    const deckung = css.match(new RegExp(`${INTRO.replace(/[()[\]'.]/g, '\\$&')} body::before,\\n {2}${INTRO.replace(/[()[\]'.]/g, '\\$&')} body::after \\{[^}]*\\}`))?.[0];
+    expect(deckung).toContain('position: fixed;');
+    // Eine Ebene unter dem Vorhang: `body::after` folgt im Malablauf auf ihn und deckte ihn sonst zu
+    expect(deckung).toContain('z-index: 79;');
+    expect(css).toMatch(/\.sm24-vorhang \{\n {4}display: block;\n {4}position: fixed;\n {4}inset: 0;\n {4}z-index: 80;/);
+    expect(deckung).toContain('background-color: oklch(var(--surface-ink));');
+    for (const [teil, richtung] of [['before', 'oben'], ['after', 'unten']] as const) {
+      const regel = css.match(new RegExp(`body::${teil} \\{\\n {4}top: [^}]*\\}`))?.[0] ?? '';
+      expect(regel, teil).toContain(`sm24-vorhang-${richtung} var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both`);
+      expect(regel, teil).toContain('sm24-vorhang-weg 1ms');
+    }
+  });
+
+  it('Hälften und Deckung öffnen sich mit denselben Zeiten', () => {
+    for (const richtung of ['oben', 'unten']) {
+      expect(css).toContain(
+        `${INTRO} .sm24-vorhang-haelfte[data-haelfte='${richtung}'] {\n    animation: sm24-vorhang-${richtung} var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;`,
+      );
+    }
   });
 
   it('verschiebt die Ladebewegung von Hero und Kacheln, solange der Vorhang läuft', () => {

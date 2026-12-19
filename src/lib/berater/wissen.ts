@@ -242,7 +242,7 @@ export function kundenserviceKarten(settings: FragenEinstellungen, optionen: Fra
   return [uebersicht, ...seiten, ...fragen];
 }
 
-/** Informationsportal: Übersicht und die fünf Bereiche. */
+/** Informationsportal: Übersicht und alle Bereiche. */
 export function portalKarten(): Karte[] {
   return [
     {

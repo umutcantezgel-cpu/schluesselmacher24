@@ -70,6 +70,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-19 · A-187, Spiel und Seitenwechsel: Unter „Schlüsselarten erkennen“ im Informationsportal steht ein
+  kleines Spiel mit Pixelfiguren (Buntbart, Profil, Wende, Schloss, Leser …). Jeder Seitenwechsel zeigt jetzt eine
+  dunkle Blende mit dem Handwerk der Zielrubrik und ihrem Namen; die Eingangsanimation ist überarbeitet.
 - 2026-12-19 · A-186, Motivbilder: 102 der Social-Motive stehen jetzt auf ihren Seiten (Ratgeber, Lexikon, Normen,
   Leistungen, Schließanlagen, Zutritt, Branchen, Kundenservice), jedes mit „Symbolbild“, Alt-Text, ImageObject und in
   der Bild-Sitemap; KI-Herkunft auch in den Bilddateien (IPTC). Wirkung auf Google erst nach Freigabe der Indexierung.

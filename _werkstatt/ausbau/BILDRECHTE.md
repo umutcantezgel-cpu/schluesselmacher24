@@ -179,3 +179,12 @@ in A-185, Modell, Konto und Datum nicht protokolliert. Kennzeichnung: Unterschri
 IPTC `trainedAlgorithmicMedia` im Master, `digitalSourceType` im ImageObject. Rechte-Hinweis wie oben (Nutzung nach
 den Bedingungen des Anbieters; Einordnung zur Prüfung). Auswahl des Inhabers offen; jedes Motiv lässt sich über den
 Katalog austauschen oder streichen.
+
+## Pixelvorlagen (A-187)
+
+Die neun Vorlagen unter `_werkstatt/ausbau/bilder/pixel/` hat der Nutzer am 2026-12-19 im Chat geliefert; Herkunft,
+Werkzeug und Datum ihrer Entstehung sind nicht protokolliert. Ausgeliefert wird keine dieser Dateien: Aus ihrem
+Pixelraster baut `pixel-figuren.mjs` eigene SVG-Figuren in der Palette des Designsystems
+(`src/components/pixel/figuren.ts`). Herkunft und Nutzungsrecht klärt der Inhaber; jede Figur lässt sich im Werkzeug
+streichen oder ersetzen.
+

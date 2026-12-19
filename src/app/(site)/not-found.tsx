@@ -22,6 +22,9 @@ export default function NotFound() {
           <PfeilLink href="/service-und-termin/kontakt" variante="sektion">
             Kontakt aufnehmen
           </PfeilLink>
+          <PfeilLink href="/informationsportal/schluesselarten-erkennen" variante="sektion">
+            Oder eine Runde am Schlüsselbrett
+          </PfeilLink>
         </>
       }
     />

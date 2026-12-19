@@ -54,3 +54,11 @@ Prüfung vor jedem Commit mit Code: Skill `verify` (`.claude/skills/verify/SKILL
   andere Sitzung; dort nichts ändern.
 - `_werkstatt/ausbau/*` sind Akten des Ausbaulaufs (Plan, Abnahme, Herzschlag); nur der Orchestrator schreibt sie.
 - `next dev` schreibt den Block oben neu; er bleibt stehen.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

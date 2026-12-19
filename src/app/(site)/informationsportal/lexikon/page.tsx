@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { SCHLUESSEL_PROFIL } from '@/components/pixel/figuren';
+import { PixelFigur } from '@/components/pixel/pixel-figur';
 import { PortalRahmen } from '@/components/portal/rahmen';
 import { getSettings } from '@/lib/data';
 import { lexikon, lexikonAnker, lexikonBereichLabel, lexikonNachBuchstaben } from '@/lib/portal/lexikon';
@@ -63,6 +65,16 @@ export default async function LexikonPage() {
           ))}
         </ul>
       </nav>
+
+      <p className="mt-6 flex items-center gap-3 text-small text-foreground-muted">
+        <PixelFigur figur={SCHLUESSEL_PROFIL} zelle={1} />
+        <span>
+          Schlüsselarten auf einen Blick erkennen:{' '}
+          <Link href="/informationsportal/schluesselarten-erkennen" className="font-semibold text-accent underline underline-offset-[3px]">
+            das Spiel am Schlüsselbrett
+          </Link>
+        </span>
+      </p>
 
       {gruppen.map((gruppe) => (
         <section key={gruppe.buchstabe} aria-labelledby={`buchstabe-${gruppe.buchstabe}`} className="mt-12">

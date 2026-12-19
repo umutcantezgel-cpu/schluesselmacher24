@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Übergangsblende je Rubrik (A-187; `UebergangsBlende`, src/lib/uebergang.ts, blende-zeichnungen.tsx).
+   Vor jedem Wechsel per Link schließt sich eine dunkle Fläche mit Punktraster über der Seite, in der Form und
+   Richtung des Handwerks der Zielrubrik. Auf ihr zeichnet sich das Handwerk als Strichzeichnung zwischen
+   Passermarken, der Rubrikname steigt aus der Maske, die Schlüsselprofil-Linie zieht sich orange darunter. Steht
+   die neue Seite, öffnet sich die Blende in derselben Logik. Flächen bewegen sich nur per transform, die Zeichnung
+   per stroke-dashoffset (Signaturmoment); Zeiten kommen als `--zu`/`--auf` aus BLENDEN_ZEITEN.
+   ========================================================================== */
+@layer utilities {
+  .sm24-blende {
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    overflow: hidden;
+    /* Bühne beginnt, wenn die Fläche die Mitte deckt */
+    --b: calc(var(--zu) * 0.5);
+  }
+
+  :root:not([data-bewegung='an']) .sm24-blende {
+    display: none;
+  }
+
+  .sm24-blende[data-phase='auf'] {
+    pointer-events: none;
+  }
+
+  /* Flächen: `flaeche-dunkel` gibt Grund und Tokens, das Punktraster wandert mit */
+  .sm24-blende-flaeche {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, oklch(var(--foreground) / 0.09) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    backface-visibility: hidden;
+    animation: sm24-blende-zu var(--zu) var(--zu-kurve, var(--kurve-enter)) both;
+  }
+
+  .sm24-blende[data-phase='auf'] > .sm24-blende-flaeche {
+    animation: sm24-blende-auf var(--auf) var(--auf-kurve, var(--kurve-draw)) both;
+  }
+
+  .sm24-blende-flaeche::before,
+  .sm24-blende-flaeche::after {
+    position: absolute;
+  }
+
+  @keyframes sm24-blende-zu {
+    from { transform: var(--flaeche-von); }
+  }
+
+  @keyframes sm24-blende-auf {
+    to { transform: var(--flaeche-nach); }
+  }
+
+  /* Startseite und Ziele ohne eigenen Typ: Die Blende steigt mit der Marke auf und hebt sich nach oben ab */
+  [data-typ='start'] > .sm24-blende-flaeche {
+    --flaeche-von: translate3d(0, 100%, 0);
+    --flaeche-nach: translate3d(0, -100%, 0);
+  }
+
+  /* Fahrzeuge: fährt von rechts ein und nach links weiter; die Kante voraus, Fahrtstreifen dahinter */
+  [data-typ='fahrt'] {
+    --zu-kurve: var(--kurve-draw);
+    --buehne-nach: translate3d(-3rem, 0, 0);
+  }
+
+  [data-typ='fahrt'] > .sm24-blende-flaeche {
+    --flaeche-von: translate3d(100%, 0, 0);
+    --flaeche-nach: translate3d(-100%, 0, 0);
+  }
+
+  [data-typ='fahrt'] > .sm24-blende-flaeche::before {
+    content: '';
+    inset-block: 0;
+    left: 0;
+    width: 2px;
+    background-color: oklch(var(--primary));
+  }
+
+  [data-typ='fahrt'] > .sm24-blende-flaeche::after {
+    content: '';
+    top: 50%;
+    left: 100%;
+    width: 32vw;
+    height: 3.25rem;
+    margin-top: -1.625rem;
+    background-image: repeating-linear-gradient(to bottom, oklch(var(--accent) / 0.6) 0 1px, transparent 1px 1.625rem);
+  }
+
+  /* Schlüssel nachmachen: von links, die Zahnkante fräst voraus und zieht nach rechts weiter */
+  [data-typ='fraesen'] {
+    --buehne-nach: translate3d(3rem, 0, 0);
+  }
+
+  [data-typ='fraesen'] > .sm24-blende-flaeche {
+    --flaeche-von: translate3d(calc(-100% - 1.25rem), 0, 0);
+    --flaeche-nach: translate3d(calc(100% + 1.25rem), 0, 0);
+  }
+
+  [data-typ='fraesen'] > .sm24-blende-flaeche::before {
+    content: '';
+    inset-block: 0;
+    left: 100%;
+    width: 1.25rem;
+    background: linear-gradient(to bottom right, oklch(var(--background)) 50%, transparent 50%) 0 0 / 100% 1.75rem;
+  }
+
+  [data-typ='fraesen'] > .sm24-blende-flaeche::after {
+    content: '';
+    inset-block: 0;
+    left: 0;
+    width: 2px;
+    background-color: oklch(var(--primary));
+  }
+
+  /* Zylinder: zwei Hälften schließen sich an der Trennlinie und öffnen sich dort wieder, wie der Eingang */
+  [data-typ='trennlinie'] > .sm24-blende-flaeche:nth-child(1) {
+    bottom: 50%;
+    --flaeche-von: translate3d(0, -100%, 0);
+    --flaeche-nach: translate3d(0, -100%, 0);
+  }
+
+  [data-typ='trennlinie'] > .sm24-blende-flaeche:nth-child(2) {
+    top: 50%;
+    --flaeche-von: translate3d(0, 100%, 0);
+    --flaeche-nach: translate3d(0, 100%, 0);
+  }
+
+  [data-typ='trennlinie'] > .sm24-blende-flaeche::after {
+    content: '';
+    inset-inline: 0;
+    height: 1px;
+    background-color: oklch(var(--primary));
+  }
+
+  [data-typ='trennlinie'] > .sm24-blende-flaeche:nth-child(1)::after {
+    bottom: 0;
+  }
+
+  [data-typ='trennlinie'] > .sm24-blende-flaeche:nth-child(2)::after {
+    top: 0;
+  }
+
+  /* Schließanlagen: sechs Spalten, abwechselnd von oben und unten, gestaffelt wie die Spalten eines Plans */
+  [data-typ='schliessplan'] > .sm24-blende-flaeche {
+    right: auto;
+    left: calc(var(--i) * 100% / 6);
+    width: calc(100% / 6 + 1px);
+    border-inline-start: 1px solid oklch(var(--foreground) / 0.12);
+    --flaeche-von: translate3d(0, -100%, 0);
+    --flaeche-nach: translate3d(0, 100%, 0);
+  }
+
+  [data-typ='schliessplan'] > .sm24-blende-flaeche:nth-child(even) {
+    --flaeche-von: translate3d(0, 100%, 0);
+    --flaeche-nach: translate3d(0, -100%, 0);
+  }
+
+  .sm24-blende[data-typ='schliessplan'] > .sm24-blende-flaeche {
+    animation-duration: calc(var(--zu) - 150ms);
+    animation-delay: calc(var(--i) * 30ms);
+  }
+
+  .sm24-blende[data-typ='schliessplan'][data-phase='auf'] > .sm24-blende-flaeche {
+    animation-duration: calc(var(--auf) - 150ms);
+  }
+
+  /* Zutritt: von oben gelesen wie ein Scan, die Leselinie an beiden Kanten (doppelt, ohne Leuchten) */
+  [data-typ='scan'] {
+    --zu-kurve: var(--kurve-draw);
+    --buehne-nach: translate3d(0, 2rem, 0);
+  }
+
+  [data-typ='scan'] > .sm24-blende-flaeche {
+    --flaeche-von: translate3d(0, -100%, 0);
+    --flaeche-nach: translate3d(0, 100%, 0);
+  }
+
+  [data-typ='scan'] > .sm24-blende-flaeche::before,
+  [data-typ='scan'] > .sm24-blende-flaeche::after {
+    content: '';
+    inset-inline: 0;
+    height: 6px;
+    border-block: 2px solid oklch(var(--accent));
+    background-color: oklch(var(--accent) / 0.25);
+  }
+
+  [data-typ='scan'] > .sm24-blende-flaeche::before {
+    top: 0;
+  }
+
+  [data-typ='scan'] > .sm24-blende-flaeche::after {
+    bottom: 0;
+  }
+
+  /* Tür- und Schließtechnik: zwei Flügel schwenken zu und öffnen sich in die neue Seite hinein */
+  [data-typ='tuer'] {
+    --zu-kurve: var(--kurve-standard);
+  }
+
+  [data-typ='tuer'] > .sm24-blende-flaeche:nth-child(1) {
+    right: 50%;
+    transform-origin: 0 50%;
+    --flaeche-von: perspective(1600px) rotateY(84deg);
+    --flaeche-nach: perspective(1600px) rotateY(84deg);
+  }
+
+  [data-typ='tuer'] > .sm24-blende-flaeche:nth-child(2) {
+    left: 50%;
+    transform-origin: 100% 50%;
+    --flaeche-von: perspective(1600px) rotateY(-84deg);
+    --flaeche-nach: perspective(1600px) rotateY(-84deg);
+  }
+
+  [data-typ='tuer'] > .sm24-blende-flaeche::after {
+    content: '';
+    inset-block: 0;
+    width: 1px;
+    background-color: oklch(var(--primary));
+  }
+
+  [data-typ='tuer'] > .sm24-blende-flaeche:nth-child(1)::after {
+    right: 0;
+  }
+
+  [data-typ='tuer'] > .sm24-blende-flaeche:nth-child(2)::after {
+    left: 0;
+  }
+
+  /* Sicherheitstechnik: schießt wie ein Riegel von links, schlägt hart an und fährt zurück, wie er kam */
+  [data-typ='riegel'] {
+    --zu-kurve: cubic-bezier(0.7, 0, 0.84, 0);
+    /* Der Riegel deckt die Mitte erst kurz vor dem Anschlag */
+    --b: calc(var(--zu) * 0.9);
+    --buehne-nach: translate3d(-3rem, 0, 0);
+  }
+
+  [data-typ='riegel'] > .sm24-blende-flaeche {
+    --flaeche-von: translate3d(-100%, 0, 0);
+    --flaeche-nach: translate3d(-100%, 0, 0);
+  }
+
+  [data-typ='riegel'] > .sm24-blende-flaeche::after {
+    content: '';
+    inset-block: 0;
+    right: 0;
+    width: 6px;
+    background-color: oklch(var(--primary));
+  }
+
+  /* Service: das Blatt klappt von oben herunter wie ein Kalender und schlägt wieder hoch */
+  [data-typ='kalender'] {
+    --zu-kurve: var(--kurve-standard);
+  }
+
+  [data-typ='kalender'] > .sm24-blende-flaeche {
+    transform-origin: 50% 0;
+    --flaeche-von: perspective(1800px) rotateX(-84deg);
+    --flaeche-nach: perspective(1800px) rotateX(-84deg);
+  }
+
+  [data-typ='kalender'] > .sm24-blende-flaeche::before {
+    content: '';
+    top: 0.75rem;
+    inset-inline: 0;
+    height: 1.25rem;
+    background: radial-gradient(circle, oklch(var(--accent)) 0 0.25rem, transparent 0.3rem) center / 2.5rem 100% repeat-x;
+  }
+
+  /* Wissen: ein Buchdeckel, links gebunden, schlägt über die Seite zu und gibt die neue frei */
+  [data-typ='blaettern'] {
+    --zu-kurve: var(--kurve-standard);
+  }
+
+  [data-typ='blaettern'] > .sm24-blende-flaeche {
+    transform-origin: 0 50%;
+    --flaeche-von: perspective(2000px) rotateY(84deg);
+    --flaeche-nach: perspective(2000px) rotateY(84deg);
+  }
+
+  [data-typ='blaettern'] > .sm24-blende-flaeche::after {
+    content: '';
+    inset-block: 0;
+    right: 0;
+    width: 1px;
+    background-color: oklch(var(--accent));
+  }
+
+  /* Kaufen: kurz und ruhig, steigt von unten und sinkt zurück */
+  [data-typ='kasse'] {
+    --auf-kurve: var(--kurve-standard);
+    --buehne-nach: translate3d(0, 2rem, 0);
+  }
+
+  [data-typ='kasse'] > .sm24-blende-flaeche {
+    --flaeche-von: translate3d(0, 100%, 0);
+    --flaeche-nach: translate3d(0, 100%, 0);
+  }
+
+  /* Bühne: die Tokens der dunklen Fläche ohne deren Grund */
+  .sm24-blende .sm24-blende-buehne {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    gap: clamp(1.25rem, 3vh, 2rem);
+    padding: 1.5rem;
+    text-align: center;
+    background-color: transparent;
+    /* Erst auf der deckenden Fläche */
+    animation: sm24-blende-buehne-ein 160ms linear calc(var(--b) - 100ms) both;
+  }
+
+  .sm24-blende[data-phase='auf'] .sm24-blende-buehne {
+    /* Schnell weg, damit nichts über der neuen Seite steht */
+    animation: sm24-blende-buehne-aus calc(var(--auf) * 0.3) var(--kurve-standard) both;
+  }
+
+  @keyframes sm24-blende-buehne-ein {
+    from { opacity: 0; }
+  }
+
+  @keyframes sm24-blende-buehne-aus {
+    to { opacity: 0; transform: var(--buehne-nach, scale(0.96)); }
+  }
+
+  .sm24-blende-rahmen {
+    position: relative;
+    width: min(84vw, 38rem, 56svh);
+  }
+
+  /* Passermarken fahren aus den Ecken auf die Zeichnung zu */
+  .sm24-blende-passer {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: 0 solid oklch(var(--foreground) / 0.55);
+    --von-deckkraft: 0;
+    animation: sm24-blende-weg 460ms var(--kurve-enter) var(--b) both;
+  }
+
+  .sm24-blende-passer[data-ecke='lo'] {
+    top: -0.75rem;
+    left: -0.75rem;
+    border-width: 1.5px 0 0 1.5px;
+    --von: translate3d(-1.5rem, -1.5rem, 0);
+  }
+
+  .sm24-blende-passer[data-ecke='ro'] {
+    top: -0.75rem;
+    right: -0.75rem;
+    border-width: 1.5px 1.5px 0 0;
+    --von: translate3d(1.5rem, -1.5rem, 0);
+  }
+
+  .sm24-blende-passer[data-ecke='lu'] {
+    bottom: -0.75rem;
+    left: -0.75rem;
+    border-width: 0 0 1.5px 1.5px;
+    --von: translate3d(-1.5rem, 1.5rem, 0);
+  }
+
+  .sm24-blende-passer[data-ecke='ru'] {
+    bottom: -0.75rem;
+    right: -0.75rem;
+    border-width: 0 1.5px 1.5px 0;
+    --von: translate3d(1.5rem, 1.5rem, 0);
+  }
+
+  .sm24-blende-zeichnung {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Zeitpunkte der Zeichnung (`--v`) laufen gestaucht, damit sie steht, bevor die Blende öffnet */
+  .sm24-blende-linie {
+    stroke: oklch(var(--foreground) / 0.92);
+    stroke-width: 1.6;
+    stroke-dasharray: 1;
+    animation: sm24-blende-linie 460ms var(--kurve-draw) calc(var(--b) + var(--v, 0ms) * 0.6) both;
+  }
+
+  .sm24-blende-linie[data-dick] {
+    stroke-width: 3.5;
+  }
+
+  .sm24-blende-punkt {
+    fill: oklch(var(--foreground) / 0.4);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sm24-blende-punkt 280ms var(--kurve-enter) calc(var(--b) + var(--v, 0ms) * 0.6) both;
+  }
+
+  .sm24-blende-linie[data-ton='akzent'] {
+    stroke: oklch(var(--accent));
+  }
+
+  .sm24-blende-linie[data-ton='signal'] {
+    stroke: oklch(var(--primary));
+  }
+
+  .sm24-blende-linie[data-ton='leise'] {
+    stroke: oklch(var(--foreground) / 0.32);
+    stroke-width: 1.2;
+  }
+
+  .sm24-blende-punkt[data-ton='akzent'] {
+    fill: oklch(var(--accent));
+  }
+
+  .sm24-blende-punkt[data-ton='signal'] {
+    fill: oklch(var(--primary));
+  }
+
+  /* Deckt verborgene Teile ab (der Riegel im Schlosskasten) */
+  .sm24-blende-deckel {
+    fill: oklch(var(--background));
+  }
+
+  .sm24-blende-weg {
+    animation: sm24-blende-weg calc(var(--d, 520ms) * 0.75) var(--k, var(--kurve-enter)) calc(var(--b) + var(--v, 0ms) * 0.6) both;
+  }
+
+  .sm24-blende-titel {
+    margin: 0;
+    max-width: min(92vw, 16ch);
+    font-size: clamp(2rem, 1.1rem + 3.6vw, 4.5rem);
+    line-height: 1.04;
+    text-wrap: balance;
+    color: oklch(var(--foreground));
+  }
+
+  /* Wortmarke in einer Zeile (ohne Rubrik): kleiner, damit sie auch am Telefon ganz steht */
+  .sm24-blende-titel[data-marke] {
+    max-width: 92vw;
+    font-size: clamp(1.5rem, 0.6rem + 4vw, 4rem);
+  }
+
+  .sm24-blende-wort {
+    display: inline-block;
+    animation: sm24-maske 560ms var(--kurve-enter) calc(var(--b) + 120ms) both;
+  }
+
+  .sm24-blende-kante {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    margin-inline: -1.5rem;
+  }
+
+  .sm24-blende-strich {
+    flex: 1;
+    height: 1.5px;
+    background-color: oklch(var(--primary));
+    transform-origin: 0 50%;
+    animation: sm24-blende-strich 320ms var(--kurve-draw) calc(var(--b) + 60ms) both;
+  }
+
+  .sm24-blende-strich[data-seite='rechts'] {
+    animation-delay: calc(var(--b) + 440ms);
+  }
+
+  @keyframes sm24-blende-strich {
+    from { transform: scaleX(0); }
+  }
+
+  .sm24-blende-profil {
+    flex: none;
+    width: min(36vw, 12rem);
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke: oklch(var(--primary));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: sm24-blende-linie 320ms linear calc(var(--b) + 260ms) both;
+  }
+
+  @keyframes sm24-blende-linie {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes sm24-blende-punkt {
+    from { transform: scale(0); }
+  }
+
+  @keyframes sm24-blende-weg {
+    from { transform: var(--von, none); opacity: var(--von-deckkraft, 1); }
+    to { transform: var(--nach, none); opacity: 1; }
+  }
+}
+
+/* Unter der Blende wechselt die Seite ohne View Transition (auch ein gemeinsames Element flöge sonst über sie).
+   Ohne Ebene, damit die Regel die Seitenwechsel-Regeln in globals.css über die Spezifität schlägt. */
+:root[data-blende]::view-transition-group(*),
+:root[data-blende]::view-transition-old(*),
+:root[data-blende]::view-transition-new(*) {
+  animation: none;
+}

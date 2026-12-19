@@ -73,6 +73,16 @@ export const PORTAL_BEREICHE: readonly PortalBereich[] = [
       'Profilzylinder messen und wechseln, Schlüssel fotografieren und einschicken, Code finden: was Sie selbst erledigen können und wann wir helfen.',
   },
   {
+    id: 'schluesselarten-erkennen',
+    titel: 'Schlüsselarten erkennen',
+    kurz: 'Ein kleines Spiel am Schlüsselbrett: fünf Schlüssel, Schlösser und Leser erkennen',
+    href: '/informationsportal/schluesselarten-erkennen',
+    icon: 'schluessel-kopieren',
+    eigen: true,
+    beschreibung:
+      'Buntbart, Profilzylinder oder Wendeschlüssel: Erkennen Sie im Spiel am Schlüsselbrett fünf Gegenstände und lesen Sie, woran man jeden erkennt.',
+  },
+  {
     id: 'dokumente',
     titel: 'Dokumente zum Ausdrucken',
     kurz: 'Anleitungen und Prüflisten als PDF, zum Ausdrucken und Abhaken',

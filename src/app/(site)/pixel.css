@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Pixelfiguren und Spiel am Schlüsselbrett (A-187).
+   Die Figuren (src/components/pixel/figuren.ts) tragen Rollen statt Farben: `px-kontur`, `px-glanz`,
+   `px-hell` … `px-signal`. Hier bekommt jede Rolle ein Token: Kontur in Tinte, Stahl im Grauton des
+   Markenblaus, Signal in der Handlungsfarbe. Messing ist Werkstofffarbe und gilt nur für Pixelfiguren
+   (DESIGN.md, Pixelfiguren), nie für Flächen, Text oder Knöpfe.
+   Bewegung nur bei `html[data-bewegung='an']`: Ruhig steht jede Figur sofort in ihrem Endzustand,
+   Funken bleiben aus. Animiert werden nur `transform` und `opacity`.
+   ========================================================================== */
+@layer utilities {
+  :root {
+    --px-kontur: 0.2581 0.041 265.9;
+    --px-glanz: 1 0 0;
+    --px-hell: 0.86 0.012 262;
+    --px-mittel: 0.64 0.02 262;
+    --px-dunkel: 0.44 0.03 262;
+    --px-messing-hell: 0.87 0.09 86;
+    --px-messing: 0.75 0.12 78;
+    --px-messing-dunkel: 0.56 0.1 70;
+    --px-signal-hell: 0.72 0.15 50;
+    --px-signal: var(--primary);
+  }
+
+  .sm24-pixel {
+    image-rendering: pixelated;
+    overflow: visible;
+  }
+
+  .px-kontur { fill: oklch(var(--px-kontur)); }
+  .px-glanz { fill: oklch(var(--px-glanz)); }
+  .px-hell { fill: oklch(var(--px-hell)); }
+  .px-mittel { fill: oklch(var(--px-mittel)); }
+  .px-dunkel { fill: oklch(var(--px-dunkel)); }
+  .px-messing-hell { fill: oklch(var(--px-messing-hell)); }
+  .px-messing { fill: oklch(var(--px-messing)); }
+  .px-messing-dunkel { fill: oklch(var(--px-messing-dunkel)); }
+  .px-signal-hell { fill: oklch(var(--px-signal-hell)); }
+  .px-signal { fill: oklch(var(--px-signal)); }
+
+  /* Wand hinter dem Brett: Punktraster wie Zeichenpapier (wie das HUD-Raster, nur Punkte) */
+  .sm24-spiel-wand {
+    background-image: radial-gradient(circle, oklch(var(--accent) / 0.16) 1px, transparent 1.5px);
+    background-size: 16px 16px;
+    background-position: 8px 8px;
+  }
+
+  /* Funken gibt es nur mit Bewegung; ruhig zeigt der Haken am Brett den Treffer */
+  .sm24-spiel-funken { display: none; }
+
+  :where(:root[data-bewegung='an']) .sm24-spiel-funken { display: block; }
+
+  :where(:root[data-bewegung='an']) .sm24-spiel-funke {
+    opacity: 0;
+    animation: sm24-spiel-funke var(--dauer-enter) var(--kurve-enter) both;
+  }
+
+  @keyframes sm24-spiel-funke {
+    0% { transform: scale(0.4); opacity: 0; }
+    30% { transform: scale(1); opacity: 1; }
+    100% { transform: translateY(-8px) scale(0.85); opacity: 0; }
+  }
+
+  /* Ankunft am Haken: Der Schlüssel fällt ein Stück und pendelt am Haken aus (Drehpunkt oben Mitte) */
+  :where(:root[data-bewegung='an']) .sm24-spiel-ankunft {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: sm24-spiel-ankunft var(--dauer-scene) var(--kurve-standard) both;
+  }
+
+  @keyframes sm24-spiel-ankunft {
+    0% { transform: translateY(-10px); opacity: 0; }
+    30% { transform: translateY(0); opacity: 1; }
+    48% { transform: rotate(9deg); }
+    66% { transform: rotate(-5deg); }
+    84% { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  /* Gegenstand kommt auf den Tresen; falsch geraten: er wackelt kurz */
+  :where(:root[data-bewegung='an']) .sm24-spiel-auflage {
+    animation: sm24-spiel-auflage var(--dauer-slow) var(--kurve-enter) both;
+  }
+
+  @keyframes sm24-spiel-auflage {
+    from { transform: translateY(14px); opacity: 0; }
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-spiel-auflage.sm24-spiel-falsch {
+    animation: sm24-spiel-wackeln var(--dauer-slow) var(--kurve-standard) both;
+  }
+
+  @keyframes sm24-spiel-wackeln {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px) rotate(-3deg); }
+    45% { transform: translateX(6px) rotate(2deg); }
+    70% { transform: translateX(-3px); }
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-spiel-erklaerung {
+    animation: sm24-spiel-erklaerung var(--dauer-base) var(--kurve-enter) both;
+  }
+
+  @keyframes sm24-spiel-erklaerung {
+    from { transform: translateY(6px); opacity: 0; }
+  }
+}

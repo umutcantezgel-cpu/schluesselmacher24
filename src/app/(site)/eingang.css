@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Eingangsvorhang der Startseite (A-176, neu gefasst in A-187; `EingangVorhang`, `INTROSKRIPT`).
+   Ablauf: Gehäuse, Kern und Kammern zeichnen sich (0–0,7 s), Federn und Stifte erscheinen, der Schlüssel fährt ein
+   (0,42–0,9 s), die Stifte heben sich gestaffelt auf die Trennlinie (0,82–1,28 s), die Trennlinie blitzt orange
+   (1,15 s) und läuft als Kante über die ganze Breite, die Wortmarke steigt aus der Maske. Ab 1,4 s öffnet sich der
+   Vorhang an der Trennlinie: obere Hälfte nach oben, untere nach unten (650 ms). Die Ladebewegung im Hero und in
+   den Kacheln (`.sm24-nach-vorhang`) und die Aktionsleiste warten so lange.
+   Ohne `html.sm24-intro` ist der Vorhang nicht da; jede Berührung nimmt die Klasse und damit den Vorhang sofort weg.
+   Compositor zuerst (A-177): Die Hälften bewegen sich nur per transform; `visibility` folgt als eigene Stufe am Ende.
+   Die Zeichnung selbst ist ein Signaturmoment (Linien zeichnen sich per stroke-dashoffset).
+   ========================================================================== */
+@layer utilities {
+  :root {
+    --vorhang-heben: 1.4s;
+    --vorhang-dauer: 650ms;
+    --vorhang-verzug: 1.5s;
+    /* Breite der Zeichnung; auch quer gehaltene Telefone zeigen sie mit der Wortmarke ganz */
+    --auftakt-breite: min(84vw, 36rem, 100svh);
+  }
+
+  .sm24-vorhang {
+    display: none;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    animation: sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;
+  }
+
+  /* Zwei Hälften mit derselben Zeichnung: oben bis zur Trennlinie, unten ab ihr (die Mitte des Bildschirms).
+     Nur sie sind dunkle Fläche (`flaeche-dunkel`); der Vorhang selbst ist durchsichtig, damit die Seite in der
+     Lücke erscheint, sobald sie sich öffnen. */
+  .sm24-vorhang-haelfte {
+    position: absolute;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+  }
+
+  .sm24-vorhang-haelfte[data-haelfte='oben'] {
+    top: 0;
+    bottom: 50%;
+  }
+
+  .sm24-vorhang-haelfte[data-haelfte='unten'] {
+    top: 50%;
+    bottom: 0;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-haelfte[data-haelfte='oben'] {
+    animation: sm24-vorhang-oben var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-haelfte[data-haelfte='unten'] {
+    animation: sm24-vorhang-unten var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;
+  }
+
+  /* Deckung ab dem ersten Bild (A-177): Der Vorhang steht im HTML erst nach Topbar und Kopf; gedrosselt malte das
+     Telefon diese sonst kurz auf Weiß. Dieselben zwei Hälften öffnen sich mit denselben Zeiten und liegen danach
+     ganz unter dem Vorhang. Das gilt, solange er binnen 1,4 s nach dem Body ankommt: Layout und Startseite gehen in
+     einem Zug hinaus (kein Suspense, keine loading.tsx). Das Verbergen am Ende steht in eigener Stufe. Eine Ebene
+     unter dem Vorhang: `body::after` folgt im Malablauf auf ihn und deckte ihn sonst zu. */
+  :where(:root.sm24-intro[data-bewegung='an']) body::before,
+  :where(:root.sm24-intro[data-bewegung='an']) body::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 79;
+    background-color: oklch(var(--surface-ink));
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) body::before {
+    top: 0;
+    bottom: 50%;
+    animation:
+      sm24-vorhang-oben var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both,
+      sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) body::after {
+    top: 50%;
+    bottom: 0;
+    animation:
+      sm24-vorhang-unten var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both,
+      sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;
+  }
+
+  @keyframes sm24-vorhang-oben {
+    to { transform: translate3d(0, -100%, 0); }
+  }
+
+  @keyframes sm24-vorhang-unten {
+    to { transform: translate3d(0, 100%, 0); }
+  }
+
+  /* Verborgen an beiden Enden, nur vorwärts gefüllt: Chromium rechnet die Verzögerung als calc() mit Rundungsrest,
+     der Fortschritt endet bei 0,999…; ein Sprung von visible nach hidden bliebe dann sichtbar und der Vorhang läge
+     bis zum Zeitlimit über der Seite. */
+  @keyframes sm24-vorhang-weg {
+    from, to { visibility: hidden; }
+  }
+
+  /* Zeichnung: Ihre Mitte (die Trennlinie, y 100 von 200) liegt genau auf der Kante zwischen den Hälften */
+  .sm24-auftakt-szene {
+    position: absolute;
+    left: 50%;
+    width: var(--auftakt-breite);
+    height: auto;
+    aspect-ratio: 8 / 5;
+    overflow: visible;
+    transform: translate(-50%, -50%);
+  }
+
+  [data-haelfte='oben'] > .sm24-auftakt-szene {
+    top: 100%;
+  }
+
+  [data-haelfte='unten'] > .sm24-auftakt-szene {
+    top: 0;
+  }
+
+  .sm24-auftakt-gehaeusestift,
+  .sm24-auftakt-kernstift {
+    fill: oklch(var(--accent) / 0.22);
+  }
+
+  /* Der Bart ist gefüllt wie die Fläche: Er deckt die Spitzen der ruhenden Kernstifte ab */
+  .sm24-auftakt-bart {
+    fill: oklch(var(--background));
+  }
+
+  /* Kante: die Trennlinie über die ganze Breite, an der sich der Vorhang öffnet */
+  .sm24-auftakt-kante {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: oklch(var(--primary));
+    opacity: 0;
+  }
+
+  [data-haelfte='oben'] > .sm24-auftakt-kante {
+    bottom: 0;
+  }
+
+  [data-haelfte='unten'] > .sm24-auftakt-kante {
+    top: 0;
+  }
+
+  .sm24-auftakt-marke {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--auftakt-breite) * 0.3125 + 1.5rem);
+    transform: translateX(-50%);
+  }
+
+  .sm24-vorhang-marke {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  /* Bewegung nur mit `sm24-intro` (ohne die Klasse ist der Vorhang ohnehin nicht da) */
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-linie {
+    stroke-dasharray: 1;
+    animation: sm24-auftakt-linie 600ms var(--kurve-draw) var(--auftakt-verzug, 0ms) both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-ein {
+    animation: sm24-auftakt-ein 300ms var(--kurve-enter) var(--auftakt-verzug, 0ms) both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-feder {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation:
+      sm24-auftakt-ein 300ms var(--kurve-enter) 350ms both,
+      sm24-auftakt-feder 220ms var(--kurve-standard) var(--auftakt-verzug, 0ms) both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-stift {
+    animation:
+      sm24-auftakt-ein 300ms var(--kurve-enter) 350ms both,
+      sm24-auftakt-heben 220ms var(--kurve-standard) var(--auftakt-verzug, 0ms) both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-schluessel {
+    animation: sm24-auftakt-schluessel 480ms var(--kurve-enter) 420ms both;
+  }
+
+  /* Signalorange der dunklen Fläche wie die Kante der Übergangsblende */
+  .sm24-auftakt-blitz {
+    color: oklch(var(--primary));
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-blitz {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: sm24-auftakt-blitz 260ms var(--kurve-enter) 1150ms both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-kante {
+    animation: sm24-auftakt-blitz 260ms var(--kurve-enter) 1220ms both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-marke {
+    animation: sm24-maske 700ms var(--kurve-enter) 620ms both;
+  }
+
+  @keyframes sm24-auftakt-linie {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes sm24-auftakt-ein {
+    from { opacity: 0; }
+  }
+
+  @keyframes sm24-auftakt-feder {
+    to { transform: scaleY(0.786); }
+  }
+
+  @keyframes sm24-auftakt-heben {
+    from { transform: translateY(12px); }
+  }
+
+  @keyframes sm24-auftakt-schluessel {
+    from { transform: translateX(-180px); opacity: 0; }
+  }
+
+  @keyframes sm24-auftakt-blitz {
+    from { transform: scaleX(0); opacity: 0; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+
+  /* Ladebewegung darunter wartet, bis der Vorhang aufgeht */
+  :root.sm24-intro[data-bewegung='an'] .sm24-nach-vorhang :is(.sm24-reveal, .sm24-maske-wort, .sm24-draw, .sm24-kachel-ein) {
+    animation-delay: calc(var(--sm24-delay, 0s) + var(--vorhang-verzug));
+  }
+
+  :root.sm24-intro[data-bewegung='an'] .sm24-leiste-ein {
+    animation-delay: calc(250ms + var(--vorhang-verzug));
+  }
+}

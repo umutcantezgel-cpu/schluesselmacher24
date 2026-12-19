@@ -1,10 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { usePathname } from 'next/navigation';
 
-/** `ViewTransition` aus dem React-Canary, das Next 16 zur Laufzeit einbindet (wie in `seitenwechsel.tsx`). */
-const ViewTransition = (React as { ViewTransition?: typeof React.ViewTransition }).ViewTransition;
+import { UebergangsBlende } from './uebergang-blende';
 
 /** So lange gilt nach Zurück und Vor `scroll-behavior: auto`, bis der Browser die alte Scrollhöhe wiederhergestellt hat. */
 export const VERLAUF_SOFORT_MS = 1500;
@@ -36,19 +34,10 @@ function useVerlaufSofort() {
 }
 
 /**
- * Weicher Seitenwechsel (A-176): Eine leere Grenze, die bei jedem neuen Pfad neu entsteht. Damit startet React bei
- * Navigationen über `<Link>` und `router.push` einen View Transition; der Browser blendet die ganze Seite über
- * (`::view-transition-*(root)` in globals.css), Kopf, Topbar, Aktionsleiste und Schwebeknöpfe stehen fest. Die
- * Grenze selbst animiert nichts (`default="none"`). Ohne Browser-Unterstützung, bei „ruhig“ und bei Zurück und
- * Vor im Browser wechselt die Seite sofort (Next-Doku „View transitions“).
+ * Seitenwechsel (A-176, A-187): Zurück und Vor springen sofort an die alte Stelle; jeder Wechsel per Link läuft durch
+ * die Übergangsblende seiner Zielrubrik (`UebergangsBlende`). Ohne Bewegung wechselt die Seite sofort.
  */
 export function SeitenUebergang() {
-  const pfad = usePathname();
   useVerlaufSofort();
-  if (!ViewTransition) return null;
-  return (
-    <ViewTransition key={pfad} default="none">
-      <span hidden />
-    </ViewTransition>
-  );
+  return <UebergangsBlende />;
 }
