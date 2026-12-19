@@ -6,6 +6,7 @@ import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { Accordion } from '@/components/ui/accordion';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { SchrittListe } from '@/components/ui/schritt-liste';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -93,6 +94,7 @@ export function BrancheSeite({ branche }: { branche: Branche }) {
             </li>
           ))}
         </ul>
+        <SeitenMotiv seite={pfad} className="mt-8" />
       </Section>
 
       <Section id="pflichten" labelledBy="pflichten-titel" tone="muted">

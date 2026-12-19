@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { KundenserviceRahmen } from '@/components/kundenservice/rahmen';
 import { RechtsAuszug } from '@/components/kundenservice/rechts-auszug';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { getRubriken, getSettings } from '@/lib/data';
 import { NACHWEIS_ZITATE, ersatzKlassen, nachweisGruppen } from '@/lib/kundenservice/nachweise';
 import { agbAuszug, datenschutzAuszug } from '@/lib/kundenservice/rechtsauszug';
@@ -57,6 +58,7 @@ export default async function BerechtigungsnachweisPage() {
         {/* Zurückstellen oder Ablehnen bei Zweifeln regelt nur AGB § 11 Abs. 2. */}
         {agb && ' Gibt es begründete Zweifel an der Berechtigung, können wir die Leistung zurückstellen oder ablehnen.'}
       </p>
+      <SeitenMotiv seite={kundenservicePfad(SEITE.slug)} className="mt-8" />
 
       <h2>Welcher Weg welchen Nachweis verlangt</h2>
       {gruppen.map((gruppe) => (

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { fotoDerStelle } from '@/components/ui/bildstelle';
@@ -34,6 +35,8 @@ export interface TutorialInhaltProps {
   pdf?: string;
   /** Einbettung der Videos freigeschaltet (Schalter `SM24_VIDEOS`, auf dem Server gelesen; FA-INHALT-01B). */
   videosFrei?: boolean;
+  /** Abbildung nach den Schritten, etwa das Motivbild der Seite (A-186); kein Schrittbild. */
+  nachSchritten?: ReactNode;
 }
 
 /**
@@ -41,7 +44,7 @@ export interface TutorialInhaltProps {
  * Hinweis ohne Adresse, mit Freigabe die Einbettung, die erst nach dem Klick lädt), darunter die nummerierten Schritte mit Bildern. Die Seite ist auch ohne Video
  * vollständig. Weiter führen der Ratgeber, falls er das Thema ausführlich trägt, und die gepflegten Links.
  */
-export function TutorialInhalt({ tutorial, ratgeber, pdf, videosFrei = false }: TutorialInhaltProps) {
+export function TutorialInhalt({ tutorial, ratgeber, pdf, videosFrei = false, nachSchritten }: TutorialInhaltProps) {
   const schritte = belegteSchritte(tutorial);
   const weiter = tutorial.seo.internalLinks.filter(
     (link, index, alle) => link.label.trim() && link.href !== ratgeber?.href && alle.findIndex((l) => l.href === link.href) === index,
@@ -81,6 +84,7 @@ export function TutorialInhalt({ tutorial, ratgeber, pdf, videosFrei = false }: 
             </ol>
           </section>
         )}
+        {nachSchritten}
       </div>
 
       {(ratgeber || pdf || weiter.length > 0) && (

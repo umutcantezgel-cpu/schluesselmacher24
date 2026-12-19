@@ -28,6 +28,7 @@ import { SystemeAbschnitt } from '@/components/zutritt/systeme-abschnitt';
 import { TOR_HINWEIS } from '@/components/zutritt/systeme';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
+import { EintragsMotiv, SeitenMotiv } from '@/components/ui/motivbild';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { Bildkarte } from '@/components/ui/bildkarte';
@@ -350,6 +351,8 @@ export default async function ElektronischeZutrittsloesungenPage() {
 
             {/* Kundenerklärung oben (B28-OBJEKT-01, Briefing S. 13) */}
             <WerOeffnetWas className="mt-6" />
+
+            <SeitenMotiv seite="/elektronische-zutrittsloesungen" className="mt-8" />
           </div>
 
           <div className="lg:col-span-5">
@@ -487,6 +490,9 @@ export default async function ElektronischeZutrittsloesungenPage() {
             );
           })}
         </ol>
+
+        {/* Bild zum Baustein Benutzerverwaltung unter der Liste, nicht in der Zelle (gleich hohe Zeilen) */}
+        <EintragsMotiv seite="/elektronische-zutrittsloesungen" anker="benutzerverwaltung" groesse="breit" className="mt-8" />
 
         {/* Hinweis zu Baustein 10 unter der Liste: In der Zelle machte er sie mehr als
             doppelt so hoch wie ihre Nachbarin, auf dem Tablet blieb daneben eine Lücke. */}

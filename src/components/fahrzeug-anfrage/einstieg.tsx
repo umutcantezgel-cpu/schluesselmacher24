@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { Erreichbarkeit as ErreichbarkeitAnzeige } from '@/components/vertrauen/erreichbarkeit';
 import { getPageContent, getSettings } from '@/lib/data';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
@@ -224,6 +225,8 @@ export async function EinstiegSeite({
                   <p key={absatz}>{absatz}</p>
                 ))}
               </div>
+              {/* Symbolbild der Seite im ersten Abschnitt (A-186) */}
+              {i === 0 && <SeitenMotiv seite={formular.einstieg!} className="mt-8" />}
             </div>
           </div>
         </Section>

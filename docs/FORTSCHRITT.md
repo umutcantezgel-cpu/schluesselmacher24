@@ -70,6 +70,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-19 · A-186, Motivbilder: 102 der Social-Motive stehen jetzt auf ihren Seiten (Ratgeber, Lexikon, Normen,
+  Leistungen, Schließanlagen, Zutritt, Branchen, Kundenservice), jedes mit „Symbolbild“, Alt-Text, ImageObject und in
+  der Bild-Sitemap; KI-Herkunft auch in den Bilddateien (IPTC). Wirkung auf Google erst nach Freigabe der Indexierung.
 - 2026-12-19 · A-185, Social-Bilder F5i: 119 von 253 Posts haben jetzt fertige Bilder (Feed, Story, Google, Karussell);
   9 Bilder abgelehnt, Restlose R01–R05 mit 134 Posts für den nächsten Chrome-Lauf. Veröffentlichen erst nach OK.
 - 2026-12-17 · A-184, Social-Media-Paket der Schmiede: 270 Posts für Q1 2027 mit Belegen, Gemini-Prompts und

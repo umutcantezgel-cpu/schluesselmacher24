@@ -39,6 +39,7 @@ import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { PfeilLink } from '@/components/ui/pfeil-link';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
@@ -247,6 +248,7 @@ export default async function AbusMagtecSeite() {
           </Link>
           .
         </p>
+        <SeitenMotiv seite="/abus-magtec" className="mt-8" />
       </Section>
 
       <Section id="ausfuehrungen" tone="muted" labelledBy="system-titel">

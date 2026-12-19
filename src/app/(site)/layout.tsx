@@ -62,7 +62,10 @@ export const metadata: Metadata = {
   },
   // Außerhalb der Produktion (Vorschau, lokal) auf noindex: Seiten ohne eigene Angabe erben das;
   // Seiten mit eigenem `robots` setzen ohnehin `index: false` (Erg. Leitfaden §4).
-  robots: indexierungErlaubt() ? { index: true, follow: true } : { index: false, follow: false },
+  // Große Bildvorschau und volle Ausschnitte für Suchmaschinen (AUFTRAG Abschnitt 13, A-186).
+  robots: indexierungErlaubt()
+    ? { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 }
+    : { index: false, follow: false },
   ...(googleBestaetigung ? { verification: { google: googleBestaetigung } } : {}),
 };
 

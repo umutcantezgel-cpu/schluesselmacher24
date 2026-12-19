@@ -7,6 +7,7 @@ import { RubrikPausiertHinweis, UnterlagenAusRegel, robotsNachStand } from '@/co
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { ButtonLink } from '@/components/ui/button';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { markenAZ } from '@/components/autoschluessel/fahrzeug-ziel';
 import { FahrzeugUebersicht } from '@/components/fahrzeug-auswahl/fahrzeug-uebersicht';
 import { UEBERSICHT_ANKER } from '@/lib/fahrzeuge/uebersicht';
@@ -118,6 +119,7 @@ export default async function MotorradschluesselPage() {
         <div className="mt-6 max-w-3xl">
           <UnterlagenAusRegel klasse="motorrad" />
         </div>
+        <SeitenMotiv seite={`/${ROUTE}`} className="mt-8" />
         {live ? (
           <div className="mt-8">
             <ButtonLink href={ANFRAGE} pfeil>

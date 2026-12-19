@@ -5,6 +5,9 @@ import { PortalRahmen } from '@/components/portal/rahmen';
 import { getSettings } from '@/lib/data';
 import { lexikon, lexikonAnker, lexikonBereichLabel, lexikonNachBuchstaben } from '@/lib/portal/lexikon';
 import { portalBereich } from '@/lib/portal/seiten';
+import { motivZuAnker } from '@/bilder/motive';
+import { Motivbild } from '@/components/ui/motivbild';
+import { cn } from '@/lib/cn';
 
 const BEREICH = portalBereich('lexikon');
 
@@ -67,43 +70,54 @@ export default async function LexikonPage() {
             {gruppe.buchstabe}
           </h2>
           <div className="divide-y divide-border">
-            {gruppe.eintraege.map((eintrag) => (
-              <article key={eintrag.id} aria-labelledby={lexikonAnker(eintrag.id)} className="py-6">
-                <h3 id={lexikonAnker(eintrag.id)} className="scroll-mt-28 text-title-sm font-bold text-foreground">
-                  {eintrag.begriff}
-                </h3>
-                <p className="mt-1 text-caption text-foreground-muted">
-                  {lexikonBereichLabel(eintrag.bereich)}
-                  {eintrag.auch && eintrag.auch.length > 0 && <> · auch: {eintrag.auch.join(', ')}</>}
-                </p>
-                <div className="prose-sm24 mt-3 max-w-measure">
-                  {eintrag.text.map((absatz) => (
-                    <p key={absatz}>{absatz}</p>
-                  ))}
-                  {(eintrag.mehr || eintrag.siehe.length > 0) && (
-                    <p className="text-small">
-                      {eintrag.mehr && (
-                        <>
-                          Mehr dazu: <Link href={eintrag.mehr.href}>{eintrag.mehr.label}</Link>
-                          {eintrag.siehe.length > 0 && '. '}
-                        </>
-                      )}
-                      {eintrag.siehe.length > 0 && (
-                        <>
-                          Siehe auch:{' '}
-                          {eintrag.siehe.map((id, index) => (
-                            <span key={id}>
-                              {index > 0 && ', '}
-                              <a href={`#${lexikonAnker(id)}`}>{begriffe.get(id) ?? id}</a>
-                            </span>
-                          ))}
-                        </>
-                      )}
+            {gruppe.eintraege.map((eintrag) => {
+              // Motivbild des Begriffs (A-186): ab md rechts neben dem Text, am Telefon darunter.
+              const motiv = motivZuAnker('/informationsportal/lexikon', eintrag.id);
+              return (
+                <article
+                  key={eintrag.id}
+                  aria-labelledby={lexikonAnker(eintrag.id)}
+                  className={cn('py-6', motiv && 'md:grid md:grid-cols-[minmax(0,1fr)_14rem] md:items-start md:gap-x-10')}
+                >
+                  <div className="min-w-0">
+                    <h3 id={lexikonAnker(eintrag.id)} className="scroll-mt-28 text-title-sm font-bold text-foreground">
+                      {eintrag.begriff}
+                    </h3>
+                    <p className="mt-1 text-caption text-foreground-muted">
+                      {lexikonBereichLabel(eintrag.bereich)}
+                      {eintrag.auch && eintrag.auch.length > 0 && <> · auch: {eintrag.auch.join(', ')}</>}
                     </p>
-                  )}
-                </div>
-              </article>
-            ))}
+                    <div className="prose-sm24 mt-3 max-w-measure">
+                      {eintrag.text.map((absatz) => (
+                        <p key={absatz}>{absatz}</p>
+                      ))}
+                      {(eintrag.mehr || eintrag.siehe.length > 0) && (
+                        <p className="text-small">
+                          {eintrag.mehr && (
+                            <>
+                              Mehr dazu: <Link href={eintrag.mehr.href}>{eintrag.mehr.label}</Link>
+                              {eintrag.siehe.length > 0 && '. '}
+                            </>
+                          )}
+                          {eintrag.siehe.length > 0 && (
+                            <>
+                              Siehe auch:{' '}
+                              {eintrag.siehe.map((id, index) => (
+                                <span key={id}>
+                                  {index > 0 && ', '}
+                                  <a href={`#${lexikonAnker(id)}`}>{begriffe.get(id) ?? id}</a>
+                                </span>
+                              ))}
+                            </>
+                          )}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  {motiv && <Motivbild motiv={motiv} groesse="seitlich" className="mt-5 md:mt-1" />}
+                </article>
+              );
+            })}
           </div>
         </section>
       ))}

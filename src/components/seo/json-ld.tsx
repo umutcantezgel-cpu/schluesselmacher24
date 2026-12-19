@@ -241,9 +241,14 @@ function krumenTeil(pageUrl: string, crumbs?: Array<{ href: string; label: strin
 
 /**
  * Ein Ratgeberbeitrag mit seinen sichtbaren Brotkrumen in einem Graphen (eine Webseite je Seite).
- * Organisation und Website stehen im Root-Layout; hier nur Verweise darauf.
+ * Organisation und Website stehen im Root-Layout; hier nur Verweise darauf. `guide.bilder`: absolute Adressen
+ * der Bilder, die der Beitrag sichtbar zeigt.
  */
-export function articleSchema(guide: Guide, crumbs?: Array<{ href: string; label: string }>): Graph {
+export function articleSchema(
+  guide: Guide & { bilder?: readonly string[] },
+  crumbs?: Array<{ href: string; label: string }>,
+): Graph {
+  const bilder = guide.bilder ?? [];
   const articleUrl = `${siteUrl}/ratgeber/${guide.slug}`;
   const krumen = krumenTeil(articleUrl, crumbs);
   return {
@@ -268,6 +273,8 @@ export function articleSchema(guide: Guide, crumbs?: Array<{ href: string; label
         dateModified: guide.updatedAt,
         mainEntityOfPage: { '@id': `${articleUrl}/#webpage` },
         publisher: { '@id': KENNUNG.organisation },
+        // Nur Bilder, die der Beitrag sichtbar zeigt: Kopfbild und Motivbilder im Text (R8, A-186).
+        ...(bilder.length > 0 ? { image: bilder } : {}),
       },
       ...krumen.knoten,
     ]

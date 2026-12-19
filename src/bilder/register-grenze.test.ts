@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -75,5 +75,28 @@ describe('Bildregister: Grenze der Importe', () => {
     const grenzen = clientGrenzen(einstieg);
     expect(grenzen.length).toBeGreaterThan(5);
     expect(grenzen.filter((datei) => erreichbar(datei).has(REGISTER))).toEqual([]);
+  });
+});
+
+/** Alle Quelldateien unter `src`, ohne Tests. */
+function quelldateien(ordner = 'src'): string[] {
+  return readdirSync(ordner, { withFileTypes: true }).flatMap((eintrag) => {
+    const datei = path.join(ordner, eintrag.name);
+    if (eintrag.isDirectory()) return quelldateien(datei);
+    return /\.tsx?$/.test(eintrag.name) && !/\.test\.tsx?$/.test(eintrag.name) ? [datei] : [];
+  });
+}
+
+describe('Motivbilder: Grenze der Importe (A-186)', () => {
+  const MOTIVE = path.normalize('src/bilder/motive.ts');
+
+  it('Selbsttest: der Graph findet die Motivliste hinter der Bildkomponente', () => {
+    expect(erreichbar('src/components/ui/motivbild.tsx').has(MOTIVE)).toBe(true);
+  });
+
+  it('kein Client-Modul erreicht die Motivliste', () => {
+    const clientModule = quelldateien().filter(istClient);
+    expect(clientModule.length).toBeGreaterThan(20);
+    expect(clientModule.filter((datei) => erreichbar(datei).has(MOTIVE))).toEqual([]);
   });
 });

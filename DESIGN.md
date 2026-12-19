@@ -67,6 +67,10 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Feste Seitenverhältnisse (4/3, 3/2, 16/10, 21/9), moderne Formate, nie Layoutverschiebung.
 - Bildstellen, die nur ein Foto des Inhabers füllen kann (Eingang, Anfahrt), entfallen ohne Foto ganz; kein leerer
   Rahmen an ihrer Stelle.
+- Motivbilder (`src/components/ui/motivbild.tsx`, Liste `src/bilder/motive.ts`): 4:3, Unterschrift mit
+  „· Symbolbild“, Alt-Text und ImageObject aus derselben Quelle. `breit` bis 32 rem unter dem Text, `seitlich`
+  14 rem neben einem Lexikon- oder Normeintrag (am Telefon darunter), `kachel` in der Motivreihe mit drei Spalten, ab vier
+  Motiven vier. Ein Motiv steht hinter Formular, Werkzeug und Kaufweg, nie davor; je Seite ohne Anker höchstens zwei.
 
 ## Bewegung
 - Dauern 120/200/300/400/600/900 ms; Kurven standard `cubic-bezier(0.2,0,0,1)`, enter `(0.16,1,0.3,1)`,

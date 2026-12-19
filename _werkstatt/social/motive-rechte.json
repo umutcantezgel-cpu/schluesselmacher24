@@ -1,0 +1,716 @@
+[
+ {
+  "id": "autoschluessel-kunststoffkopf-zweitschluessel",
+  "herkunft": "SW-270101-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_101cfeb5819c2d11.jpeg",
+  "sha256_original": "da5f6eaae783d596c20eff45133d7f74412851dbd289d5cee215bf1771ffef94",
+  "bytes_master": 36952
+ },
+ {
+  "id": "doppelzylinder-messing-feile",
+  "herkunft": "SW-270102-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d5dcf992b75b25bf.jpeg",
+  "sha256_original": "2e58aa009c42b89028cfc71ae4b138d4f18dc51a1cfee800c668da0b5fc77847",
+  "bytes_master": 108070
+ },
+ {
+  "id": "tuer-profilzylinder-langschild-edelstahl",
+  "herkunft": "SW-270103-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_527504ac3fa6d072.jpeg",
+  "sha256_original": "9e1a1938888486cb95f58631c686827a5058d702308e78f3dd2e14f8f02eb8c4",
+  "bytes_master": 85638
+ },
+ {
+  "id": "gleichschliessung-schluesselring-haende",
+  "herkunft": "SW-270103-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_8ac06daa45aac115.jpeg",
+  "sha256_original": "ac6d7dc9d9720ca9731a54bc5a93b9e721f9896229f79b4c6d9082d2b8996ce0",
+  "bytes_master": 80924
+ },
+ {
+  "id": "profilzylinder-pflegen-rosette-schluessel",
+  "herkunft": "SW-270103-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_1339796be8919ebd.jpeg",
+  "sha256_original": "556daaa093514ac2fd78d7da80b992856f4b63ebf84572299ef99ba8a37ad24c",
+  "bytes_master": 65936
+ },
+ {
+  "id": "schliessanlage-schliessplan-blatt",
+  "herkunft": "SW-270104-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_8e62e0a6a7b4d816.jpeg",
+  "sha256_original": "1df04ddbe7f920b99d20c8ff793c62dff163f4674fd3ffaf91c3c3accddd6433",
+  "bytes_master": 149796
+ },
+ {
+  "id": "berechtigungsnachweis-karte-schluessel",
+  "herkunft": "SW-270104-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_4f038a728a650775.jpeg",
+  "sha256_original": "4ec15bddbde03103af0cc610dea5dcf2cbb9f664b30fe8e9ced5519fafcf96c4",
+  "bytes_master": 28028
+ },
+ {
+  "id": "halbzylinder-messing-stahlschrank",
+  "herkunft": "SW-270105-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_df2f3e45ed93d60a.jpeg",
+  "sha256_original": "f6bec3c8b49d567dda0224edea5e158b538dceb3d8233ef8b31142f368f67bb4",
+  "bytes_master": 20384
+ },
+ {
+  "id": "schluessel-fotografieren-heller-untergrund",
+  "herkunft": "SW-270106-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_fe980db59db00947.jpeg",
+  "sha256_original": "164f041206798f4ba81b80a53ae9880eabed24edc76a3b7cebdbeb1fb9de48ed",
+  "bytes_master": 31064
+ },
+ {
+  "id": "schliessplan-schluessel-zylinder-papier",
+  "herkunft": "SW-270106-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e44b4ca924f8ec57.jpeg",
+  "sha256_original": "3554d4eb361eafd1b363057344e5fecabfd85ebe5ce13b51f0f8048ab8682557",
+  "bytes_master": 118924
+ },
+ {
+  "id": "klappschluessel-kopie-ohne-tasten",
+  "herkunft": "SW-270107-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_a6446f3347e03a85.jpeg",
+  "sha256_original": "c4576fa03e2e701a37b8a08c280a53d037836e2270981991c255d99f9e771e52",
+  "bytes_master": 99266
+ },
+ {
+  "id": "eingangstuer-stangengriff-mehrfamilienhaus",
+  "herkunft": "SW-270107-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_2948957d41dc07da.jpeg",
+  "sha256_original": "2ff1ddc5e9f20e4226971fe0888b4ac4be6f596d099bbd9357920223b7b887e5",
+  "bytes_master": 98922
+ },
+ {
+  "id": "profilzylinder-messing-schluessel-holz",
+  "herkunft": "SW-270108-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e8aace2bd00eeae9.jpeg",
+  "sha256_original": "b140860f97d1d4a0b8ab9b9aa88f0a9d312b93c73e3cdb939e1d461661730fab",
+  "bytes_master": 81566
+ },
+ {
+  "id": "knaufzylinder-schluessel-drehknauf-messing",
+  "herkunft": "SW-270109-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_47be6034511985b3.jpeg",
+  "sha256_original": "e8a5792175e3e297a8bc1b574f9918e4948e934d0c3f874f4948a6ab23dbc57c",
+  "bytes_master": 92728
+ },
+ {
+  "id": "stulpschraube-profilzylinder-gewinde",
+  "herkunft": "SW-270109-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_c9a4c6b756480c0d.jpeg",
+  "sha256_original": "0e3e99e39deef872cd2bf65cdebc5dfba874794af30a8a5d68dcf3e07925fab0",
+  "bytes_master": 89244
+ },
+ {
+  "id": "schluessel-oelschale-zylinderpflege",
+  "herkunft": "SW-270110-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_3271e09425f7b926.jpeg",
+  "sha256_original": "340b98cc8912c20b0321553112e52b3d0a8ce10a00d8f44bd3a4867f079de872",
+  "bytes_master": 497454
+ },
+ {
+  "id": "zentralschlossanlage-verschiedene-schluessel",
+  "herkunft": "SW-270110-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_498d6d293a1471e1.jpeg",
+  "sha256_original": "3259807272c9ba0328a9a8e986dd8fafe550fc44f3ad9fb5078e09835a5911a1",
+  "bytes_master": 158076
+ },
+ {
+  "id": "gleichschliessend-zylinder-unterschiedliche-laengen",
+  "herkunft": "SW-270110-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_0ab125abfb3baa00.jpeg",
+  "sha256_original": "c80df2228613e9c44396c9b31fa9f086104c560308beb59a4f21935b12effaaa",
+  "bytes_master": 28848
+ },
+ {
+  "id": "sicherungskarte-schliessanlage-nachbestellung",
+  "herkunft": "SW-270111-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_5b892520cbc0d144.jpeg",
+  "sha256_original": "7d44b2a9f15ae22ad55ca816232dae18d0a6c03de041285cb50a3be94f67b1cb",
+  "bytes_master": 104850
+ },
+ {
+  "id": "profilzylinder-messing-laenge-messen",
+  "herkunft": "SW-270112-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_7538ee9b5da8ac41.jpeg",
+  "sha256_original": "bed689a2ecbdd47462e2abe49c91e08561628bb95b65668eeb9f3e3a161c9393",
+  "bytes_master": 107938
+ },
+ {
+  "id": "haende-halten-schluessel-nach-code",
+  "herkunft": "SW-270113-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e97c25eddffb5b18.jpeg",
+  "sha256_original": "373936fea3aeb55699da175bb85d500f068e802e878a4fb76632d524abd835fe",
+  "bytes_master": 71144
+ },
+ {
+  "id": "gehaeuseumbau-platine-schluesselgehaeuse",
+  "herkunft": "SW-270113-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_b19040e8d75e8da7.jpeg",
+  "sha256_original": "b4ecaf66243530a26a0cc0e0036790392f231eca8848c6d4dc421f9f901e527f",
+  "bytes_master": 55714
+ },
+ {
+  "id": "autoschluessel-gehaeuse-defekt-ersatz",
+  "herkunft": "SW-270114-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_ca76d112dd8939f7.jpeg",
+  "sha256_original": "4db5d73d148b8776dcab59f9ad32c4fb4c0477b19da73191475dc97c3426d2f9",
+  "bytes_master": 88596
+ },
+ {
+  "id": "autoschluessel-stahlbart-verloren",
+  "herkunft": "SW-270114-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_40b60369e2a90d02.jpeg",
+  "sha256_original": "e1da4520d6456f65e8cdfc48158780f9543b4d4733672a835053d46a95366b00",
+  "bytes_master": 71336
+ },
+ {
+  "id": "schliessanlagenschluessel-verloren-schluesselbund",
+  "herkunft": "SW-270114-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_241d4d6d4896475f.jpeg",
+  "sha256_original": "6b8ff993369bd16cd8214655459c60d2726cb7853ef5d0d93624ef7fb8baa649",
+  "bytes_master": 104028
+ },
+ {
+  "id": "fluchttuer-querstange-stahl",
+  "herkunft": "SW-270115-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_212508e6567b2966.jpeg",
+  "sha256_original": "8c2a64729ebe9663d944c33e9117badea8c152d4e91780b9d1dee25ce3e88165",
+  "bytes_master": 12684
+ },
+ {
+  "id": "elektronischer-profilzylinder-schluesselanhaenger",
+  "herkunft": "SW-270115-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_7f3294b0eacacb25.jpeg",
+  "sha256_original": "7b6af824ef5e23976c2599fe84f1a4cdd590057fe5dbbd46ecb23baf956d1798",
+  "bytes_master": 93376
+ },
+ {
+  "id": "doppelzylinder-messing-schliessbart",
+  "herkunft": "SW-270116-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_34dd0e5dc6134cf0.jpeg",
+  "sha256_original": "243b5b8481e505f5ad9004757f5cd20d60d2a53c1a00f7085e2f506f9edaf447",
+  "bytes_master": 94200
+ },
+ {
+  "id": "doppelzylinder-stahl-not-gefahrenfunktion",
+  "herkunft": "SW-270116-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_423f73c9c1d7b937.jpeg",
+  "sha256_original": "5eb9f31e73ddabc33cae562bbf02910b0dc4f186614d4349af4854e0ecee77be",
+  "bytes_master": 114786
+ },
+ {
+  "id": "halbzylinder-stahl-freilauf",
+  "herkunft": "SW-270119-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_f9138c4a02853411.jpeg",
+  "sha256_original": "8e34bc585fc40c356c75685db28069c08c04da41c11a8fea30c32203c099d935",
+  "bytes_master": 61974
+ },
+ {
+  "id": "schluessel-einschicken-tuch-verpacken",
+  "herkunft": "SW-270120-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_c23f1bee2d301f2d.jpeg",
+  "sha256_original": "058d124eebbcc24eb8cac10b4bac6ac31e2f4404aadf2704b10c19a035f5f936",
+  "bytes_master": 117864
+ },
+ {
+  "id": "autoschluessel-gehaeuse-leer-customizing",
+  "herkunft": "SW-270120-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_2c45220d41cbf728.jpeg",
+  "sha256_original": "3bccd7750341abc4fa32fc27ebe2a2cae1ad46804580e97e55f0a9f72d6cea75",
+  "bytes_master": 297108
+ },
+ {
+  "id": "smart-key-notschluessel",
+  "herkunft": "SW-270121-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d85ff74e3f2e8ae1.jpeg",
+  "sha256_original": "159f6a30f3c778675ef01fbd157344f6fdda703242499933d2774808a319961e",
+  "bytes_master": 90358
+ },
+ {
+  "id": "profilzylinder-einsetzen-tuerrosette",
+  "herkunft": "SW-270123-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_b239096452c437d6.jpeg",
+  "sha256_original": "4d42a2d3f971ba39fb8605df9282a4a3cbad0264e1b15b7233a03d569272d0d9",
+  "bytes_master": 60960
+ },
+ {
+  "id": "mechanik-oder-elektronik-zylinder-karte",
+  "herkunft": "SW-270124-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_0cd586c9d8e334dd.jpeg",
+  "sha256_original": "cdfe2d17e6d62c59c82cfa3123fe8d1fa463d135837a5de931970edf595e00be",
+  "bytes_master": 58396
+ },
+ {
+  "id": "generalhauptschluesselanlage-drei-messingschluessel",
+  "herkunft": "SW-270124-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_fb1d37884ad15e7a.jpeg",
+  "sha256_original": "a5249387ceaefff008c558a4f1e5a7756e85773d3dca3a9deee36c23eeae620d",
+  "bytes_master": 73070
+ },
+ {
+  "id": "schluessel-ohne-ring-einschicken",
+  "herkunft": "SW-270124-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e1500786477734b5.jpeg",
+  "sha256_original": "6904d0cece1db8f2a560233ddb4c5a20d68f3a18aa910228008ef61f7f5c83ce",
+  "bytes_master": 65558
+ },
+ {
+  "id": "hotelflur-notausgang-druckstange",
+  "herkunft": "SW-270126-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_48346be1294f12c8.jpeg",
+  "sha256_original": "96271d8eaad8066b895116c075ff9ac7b2256d68fc9a5ac5faa57b5507ec678a",
+  "bytes_master": 96314
+ },
+ {
+  "id": "doppelprofilzylinder-messen-schraube",
+  "herkunft": "SW-270127-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_4dca32a39facee9b.jpeg",
+  "sha256_original": "e27b44125961cdd910c74dd299ff60cb683f67cb0e09b1b9b21a027189c1777e",
+  "bytes_master": 139496
+ },
+ {
+  "id": "funkschluessel-knopfzelle-gehaeuse-offen",
+  "herkunft": "SW-270127-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_573243b5c953d7c5.jpeg",
+  "sha256_original": "35843ff8c34756eb34aa7bcdb39960d51c3ed9c25cc63a9c3e67e21a3d0ee635",
+  "bytes_master": 87414
+ },
+ {
+  "id": "schluesselbart-fraesen-metallschluessel",
+  "herkunft": "SW-270128-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d59b82ba25b3bbea.jpeg",
+  "sha256_original": "d5da2900e18ed29400332ce79c79380a97ef5a58ca7222f830b652794e4fb95b",
+  "bytes_master": 115788
+ },
+ {
+  "id": "briefkasten-rundschloss-codelinie",
+  "herkunft": "SW-270128-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_dc213e02aca16cf4.jpeg",
+  "sha256_original": "bcec491d2620ae513f9a784aa9ccc3b796f4491cfa530998b9fc39c59336d1c7",
+  "bytes_master": 164126
+ },
+ {
+  "id": "tuerschliesser-obenliegend-metall",
+  "herkunft": "SW-270129-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_4b13c363cb4b8db4.jpeg",
+  "sha256_original": "760abd6caebb3dc278fd9f87c054c193380401b62eeada7b67f2a99eb0048403",
+  "bytes_master": 65986
+ },
+ {
+  "id": "einsteckschloss-kleinteile-metallschale",
+  "herkunft": "SW-270129-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_9058ef4df33a27d6.jpeg",
+  "sha256_original": "906fb3aa7efedb63fe97296fbe2bc7f8ea0141d89dc8822b9875aaf89a9476cc",
+  "bytes_master": 126606
+ },
+ {
+  "id": "schluesselprofil-schluessel-filz",
+  "herkunft": "SW-270130-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_7f0cf609246f5a4c.jpeg",
+  "sha256_original": "b91345174ecda79b4648495f65ee771840db4d559ebc2fb941675070299a0609",
+  "bytes_master": 112336
+ },
+ {
+  "id": "schluesselcode-metallschrank-flur",
+  "herkunft": "SW-270131-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_996ec2b9ad6354e6.jpeg",
+  "sha256_original": "e34b6fee89bf0a94714869a8213f8ed1e75e008c8e1aa0c64ee942973ae43de4",
+  "bytes_master": 56786
+ },
+ {
+  "id": "profilzylinder-schiefer-schluessel",
+  "herkunft": "SW-270131-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_091c829cf959294e.jpeg",
+  "sha256_original": "9b3009cb1a5023d092275f74f118dd5545ee3f19612227eae0c7674f672a7208",
+  "bytes_master": 194924
+ },
+ {
+  "id": "moebelschluessel-zylinder-metall",
+  "herkunft": "SW-270201-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_8a9e89017b29bf67.jpeg",
+  "sha256_original": "dd459da3cf54b248ee108a238d17dee72d5c725a2cd9eb28a5924f805b303274",
+  "bytes_master": 78712
+ },
+ {
+  "id": "schutzbeschlag-langschild-tuer",
+  "herkunft": "SW-270201-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_4d73273565364c90.jpeg",
+  "sha256_original": "2305b5e2c88801cbadacf5e9388ab827c64988ab4573a0c024277307b6247562",
+  "bytes_master": 63382
+ },
+ {
+  "id": "pflegeheim-flur-tuerschliesser",
+  "herkunft": "SW-270202-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_9f68b9de2adf46ed.jpeg",
+  "sha256_original": "58fb7940f3a0338e822334a4740ab1aefcd1eedd5d24b4a6324d71b5da9e1592",
+  "bytes_master": 32116
+ },
+ {
+  "id": "funkschluessel-gehaeuse-platine-tasten",
+  "herkunft": "SW-270204-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_5801da948f6bc9d6.jpeg",
+  "sha256_original": "4be70b76732467823b917b374bc588722d4c49a9fb16c42c565cea42650f8cd9",
+  "bytes_master": 129812
+ },
+ {
+  "id": "schluessel-nach-vorlage-leinentuch",
+  "herkunft": "SW-270204-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_43f1ab840f3b51e8.jpeg",
+  "sha256_original": "f0548e9f0648fe7894cb5945432cbef7b327474ab2c08023daeec6422353fb3f",
+  "bytes_master": 107302
+ },
+ {
+  "id": "elektromechanisches-einsteckschloss-schliessblech",
+  "herkunft": "SW-270205-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_df45dcadfa91ac01.jpeg",
+  "sha256_original": "de991d01c7ba6de9c27bc0531e767e3c65b88a040bfde5dc5d9aefbed5bdde3d",
+  "bytes_master": 119190
+ },
+ {
+  "id": "obenliegender-tuerschliesser-gestaenge",
+  "herkunft": "SW-270206-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_9df61a7fd1cd333d.jpeg",
+  "sha256_original": "e91c2f4793c6f62fc92998fc6afbfeb618a6043b186f453d8c049749622f2f3c",
+  "bytes_master": 107920
+ },
+ {
+  "id": "schluesselfraesmaschine-leere-spannbacken",
+  "herkunft": "SW-270206-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_f9acb656412f21b3.jpeg",
+  "sha256_original": "cf30d4d0ff15f67f575c9072622581e3ffa02413816e4bc50b88e18ccbdb8887",
+  "bytes_master": 116754
+ },
+ {
+  "id": "gleichschliessende-zylinder-ein-schluessel",
+  "herkunft": "SW-270207-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_f2674ead8bf1c128.jpeg",
+  "sha256_original": "2e2b855f261e30d25ec351949c7b43a6dea2e0112880624f368e2c258f78bd98",
+  "bytes_master": 161348
+ },
+ {
+  "id": "schluessel-einschicken-ohne-schluesselring",
+  "herkunft": "SW-270208-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e31e942035d179a9.jpeg",
+  "sha256_original": "7511545a75bec7197576a6bb7f3843c0ff59b0e3f96214f5e49fb2e3e0973c2b",
+  "bytes_master": 82300
+ },
+ {
+  "id": "profilzylinder-tausch-nach-schluesselverlust",
+  "herkunft": "SW-270208-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e05bb03a4a41f215.jpeg",
+  "sha256_original": "5daded6e5b904002b300436c3cbb6a15604530a9eed9af4ed8127f219c5a7ed1",
+  "bytes_master": 76896
+ },
+ {
+  "id": "geschuetztes-profil-schluessel-holz",
+  "herkunft": "SW-270209-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_91b43a3e70076ad4.jpeg",
+  "sha256_original": "c75c4623e1276bb5290e659972fa6452111a9742f7f1ede2057256493579a793",
+  "bytes_master": 98834
+ },
+ {
+  "id": "gleichschliessende-messingschluessel-leinen",
+  "herkunft": "SW-270210-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d8268c5654bb68e3.jpeg",
+  "sha256_original": "47cb61f6268d4968101777be53205cf0b8ebbe6bc4526d0268a4c4216b560018",
+  "bytes_master": 291646
+ },
+ {
+  "id": "tuerfalle-stulp-schraubendreher-reparatur",
+  "herkunft": "SW-270210-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_86ff93c80e69ec1c.jpeg",
+  "sha256_original": "f7b9836238a73dd822eb93df1d9ac8cf77ed1d2b773a22667e05fa6dff798d5d",
+  "bytes_master": 86536
+ },
+ {
+  "id": "motorradschluessel-schwarzer-kopf-ledersitz",
+  "herkunft": "SW-270210-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e6da94679b94d1fa.jpeg",
+  "sha256_original": "14c507efd29e3d55bbba9a07bc0f02f1e1d564b2ab3ce0ebaef544be8f677bf1",
+  "bytes_master": 136412
+ },
+ {
+  "id": "autoschluessel-nasse-autotuer-fahrzeugoeffnung",
+  "herkunft": "SW-270211-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_be92b5e05b8085db.jpeg",
+  "sha256_original": "65df52e85336c223eda8c6dc87a0b8c453c06908ddad22c6eb6662e28782452a",
+  "bytes_master": 81564
+ },
+ {
+  "id": "mehrfachverriegelung-tuerkante-treppenhaus",
+  "herkunft": "SW-270214-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_938fcd2dd77aea2f.jpeg",
+  "sha256_original": "14c885a1eb28ef7f233503cfe563e4b7b8b986fbd95a0507e13d30dbab6281cc",
+  "bytes_master": 49182
+ },
+ {
+  "id": "gleichschliessende-profilzylinder-schluessel-eiche",
+  "herkunft": "SW-270214-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_9d0e0f2aa5dce380.jpeg",
+  "sha256_original": "484b683e16e8b8ea2c7e1a1cc3b42cd1b97e9c312904602771b6a2de0cd47d2c",
+  "bytes_master": 142416
+ },
+ {
+  "id": "messingschluessel-hand-bestellung-lieferung",
+  "herkunft": "SW-270215-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d29dd5f538dc852b.jpeg",
+  "sha256_original": "0604d612688f5e7251beb14222c5474bd77921cf76fc0bf80a21def5886f73fe",
+  "bytes_master": 131868
+ },
+ {
+  "id": "schluessel-gruppen-filzmatte-hs-ghs",
+  "herkunft": "SW-270217-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_49a5961c0f53f5e4.jpeg",
+  "sha256_original": "9503b9c0bcb4692ae2aabd66a4a26e6e53fb74ddbce384758a2dba56cbb5280e",
+  "bytes_master": 346926
+ },
+ {
+  "id": "schliesszylinder-messing-schluessel-feile",
+  "herkunft": "SW-270220-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_10c4c606a99e8873.jpeg",
+  "sha256_original": "197ee9ded6955a8fb6809b7d52500bc39c1fd0ec36e1c500c97405ebc0681d4e",
+  "bytes_master": 153340
+ },
+ {
+  "id": "gleichschliessung-drei-messingzylinder-schluessel",
+  "herkunft": "SW-270221-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_083b8b77a4c63abb.jpeg",
+  "sha256_original": "4214d73a2b966a4e6f301e1ed6e66392e13cc673d124a81454b671a596284a5a",
+  "bytes_master": 254352
+ },
+ {
+  "id": "autoschluessel-gehaeuse-vergleich",
+  "herkunft": "SW-270222-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d94e20d4afbfef2d.jpeg",
+  "sha256_original": "84b8d94e69582aba7a8a26d67af70b72d47854355f93dbaa8917f23e990d05b0",
+  "bytes_master": 111526
+ },
+ {
+  "id": "fluchttueranlage-metallstange-steuergehaeuse",
+  "herkunft": "SW-270226-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_3194ad7f8365d69d.jpeg",
+  "sha256_original": "9de57e983d7b87f06de93c45e06b015f2324d159ff0b488e9c2dc931c5663a1d",
+  "bytes_master": 194582
+ },
+ {
+  "id": "smart-home-schaltmodul-wand",
+  "herkunft": "SW-270227-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e689efeb55257d52.jpeg",
+  "sha256_original": "022ed7a7a64502d2109f5c924c42b71d4e60fe6581c0c04fe78c8de40aeb00a1",
+  "bytes_master": 74950
+ },
+ {
+  "id": "drei-messingschluessel-schliessanlage",
+  "herkunft": "SW-270228-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_0c982faaf7aab484.jpeg",
+  "sha256_original": "6d2733961f04aaff85d90d1fdd25c0c8f245e909cffcfbd16d4c4397fce08d37",
+  "bytes_master": 240560
+ },
+ {
+  "id": "sicherungskarte-nachschluessel",
+  "herkunft": "SW-270301-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_c6e137f2365a0e03.jpeg",
+  "sha256_original": "f4e8fd72779007cddc0a4ea57671456b399beb646818b524fbf46a00ba3463dc",
+  "bytes_master": 95996
+ },
+ {
+  "id": "gleichschliessend-zwei-zylinder-laengen",
+  "herkunft": "SW-270302-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_bc604908310bd410.jpeg",
+  "sha256_original": "c034e2b4a4eebd79d66e1e42b79e6e0bda245d1881fac40a88c534fb7eff6bce",
+  "bytes_master": 100226
+ },
+ {
+  "id": "schublade-schluessel-faecher-schliessanlage",
+  "herkunft": "SW-270303-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_01f08fd450601cdf.jpeg",
+  "sha256_original": "d3cdf6f5e78e777bac57c581df34cf8a5059128c45051e37ab1a5a5410923d6c",
+  "bytes_master": 231656
+ },
+ {
+  "id": "fahrzeug-steuergeraet-mehrfachstecker",
+  "herkunft": "SW-270303-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d6939d7db9f439d5.jpeg",
+  "sha256_original": "70e2cfbed688ce9c631eb8fe049bc653bacc691c3bdb9a6f018d70b58ea6315c",
+  "bytes_master": 105060
+ },
+ {
+  "id": "motorradschluessel-kunststoffkopf-holz",
+  "herkunft": "SW-270304-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_586437d0be3d1a1f.jpeg",
+  "sha256_original": "5d3dec7800d9a1d8475bb46ad36f6e6065f85c0b857c02a02a68759863470ca7",
+  "bytes_master": 81074
+ },
+ {
+  "id": "buntbartschloss-stahlgehaeuse-messingschluessel",
+  "herkunft": "SW-270305-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_71ee1f0b22ff94ea.jpeg",
+  "sha256_original": "f868d22d88a389eb55b47fe746c19159d2476ae70612f8bcd5962b013f9e39ec",
+  "bytes_master": 109326
+ },
+ {
+  "id": "zentralschloss-drei-schluessel-messing",
+  "herkunft": "SW-270306-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_9c2152840284873b.jpeg",
+  "sha256_original": "5802b81227c66a132a4f3f321ea6e09b342d2fdf2b38576aa7aaf2b5a27a89e0",
+  "bytes_master": 122426
+ },
+ {
+  "id": "schluessel-nach-code-messing-stahltisch",
+  "herkunft": "SW-270306-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d974d39901eb4ffa.jpeg",
+  "sha256_original": "c152f846467a108095431055fc59eb4cc2c12df388dfaff52e15a27e74204389",
+  "bytes_master": 104902
+ },
+ {
+  "id": "einzelschliessung-profilzylinder-holzhalter",
+  "herkunft": "SW-270306-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_af7eecc6a6f05ee3.jpeg",
+  "sha256_original": "5fa54aec02566efe5cea91f5252f2890fd2ada1fb98bd783dc4bf8bb6a6592c8",
+  "bytes_master": 68178
+ },
+ {
+  "id": "schliessplan-zeichentisch-holz",
+  "herkunft": "SW-270307-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_be4130d6f8c45027.jpeg",
+  "sha256_original": "bb5cb70466605d00a055c5bf2ebe722887971fde616e5c79d5dcf8e58fb8081c",
+  "bytes_master": 58410
+ },
+ {
+  "id": "zutrittskarte-schluesselanhaenger-holz",
+  "herkunft": "SW-270307-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_8527cfed55dd0c2d.jpeg",
+  "sha256_original": "1f3ad7ec2101cd71ac4e56b3af7a25d6bd35281c73ceed71e9a685d95a5e849a",
+  "bytes_master": 220950
+ },
+ {
+  "id": "codekarte-schluessel-holztisch",
+  "herkunft": "SW-270308-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_88470d122dd90a1e.jpeg",
+  "sha256_original": "1692783eef619fb7007b10f74f83e1cad488894fc4ce6767da394d4454adb78f",
+  "bytes_master": 123676
+ },
+ {
+  "id": "transponder-schluesselanhaenger-metall",
+  "herkunft": "SW-270309-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_71c40eacba4f8df8.jpeg",
+  "sha256_original": "f7b7a4bfa54d712fe1d52f13af76f88413ba41d16451e69d989b6bafcd5cd501",
+  "bytes_master": 37746
+ },
+ {
+  "id": "schluesselcode-vorhaengeschloss-beton",
+  "herkunft": "SW-270310-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e067044f78cf4d57.jpeg",
+  "sha256_original": "f2acaffc1f4f89080424860764d26c00fedd9ca32e02a1451c861f451bf8dfec",
+  "bytes_master": 297092
+ },
+ {
+  "id": "schliessanlage-drei-schluessel-leder",
+  "herkunft": "SW-270310-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_d3a1550b2f41e8c0.jpeg",
+  "sha256_original": "dfa130069b2e5b108788ebb739ca8c6882aa399f3ecd606f3f170b1c644fe394",
+  "bytes_master": 180752
+ },
+ {
+  "id": "autoschluessel-klappschluessel-zwei-haende",
+  "herkunft": "SW-270311-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_a423fe01884d3542.jpeg",
+  "sha256_original": "338ff2a0fa52649b91d20dae94e5714074aa2ff03df46f176e2dd1f2c3474b78",
+  "bytes_master": 31340
+ },
+ {
+  "id": "zutrittskarte-wandleser-hand",
+  "herkunft": "SW-270313-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_b6e71a9d23ce711d.jpeg",
+  "sha256_original": "dcb48a43364fcb268c96b33ad8fc10642862ba22caf4f06feb1873bcbf60e695",
+  "bytes_master": 64402
+ },
+ {
+  "id": "schluesselkopie-schluessel-metallspaene",
+  "herkunft": "SW-270313-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_7ec6da6950edd11d.jpeg",
+  "sha256_original": "d28b83e1fcb8489fe534e213b4c15f98c78724fdd0375a299b194dfd0c5ee521",
+  "bytes_master": 111456
+ },
+ {
+  "id": "gleichschliessung-drei-schluessel-holz",
+  "herkunft": "SW-270315-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_462e9304bcb34a46.jpeg",
+  "sha256_original": "5ad2232c0748930028f3f295993330c314c692316d462fa985d475d3c627638e",
+  "bytes_master": 154506
+ },
+ {
+  "id": "schluessel-vorlage-goldfarben-holz",
+  "herkunft": "SW-270317-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_3d6ce844fd38785d.jpeg",
+  "sha256_original": "d773d02c47d9b676195c0d46580c0ce151f36684cf7b4e583414ed58da9f8ffb",
+  "bytes_master": 143652
+ },
+ {
+  "id": "anlernen-zwei-funkschluessel-holz",
+  "herkunft": "SW-270317-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_041635f8aeb9c09a.jpeg",
+  "sha256_original": "e79c4b2249968e43aab48a7c79ac4bf676fc67142396e2f5a3fac49a049aa90d",
+  "bytes_master": 112508
+ },
+ {
+  "id": "fahrrad-buegelschloss-schluessel",
+  "herkunft": "SW-270318-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_10722582abfa043a.jpeg",
+  "sha256_original": "b56b44b32a8c2ecf8c8239114d270d2c290cbaa2781d585dbe897cf18cb577ed",
+  "bytes_master": 125698
+ },
+ {
+  "id": "kastenzusatzschloss-tuer-messingzylinder",
+  "herkunft": "SW-270319-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_1695bc3d702f59c4.jpeg",
+  "sha256_original": "db24e4431871b503d1eb1e36d396ee9d116d4efe9468e8f874af22a641c20663",
+  "bytes_master": 34134
+ },
+ {
+  "id": "wohnungstuer-bandseitensicherung-bolzen",
+  "herkunft": "SW-270320-3",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_cd5afdeb648a2d36.jpeg",
+  "sha256_original": "7150b427fcc16acd13089fe3e74abadacabb196ade8894ff17f47f6eaf49e978",
+  "bytes_master": 95978
+ },
+ {
+  "id": "benutzergruppen-transponder-leser",
+  "herkunft": "SW-270321-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_c403712a8f739568.jpeg",
+  "sha256_original": "93f3281efcf513a4dbf3acc793f83c888f6472630fc2f6600857d8e44673e86c",
+  "bytes_master": 74046
+ },
+ {
+  "id": "wechselgarnitur-bronze-profilzylinder",
+  "herkunft": "SW-270322-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e83c963d3ec2641a.jpeg",
+  "sha256_original": "747e5f84cf501ad0fb2023f05f056a4799891574c68eb0c024c569793e48d294",
+  "bytes_master": 129012
+ },
+ {
+  "id": "elektronischer-tuerbeschlag-leser",
+  "herkunft": "SW-270323-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_8f4d0652c9458b63.jpeg",
+  "sha256_original": "2fa01a6b49bd1cfe61636f83bf5327ceeba5f1d2f3049ff07e4ba0d6b85d7758",
+  "bytes_master": 102696
+ },
+ {
+  "id": "behoerden-flur-wartebereich",
+  "herkunft": "SW-270323-2",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_bc059371e79fb2db.jpeg",
+  "sha256_original": "28673f47a3bb8eb613f0649f311f40715bd32ba844bfb9023a2e50539c3abf52",
+  "bytes_master": 50622
+ },
+ {
+  "id": "zylinder-karte-mechanisch-elektronisch",
+  "herkunft": "SW-270324-1",
+  "quelle": "_werkstatt/ausbau/bilder/eingang/Gemini_Generated_Image_e7737b7f0897393c.jpeg",
+  "sha256_original": "024d55e5d3c00a988c5bac1ee1aa4e7a317b32e22908240eae0d44182456c1a6",
+  "bytes_master": 197456
+ }
+]

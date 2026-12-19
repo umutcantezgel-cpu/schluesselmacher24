@@ -8,6 +8,7 @@ import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { getFahrzeugkatalog, getPageContent, getRubrik, getSettings, getUmbauBeispiele } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
@@ -110,6 +111,7 @@ export default async function AutoschluesselGehaeusePage() {
             Funkschlüssel und Gehäuse im Überblick
           </Link>
         </p>
+        <SeitenMotiv seite={`/${ROUTE}`} className="mt-8" />
         {/* Tutorial-Hinweis (FA-INHALT-01B): erscheint erst mit veröffentlichtem Tutorial zum Gehäuseumbau. */}
         <TutorialHinweisSeite verweise={tutorials} ort="autoschluessel-gehaeuse" className="mt-8 max-w-3xl" />
       </Section>

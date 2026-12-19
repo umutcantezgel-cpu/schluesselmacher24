@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section } from '@/components/layout/section';
 import { getCollection, getSettings } from '@/lib/data';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
 
 /*
@@ -42,6 +43,8 @@ export default async function SchliessplanSeite() {
       />
       <Section tight>
         <SchliessplanPlaner hilfe={hilfeAus(await getSettings())} katalog={katalog} />
+        {/* Symbolbild unter dem Planer, damit das Werkzeug oben bleibt (A-186) */}
+        <SeitenMotiv seite="/schliessanlagen/konfigurator/schliessplan" className="mt-12" />
       </Section>
     </>
   );

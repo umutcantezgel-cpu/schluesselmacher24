@@ -13,6 +13,7 @@ import { Alert } from '@/components/ui/alert';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { fotoDerStelle, mitFoto } from '@/components/ui/bildstelle';
 import { ButtonLink } from '@/components/ui/button';
+import { EintragsMotiv, SeitenMotiv } from '@/components/ui/motivbild';
 import { artikelAnfragePfad, produktJsonLd, versandartenFuer } from '@/lib/artikel';
 import { BKS_PZ88_ARTIKEL_ID } from '@/lib/artikel-seiten';
 import { PZ88_NACHBESTELLUNG } from '@/lib/bks-pz88/kern';
@@ -251,6 +252,7 @@ export default async function BksPz88Seite() {
       <Section id="beschreibung" labelledBy="beschreibung-titel" tight>
         <SectionHeading id="beschreibung-titel" title="Beschreibung" lead={artikel.description} />
         <p className="mt-4 max-w-[797px] text-body leading-relaxed text-foreground">{TEXT.kurz}</p>
+        <SeitenMotiv seite="/bks-pz-88" className="mt-8" />
 
         <h3 className="mt-10 text-title-sm font-semibold text-foreground">Verschiedenschließend oder gleichschließend?</h3>
         <ul className="mt-4 grid gap-6 md:grid-cols-2 md:gap-gutter">
@@ -269,6 +271,7 @@ export default async function BksPz88Seite() {
             <p className="mt-4 text-small leading-relaxed text-foreground-muted">{TEXT.gleich}</p>
           </li>
         </ul>
+        <EintragsMotiv seite="/bks-pz-88" anker="gleichschliessend" groesse="breit" className="mt-8" />
 
         <h3 className="mt-10 text-title-sm font-semibold text-foreground">Not- und Gefahrenfunktion</h3>
         <ul className="mt-4 grid gap-6 md:grid-cols-2 md:gap-gutter">

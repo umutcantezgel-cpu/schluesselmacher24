@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { alleMotiveDerSeite } from '@/bilder/motive';
 import { defaults } from '@/lib/data/defaults';
 import { ANFRAGE_FORMULAR } from '@/lib/fahrzeuge/anfrage-klassen';
 import { ortsseiteGruende, type Leistungsweg } from '@/lib/rechtliches/indexierung';
+import { motivAdresse } from '@/lib/seo/motiv-schema';
+import { getSiteUrl } from '@/lib/site-url';
 import type { CityPage, CodeLine, Guide, ServicePage, ShopHersteller, ShopKategorie, StandardArticle, Tutorial, VehicleMake } from '@/lib/types';
 import codeLinesJson from '../../content/code-lines.json';
 import vehiclesJson from '../../content/vehicles.json';
@@ -516,5 +519,16 @@ describe('Canonical und „Nicht in Suchmaschinen aufnehmen“ aus dem Admin (FA
     } finally {
       aufraeumen();
     }
+  });
+
+  it('nennt je Seite genau die dort sichtbaren Motivbilder als Bild-Sitemap, mit der Adresse des Masters (A-186)', async () => {
+    const eintraege = await sitemap();
+    const pfad = (url: string) => url.slice(getSiteUrl().length) || '/';
+    for (const eintrag of eintraege) {
+      expect(eintrag.images ?? [], eintrag.url).toEqual(alleMotiveDerSeite(pfad(eintrag.url)).map(motivAdresse));
+    }
+    const lexikon = eintraege.find((eintrag) => pfad(eintrag.url) === '/informationsportal/lexikon');
+    expect(lexikon?.images?.length).toBeGreaterThan(10);
+    expect(eintraege.filter((eintrag) => eintrag.images?.length).length).toBeGreaterThan(5);
   });
 });

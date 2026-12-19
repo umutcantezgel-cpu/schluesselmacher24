@@ -6,6 +6,7 @@ import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -125,6 +126,9 @@ export default async function ZutrittKonfiguratorPage(props: {
               objectPhotos: settings.retentionDays.projectDocuments,
             }}
           />
+
+          {/* Symbolbild nach dem Formular, damit die Fragen oben bleiben (A-186) */}
+          <SeitenMotiv seite={`/${ROUTE}`} className="mt-12" />
         </div>
       </Section>
 

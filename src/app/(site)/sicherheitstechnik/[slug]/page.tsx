@@ -10,6 +10,7 @@ import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { LeistungsWissen, zeigtWissen } from '@/components/leistung/leistungs-wissen';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { KategorieArtikelAbschnitt, ladeKategorieArtikel } from '@/components/shop/kategorie-artikel-abschnitt';
@@ -175,6 +176,9 @@ export default async function SecurityDetailPage(props: PageProps) {
               </li>
             ))}
           </ul>
+
+          {/* Motivbild der Leistung (A-186), am Telefon unter der Liste */}
+          <SeitenMotiv seite={`/${AREA}/${page.slug}`} className="mt-8" />
 
           {/* Ablauf als Kasten: Schrittname, Erklärung und ein Textlink zur Anfrage */}
           <div className="mt-8 rounded-karte border border-border bg-surface-muted p-5">

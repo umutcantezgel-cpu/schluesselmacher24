@@ -95,6 +95,8 @@ export interface LeistungsVorlageProps {
   related?: RelatedLink[];
   /** Zusätzlicher Abschnitt der Seite (Inhalt ohne eigene Sektion), vor den Fragen; die Vorlage gibt ihm seine Fläche. */
   children?: ReactNode;
+  /** Motivbild der Seite unter dem Leistungsumfang (A-186); `SeitenMotiv` rendert ohne Motiv nichts. */
+  motiv?: ReactNode;
 }
 
 /** Titel der Einträge in „Was wir brauchen“, die den Nachweis beim Termin beschreiben (Dokument 09, Abschnitt 3.2). */
@@ -138,6 +140,7 @@ export function LeistungsVorlage({
   next,
   related = [],
   children,
+  motiv,
 }: LeistungsVorlageProps) {
   const headline = content?.headline ?? fallback.headline;
   const subline = content?.subline ?? fallback.subline;
@@ -215,6 +218,7 @@ export function LeistungsVorlage({
               </p>
             ))}
           </div>
+          {motiv}
         </div>
       </Section>
 

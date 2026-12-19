@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { KundenserviceRahmen } from '@/components/kundenservice/rahmen';
 import { RechtsAuszug } from '@/components/kundenservice/rechts-auszug';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { ablaufText } from '@/components/rubrik/rubrik-ablauf';
 import { getRubriken, getSettings } from '@/lib/data';
 import { formatCents } from '@/lib/format';
@@ -43,6 +44,7 @@ export default async function BestellungUndLieferungPage() {
         Welcher Weg passt, hängt davon ab, ob wir den Preis vorab nennen können. Steht er fest, bestellen Sie direkt.
         Hängt er von Ihrem Fahrzeug oder Objekt ab, prüfen wir zuerst.
       </p>
+      <SeitenMotiv seite={kundenservicePfad(SEITE.slug)} className="mt-8" />
       <ul>
         <li>
           <strong>Shop:</strong> Schlüssel nach Code, gleichschließende Zylinder und weitere Artikel mit festem Preis

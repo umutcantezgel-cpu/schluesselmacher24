@@ -15,6 +15,7 @@ import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { PfeilLink } from '@/components/ui/pfeil-link';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
@@ -113,6 +114,7 @@ export function ObjektSeite({
                 <Herkunft aussagen={WANDLESER_AUSSAGEN} className="mt-2" />
               </Alert>
             )}
+            <SeitenMotiv seite={objekt.href} className="mt-8" />
           </div>
           <div className="lg:col-span-5">
             <ImagePlaceholder slot={mitRegisterbild(mitFoto(objekt.bild, fotos))} />

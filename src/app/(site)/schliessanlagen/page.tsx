@@ -11,6 +11,7 @@ import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import type { InfoHint } from '@/lib/types';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
+import { MotivReihe, SeitenMotiv } from '@/components/ui/motivbild';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { InfoTip } from '@/components/ui/info-tip';
@@ -312,6 +313,8 @@ export default async function SchliessanlagenPage() {
                 <RubrikAblauf rubrik={rubrik} className="mt-5" />
               </>
             )}
+
+            <SeitenMotiv seite="/schliessanlagen" className="mt-10" />
           </div>
 
           <dl className="border-t border-border lg:col-span-5">
@@ -343,6 +346,9 @@ export default async function SchliessanlagenPage() {
             <SchliessplanInteraktiv anfang="gleichschliessung" tueren={4} gruppen={2} details={systemReiter(systeme)} />
           </div>
         </div>
+
+        {/* Die Systeme im Bild (A-186): je ein Symbolbild mit Unterschrift, auf dem Server gesetzt */}
+        <MotivReihe seite="/schliessanlagen" anker={systeme.map((system) => system.id)} className="mt-16" />
 
         <div className="mt-16">
           <ErweiterbareAnlage systeme={systeme} />

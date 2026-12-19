@@ -24,6 +24,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { PageHeader } from '@/components/layout/page-header';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
@@ -321,6 +322,8 @@ export default async function CylinderOverviewPage() {
                 Im Zylinder: Der passende Schlüssel hebt jeden Stift bis an die Trennlinie
               </figcaption>
             </figure>
+
+            <SeitenMotiv seite="/gleichschliessende-zylinder" className="mt-10" />
           </div>
         </div>
 
@@ -752,6 +755,7 @@ export default async function CylinderOverviewPage() {
             </Link>
           </div>
         </div>
+        <SeitenMotiv seite="/gleichschliessende-zylinder" index={1} className="mt-10" />
       </Section>
 
       {/* Nachbestellen mit Sicherungskarte */}

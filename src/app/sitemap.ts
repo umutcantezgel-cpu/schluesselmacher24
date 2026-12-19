@@ -39,6 +39,8 @@ import { KUNDENSERVICE_SEITEN, kundenservicePfad } from '@/lib/kundenservice/sei
 import { PORTAL_BEREICHE } from '@/lib/portal/seiten';
 import { tutorialIndexierbar, tutorialPfad } from '@/lib/tutorials/tutorials';
 import { getSiteUrl } from '@/lib/site-url';
+import { motivAdresse } from '@/lib/seo/motiv-schema';
+import { alleMotiveDerSeite } from '@/bilder/motive';
 import type { CodeLine } from '@/lib/types';
 
 const siteUrl = getSiteUrl();
@@ -165,6 +167,16 @@ function geaendert(...werte: Array<string | undefined>): { lastModified: Date } 
 }
 
 const zuletzt = (lines: CodeLine[]) => geaendert(...lines.map((line) => line.updatedAt));
+
+/**
+ * Bild-Sitemap (A-186): Je Seite die Master der Motivbilder, die sie sichtbar zeigt. Der Master trägt die
+ * IPTC-Kennzeichnung der KI-Herkunft; nur Seiten, die selbst in der Sitemap stehen, nennen Bilder.
+ */
+function mitBildern(eintrag: MetadataRoute.Sitemap[number]): MetadataRoute.Sitemap[number] {
+  const pfad = eintrag.url.slice(siteUrl.length) || '/';
+  const bilder = alleMotiveDerSeite(pfad).map(motivAdresse);
+  return bilder.length > 0 ? { ...eintrag, images: bilder } : eintrag;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [makes, codeLines, articles, servicePages, guides, cities, pages, rubriken, kategorien, stamm, tutorials] = await Promise.all([
@@ -331,5 +343,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return entries;
+  return entries.map(mitBildern);
 }

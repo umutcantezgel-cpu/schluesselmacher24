@@ -12,6 +12,7 @@ import { Select, TextInput } from '@/components/forms/controls';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardBody } from '@/components/ui/card';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
 import {
@@ -100,6 +101,7 @@ export default async function GehaeuseTeilePage(props: SeiteProps) {
           title="Lieber tauschen lassen?"
           lead="Wir setzen die Technik Ihres Schlüssels in ein neues Gehäuse oder reparieren Tasten und Mechanik, wenn das bei Ihrem Schlüssel geht."
         />
+        <SeitenMotiv seite={TEILE_PFAD} className="mt-8" />
         <ul className="mt-8 border-t border-border">
           {[
             { href: GEHAEUSE_PFAD, label: 'Gehäusetausch und Reparatur' },

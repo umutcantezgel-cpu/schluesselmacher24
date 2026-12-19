@@ -5,6 +5,9 @@ import { PortalRahmen } from '@/components/portal/rahmen';
 import { getSettings } from '@/lib/data';
 import { normAnker, normTitel, normen, normenNachThema } from '@/lib/portal/normen';
 import { portalBereich } from '@/lib/portal/seiten';
+import { motivZuAnker } from '@/bilder/motive';
+import { Motivbild } from '@/components/ui/motivbild';
+import { cn } from '@/lib/cn';
 
 const BEREICH = portalBereich('normen');
 
@@ -80,52 +83,63 @@ export default async function NormenPage() {
             {thema.label}
           </h2>
           <div className="mt-4 divide-y divide-border border-y border-border">
-            {thema.eintraege.map((eintrag) => (
-              <article key={eintrag.id} aria-labelledby={normAnker(eintrag.id)} className="py-6">
-                <h3 id={normAnker(eintrag.id)} className="scroll-mt-28 text-title-sm font-bold text-foreground">
-                  {eintrag.kennung}
-                </h3>
-                <p className="mt-1 max-w-measure text-small text-foreground-muted">{normTitel(eintrag)}</p>
-                <dl className="mt-4 grid max-w-measure gap-4">
-                  <div>
-                    <dt className="text-caption font-semibold text-foreground-muted">Was sie regelt</dt>
-                    <dd className="mt-1 text-body text-foreground">{eintrag.gegenstand}</dd>
+            {thema.eintraege.map((eintrag) => {
+              // Motivbild der Norm (A-186): ab md rechts neben dem Text, am Telefon darunter.
+              const motiv = motivZuAnker('/informationsportal/normen', eintrag.id);
+              return (
+                <article
+                  key={eintrag.id}
+                  aria-labelledby={normAnker(eintrag.id)}
+                  className={cn('py-6', motiv && 'md:grid md:grid-cols-[minmax(0,1fr)_14rem] md:items-start md:gap-x-10')}
+                >
+                  <div className="min-w-0">
+                    <h3 id={normAnker(eintrag.id)} className="scroll-mt-28 text-title-sm font-bold text-foreground">
+                      {eintrag.kennung}
+                    </h3>
+                    <p className="mt-1 max-w-measure text-small text-foreground-muted">{normTitel(eintrag)}</p>
+                    <dl className="mt-4 grid max-w-measure gap-4">
+                      <div>
+                        <dt className="text-caption font-semibold text-foreground-muted">Was sie regelt</dt>
+                        <dd className="mt-1 text-body text-foreground">{eintrag.gegenstand}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-caption font-semibold text-foreground-muted">Was das für Sie bedeutet</dt>
+                        <dd className="mt-1 text-body text-foreground">{eintrag.fuerSie}</dd>
+                      </div>
+                      {eintrag.beiUns.length > 0 && (
+                        <div>
+                          <dt className="text-caption font-semibold text-foreground-muted">Bei uns</dt>
+                          <dd className="mt-1 text-body">
+                            {eintrag.beiUns.map((link, index) => (
+                              <span key={link.href}>
+                                {index > 0 && ', '}
+                                <Link href={link.href} className="font-semibold text-foreground underline underline-offset-[3px] hover:text-accent">
+                                  {link.label}
+                                </Link>
+                              </span>
+                            ))}
+                          </dd>
+                        </div>
+                      )}
+                      <div>
+                        <dt className="text-caption font-semibold text-foreground-muted">Quelle</dt>
+                        <dd className="mt-1 text-body text-foreground">
+                          {eintrag.quelle.herausgeber}:{' '}
+                          <a
+                            href={eintrag.quelle.href}
+                            rel="noopener noreferrer external"
+                            className="font-semibold underline underline-offset-[3px] hover:text-accent"
+                          >
+                            {eintrag.quelle.linkText}
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
-                  <div>
-                    <dt className="text-caption font-semibold text-foreground-muted">Was das für Sie bedeutet</dt>
-                    <dd className="mt-1 text-body text-foreground">{eintrag.fuerSie}</dd>
-                  </div>
-                  {eintrag.beiUns.length > 0 && (
-                    <div>
-                      <dt className="text-caption font-semibold text-foreground-muted">Bei uns</dt>
-                      <dd className="mt-1 text-body">
-                        {eintrag.beiUns.map((link, index) => (
-                          <span key={link.href}>
-                            {index > 0 && ', '}
-                            <Link href={link.href} className="font-semibold text-foreground underline underline-offset-[3px] hover:text-accent">
-                              {link.label}
-                            </Link>
-                          </span>
-                        ))}
-                      </dd>
-                    </div>
-                  )}
-                  <div>
-                    <dt className="text-caption font-semibold text-foreground-muted">Quelle</dt>
-                    <dd className="mt-1 text-body text-foreground">
-                      {eintrag.quelle.herausgeber}:{' '}
-                      <a
-                        href={eintrag.quelle.href}
-                        rel="noopener noreferrer external"
-                        className="font-semibold underline underline-offset-[3px] hover:text-accent"
-                      >
-                        {eintrag.quelle.linkText}
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
-              </article>
-            ))}
+                  {motiv && <Motivbild motiv={motiv} groesse="seitlich" className="mt-5 md:mt-1" />}
+                </article>
+              );
+            })}
           </div>
         </section>
       ))}

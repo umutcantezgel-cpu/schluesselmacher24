@@ -137,6 +137,14 @@ describe('Betrieb als feste Kennung (FA-25-08)', () => {
   const definitionen = (...graphen: Knoten[][]) => graphen.flat().map((k) => k['@id']);
   const einmalig = (kennungen: unknown[]) => expect(kennungen.filter((k, i) => kennungen.indexOf(k) !== i)).toEqual([]);
 
+  it('Ratgeber: Der Artikel nennt nur übergebene, sichtbare Bilder; ohne Bilder kein image (R8, A-186)', () => {
+    const beitrag = { slug: 's', title: 'T', excerpt: 'E', updatedAt: '2026-11-01' } as Parameters<typeof articleSchema>[0];
+    const artikel = (bilder?: string[]) => graph(articleSchema({ ...beitrag, bilder }, KRUMEN)).find((k) => k['@type'] === 'Article')!;
+    expect(artikel()).not.toHaveProperty('image');
+    expect(artikel([])).not.toHaveProperty('image');
+    expect(artikel(['https://example.test/a.webp', 'https://example.test/b.webp']).image).toEqual(['https://example.test/a.webp', 'https://example.test/b.webp']);
+  });
+
   it('Ratgeber: Artikel und Brotkrumen in einem Graphen, eine Webseite, keine doppelte Kennung', () => {
     const seite = graph(articleSchema({ slug: 's', title: 'T', excerpt: 'E', updatedAt: '2026-11-01' } as Parameters<typeof articleSchema>[0], KRUMEN));
     expect(seite.filter((k) => k['@type'] === 'WebPage')).toHaveLength(1);

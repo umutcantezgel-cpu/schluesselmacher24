@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { PortalRahmen } from '@/components/portal/rahmen';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { getSettings } from '@/lib/data';
 import { portalBereich } from '@/lib/portal/seiten';
 
@@ -187,6 +188,7 @@ export default async function SelbstGemachtPage() {
         Bleibt der Schlüssel schwergängig, kann auch der Schlüssel selbst abgenutzt oder verbogen sein. Eine Kopie würde
         diesen Fehler übernehmen. Gibt es einen Schlüsselcode, ist eine Anfertigung nach Code die bessere Wahl.
       </p>
+      <SeitenMotiv seite={BEREICH.href} className="mt-8" />
 
       <h2 id="batterie-wechseln" className="scroll-mt-28">
         Batterie im Funkschlüssel wechseln

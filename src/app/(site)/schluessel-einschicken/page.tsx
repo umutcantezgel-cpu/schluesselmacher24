@@ -14,6 +14,7 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { Card, CardBody } from '@/components/ui/card';
 import { PageHeader } from '@/components/layout/page-header';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
@@ -277,6 +278,7 @@ export default async function SchluesselEinschickenPage() {
                 Die Versandanschrift steht auf Ihrem Begleitschein.
               </p>
             )}
+            <SeitenMotiv seite="/schluessel-einschicken" className="mt-8" />
           </div>
 
           <Card className="lg:col-span-7">

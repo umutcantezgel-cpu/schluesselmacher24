@@ -9,6 +9,7 @@ import { objektartAusAdresse } from '@/lib/projektanfrage/schliessanlage';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { ProjektKonfigurator, type DoorTypeOption } from './projekt-konfigurator';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
@@ -93,6 +94,7 @@ export default async function SchliessanlagenKonfiguratorPage(props: {
 
       <Section tone="muted" tight labelledBy="noch-unsicher">
         <SectionHeading id="noch-unsicher" title="Noch unsicher?" />
+        <SeitenMotiv seite="/schliessanlagen/konfigurator" className="mt-8" />
         <ul className="mt-8 grid border-t border-border md:grid-cols-2">
           {[
             {

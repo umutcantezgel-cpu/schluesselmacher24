@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { alleMotiveDerSeite } from '@/bilder/motive';
+
 import type { Bildstellenfotos } from '@/components/ui/bildstelle';
 import type { Erklaertexte } from '@/lib/data/systemerklaerungen';
 
@@ -107,7 +109,11 @@ describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04
     expect(ohneKaufabschnitt).not.toBe(html);
     const ohneSignatur = ohneKaufabschnitt.replace(/<div aria-hidden="true" data-signatur="kern"[\s\S]*?<\/picture><\/div>/, '');
     expect(ohneSignatur).not.toBe(ohneKaufabschnitt);
-    expect(ohneSignatur.match(/<img /g)).toHaveLength(3);
+    // Die Motivbilder (A-186) stehen als eigene Abbildungen daneben und ersetzen keine Zeichnung.
+    const motive = ohneSignatur.match(/<figure[^>]*data-motiv="[^"]+"[\s\S]*?<\/figure>/g) ?? [];
+    expect(motive).toHaveLength(alleMotiveDerSeite('/schliessanlagen').length);
+    const ohneMotive = motive.reduce((rest, motiv) => rest.replace(motiv, ''), ohneSignatur);
+    expect(ohneMotive.match(/<img /g)).toHaveLength(3);
     // Das Kopffoto liegt im dunklen Kopf der Themenwelt vor der H1.
     expect(html.indexOf('Erfundenes Testbild Kopf')).toBeLessThan(html.indexOf('<h1'));
     expect(html.slice(0, html.indexOf('Erfundenes Testbild Kopf'))).toContain('flaeche-dunkel');

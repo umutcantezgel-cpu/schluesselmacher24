@@ -9,6 +9,7 @@ import { GRUPPE_AUF_ANFRAGE, gruppeLieferbar } from '@/lib/codelinie-texte';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import type { NavLink } from '@/lib/navigation';
 import { ButtonLink } from '@/components/ui/button';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -262,6 +263,7 @@ export default async function SchluesselNachCodePage() {
           title="Passende Bereiche und Erklärungen"
           lead="Hier geht es weiter, wenn der Code fehlt oder mehrere Türen zusammengehören."
         />
+        <SeitenMotiv seite="/schluessel-nach-code" className="mt-8" />
 
         {/* Tutorial-Hinweis (FA-INHALT-01B): erscheint nur mit veröffentlichtem, zugeordnetem Tutorial. */}
         <TutorialHinweisSeite verweise={tutorials} ort="schluessel-nach-code" className="mt-8 max-w-3xl" />

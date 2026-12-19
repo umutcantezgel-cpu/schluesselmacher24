@@ -1,5 +1,6 @@
 import { RUBRIK_PAUSIERT_LEAD, bereichsKrume, rubrikLive } from '@/components/fahrzeug-anfrage/rubrik';
 import { LeistungsVorlage, type LeistungsVorlageProps } from '@/components/leistung/leistungs-vorlage';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { ablaufText } from '@/components/rubrik/rubrik-ablauf';
 import { getGuides, getPageContent, getRubriken, getSettings, getTutorials } from '@/lib/data';
 import { formatCents } from '@/lib/format';
@@ -98,7 +99,13 @@ export async function LeistungsArtikel({ pfad, ratgeber, ablaufRubrik, ...props 
         leistung={{ name, description: kurztext }}
         faq={faq}
       />
-      <LeistungsVorlage {...props} ablauf={ablauf} ratgeber={karten} related={[...(props.related ?? []), ...zurueck]} />
+      <LeistungsVorlage
+        {...props}
+        ablauf={ablauf}
+        ratgeber={karten}
+        related={[...(props.related ?? []), ...zurueck]}
+        motiv={<SeitenMotiv seite={pfad} className="mt-8" />}
+      />
     </>
   );
 }

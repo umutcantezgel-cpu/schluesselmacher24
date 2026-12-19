@@ -12,6 +12,10 @@ import { JsonLd, articleSchema } from '@/components/seo/json-ld';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { Profillinie } from '@/components/visual/profillinie';
 import { ratgeberBild } from '@/lib/ratgeber-bilder';
+import { bildAusRegister } from '@/bilder/register';
+import { motiveDerSeite } from '@/bilder/motive';
+import { Motivbild } from '@/components/ui/motivbild';
+import { bildAdresse, motivAdresse } from '@/lib/seo/motiv-schema';
 import { vertiefungFuer } from '@/lib/ratgeber/vertiefung';
 import { ratgeberWissen } from '@/lib/ratgeber/wissen';
 import { normenZusammen } from '@/lib/wortfugen';
@@ -103,6 +107,17 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
     { href: `/ratgeber/${guide.slug}`, label: guide.title },
   ];
 
+  // Motivbilder im Text (A-186): das erste nach dem ersten Abschnitt, ein zweites in der Mitte des Beitrags.
+  // Ohne Abschnitte gibt es keinen Platz im Text und damit auch keine Motive in den Strukturdaten (R8).
+  const motive = abschnitte.length > 0 ? motiveDerSeite(`/ratgeber/${guide.slug}`) : [];
+  const motivStelle = (i: number) =>
+    Math.min(abschnitte.length - 1, i === 0 ? 0 : Math.max(1, Math.floor(abschnitte.length / 2)) + i - 1);
+  // Bilder des Beitrags für die Strukturdaten: das sichtbare Kopfbild (Foto vor Registerbild) und die Motive.
+  const kopfFoto = fotoDerStelle(guide.image);
+  const kopfId = ratgeberBild(guide.slug);
+  const kopfBild = kopfFoto?.url ?? (kopfId ? bildAusRegister(kopfId)?.datei.src : undefined);
+  const artikelBilder = [...(kopfBild ? [bildAdresse(kopfBild)] : []), ...motive.map(motivAdresse)];
+
   // Der Gedankenstrich hängt am Ende der ersten Zeile, nicht vorn in der zweiten (Befund D00/M00).
   const anzeigeTitel = guide.title.replace(' — ', ' — ');
 
@@ -145,7 +160,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
 
   return (
     <>
-      <JsonLd data={articleSchema(guide, crumbs)} />
+      <JsonLd data={articleSchema({ ...guide, bilder: artikelBilder }, crumbs)} />
 
       <PageHeader
         eyebrow={area?.label ?? 'Ratgeber'}
@@ -177,6 +192,11 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
                       {normenZusammen(block.heading)}
                     </h2>
                     <p>{normenZusammen(block.text)}</p>
+                    {motive
+                      .filter((_, i) => motivStelle(i) === index)
+                      .map((motiv) => (
+                        <Motivbild key={motiv.id} motiv={motiv} className="mt-8" />
+                      ))}
                   </section>
                 );
               })}

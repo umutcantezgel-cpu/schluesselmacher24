@@ -3373,3 +3373,31 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Stand: 119 von 253 Posts mit Bild (Januar 57/92, Februar 29/77, März 33/84), 134 im nächsten Chrome-Lauf, 17 offen.
 - Ablage: Master und gesetzte Bilder bleiben außerhalb des Arbeitsbranchs (gitignored); die fertigen Bilder liegen im Branch
   claude/social-posts (A-184), damit das Website-Repo schlank bleibt. Kein Posten ohne ausdrückliches OK.
+
+## A-186: 102 Motivbilder auf ihren Seiten, Bild-SEO (2026-12-19 17:15 MEZ, Orchestrator)
+
+- Anlass: Der Nutzer will die 119 Social-Motive auch auf der Website, maschinenlesbar und für die Bildsuche
+  aufbereitet. Eingebunden werden die Motivfotos ohne Schrift, je auf der Seite, aus der ihr Post-Text stammt.
+- Quelle: Alle 119 Social-Master sind bytegleich (SHA-256) mit versionierten Originalen in
+  `_werkstatt/ausbau/bilder/eingang/` (06078ba8). Der Katalog `_werkstatt/social/motive-katalog.json` nennt diese Datei
+  als `quelle`; die Pipeline läuft damit aus jedem Klon.
+- Auswahl: Vision-Workflow (24 Agenten) für Seite, 4:3-Fenster, Alt-Text und Unterschrift, Jury verwirft 6
+  (fachlich schief oder irreführend); dazu 11 früher ausgelassene (8 Ortsbilder, je eins wegen R7, Tresor,
+  Türöffnung). Ergebnis: 102 Motive auf 61 Seiten, davon 40 an einem Eintrag (Lexikon, Normen, Schließsystem,
+  Zutrittsbaustein, gleichschließend).
+- Pipeline `_werkstatt/ausbau/werkzeuge/motive-einlesen.mjs` (Selbsttest mit node:test): WebP-Master bis 1600 px,
+  4:3, XMP mit IPTC `DigitalSourceType trainedAlgorithmicMedia`, Titel, Beschreibung und Alt-Text; schreibt das
+  Register `src/bilder/motive.ts` und `_werkstatt/social/motive-rechte.json` (Herkunft, Quelle, SHA-256).
+- Darstellung `src/components/ui/motivbild.tsx` (DESIGN.md, Bildsprache): Unterschrift immer mit „· Symbolbild“
+  (R7), Größen `breit`, `seitlich`, `kachel`; das Motiv steht hinter Formular, Werkzeug und Kaufweg.
+- Maschinenlesbar, eine Fassung für Mensch und Bot (R1, R8): je Motiv ein ImageObject direkt am Bild
+  (`digitalSourceType` TrainedAlgorithmicMediaDigitalSource, creator, creditText, caption, Maße); Ratgeber-Artikel
+  nennen genau ihre sichtbaren Bilder in `image`; die Sitemap trägt je Seite genau die gezeigten Motive; Robots
+  `max-image-preview:large`. Keine Lizenzangaben (R10). Next entfernt Metadaten beim Optimieren, Sitemap und
+  JSON-LD nennen deshalb die Master-Adresse mit XMP.
+- Belegt: Alle 102 Motive genau einmal sichtbar mit genau einem ImageObject, Sitemap je Seite deckungsgleich
+  (Skript gegen den gebauten Stand); drei Seiten sind absichtlich noindex und fehlen daher in der Sitemap.
+- Gegenprüfung (sechs Dimensionen, haiku findet, opus widerlegt): 14 Befunde, 3 bestätigt und behoben (Maße nach
+  EXIF-Drehung in der Pipeline, sizes der Kacheln, leere vierte Spalte der Motivreihe). Dazu: `breit` höchstens
+  32 rem, „· Symbolbild“ mit geschütztem Leerzeichen statt nowrap (A-068).
+- Wirkung auf die Suche erst nach Freigabe der Indexierung (MA-23 beim Inhaber).

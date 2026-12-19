@@ -169,3 +169,13 @@ Eine Zeile je Endbild unter `src/bilder/` (Dokument 17, Abschnitt 5.11). Nur Kü
 | R16 | `sm24-r16-tutorial-gleichschliessend.webp` | KI-generiert (Gemini-App) | nicht protokolliert | erzeugt 2026-12-06, Eingang 2026-12-07 | K4 | `15:R16:S:a`, `gemini-json/auftraege/R16a.json`, BILDPROMPTS.md § R16 | a (Protokoll R16a) | CODE (Vorauswahl ohne Jury, Rapid-Auftrag F5d, A-107) | offen: Vorauswahl CODE, Kontaktbogen beim Inhaber | Satz im Fuß | Nutzung nach den Bedingungen des Anbieters; urheberrechtlicher Schutz rein generierter Bilder in Deutschland in der Regel nicht gegeben (Einordnung zur Prüfung, Dokument 02, Abschnitt 9) | `fde57c54c24f505a386c199b9dcf023dd13704a9692f0322978ed434fae11d59` | Original ja, Master nein |
 | R17 | `sm24-r17-tutorial-hs-ghs.webp` | KI-generiert (Gemini-App) | nicht protokolliert | Eingang 2026-12-06 | nicht protokolliert | `15:R17:S:a`, BILDPROMPTS.md § R17 | nicht protokolliert | CODE (Vorauswahl nach Dokument 17, Abschnitt 1.2) | offen: Vorauswahl CODE, Kontaktbogen beim Inhaber | Satz im Fuß | Nutzung nach den Bedingungen des Anbieters; urheberrechtlicher Schutz rein generierter Bilder in Deutschland in der Regel nicht gegeben (Einordnung zur Prüfung, Dokument 02, Abschnitt 9) | `197e725c981be23e106f72d3e3ef549132e3822416656f51d75a670fcabd777f` | Original ja, Master nein |
 | R18 | `sm24-r18-tutorial-gehaeuseumbau.webp` | KI-generiert (Gemini-App) | nicht protokolliert | Eingang 2026-12-06 | nicht protokolliert | `15:R18:S:a`, BILDPROMPTS.md § R18 | a (Protokoll R18a) | CODE (Vorauswahl nach Dokument 17, Abschnitt 1.2; Opus-Jury F5c, A-103) | offen: Vorauswahl CODE, Kontaktbogen beim Inhaber | Satz im Fuß | Nutzung nach den Bedingungen des Anbieters; urheberrechtlicher Schutz rein generierter Bilder in Deutschland in der Regel nicht gegeben (Einordnung zur Prüfung, Dokument 02, Abschnitt 9) | `a94804711994d7bdb22bd8aabed9786cd394e5df22157ac7c44639682a5a788d` | Original ja, Master nein |
+
+## Motivbilder (A-186)
+
+Die 102 Motivbilder unter `src/bilder/motive/` stehen nicht einzeln in der Tabelle oben. Ihre Rechtezeilen (Motiv,
+Social-ID, versioniertes Original, SHA-256 des Originals, Größe des Masters) schreibt `motive-einlesen.mjs` nach
+`_werkstatt/social/motive-rechte.json`. Herkunft: KI-generiert (Gemini-App) für das Social-Paket A-184, angenommen
+in A-185, Modell, Konto und Datum nicht protokolliert. Kennzeichnung: Unterschrift „Symbolbild“ an jedem Bild,
+IPTC `trainedAlgorithmicMedia` im Master, `digitalSourceType` im ImageObject. Rechte-Hinweis wie oben (Nutzung nach
+den Bedingungen des Anbieters; Einordnung zur Prüfung). Auswahl des Inhabers offen; jedes Motiv lässt sich über den
+Katalog austauschen oder streichen.
