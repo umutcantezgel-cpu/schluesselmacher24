@@ -3446,3 +3446,18 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Schließtechnik und Elektronische Zutrittslösungen bei 1440 px: Blende schließt, Zeichnung und Name, öffnet über der
   neuen Seite, danach entfernt, 0 Seitenfehler. Keine Laufzeitfehler bei Vercel.
 
+## A-188: Arbeitsplan für den Start für Kunden (2026-12-19 20:25 MEZ, Orchestrator)
+
+- Auftrag des Nutzers: Was fehlt bis zum Start, Arbeitsplan für Kollegen, „universell für alle“. Erhebung per
+  Workflow (fünf Leser haiku: Go-Live-Akten, Inhaberfragen, Code-Schalter, Dienste lesend, Entscheidungen; Synthese
+  und Gegenprüfung opus), Ergebnis als Dokument außerhalb des Repos (kein Internes im öffentlichen Repo).
+- Ergebnis: Technik fertig, elf Startblocker, davon neun beim Inhaber oder mit ihm (Rechtsfreigabe, Stripe-Pflicht-
+  angaben, Mail-Empfang, Hosting-Tarif, AV-Verträge und LUCID, Entscheidungsliste, Abnahmelauf, Stripe live, Go);
+  bei der Entwicklung: Bildquellen der 30 KI-Bilder nach Webvorlage belegen oder tauschen, Einpflegen.
+  Ziel Di 22.12. nachmittags, spätestens Mi 23.12. 11 Uhr, sonst ab Mo 28.12.
+- Neu belegt am 19.12. (nur lesend): einziger MX-Eintrag der Domain zeigt auf den Empfang von Resend, nicht auf das
+  Postfach laut `docs/LIVEGANG.md`; die Webhook-Adresse ohne www antwortet mit 308, darum in `docs/LIVEGANG.md`
+  auf www korrigiert. Supabase-Organisation steht auf Pro. Beim Umschalten verschwindet der Entwurfshinweis der
+  Rechtsseiten von selbst (`pruefhinweiseZeigen`); Go daher nur mit freigegebener Fassung in der Verwaltung.
+- Abnahme- und Zahlungsbedingung für die Agentur steht in keiner Akte; erste Frage an den Inhaber, nicht im Repo.
+

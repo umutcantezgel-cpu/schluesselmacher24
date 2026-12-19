@@ -18,6 +18,12 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 
 ## Für dich
+- **Start für Kunden (A-188):** Der Arbeitsplan für Kollegen und Inhaber liegt als Dokument vor (Ziel Di 22.12.
+  nachmittags, spätestens Mi 23.12. 11 Uhr, sonst ab 28.12.). Elf Punkte blockieren, fast alle beim Inhaber:
+  Rechtsfreigabe, Stripe-Freischaltung, Entscheidungsliste, Verträge und LUCID, Hosting-Tarif. Neu gefunden: Der
+  einzige MX-Eintrag der Domain zeigt auf den Empfang von Resend, nicht auf das Postfach; Mails an info@ kommen
+  vermutlich nicht im Postfach an. Frage: Wo soll info@ gelesen werden? Standardannahme: kein Start, bevor eine Mail
+  von außen an info@ angekommen ist.
 - **Lizenz des KI-Modells (A-179):** Der Berater nutzt jetzt LFM2.5 Instruct von Liquid AI. Die Lizenz (LFM Open
   License v1.0) erlaubt gewerbliche Nutzung nur Unternehmen mit weniger als 10 Mio. US-Dollar Jahresumsatz. Frage:
   Liegt SCHLÜSSELMACHER24 darunter? Standardannahme: ja; sonst zurück auf das frühere Modell (Apache-2.0).
