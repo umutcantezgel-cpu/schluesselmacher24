@@ -8,6 +8,7 @@ import { Section } from '@/components/layout/section';
 import { Bildkarte } from '@/components/ui/bildkarte';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { fotoDerStelle } from '@/components/ui/bildstelle';
+import { WerkstattRaetsel } from '@/components/werkstatt/werkstatt-raetsel';
 import { ratgeberBild } from '@/lib/ratgeber-bilder';
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ export default async function RatgeberPage() {
     <>
       <SeitenDaten pfad="/ratgeber" name="Antworten auf die häufigsten Fragen" crumbs={crumbs} />
       <PageHeader
-        pixelwand
+        raetsel={<WerkstattRaetsel id="ratgeber" />}
         eyebrow="Ratgeber"
         title="Antworten auf die häufigsten Fragen"
         lead="Jeder Beitrag beantwortet eine konkrete Frage und sagt Ihnen, was Sie danach tun können."

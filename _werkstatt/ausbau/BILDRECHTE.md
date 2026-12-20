@@ -189,9 +189,9 @@ Pixelraster baut `pixel-figuren.mjs` eigene SVG-Figuren in der Palette des Desig
 streichen oder ersetzen.
 
 
-## Pixel-Hintergrund (A-189)
+## Pixel-Atlas (A-189, A-190)
 
 Den Atlas unter `_werkstatt/ausbau/bilder/pixel-wand/` hat der Nutzer am 2026-12-20 im Chat geliefert; laut Paket mit
-Gemini erzeugt. Ausgeliefert wird die Bilddatei nicht: `pixel-wand.mjs` liest ihr Raster und schreibt Figuren als
-Code-Daten in den Rollenfarben des Designsystems (`src/lib/pixel-wand/figuren-daten.ts`). Herkunft und Nutzungsrecht
+Gemini erzeugt. Ausgeliefert wird die Bilddatei nicht: `pixel-werkstatt.mjs` liest ihr Raster und schreibt Figuren als
+Code-Daten in den Rollenfarben des Designsystems (`src/components/pixel/werkstatt-figuren.ts`). Herkunft und Nutzungsrecht
 klärt der Inhaber; jede Figur lässt sich im Werkzeug streichen.

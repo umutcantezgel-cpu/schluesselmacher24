@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BewegungSchalter } from '@/components/layout/bewegung-schalter';
-import { PixelRegal } from '@/components/pixel/pixel-regal';
+import { WerkstattRegal } from '@/components/werkstatt/werkstatt-regal';
 import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 import { getRubriken, getSettings } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
@@ -105,7 +105,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="bg-surface-sunken pb-safe-nav">
-      <PixelRegal />
+      <WerkstattRegal />
       <div className="shell pb-8 pt-10">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {/* Werkstatt und Kontakt: Marke, Anschrift, Telefon, Erreichbarkeit im Wortlaut */}

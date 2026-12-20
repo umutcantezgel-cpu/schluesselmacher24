@@ -81,7 +81,6 @@ export default async function KontaktPage() {
       {/* Kopf: Fach-Icon als Anker und Ziel des Seitenwechsels (B-13) */}
       <SeitenDaten pfad="/service-und-termin/kontakt" name="So erreichen Sie uns" crumbs={crumbs} />
       <PageHeader
-        pixelwand
         bereich="service-und-termin"
         title="So erreichen Sie uns"
         lead="Hier finden Sie Anschrift, Telefon und E-Mail. Für einen Auftrag nutzen Sie am besten den passenden Ablauf, dort fragen wir gleich alles Nötige ab."

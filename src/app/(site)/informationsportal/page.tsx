@@ -7,6 +7,7 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { FachIcon } from '@/components/visual/fach-icon';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { WerkstattRaetsel } from '@/components/werkstatt/werkstatt-raetsel';
 import { getGuides, getSettings, getTutorials } from '@/lib/data';
 import { LEXIKON_BEREICHE, lexikon, lexikonAnker } from '@/lib/portal/lexikon';
 import { normAnker, normen } from '@/lib/portal/normen';
@@ -39,7 +40,7 @@ export default async function InformationsportalPage() {
     <>
       <SeitenDaten pfad={PORTAL_PFAD} name="Informationsportal" beschreibung={PORTAL_BESCHREIBUNG} crumbs={crumbs} />
       <PageHeader
-        pixelwand
+        raetsel={<WerkstattRaetsel id="informationsportal" />}
         art="arbeit"
         eyebrow="Wissen und Hilfe"
         title="Informationsportal"

@@ -7,6 +7,7 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { FachIcon } from '@/components/visual/fach-icon';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { WerkstattRaetsel } from '@/components/werkstatt/werkstatt-raetsel';
 import { getRubriken, getSettings } from '@/lib/data';
 import { KUNDENSERVICE_BESCHREIBUNG, KUNDENSERVICE_PFAD, KUNDENSERVICE_SEITEN } from '@/lib/kundenservice/seiten';
 import { kundenserviceFragen } from '@/lib/kundenservice/fragen';
@@ -61,7 +62,7 @@ export default async function KundenservicePage() {
     <>
       <SeitenDaten pfad={KUNDENSERVICE_PFAD} name="Kundenservice" beschreibung={KUNDENSERVICE_BESCHREIBUNG} crumbs={crumbs} />
       <PageHeader
-        pixelwand
+        raetsel={<WerkstattRaetsel id="kundenservice" />}
         art="arbeit"
         eyebrow="Hilfe und Service"
         title="Kundenservice"

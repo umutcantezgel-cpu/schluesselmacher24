@@ -122,17 +122,21 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Signal in der Handlungsfarbe. Messing ist Werkstofffarbe und gilt nur für Pixelfiguren, nie für Flächen, Text
   oder Knöpfe. Bedienung, Schrift und Knöpfe im Spiel bleiben die der Seite; Bewegung nur bei „an“.
 
-## Pixel-Hintergrund (A-189)
-- Dieselben Rollen und Tokens wie die Pixelfiguren, als Leinwand hinter dem Inhalt (`components/pixel/pixel-wand.tsx`,
-  Daten aus dem Atlas per `pixel-wand.mjs`, nie von Hand). Nur zwei Orte: das Werkstattregal oben im Fuß (Figuren
-  stehen auf der Kante, Telefon zwei, Desktop bis sieben; nicht auf Kasse, Warenkorb, Bestätigungen, Rechtstexten und
-  unter geführten Abläufen, `pixel-regal.tsx`) und die freie Fläche neben dem Text im Kopf von
-  Übersichtsseiten ohne Bild ab 1024 px (`PageHeader pixelwand`: Portal, Kundenservice, Kontakt, Branchen,
-  KI-Berater, Ratgeber, Tutorials). Text, Brotkrumen und Knöpfe bleiben frei (`data-pixel-frei`, 28 px Abstand).
-- Leise: im Kopf 10 bis 22 % Deckkraft, im Regal bis 55 %; deutlicher nur in Zeigernähe. Zeiger-Effekte (Parallaxe,
-  Ausweichen, Funken, Staub, das Schloss öffnet sich) nur bei feinem Zeiger; „ruhig“ zeigt ein stilles Bild ohne
-  Schleife. Lädt nach dem ersten Bild im Leerlauf, ruht außer Sicht und im verborgenen Tab; gedruckt entfällt es.
-- Keine Uhr (das Paket nannte sie „24/7“, R9); keine Figuren in Abläufen, Kasse, Rechtstexten oder hinter Text.
+## Werkstatt-Spiel (A-190)
+- Pixelfiguren aus dem Atlas sind Spielteile, keine Dekoration (`pixel-werkstatt.mjs` erzeugt
+  `components/pixel/werkstatt-figuren.ts`, nie von Hand). Zwei Orte, die zusammengehören: ein Rätselbrett im Kopf
+  der sechs Übersichtsseiten (Portal, Ratgeber, Tutorials, Kundenservice, Branchen, KI-Berater;
+  `PageHeader raetsel`) und das Werkstattregal oben im Fuß, das die Fundstücke sammelt.
+- Goldener Schnitt und Symmetrie: Kopfraster Text zu Brett 1,618 : 1; das Brett ist ein goldenes Rechteck, Bühne zu
+  Antworten 1,618 : 1, das Bord unter dem Teil 61,8 % breit, Konsolen bei 23,6 % von außen. Regal: sechs gleiche
+  Fächer spiegelbildlich um ein Mittelfach (32 × φ), Funken spiegelbildlich an den Schnittlinien.
+- Nichts schwebt: Jede Figur steht auf einem Bord mit Konsolen, jedes Fach auf dem Regalbrett; Rahmen sind
+  gestufte Pixelkanten. Zellgrößen nur ganzzahlig (`round(down, …, 1px)`), damit keine Kante verschwimmt.
+- Spiel: Teil erkennen, drei Antworten; falsch zeigt einen Tipp aus dem Lexikon ohne Namen, richtig den Lexikonsatz
+  mit Link und legt ein Fundstück ins Regal; sechs öffnen das Werkstattschloss und führen zum Spiel am
+  Schlüsselbrett. Jede Aussage wörtlich aus `content/lexikon.json`; Ansage über `aria-live`, Knöpfe 44 px.
+- Stand nur im Besuch (Arbeitsspeicher), kein Speicher im Browser. Kein Regal auf Kasse, Warenkorb, Bestätigungen,
+  Rechtstexten und unter geführten Abläufen; gedruckt entfällt beides. Keine Uhr (R9).
 
 ## Komponenten
 - Knopf (`ui/button.tsx`): primary (Orange, einer je Gruppe), secondary, outline, ghost, danger; 40/44/48 px;
@@ -209,5 +213,6 @@ Ant Design und MUI für Zustände und Abstandsstufen. `docs/CREDITS.md` führt �
   zeigt auf der Blende das Handwerk der Zielrubrik
 - `visibility`, `top` oder `height` in denselben Keyframes wie eine bewegte Fläche (Vorhang, Leiste, Seitenübergang);
   das zwingt sie auf den Hauptthread, gedrosselt stockt sie
-- Pixelfiguren hinter Text, in Abläufen oder auf Bildern; der Pixel-Hintergrund bleibt in Regal und freier Kopffläche
+- Pixelfiguren hinter Text, in Abläufen oder auf Bildern; schwebende oder zufällig gestreute Figuren ohne Bord
+  (A-189, wirkten fehl am Platz); jede Figur ist Spielteil und steht auf Brett oder Regal
 - Floskeln wie „nahtlos“, „innovativ“, „rund um die Uhr“ (Erreichbarkeit nur im Wortlaut des Inhabers)

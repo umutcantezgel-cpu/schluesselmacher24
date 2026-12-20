@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { Bildkarte } from '@/components/ui/bildkarte';
+import { WerkstattRaetsel } from '@/components/werkstatt/werkstatt-raetsel';
 import { TUTORIAL_BILD } from '@/lib/ratgeber-bilder';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,7 +43,7 @@ export default async function TutorialsPage() {
     <>
       <SeitenDaten pfad="/tutorials" name="Schritt für Schritt erklärt" crumbs={crumbs} />
       <PageHeader
-        pixelwand
+        raetsel={<WerkstattRaetsel id="tutorials" />}
         eyebrow="Tutorials"
         title="Schritt für Schritt erklärt"
         lead="Kurze Anleitungen zu den Fragen, die bei Fotos, Maßen und Einsendung am häufigsten kommen. Jede beginnt mit der Antwort."

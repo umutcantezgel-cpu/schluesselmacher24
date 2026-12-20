@@ -5,6 +5,7 @@ import { Berater } from '@/components/berater/berater';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
+import { WerkstattRaetsel } from '@/components/werkstatt/werkstatt-raetsel';
 import { getSettings } from '@/lib/data';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 
@@ -31,7 +32,7 @@ export default async function KiBeraterPage() {
     <>
       <SeitenDaten pfad="/ki-berater" name="KI-Berater" crumbs={crumbs} />
       <PageHeader
-        pixelwand
+        raetsel={<WerkstattRaetsel id="ki-berater" />}
         title="Fragen Sie unseren KI-Berater"
         lead="Der Berater sucht die passenden Angaben aus unseren Seiten heraus. Auf Wunsch formuliert eine KI daraus eine Antwort, die nur auf Ihrem Gerät berechnet wird. Ihre Fragen gehen an niemanden, auch nicht an uns."
         crumbs={crumbs}

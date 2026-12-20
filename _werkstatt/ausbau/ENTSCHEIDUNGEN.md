@@ -3498,3 +3498,28 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Kasse, Warenkorb und Impressum ohne Regal, unter dem Anfrage-Ablauf ausgeblendet; Wechsel ruhig→an ohne
   Ausblenden, Breitenwechsel 900→1440→900 startet und beendet die Wand, Zoom 125 % ohne angeschnittene Figuren;
   0 Seitenfehler. Keine Laufzeitfehler bei Vercel.
+
+## A-190: Werkstatt-Spiel statt Pixel-Hintergrund (2026-12-20 18:20 MEZ, Orchestrator)
+
+- Rückmeldung des Nutzers zu A-189: Die Figuren wirkten fehl am Platz und schwebend; gewünscht sind Spielelemente,
+  eingebunden mit Symmetrie und goldenem Schnitt. Die Leinwand-Engine (`src/lib/pixel-wand`, `pixel-wand.tsx`,
+  `pixel-regal.tsx`) ist entfernt; `pixel-werkstatt.mjs` schreibt aus demselben Atlas neun Figuren als `PixelFigur`
+  (`src/components/pixel/werkstatt-figuren.ts`).
+- Spiel: Rätselbrett im Kopf von Portal, Ratgeber, Tutorials, Kundenservice, Branchen und KI-Berater (Kontakt ohne,
+  dort ist es ein Ablauf-Einstieg). Ein Teil steht auf einem Brett, drei Namen zur Wahl; falsch zeigt den Lexikonsatz
+  ohne Namen als Tipp, richtig den Satz mit Link ins Lexikon und legt ein Fundstück ins Werkstattregal im Fuß.
+  Sechs Fundstücke öffnen das Werkstattschloss und führen zum Spiel am Schlüsselbrett (A-187). Jede Aussage wörtlich
+  aus `content/lexikon.json` (Test). Stand nur im Arbeitsspeicher: Ein Eintrag im Browser müsste in die
+  Datenschutztexte, und die ändert nur der Inhaber (G9).
+- Maße: Kopfraster 1,618 : 1, Brett ein goldenes Rechteck, Bühne zu Antworten 1,618 : 1, Bord 61,8 % breit,
+  Konsolen bei 23,6 %; Regal mit sechs Fächern spiegelbildlich um ein Mittelfach von 32 · φ Zellen. Teil, Bord und
+  Konsolen teilen eine ganzzahlige Zellgröße (CSS `round()` mit Container-Einheiten), damit ein Pixelraster bleibt.
+- Gegenprüfung: fünf Prüfer (React, CSS, Barrierefreiheit, Inhalt, Reste) und eine Jury. Bestätigt und behoben: Das
+  Regalschloss stand beim Finale ein Bild lang offen und sprang dann zurück (Start jetzt im Render), ein zweiter
+  Fehlversuch wurde nicht angesagt (die Meldung nennt jetzt die gewählte Antwort), bei 320 px ragten die Knöpfe aus
+  dem Brett (Antwortzeile mindestens 44 px plus Abstand), Tests für `PageHeader raetsel` fehlten. Widerlegt: elf
+  weitere Befunde, darunter Rückfall ohne Container-Einheiten, Regalbrett zu breit, fehlende Überschrift.
+- Versehen: Der Herzschlag-Commit 272e400a hat den vorgemerkten Abbau von A-189 mitgenommen; der Branch baute bis zu
+  diesem Commit nicht (main nie betroffen). Herzschlag-Commits laufen seitdem nur mit Pfadangabe.
+- Prüfungen: tsc 0, ESLint 0, volle Testreihe, Build, Browser 390/1440 (sechs Köpfe, falsch, richtig, Durchspielen
+  6/6 über die Regal-Links, Kasse ohne Regal, kein seitliches Scrollen, 0 Fehler).

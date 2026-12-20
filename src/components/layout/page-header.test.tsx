@@ -218,4 +218,19 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     expect(regel).toMatch(/^@media [^{]+\{\s*\.sm24-kopf-raster \{\s*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 36%\);/);
     expect(regel).toMatch(/\.sm24-kopf-raster > \.sm24-kopf-bild \{\s*order: 2;/);
   });
+
+  it('stellt ein Werkstatt-Rätsel neben den Text im goldenen Schnitt (1,618 : 1), auch in der Arbeitsansicht (A-190)', () => {
+    for (const art of [undefined, 'arbeit'] as const) {
+      const html = renderToStaticMarkup(<PageHeader title="Ratgeber" lead="Einleitung" art={art} raetsel={<section id="r" />} />);
+      expect(html).toContain('lg:grid-cols-[minmax(0,1.618fr)_minmax(0,1fr)]');
+      expect(html).toContain('<section id="r"></section>');
+      expect(html).not.toContain('max-w-[797px]');
+    }
+  });
+
+  it('lässt das Rätsel neben einem Kopfbild weg; das Raster 609/503 bleibt (A-190)', () => {
+    const html = renderToStaticMarkup(<PageHeader title="Ratgeber" bild={{ bildId: 'L01' }} raetsel={<section id="r" />} />);
+    expect(html).not.toContain('id="r"');
+    expect(html).toContain('lg:grid-cols-[minmax(0,609px)_minmax(0,503px)]');
+  });
 });

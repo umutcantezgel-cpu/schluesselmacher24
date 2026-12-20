@@ -32,6 +32,8 @@ const GRUNDWOERTER = [
   // Kacheltitel der Startseite am Telefon: „Schließ·anlage“, „Gleich·schließende“; Adjektive auf -nische sind keine
   // Komposita, laufen aber in 101 px schmalen Kacheln über den Rand („Elektro·nische“, „Mecha·nische“).
   'nische',
+  // Antwortknöpfe im Werkstatt-Rätsel (A-190): „Schlüssel·rohling“ passt sonst nicht in ein Drittel des Bretts.
+  'rohling',
 ];
 
 const MUSTER = new RegExp(`(?<=\\p{L}{4})(${GRUNDWOERTER.join('|')})`, 'gu');

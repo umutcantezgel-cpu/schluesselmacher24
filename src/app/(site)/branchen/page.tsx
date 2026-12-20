@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { WerkstattRaetsel } from '@/components/werkstatt/werkstatt-raetsel';
 import { BRANCHEN_PFAD, RECHTS_HINWEIS, branchen } from '@/lib/branchen';
 
 const BESCHREIBUNG =
@@ -30,7 +31,7 @@ export default function BranchenUebersicht() {
     <>
       <SeitenDaten pfad={BRANCHEN_PFAD} name="Schließtechnik nach Branche" beschreibung={BESCHREIBUNG} crumbs={[BRANCHEN_CRUMB]} />
       <PageHeader
-        pixelwand
+        raetsel={<WerkstattRaetsel id="branchen" />}
         art="arbeit"
         eyebrow="Branchen"
         title="Schließtechnik nach Branche"

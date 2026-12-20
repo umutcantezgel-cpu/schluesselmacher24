@@ -76,6 +76,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-20 · A-190, Werkstatt-Spiel: Die Pixelfiguren schweben nicht mehr, sie sind jetzt ein Spiel. Im Kopf von
+  Portal, Ratgeber, Tutorials, Kundenservice, Branchen und KI-Berater steht ein Rätselbrett (Teil auf einem Bord,
+  drei Antworten, Tipp und Lösung aus dem Lexikon); jedes gelöste Rätsel legt ein Fundstück ins Werkstattregal im
+  Fuß, sechs öffnen das Werkstattschloss. Alle Maße im goldenen Schnitt und spiegelbildlich.
 - 2026-12-20 · A-189, Pixel-Hintergrund: Oben im Fuß jeder Seite steht jetzt ein Werkstattregal mit Pixelfiguren
   (Schlüssel, Zylinder, Tresor, Werkzeug …) in den Farben der Seite; auf Portal, Kundenservice, Kontakt und den
   anderen Übersichtsseiten schweben sie am Desktop leise neben dem Kopftext. Mit dem Zeiger regen sie sich, bei

@@ -26,26 +26,223 @@
     overflow: visible;
   }
 
-  /* Pixel-Hintergrund (A-189): Leinwand hinter dem Inhalt ihres Wirts (`relative isolate`), ohne Zeigerereignisse.
-     Die Figuren zeichnet src/lib/pixel-wand/wand.ts mit den Rollen-Tokens oben. Gedruckt entfällt sie samt Regal. */
-  .sm24-pixel-wand {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    image-rendering: pixelated;
+  /* ------------------------------------------------------------------------------------------------
+     Werkstatt-Spiel (A-190): Rätselbrett im Seitenkopf, Werkstattregal oben im Fuß (DESIGN.md).
+     Maße im goldenen Schnitt (φ = 1,618): Brett 1,618 : 1, Bühne zu Antworten 1,618 : 1, Brett der Bühne
+     61,8 % breit, Konsolen bei 23,6 %, Mittelfach 1,618 Fächer breit. Pixel nur in ganzen Zellen:
+     `--u` ist die Zellgröße (Regal 1 px, ab 768 px 2 px; Bühne gleich `--z`, der Zellgröße des Teils).
+     ------------------------------------------------------------------------------------------------ */
+
+  /* Brett mit zwei Konsolen: Platte 5 Zellen (Kontur, Glanz, Hell, Mittel, Kontur), Ecken eine Zelle gestuft;
+     darunter je Konsole ein gestufter Keil (6, 4, 2 Zellen) */
+  .sm24-brett {
+    position: relative;
+    height: calc(var(--u, 2px) * 8);
   }
 
-  /* Unter geführten Abläufen bleibt der Fuß ohne Regal (DESIGN.md, Pixel-Hintergrund). */
+  .sm24-brett-platte {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: calc(var(--u, 2px) * 5);
+    background: linear-gradient(
+      to bottom,
+      oklch(var(--px-kontur)) 0 var(--u, 2px),
+      oklch(var(--px-glanz)) var(--u, 2px) calc(var(--u, 2px) * 2),
+      oklch(var(--px-hell)) calc(var(--u, 2px) * 2) calc(var(--u, 2px) * 3),
+      oklch(var(--px-mittel)) calc(var(--u, 2px) * 3) calc(var(--u, 2px) * 4),
+      oklch(var(--px-kontur)) calc(var(--u, 2px) * 4)
+    );
+    border-inline: var(--u, 2px) solid oklch(var(--px-kontur));
+    clip-path: polygon(
+      var(--u, 2px) 0, calc(100% - var(--u, 2px)) 0, 100% var(--u, 2px), 100% calc(100% - var(--u, 2px)),
+      calc(100% - var(--u, 2px)) 100%, var(--u, 2px) 100%, 0 calc(100% - var(--u, 2px)), 0 var(--u, 2px)
+    );
+  }
+
+  .sm24-brett-konsole {
+    position: absolute;
+    top: calc(var(--u, 2px) * 5);
+    width: calc(var(--u, 2px) * 6);
+    height: calc(var(--u, 2px) * 3);
+    background: oklch(var(--px-dunkel));
+    clip-path: polygon(
+      0 0, 100% 0, 100% 33.34%, 83.33% 33.34%, 83.33% 66.67%, 66.67% 66.67%, 66.67% 100%,
+      33.33% 100%, 33.33% 66.67%, 16.67% 66.67%, 16.67% 33.34%, 0 33.34%
+    );
+  }
+
+  .sm24-brett-konsole-links { left: 23.6%; }
+  .sm24-brett-konsole-rechts { right: 23.6%; }
+
+  /* Rätselbrett: Spielfenster im goldenen Rechteck mit gestuftem Pixelrahmen (Schatten statt Rand: Ecken frei) */
+  .sm24-werkstatt-brett {
+    --rahmen: 2px;
+    --luft: 0.25rem;
+    display: grid;
+    /* Antworten nie unter 44 px Zielgröße (plus Innenabstand); ab 360 px greift ohnehin der goldene Schnitt */
+    grid-template-rows: 2rem minmax(0, 1.618fr) minmax(calc(44px + 12px), 1fr);
+    aspect-ratio: 1.618;
+    margin: var(--rahmen);
+    background: oklch(var(--surface));
+    box-shadow:
+      0 calc(var(--rahmen) * -1) 0 0 oklch(var(--px-kontur)),
+      0 var(--rahmen) 0 0 oklch(var(--px-kontur)),
+      calc(var(--rahmen) * -1) 0 0 0 oklch(var(--px-kontur)),
+      var(--rahmen) 0 0 0 oklch(var(--px-kontur));
+  }
+
+  /* Am Telefon schmaler Rahmen und wenig Luft über dem Teil: So passt es meist in doppelter Zellgröße */
+  @media (width >= 48rem) {
+    .sm24-werkstatt-brett {
+      --rahmen: 3px;
+      --luft: 0.75rem;
+    }
+  }
+
+  .sm24-werkstatt-leiste {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+    background: oklch(var(--surface-muted));
+  }
+
+  .sm24-werkstatt-punkt {
+    width: 6px;
+    height: 6px;
+    background: oklch(var(--px-hell));
+  }
+
+  .sm24-werkstatt-punkt-voll { background: oklch(var(--accent)); }
+
+  /* Bühne: Punktraster (.sm24-spiel-wand), das Teil steht mittig auf dem Brett; Abfragecontainer für `--z` */
+  .sm24-werkstatt-buehne {
+    --z: 2px;
+    --u: var(--z);
+    container-type: size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    border-block: var(--rahmen) solid oklch(var(--px-kontur));
+    overflow: hidden;
+  }
+
+  .sm24-brett-buehne {
+    width: 61.8%;
+    flex-shrink: 0;
+  }
+
+  .sm24-buehne-figur {
+    display: block;
+    width: calc(var(--b) * var(--z));
+    height: calc(var(--h) * var(--z));
+  }
+
+  /* Größte ganze Zellgröße, mit der Teil (--b × --h Zellen) und Brett (8 Zellen) übereinander passen: das Teil
+     höchstens 61,8 % breit, darüber Luft. Teil, Brett und Konsolen teilen sie, so bleibt ein Pixelraster. Die
+     Container-Einheiten löst erst der Gebrauch in Figur und Brett auf, also gegen die Bühne. */
+  @supports (width: round(down, 5.5px, 1px)) {
+    .sm24-werkstatt-buehne {
+      --z: clamp(1px, round(down, min(61.8cqw / var(--b), (100cqh - var(--luft)) / (var(--h) + 8)), 1px), 4px);
+    }
+  }
+
+  .sm24-werkstatt-wahl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 6px;
+  }
+
+  .sm24-werkstatt-funke-ort { transform: translate(-50%, -50%); }
+
+  /* Falsch gewählt: das Teil wackelt auf dem Brett (nur mit Bewegung) */
+  :where(:root[data-bewegung='an']) .sm24-raetsel-falsch {
+    transform-origin: 50% 100%;
+    animation: sm24-spiel-wackeln var(--dauer-slow) var(--kurve-standard) both;
+  }
+
+  /* Werkstattregal: sechs Fächer zu 32 Zellen, Mittelfach 52 (≈ 32 · φ), Abstand höchstens 12 (≈ 32 / φ²) */
+  .sm24-regal { --u: 1px; }
+
+  @media (width >= 48rem) {
+    .sm24-regal { --u: 2px; }
+  }
+
+  .sm24-regal-faecher {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: calc(var(--u) * 316);
+    margin-inline: auto;
+  }
+
+  .sm24-regal-fach {
+    display: grid;
+    place-items: end center;
+    width: calc(var(--u) * 32);
+    height: calc(var(--u) * 32);
+    padding-bottom: var(--u);
+    background: oklch(var(--surface));
+    box-shadow:
+      0 calc(var(--u) * -1) 0 0 oklch(var(--px-hell)),
+      calc(var(--u) * -1) 0 0 0 oklch(var(--px-hell)),
+      var(--u) 0 0 0 oklch(var(--px-hell));
+  }
+
+  .sm24-regal-mitte {
+    width: calc(var(--u) * 52);
+    box-shadow:
+      0 calc(var(--u) * -1) 0 0 oklch(var(--px-mittel)),
+      calc(var(--u) * -1) 0 0 0 oklch(var(--px-mittel)),
+      var(--u) 0 0 0 oklch(var(--px-mittel));
+  }
+
+  .sm24-regal-figur {
+    display: block;
+    width: calc(var(--b) * var(--u));
+    height: calc(var(--h) * var(--u));
+  }
+
+  .sm24-regal-schloss {
+    display: block;
+    width: calc(var(--u) * 26);
+    height: calc(var(--u) * 30);
+  }
+
+  /* Noch nicht gefunden: nur der Umriss in Hell */
+  .sm24-regal-fach-leer .sm24-regal-figur path { fill: oklch(var(--px-hell)); }
+
+  .sm24-brett-regal {
+    width: min(100%, max(61.8%, calc(var(--u) * 324)));
+    margin-inline: auto;
+  }
+
+  /* Ein Fundstück kommt an: es fällt ins Fach (nur mit Bewegung, nie beim Laden: Fächer starten leer) */
+  :where(:root[data-bewegung='an']) .sm24-regal-fach-voll .sm24-regal-figur {
+    animation: sm24-regal-ankunft var(--dauer-scene) var(--kurve-enter) both;
+  }
+
+  @keyframes sm24-regal-ankunft {
+    from { transform: translateY(-40%); opacity: 0; }
+  }
+
+  /* Unter geführten Abläufen bleibt der Fuß ohne Regal (DESIGN.md, Werkstatt-Spiel). */
   body:has(.sm24-ablauf:not([data-eingebettet])) .sm24-pixel-regal {
     display: none;
   }
 
   @media print {
-    .sm24-pixel-wand,
-    .sm24-pixel-regal {
+    .sm24-pixel-regal,
+    .sm24-werkstatt {
       display: none;
     }
   }
