@@ -3523,3 +3523,15 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   diesem Commit nicht (main nie betroffen). Herzschlag-Commits laufen seitdem nur mit Pfadangabe.
 - Prüfungen: tsc 0, ESLint 0, volle Testreihe, Build, Browser 390/1440 (sechs Köpfe, falsch, richtig, Durchspielen
   6/6 über die Regal-Links, Kasse ohne Regal, kein seitliches Scrollen, 0 Fehler).
+
+## Livegang 82: A-190 auf main (2026-12-20 18:35 MEZ, Orchestrator)
+
+- main d9110d01 → e5a4cf00 per Fast-Forward nach grünen Prüfungen (tsc, ESLint, volle Testreihe, Build, Browser
+  390/1440); Deployment ausgeliefert ab 18:24.
+- Abgleich gegen die Grundlinie aus Livegang 81 (245 Seiten + Beispiele): Messwerte ohne Abweichung, Sitemap 238
+  Pfade wie vorher, robots.txt gleich, fünf Nebendomains 308. Sichtbarer Text anders auf 242 Seiten, Stichprobe
+  belegt: nur die Beschriftung der Regalfächer (bisher Leinwand ohne Text) und auf den sechs Übersichtsseiten das
+  Rätselbrett; Warenkorb unverändert.
+- Produktion im Browser bei 390 und 1440 px: sechs Köpfe mit ganzzahliger Zellgröße, kein seitliches Scrollen,
+  Durchspielen 6/6 über die Regal-Links, Werkstattschloss offen, Kasse ohne Regal, 0 Seitenfehler. Keine
+  Laufzeitfehler bei Vercel.
