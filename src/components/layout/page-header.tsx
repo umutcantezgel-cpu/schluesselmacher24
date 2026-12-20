@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { bildAusRegister } from '@/bilder/register';
+import { PixelWand } from '@/components/pixel/pixel-wand';
 import { RubrikAnkunft } from '@/components/rubrik/rubrik-ankunft';
 import { HeroBild } from '@/components/start/start-hero';
 import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
@@ -71,6 +72,11 @@ export interface PageHeaderProps {
   visual?: ReactNode;
   /** @deprecated Ohne Wirkung; mobil steht ein Bild immer vor dem Text, eine Zeichnung danach. */
   handlungZuerst?: boolean;
+  /**
+   * Pixel-Hintergrund (A-189) in der freien Fläche neben dem Text, ab 1024 px. Nur für Köpfe ohne Bild und ohne
+   * Zeichnung auf Übersichtsseiten (Portal, Kundenservice, Kontakt …), nie in Abläufen (DESIGN.md, Pixel-Hintergrund).
+   */
+  pixelwand?: boolean;
 }
 
 /** Anzeigebreiten des Kopfbilds (Dokument 09, Abschnitt 2.3). */
@@ -122,6 +128,7 @@ export function PageHeader({
   funktion,
   visual,
   bildAuftritt,
+  pixelwand = false,
 }: PageHeaderProps) {
   const ankunft = rubrik && rubrik.status === 'live' && art !== 'arbeit' ? rubrik : null;
   const titelGroesse = art === 'themenwelt' ? 'text-display' : art === 'arbeit' ? 'text-headline' : 'text-seitentitel';
@@ -205,12 +212,21 @@ export function PageHeader({
   const zeichnung = art === 'erzaehl' && !mitBild ? (funktion ?? visual) : null;
   const mitSpalte = mitBild || Boolean(zeichnung);
   const mitKrumen = crumbs !== undefined && crumbs.length > 0;
+  const mitWand = pixelwand && !mitSpalte;
 
   return (
     <header className="bg-surface">
       {/* Ohne Brotkrumen hält der Kopf oben selbst Abstand, den sonst die Krumenzeile schafft; sonst klebt der Titel
-          an der Kopfzeile (/suche, A-177). */}
-      <div className={cn('shell', mitKrumen ? 'pt-2' : 'pt-8 lg:pt-12', art === 'arbeit' ? 'pb-6 lg:pb-10' : 'pb-6 lg:pb-14')}>
+          an der Kopfzeile (/suche, A-177). Mit Pixel-Hintergrund ist die Inhaltsspalte sein Wirt (A-189). */}
+      <div
+        className={cn(
+          'shell',
+          mitKrumen ? 'pt-2' : 'pt-8 lg:pt-12',
+          art === 'arbeit' ? 'pb-6 lg:pb-10' : 'pb-6 lg:pb-14',
+          mitWand && 'relative isolate',
+        )}
+      >
+        {mitWand && <PixelWand art="kopf" frei="[data-pixel-frei], nav" abBreite={1024} />}
         {mitKrumen && <Breadcrumbs crumbs={crumbs} className="mb-2 lg:mb-4" />}
         {mitSpalte ? (
           // `sm24-kopf-raster`: Telefon quer stellt das Bild neben den Text (globals.css, A-177).
@@ -244,7 +260,9 @@ export function PageHeader({
             {zeichnung ? <div className="min-w-0 lg:order-2">{zeichnung}</div> : null}
           </div>
         ) : (
-          <div className="max-w-[797px]">{text}</div>
+          <div className="max-w-[797px]" data-pixel-frei={mitWand ? '' : undefined}>
+            {text}
+          </div>
         )}
       </div>
     </header>

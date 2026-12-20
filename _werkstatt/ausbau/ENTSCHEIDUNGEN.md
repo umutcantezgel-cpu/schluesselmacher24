@@ -3461,3 +3461,28 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Rechtsseiten von selbst (`pruefhinweiseZeigen`); Go daher nur mit freigegebener Fassung in der Verwaltung.
 - Abnahme- und Zahlungsbedingung für die Agentur steht in keiner Akte; erste Frage an den Inhaber, nicht im Repo.
 
+
+## A-189: Pixel-Hintergrund im Werkstattregal und in der Kopffläche (2026-12-20 14:29 MEZ, Orchestrator)
+
+- Paket des Nutzers vom 20.12. (Engine, Atlas 512×217, Sprites, Demo), beschriftet für die Schmiede; Zielseite auf
+  Nachfrage schluesselmacher24.de. Übernommen nur der Atlas (`_werkstatt/ausbau/bilder/pixel-wand/`); README und
+  Manifest nicht (fremder Markenname). Der Atlas trägt genau die zehn Farben der A-187-Palette: `pixel-wand.mjs`
+  ordnet jede Farbe ihrer Rolle zu und schreibt 55 Figuren als Lauflängen-Daten (`src/lib/pixel-wand/`,
+  11 KB gzip); im Browser werden die Rollen aus den Tokens `--px-*` aufgelöst, Signal ist also das Orange der Seite.
+- Ausgelassen: die Uhr (Paketname „24/7“, R9). Das große Vorhängeschloss weicht der animierten Schlossfolge, weil
+  die Vorlage zwischen geschlossen und offen die Größe springen ließ.
+- Orte statt Vollflächen-Leinwand (die Bänder der Seite sind deckend): das Werkstattregal oben im Fuß jeder Seite
+  (Figuren stehen auf der Kante, Zeigernähe hebt sie an) und die freie Fläche neben dem Kopftext auf Übersichtsseiten
+  ohne Bild ab 1024 px (Portal, Kundenservice, Kontakt, Branchen, KI-Berater, Ratgeber, Tutorials). Text,
+  Brotkrumen und Knöpfe bleiben frei; keine Figuren in Abläufen, Kasse, Rechtstexten. Auf der Fehlerseite verworfen
+  (kein Platz). Ohne `pixelwand` rendert der Seitenkopf unverändert.
+- Leistung und Ruhe: Laden im Leerlauf nach dem ersten Bild, Pause außer Sicht und im verborgenen Tab, „ruhig“ zeigt
+  ein stilles Bild ohne Schleife, Zeiger-Effekte nur bei feinem Zeiger, gedruckt entfällt es.
+- Gegenprüfung: drei Prüfer (Engine, Einbau, Regeln) und eine Jury; bestätigt und behoben: Lebenszeit lief in
+  absoluter Zeit (nach Pause oder ruhig→an verblassten alle Figuren gemeinsam), Box und gezeichnete Zellen wichen bei
+  krummem Zoom ab, Einblenden legte je Pixel ein neues Objekt an, die 1024-px-Grenze galt nur beim Laden, das Regal
+  stand auch auf Kasse, Warenkorb, Bestätigungen, Rechtstexten und unter Abläufen (jetzt ausgenommen), toter Datensatz
+  des großen Schlosses; außerdem folgt „ruhig“ ohne gespeicherte Wahl jetzt der Systemeinstellung auch nach dem Laden
+  (vorbestehend, `src/lib/bewegung.ts`). Widerlegt: Kontakt sei ein Ablauf, Freiflächen würden nicht neu gemessen.
+- Prüfungen: tsc 0, ESLint 0, volle Testreihe 8646 grün, Build, Browser 390/1440 (Kopf, Regal, Kasse und Impressum
+  ohne Regal, Wechsel ruhig/an, Breitenwechsel, Zoom 125 %).

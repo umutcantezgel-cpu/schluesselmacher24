@@ -61,6 +61,7 @@ export default async function KundenservicePage() {
     <>
       <SeitenDaten pfad={KUNDENSERVICE_PFAD} name="Kundenservice" beschreibung={KUNDENSERVICE_BESCHREIBUNG} crumbs={crumbs} />
       <PageHeader
+        pixelwand
         art="arbeit"
         eyebrow="Hilfe und Service"
         title="Kundenservice"

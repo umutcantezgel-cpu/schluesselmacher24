@@ -113,9 +113,22 @@ export function beobachteBewegung(rueckruf: () => void): () => void {
   const beobachter = new MutationObserver(rueckruf);
   beobachter.observe(document.documentElement, { attributes: true, attributeFilter: ['data-bewegung'] });
   const anfrage = typeof window.matchMedia === 'function' ? window.matchMedia(ANFRAGE_REDUZIERT) : null;
-  anfrage?.addEventListener?.('change', rueckruf);
+  // Ohne gespeicherte Wahl folgt das Attribut der Systemeinstellung auch nach dem Laden; der Beobachter meldet es.
+  const nachziehen = () => {
+    let gespeichert: string | null = null;
+    try {
+      gespeichert = window.localStorage.getItem(BEWEGUNG_SCHLUESSEL);
+    } catch {
+      /* Gesperrter Speicher: Dann gilt die Systemeinstellung. */
+    }
+    const wahl = bewegungAusWahl(gespeichert, anfrage?.matches ?? true);
+    const html = document.documentElement;
+    if (html.getAttribute('data-bewegung') !== wahl) html.setAttribute('data-bewegung', wahl);
+    else rueckruf();
+  };
+  anfrage?.addEventListener?.('change', nachziehen);
   return () => {
     beobachter.disconnect();
-    anfrage?.removeEventListener?.('change', rueckruf);
+    anfrage?.removeEventListener?.('change', nachziehen);
   };
 }

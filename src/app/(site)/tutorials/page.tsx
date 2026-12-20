@@ -42,6 +42,7 @@ export default async function TutorialsPage() {
     <>
       <SeitenDaten pfad="/tutorials" name="Schritt für Schritt erklärt" crumbs={crumbs} />
       <PageHeader
+        pixelwand
         eyebrow="Tutorials"
         title="Schritt für Schritt erklärt"
         lead="Kurze Anleitungen zu den Fragen, die bei Fotos, Maßen und Einsendung am häufigsten kommen. Jede beginnt mit der Antwort."

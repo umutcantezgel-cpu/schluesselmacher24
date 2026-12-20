@@ -76,6 +76,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-20 · A-189, Pixel-Hintergrund: Oben im Fuß jeder Seite steht jetzt ein Werkstattregal mit Pixelfiguren
+  (Schlüssel, Zylinder, Tresor, Werkzeug …) in den Farben der Seite; auf Portal, Kundenservice, Kontakt und den
+  anderen Übersichtsseiten schweben sie am Desktop leise neben dem Kopftext. Mit dem Zeiger regen sie sich, bei
+  „ruhig“ stehen sie still. Die Uhr aus dem Paket fehlt bewusst (kein „24/7“).
 - 2026-12-19 · A-187, Spiel und Seitenwechsel: Unter „Schlüsselarten erkennen“ im Informationsportal steht ein
   kleines Spiel mit Pixelfiguren (Buntbart, Profil, Wende, Schloss, Leser …). Jeder Seitenwechsel zeigt jetzt eine
   dunkle Blende mit dem Handwerk der Zielrubrik und ihrem Namen; die Eingangsanimation ist überarbeitet.

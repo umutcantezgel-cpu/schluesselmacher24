@@ -35,6 +35,7 @@ export default async function RatgeberPage() {
     <>
       <SeitenDaten pfad="/ratgeber" name="Antworten auf die häufigsten Fragen" crumbs={crumbs} />
       <PageHeader
+        pixelwand
         eyebrow="Ratgeber"
         title="Antworten auf die häufigsten Fragen"
         lead="Jeder Beitrag beantwortet eine konkrete Frage und sagt Ihnen, was Sie danach tun können."

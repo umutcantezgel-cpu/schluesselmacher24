@@ -31,6 +31,7 @@ export default async function KiBeraterPage() {
     <>
       <SeitenDaten pfad="/ki-berater" name="KI-Berater" crumbs={crumbs} />
       <PageHeader
+        pixelwand
         title="Fragen Sie unseren KI-Berater"
         lead="Der Berater sucht die passenden Angaben aus unseren Seiten heraus. Auf Wunsch formuliert eine KI daraus eine Antwort, die nur auf Ihrem Gerät berechnet wird. Ihre Fragen gehen an niemanden, auch nicht an uns."
         crumbs={crumbs}

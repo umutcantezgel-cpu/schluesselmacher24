@@ -30,6 +30,7 @@ export default function BranchenUebersicht() {
     <>
       <SeitenDaten pfad={BRANCHEN_PFAD} name="Schließtechnik nach Branche" beschreibung={BESCHREIBUNG} crumbs={[BRANCHEN_CRUMB]} />
       <PageHeader
+        pixelwand
         art="arbeit"
         eyebrow="Branchen"
         title="Schließtechnik nach Branche"

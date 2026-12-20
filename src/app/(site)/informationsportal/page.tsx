@@ -39,6 +39,7 @@ export default async function InformationsportalPage() {
     <>
       <SeitenDaten pfad={PORTAL_PFAD} name="Informationsportal" beschreibung={PORTAL_BESCHREIBUNG} crumbs={crumbs} />
       <PageHeader
+        pixelwand
         art="arbeit"
         eyebrow="Wissen und Hilfe"
         title="Informationsportal"

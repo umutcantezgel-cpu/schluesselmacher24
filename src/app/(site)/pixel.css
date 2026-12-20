@@ -26,6 +26,30 @@
     overflow: visible;
   }
 
+  /* Pixel-Hintergrund (A-189): Leinwand hinter dem Inhalt ihres Wirts (`relative isolate`), ohne Zeigerereignisse.
+     Die Figuren zeichnet src/lib/pixel-wand/wand.ts mit den Rollen-Tokens oben. Gedruckt entfällt sie samt Regal. */
+  .sm24-pixel-wand {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+
+  /* Unter geführten Abläufen bleibt der Fuß ohne Regal (DESIGN.md, Pixel-Hintergrund). */
+  body:has(.sm24-ablauf:not([data-eingebettet])) .sm24-pixel-regal {
+    display: none;
+  }
+
+  @media print {
+    .sm24-pixel-wand,
+    .sm24-pixel-regal {
+      display: none;
+    }
+  }
+
   .px-kontur { fill: oklch(var(--px-kontur)); }
   .px-glanz { fill: oklch(var(--px-glanz)); }
   .px-hell { fill: oklch(var(--px-hell)); }
