@@ -405,3 +405,4 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
 - 2026-12-20 22:09 · A-192 voller Betrieb: Schaufenster aus auf Anweisung des Nutzers; Prüfungen laufen, dann Livegang 85.
 - 2026-12-20 22:22 · Livegang 85: main ffa3590c (A-192 voller Betrieb), Produktion geprüft (Text nur Kasse, Warenkorb, Versand-Hinweis anders; Robots offen; Browser 390/1440 0 Mängel; keine Laufzeitfehler).
 - 2026-12-20 22:25 · A-193: pdfkit 0.21 nicht übernommen (19 von 53 PDFs anders), CI auf actions/checkout und setup-node v7; CI-Lauf auf main folgt.
+- 2026-12-20 22:39 · Livegang 86: main b57b6e06 (A-193), CI mit actions v7 grün, Produktion gegen Livegang 85 gleich (Text 246/246, Messwerte 0), keine Laufzeitfehler.

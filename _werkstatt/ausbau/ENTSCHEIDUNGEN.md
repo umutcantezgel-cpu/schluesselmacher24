@@ -3630,3 +3630,11 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   - Die Zweige von Dependabot werden nicht gemergt (keine gemeinsame Basis mit main); die Zeilen sind auf main neu
     gesetzt.
 - Belegt wird der Wechsel mit dem CI-Lauf auf main nach dem Fast-Forward.
+
+## Livegang 86: A-193 auf main (2026-12-20 22:39 MEZ, Orchestrator)
+
+- main ffa3590c → b57b6e06 per Fast-Forward (CI-Datei und Akten, kein Code der Website).
+- CI-Lauf auf main mit actions/checkout@v7 und setup-node@v7: „Typprüfung, Lint, Tests, Build“ erfolgreich
+  (21:23–21:30 UTC), keine Warnungen. Damit ist der Wechsel aus A-193 belegt.
+- Abgleich gegen Livegang 85: 223 Seiten bytegleich, sichtbarer Text auf allen 246 gleich, Messwerte ohne
+  Abweichung, robots.txt gleich, Nebendomains 308. Keine Laufzeitfehler bei Vercel.
