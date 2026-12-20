@@ -3559,3 +3559,14 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Prüfungen: tsc 0, ESLint 0, volle Testreihe 8662 grün (die Schriftstufen-Prüfung fand den Überspring-Hinweis
   mit fester Größe; er nutzt jetzt `text-small`), Build, Browser 390/1440 (Kürzel außerhalb des Regals ohne
   Wirkung, Eintauchen, Ausstieg mit Fokus im Regal, keine Blende übrig, kein Querscrollen, 0 Fehler).
+
+## Livegang 83: A-191 auf main (2026-12-20 19:10 MEZ, Orchestrator)
+
+- main e5a4cf00 → e17a2105 per Fast-Forward nach grünen Prüfungen (tsc, ESLint, 8662 Tests, Build, Browser
+  390/1440); Deployment ausgeliefert ab 19:03.
+- Abgleich gegen die Grundlinie aus Livegang 82 (246 Seiten): sichtbarer Text auf allen 246 Seiten gleich (die
+  Werkstatt-Ansicht erscheint erst nach dem Eintauchen), anders sind nur Stil- und Skriptdateien; Messwerte ohne
+  Abweichung, robots.txt gleich, fünf Nebendomains 308.
+- Produktion im Browser bei 390 und 1440 px: „sm24“ außerhalb des Regals ohne Wirkung, im Regal Eintauchen mit
+  Schlagzahlen bis zur Werkstatt-Ansicht, Ausstieg mit Fokus im Regal, keine Blende übrig, kein seitliches Scrollen;
+  Durchspielen 6/6 weiter grün, Kasse ohne Regal, 0 Seitenfehler. Keine Laufzeitfehler bei Vercel.
