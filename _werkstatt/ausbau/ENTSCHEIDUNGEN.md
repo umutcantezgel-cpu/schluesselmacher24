@@ -3586,3 +3586,47 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Abnahme mit Testkarte nach `docs/LIVEGANG.md` Abschnitt 6 bleibt beim Nutzer oder Inhaber.
 - Rückweg: `"aktiv": true` und neu bauen (oder `SM24_SCHAUFENSTER=1` in Vercel); `SM24_INDEXIERUNG=aus` ist die
   Notbremse nur für Suchmaschinen.
+
+## Livegang 84: Akten auf main (2026-12-20 21:50 MEZ, Orchestrator)
+
+- main e17a2105 → dfbeb0a8 per Fast-Forward (nur Akten und Herzschlag, kein Code).
+- Abgleich gegen Livegang 83 (246 Seiten): HTTP, Vergleich und Tiefenvergleich ohne Fehler, 226 Seiten bytegleich,
+  sichtbarer Text auf allen 246 gleich, Messwerte ohne Abweichung, robots.txt gleich, fünf Nebendomains 308. Keine
+  Laufzeitfehler bei Vercel.
+
+## Livegang 85: A-192 voller Betrieb auf main (2026-12-20 22:22 MEZ, Orchestrator)
+
+- main dfea22b4 → ffa3590c per Fast-Forward nach grünen Prüfungen (tsc 0, ESLint 0, 501 Testdateien mit 8662
+  bestandenen Tests, Build). Der Produktions-Build lief ohne Schaufenster durch die volle Pflichtprüfung mit
+  Migrationen und Seed; Deployment ausgeliefert ab 22:16.
+- Abgleich gegen Livegang 84 (246 Seiten, Sitemap 238 Pfade): sichtbarer Text auf 243 Seiten gleich. Anders sind
+  genau die erwarteten drei: `/kasse` und `/warenkorb` ohne den Hinweis „noch nicht freigeschaltet“,
+  `/rechtliches/versand-und-zahlung` ohne den Entwurfs-Hinweis für die Redaktion. Die Messwerte weichen nur bei
+  den Robots-Angaben ab: Meta-Robots auf 240 Seiten von „noindex, nofollow“ auf „index, follow, …“, X-Robots-Tag auf
+  246 Seiten entfallen. robots.txt nennt jetzt die Sitemap, die Sperren für /admin, /api/, /kasse, /warenkorb und
+  /bestellung bleiben. Nebendomains 308.
+- Gewollt weiter auf noindex: Kasse, Warenkorb, Suche, Rechtsseiten („noindex, follow“ im Code), 404-Seiten. Bei
+  404 steht neben dem noindex von Next auch die Angabe des Root-Layouts; maßgeblich ist der Status 404, daher keine
+  Änderung.
+- Produktion im Browser bei 390 und 1440 px (Start, Warenkorb, Kasse, Autoschlüssel-Anfrage, Service-Anfrage,
+  Schlüssel nach Code, Datenschutz): 14 Ansichten, Status 200, kein seitliches Scrollen, 0 Konsolenfehler. Keine
+  Laufzeitfehler bei Vercel. Nichts abgesendet, nichts bezahlt (G5).
+
+## A-193: Updates nach Wahl des Nutzers (2026-12-20 22:25 MEZ, Orchestrator)
+
+- Auswahl des Nutzers auf Rückfrage: pdfkit 0.21 (nur bei gleichem PDF-Ergebnis) und GitHub Actions v7.
+- **pdfkit 0.21.0: nicht übernommen.** Vergleich vorher/nachher über alle 53 PDFs der Testreihe (Vorgangsblätter,
+  Schließplan, Begleitschein, Partnervertrag, Anleitungen, Prüflisten), Text per pdftotext und Bild per pdftoppm:
+  19 weichen ab. Überschriften brechen früher um (etwa vor dem letzten Wort, obwohl Platz ist), Tabellenzellen in
+  den Prüflisten brechen anders. Vermutlich Folge von fontkit 3 oder des neuen Zeilenumbruchs; nicht weiter
+  untersucht. pdfkit bleibt 0.20.2, der Zweig von Dependabot bleibt offen.
+- **actions/checkout und actions/setup-node v4 → v7 (nur `.github/workflows/ci.yml`).** Denkprotokoll nach G7, da
+  Sprung über drei Hauptversionen:
+  - Wirkung nur auf die automatische Prüfung bei GitHub, nicht auf Website, Build bei Vercel oder Laufzeit.
+  - Versionshinweise v5 bis v7 gelesen: Laufzeit der Aktionen Node 24 (ab Runner v2.327.1, bei `ubuntu-latest`
+    gegeben); setup-node cacht npm seit v5 von selbst, `cache: npm` bleibt gültig; checkout v7 sperrt nur
+    Fork-Checkouts bei `pull_request_target` und `workflow_run`, die dieser Ablauf nicht nutzt.
+  - Eingaben unverändert (`node-version: 26`, `cache: npm`). Rückweg: die zwei Zeilen auf @v4.
+  - Die Zweige von Dependabot werden nicht gemergt (keine gemeinsame Basis mit main); die Zeilen sind auf main neu
+    gesetzt.
+- Belegt wird der Wechsel mit dem CI-Lauf auf main nach dem Fast-Forward.

@@ -87,6 +87,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-20 · A-193, Updates: pdfkit 0.21 nicht übernommen, weil 19 von 53 Test-PDFs anders umbrechen; die
+  automatische Prüfung bei GitHub nutzt jetzt actions/checkout und setup-node v7. Livegang 85: voller Betrieb geprüft.
 - 2026-12-20 · A-192, voller Betrieb: Schaufenster aus auf Anweisung des Nutzers („schalte alles live“, Rückfrage mit
   Folgen bestätigt); alle Variablen in Vercel gesetzt; Rechtstexte ohne Entwurfs-Hinweis, Suchmaschinen offen.
 - 2026-12-20 · A-191, Werkstatt-Ansicht: Belohnung für 6/6 und kleines Geheimnis („sm24“ im Regal). Beim Eintauchen
