@@ -3638,3 +3638,17 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   (21:23–21:30 UTC), keine Warnungen. Damit ist der Wechsel aus A-193 belegt.
 - Abgleich gegen Livegang 85: 223 Seiten bytegleich, sichtbarer Text auf allen 246 gleich, Messwerte ohne
   Abweichung, robots.txt gleich, Nebendomains 308. Keine Laufzeitfehler bei Vercel.
+
+## Stripe-Schlüssel nach A-192 geprüft, soweit ohne Stripe möglich (2026-12-20 22:43 MEZ, Orchestrator)
+
+- Auftrag des Nutzers: Schlüssel prüfen. Die Stripe-Anbindung der Sitzung wurde erneut abgewiesen; Test- oder
+  Live-Schlüssel ist deshalb nicht feststellbar. Werte habe ich nicht gelesen (G4).
+- Vercel (nur Metadaten): `PAYMENT_API_KEY` und `PAYMENT_WEBHOOK_SECRET` sind als „sensitive“ gespeichert (über
+  die Schnittstelle nicht entschlüsselbar), nur für Production, zuletzt geändert am 05.12.2026 um 18:29 und 18:23.
+  Seitdem wurde nichts mehr geändert, auch nicht nach MA-93.
+- Seite: Der Webhook-Eingang unter www antwortet auf eine unsignierte leere Anfrage mit 400. Die Zahlung ist also
+  eingerichtet, denn ohne Einrichtung käme 503. Ohne www kommt 308. Der Endpunkt in Stripe muss darum auf www
+  zeigen, sonst kommen die Ereignisse nicht an.
+- Offen für die Prüfung in Stripe, sobald eine Verbindung besteht oder der Inhaber nachsieht: Modus des Schlüssels,
+  Kontostatus (MA-93), Webhook-Endpunkt im passenden Modus mit www-Adresse, den sechs Ereignissen und
+  derselben API-Version.
