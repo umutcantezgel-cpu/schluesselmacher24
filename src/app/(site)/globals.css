@@ -8,6 +8,7 @@
 @import 'tailwindcss/preflight.css' layer(utilities);
 @import './tailwind-theme.css';
 @import './pixel.css';
+@import './werkstatt-ansicht.css';
 @import './eingang.css';
 @import './uebergaenge.css';
 

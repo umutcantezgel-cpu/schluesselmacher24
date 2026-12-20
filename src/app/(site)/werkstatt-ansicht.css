@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Werkstatt-Ansicht (A-191): Belohnung des Werkstatt-Spiels (DESIGN.md, Werkstatt-Spiel).
+   Nach dem Eintauchen (schlagzahlen.ts) trägt <html> `data-werkstatt="an"`: eine Werkstattzeichnung über der Seite
+   mit Zeichenraster auf den Flächen, Maßlinie unter dem Seitentitel, Lineal mit Fräsfortschritt unter der Kopfzeile,
+   Nieten vor Zwischenüberschriften, Passmarken in den Bildecken und einem Pixelzeiger. Linien in der Markenfarbe,
+   Nieten in Stahl, Messing nur im Pixelzeiger (DESIGN.md). Inhalte und Bedienung bleiben; Maßlinie und Niete rücken
+   Überschriften um wenige Pixel, gewollt. Nur am Bildschirm, nie im Druck.
+   ========================================================================== */
+@layer utilities {
+  /* Blende des Eintauchens: deckt alles, öffnet sich am Auslöser (Kreis per WAAPI) */
+  .sm24-tauchgang {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483600;
+    background: oklch(var(--surface-ink));
+    clip-path: circle(0px at 50% 50%);
+    cursor: pointer;
+  }
+
+  .sm24-tauchgang canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sm24-tauchgang-hinweis {
+    position: absolute;
+    inset-inline: 0;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    margin: 0;
+    text-align: center;
+    color: oklch(var(--px-hell));
+  }
+
+  /* Eingang im Regal: das offene Schloss als Knopf, Zielgröße wie das Fach */
+  .sm24-regal-eingang {
+    display: grid;
+    place-items: end center;
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  .sm24-regal-eingang:focus-visible {
+    outline: 2px solid oklch(var(--accent));
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(:root[data-bewegung='an']) .sm24-regal-eingang:hover .sm24-regal-schloss {
+      transform: translateY(calc(var(--u) * -2));
+    }
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-regal-eingang .sm24-regal-schloss {
+    transition: transform var(--dauer-base) var(--kurve-standard);
+  }
+
+  /* Das Regal nimmt den Fokus per Klick an (Geheimcode); es ist kein Bedienelement und trägt keinen Ring */
+  .sm24-regal:focus-visible {
+    box-shadow: none;
+  }
+
+  /* Knopf im Fließtext: sieht aus wie der Textlink daneben, Zielfläche durch Innenabstand */
+  .sm24-regal-textknopf {
+    display: inline;
+    padding-block: 0.375rem;
+    font: inherit;
+    font-weight: 600;
+    color: oklch(var(--accent));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .sm24-regal-textknopf:focus-visible {
+    outline: 2px solid oklch(var(--accent));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media screen {
+    /* Zeichenraster auf den äußeren Flächen (wie die Bühne des Rätsels); nicht auf Karten, Dialogen, Schubladen */
+    :root[data-werkstatt='an']
+      :is(.bg-surface, .bg-surface-muted, .bg-surface-sunken):not(.rounded-karte, .rounded-bild, .fixed, [role='dialog'], dialog):not(
+        :is(.bg-surface, .bg-surface-muted, .bg-surface-sunken, .rounded-karte, .rounded-bild) *
+      ) {
+      background-image: radial-gradient(circle, oklch(var(--accent) / 0.14) 1px, transparent 1.5px);
+      background-size: 16px 16px;
+      background-position: 8px 8px;
+    }
+
+    /* Maßlinie unter dem Seitentitel: 61,8 % breit, Linie und Endmarken in der Markenfarbe */
+    :root[data-werkstatt='an'] main h1::after {
+      content: '';
+      display: block;
+      width: 61.8%;
+      max-width: 24rem;
+      height: 9px;
+      margin-top: 0.625rem;
+      background:
+        linear-gradient(oklch(var(--accent)) 0 0) left center / 2px 9px no-repeat,
+        linear-gradient(oklch(var(--accent)) 0 0) right center / 2px 9px no-repeat,
+        linear-gradient(oklch(var(--accent) / 0.7) 0 0) center / 100% 1px no-repeat;
+    }
+
+    /* Passmarken in den Bildecken */
+    :root[data-werkstatt='an'] .sm24-bildrahmen::after {
+      --marke: oklch(var(--px-glanz));
+      content: '';
+      position: absolute;
+      inset: 10px;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--marke) 0 0) left top / 14px 2px,
+        linear-gradient(var(--marke) 0 0) left top / 2px 14px,
+        linear-gradient(var(--marke) 0 0) right top / 14px 2px,
+        linear-gradient(var(--marke) 0 0) right top / 2px 14px,
+        linear-gradient(var(--marke) 0 0) left bottom / 14px 2px,
+        linear-gradient(var(--marke) 0 0) left bottom / 2px 14px,
+        linear-gradient(var(--marke) 0 0) right bottom / 14px 2px,
+        linear-gradient(var(--marke) 0 0) right bottom / 2px 14px;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 0 1px oklch(var(--px-kontur) / 0.6));
+    }
+
+    /* Lineal an der Unterkante der Kopfzeile: Striche alle 8 px, lange alle 64 px (Raster der Seite) */
+    :root[data-werkstatt='an'] [data-kopf]::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 9px;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(to right, oklch(var(--accent) / 0.55) 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat,
+        repeating-linear-gradient(to right, oklch(var(--accent)) 0 2px, transparent 2px 64px) left bottom / 100% 9px no-repeat;
+    }
+
+    /* Fräsfortschritt: das Lineal füllt sich beim Lesen von links (nur bei Bewegung „an“ und mit Scroll-Zeitleiste) */
+    @supports (animation-timeline: scroll()) {
+      :root[data-werkstatt='an'][data-bewegung='an'] [data-kopf]::before {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 2px;
+        pointer-events: none;
+        background: oklch(var(--accent));
+        transform-origin: left center;
+        animation: sm24-fraesen linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+
+    /* Niete vor Zwischenüberschriften: ein Stahlpixel mit Fase und Kontur, auf der Grundlinie der Schrift */
+    :root[data-werkstatt='an'] main h2::before {
+      content: '';
+      display: inline-block;
+      width: 0.375em;
+      height: 0.375em;
+      margin-inline-end: 0.4em;
+      vertical-align: 0.14em;
+      background: oklch(var(--px-mittel));
+      box-shadow:
+        inset -0.09em -0.09em 0 oklch(var(--px-dunkel)),
+        inset 0.09em 0.09em 0 oklch(var(--px-glanz));
+      outline: 1px solid oklch(var(--px-kontur) / 0.7);
+    }
+
+    /* Mittelfach mit dem offenen Schloss: Rahmen in der Markenfarbe, der Eingang ist zugleich der Ausgang */
+    :root[data-werkstatt='an'] .sm24-regal-mitte {
+      box-shadow:
+        0 calc(var(--u) * -1) 0 0 oklch(var(--accent)),
+        calc(var(--u) * -1) 0 0 0 oklch(var(--accent)),
+        var(--u) 0 0 0 oklch(var(--accent));
+    }
+
+    :root[data-werkstatt='an'] {
+      scrollbar-color: oklch(var(--accent)) oklch(var(--surface-muted));
+    }
+  }
+
+  /* Pixelzeiger (eine Pixelfigur, daher in Messing), nur mit feinem Zeiger; Links, Knöpfe und Felder behalten ihren
+     Zeiger aus dem Browser und globals.css */
+  @media screen and (hover: hover) and (pointer: fine) {
+    :root[data-werkstatt='an'] body {
+      cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='17' viewBox='0 0 12 17' shape-rendering='crispEdges'><path fill='%231c2333' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM6 10h5v1h-5zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM6 16h2v1h-2z'/><path fill='%23d9b25a' d='M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h5v1h-5zM1 11h2v1h-2zM4 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM5 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2z'/></svg>") 0 0, auto;
+    }
+  }
+
+  @keyframes sm24-fraesen {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media print {
+    .sm24-tauchgang {
+      display: none;
+    }
+  }
+}

@@ -18,6 +18,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 
 ## Für dich
+- **Werkstatt-Ansicht (A-191):** Wer alle sechs Rätsel löst, kann über das offene Werkstattschloss im Regal
+  „eintauchen“: Schlagzahlen prägen einen Schlüssel, danach liegt eine Werkstattzeichnung über der Seite. Geheimer
+  Weg: das Regal im Fuß anklicken und „sm24“ tippen. Frage an den Inhaber: Soll das so bleiben? Standardannahme: ja;
+  sonst lässt es sich mit wenigen Zeilen abschalten.
 - **Start für Kunden (A-188):** Der Arbeitsplan für Kollegen und Inhaber liegt als Dokument vor (Ziel Di 22.12.
   nachmittags, spätestens Mi 23.12. 11 Uhr, sonst ab 28.12.). Elf Punkte blockieren, fast alle beim Inhaber:
   Rechtsfreigabe, Stripe-Freischaltung, Entscheidungsliste, Verträge und LUCID, Hosting-Tarif. Neu gefunden: Der
@@ -76,6 +80,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-20 · A-191, Werkstatt-Ansicht: Belohnung für 6/6 und kleines Geheimnis („sm24“ im Regal). Beim Eintauchen
+  fallen Schlagzahlen auf einen Rohling, prägen Mulden und schreiben den Schließcode; danach zeigt die Seite Raster,
+  Maßlinie, Lineal mit Fräsfortschritt, Nieten und Passmarken. Eigenes Motiv aus der Werkstatt, kein Zeichenregen.
 - 2026-12-20 · A-190, Werkstatt-Spiel: Die Pixelfiguren schweben nicht mehr, sie sind jetzt ein Spiel. Im Kopf von
   Portal, Ratgeber, Tutorials, Kundenservice, Branchen und KI-Berater steht ein Rätselbrett (Teil auf einem Bord,
   drei Antworten, Tipp und Lösung aus dem Lexikon); jedes gelöste Rätsel legt ein Fundstück ins Werkstattregal im

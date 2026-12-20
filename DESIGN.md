@@ -119,8 +119,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Spielerischer Nebenton nur im Spiel am Schlüsselbrett und in kleinen Verweisen darauf (Lexikon, Fehlerseite):
   Figuren aus `src/components/pixel` (erzeugt aus Vorlagen, nie von Hand), als SVG mit `crispEdges` und ganzzahliger
   Zellgröße. Farben über Rollen-Tokens `--px-*` (`pixel.css`): Kontur in Tinte, Stahl im Grauton des Markenblaus,
-  Signal in der Handlungsfarbe. Messing ist Werkstofffarbe und gilt nur für Pixelfiguren, nie für Flächen, Text
-  oder Knöpfe. Bedienung, Schrift und Knöpfe im Spiel bleiben die der Seite; Bewegung nur bei „an“.
+  Signal in der Handlungsfarbe. Messing ist Werkstofffarbe und gilt nur für Pixelfiguren (dazu zählt der Pixelzeiger
+  der Werkstatt-Ansicht), nie für Flächen, Text oder Knöpfe. Bedienung, Schrift und Knöpfe im Spiel bleiben die der Seite; Bewegung nur bei „an“.
 
 ## Werkstatt-Spiel (A-190)
 - Pixelfiguren aus dem Atlas sind Spielteile, keine Dekoration (`pixel-werkstatt.mjs` erzeugt
@@ -137,6 +137,25 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Schlüsselbrett. Jede Aussage wörtlich aus `content/lexikon.json`; Ansage über `aria-live`, Knöpfe 44 px.
 - Stand nur im Besuch (Arbeitsspeicher), kein Speicher im Browser. Kein Regal auf Kasse, Warenkorb, Bestätigungen,
   Rechtstexten und unter geführten Abläufen; gedruckt entfällt beides. Keine Uhr (R9).
+
+## Werkstatt-Ansicht (A-191)
+- Belohnung des Werkstatt-Spiels und kleines Geheimnis. Eingang: das offene Werkstattschloss im Regal (nach sechs
+  Fundstücken) oder „sm24“ getippt, solange der Fokus im Regal liegt (Regal anklicken; kein Kürzel für die ganze
+  Seite, WCAG 2.1.4). Schloss und Textknopf im Regal führen auch zurück; der Fokus bleibt im Regal.
+- Eintauchen (`lib/werkstatt/schlagzahlen.ts`, erst beim Auslösen geladen): Eine Blende öffnet sich am Auslöser.
+  Schlagzahlen fallen von oben auf die Prägestellen eines Wendeschlüssel-Rohlings, jeder Schlag setzt eine Mulde,
+  wirft Funken und schreibt eine Ziffer in den Schließcode darunter. Dann wendet sich der Schlüssel, und die Blende
+  schließt sich um ihn (rund 3,5 s). Jede Taste, ein Klick, ein verborgener Tab oder eine Größenänderung überspringen.
+  Auftauchen: eine kurze Blende am Knopf. Ruhig: sofort umschalten, ohne Blende.
+- Die Ansicht ist eine Werkstattzeichnung über der Seite (`werkstatt-ansicht.css`, `html[data-werkstatt="an"]`):
+  Zeichenraster auf den äußeren Flächen (nicht auf Karten, Dialogen, Schubladen), Maßlinie 61,8 % unter dem
+  Seitentitel, Lineal unter der Kopfzeile (Striche 8 und 64 px) mit Fräsfortschritt beim Lesen (Scroll-Zeitleiste,
+  nur bei Bewegung „an“), Stahlnieten vor Zwischenüberschriften, Passmarken in den Bildecken, Pixelzeiger. Linien in
+  der Markenfarbe, Nieten in Stahl, Messing nur im Zeiger. Keine schwebende Plakette, kein Text kommt hinzu.
+- Stand nur im Besuch; Kasse, Warenkorb, Bestätigungen und Rechtstexte bleiben gewohnt (Layout-Effekt, kein
+  Zwischenbild); nur am Bildschirm, nie im Druck.
+- Eigenständig (R12, G-13, B-33): Motiv aus der Werkstatt (Werkzeug, Rohling, Schließcode), kein Zeichenregen, keine
+  Zitate; Werke Dritter werden nirgends genannt.
 
 ## Komponenten
 - Knopf (`ui/button.tsx`): primary (Orange, einer je Gruppe), secondary, outline, ghost, danger; 40/44/48 px;
@@ -215,4 +234,6 @@ Ant Design und MUI für Zustände und Abstandsstufen. `docs/CREDITS.md` führt �
   das zwingt sie auf den Hauptthread, gedrosselt stockt sie
 - Pixelfiguren hinter Text, in Abläufen oder auf Bildern; schwebende oder zufällig gestreute Figuren ohne Bord
   (A-189, wirkten fehl am Platz); jede Figur ist Spielteil und steht auf Brett oder Regal
+- Zeichenregen (Spalten fallender Zeichen mit hellem Kopf und Spur) und Filmzitate, auch in anderen Farben (R12,
+  B-33); Code-Motive zeigen Werkzeug und Werkstoff (Schlagzahlen, Rohling, Schließcode)
 - Floskeln wie „nahtlos“, „innovativ“, „rund um die Uhr“ (Erreichbarkeit nur im Wortlaut des Inhabers)

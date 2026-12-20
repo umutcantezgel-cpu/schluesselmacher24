@@ -74,7 +74,8 @@ export function Bildrahmen({
   className,
 }: BildrahmenProps) {
   const rahmen = cn(
-    'relative w-full overflow-hidden bg-surface-muted',
+    // `sm24-bildrahmen`: Passmarken der Werkstatt-Ansicht (werkstatt-ansicht.css, A-191)
+    'sm24-bildrahmen relative w-full overflow-hidden bg-surface-muted',
     VERHAELTNIS[ratio],
     radius === 'bild' && 'rounded-bild',
     className,

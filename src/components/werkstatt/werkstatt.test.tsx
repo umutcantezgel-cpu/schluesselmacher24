@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FUNKEN } from '@/components/pixel/figuren';
 import { RAETSEL, RAETSEL_IDS, TEIL_NAMEN, type RaetselId } from '@/lib/werkstatt/plan';
+import { ANSICHT_ATTRIBUT, ansichtSetzen } from '@/lib/werkstatt/ansicht';
 import { loesen, sammlungLeeren } from '@/lib/werkstatt/sammlung';
 
 import { huelle } from './teile';
@@ -52,6 +53,7 @@ afterEach(() => {
   wurzel = null;
   behaelter.remove();
   act(() => sammlungLeeren());
+  act(() => ansichtSetzen(false));
 });
 
 describe('Rätselbrett', () => {
@@ -100,7 +102,7 @@ describe('Rätselbrett', () => {
     zeige('ki-berater');
     act(() => knopf(TEIL_NAMEN[RAETSEL['ki-berater'].teil]).click());
     expect(tafel()).toContain('Alle sechs Fundstücke gesammelt');
-    expect(regalText()).toContain('Werkstattschloss: offen');
+    expect(behaelter.querySelector('.sm24-regal-eingang')!.getAttribute('aria-label')).toBe('Werkstattschloss offen: in die Werkstatt eintauchen');
     expect(behaelter.querySelector('a[href="/informationsportal/schluesselarten-erkennen"]')).not.toBeNull();
   });
 
@@ -139,3 +141,45 @@ describe('Hülle einer Figur', () => {
     expect(funke.b).toBeLessThanOrEqual(FUNKEN[0].b);
   });
 });
+
+describe('Werkstatt-Ansicht (A-191)', () => {
+  const textKnopf = (name: string) => [...behaelter.querySelectorAll('button')].find((b) => b.textContent === name) as HTMLButtonElement;
+  const html = () => document.documentElement.getAttribute(ANSICHT_ATTRIBUT);
+
+  it('erst nach sechs Fundstücken: das offene Schloss und der Knopf im Regal führen hinein und wieder heraus', async () => {
+    zeige('informationsportal');
+    expect(behaelter.querySelector('.sm24-regal-eingang')).toBeNull();
+    expect(textKnopf('In die Werkstatt eintauchen')).toBeUndefined();
+    for (const id of RAETSEL_IDS) act(() => loesen(id));
+    await act(async () => textKnopf('In die Werkstatt eintauchen').click());
+    expect(html()).toBe('an');
+    expect(document.querySelector('.sm24-tauchgang')).toBeNull();
+    expect(regalText()).toContain('Sie sehen die Werkstatt-Ansicht.');
+    const eingang = behaelter.querySelector('.sm24-regal-eingang') as HTMLButtonElement;
+    expect(eingang.getAttribute('aria-label')).toBe('Werkstattschloss offen: zur gewohnten Ansicht');
+    await act(async () => textKnopf('Zur gewohnten Ansicht').click());
+    expect(html()).toBeNull();
+    expect(eingang.getAttribute('aria-label')).toBe('Werkstattschloss offen: in die Werkstatt eintauchen');
+    await act(async () => eingang.click());
+    expect(html()).toBe('an');
+    await act(async () => eingang.click());
+    expect(html()).toBeNull();
+  });
+
+  it('geheimer Einstieg: „sm24“ wirkt nur mit dem Fokus im Regal, nicht auf der ganzen Seite', async () => {
+    zeige('informationsportal');
+    const regal = behaelter.querySelector('.sm24-regal') as HTMLElement;
+    const tippe = (ziel: EventTarget, text: string) => {
+      for (const key of text) ziel.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    };
+    await act(async () => tippe(document.body, 'sm24'));
+    expect(html()).toBeNull();
+    expect(regal.tabIndex).toBe(-1);
+    await act(async () => tippe(regal, 'xsM24'));
+    expect(html()).toBe('an');
+    // Auch vor dem sechsten Fundstück bleibt der Weg zurück sichtbar
+    expect(regalText()).toContain('Sie sehen die Werkstatt-Ansicht.');
+    expect(textKnopf('Zur gewohnten Ansicht')).toBeDefined();
+  });
+});
+

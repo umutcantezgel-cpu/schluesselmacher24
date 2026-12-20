@@ -3535,3 +3535,27 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Produktion im Browser bei 390 und 1440 px: sechs Köpfe mit ganzzahliger Zellgröße, kein seitliches Scrollen,
   Durchspielen 6/6 über die Regal-Links, Werkstattschloss offen, Kasse ohne Regal, 0 Seitenfehler. Keine
   Laufzeitfehler bei Vercel.
+
+## A-191: Werkstatt-Ansicht mit Schlagzahlen (2026-12-20 18:45 MEZ, Orchestrator)
+
+- Wunsch des Nutzers: ein Easter Egg zum Eintauchen, bei dem Codes von oben kommen und danach Gestaltungselemente
+  dazukommen, als Premium-Merkmal. Ausdrücklich ohne Nennung und ohne direkte Anlehnung an ein Filmwerk; eine
+  eigene Umdeutung, die nicht kritisch ist.
+- Entscheidung: kein Zeichenregen (R12, G-13, B-33 „nie Zeichenregen“), sondern ein Motiv aus der Werkstatt.
+  Schlagzahlen (Stahlstempel) fallen von oben auf einen Wendeschlüssel-Rohling, jeder Schlag setzt eine Mulde mit
+  Funken und schreibt eine Ziffer in den Schließcode, der Schlüssel wendet sich, die Blende schließt sich. Danach
+  liegt eine Werkstattzeichnung über der Seite: Zeichenraster, Maßlinie, Lineal mit Fräsfortschritt, Stahlnieten,
+  Passmarken, Pixelzeiger. Der erste Entwurf mit fallenden Zeichenspalten wurde von der Jury als R12-Verstoß
+  bestätigt und vor dem Commit ersetzt.
+- Eingang: offenes Werkstattschloss nach 6/6 oder „sm24“ mit dem Fokus im Regal (kein seitenweites Kürzel, WCAG
+  2.1.4). Ausgang: derselbe Schlossknopf oder der Textknopf im Regal; keine schwebende Plakette (Meide-Liste,
+  WCAG 2.4.11). Stand nur im Besuch, nichts im Gerät (G9).
+- Gegenprüfung: drei Haiku-Prüfer (Code, Gestaltung, Regeln), Opus-Jury je Dimension; 19 Befunde, 10 bestätigt und
+  behoben (Zeichenregen, Messing außerhalb der Pixelfiguren, Tests für Ein- und Auftauchen, Layout-Effekt beim
+  Seitenwechsel, Kommentar, Größenänderung bricht ab, Fokus nach dem Ausschalten, Raster auf Dialogen und
+  Schubladen, Plakette verdeckt Fokus, Kürzel auf der ganzen Seite), 9 widerlegt.
+- Der Inhaber kann das Easter Egg ablehnen; es hängt an einem Knopf im Regal und am Attribut `data-werkstatt` und
+  lässt sich mit wenigen Zeilen abschalten.
+- Prüfungen: tsc 0, ESLint 0, volle Testreihe 8662 grün (die Schriftstufen-Prüfung fand den Überspring-Hinweis
+  mit fester Größe; er nutzt jetzt `text-small`), Build, Browser 390/1440 (Kürzel außerhalb des Regals ohne
+  Wirkung, Eintauchen, Ausstieg mit Fokus im Regal, keine Blende übrig, kein Querscrollen, 0 Fehler).

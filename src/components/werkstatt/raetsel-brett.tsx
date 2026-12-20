@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn';
 import { mitWortfugen } from '@/lib/wortfugen';
 import { FUND_NAMEN, RAETSEL, RAETSEL_ANKER, RAETSEL_IDS, TEIL_NAMEN, type TeilId } from '@/lib/werkstatt/plan';
 import type { RaetselDaten } from '@/lib/werkstatt/raetsel';
+import { eintauchen } from '@/lib/werkstatt/ansicht';
 import { loesen, useSammlung } from '@/lib/werkstatt/sammlung';
 
 import { Brett, WerkstattFunken } from './teile';
@@ -146,8 +147,19 @@ export function RaetselBrett({
           <p className="mt-2">
             <span className="font-semibold text-foreground">Alle sechs Fundstücke gesammelt:</span> Das Werkstattschloss im Regal
             ist offen.{' '}
+            <button
+              type="button"
+              className="sm24-regal-textknopf"
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                void eintauchen({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+              }}
+            >
+              In die Werkstatt eintauchen
+            </button>{' '}
+            oder{' '}
             <Link href="/informationsportal/schluesselarten-erkennen" className="font-semibold text-accent underline underline-offset-[3px]">
-              Weiter mit dem Spiel am Schlüsselbrett
+              weiter mit dem Spiel am Schlüsselbrett
             </Link>
           </p>
         ) : null}
