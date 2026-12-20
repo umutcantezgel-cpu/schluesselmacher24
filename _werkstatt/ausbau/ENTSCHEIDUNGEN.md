@@ -3486,3 +3486,15 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   (vorbestehend, `src/lib/bewegung.ts`). Widerlegt: Kontakt sei ein Ablauf, Freiflächen würden nicht neu gemessen.
 - Prüfungen: tsc 0, ESLint 0, volle Testreihe 8646 grün, Build, Browser 390/1440 (Kopf, Regal, Kasse und Impressum
   ohne Regal, Wechsel ruhig/an, Breitenwechsel, Zoom 125 %).
+
+## Livegang 81: A-189 auf main (2026-12-20 14:40 MEZ, Orchestrator)
+
+- main c89d12e8 → d9110d01 per Fast-Forward nach grünen Prüfungen (tsc, ESLint, 8646 Tests, Build, Browser
+  390/1440); Deployment ausgeliefert ab 14:34.
+- Abgleich gegen die Grundlinie aus Livegang 80 (245 Seiten + Beispiele): Messwerte ohne Abweichung, Sitemap 238
+  Pfade wie vorher, sichtbarer Text gleich auf 246 von 246 Seiten (die Leinwand trägt keinen Text, `aria-hidden`);
+  anders sind nur Skript- und Stildateien. robots.txt gleich, fünf Nebendomains 308.
+- Produktion im Browser: Kopf malt auf Portal und Kundenservice bei 1440 px, Regal im Fuß bei 1440 und 390 px;
+  Kasse, Warenkorb und Impressum ohne Regal, unter dem Anfrage-Ablauf ausgeblendet; Wechsel ruhig→an ohne
+  Ausblenden, Breitenwechsel 900→1440→900 startet und beendet die Wand, Zoom 125 % ohne angeschnittene Figuren;
+  0 Seitenfehler. Keine Laufzeitfehler bei Vercel.
