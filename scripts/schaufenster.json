@@ -1,6 +1,6 @@
 {
-  "aktiv": true,
+  "aktiv": false,
   "seit": "2026-11-10",
-  "grund": "Sichtprüfung von Gestaltung und Texten durch den Inhaber vor dem Livegang. Ohne diesen Schalter bricht der Produktions-Build ohne Datenbank ab (scripts/build.mjs).",
-  "ende": "Mit Datenbank-Variablen in Vercel wird daraus die Vorschau mit Verwaltung: Backend nutzbar, Kundenwege weiter aus (docs/LIVEGANG.md, Abschnitt Vorschau mit Verwaltung). Für den Livegang hier \"aktiv\": false eintragen und neu bauen."
+  "grund": "Voller Betrieb seit 20.12.2026 auf Anweisung des Nutzers (A-192). Vorher Sichtprüfung von Gestaltung und Texten; ohne Datenbank bricht der Produktions-Build ohne diesen Schalter ab (scripts/build.mjs).",
+  "ende": "Zurück ins Schaufenster: hier \"aktiv\": true eintragen (oder SM24_SCHAUFENSTER=1 in Vercel) und neu bauen; dann nimmt die Seite nichts mehr an und ist für Suchmaschinen gesperrt."
 }

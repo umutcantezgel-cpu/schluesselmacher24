@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 57 (bd3e4e44, 13.12. 23:36) live mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Voller Betrieb seit 20.12.2026 (A-192, Schaufenster aus auf Anweisung des Nutzers); Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -18,6 +18,13 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 
 ## Für dich
+- **Voller Betrieb (A-192):** Auf deine Anweisung („schalte alles live“) ist das Schaufenster aus. Die Seite nimmt
+  Bestellungen, Anfragen, Termine, Widerrufe und Uploads an, sendet Mails, startet Zahlungen über Stripe und ist für
+  Suchmaschinen offen; Datenschutz, AGB und Widerruf stehen ohne Entwurfs-Hinweis. Offen beim Inhaber und dir:
+  Stripe-Pflichtangaben (MA-93, sonst scheitert die Zahlung), Live-Schlüssel statt Test-Schlüssel (`docs/LIVEGANG.md`
+  Abschnitt 7), anwaltliche Prüfung der Rechtstexte, Postfach für info@ (MX zeigt auf Resend), Passwort des ersten
+  Backend-Zugangs ändern, Search Console und Sitemap. Zurück ins Schaufenster: `scripts/schaufenster.json`
+  `"aktiv": true` und neu bauen.
 - **Werkstatt-Ansicht (A-191):** Wer alle sechs Rätsel löst, kann über das offene Werkstattschloss im Regal
   „eintauchen“: Schlagzahlen prägen einen Schlüssel, danach liegt eine Werkstattzeichnung über der Seite. Geheimer
   Weg: das Regal im Fuß anklicken und „sm24“ tippen. Frage an den Inhaber: Soll das so bleiben? Standardannahme: ja;
@@ -36,7 +43,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 - **WhatsApp und Stripe (A-166, MA-92, MA-93):** Der WhatsApp-Knopf nutzt die Nummer der Schlüssel Schmiede
   (+49 176 16310315). Frage: Gilt sie auch hier? Für die Datenschutzerklärung liegt ein Entwurf in MA-92 bereit.
   Stripe nimmt noch keine Zahlungen an, weil Pflichtangaben fehlen (MA-93); die fehlen nur im Dashboard, nicht im Code.
-  Standardannahme: Die Nummer bleibt, die Kasse bleibt im Schaufenster aus.
+  Standardannahme: Die Nummer bleibt. Die Kasse ist seit A-192 an; ohne die Pflichtangaben scheitert die Zahlung bei Stripe.
 - **Lieferzeit im Zylinder-Konfigurator (A-164, AK-04):** Der Konfigurator nennt Preis, aber keine Lieferzeit. Frage:
   Welche Lieferzeit gilt für gleichschließende Zylinder nach Maß? Standardannahme: keine Angabe, bis du sie nennst.
 - **Vercel, zwei Projekte (A-164, Livegang 52):** Jeder Push baut in zwei Vercel-Projekten namens
@@ -80,6 +87,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-20 · A-192, voller Betrieb: Schaufenster aus auf Anweisung des Nutzers („schalte alles live“, Rückfrage mit
+  Folgen bestätigt); alle Variablen in Vercel gesetzt; Rechtstexte ohne Entwurfs-Hinweis, Suchmaschinen offen.
 - 2026-12-20 · A-191, Werkstatt-Ansicht: Belohnung für 6/6 und kleines Geheimnis („sm24“ im Regal). Beim Eintauchen
   fallen Schlagzahlen auf einen Rohling, prägen Mulden und schreiben den Schließcode; danach zeigt die Seite Raster,
   Maßlinie, Lineal mit Fräsfortschritt, Nieten und Passmarken. Eigenes Motiv aus der Werkstatt, kein Zeichenregen.

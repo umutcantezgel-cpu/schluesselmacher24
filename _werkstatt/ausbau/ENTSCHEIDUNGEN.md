@@ -3570,3 +3570,19 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Produktion im Browser bei 390 und 1440 px: „sm24“ außerhalb des Regals ohne Wirkung, im Regal Eintauchen mit
   Schlagzahlen bis zur Werkstatt-Ansicht, Ausstieg mit Fokus im Regal, keine Blende übrig, kein seitliches Scrollen;
   Durchspielen 6/6 weiter grün, Kasse ohne Regal, 0 Seitenfehler. Keine Laufzeitfehler bei Vercel.
+
+## A-192: Voller Betrieb, Schaufenster aus (2026-12-20 22:15 MEZ, Orchestrator)
+
+- Anweisung des Nutzers: „schalte alles live“. Auf Rückfrage mit den Folgen (Bestellungen, Zahlungen, Mails,
+  Suchmaschinen, Rechtstexte ohne Entwurfs-Hinweis vor der anwaltlichen Prüfung, fehlende Stripe-Pflichtangaben MA-93,
+  bisher Sache des Inhabers nach MA-23) hat er „Voller Betrieb jetzt“ gewählt. Das ist die ausdrückliche Freigabe für
+  G9 und R10 an dieser Stelle.
+- Umsetzung: nur `scripts/schaufenster.json` auf `"aktiv": false`. An Vercel, Supabase, Stripe, Resend, Domain und DNS
+  ändert sich nichts (G3): Die Variablen für Datenbank, Ablage, Backend, Mail, Zahlung, Adresse und Cron stehen in
+  Production (Namen gelesen, keine Werte). `SM24_INDEXIERUNG` ist nicht gesetzt, die Produktion schaltet die
+  Aufnahme unter schluesselmacher24.de damit selbst frei.
+- Nicht prüfbar aus der Sitzung: ob Stripe mit Test- oder Live-Schlüssel läuft und ob das Konto Zahlungen annimmt (die
+  Stripe-Anbindung der Sitzung braucht eine neue Anmeldung). Keine Testbestellung, keine Formularsendung (G5); die
+  Abnahme mit Testkarte nach `docs/LIVEGANG.md` Abschnitt 6 bleibt beim Nutzer oder Inhaber.
+- Rückweg: `"aktiv": true` und neu bauen (oder `SM24_SCHAUFENSTER=1` in Vercel); `SM24_INDEXIERUNG=aus` ist die
+  Notbremse nur für Suchmaschinen.

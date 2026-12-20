@@ -402,3 +402,4 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
 - 2026-12-20 18:35 · Livegang 82: main e5a4cf00 (A-190), Produktion gegen Grundlinie geprüft (Messwerte gleich, Text nur Regal und Rätselbrett anders), Durchspielen 6/6 live bei 390/1440, keine Laufzeitfehler.
 - 2026-12-20 18:45 · A-191 Werkstatt-Ansicht: Eintauchen mit Schlagzahlen (Rohling, Mulden, Schließcode, Wenden), Werkstattzeichnung über der Seite, Ausstieg im Regal, Geheimcode nur im Regal; Gegenprüfung 10 Befunde behoben; tsc, ESLint, 8662 Tests, Build, Browser 390/1440 grün; Livegang 83 folgt.
 - 2026-12-20 19:10 · Livegang 83: main e17a2105 (A-191), Produktion gegen Grundlinie geprüft (Text auf 246 Seiten gleich, Messwerte gleich), Eintauchen und Ausstieg live bei 390/1440, Durchspielen 6/6, keine Laufzeitfehler.
+- 2026-12-20 22:09 · A-192 voller Betrieb: Schaufenster aus auf Anweisung des Nutzers; Prüfungen laufen, dann Livegang 85.
