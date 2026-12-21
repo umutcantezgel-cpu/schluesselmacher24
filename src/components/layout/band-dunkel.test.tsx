@@ -97,6 +97,13 @@ describe('BandDunkel', () => {
     expect(html.indexOf('data-zusatz')).toBeGreaterThan(html.indexOf('alt="Testbild"'));
   });
 
+  it('hält für die Spätbühne nur eine leere Messfläche ohne eigenen Stapelkontext bereit (A-194)', () => {
+    const html = renderToStaticMarkup(<BandDunkel titel="Titel" />);
+    // Die Bühne (B-44) lädt erst nahe am Bild und im Leerlauf; bis dahin misst nur diese Fläche.
+    expect(html).toContain('<div class="relative isolate [background:inherit]"><div aria-hidden="true" class="pointer-events-none absolute inset-0"></div><div class="shell');
+    expect(html).not.toContain('data-motion="B-44"');
+  });
+
   it('Leerfall: ohne Zeilen und Aktionen keine Liste und kein Aktionsbereich', () => {
     const html = renderToStaticMarkup(<BandDunkel titel="Nur Titel" zeilen={[]} />);
     expect(html).not.toContain('<ul');

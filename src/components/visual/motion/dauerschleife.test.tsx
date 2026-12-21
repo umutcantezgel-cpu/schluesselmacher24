@@ -29,6 +29,16 @@ describe('PauseKnopf', () => {
     expect(html).toContain('aria-label="Bewegung fortsetzen"');
   });
 
+  it('rahmt sich auf dunklen Flächen mit border-strong statt der ruhigen Trennlinie', () => {
+    const hell = renderToStaticMarkup(<PauseKnopf pausiert={false} onUmschalten={() => {}} bewegung="an" />);
+    expect(hell).toContain('border-border ');
+    expect(hell).not.toContain('border-border-strong ');
+    const dunkel = renderToStaticMarkup(<PauseKnopf pausiert={false} onUmschalten={() => {}} bewegung="an" flaeche="dunkel" />);
+    expect(dunkel).toContain('border-border-strong');
+    expect(dunkel).not.toMatch(/(^|\s|")border-border(\s|")/);
+    expect(dunkel).toContain('duration-quick');
+  });
+
   it('entfällt bei ruhiger Darstellung, weil dann nichts läuft', () => {
     expect(renderToStaticMarkup(<PauseKnopf pausiert={false} onUmschalten={() => {}} bewegung="ruhig" />)).toBe('');
   });

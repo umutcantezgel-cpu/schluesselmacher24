@@ -409,4 +409,4 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
 - 2026-12-20 22:43 · Stripe-Schlüssel: Anbindung abgewiesen; Vercel-Metadaten (zuletzt 05.12.) und Webhook-Eingang (www 400, ohne www 308) geprüft; Modus offen.
 - 2026-12-21 06:00 · Stripe gelesen: Live-Konto nicht freigeschaltet (18 Angaben überfällig), kein Live-Webhook, keine Live-Sitzungen; Schlüssel in Vercel stammen wohl aus dem Testmodus. Entscheidung beim Nutzer.
 - 2026-12-21 06:16 · Livegang 87: main ab2d4be5 (nur Akten), Produktion gegen Livegang 86 gleich, CI grün, keine Laufzeitfehler.
-- 2026-12-21 19:20 · Livegang 88: main a1d34cb0 (A-194 Ü1, sechs Signaturen); Produktion 245 Seiten Status 200, Sitemap 238, Nebendomains 308, Browser 20 Ansichten ohne Mangel, Bedienproben grün, keine Laufzeitfehler.
+- 2026-12-21 19:05 · Livegang 88: main a1d34cb0 (A-194 Ü1, sechs Signaturen); Produktion 245 Seiten Status 200, Sitemap 238, Nebendomains 308, Browser 20 Ansichten ohne Mangel, Bedienproben grün, keine Laufzeitfehler.

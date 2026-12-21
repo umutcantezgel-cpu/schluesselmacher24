@@ -69,7 +69,7 @@ export function MobileActionBar({ telefonHref }: { telefonHref?: string | null }
                   active ? 'text-accent' : 'text-foreground-muted',
                 )}
               >
-                {/* Markierung oben: wächst aus der Mitte, wenn der Bereich aktiv ist */}
+                {/* Markierung oben (B-28): wächst aus der Mitte, wenn der Bereich aktiv ist */}
                 <span
                   aria-hidden
                   className={cn(

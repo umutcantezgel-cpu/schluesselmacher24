@@ -69,6 +69,7 @@ export function Hinweispunkte({ children, punkte, titel, kennung, className }: H
       <svg
         viewBox={`0 0 ${LINIEN_FELD.breite} ${LINIEN_FELD.hoehe}`}
         aria-hidden
+        data-motion="B-41"
         className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
       >
         {punkte.map((punkt) => {

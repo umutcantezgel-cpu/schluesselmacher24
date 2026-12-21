@@ -20,7 +20,7 @@ export interface KineticMaskTextProps {
 }
 
 /**
- * Kinetische Maskentypografie (M0, DE-MOTION-Text): Jedes Wort steigt aus einer harten
+ * B-47 · Kinetische Maskentypografie (M0, Herkunft DE-MOTION-Text): Jedes Wort steigt aus einer harten
  * Maske empor (`translateY(108%) → 0`). Reines CSS an `html[data-bewegung="an"]`: Der Text
  * steht im HTML, ohne JavaScript und bei „ruhig“ sofort sichtbar; Leser und Suchmaschinen
  * lesen ihn unverändert (Leerzeichen zwischen den Wörtern bleiben echte Leerzeichen).
@@ -53,7 +53,7 @@ export function KineticMaskText({
       {immediate ? (
         inhalt
       ) : (
-        <InView as="span" threshold={0.3} kennung="M-01">
+        <InView as="span" threshold={0.3} kennung="B-47">
           {inhalt}
         </InView>
       )}

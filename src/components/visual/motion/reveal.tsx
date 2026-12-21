@@ -17,7 +17,7 @@ export interface RevealProps {
 }
 
 /**
- * Blendet den Inhalt von unten ein (`.sm24-reveal`). Server-Komponente: die
+ * Abschnittsauftritt (B-04): blendet den Inhalt von unten ein (`.sm24-reveal`). Server-Komponente: die
  * Bewegung ist reines CSS und wartet, solange ein Vorfahr `InView` den
  * Bereich noch nicht sichtbar meldet. Ohne JavaScript und bei „Bewegung
  * reduzieren“ ist der Inhalt sofort da.

@@ -60,7 +60,7 @@ export interface PageHeaderProps {
   /** Funktionszeichnung, die als Funktion bleibt (Dokument 09, Abschnitt 4); steht, wenn kein Bild gesetzt ist. */
   funktion?: ReactNode;
   /**
-   * Auftritt des Kopfbildes (Motion-Paket M6): `iris` öffnet es beim ersten Bild als Blende (DE-MOTION-04), in der
+   * Auftritt des Kopfbildes (Motion-Paket M6): `iris` öffnet es beim ersten Bild als Blende (B-49), in der
    * Bildspalte wie im dunklen Themenwelt-Kopf (Bild der Hero-Familie, etwa DE-H1 bis DE-H5).
    */
   bildAuftritt?: 'iris';

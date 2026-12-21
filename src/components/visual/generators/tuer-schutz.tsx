@@ -143,7 +143,7 @@ function standardTitel(fokus: Fokus): string {
 
 /**
  * Innenansicht einer einflügeligen Tür mit Zarge; nummerierte Marken sitzen auf
- * den fünf Stellen an Tür- und Schließtechnik, wahlweise eine davon hervorgehoben.
+ * den fünf Stellen an Tür- und Schließtechnik, wahlweise eine davon hervorgehoben (Auftritt B-18).
  *
  * params:
  * - `fokus`: `alle` (Standard) | `zylinder` | `beschlag` | `schliessblech` |

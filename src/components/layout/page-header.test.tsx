@@ -182,7 +182,7 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
 
   it('öffnet das Themenwelt-Bild mit bildAuftritt „iris“ sofort als Blende (Motion-Paket M6), sonst unverändert', () => {
     const mitIris = renderToStaticMarkup(<PageHeader art="themenwelt" title="Autoschlüssel" bild={{ bildId: 'DE-H1' }} bildAuftritt="iris" />);
-    expect(mitIris).toContain('<div class="absolute inset-0 -z-10"><div data-ein-art="iris" class="sm24-iris absolute inset-0"><picture>');
+    expect(mitIris).toContain('<div class="absolute inset-0 -z-10"><div data-ein-art="iris" data-motion="B-49" class="sm24-iris absolute inset-0"><picture>');
     // `sofort`: über dem Falz wartet die Blende nicht auf den EinBeobachter.
     expect(mitIris).not.toContain('data-ein="wait"');
     expect(mitIris.match(/<img [^>]*>/g)).toHaveLength(1);

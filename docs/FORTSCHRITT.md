@@ -87,6 +87,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-21 · A-194 Welle Ü2: Die schmückenden Bühnen (Kopfbild der Startseite, dunkles Band) laden erst im
+  Leerlauf und nahe am Bild, bei „Daten sparen“ gar nicht. Jede Dauerschleife hat jetzt einen Pause-Knopf. Die
+  Zeiger-Parallaxe im Kopfbild reagiert auch über dem Text. Ein Test hält das Bewegungsregister und den Code gleich
+  (KERN 2.10, B-43 bis B-49). content-visibility für lange Listen wurde gemessen und verworfen (Sprungziele im
+  Lexikon verschoben, Fokusring bei den Marken abgeschnitten).
 - 2026-12-21 · A-194, Übernahme aus ceoswoods und K-Aqua, Welle Ü1: sechs Signaturen, in die technische Zeichnung
   übersetzt. Neu sind die Fräs-Szene auf /schluessel-nach-code, die Fuß-Wortmarke als Linie und die Maßleiste über
   dem ersten Ratgeber-Abschnitt. Dazu kommen die Kachel-Dämpfung (nur Bilder), die Hinweispunkte an der

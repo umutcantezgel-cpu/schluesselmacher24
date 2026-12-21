@@ -97,7 +97,7 @@ export function abhebenSchluesselbilder(wert: string | null | undefined): Keyfra
 export function FraesbahnBewegung({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [zustand, setZustand] = useState<'wait' | 'play'>('wait');
-  /* Motion-Paket M3: Späne fliegen, solange der Fräser fährt (DE-MOTION-06). */
+  /* Motion-Paket M3: Späne fliegen, solange der Fräser fährt (B-46, Herkunft DE-MOTION-06). */
   const [schneidet, setSchneidet] = useState(false);
 
   useEffect(() => {

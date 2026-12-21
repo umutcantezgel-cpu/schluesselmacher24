@@ -263,6 +263,7 @@ export function FlowShell<T extends object>({
       fokusErledigt.current = fokusNr;
       const ausBedienung = fokusAusHistorie || bedient.current;
       bedient.current = false;
+      // Rollen und Fokus nach dem Schrittwechsel (B-11a, A-077)
       const titelEl = titelRef.current;
       if (ausBedienung && titelEl) {
         titelEl.focus({ preventScroll: true });
@@ -432,6 +433,7 @@ export function FlowShell<T extends object>({
           aria-label={`Fortschritt ${title}: ${percent} Prozent`}
           aria-valuetext={`${fortschrittText(flow)}, ${percent} Prozent`}
         >
+          {/* Flow-Fortschritt (B-10): scaleX statt width */}
           <div
             className="h-full origin-left rounded-full bg-accent transition-transform duration-slow ease-enter"
             style={{ transform: `scaleX(${Math.max(flow.progress, 0.04)})` }}

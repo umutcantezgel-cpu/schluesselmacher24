@@ -108,6 +108,7 @@ export function DetailLupe({ foto, children }: DetailLupeProps) {
       {fein && geoeffnet && (
         <div
           aria-hidden="true"
+          data-motion="B-42"
           data-lupe={zeigt && geladen ? '' : undefined}
           className="pointer-events-none absolute inset-0 overflow-hidden bg-surface opacity-0 data-[lupe]:opacity-100 bewegt:transition-opacity bewegt:duration-quick"
         >

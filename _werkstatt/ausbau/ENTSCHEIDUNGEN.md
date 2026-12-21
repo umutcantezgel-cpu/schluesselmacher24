@@ -3714,3 +3714,22 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Ohne Grundlinie vor dem Push: Ein Bytevergleich gegen Livegang 87 fehlt deshalb; bei Codeänderungen wäre er ohnehin
   verschieden. Künftig die Grundlinie vor dem Fast-Forward ziehen (LIESMICH Schritt 1).
 - Die Detail-Lupe (B-42) erscheint in der Produktion noch nirgends: kein Artikel hat ein hochgeladenes Produktfoto.
+
+
+## A-194 Welle Ü2: Bühnen in Ruhe laden, Dauerschleifen mit Pause, Registertest (2026-12-21, Orchestrator)
+
+- Bestandsaufnahme: Die Bandbühne lud schon beim Aufbau der Seite; Ring, Schweben, Lichtpunkte und Oszilloskop liefen
+  endlos ohne Pause, entgegen der eigenen Regel in K-007; vier Fremdkennungen, zwölf Registerzeilen ohne Fundstelle,
+  und das genannte Prüfwerkzeug enthielt den Abgleich nicht.
+- Entscheidung: Ein Ruhe-Helfer (`useRuheBereit`) lädt beide Bühnen erst nahe am Bild und im Leerlauf, bei „Daten
+  sparen“ nie. Jede Dauerschleife hängt an `useDauerschleife` und hat ihren Pause-Knopf (dunkle Variante nur mit
+  Tokens). Ein Vitest-Abgleich hält Register und Code künftig gleich; KERN 2.10 mit B-43 bis B-49.
+- Gegenprüfung (opus): Bühnen ohne Muss-Befund. Eingearbeitet: Zeiger-Parallaxe und Fadenkreuz hören an der section
+  (vorher wirkungslos über dem Text), Iris-Blende als B-49, alte Kennungen in Kommentaren, toter Export.
+- content-visibility verworfen: Im Lexikon verschob es die Sprungziele (Direktaufruf mit weichem Scrollen,
+  Buchstabenleiste) um Hunderte bis Tausende Pixel, auch mit korrigierten Höhen; bei den Marken brachte es rund 3 % und
+  schnitt den Fokusring ab. Beides steht jetzt auf der Meide-Liste. Das Lexikon kommt in Ü3 nur mit Ankerkorrektur
+  wieder auf den Tisch.
+- Offen für Ü3: Vollabgleich aller Keyframes mit dem Register; Titelmaske, Bildkarten-Auftritt und Trennlinien-Blitz
+  haben noch keine eigene Zeile.
+

@@ -16,7 +16,7 @@ export interface HudReticleProps {
 }
 
 /**
- * DE-MOTION-01 · HUD-Raster für dunkle Flächen (M0): feines Punktraster im 24-px-Takt (SVG-Muster),
+ * B-43 · HUD-Raster für dunkle Flächen (M0, Herkunft DE-MOTION-01): feines Punktraster im 24-px-Takt (SVG-Muster),
  * vier Eckklammern und bei feinem Zeiger ein Fadenkreuz, das dem Zeiger folgt (`translate3d`).
  * Ohne Verlauf (Dokument 06, Abschnitt 14). Rein schmückend (`aria-hidden`), fängt keine Klicks.
  * Der Elternblock braucht `position: relative`. Bei „ruhig“ steht das Raster still, ohne Fadenkreuz.
@@ -31,9 +31,11 @@ export function HudReticle({ className, ecken = true, zeiger = true }: HudReticl
 
   useEffect(() => {
     if (!zeigerAn) return undefined;
-    const eltern = ref.current?.parentElement;
+    const flaeche = ref.current;
+    // Liegt Inhalt über dem Raster (Hero), steigen dessen Zeiger-Ereignisse nur bis zur section auf.
+    const ziel = flaeche?.closest('section') ?? flaeche?.parentElement;
     const kreuz = zeigerRef.current;
-    if (!eltern || !kreuz) return undefined;
+    if (!flaeche || !ziel || !kreuz) return undefined;
     let bild = 0;
     let x = 0;
     let y = 0;
@@ -43,7 +45,7 @@ export function HudReticle({ className, ecken = true, zeiger = true }: HudReticl
       kreuz.style.opacity = '1';
     };
     const bewegen = (event: PointerEvent) => {
-      const r = eltern.getBoundingClientRect();
+      const r = flaeche.getBoundingClientRect();
       x = event.clientX - r.left;
       y = event.clientY - r.top;
       if (!bild) bild = requestAnimationFrame(zeichnen);
@@ -51,11 +53,11 @@ export function HudReticle({ className, ecken = true, zeiger = true }: HudReticl
     const verlassen = () => {
       kreuz.style.opacity = '0';
     };
-    eltern.addEventListener('pointermove', bewegen);
-    eltern.addEventListener('pointerleave', verlassen);
+    ziel.addEventListener('pointermove', bewegen);
+    ziel.addEventListener('pointerleave', verlassen);
     return () => {
-      eltern.removeEventListener('pointermove', bewegen);
-      eltern.removeEventListener('pointerleave', verlassen);
+      ziel.removeEventListener('pointermove', bewegen);
+      ziel.removeEventListener('pointerleave', verlassen);
       if (bild) cancelAnimationFrame(bild);
     };
   }, [zeigerAn]);
@@ -64,7 +66,7 @@ export function HudReticle({ className, ecken = true, zeiger = true }: HudReticl
     <div
       ref={ref}
       aria-hidden="true"
-      data-motion="DE-MOTION-01"
+      data-motion="B-43"
       className={cn('sm24-hud pointer-events-none absolute inset-0 overflow-hidden', className)}
     >
       <svg className="sm24-hud-raster absolute inset-0 h-full w-full" focusable="false">

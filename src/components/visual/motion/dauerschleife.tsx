@@ -62,7 +62,9 @@ export function useDauerschleife(ref: RefObject<Element | null>) {
 
 /**
  * Sichtbarer Pause-Knopf jeder Dauerschleife über fünf Sekunden (WCAG 2.2.2, B-36). Bei „ruhig“
- * steht die Schleife ohnehin; dann zeigt der Knopf nichts an und ist nicht bedienbar.
+ * steht die Schleife ohnehin; dann zeigt der Knopf nichts an und ist nicht bedienbar. Auf dunklen
+ * Flächen (`flaeche="dunkel"`, in `.flaeche-dunkel`) rahmt `border-strong` den Knopf, denn die ruhige
+ * Trennlinie `border` hebt sich dort kaum vom Grund ab.
  */
 export function PauseKnopf({
   pausiert,
@@ -70,6 +72,7 @@ export function PauseKnopf({
   bewegung,
   className,
   was = 'Bewegung',
+  flaeche = 'hell',
 }: {
   pausiert: boolean;
   onUmschalten: () => void;
@@ -77,6 +80,8 @@ export function PauseKnopf({
   className?: string;
   /** Wofür der Knopf steht, etwa „Animation des Schließplans“. */
   was?: string;
+  /** Grund, auf dem der Knopf steht. */
+  flaeche?: 'hell' | 'dunkel';
 }) {
   if (bewegung === 'ruhig') return null;
   const beschriftung = pausiert ? `${was} fortsetzen` : `${was} anhalten`;
@@ -87,7 +92,8 @@ export function PauseKnopf({
       aria-label={beschriftung}
       title={beschriftung}
       className={cn(
-        'inline-flex min-h-touch min-w-touch items-center justify-center rounded-md border border-border bg-surface text-foreground-muted transition-colors duration-quick hover:border-border-strong hover:text-foreground',
+        'inline-flex min-h-touch min-w-touch items-center justify-center rounded-md border bg-surface text-foreground-muted transition-colors duration-quick hover:text-foreground',
+        flaeche === 'dunkel' ? 'border-border-strong hover:border-foreground' : 'border-border hover:border-border-strong',
         className,
       )}
     >

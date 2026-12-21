@@ -28,7 +28,7 @@ const HAKEN_DAUER = 0.35;
 const STRICH = { strokeDasharray: DRAW_DASHARRAY };
 
 /**
- * Bestätigungshaken im Kreis — etwa nach dem Absenden einer Anfrage. Zuerst
+ * Bestätigungshaken im Kreis (B-12) — etwa nach dem Absenden einer Anfrage. Zuerst
  * zeichnet sich der Kreis, danach der Haken. Server-Komponente, reines CSS;
  * ohne Bewegung ist der Haken sofort vollständig. Farben aus dem
  * Bereichsakzent.

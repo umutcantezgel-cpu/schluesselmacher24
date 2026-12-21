@@ -27,7 +27,7 @@ interface Span {
 const HOECHSTENS = 28;
 
 /**
- * DE-MOTION-06 · Metallspäne (M3): winzige Späne mit Schwerkraft, Streuung und Ausblenden, höchstens
+ * B-46 · Metallspäne (M3, Herkunft DE-MOTION-06): winzige Späne mit Schwerkraft, Streuung und Ausblenden, höchstens
  * 28 gleichzeitig, solange `emitting` gilt. Überlagert den Elternblock (`position: relative`), fängt
  * keine Klicks, `aria-hidden`. Nur bei Bewegung „an“; die Schleife ruht, sobald kein Span mehr fliegt.
  */
@@ -136,7 +136,7 @@ export function SparksCanvas({ emitting, quelle, className }: SparksCanvasProps)
     <canvas
       ref={ref}
       aria-hidden="true"
-      data-motion="DE-MOTION-06"
+      data-motion="B-46"
       className={cn('pointer-events-none absolute inset-0 h-full w-full', className)}
     />
   );

@@ -1328,7 +1328,7 @@ header a[aria-label$='Startseite'] > span {
   animation-play-state: paused;
 }
 
-/* DE-MOTION-01 · HUD-Raster (HudReticle): Punktraster als SVG-Muster, Eckklammern, Fadenkreuz am Zeiger.
+/* B-43 · HUD-Raster (HudReticle, Herkunft DE-MOTION-01): Punktraster als SVG-Muster, Eckklammern, Fadenkreuz am Zeiger.
    Ohne Verlauf (Dokument 06, Abschnitt 14): nur Punkte und 1-px-Linien. */
 .sm24-hud-raster {
   color: oklch(var(--accent) / 0.16);
@@ -1416,8 +1416,10 @@ header a[aria-label$='Startseite'] > span {
   animation: sm24-kachel-ein var(--sm24-duration, 700ms) var(--kurve-enter) var(--sm24-delay, 0s) both;
 }
 
-/* Startbühne (M1): Ringdrehung und Schweben als CSS statt framer-Schleife. Läuft im Compositor,
-   ruht bei verborgenem Hero (display: none) und kostet beim Scrollen keinen Hauptthread. */
+/* Startbühne (M1, B-48): Ringdrehung und Schweben als CSS statt framer-Schleife. Läuft im Compositor,
+   ruht bei verborgenem Hero (display: none) und kostet beim Scrollen keinen Hauptthread. Beide sind
+   Dauerschleifen: Sie halten an der Stelle an, an der sie stehen, solange `useDauerschleife` die Hülle auf
+   `data-schleife="aus"` setzt (außerhalb des Bildes, verborgener Tab, Pause-Knopf, K-007). */
 @keyframes sm24-dreh-langsam {
   to {
     transform: rotate(360deg);
@@ -1439,6 +1441,10 @@ header a[aria-label$='Startseite'] > span {
 
 :where(:root[data-bewegung='an']) .sm24-schweben {
   animation: sm24-schweben 5.5s ease-in-out infinite alternate;
+}
+
+:where(:root[data-bewegung='an']) [data-schleife='aus'] :is(.sm24-dreh-langsam, .sm24-schweben) {
+  animation-play-state: paused;
 }
 
 /* Motion-Paket M2: Einblendungen über den EinBeobachter (data-ein="wait" → "play").
@@ -1530,7 +1536,7 @@ header a[aria-label$='Startseite'] > span {
   display: none;
 }
 
-/* A-194 Kachel-Dämpfung: Auf einer Kachel treten die Bilder der übrigen Kacheln des Rasters `.kachel-raster`
+/* A-194 Kachel-Dämpfung (B-40): Auf einer Kachel treten die Bilder der übrigen Kacheln des Rasters `.kachel-raster`
    zurück (Deckkraft 0,55, leicht entsättigt). Nur das Bild, nie der Text: Titel und Hinweis behalten ihren
    Kontrast (WCAG 1.4.3). Zeiger nur bei feinem Zeiger; Tastaturfokus wirkt gleich. Die gezeigte Kachel bleibt
    unverändert. Reines CSS. Der Übergang (Dauer quick, Kurve standard) gilt nur bei Bewegung „an“;
@@ -1789,7 +1795,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
   }
 }
 
-/* Motion-Paket M6: Iris-Blende (DE-MOTION-04) und Abschnittstitel hinter der Maske.
+/* Motion-Paket M6: Iris-Blende (B-49, Herkunft DE-MOTION-04) und Abschnittstitel hinter der Maske.
    Die Blende öffnet von einem kleinen Achteck in der Mitte zu einem Achteck, das die Fläche ganz deckt;
    der Titel steigt über eine feste Bodenlinie auf, Einleitung und Rechts-Link folgen um 90 bzw. 180 ms. */
 @keyframes sm24-iris {

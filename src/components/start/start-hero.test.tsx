@@ -85,6 +85,13 @@ describe('StartHero (Dokument 08, Abschnitt 4; D-HERO)', () => {
     expect(html).not.toContain('rel="preload"');
   });
 
+  it('setzt auf dem Server nur den Bildgrund: Bühne (B-48) und ihr Pause-Knopf kommen erst im Browser (A-194)', () => {
+    const html = renderToStaticMarkup(<StartHero titel="Titel" />);
+    expect(html).toMatch(/<div class="absolute inset-0 -z-10"><picture>.*?<\/picture><\/div><div class="shell/);
+    expect(html).not.toContain('data-motion="B-48"');
+    expect(html).not.toContain('<button');
+  });
+
   it('bleibt ohne freigegebenes Bild eine ruhige dunkle Fläche: kein Platzhalter, kein Verlauf, nur die Profillinie wie mit Bild', () => {
     const html = renderToStaticMarkup(<StartHero titel="Titel" bildId="H02" />);
     expect(html).not.toContain('<img');

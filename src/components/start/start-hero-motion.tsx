@@ -23,14 +23,17 @@ function bild(src: typeof autoschluessel, sizes: string) {
 }
 
 /**
- * Bühne der Startseite (Motion-Paket M1): HUD-Raster (DE-MOTION-01), Transponder-Ring
+ * B-48 · Bühne der Startseite (Motion-Paket M1): HUD-Raster (B-43), Transponder-Ring
  * (DE-FLY-04, dreht in 50 s) und der einfliegende Autoschlüssel (DE-FLY-01, weiche Kante im Bild selbst) mit Schweben,
  * Zeiger- und Scroll-Parallax. Den Glas-Chip (DE-MOTION-05) hat der Nutzer am 07.12.2026 aus dem Hero
  * genommen, damit die Aufgaben-Kacheln höher stehen (A-107). Rein schmückend
  * (`aria-hidden`), nur ab 1024 px im freien rechten Drittel und nur bei Bewegung „an“: Auf
  * dem Server, bei „ruhig“ und mobil bleibt der Hero, wie er ist (Text und Foto zuerst).
+ * Ring und Schweben sind Dauerschleifen: `laeuft` kommt aus `useDauerschleife` in `StartHeroBuehne`, die
+ * Hülle trägt es als `data-schleife`, und globals.css hält beide CSS-Animationen bei „aus“ an. Einflug (< 5 s)
+ * und Parallax folgen Zeiger und Scrollen und laufen nicht von selbst weiter.
  */
-export function StartHeroMotion() {
+export function StartHeroMotion({ laeuft }: { laeuft: boolean }) {
   const bewegung = useBewegung();
   const fein = useZeigerFein();
   const ref = useRef<HTMLDivElement>(null);
@@ -45,7 +48,10 @@ export function StartHeroMotion() {
   useEffect(() => {
     if (!aktiv || !fein) return undefined;
     const buehne = ref.current?.parentElement;
-    if (!buehne) return undefined;
+    // Der Text der Shell liegt über dem Bildgrund und fängt den Zeiger; dessen Ereignisse steigen nur bis zur
+    // section auf, nie zum Grund. Deshalb hört die section zu, gemessen wird am gleich großen Grund.
+    const ziel = ref.current?.closest('section') ?? buehne;
+    if (!buehne || !ziel) return undefined;
     const bewegen = (event: PointerEvent) => {
       const r = buehne.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return;
@@ -56,11 +62,11 @@ export function StartHeroMotion() {
       zeigerX.set(0);
       zeigerY.set(0);
     };
-    buehne.addEventListener('pointermove', bewegen);
-    buehne.addEventListener('pointerleave', verlassen);
+    ziel.addEventListener('pointermove', bewegen);
+    ziel.addEventListener('pointerleave', verlassen);
     return () => {
-      buehne.removeEventListener('pointermove', bewegen);
-      buehne.removeEventListener('pointerleave', verlassen);
+      ziel.removeEventListener('pointermove', bewegen);
+      ziel.removeEventListener('pointerleave', verlassen);
     };
   }, [aktiv, fein, zeigerX, zeigerY]);
 
@@ -69,7 +75,13 @@ export function StartHeroMotion() {
   const schluessel = bild(autoschluessel, '(min-width: 1440px) 560px, 38vw');
 
   return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+    <div
+      ref={ref}
+      aria-hidden="true"
+      data-motion="B-48"
+      data-schleife={laeuft ? 'an' : 'aus'}
+      className="pointer-events-none absolute inset-0 hidden lg:block"
+    >
       <HudReticle />
       <m.div
         className="absolute right-[7%] top-[6%] w-[min(28vw,400px)] opacity-60 mix-blend-lighten"

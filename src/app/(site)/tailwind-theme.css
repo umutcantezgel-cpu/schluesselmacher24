@@ -195,6 +195,7 @@
   --ease-exit: var(--kurve-exit);
   --ease-draw: var(--kurve-draw);
 
+  /* Megamenü und Untermenüs (B-08) */
   @keyframes menue-ein {
     from {
       opacity: 0;
@@ -205,6 +206,7 @@
       transform: none;
     }
   }
+  /* Mobiler Drawer (B-07) */
   @keyframes schublade-ein {
     from {
       transform: translateX(100%);

@@ -6,7 +6,8 @@ import { GlyphMinus } from '@/components/visual/glyphen/minus';
 import { GlyphPlus } from '@/components/visual/glyphen/plus';
 import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 
-/* Eingabefelder: 48 px hoch, Schrift 17 px, Radius `feld`. Der Fokusring kommt global (`:focus-visible`). */
+/* Eingabefelder: 48 px hoch, Schrift 17 px, Radius `feld`. Der Fokusring kommt global (`:focus-visible`).
+   Auswahlzustand und Felder wechseln Farbe, Rahmen und Fläche mit `duration-quick` (B-29). */
 const control =
   'h-12 w-full rounded-feld border bg-surface px-3.5 text-eingabe text-foreground ' +
   'placeholder:text-foreground-subtle transition-colors duration-quick ' +

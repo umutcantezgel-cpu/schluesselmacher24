@@ -20,7 +20,8 @@ import { Profillinie } from '@/components/visual/profillinie';
  * Die 36 px der Profillinie (Z5) gehen ab lg vom oberen Abstand ab (60 statt 96 px).
  * Motion-Paket M1: Die H1 steigt Wort für Wort aus der Maske, Lead und Aktionen folgen gestaffelt
  * (reines CSS, ohne JavaScript und bei „ruhig“ sofort da). Nur mit Bild kommt die Bühne dazu
- * (`StartHeroMotion`, nachgeladen über `StartHeroBuehne`); ohne Bild bleibt die dunkle Fläche allein.
+ * (`StartHeroMotion`, im Leerlauf nachgeladen über `StartHeroBuehne`, die den Bildgrund mit Foto und Bühne
+ * und den Pause-Knopf der Bühne setzt); ohne Bild bleibt die dunkle Fläche allein.
  * Ladebewegung (DESIGN.md, Bewegung; Z5): Unter der H1 zeichnet sich das Schlüsselprofil der Frage als Linie,
  * danach steigen die Aufgaben-Kacheln ein (`LADEBEWEGUNG`). Beides ist CSS und hält seinen Platz von Anfang an,
  * also ohne Layoutverschiebung; bei „ruhig“ und ohne JavaScript steht alles sofort da.
@@ -73,10 +74,13 @@ export function StartHero({ titel, lead, aktionen, bildId = 'H01', titelId = 'st
   const mitBild = Boolean(bildAusRegister(bildId));
   return (
     <section aria-labelledby={titelId} className="sm24-nach-vorhang flaeche-dunkel relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <HeroBild bildId={bildId} />
-        {mitBild ? <StartHeroBuehne /> : null}
-      </div>
+      {mitBild ? (
+        <StartHeroBuehne>
+          <HeroBild bildId={bildId} />
+        </StartHeroBuehne>
+      ) : (
+        <div className="absolute inset-0 -z-10" />
+      )}
       <div className="shell flex min-h-[calc(100svh-181px)] flex-col pb-[calc(5rem+env(safe-area-inset-bottom))] pt-10 md:block md:min-h-0 md:pb-[80px] lg:min-h-[560px] lg:pb-[168px] lg:pt-[60px]">
         <div className="flex max-w-[695px] flex-1 flex-col md:block">
           <KineticMaskText

@@ -112,6 +112,11 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Einblendungen hängen von der Art des Abschnitts ab: Überschrift mit Maske nur im ersten Abschnittskopf einer
   Seite, Listen gestaffelt, Zeichnungen zeichnend, Tabellen und Text ohne Bewegung. Nie dieselbe Einblendung auf
   jedem Abschnitt.
+- **Schmückende Bühnen (A-194 Ü2):** Bühnen hinter Text (Kopfbild der Startseite, dunkles Band) laden erst, wenn
+  sie nahe am Bild sind und der Browser ruht (`useRuheBereit`), bei „Daten sparen“ nie. Jede Dauerschleife hängt an
+  `useDauerschleife` und zeigt einen Pause-Knopf (44 px, oben rechts, außerhalb der `aria-hidden`-Ebene; auf dunkler
+  Fläche `flaeche="dunkel"`); CSS-Endlosanimationen halten über `[data-schleife='aus']` an, Leinwände fordern dann
+  kein Bild mehr an und zeigen ihr letztes. Zeiger-Effekte hören an der `section`, nicht am Bildgrund unter dem Text.
 - Reduzierte Bewegung: `html[data-bewegung]`, ohne JavaScript ruhig; alle Animationen 0,01 ms, Inhalte sofort
   sichtbar. Hover nur bei feinem Zeiger.
 
@@ -158,7 +163,7 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Zitate; Werke Dritter werden nirgends genannt.
 
 ## Signaturen aus der Übernahme (A-194)
-Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt; Register B-37 bis B-42 (KERN K-007).
+Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt; Register B-37 bis B-42 (KERN K-007); Welle Ü2 brachte die Bühnen unter dieselbe Regel (B-43 bis B-49).
 - **Fräs-Szene** (`visual/szenen/`, `/schluessel-nach-code`): Der Ablauf aus den Rubrikdaten trägt je Schritt eine
   Zeichnung in Markenblau. Ab 1024 px bei „an“ klebt links eine Bühne und zeichnet das Motiv des Schritts an der
   Leselinie nach; Schritte bleiben kurz (Ausnahme zur Referenz-Regel „keine ganzen Bildschirmhöhen“: rund 40 % je
@@ -248,6 +253,9 @@ Ant Design und MUI für Zustände und Abstandsstufen. `docs/CREDITS.md` führt �
   gleitet nach); sie gehören ins Startskript oder in einen Layout-Effekt
 - Seitenwechsel als bloße Wischer, Slides oder Überblendungen der ganzen Seite (A-187, wirkten billig); der Wechsel
   zeigt auf der Blende das Handwerk der Zielrubrik
+- Dauerschleifen ohne Pause-Knopf; Bühnenpakete, die schon beim Aufbau der Seite laden (A-194 Ü2)
+- `content-visibility: auto` auf Listen mit Sprungzielen oder Links bis an den Rand: verschiebt Ankersprünge beim
+  weichen Scrollen um Hunderte Pixel und schneidet Fokusringe ab (A-194 Ü2 gemessen und verworfen)
 - `visibility`, `top` oder `height` in denselben Keyframes wie eine bewegte Fläche (Vorhang, Leiste, Seitenübergang);
   das zwingt sie auf den Hauptthread, gedrosselt stockt sie
 - Pixelfiguren hinter Text, in Abläufen oder auf Bildern; schwebende oder zufällig gestreute Figuren ohne Bord
