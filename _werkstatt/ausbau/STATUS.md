@@ -411,3 +411,4 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
 - 2026-12-21 06:16 · Livegang 87: main ab2d4be5 (nur Akten), Produktion gegen Livegang 86 gleich, CI grün, keine Laufzeitfehler.
 - 2026-12-21 19:05 · Livegang 88: main a1d34cb0 (A-194 Ü1, sechs Signaturen); Produktion 245 Seiten Status 200, Sitemap 238, Nebendomains 308, Browser 20 Ansichten ohne Mangel, Bedienproben grün, keine Laufzeitfehler.
 - 2026-12-21 20:20 · Livegang 89: main 2db8b5a4 (A-194 Ü2, Bühnen in Ruhe, Pause-Knöpfe, Registertest); Produktion gegen Grundlinie gleich (Text 245/245, Messwerte 0), Browser 14 Ansichten ohne Mangel, Pause-Probe grün, CI grün, keine Laufzeitfehler.
+- 2026-12-22 00:06 · Livegang 90: main d1d3c386 (A-194 Ü3, Prüftore, 404-Seiten ohne Verschiebung); Produktion gegen Grundlinie gleich bis auf die gewollte 404-Angabe, Browser 14 Ansichten ohne Mangel, CI mit neuen Toren grün, keine Laufzeitfehler. Danach Meeting-Paket M-2112 auf eigenem Branch.

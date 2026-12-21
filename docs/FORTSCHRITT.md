@@ -92,6 +92,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   `b` (vor jedem Livegang) bündeln alles Übrige. Gefunden und behoben: 404-Seiten verschoben sich beim Laden auf dem
   Handy, trugen den Standardtitel und widersprüchliche Angaben für Suchmaschinen; Abtastlinie, Laserlinie und
   Mengenwalze bewegen sich jetzt ohne Neuberechnung der Seite. Bewegungsregister vollständig (KERN 2.11).
+  Live seit Livegang 90 (main d1d3c386).
 - 2026-12-21 · A-194 Welle Ü2: Die schmückenden Bühnen (Kopfbild der Startseite, dunkles Band) laden erst im
   Leerlauf und nahe am Bild, bei „Daten sparen“ gar nicht. Jede Dauerschleife hat jetzt einen Pause-Knopf. Die
   Zeiger-Parallaxe im Kopfbild reagiert auch über dem Text. Ein Test hält das Bewegungsregister und den Code gleich

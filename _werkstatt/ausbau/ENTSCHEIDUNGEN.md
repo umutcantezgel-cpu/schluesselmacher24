@@ -3773,3 +3773,18 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Datenbanktests, Build, JS-Budget 114 Routen, Kollision 378 Adressen, 26 Ansichten bei 390 und 1440 px ohne Mangel,
   Rundgang 224 Seiten ohne Befund (größter CLS 0,008), Onpage 238 Seiten ohne strengen Befund. Probebau unter Node 26
   wie in CI: Build und beide Tore grün.
+
+
+## Livegang 90: A-194 Welle Ü3 auf main (2026-12-21 23:53 MEZ, Orchestrator)
+
+- Nach grüner Stufe B (`tore.sh b --db`) und Probebau wie in CI main 2db8b5a4 → d1d3c386 per Fast-Forward; ausgeliefert
+  ab 23:57. Grundlinie vor dem Push gezogen.
+- Produktion gegen die Grundlinie: lauf.sh ohne Abweichung außer der gewollten (404-Seite: robots jetzt „noindex, follow“
+  statt „index, follow“); robots.txt gleich, fünf Nebendomains 308 auf www.
+- Browser gegen die Produktion: 14 Ansichten bei 390 und 1440 px ohne Mangel. Vier 404-Adressen: Status 404, eigener
+  Titel, CLS gedrosselt 0,0016. Mengenfeld: nur die Ziffer rollt, Fokus auch im Kontrastmodus sichtbar.
+- CI für d1d3c386 grün, erstmals mit JS-Budget und Vorab-Kollision; keine Laufzeitfehler bei Vercel (1 h). Ein
+  Dependabot-Lauf brach beim Klonen ab (Dienst von GitHub, nicht unser Stand).
+- Neu als Folgepaket gemessen: Von 1024 bis 1366 px Breite liegen die Schwebeknöpfe zeitweise auf Links, beim BKS PZ 88
+  bis 1280 px auch auf „In den Warenkorb“; ab 1440 px ist alles frei.
+- Seit 23:56 läuft das Meeting-Paket des Nutzers (M-2112) auf `claude/meeting-paket-2026-12-21`, ohne Livegang.
