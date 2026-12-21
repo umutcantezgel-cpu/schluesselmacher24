@@ -1,5 +1,5 @@
 # HERZSCHLAG
-Zeit: 21.12.2026 11:23
+Zeit: 21.12.2026 11:58
 Sitzung: baa008e3 (Branch claude/charming-heisenberg-q4ocfc), Nachfolge von 47fcf878
 Zustand: Livegang 87 belegt; voller Betrieb, Stripe beim Inhaber. Sitzung arbeitet nebenher in ceoswoods (P219, P222, P223 gepusht, verify grün; P233 Nacharbeit nach Sichtprüfung läuft in zwei Worktrees; Pause 08:50–10:50 durch Nutzungslimit), sm24 unverändert.
 Stand Livegang: main auf c89d12e8 (A-187), Livegang 80 grün. Schaufenster bleibt an (MA-23).
