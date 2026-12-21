@@ -87,6 +87,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-21 · Stripe gelesen: Live-Konto noch nicht freigeschaltet (18 Angaben offen), kein Live-Webhook; die
+  Schlüssel in Vercel stammen wohl aus dem Testmodus. Auf Entscheidung des Nutzers bleibt der volle Betrieb, der
+  Inhaber richtet Stripe ein (`docs/LIVEGANG.md` Abschnitt 7).
 - 2026-12-20 · A-193, Updates: pdfkit 0.21 nicht übernommen, weil 19 von 53 Test-PDFs anders umbrechen; die
   automatische Prüfung bei GitHub nutzt jetzt actions/checkout und setup-node v7. Livegang 85: voller Betrieb geprüft.
 - 2026-12-20 · A-192, voller Betrieb: Schaufenster aus auf Anweisung des Nutzers („schalte alles live“, Rückfrage mit

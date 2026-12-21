@@ -3668,3 +3668,7 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Folge im vollen Betrieb: Mit Testschlüssel zeigt die Kasse eine Stripe-Testseite. Echte Karten werden abgelehnt;
   mit Testkarten entstehen Vorgänge, die „bezahlt“ heißen, ohne dass Geld fließt. Mit einem Live-Schlüssel dieses
   Kontos scheitert die Zahlung, solange MA-93 offen ist.
+- Entscheidung des Nutzers am 21.12. um 06:06: „Voller Betrieb bleibt, der Inhaber richtet Stripe ein.“ Das Schaufenster
+  bleibt aus. Bis zur Freischaltung in Stripe, zum Live-Webhook mit www-Adresse, zu den Live-Schlüsseln in Vercel und
+  zur Probezahlung (LIVEGANG §7) ist die Online-Zahlung nicht nutzbar. Anfragen, Termine, Widerruf und Uploads laufen
+  ohne Stripe.
