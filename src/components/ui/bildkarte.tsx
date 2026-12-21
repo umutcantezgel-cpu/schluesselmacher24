@@ -82,6 +82,8 @@ export function Bildkarte({
   const bildSizes = sizes ?? STANDARD_SIZES[variante];
 
   if (variante === 'gross') {
+    // data-ein-art ohne eigene Regel: Hülle ohne eigene Einblendung, nur Vorhang (B-74) und Textteil (B-53) spielen;
+    // data-ein hält beide an, bis die Karte im Bild ist.
     return (
       <article
         className={cn('overflow-hidden rounded-karte md:grid md:grid-cols-[minmax(0,503px)_1fr]', FLAECHE[flaeche], className)}

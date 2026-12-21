@@ -112,7 +112,7 @@ type PillenZustand = 'jetzt' | 'fertig' | 'offen';
  * Schrittpille wie die Schrittpillen der Bausteine (F3, B1), hier bedienbar (Fusionsauftrag T6): der
  * aktuelle Schritt mit Zahlkreis, erledigte mit Haken, offene mit leiser Ziffer. Die Tippfläche von 44 px
  * trägt der Knopf darum, die Pille selbst ist 36 px hoch. Schrift 15 px (FA-QA-02).
- * Motion-Paket M4: Ein Akzentring gleitet per `layoutId` von Pille zu Pille (`SM24_SPRINGS.glide`);
+ * Kennung B-67 (Register K-007). Motion-Paket M4: Ein Akzentring gleitet per `layoutId` von Pille zu Pille (`SM24_SPRINGS.glide`);
  * bei „ruhig“ springt er ohne Bewegung (MotionConfig).
  */
 function Pille({

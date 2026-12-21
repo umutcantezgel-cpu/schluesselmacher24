@@ -89,10 +89,12 @@
       sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;
   }
 
+  /* B-54: Obere Vorhanghälfte öffnet */
   @keyframes sm24-vorhang-oben {
     to { transform: translate3d(0, -100%, 0); }
   }
 
+  /* B-54: Untere Vorhanghälfte öffnet */
   @keyframes sm24-vorhang-unten {
     to { transform: translate3d(0, 100%, 0); }
   }
@@ -100,6 +102,7 @@
   /* Verborgen an beiden Enden, nur vorwärts gefüllt: Chromium rechnet die Verzögerung als calc() mit Rundungsrest,
      der Fortschritt endet bei 0,999…; ein Sprung von visible nach hidden bliebe dann sichtbar und der Vorhang läge
      bis zum Zeitlimit über der Seite. */
+  /* B-54: Vorhang wird nach dem Öffnen verborgen */
   @keyframes sm24-vorhang-weg {
     from, to { visibility: hidden; }
   }
@@ -210,27 +213,33 @@
     animation: sm24-maske 700ms var(--kurve-enter) 620ms both;
   }
 
+  /* B-54: Zeichnung: Linie zieht sich */
   @keyframes sm24-auftakt-linie {
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
   }
 
+  /* B-54: Zeichnung: Teil blendet ein */
   @keyframes sm24-auftakt-ein {
     from { opacity: 0; }
   }
 
+  /* B-54: Zeichnung: Feder staucht */
   @keyframes sm24-auftakt-feder {
     to { transform: scaleY(0.786); }
   }
 
+  /* B-54: Zeichnung: Stift hebt sich */
   @keyframes sm24-auftakt-heben {
     from { transform: translateY(12px); }
   }
 
+  /* B-54: Zeichnung: Schlüssel fährt ein */
   @keyframes sm24-auftakt-schluessel {
     from { transform: translateX(-180px); opacity: 0; }
   }
 
+  /* B-54: Zeichnung: Trennlinie blitzt */
   @keyframes sm24-auftakt-blitz {
     from { transform: scaleX(0); opacity: 0; }
     to { transform: scaleX(1); opacity: 1; }

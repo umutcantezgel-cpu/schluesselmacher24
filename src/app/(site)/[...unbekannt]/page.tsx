@@ -36,7 +36,8 @@ async function eigeneSeite(params: Parameter['params']): Promise<PageContent | n
 
 export async function generateMetadata({ params }: Parameter): Promise<Metadata> {
   const seite = await eigeneSeite(params);
-  if (!seite) return {};
+  // Der Browser baut die 404-Ansicht aus den Metadaten dieser Seite neu auf (Next 16); leer hieße „index, follow“.
+  if (!seite) return { title: 'Seite nicht gefunden', robots: { index: false, follow: true } };
   return {
     title: seite.seo.title || seite.headline,
     ...(seite.seo.description ? { description: seite.seo.description } : {}),

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ladeweg.mjs – Ladeweg je Ansicht (mobil, Drosselung und Gerät wie messung.mjs): Anfragen, Schriften, FCP, LCP,
 // Long Tasks vor FCP, DOM-Größe, HTML-Größe.
-// Aufruf: node ladeweg.mjs [--routen <pfad,pfad>] [--laeufe 3] [--basis <url>] [--json <datei>]
+// Aufruf: node ladeweg.mjs [--routen <pfad,pfad>] [--laeufe 3] [--basis <url>] [--json <datei>] [--grundlinie <json> [--aktualisieren]]
 // Gerät: 390×844, Prozessor 4-fach gedrosselt (CDP), Netz „langsames 4G“ (150 ms, 1,6 Mbit/s herunter, 0,75 Mbit/s hoch).
 // Je Lauf ein frischer Kontext. Laden bis das Netz ruht (networkidle), kein Durchscrollen, kein Klick.
 // Anfragen über CDP (Network.requestWillBeSent, responseReceived, loadingFinished, loadingFailed).
@@ -13,13 +13,32 @@
 // Ausgabe: je Route Median der Läufe, Bytes vor FCP je Typ, Wasserfall des mittleren Laufs (Dokument, CSS, Schriften, Skripte).
 // Mittlerer Lauf: der Lauf, dessen LCP dem Median am nächsten liegt (bei gleichem Abstand der frühere).
 // --basis überschreibt BASIS_URL (z. B. http://localhost:3100 für E0); nur der Ursprung wird verwendet.
-// Exit: 0 fertig (auch mit Befunden), 1 ein Lauf technisch gescheitert (Daten werden trotzdem geschrieben), 2 Bedienfehler.
+// Ratsche (--grundlinie <json>): blockierende Bytes je Route = Dokument plus Ressourcen mit renderBlockingStatus
+//   „blocking“ (PerformanceResourceTiming). Die Größe steht je Build fest, anders als Bytes vor FCP und lange Aufgaben
+//   (zeitabhängig, nur Anzeige). Anstieg über Grundlinie + max(5 %, 2 KB) ist ein Befund (Exit 1); Senkungen über die
+//   Toleranz sind erlaubt. Nicht gemessen (kein FCP) gilt als nicht erfüllt (Exit 1). Routen der Grundlinie ohne Lauf: Hinweis.
+//   Grundlinie: { werkzeug, routen: { ansicht: { blockierendKB } } }. Die Auswertung liegt in tore.mjs.
+//   --aktualisieren schreibt die Grundlinie nur mit Senkungen über die Toleranz und Ergänzungen neu; fehlt die Datei, legt
+//   es sie an. Nur bei einem vollständigen Lauf (kein technischer Fehler, je Route mindestens 3 erfolgreiche Läufe);
+//   sonst bleibt die Datei unverändert und der Lauf endet mit Exit 1. Grundlinie und Tor brauchen einen Median aus
+//   mindestens 3 Läufen: --laeufe 3 oder mehr (sonst Exit 2).
+// Renderstatus: fehlt renderBlockingStatus (Chromium), bricht nur --grundlinie oder --aktualisieren ab (Exit 1); ohne
+//   beide bleibt die Ratschen-Spalte leer („–“) mit Hinweis, der Rest des Laufs ist gültig.
+// Bedienfehler (Exit 2, pruefeOptionen aus tore.mjs): unbekannte Schalter, Schalter mit einfachem oder Gedankenstrich
+//   vorn, Positionsargumente (dieses Werkzeug nimmt keine an; --aktualisieren ist boolesch).
+// Exit: 0 fertig (auch mit Befunden), 1 ein Lauf technisch gescheitert, Ratsche verletzt oder nicht gemessen, oder
+//   --aktualisieren ohne vollständigen Lauf (Daten werden trotzdem geschrieben), 2 Bedienfehler.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   REPO, BASIS_URL, HAUPTANSICHTEN, GERAETE, PROTOKOLLE, argumente, browserStarten, kontextFuer, zeitstempel, ordner,
 } from './lib.mjs';
+import {
+  RATSCHE_MIN_KB, RATSCHE_PROZENT, fmt, istHauptprogramm, laufVollstaendig, median, pruefeOptionen, ratschenFehlend,
+  ratschenSenken, ratschenVergleichen, ratschenWert,
+} from './tore.mjs';
 
+const OPTIONEN = ['routen', 'laeufe', 'basis', 'json', 'grundlinie', 'aktualisieren'];
 const DROSSEL = { cpu: 4, latenzMs: 150, herunterMbit: 1.6, heraufMbit: 0.75 };
 /** Mobil ist die Größe mit der Kennung „mobil“ (390 × 844), nicht der erste Eintrag der Liste. */
 const MOBIL = GERAETE.find((g) => g.id === 'mobil');
@@ -28,7 +47,6 @@ const SICHTBARE_TYPEN = ['Document', 'Stylesheet', 'Font', 'Script'];
 const bedienfehler = (text) => { console.error(`Bedienfehler: ${text}`); process.exit(2); };
 const slug = (p) => (p === '/' ? 'start' : p.replace(/^\//, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase());
 const zelle = (v) => String(v ?? '–').replace(/\|/g, '\\|').replace(/\s+/g, ' ');
-const fmt = (n, stellen) => n.toFixed(stellen).replace('.', ',');
 const zahl = (n, stellen) => (Number.isFinite(n) ? fmt(n, stellen) : '–');
 const kb = (bytes) => bytes / 1024;
 function tabelle(kopf, zeilen) {
@@ -61,13 +79,6 @@ function basisWaehlen(text) {
   try { u = new URL(text); } catch { u = null; }
   if (!u || !['http:', 'https:'].includes(u.protocol)) bedienfehler(`--basis „${text}“ ist keine http(s)-Adresse`);
   return u.origin;
-}
-/** Median über endliche Zahlen; null, wenn keine vorhanden ist. */
-function medianVon(liste) {
-  const s = liste.filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
-  if (!s.length) return null;
-  const n = s.length;
-  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
 }
 /** Adresse ohne Host, gekürzt; Anfragen an fremde Ursprünge mit Marke „[extern]“. */
 function kurzUrl(text, basis) {
@@ -169,8 +180,13 @@ function beobachtenLadeweg() {
 /** Läuft im Browser nach dem Laden. Gibt Zeitbasis, Ereignisse und Zählungen zurück. */
 function messenInPage() {
   const m = window.__sm24Ladeweg ?? { fcp: null, fcpSchriften: null, lcp: null, aufgaben: [] };
+  // Blockierende Bytes: Dokument und Ressourcen, die das Rendern anhalten. Ohne das Feld ist die Ratsche nicht messbar.
+  const nav = performance.getEntriesByType('navigation')[0];
+  const blockierend = performance.getEntriesByType('resource').filter((r) => r.renderBlockingStatus === 'blocking');
   return {
     timeOrigin: performance.timeOrigin,
+    blockierendBytes: (nav?.transferSize ?? 0) + blockierend.reduce((s, r) => s + r.transferSize, 0),
+    renderBlockingFeld: nav !== undefined && 'renderBlockingStatus' in nav,
     fcp: m.fcp,
     fcpSchriften: m.fcpSchriften,
     lcp: m.lcp,
@@ -200,7 +216,8 @@ function schriftenText(liste) {
   }).join('; ');
 }
 
-async function einLauf(browser, route, basis) {
+/** Ein Lauf. ratsche: die Ratsche ist verlangt (--grundlinie oder --aktualisieren), dann bricht ein fehlender Renderstatus ab. */
+async function einLauf(browser, route, basis, ratsche) {
   const context = await kontextFuer(browser, MOBIL);
   try {
     const abgefangen = await attrappenFuer(context, basis);
@@ -254,6 +271,7 @@ async function einLauf(browser, route, basis) {
     await page.goto(basis + route.pfad, { waitUntil: 'networkidle', timeout: 45000 });
     await page.evaluate(() => document.fonts?.ready);
     const seite = await page.evaluate(messenInPage);
+    if (ratsche && !seite.renderBlockingFeld) throw new Error('Chromium liefert renderBlockingStatus nicht: Ratsche nicht messbar');
 
     const origin = seite.timeOrigin;
     const liste = [...anfragen.values()].map((a) => {
@@ -313,6 +331,8 @@ async function einLauf(browser, route, basis) {
       },
       bytesVorFcpJeTyp,
       bytesVorFcpKB: kb(Object.values(bytesVorFcpJeTyp).reduce((s, v) => s + v, 0)),
+      blockierendKB: seite.renderBlockingFeld ? kb(seite.blockierendBytes) : null,
+      renderBlockingFeld: seite.renderBlockingFeld,
       unvollstaendigVorFcp,
       abgefangen: abgefangen.length,
       anfragen: liste,
@@ -328,20 +348,48 @@ function mittlererLauf(laeufe) {
     .map((l, i) => ({ i, wert: l.lcp ? l.lcp.zeit : l.fcp }))
     .filter((e) => Number.isFinite(e.wert));
   if (!mit.length) return null;
-  const m = medianVon(mit.map((e) => e.wert));
+  const m = median(mit.map((e) => e.wert));
   const bester = mit.reduce((b, e) => (Math.abs(e.wert - m) < Math.abs(b.wert - m) ? e : b), mit[0]);
   return { index: bester.i, lauf: laeufe[bester.i] };
 }
 
+/** Grundlinie aus --grundlinie. Fehlt die Datei, legt --aktualisieren sie an; sonst ist es ein Bedienfehler. */
+function grundlinieLaden(args) {
+  if (args.grundlinie === undefined) {
+    if (args.aktualisieren) bedienfehler('--aktualisieren braucht --grundlinie <json>');
+    return null;
+  }
+  const datei = path.resolve(args.grundlinie);
+  if (!existsSync(datei)) {
+    if (args.aktualisieren) return { routen: {} };
+    return bedienfehler(`Grundlinie „${args.grundlinie}“ fehlt (mit --aktualisieren anlegen)`);
+  }
+  let daten = null;
+  try {
+    daten = JSON.parse(readFileSync(datei, 'utf8'));
+  } catch (e) {
+    return bedienfehler(`Grundlinie „${args.grundlinie}“ nicht lesbar: ${e.message}`);
+  }
+  if (typeof daten?.routen !== 'object' || daten.routen === null) return bedienfehler(`Grundlinie „${args.grundlinie}“ hat kein Feld routen`);
+  return daten;
+}
+
 async function main() {
-  const args = argumente();
-  for (const k of ['routen', 'laeufe', 'json', 'basis']) {
+  const argv = process.argv.slice(2);
+  pruefeOptionen(argv, OPTIONEN, 0, ['aktualisieren']);
+  const args = argumente(argv);
+  for (const k of ['routen', 'laeufe', 'json', 'basis', 'grundlinie']) {
     if (args[k] === true) bedienfehler(`--${k} braucht einen Wert`);
   }
   const routen = routenWaehlen(args.routen);
   const laeufe = Number(args.laeufe ?? 3);
   if (!Number.isInteger(laeufe) || laeufe < 1) bedienfehler('--laeufe braucht eine ganze Zahl ab 1');
+  if ((args.grundlinie !== undefined || args.aktualisieren) && laeufe < 3) {
+    bedienfehler('--grundlinie und --aktualisieren brauchen --laeufe 3 oder mehr (ein Median aus wenigen Läufen ist zu unsicher)');
+  }
   const basis = basisWaehlen(args.basis);
+  const grundlinie = grundlinieLaden(args);
+  const ratsche = args.grundlinie !== undefined || Boolean(args.aktualisieren);
 
   const serien = [];
   const browser = await browserStarten();
@@ -350,7 +398,7 @@ async function main() {
       const serie = { ansicht: r.id, pfad: r.pfad, laeufe: [], fehler: [] };
       for (let i = 0; i < laeufe; i += 1) {
         try {
-          serie.laeufe.push(await einLauf(browser, r, basis));
+          serie.laeufe.push(await einLauf(browser, r, basis, ratsche));
         } catch (e) {
           serie.fehler.push(String(e.message ?? e).split('\n')[0]);
         }
@@ -369,26 +417,55 @@ async function main() {
       ansicht: s.ansicht,
       pfad: s.pfad,
       laeufe: `${l.length} von ${l.length + s.fehler.length}`,
-      fcp: medianVon(l.map((x) => x.fcp)),
-      lcp: medianVon(l.map((x) => (x.lcp ? x.lcp.zeit : null))),
-      langeAufgabenAnzahl: medianVon(l.map((x) => x.langeAufgabenVorFcp.anzahl)),
-      langeAufgabenSumme: medianVon(l.map((x) => x.langeAufgabenVorFcp.summe)),
-      dom: medianVon(l.map((x) => x.dom)),
-      htmlKB: medianVon(l.map((x) => x.htmlKB)),
-      bytesVorFcpKB: medianVon(l.map((x) => x.bytesVorFcpKB)),
-      bytesVorFcpJeTypKB: Object.fromEntries(typenAlle.map((t) => [t, medianVon(l.map((x) => kb(x.bytesVorFcpJeTyp[t] ?? 0)))])),
+      fcp: median(l.map((x) => x.fcp)),
+      lcp: median(l.map((x) => (x.lcp ? x.lcp.zeit : null))),
+      blockierendKB: median(l.map((x) => x.blockierendKB)),
+      langeAufgabenAnzahl: median(l.map((x) => x.langeAufgabenVorFcp.anzahl)),
+      langeAufgabenSumme: median(l.map((x) => x.langeAufgabenVorFcp.summe)),
+      dom: median(l.map((x) => x.dom)),
+      htmlKB: median(l.map((x) => x.htmlKB)),
+      bytesVorFcpKB: median(l.map((x) => x.bytesVorFcpKB)),
+      bytesVorFcpJeTypKB: Object.fromEntries(typenAlle.map((t) => [t, median(l.map((x) => kb(x.bytesVorFcpJeTyp[t] ?? 0)))])),
       mittlererLauf: mitte ? mitte.index + 1 : null,
       lcpElement: mitte && mitte.lauf.lcp ? mitte.lauf.lcp.element : '–',
       schriftenFcp: mitte ? schriftenText(mitte.lauf.fcpSchriften) : '–',
     };
   });
 
+  // Ratsche: Vergleich nur mit Grundlinie. Nicht gemessen (kein FCP) gilt als nicht erfüllt, Routen ohne Lauf nur als Hinweis.
+  const vergleich = grundlinie ? ratschenVergleichen(zusammenfassung, grundlinie) : [];
+  const rueckschritt = vergleich.filter((v) => v.ok === false);
+  const ohneMessung = grundlinie ? zusammenfassung.filter((z) => ratschenWert(z) === null) : [];
+  const fehlend = grundlinie ? ratschenFehlend(zusammenfassung, grundlinie) : [];
   const technischFehler = serien.reduce((s, x) => s + x.fehler.length, 0);
+  // Die Grundlinie wird nur aus einem vollständigen Lauf geschrieben (sonst würde ein Ausfall als Senkung gelten).
+  const vollstaendig = laufVollstaendig(serien.map((s) => s.laeufe.length), technischFehler);
+  const aktualisierungAbgebrochen = Boolean(args.aktualisieren) && !vollstaendig;
+  let grundlinieHinweis = null;
+  if (grundlinie && args.aktualisieren) {
+    if (aktualisierungAbgebrochen) {
+      grundlinieHinweis = 'Grundlinie nicht geschrieben: Lauf unvollständig (technische Fehler oder Route mit weniger als 3 Läufen)';
+    } else {
+      const { grundlinie: neu, geaendert } = ratschenSenken(zusammenfassung, grundlinie);
+      if (geaendert) writeFileSync(path.resolve(args.grundlinie), `${JSON.stringify(neu, null, 2)}\n`);
+      grundlinieHinweis = geaendert
+        ? `Grundlinie aktualisiert (nur Senkungen über die Toleranz und Ergänzungen): ${args.grundlinie}`
+        : 'Grundlinie unverändert (keine Senkung über die Toleranz, keine Ergänzung)';
+    }
+  }
+
   const protokoll = jsonSchreiben('ladeweg', args, {
     basis,
     geraet: `mobil ${MOBIL.breite} × ${MOBIL.hoehe}`,
     drosselung: { cpu: DROSSEL.cpu, latenzMs: DROSSEL.latenzMs, herunterMbit: DROSSEL.herunterMbit, heraufMbit: DROSSEL.heraufMbit },
-    hinweis: 'Zeiten in ms ab Navigationsbeginn; Start unter 0 = Anfrage vor Navigationsbeginn. Median über die Läufe; bei Schriften nein (x von y) = nicht alle Schnitte geladen (ungenutzte Schnitte bleiben ungeladen).',
+    ratsche: {
+      groesse: 'blockierendKB',
+      toleranz: { prozent: RATSCHE_PROZENT, mindestKB: RATSCHE_MIN_KB },
+      vergleich,
+      fehlend,
+      ohneMessung: ohneMessung.map((z) => z.ansicht),
+    },
+    hinweis: 'Zeiten in ms ab Navigationsbeginn; Start unter 0 = Anfrage vor Navigationsbeginn. Median über die Läufe; bei Schriften nein (x von y) = nicht alle Schnitte geladen (ungenutzte Schnitte bleiben ungeladen). Ratsche: blockierende Bytes; Bytes vor FCP und lange Aufgaben sind Anzeige.',
     serien,
     zusammenfassung,
   });
@@ -396,11 +473,11 @@ async function main() {
   const ms = (v) => zahl(v, 0);
   console.log(`# Ladeweg · ${new Date().toISOString()} · Server ${basis} · mobil ${MOBIL.breite} × ${MOBIL.hoehe}, CPU ${DROSSEL.cpu}-fach, Netz ${DROSSEL.latenzMs} ms, ${fmt(DROSSEL.herunterMbit, 1)}/${fmt(DROSSEL.heraufMbit, 2)} Mbit/s · ${laeufe} Läufe je Route\n`);
   console.log(tabelle(
-    ['Ansicht', 'Läufe', 'FCP ms', 'LCP ms', 'LCP-Element (mittlerer Lauf)', 'Long Tasks vor FCP (Anzahl · Summe ms)', 'DOM-Elemente', 'HTML KB (übertragen)', 'Bytes vor FCP KB', 'Schriften bei FCP (mittlerer Lauf)'],
+    ['Ansicht', 'Läufe', 'FCP ms', 'LCP ms', 'LCP-Element (mittlerer Lauf)', 'Long Tasks vor FCP (Anzahl · Summe ms)', 'DOM-Elemente', 'HTML KB (übertragen)', 'Blockierend KB (Ratsche)', 'Bytes vor FCP KB', 'Schriften bei FCP (mittlerer Lauf)'],
     zusammenfassung.map((z) => [
       z.ansicht, z.laeufe, ms(z.fcp), ms(z.lcp), z.lcpElement,
       `${zahl(z.langeAufgabenAnzahl, 1)} · ${ms(z.langeAufgabenSumme)}`,
-      zahl(z.dom, 0), zahl(z.htmlKB, 1), zahl(z.bytesVorFcpKB, 1), z.schriftenFcp,
+      zahl(z.dom, 0), zahl(z.htmlKB, 1), zahl(z.blockierendKB, 1), zahl(z.bytesVorFcpKB, 1), z.schriftenFcp,
     ]),
   ));
   console.log('\n### Bytes vor FCP je Typ (Median, KB)\n');
@@ -410,6 +487,21 @@ async function main() {
       .filter((t) => (z.bytesVorFcpJeTypKB[t] ?? 0) > 0)
       .map((t) => [z.ansicht, t, zahl(z.bytesVorFcpJeTypKB[t], 1)])),
   ));
+  if (grundlinie && vergleich.length) {
+    console.log(`\n### Grundlinie (Ratsche: blockierende Bytes, Toleranz max(${RATSCHE_PROZENT} %, ${RATSCHE_MIN_KB} KB); Anstieg über Grenze ist ein Befund)\n`);
+    console.log(tabelle(
+      ['Ansicht', 'Größe', 'Grundlinie KB', 'Aktuell (Median) KB', 'Ergebnis'],
+      vergleich.map((v) => [
+        v.ansicht, 'Blockierende Bytes', zahl(v.grundlinie, 1), zahl(v.aktuell, 1),
+        v.ok === null ? 'nicht gemessen' : (v.ok ? 'innerhalb' : 'Anstieg über Grenze'),
+      ]),
+    ));
+  }
+  if (grundlinieHinweis) console.log(`\n${grundlinieHinweis}`);
+  if (fehlend.length) console.log(`Hinweis, kein Tor: Routen der Grundlinie ohne Lauf in diesem Aufruf: ${fehlend.join(', ')}`);
+  if (serien.some((s) => s.laeufe.some((l) => !l.renderBlockingFeld))) {
+    console.log('Hinweis: Chromium liefert renderBlockingStatus nicht; die Spalte „Blockierend KB“ bleibt leer (Ratsche nur mit --grundlinie oder --aktualisieren).');
+  }
   for (const s of serien) {
     const mitte = mittlererLauf(s.laeufe);
     if (!mitte) continue;
@@ -423,16 +515,22 @@ async function main() {
       ]);
     console.log(tabelle(['#', 'Typ', 'Priorität', 'Adresse', 'Start ms', 'Ende ms', 'KB', 'vor FCP'], zeilen));
   }
-  console.log('\nHinweise: Start unter 0 = Anfrage vor Navigationsbeginn. „nein (x von y)“ bei Schriften = nicht alle Schnitte geladen; ungenutzte Schnitte bleiben ungeladen. Bytes = übertragen (mit Kopfzeilen). Fremde Anfragen außer Google-Schriften sind abgebrochen (Fehler in der Tabelle).');
+  console.log('\nHinweise: Start unter 0 = Anfrage vor Navigationsbeginn. „nein (x von y)“ bei Schriften = nicht alle Schnitte geladen; ungenutzte Schnitte bleiben ungeladen. Bytes = übertragen (mit Kopfzeilen). Fremde Anfragen außer Google-Schriften sind abgebrochen (Fehler in der Tabelle). Lange Aufgaben vor FCP sind nur ein Hinweis, kein Tor.');
   if (technischFehler) {
     console.log('\nFehlgeschlagene Läufe:');
     for (const s of serien) for (const f of s.fehler) console.log(`- ${s.ansicht}: ${f}`);
   }
   console.log(`\nJSON-Protokoll: ${protokoll}`);
-  if (technischFehler) process.exitCode = 1;
+  if (rueckschritt.length) console.log(`\nRatsche verletzt: ${rueckschritt.length} Wert(e) über der Grenze`);
+  if (ohneMessung.length) console.log(`Ratsche ohne Messung (kein FCP, gilt als nicht erfüllt): ${ohneMessung.map((z) => z.ansicht).join(', ')}`);
+  if (aktualisierungAbgebrochen) console.log('Grundlinie: Exit 1, weil der Lauf für --aktualisieren nicht vollständig war.');
+  if (technischFehler || rueckschritt.length || ohneMessung.length || aktualisierungAbgebrochen) process.exitCode = 1;
 }
 
-main().catch((e) => {
-  console.error(`Technischer Fehler: ${e.stack ?? e}`);
-  process.exit(1);
-});
+// Nur beim direkten Aufruf starten, damit der Selbsttest die Auswertung aus tore.mjs importieren kann.
+if (istHauptprogramm(import.meta.url)) {
+  main().catch((e) => {
+    console.error(`Technischer Fehler: ${e.stack ?? e}`);
+    process.exit(1);
+  });
+}

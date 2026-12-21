@@ -215,6 +215,7 @@
       transform: none;
     }
   }
+  /* B-07: Schleier blendet ein */
   @keyframes schleier-ein {
     from {
       opacity: 0;

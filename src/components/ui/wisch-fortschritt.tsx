@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 /**
  * Fortschrittsspur unter der Wischleiste (Motion-Paket M2): 2 px, zeigt mobil, wie viel der
  * Leiste schon gesehen ist (`scaleX` = sichtbares Ende / Gesamtbreite). Liest die Leiste als
- * vorheriges Geschwisterelement. Ab 768 px (Raster) und ohne Überlauf bleibt sie verborgen.
+ * vorheriges Geschwisterelement. Ab 768 px (Raster) und ohne Überlauf bleibt sie verborgen. Kennung B-64.
  */
 export function WischFortschritt() {
   const ref = useRef<HTMLDivElement>(null);

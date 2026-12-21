@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // lighthouse.mjs – Lighthouse je Hauptansicht als Median aus frischen Läufen (Auftrag Abschnitt 0 und 16).
-// Aufruf: node lighthouse.mjs [--routen <pfad,pfad>] [--laeufe 3] [--profil mobil|desktop] [--json <datei>]
+// Aufruf: node lighthouse.mjs [--routen <pfad,pfad>] [--laeufe 3] [--profil mobil|desktop] [--json <datei>] [--streng] [--grundlinie <json>]
 // Standard: alle Hauptansichten aus lib.mjs, 3 Läufe, Profil mobil. Je Lauf ein frischer Chrome: chrome-launcher
 // startet CHROMIUM aus lib.mjs mit --headless=new --no-sandbox --disable-gpu. Playwright verbindet sich per CDP
 // mit diesem Chrome und setzt attrappenSetzen() (G5); danach misst Lighthouse im selben Browser.
@@ -8,19 +8,33 @@
 // Je Route: Median (Minimum–Maximum) je Wert und „erfüllt“ auf Basis des Medians.
 // Budget (Auftrag Abschnitt 0): Leistung mobil mindestens 90; Barrierefreiheit, Best Practices und SEO je 100;
 // mobil LCP höchstens 2.500 ms, CLS höchstens 0,1 und INP höchstens 200 ms (INP nur, wenn gemessen).
-// Exit: 0 Lauf fertig (auch mit Befunden), 2 Bedienfehler, 1 technischer Fehler.
-import { writeFileSync } from 'node:fs';
+// Tore (Leistung): --streng: Exit 1, wenn ein festes Budget (tore.mjs, BUDGET) auf dem Median verletzt ist.
+// --grundlinie <json>: Protokoll eines früheren Laufs (--json). Exit 1, wenn die Leistung einer Ansicht mehr als
+//   5 Punkte unter der Grundlinie liegt. Die 5 Punkte sind Messrauschen: ein Median aus wenigen Läufen streut um
+//   einige Punkte, kleinere Abweichungen sind kein Rückschritt. Vergleich nur bei gleichem Profil.
+//   Ohne Messung (Pflichtwert fehlt, Lauf gescheitert) gilt das Tor nicht als erfüllt.
+// --streng und --grundlinie verlangen --laeufe 3 oder mehr (sonst Exit 2): Einzelläufe auf belasteter Maschine
+//   streuen stark (Probe: Leistung 57 und NO_NAVSTART bei einem Lauf).
+// Bedienfehler (Exit 2, pruefeOptionen aus tore.mjs): unbekannte Schalter, Schalter mit einfachem oder Gedankenstrich
+//   vorn (-streng, —streng), Positionsargumente (dieses Werkzeug nimmt keine an; --streng ist boolesch).
+// Exit: 0 Lauf fertig (auch mit Befunden), 1 technischer Fehler oder Tor nicht erfüllt, 2 Bedienfehler.
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import lighthouse, { desktopConfig } from 'lighthouse';
 import { launch } from 'chrome-launcher';
 import {
   HAUPTANSICHTEN, PROTOKOLLE, BASIS_URL, CHROMIUM, argumente, chromium, attrappenSetzen, zeitstempel, ordner,
 } from './lib.mjs';
+import {
+  BUDGET, LEISTUNG_TOLERANZ, budgetPruefen, budgetVerletzungen, fmt, istHauptprogramm, leistungGrundlinieVergleichen,
+  median, pruefeOptionen,
+} from './tore.mjs';
+
+const OPTIONEN = ['routen', 'laeufe', 'profil', 'json', 'streng', 'grundlinie'];
 
 const KATEGORIEN = ['performance', 'accessibility', 'best-practices', 'seo'];
 const CHROME_FLAGS = ['--headless=new', '--no-sandbox', '--disable-gpu'];
 const PROFILE = { mobil: undefined, desktop: desktopConfig };
-const BUDGET = { leistung: 90, kategorie: 100, lcp: 2500, cls: 0.1, inp: 200 };
 const WERTE = [
   { schluessel: 'leistung', name: 'Leistung', stellen: 0, einheit: '' },
   { schluessel: 'barrierefreiheit', name: 'Barrierefreiheit', stellen: 0, einheit: '' },
@@ -59,15 +73,9 @@ function routenWaehlen(text) {
     return bedienfehler(`unbekannte Route „${t}“`);
   });
 }
-const med = (liste) => {
-  const s = [...liste].sort((a, b) => a - b);
-  const n = s.length;
-  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
-};
-const fmt = (n, stellen) => n.toFixed(stellen).replace('.', ',');
 const statistik = (liste) => {
   const v = liste.filter((x) => typeof x === 'number' && Number.isFinite(x));
-  return v.length ? { median: med(v), min: Math.min(...v), max: Math.max(...v), n: v.length } : null;
+  return v.length ? { median: median(v), min: Math.min(...v), max: Math.max(...v), n: v.length } : null;
 };
 const spanneZelle = (s, w) => (s ? `${fmt(s.median, w.stellen)}${w.einheit} (${fmt(s.min, w.stellen)}–${fmt(s.max, w.stellen)})` : '–');
 
@@ -85,25 +93,6 @@ function werteAus(lhr) {
     tbt: wert('total-blocking-time'),
     inp: wert('interaction-to-next-paint'),
   };
-}
-
-/** Budget auf dem Median. ok ist true, false oder null (nicht gemessen). INP ist nicht Pflicht, wenn es fehlt. */
-function budgetPruefen(s, profil) {
-  const m = (k) => s[k]?.median ?? null;
-  const pruefungen = [];
-  const pruefe = (name, wert, grenze, ok, pflicht = true) => pruefungen.push({
-    name, wert, grenze, ok: wert === null ? null : ok(wert), pflicht,
-  });
-  if (profil === 'mobil') {
-    pruefe('Leistung', m('leistung'), `mindestens ${BUDGET.leistung}`, (v) => v >= BUDGET.leistung);
-    pruefe('LCP', m('lcp'), `höchstens ${BUDGET.lcp} ms`, (v) => v <= BUDGET.lcp);
-    pruefe('CLS', m('cls'), `höchstens ${fmt(BUDGET.cls, 1)}`, (v) => v <= BUDGET.cls);
-    pruefe('INP', m('inp'), `höchstens ${BUDGET.inp} ms`, (v) => v <= BUDGET.inp, false);
-  }
-  pruefe('Barrierefreiheit', m('barrierefreiheit'), `${BUDGET.kategorie}`, (v) => v >= BUDGET.kategorie);
-  pruefe('Best Practices', m('bestPractices'), `${BUDGET.kategorie}`, (v) => v >= BUDGET.kategorie);
-  pruefe('SEO', m('seo'), `${BUDGET.kategorie}`, (v) => v >= BUDGET.kategorie);
-  return pruefungen;
 }
 
 function erfuelltText(pruefungen) {
@@ -174,15 +163,35 @@ async function messeRoute(r, profil, laeufe) {
   };
 }
 
+/** Grundlinie: Leistungs-Mediane je Ansicht aus einem Protokoll (--json). Das Profil muss zum Lauf passen. */
+function grundlinieLesen(text, profil) {
+  let daten = null;
+  try {
+    daten = JSON.parse(readFileSync(path.resolve(text), 'utf8'));
+  } catch (e) {
+    bedienfehler(`--grundlinie „${text}“ nicht lesbar: ${e.message}`);
+  }
+  if (!Array.isArray(daten?.routen)) bedienfehler(`--grundlinie „${text}“ ist kein Protokoll von lighthouse.mjs (--json)`);
+  if (daten.profil !== profil) bedienfehler(`Grundlinie hat Profil „${daten.profil}“, dieser Lauf hat „${profil}“`);
+  return Object.fromEntries(daten.routen.map((r) => [r.ansicht, r.statistik?.leistung?.median]));
+}
+
 async function main() {
-  const args = argumente();
-  for (const k of ['routen', 'laeufe', 'profil', 'json']) {
+  const argv = process.argv.slice(2);
+  pruefeOptionen(argv, OPTIONEN, 0, ['streng']);
+  const args = argumente(argv);
+  for (const k of ['routen', 'laeufe', 'profil', 'json', 'grundlinie']) {
     if (args[k] === true) bedienfehler(`--${k} braucht einen Wert`);
   }
   const laeufe = args.laeufe === undefined ? 3 : Number(args.laeufe);
   if (!Number.isInteger(laeufe) || laeufe < 1 || laeufe > 10) bedienfehler('--laeufe braucht eine ganze Zahl von 1 bis 10');
   const profil = args.profil ?? 'mobil';
   if (!Object.hasOwn(PROFILE, profil)) bedienfehler(`--profil „${profil}“ ist nicht erlaubt (mobil oder desktop)`);
+  const streng = args.streng !== undefined;
+  const basis = args.grundlinie === undefined ? null : grundlinieLesen(args.grundlinie, profil);
+  if ((streng || basis) && laeufe < 3) {
+    bedienfehler('--streng und --grundlinie brauchen --laeufe 3 oder mehr (Einzelläufe streuen auf belasteter Maschine zu stark)');
+  }
   const routen = routenWaehlen(args.routen);
 
   const ergebnisse = [];
@@ -208,6 +217,31 @@ async function main() {
     console.log('\n### Befunde auf dem Median und fehlgeschlagene Läufe\n');
     console.log(abweichungen.join('\n'));
   }
+  const budgetBruch = streng ? budgetVerletzungen(ergebnisse) : [];
+  const vergleich = basis ? leistungGrundlinieVergleichen(ergebnisse, basis) : [];
+  const rueckschritt = vergleich.filter((v) => v.ok === false);
+  if (basis) {
+    console.log(`\n### Grundlinie (Leistung, Toleranz ${LEISTUNG_TOLERANZ} Punkte)\n`);
+    console.log(tabelle(
+      ['Ansicht', 'Grundlinie', 'Aktuell (Median)', 'Ergebnis'],
+      vergleich.map((v) => [
+        v.ansicht,
+        fmt(v.grundlinie, 0),
+        typeof v.aktuell === 'number' ? fmt(v.aktuell, 1) : null,
+        v.ok === null ? 'nicht gemessen' : (v.ok ? 'innerhalb' : 'Rückschritt'),
+      ]),
+    ));
+  }
+  if (streng || basis) {
+    // Ohne Messung kein grünes Tor: fehlende Pflichtwerte oder eine Ansicht ohne Grundlinie-Vergleich zählen mit.
+    const ohneMessung = [
+      ...(streng ? ergebnisse.filter((r) => r.pruefungen.some((p) => p.ok === null && p.pflicht)) : []),
+      ...vergleich.filter((v) => v.ok === null),
+    ].length;
+    const nicht = budgetBruch.length + rueckschritt.length + ohneMessung;
+    console.log(`\nTor: ${nicht ? `nicht erfüllt (Budget ${budgetBruch.length}, Rückschritt ${rueckschritt.length}, ohne Messung ${ohneMessung})` : 'erfüllt'}`);
+    if (nicht) process.exitCode = 1;
+  }
   console.log('\n### Attrappen-Abbrüche je Ansicht (alle Läufe)\n');
   for (const r of ergebnisse) {
     const summe = (art) => r.laeufe.reduce((s, l) => s + (l.attrappen[art] ?? 0), 0);
@@ -217,7 +251,10 @@ async function main() {
   console.log(`\nJSON-Protokoll: ${protokoll}`);
 }
 
-main().catch((e) => {
-  console.error(`Technischer Fehler: ${e.stack ?? e}`);
-  process.exit(1);
-});
+// Nur beim direkten Aufruf starten, damit der Selbsttest die Auswertung aus tore.mjs importieren kann.
+if (istHauptprogramm(import.meta.url)) {
+  main().catch((e) => {
+    console.error(`Technischer Fehler: ${e.stack ?? e}`);
+    process.exit(1);
+  });
+}

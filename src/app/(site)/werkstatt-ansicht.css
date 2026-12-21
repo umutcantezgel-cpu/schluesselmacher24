@@ -192,6 +192,7 @@
     }
   }
 
+  /* B-72: Fortschrittslinie der Werkstatt-Ansicht */
   @keyframes sm24-fraesen {
     from {
       transform: scaleX(0);

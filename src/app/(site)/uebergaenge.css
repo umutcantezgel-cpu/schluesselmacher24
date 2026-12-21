@@ -43,10 +43,12 @@
     position: absolute;
   }
 
+  /* B-69: Blende schließt über die Seite */
   @keyframes sm24-blende-zu {
     from { transform: var(--flaeche-von); }
   }
 
+  /* B-69: Blende öffnet die neue Seite */
   @keyframes sm24-blende-auf {
     to { transform: var(--flaeche-nach); }
   }
@@ -318,10 +320,12 @@
     animation: sm24-blende-buehne-aus calc(var(--auf) * 0.3) var(--kurve-standard) both;
   }
 
+  /* B-69: Rubrikbühne erscheint auf der Fläche */
   @keyframes sm24-blende-buehne-ein {
     from { opacity: 0; }
   }
 
+  /* B-69: Rubrikbühne verschwindet vor dem Öffnen */
   @keyframes sm24-blende-buehne-aus {
     to { opacity: 0; transform: var(--buehne-nach, scale(0.96)); }
   }
@@ -467,6 +471,7 @@
     animation-delay: calc(var(--b) + 440ms);
   }
 
+  /* B-69: Maßstrich zieht sich auf */
   @keyframes sm24-blende-strich {
     from { transform: scaleX(0); }
   }
@@ -485,15 +490,18 @@
     animation: sm24-blende-linie 320ms linear calc(var(--b) + 260ms) both;
   }
 
+  /* B-69: Profillinie zeichnet sich */
   @keyframes sm24-blende-linie {
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
   }
 
+  /* B-69: Punkt wächst aus Null */
   @keyframes sm24-blende-punkt {
     from { transform: scale(0); }
   }
 
+  /* B-69: Handwerk fährt seinen Weg */
   @keyframes sm24-blende-weg {
     from { transform: var(--von, none); opacity: var(--von-deckkraft, 1); }
     to { transform: var(--nach, none); opacity: 1; }

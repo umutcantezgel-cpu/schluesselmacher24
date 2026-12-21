@@ -21,19 +21,42 @@
 // Treffer (einzelbilder, bildrate): der erste GERENDERTE Treffer des Selektors (Breite > 0, getClientRects). Protokoll und
 //   Text nennen Index unter allen Treffern, Größe in px und viewBox (bei SVG). Ohne gerenderten Treffer: Bedienfehler mit
 //   Zahl der versteckten Treffer. Beispiel: node bewegung.mjs bildrate /schliessanlagen --selektor "main header [role=img]" --dauer 1600
-// Exit: 0 fertig (auch mit Befunden), 2 Bedienfehler, 1 technischer Fehler.
+// Tor bildrate: Anteil verworfener Bilder über 5 % (Median der Läufe) ist Exit 1, aber nur mit Hardware-GPU. Ohne GPU
+//   (Software-Renderer, llvmpipe, SwiftShader, kein Renderer ermittelbar) ist die Ergebniszelle immer „nicht bewertbar
+//   (Richtwert)“, auch unter 5 %; Exit 0, die Zahl ist nur ein Richtwert. Gezählt wird nur der Haupt-Thread (rAF).
+//   Bewertbar ist das Tor auf einem Rechner mit Hardware-GPU, dessen Browser-Start keinen Software-Renderer nimmt (z. B.
+//   headful oder mit passendem --use-angle; lib.mjs startet heute headless). Headless-Chromium meldet hier und in CI
+//   immer SwiftShader: dort ist das Tor nicht bewertbar. Auswertung in tore.mjs.
+// Bedienfehler (Exit 2, pruefeOptionen): unbekannte Schalter, Schalter mit einfachem oder Gedankenstrich vorn, zu viele
+//   Positionsargumente. Je Modus erlaubt: reduziert --routen (ohne Pfad); einzelbilder <pfad> --selektor, --dauer,
+//   --echtzeit (boolesch), --rand, --geraet, --ziel; bildrate <pfad> --selektor, --dauer, --laeufe; alle: --json.
+// Exit: 0 fertig (auch mit Befunden oder nicht bewertbar), 1 technischer Fehler oder bildrate über der Schwelle mit GPU,
+//   2 Bedienfehler.
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   HAUPTANSICHTEN, GERAETE, BILDER_EXTERN, PROTOKOLLE, argumente, browserStarten, kontextFuer,
   attrappenSetzen, laden, durchscrollen, zeitstempel, ordner,
 } from './lib.mjs';
+import {
+  BILDRATE_SCHWELLE, bildrateErgebnis, fmt, istHauptprogramm, ohneGpu, pruefeOptionen, ueberSchwelle, verworfenUndAnteil,
+} from './tore.mjs';
+
+/** Erlaubte Schalter je Modus (pruefeOptionen): unbekannte Schalter brechen ab, statt still ignoriert zu werden. */
+const SCHALTER = {
+  reduziert: ['routen', 'json'],
+  einzelbilder: ['selektor', 'dauer', 'echtzeit', 'rand', 'geraet', 'ziel', 'json'],
+  bildrate: ['selektor', 'dauer', 'laeufe', 'json'],
+};
+/** Positionsargumente je Modus, Modusname mitgezählt: reduziert 0 Pfade; einzelbilder und bildrate je einen Pfad. */
+const POSITIONEN = { reduziert: 1, einzelbilder: 2, bildrate: 2 };
+/** Boolesche Schalter je Modus: ein folgendes Wort ist dann kein Wert. */
+const OHNE_WERT = { reduziert: [], einzelbilder: ['echtzeit'], bildrate: [] };
 
 class Bedienfehler extends Error {}
 const bedienfehler = (text) => { throw new Bedienfehler(text); };
 const slug = (p) => (p === '/' ? 'start' : p.replace(/^\//, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase());
 const zelle = (v) => String(v ?? '–').replace(/\|/g, '\\|').replace(/\s+/g, ' ');
-const fmt = (n, stellen) => n.toFixed(stellen).replace('.', ',');
 function tabelle(kopf, zeilen) {
   return [
     `| ${kopf.join(' | ')} |`,
@@ -61,6 +84,17 @@ function geraetWahl(text) {
   if (text === 'mobil') return GERAETE.find((g) => g.id === 'mobil');
   if (text === 'desktop') return GERAETE.find((g) => g.id === 'desktop');
   return bedienfehler(`--geraet „${text}“ ist nicht erlaubt (mobil|desktop)`);
+}
+
+/** Läuft im Browser. WebGL-Renderer aus der Debug-Erweiterung; null, wenn nicht ermittelbar. */
+function gpuPruefen() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    const erweiterung = gl?.getExtension('WEBGL_debug_renderer_info');
+    return erweiterung ? String(gl.getParameter(erweiterung.UNMASKED_RENDERER_WEBGL)) : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Node-Seite: Fehlertext, wenn kein gerenderter Treffer vorliegt (mit Zahl der versteckten Treffer). */
@@ -444,37 +478,39 @@ async function bildrateLauf(args, pfad, dauer) {
       await laden(page, pfad);
       ergebnis = await page.evaluate(rafZeiten, { selektor: args.selektor, dauer });
       if (ergebnis.index < 0) bedienfehler(trefferFehler(pfad, args.selektor, ergebnis));
+      ergebnis.renderer = await page.evaluate(gpuPruefen);
     } finally {
       await context.close();
     }
   } finally {
     await browser.close();
   }
-  const { zeiten, ...treffer } = ergebnis;
-  let verworfen = 0;
-  for (let i = 1; i < zeiten.length; i += 1) {
-    verworfen += Math.max(0, Math.round((zeiten[i] - zeiten[i - 1]) / 16.67) - 1);
-  }
-  const gezeichnet = zeiten.length;
-  return { gezeichnet, verworfen, anteil: (verworfen / Math.max(1, gezeichnet + verworfen)) * 100, treffer };
+  const { zeiten, renderer, ...treffer } = ergebnis;
+  return {
+    ...verworfenUndAnteil(zeiten), treffer, gpu: { renderer, ohneGpu: ohneGpu(renderer) },
+  };
 }
 
 async function bildrate(args, pfad, dauer, laeufe = 1) {
   const g = GERAETE.find((x) => x.id === 'mobil');
   const einzel = [];
   let treffer = null;
+  let gpu = null;
   for (let i = 0; i < laeufe; i += 1) {
     const lauf = await bildrateLauf(args, pfad, dauer);
     treffer ??= lauf.treffer;
+    gpu ??= lauf.gpu;
     einzel.push({ gezeichnet: lauf.gezeichnet, verworfen: lauf.verworfen, anteil: lauf.anteil });
   }
   const sortiert = [...einzel].sort((a, b) => a.anteil - b.anteil);
   const median = sortiert[Math.floor((sortiert.length - 1) / 2)];
   const { gezeichnet, verworfen, anteil } = median;
-  const ueber = anteil > 5;
+  const ueber = ueberSchwelle(anteil);
+  // Ohne Hardware-GPU ist der Wert nur ein Richtwert: kein Tor (Exit 0), auch unter der Schwelle.
+  const ergebnis = bildrateErgebnis(ueber, gpu.ohneGpu);
   const protokoll = jsonSchreiben('bewegung-bildrate', args, {
-    pfad, selektor: args.selektor, dauer, geraet: g.id, laeufe, gezeichnet, verworfen, anteil, schwelle: 5, ueber,
-    einzel, treffer,
+    pfad, selektor: args.selektor, dauer, geraet: g.id, laeufe, gezeichnet, verworfen, anteil, schwelle: BILDRATE_SCHWELLE, ueber,
+    ergebnis, gpu, einzel, treffer,
   });
   if (laeufe > 1) {
     console.log(tabelle(
@@ -485,10 +521,14 @@ async function bildrate(args, pfad, dauer, laeufe = 1) {
   }
   console.log(tabelle(
     ['Bilder (gezeichnet)', 'Verworfen', 'Anteil', 'Schwelle', 'Ergebnis'],
-    [[gezeichnet, verworfen, `${fmt(anteil, 1)} %`, '5 %', ueber ? 'über Schwelle' : 'innerhalb Schwelle']],
+    [[gezeichnet, verworfen, `${fmt(anteil, 1)} %`, `${BILDRATE_SCHWELLE} %`, ergebnis]],
   ));
   console.log(trefferText(treffer));
+  if (gpu.ohneGpu) {
+    console.log(`Tor nicht bewertbar (ohne GPU): ${fmt(anteil, 1)} % verworfen ist ein Richtwert, kein Tor (Renderer: ${gpu.renderer ?? 'nicht ermittelbar'}).`);
+  }
   console.log(`\nJSON-Protokoll: ${protokoll}`);
+  if (ueber && !gpu.ohneGpu) process.exitCode = 1;
 }
 
 async function main() {
@@ -500,6 +540,7 @@ async function main() {
   if (!['reduziert', 'einzelbilder', 'bildrate'].includes(modus)) {
     bedienfehler('Aufruf: node bewegung.mjs reduziert|einzelbilder|bildrate … (siehe Kopfkommentar)');
   }
+  pruefeOptionen(roh, SCHALTER[modus], POSITIONEN[modus], OHNE_WERT[modus]);
   for (const k of ['routen', 'selektor', 'dauer', 'geraet', 'ziel', 'json', 'rand', 'laeufe']) {
     if (args[k] === true) bedienfehler(`--${k} braucht einen Wert`);
   }
@@ -519,11 +560,14 @@ async function main() {
   return einzelbilder(args, pfad, dauer);
 }
 
-main().catch((e) => {
-  if (e instanceof Bedienfehler) {
-    console.error(`Bedienfehler: ${e.message}`);
-    process.exit(2);
-  }
-  console.error(`Technischer Fehler: ${e.stack ?? e}`);
-  process.exit(1);
-});
+// Nur beim direkten Aufruf starten, damit der Selbsttest die Auswertung aus tore.mjs importieren kann.
+if (istHauptprogramm(import.meta.url)) {
+  main().catch((e) => {
+    if (e instanceof Bedienfehler) {
+      console.error(`Bedienfehler: ${e.message}`);
+      process.exit(2);
+    }
+    console.error(`Technischer Fehler: ${e.stack ?? e}`);
+    process.exit(1);
+  });
+}

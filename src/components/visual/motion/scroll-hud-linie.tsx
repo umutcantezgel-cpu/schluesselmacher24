@@ -4,7 +4,7 @@ import { m, useScroll, useSpring } from 'framer-motion';
 
 /**
  * Rückfall der Scroll-Linie für Browser ohne `animation-timeline`: folgt dem Lesefortschritt über eine Feder
- * (Steifigkeit 300, Dämpfung 35). Eigenes Paket, das nur diese Browser nachladen (Z-09, A-164).
+ * (Steifigkeit 300, Dämpfung 35). Eigenes Paket, das nur diese Browser nachladen (Z-09, A-164). Kennung B-64.
  */
 export function ScrollHudLinie() {
   const { scrollYProgress } = useScroll();

@@ -9,7 +9,7 @@ import { whatsappLink } from '@/lib/whatsapp';
 import { imRahmen, ruht, schritt, wurfTempo, type Koerper, type Probe, type Rahmen } from '@/lib/wurf';
 
 /*
- * WhatsApp-Knopf (A-166, übernommen aus der Schlüssel Schmiede, dort M-25): schwebend rechts unten, am Telefon über
+ * Kennung B-68 (Register K-007): der Wurf. WhatsApp-Knopf (A-166, übernommen aus der Schlüssel Schmiede, dort M-25): schwebend rechts unten, am Telefon über
  * der Aktionsleiste. Antippen öffnet WhatsApp mit einem Vorschlag passend zur Seite (lib/whatsapp.ts). Ziehen und
  * Loslassen wirft ihn: Er prallt an den Wänden ab (kurz gestaucht, am Telefon mit kurzem Vibrieren), rollt, fällt auf
  * den Boden und rastet wieder ein. Physik in lib/wurf.ts (mit Tests); je Bild nur transform, kein Rendern.

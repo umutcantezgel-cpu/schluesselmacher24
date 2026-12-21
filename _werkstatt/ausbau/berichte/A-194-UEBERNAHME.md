@@ -19,7 +19,7 @@ Stelle in Schlüsselmacher24 und die Risiken erfasst. Der vollständige Bestand 
 | --- | --- | --- |
 | Ü1 Sichtbare Signaturen | Fuß-Wortmarke als Linie, die sich zeichnet (First Chair, ceoswoods-Seitenende) · Maßleiste als Kapitelkopf der Ratgeber (K-Aqua `Massleiste`) · Kacheln: Nachbarn treten beim Zeigen und beim Fokus zurück (Lusano-Feld) · Hinweispunkte mit gepunkteter Linie am Zylinderschnitt (Latente, First Chair) · Detail-Lupe auf Artikelfotos (ceoswoods `ImagePlate`) · Scroll-Szene „Vom Auftrag zum Schlüssel“ auf /schluessel-nach-code (ceoswoods `StammSzene`, Latente-Kamerafahrt) | erledigt 21.12. (Livegang 88) |
 | Ü2 Bewegung und Leistung | Ruhe-Helfer für die Bühnen (Hero, Band) · Pausenschalter je Dauerschleife · Test für das Bewegungsregister · content-visibility für lange Listen | erledigt 21.12. (content-visibility gemessen und verworfen, siehe unten) |
-| Ü3 Prüfwerkzeuge | JS-Budget-Ratsche je Route · Konsolen- und CLS-Gate · eine H1 und Meta je Seite gegen die Sitemap · SEO-Lauf über alle Adressen · Routen-Kollision im Bau · Erstbesuch am Telefon · Vollabgleich aller Keyframes mit dem Register (Titelmaske, Bildkarten-Auftritt, Trennlinien-Blitz ohne eigene Zeile) · Lexikon mit content-visibility nur zusammen mit einer Ankerkorrektur | offen |
+| Ü3 Prüfwerkzeuge | JS-Budget-Ratsche je Route · Konsolen- und CLS-Gate · eine H1 und Meta je Seite gegen die Sitemap · SEO-Lauf über alle Adressen · Routen-Kollision im Bau · Erstbesuch am Telefon · Vollabgleich aller Keyframes mit dem Register (Titelmaske, Bildkarten-Auftritt, Trennlinien-Blitz ohne eigene Zeile) · Lexikon mit content-visibility nur zusammen mit einer Ankerkorrektur | erledigt 21.12. (Lexikon-Sprungkorrektur zurückgestellt, siehe unten) |
 | Ü4 Betrieb und Sicherheit (K-Aqua) | Serverfehler nur maskiert protokollieren (`instrumentation`) · Freitext in Bestätigungsmails entschärfen · Notfallplan · tägliche Außenprüfung der Live-Seite · Freigabeliste je Themenkarte des Beraters | offen |
 | Ü5 Große Stücke | Schlüssel-Feld auf /schluessel-nach-code (Lusano-Leinwand mit Millimeterraster, Liste daneben) · Über-uns-Rundgang mit echten Fotos (Latente) · Videobausteine mit Standbild für Tutorials · Quiz „Schlüsselart erkennen“ | offen, Fotos und Videos vom Inhaber |
 
@@ -68,3 +68,33 @@ Nicht übernommen: Ruhe-Helfer für Werkstatt-Rätsel und Berater-Schublade (lad
 und Sortiment mit content-visibility (dieselben Ankerfallen). Der Gewinn im Lexikon wäre echt (Stil 701 → 347 ms,
 Layout 252 → 104 ms bei 390 px und vierfach gedrosselter CPU); er ist nur mit einer eigenen Ankerkorrektur zu haben.
 
+## Ü3 umgesetzt (21.12.2026)
+
+Drei Bau- und Nachbesserungsrunden mit je eigener Gegenprüfung, dazu eine vierte für die letzten Befunde. Register
+B-50 bis B-76 (KERN 2.11).
+
+| Tor | Was es prüft | Wo es läuft |
+| --- | --- | --- |
+| JS-Budget (`scripts/gates/js-budget.mjs`) | gzip-Größe je Route gegen eine Grundlinie (114 Routen, Toleranz 1 KB); höher nur mit Begründung; ein fester Vergleichspuffer erkennt, ob sich die Kompression selbst geändert hat | CI, Stufe B |
+| Vorab-Kollision (`scripts/gates/vorab-kollision.mjs`) | zwei Quellen für dieselbe vorgerenderte Adresse | CI, Stufe B |
+| Bewegungsregister und Bewegungseigenschaften (`src/lib/*.test.ts`) | jede `@keyframes` hat eine Registerzeile; animiert wird nur, was K-007 erlaubt, auch bei Web Animations | CI, Stufe A und B |
+| Sichtprüfung (`livegang/browser/sichtpruefung.cjs`) | abgeschnittener Text und überlappende Bedienelemente, mit Selbsttest an 44 Attrappen | Browserblick, Livegang, Stufe B |
+| Rundgang (`livegang/browser/rundgang.cjs`) | alle 112 Seitenvorlagen bei 390 px (vierfach gedrosselt) und 1440 px: Konsole, Hydration, eigene Anfragen, Status, Verschiebung (CLS) | Stufe B |
+| Onpage streng (`onpage.mjs --streng`) | Titel, Beschreibung, eine H1, Canonical und Strukturdaten gegen den sichtbaren Text, über die ganze Sitemap | Stufe B |
+| Ladeweg, Lighthouse, Bildrate | blockierende Bytes, Lighthouse-Budget, verworfene Bilder; Grundlinie und strenger Lauf auf Wunsch | von Hand |
+| `werkzeuge/tore.sh a` und `b` | bündelt die Prüfungen: Stufe A vor jedem Commit, Stufe B vor jedem Livegang | lokal |
+
+Was die Tore an der Seite gefunden haben und was dafür geändert wurde:
+
+- **404-Seiten verschoben sich beim Laden (CLS 0,19 bei 390 px, gedrosselt).** Next 16 rendert nach `notFound()` erst
+  im Browser; ohne Startskript lief der Stilwechsel von `html` und `body` als Übergang. Eine Regel in `globals.css`
+  senkt den Wert auf 0,0016. Dazu trägt die 404-Seite jetzt einen eigenen Titel und noindex statt des „index, follow“
+  aus dem Layout.
+- **Drei Bewegungen verstießen gegen K-007:** Abtastlinie und Laserlinie (`top`, `left`) und die Mengenwalze
+  (`padding`) laufen jetzt über `transform`, gemessen mit demselben Bild wie vorher.
+
+Zurückgestellt: content-visibility im Lexikon (braucht eine eigene Ankerkorrektur; der Gewinn liegt nur beim ersten
+Aufbau einer einzigen Seite). Folgepakete: Schwebeknöpfe über der Seitenspalte bei 1024 px (16 von 92 geprüften Seiten),
+ungenutzter Code hinter B-31, B-32 und `NumberRoll`, die doppelte Verwendung
+des Namens `sm24-vorhang`, 48 Seitentitel über der Anzeigebreite, sieben Vorlagen, die der Rundgang nur über
+Platzhalter erreicht, ein Name in den Strukturdaten von /abus-magtec, der im sichtbaren Text fehlt.

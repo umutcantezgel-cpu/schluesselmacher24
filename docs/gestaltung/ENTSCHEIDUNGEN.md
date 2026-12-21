@@ -575,7 +575,8 @@ Folgenreiche Entscheidungen mit Denkprotokoll (Ziel → drei Wege → Bewertung 
   - E7-L-41: `:has()` mit Klassen.
   - E7-L-37: Mono ohne Vorladen.
   - E7-L-38: Kopfgrafik in InView.
-  - E7-L-39: 404 als Client-Komponente.
+  - E7-L-39: 404 als Client-Komponente (seit A-194 Ü3 nur die Ansicht, `nicht-gefunden-ansicht.tsx`; `not-found.tsx` ist
+    Serverkomponente, weil nur sie Titel und noindex exportieren darf).
   - E7-L-42: kompakte Bildstelle ohne Registry, Brotkrumen spät vorladen; dazu Vorladen bei Absicht.
   - E7-W-01: Werkzeuge `messung --vergleich`, `ladeweg`, `bewegung` am gerenderten Treffer, `animationen --bedienen`.
   - Welle 1: B-02 Schlüssel/Code, B-03 Tür/Zutritt, B-04 Ablauf.

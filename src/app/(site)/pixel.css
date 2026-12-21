@@ -231,6 +231,7 @@
     animation: sm24-regal-ankunft var(--dauer-scene) var(--kurve-enter) both;
   }
 
+  /* B-70: Fundstück fällt ins Fach */
   @keyframes sm24-regal-ankunft {
     from { transform: translateY(-40%); opacity: 0; }
   }
@@ -275,6 +276,7 @@
     animation: sm24-spiel-funke var(--dauer-enter) var(--kurve-enter) both;
   }
 
+  /* B-71: Funke am Treffer */
   @keyframes sm24-spiel-funke {
     0% { transform: scale(0.4); opacity: 0; }
     30% { transform: scale(1); opacity: 1; }
@@ -288,6 +290,7 @@
     animation: sm24-spiel-ankunft var(--dauer-scene) var(--kurve-standard) both;
   }
 
+  /* B-71: Schlüssel pendelt am Haken aus */
   @keyframes sm24-spiel-ankunft {
     0% { transform: translateY(-10px); opacity: 0; }
     30% { transform: translateY(0); opacity: 1; }
@@ -302,6 +305,7 @@
     animation: sm24-spiel-auflage var(--dauer-slow) var(--kurve-enter) both;
   }
 
+  /* B-71: Gegenstand kommt auf den Tresen */
   @keyframes sm24-spiel-auflage {
     from { transform: translateY(14px); opacity: 0; }
   }
@@ -310,6 +314,7 @@
     animation: sm24-spiel-wackeln var(--dauer-slow) var(--kurve-standard) both;
   }
 
+  /* B-71: Falsch geraten: Gegenstand wackelt */
   @keyframes sm24-spiel-wackeln {
     0%, 100% { transform: translateX(0); }
     20% { transform: translateX(-7px) rotate(-3deg); }
@@ -321,6 +326,7 @@
     animation: sm24-spiel-erklaerung var(--dauer-base) var(--kurve-enter) both;
   }
 
+  /* B-71: Erklärung erscheint */
   @keyframes sm24-spiel-erklaerung {
     from { transform: translateY(6px); opacity: 0; }
   }

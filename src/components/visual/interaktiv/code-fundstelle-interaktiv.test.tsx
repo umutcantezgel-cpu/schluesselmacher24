@@ -1,3 +1,6 @@
+// @vitest-environment happy-dom
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
@@ -20,5 +23,26 @@ describe('CodeFundstelleInteraktiv', () => {
     // Motion-Paket M3: „relative overflow-hidden“ hält die Scannerlinie in der Fläche.
     expect(html).toContain(`class="${FLAECHE} relative overflow-hidden"`);
     expect(html).not.toContain('border border-border bg-surface p-4');
+  });
+});
+
+describe('CodeFundstelleInteraktiv (Scannerlinie, K-007)', () => {
+  it('legt nach dem Wechsel die Scannerlinie als Hülle über die Fläche, die Linie steckt oben darin', () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => root.render(<CodeFundstelleInteraktiv />));
+    expect(container.querySelector('.sm24-scanlinie')).toBeNull();
+
+    const zweiter = container.querySelectorAll<HTMLButtonElement>('[role="tab"]')[1];
+    act(() => zweiter.click());
+    const huelle = container.querySelector('.sm24-scanlinie');
+    expect(huelle?.getAttribute('aria-hidden')).toBe('true');
+    expect(huelle?.children).toHaveLength(1);
+    expect(huelle?.firstElementChild?.tagName).toBe('SPAN');
+
+    act(() => root.unmount());
+    container.remove();
   });
 });
