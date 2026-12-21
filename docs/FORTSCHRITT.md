@@ -92,6 +92,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   dem ersten Ratgeber-Abschnitt. Dazu kommen die Kachel-Dämpfung (nur Bilder), die Hinweispunkte an der
   Zylinderfigur und die Detail-Lupe auf echten Produktfotos. Gegenprüfung: 19 Befunde eingearbeitet. Bestand,
   Wellen Ü2 bis Ü5 und was bewusst fehlt: `_werkstatt/ausbau/berichte/A-194-UEBERNAHME.md`.
+  Live seit Livegang 88 (main a1d34cb0); die Lupe erscheint erst, wenn ein Artikel ein echtes Produktfoto hat.
 - 2026-12-21 · Stripe gelesen: Live-Konto noch nicht freigeschaltet (18 Angaben offen), kein Live-Webhook; die
   Schlüssel in Vercel stammen wohl aus dem Testmodus. Auf Entscheidung des Nutzers bleibt der volle Betrieb, der
   Inhaber richtet Stripe ein (`docs/LIVEGANG.md` Abschnitt 7).

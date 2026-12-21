@@ -3700,3 +3700,17 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Nicht übernommen (Gründe im Bericht): Uhr mit Ort (R9), Glas, Scroll-Kapern, Plaketten und Kennzahlen (R4/R5),
   Preis-Stufen (G9), zweiter Eingang, Zähler 01/02/03.
 
+
+## Livegang 88: A-194 Welle Ü1 auf main (2026-12-21 18:56 MEZ, Orchestrator)
+
+- Nach grünen Prüfungen (tsc 0, ESLint ohne Warnung, 8764 Tests in 511 Dateien, Build, Browser 14 Ansichten bei 390
+  und 1440 px ohne Mangel, Bedienproben) main 2aa2c4de → a1d34cb0 per Fast-Forward; Deployment ab 18:58 ausgeliefert.
+- Produktion: 245 Seiten (Sitemap 238 + 7) mit Status 200, Startskript und Satz zu KI-Symbolbildern auf allen,
+  Beispiele 404, robots.txt mit Sitemap, fünf Nebendomains 308 auf www. Browser auf zehn Pfaden bei 390 und 1440 px
+  ohne Überlauf und ohne Konsolenfehler. Bedienproben: Kacheln dämpfen die Nachbarbilder (0,55), Hinweispunkte öffnen
+  beim ersten Klick, schließen mit Escape und beim zweiten Klick, Tab öffnet den nächsten Punkt; Fräs-Szene da;
+  Maßleiste 16 px über der Überschrift; Fuß-Wortmarke auf 245 Seiten, Maßleiste auf 40. Keine Laufzeitfehler bei
+  Vercel (1 h).
+- Ohne Grundlinie vor dem Push: Ein Bytevergleich gegen Livegang 87 fehlt deshalb; bei Codeänderungen wäre er ohnehin
+  verschieden. Künftig die Grundlinie vor dem Fast-Forward ziehen (LIESMICH Schritt 1).
+- Die Detail-Lupe (B-42) erscheint in der Produktion noch nirgends: kein Artikel hat ein hochgeladenes Produktfoto.
