@@ -3672,3 +3672,12 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   bleibt aus. Bis zur Freischaltung in Stripe, zum Live-Webhook mit www-Adresse, zu den Live-Schlüsseln in Vercel und
   zur Probezahlung (LIVEGANG §7) ist die Online-Zahlung nicht nutzbar. Anfragen, Termine, Widerruf und Uploads laufen
   ohne Stripe.
+
+## Livegang 87: Akten auf main (2026-12-21 06:16 MEZ, Orchestrator)
+
+- Auf Anweisung des Nutzers („stell einfach alles was du hast live“) main b57b6e06 → ab2d4be5 per Fast-Forward. Nur
+  Akten (Stripe-Befunde, Entscheidung voller Betrieb, Herzschlag), kein Code; CI auf main grün.
+- Abgleich gegen Livegang 86: 222 Seiten bytegleich, sichtbarer Text auf allen 246 gleich, Messwerte ohne
+  Abweichung, Sitemap 238 Pfade, robots.txt gleich, Nebendomains 308. Keine Laufzeitfehler bei Vercel (12 h).
+- Nicht auf main und ohne Freigabe des Inhabers nicht vorgesehen: Supabase-Sicherung, Social-Bilder, Logo-Entwurf.
+  Verworfen: pdfkit 0.21 (A-193), graphql 17 (Payload verlangt 16).
