@@ -41,3 +41,9 @@ jobs:
           SM24_DATA: ''
       - name: Build ohne Datenbank
         run: npx next build
+      # Prüftore am Build-Ergebnis (A-194 Ü3). Die JS-Grundlinie stammt aus einem lokalen Build; weicht der CI-Build ab,
+      # schlägt dieser Schritt fehl und das Ergebnis ist erst nach Prüfung der Umgebung zu bewerten.
+      - name: JS-Budget prüfen
+        run: npm run gate:budget
+      - name: Vorab-Kollision prüfen
+        run: npm run gate:kollision

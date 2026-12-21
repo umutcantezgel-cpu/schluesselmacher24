@@ -31,6 +31,8 @@ _werkstatt/ausbau/werkzeuge/server.sh start|stop|status|neu   # gebauter Stand, 
 `sicher.sh` blendet echte Zugangsdaten aus; `--json` erzwingt den JSON-Rückfall. Als root läuft es als `ubuntu`:
 Hilfsdateien, die der Befehl schreiben soll, brauchen Schreibrechte für diesen Nutzer.
 Prüfung vor jedem Commit mit Code: Skill `verify` (`.claude/skills/verify/SKILL.md`).
+Gebündelt: `_werkstatt/ausbau/werkzeuge/tore.sh a` (schnell, vor jedem Commit) und `tore.sh b [--db]` (vor jedem Livegang,
+ersetzt `.next` und startet Port 3000 neu).
 
 ## Konventionen
 

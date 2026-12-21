@@ -92,7 +92,11 @@ export function CodeFundstelleInteraktiv({ texte, className }: CodeFundstelleInt
           <CodeFundstelleGrafik params={{ ort: aktiv.ort }} title="" />
         </div>
         {/* Motion-Paket M3: Scannerlinie fährt nach dem Wechsel einmal über die Fundstelle. */}
-        {gewechselt ? <span key={`scan-${aktiv.ort}`} aria-hidden="true" className="sm24-scanlinie" /> : null}
+        {gewechselt ? (
+          <span key={`scan-${aktiv.ort}`} aria-hidden="true" className="sm24-scanlinie">
+            <span />
+          </span>
+        ) : null}
         {texte?.[aktiv.ort] && <p className="mt-4 max-w-measure text-body text-foreground-muted">{texte[aktiv.ort]}</p>}
       </div>
     </div>

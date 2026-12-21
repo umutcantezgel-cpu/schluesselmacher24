@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // onpage.mjs – Eigene Onpage- und Technikprüfung über alle Seiten der Sitemap (FA-SEO-02).
-// Aufruf: node onpage.mjs [--nur /pfad] [--grenze 95] [--aus id,id]
+// Aufruf: node onpage.mjs [--nur /pfad] [--grenze 95] [--aus id,id] [--streng] [--ausgabe ordner]
+// Schalter mit Wert: --nur, --grenze, --aus, --ausgabe; ohne Wert: --streng. Alles andere ist Bedienfehler (Exit 2).
 // Adressen: /sitemap.xml des laufenden Servers (verschachtelte Sitemaps werden gelesen) plus die Startseite.
 // Kein Abruf nach außen (G1): nur localhost. Der HTML-Text wird ohne Skripte in einem Chromium ausgewertet
 // (JavaScript aus, keine Ressourcen geladen; fremde Adressen werden im Browser abgefangen).
@@ -8,9 +9,14 @@
 // Wert je Seite: 100 · (Summe Gewicht × Anteil) / Summe Gewicht der bewerteten Prüfungen,
 // Anteil 1 für ok, 0,5 für gelb, 0 für rot. Das ist eine eigene Ableitung (Stufe C), kein Seobility-Score.
 // Der Wert wird ungerundet mit der Grenze verglichen; nur die Anzeige rundet ab (eine Nachkommastelle).
-// Ausgabe: protokolle/onpage.json (alle Werte) und berichte/FA-SEO-02-onpage.md.
+// Ausgabe: protokolle/onpage.json (alle Werte) und berichte/FA-SEO-02-onpage.md; mit --ausgabe <ordner> beide dort
+// (die Akten bleiben dann unberührt).
+// --streng: zusätzlich Exit 1, sobald eine Seite in h1, titel_einzeln, beschreibung_vorhanden oder canonical einen
+// strengen Befund hat (rot; bei canonical auch gelb „fehlt“). Die Seiten mit Grund stehen auf der Konsole, im Bericht
+// und im Protokoll. Ohne --streng bleibt der Exit wie bisher. --streng und --aus einer strengen Prüfung: Bedienfehler.
 // Exit: 0 alle Seiten auf oder über der Grenze und kein roter seitenübergreifender Befund
 //       1 mindestens eine Seite darunter ODER mindestens ein roter seitenübergreifender Befund
+//       1 bei --streng zusätzlich bei einem strengen Befund
 //       2 Bedienfehler · 3 technischer Fehler.
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -38,7 +44,93 @@ const bedienfehler = (text) => { console.error(`Bedienfehler: ${text}`); process
 // ---------------------------------------------------------------------------
 // Prüfungen. Jede Prüfung: id, Titel, Gewicht, Quelle und eine Funktion (f = Seitenbefund, c = Kontext).
 // ---------------------------------------------------------------------------
-const r = (status, detail = '') => ({ status, detail });
+/** Ergebnis einer Prüfung. Ein Gewicht am Ergebnis ersetzt das Gewicht der Prüfung (nur strukturdaten_sichtbar). */
+const r = (status, detail = '', gewicht = undefined) => ({ status, detail, gewicht });
+
+/** Prüfungen, deren strenger Befund den Lauf mit --streng auf 1 setzt (Befunde, die eine Suchmaschine direkt trifft). */
+export const STRENG_PRUEFUNGEN = ['h1', 'titel_einzeln', 'beschreibung_vorhanden', 'canonical'];
+/** Bei diesen Prüfungen zählt auch Gelb als strenger Befund (canonical „fehlt“). */
+export const STRENG_GELB = ['canonical'];
+
+// Strukturdaten gegen Sichtbares (Regel R8 im Leitstand): jeder Wert aus JSON-LD muss auf der Seite stehen.
+/** Felder der Strukturdaten, deren Wert die Seite sichtbar zeigen muss. */
+const STRUKTUR_FELDER = new Set(['name', 'telephone', 'streetAddress', 'price', 'lowPrice']);
+/**
+ * Für den Abgleich: unsichtbare Trennzeichen (weicher Trennstrich, Wortverbinder, Null-Breite) entfernen,
+ * Leerzeichen normalisieren (auch geschütztes und schmales), klein schreiben.
+ */
+const normal = (s) => s.replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, '').replace(/[\s\u00a0\u202f\u2007]+/g, ' ').trim().toLowerCase();
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Betrag im Format der Seite: 12.5 wird „12,50“, 1250 wird „1.250,00“ (Strukturdaten schreiben mit Punkt). */
+export function betragText(zahl) {
+  const [ganz, dez] = zahl.toFixed(2).split('.');
+  return `${ganz.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${dez}`;
+}
+
+/** Werte aus den JSON-LD-Blöcken (Feld und Wert). Ungültiges JSON bleibt außen vor; das prüft strukturdaten. */
+export function strukturWerte(jsonld) {
+  const werte = [];
+  const gehe = (knoten) => {
+    if (Array.isArray(knoten)) { knoten.forEach(gehe); return; }
+    if (!knoten || typeof knoten !== 'object') return;
+    for (const [feld, wert] of Object.entries(knoten)) {
+      if (STRUKTUR_FELDER.has(feld) && (typeof wert === 'string' || typeof wert === 'number')) {
+        if (String(wert).trim() !== '') werte.push({ feld, wert: String(wert) });
+      } else {
+        gehe(wert);
+      }
+    }
+  };
+  for (const text of jsonld) {
+    let daten;
+    try { daten = JSON.parse(text); } catch { continue; }
+    gehe(daten);
+  }
+  return werte;
+}
+
+/**
+ * Sichtbarer Text der Seite: normalisiert als Ganzes (Namen, Beträge) und je Textknoten nur die Ziffern (Telefon),
+ * damit Ziffern über Textgrenzen hinweg keine Treffer ergeben.
+ */
+const sichtbarAufbereitet = (text, knoten) => ({ text: normal(text), ziffern: knoten.map((k) => k.replace(/\D/g, '')) });
+
+/**
+ * Betrag im Text (Text schon normalisiert, klein). „12,50“ zählt überall. Ohne Nachkommastellen („12“, „1.250“) zählt
+ * er nur zusammen mit €, EUR oder Euro im Abstand von höchstens zwei Zeichen, damit „Garantie 5 Jahre“ kein Preis 5 ist.
+ */
+function betragSichtbar(text, betrag) {
+  const [ganz, dez] = betrag.split(',');
+  // Währungswort nur als ganzes Wort: „Monteur 49“ und „Friseur 49“ sind keine Preise.
+  const nah = '(?:€|(?<!\\p{L})eur(?:o)?(?!\\p{L}))';
+  const ende = '(?![\\d]|[.,]\\d)';
+  const vorne = '(?<![\\d.,])';
+  const mitCent = `${vorne}${escapeRe(betrag)}${ende}`;
+  const ganzZahl = `${vorne}${escapeRe(ganz)}${ende}`;
+  // Währung davor („€ 49“, „EUR 49“) oder danach („49 €“); die Währung darf bis zu zwei Zeichen Abstand haben.
+  const ohneCent = `(?:(?<=${nah}[^\\d]{0,2})${ganzZahl}|${ganzZahl}(?=[^\\d]{0,2}${nah}))`;
+  return new RegExp(dez === '00' ? `${mitCent}|${ohneCent}` : mitCent, 'u').test(text);
+}
+
+/**
+ * Steht ein Strukturwert auf der Seite? Text ohne Groß- und Kleinschreibung; Telefon ohne Vorwahl-Null und
+ * Ländervorwahl (+49 6441 … und 06441 … gelten gleich); Betrag im deutschen Format, mit oder ohne „,00“.
+ */
+function sichtbarEnthalten(sichtbar, { feld, wert }) {
+  if (feld === 'telephone') {
+    let ziffern = wert.replace(/\D/g, '');
+    if (ziffern.startsWith('49')) ziffern = ziffern.slice(2);
+    ziffern = ziffern.replace(/^0+/, '');
+    return ziffern.length >= 6 && sichtbar.ziffern.some((z) => z.includes(ziffern));
+  }
+  if (feld === 'price' || feld === 'lowPrice') {
+    const zahl = Number(wert);
+    if (!Number.isFinite(zahl)) return sichtbar.text.includes(normal(wert));
+    return betragSichtbar(sichtbar.text, betragText(zahl));
+  }
+  return sichtbar.text.includes(normal(wert));
+}
 
 export const PRUEFUNGEN = [
   {
@@ -55,9 +147,10 @@ export const PRUEFUNGEN = [
     quelle: 'Seobility Meta-Informationen (B, FA-RECHERCHE-05 §2); Anzahl als Festlegung (C)',
     pruefe: (f) => {
       const n = f.titel.length;
-      if (n === 1) return r('ok', '1 Titel');
       if (n === 0) return r('rot', 'kein Titel');
-      return r('rot', `${n} Titel`);
+      if (n > 1) return r('rot', `${n} Titel`);
+      if ((f.titel[0] ?? '').trim() === '') return r('rot', 'Titel leer');
+      return r('ok', '1 Titel');
     },
   },
   {
@@ -245,6 +338,22 @@ export const PRUEFUNGEN = [
     },
   },
   {
+    // Gewicht 0 in der Liste: eine saubere Seite soll den Wert nicht verändern. Der gelbe Befund bringt Gewicht 1 mit.
+    id: 'strukturdaten_sichtbar', titel: 'Strukturdaten stehen sichtbar auf der Seite', gewicht: 0,
+    quelle: 'Rote Linie R8 im Leitstand („Strukturdaten nur für Sichtbares“); Betragsformat wie auf der Seite (12,50). Gewicht 1 nur für den gelben Befund, „ok“ bleibt außerhalb der Wertung; nicht Teil von --streng (eigene Festlegung, C)',
+    pruefe: (f) => {
+      const werte = strukturWerte(f.jsonld);
+      if (werte.length === 0) return r('nicht_zutreffend', 'keine Werte in den strukturierten Daten');
+      const sichtbar = sichtbarAufbereitet(f.sichtbar ?? '', f.sichtbarKnoten ?? []);
+      const fehlend = werte.filter((w) => !sichtbarEnthalten(sichtbar, w));
+      if (fehlend.length > 0) {
+        const beispiele = fehlend.slice(0, 3).map((w) => `${w.feld} „${w.wert}“`).join(', ');
+        return r('gelb', `${fehlend.length} von ${werte.length} ohne sichtbares Gegenstück, z. B. ${beispiele}`, 1);
+      }
+      return r('nicht_bewertet', `${werte.length} Werte sichtbar`);
+    },
+  },
+  {
     id: 'viewport', titel: 'Viewport-Angabe', gewicht: 2,
     quelle: 'Seobility Mobiloptimierung, ohne Messgrenze (B); width=device-width als Festlegung (C)',
     pruefe: (f) => {
@@ -285,9 +394,19 @@ export function anzeige(wert) {
   return Math.floor(wert * 10 + 1e-9) / 10;
 }
 
-/** Rückgabewert des Werkzeugs: 1 bei einer Seite unter der Grenze oder einem roten seitenübergreifenden Befund. */
-export function exitCode(unterAnzahl, uebergreifend) {
-  return (unterAnzahl > 0 || uebergreifend.some((u) => u.stufe === 'rot')) ? 1 : 0;
+/**
+ * Rückgabewert des Werkzeugs: 1 bei einer Seite unter der Grenze, einem roten seitenübergreifenden Befund
+ * oder (mit --streng) einem roten strengen Befund; sonst 0.
+ */
+export function exitCode(unterAnzahl, uebergreifend, strengListe = []) {
+  return (unterAnzahl > 0 || uebergreifend.some((u) => u.stufe === 'rot') || strengListe.length > 0) ? 1 : 0;
+}
+
+/** Strenge Befunde (rot, bei STRENG_GELB auch gelb) der strengen Prüfungen, je Seite mit Grund (leer, wenn alles in Ordnung ist). */
+export function strengBefunde(seiten) {
+  return seiten.flatMap((s) => s.ergebnisse
+    .filter((e) => STRENG_PRUEFUNGEN.includes(e.id) && (e.status === 'rot' || (e.status === 'gelb' && STRENG_GELB.includes(e.id))))
+    .map((e) => ({ adresse: s.adresse, id: e.id, detail: e.detail })));
 }
 
 /**
@@ -299,7 +418,7 @@ export function pruefeSeite(f, c, aus = new Set()) {
   const ergebnisse = PRUEFUNGEN.map((p) => {
     if (aus.has(p.id)) return { id: p.id, titel: p.titel, gewicht: p.gewicht, status: 'aus', detail: 'abgeschaltet' };
     const erg = !f && p.id !== 'status' ? r('nicht_zutreffend', 'keine HTML-Auswertung') : p.pruefe(f, c);
-    return { id: p.id, titel: p.titel, gewicht: p.gewicht, status: erg.status, detail: erg.detail };
+    return { id: p.id, titel: p.titel, gewicht: erg.gewicht ?? p.gewicht, status: erg.status, detail: erg.detail };
   });
   return { ergebnisse, wert: bewerte(ergebnisse) };
 }
@@ -314,7 +433,24 @@ function seiteAuslesen() {
   const meta = (name) => alle('meta').filter((m) => (m.getAttribute('name') || '').toLowerCase() === name);
   const rel = (wert) => alle('link[rel]').filter((l) => (l.getAttribute('rel') || '').toLowerCase().split(/\s+/).includes(wert));
   const kopie = document.body ? document.body.cloneNode(true) : null;
-  if (kopie) kopie.querySelectorAll('script,style,noscript,nav,header,footer,svg,template').forEach((e) => e.remove());
+  if (kopie) kopie.querySelectorAll('script,style,noscript,template').forEach((e) => e.remove());
+  // Sichtbarer Text der ganzen Seite (Kopf, Fuß und Navigation gehören dazu); CSS wird hier nicht geladen, daher
+  // fallen versteckte Teile (siehe unten) hier heraus. Geschlossene details bleiben: sie sind zugänglich.
+  const sichtbarKopie = kopie ? kopie.cloneNode(true) : null;
+  // Ohne CSS erkennbar versteckt: Attribut, Inline-Stil (display:none, visibility:hidden) und Klasse hidden ohne
+  // responsive Gegenklasse wie md:block (die macht sie ab einer Breite wieder sichtbar).
+  const gegenKlasse = /^(sm|md|lg|xl|2xl):(block|flex|grid|inline|inline-block|inline-flex|table|contents)$/;
+  const versteckt = (e) => e.matches('[hidden],[aria-hidden="true"],.sr-only')
+    || /(^|;)\s*(display\s*:\s*none|visibility\s*:\s*hidden)\b/i.test(e.getAttribute('style') || '')
+    || (e.classList.contains('hidden') && ![...e.classList].some((k) => gegenKlasse.test(k)));
+  if (sichtbarKopie) Array.from(sichtbarKopie.querySelectorAll('*')).filter(versteckt).forEach((e) => e.remove());
+  const sichtbar = sichtbarKopie ? sichtbarKopie.textContent : '';
+  const sichtbarKnoten = [];
+  if (sichtbarKopie) {
+    const lauf = document.createTreeWalker(sichtbarKopie, NodeFilter.SHOW_TEXT);
+    while (lauf.nextNode()) sichtbarKnoten.push(lauf.currentNode.textContent);
+  }
+  if (kopie) kopie.querySelectorAll('nav,header,footer,svg').forEach((e) => e.remove());
   const hauptteil = kopie ? (kopie.querySelector('main') || kopie) : null;
   const text = hauptteil ? hauptteil.textContent : '';
   const woerter = (text.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;
@@ -353,6 +489,8 @@ function seiteAuslesen() {
         && i.getAttribute('aria-hidden') !== 'true' && i.closest('[aria-hidden="true"]') === null),
     })),
     jsonld: alle('script[type="application/ld+json"]').map((s) => s.textContent || ''),
+    sichtbar,
+    sichtbarKnoten,
     woerter,
   };
 }
@@ -486,11 +624,12 @@ function median(werte) {
 /** Anzeige einer Zahl mit einer Nachkommastelle (abgerundet, siehe anzeige()). */
 const fmt = (x) => (x === null ? '–' : anzeige(x).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 
-function markdown({ zeit, basis, grenze, aus, nur, seiten, uebergreifend, zusammenfassung }) {
+export function markdown({ zeit, basis, grenze, aus, nur, streng, strengListe, seiten, uebergreifend, zusammenfassung, protokoll, bericht }) {
   const zeilen = [];
+  const beleg = path.relative(path.dirname(bericht), protokoll) || path.basename(protokoll);
   zeilen.push('# FA-SEO-02 · Onpage-Prüfung über alle Seiten des Builds');
   zeilen.push('');
-  zeilen.push('Stand: ' + zeit + ' · Basis: ' + basis + ' · Grenze: ' + grenze + (nur ? ' · nur ' + nur : '') + (aus.length ? ' · abgeschaltet: ' + aus.join(', ') : ''));
+  zeilen.push('Stand: ' + zeit + ' · Basis: ' + basis + ' · Grenze: ' + grenze + (nur ? ' · nur ' + nur : '') + (aus.length ? ' · abgeschaltet: ' + aus.join(', ') : '') + (streng ? ' · streng: ' + STRENG_PRUEFUNGEN.join(', ') : ''));
   zeilen.push('');
   zeilen.push('Der Wert (0 bis 100) ist eine eigene Ableitung aus den Prüfungen dieses Werkzeugs (Stufe C). Er ist nicht der Seobility-Score und nicht mit ihm vergleichbar. Gewichte und Teilwertung sind Festlegungen; die Gewichtung von Seobility ist nicht bekannt (FA-RECHERCHE-05, OFFENE FRAGE 1). Ein gelber Befund zählt halb, ein roter gar nicht.');
   zeilen.push('');
@@ -515,27 +654,73 @@ function markdown({ zeit, basis, grenze, aus, nur, seiten, uebergreifend, zusamm
     zeilen.push(`| ${s.adresse.replace(BASIS_URL, '')} | ${fmt(s.wert)} | ${s.rot} | ${s.gelb} | ${b} |`);
   }
   zeilen.push('');
+  if (streng) {
+    zeilen.push('## Strenge Befunde');
+    zeilen.push('');
+    if (strengListe.length === 0) zeilen.push('keine');
+    for (const b of strengListe) zeilen.push(`- ${b.adresse.replace(BASIS_URL, '') || '/'} · ${b.id}: ${b.detail}`);
+    zeilen.push('');
+  }
   zeilen.push('## Seitenübergreifend');
   zeilen.push('');
   if (uebergreifend.length === 0) zeilen.push('keine Befunde');
   for (const u of uebergreifend) zeilen.push(`- ${u.id} (${u.stufe}): ${u.detail}`);
   zeilen.push('');
-  zeilen.push('Rückgabewert: 1, wenn eine Seite unter der Grenze liegt oder ein seitenübergreifender Befund rot ist; sonst 0.');
+  zeilen.push('Rückgabewert: 1, wenn eine Seite unter der Grenze liegt, ein seitenübergreifender Befund rot ist oder (mit --streng) ein strenger Befund vorliegt; sonst 0.');
   zeilen.push('');
-  zeilen.push('Belege: protokolle/onpage.json (alle Werte und Einzelprüfungen). Selbsttest: werkzeuge/onpage.test.mjs.');
+  zeilen.push(`Belege: ${beleg} (alle Werte und Einzelprüfungen). Selbsttest: werkzeuge/onpage.test.mjs.`);
   zeilen.push('');
   return zeilen.join('\n');
 }
 
+/** Schalter mit Wert (das nächste Argument, sofern es nicht mit -- beginnt) und ohne Wert. */
+const MIT_WERT = ['nur', 'grenze', 'aus', 'ausgabe'];
+const OHNE_WERT = ['streng'];
+const STRICH = /^[-\u2012-\u2015\u2212]/;
+
+/**
+ * Prüft die Schalter vor jedem Abruf. Gibt die Meldung zurück, sonst null. Nur bekannte Schalter mit zwei ASCII-Strichen;
+ * ein einfacher Strich, ein Gedanken- oder Halbgeviertstrich und ein überzähliges Argument brechen ab, damit kein
+ * Schalter still übergangen wird (--strneg --nur … lief früher ohne strenge Prüfung).
+ */
+export function schalterFehler(argv) {
+  const erlaubt = [...MIT_WERT, ...OHNE_WERT].map((n) => `--${n}`).join(', ');
+  for (let i = 0; i < argv.length; i += 1) {
+    const t = argv[i];
+    if (t.startsWith('--')) {
+      const name = t.slice(2);
+      if (MIT_WERT.includes(name)) {
+        const wert = argv[i + 1];
+        if (wert !== undefined && !wert.startsWith('--')) i += 1;
+      } else if (!OHNE_WERT.includes(name)) {
+        return `unbekannter Schalter ${t} (erlaubt: ${erlaubt})`;
+      }
+    } else if (STRICH.test(t)) {
+      return `„${t}“ ist kein Schalter: Schalter beginnen mit zwei Strichen (--)`;
+    } else {
+      return `überzähliges Argument „${t}“`;
+    }
+  }
+  return null;
+}
+
 export async function main() {
+  const fehler = schalterFehler(process.argv.slice(2));
+  if (fehler) bedienfehler(fehler);
   const args = argumente();
-  for (const k of ['nur', 'grenze', 'aus']) {
+  for (const k of ['nur', 'grenze', 'aus', 'ausgabe']) {
     if (args[k] === true) bedienfehler(`--${k} braucht einen Wert`);
   }
   const grenze = args.grenze === undefined ? 95 : Number(args.grenze);
   if (!Number.isFinite(grenze) || grenze < 0 || grenze > 100) bedienfehler('--grenze muss zwischen 0 und 100 liegen');
   const aus = args.aus ? String(args.aus).split(',').map((s) => s.trim()).filter(Boolean) : [];
   for (const id of aus) if (!PRUEFUNGEN.some((p) => p.id === id)) bedienfehler(`unbekannte Prüfung „${id}“`);
+  const streng = args.streng !== undefined;
+  if (streng) {
+    const strenge = aus.filter((id) => STRENG_PRUEFUNGEN.includes(id));
+    if (strenge.length > 0) bedienfehler(`--streng und --aus passen nicht zusammen: ${strenge.join(', ')} ist streng`);
+  }
+  const ausgabe = args.ausgabe === undefined ? null : path.resolve(args.ausgabe);
   const basis = new URL(BASIS_URL);
   if (!LOKAL.has(basis.hostname)) bedienfehler(`nur localhost ist erlaubt (G1), nicht ${basis.hostname}`);
   let nur = null;
@@ -627,6 +812,8 @@ export async function main() {
     });
   }
 
+  const strengListe = strengBefunde(seiten);
+
   // 5. Seitenübergreifende Befunde
   const uebergreifend = [];
   const rob = await holen(new URL('/robots.txt', basis).href).catch((e) => ({ status: 0, text: '', fehler: e.message }));
@@ -663,33 +850,39 @@ export async function main() {
     unterGrenzeAdressen: unter.map((s) => s.adresse),
   };
 
-  // 7. Ausgabe
-  const protokoll = path.join(PROTOKOLLE, 'onpage.json');
-  const bericht = path.join(WERKSTATT, 'berichte', 'FA-SEO-02-onpage.md');
-  ordner(PROTOKOLLE);
+  // 7. Ausgabe (mit --ausgabe in den angegebenen Ordner, sonst in die Akten)
+  const protokoll = path.join(ausgabe ?? PROTOKOLLE, 'onpage.json');
+  const bericht = path.join(ausgabe ?? path.join(WERKSTATT, 'berichte'), 'FA-SEO-02-onpage.md');
+  ordner(path.dirname(protokoll));
   ordner(path.dirname(bericht));
   const daten2 = {
     skript: 'onpage',
     zeit,
-    argumente: { nur, grenze, aus },
+    argumente: { nur, grenze, aus, streng },
     basis: BASIS_URL,
     hinweis: 'Wert ist eine eigene Ableitung (Stufe C), nicht der Seobility-Score.',
     pruefungen: PRUEFUNGEN.map((p) => ({ id: p.id, titel: p.titel, gewicht: p.gewicht, quelle: p.quelle, aus: aus.includes(p.id) })),
     zusammenfassung,
     seitenuebergreifend: uebergreifend,
+    streng_befunde: streng ? strengListe : null,
     seiten,
   };
   writeFileSync(protokoll, `${JSON.stringify(daten2, null, 2)}\n`);
   writeFileSync(bericht, markdown({
-    zeit: zeitstempel(), basis: BASIS_URL, grenze, aus, nur, seiten, uebergreifend, zusammenfassung,
+    zeit: zeitstempel(), basis: BASIS_URL, grenze, aus, nur, streng, strengListe, seiten, uebergreifend, zusammenfassung,
+    protokoll, bericht,
   }));
 
   console.log(`Seiten: ${zusammenfassung.seiten} · Median: ${fmt(zusammenfassung.median)} · unter ${grenze}: ${zusammenfassung.unterGrenze}`);
   console.log(`Rote Befunde: ${zusammenfassung.rot} · gelbe Befunde: ${zusammenfassung.gelb}`);
   for (const h of haeufig) console.log(`  ${h.id} (${h.stufe}): ${h.seiten} Seiten`);
+  if (streng) {
+    console.log(`Streng (${STRENG_PRUEFUNGEN.join(', ')}): ${strengListe.length} strenge Befunde auf ${new Set(strengListe.map((b) => b.adresse)).size} Seiten`);
+    for (const b of strengListe) console.log(`  ${b.adresse.replace(BASIS_URL, '') || '/'} · ${b.id}: ${b.detail}`);
+  }
   console.log(`Protokoll: ${protokoll}`);
   console.log(`Bericht: ${bericht}`);
-  return exitCode(unter.length, uebergreifend);
+  return exitCode(unter.length, uebergreifend, streng ? strengListe : []);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

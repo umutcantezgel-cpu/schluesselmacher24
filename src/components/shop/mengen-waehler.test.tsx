@@ -51,8 +51,28 @@ describe('MengenWaehler (Markup)', () => {
     expect(html).toContain('value="7"');
     const feld = klassen(html.match(/<input[^>]*>/)?.[0] ?? '');
     expect(feld).toContain('tabular-nums');
-    expect(feld).toContain('w-14');
     expect(feld).toContain('text-center');
+  });
+
+  it('legt Rand, Hintergrund, Maße und Rundung auf den Rahmen, das Zahlfeld bleibt randlos', () => {
+    const html = renderToStaticMarkup(<MengenWaehler wert={7} beiAenderung={() => {}} />);
+    const rahmen = klassen(html.match(/<span[^>]*>/)?.[0] ?? '');
+    for (const k of ['h-11', 'w-14', 'lg:h-12', 'rounded-feld', 'border', 'border-input', 'bg-surface']) {
+      expect(rahmen).toContain(k);
+    }
+    const feld = klassen(html.match(/<input[^>]*>/)?.[0] ?? '');
+    expect(feld).toContain('border-0');
+    expect(feld).toContain('bg-transparent');
+    expect(feld).not.toContain('border-input');
+    expect(feld).not.toContain('bg-surface');
+  });
+
+  it('zeigt den Tastaturfokus am Rahmen: als Ring und als Kontur für den Kontrastmodus', () => {
+    const html = renderToStaticMarkup(<MengenWaehler wert={7} beiAenderung={() => {}} />);
+    const rahmen = klassen(html.match(/<span[^>]*>/)?.[0] ?? '');
+    for (const k of ['ring-2', 'ring-ring', 'ring-offset-2', 'outline-2', 'outline-offset-2', 'outline-transparent']) {
+      expect(rahmen).toContain(`has-[:focus-visible]:${k}`);
+    }
   });
 });
 
@@ -123,5 +143,65 @@ describe('MengenWaehler (Beschriftung, A-110)', () => {
     expect(feld).toContain('aria-label="Stückzahl"');
     expect(feld).toContain('aria-describedby="hinweis-1"');
     expect(feld).toContain('id="feld-1"');
+  });
+});
+
+describe('MengenWaehler (Walze, B-75)', () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  let animiert: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    document.documentElement.dataset.bewegung = 'an';
+    animiert = vi.fn();
+    act(() => root.render(<MengenWaehler wert={3} beiAenderung={() => {}} />));
+    const feld = container.querySelector<HTMLInputElement>('input[aria-label="Menge"]')!;
+    feld.animate = animiert as unknown as HTMLInputElement['animate'];
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+    delete document.documentElement.dataset.bewegung;
+  });
+
+  function knopf(name: string) {
+    return container.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`)!;
+  }
+
+  it('rollt beim Erhöhen von unten, per transform von 9 px auf 0, in 240 ms', () => {
+    act(() => knopf('Menge erhöhen').click());
+    expect(animiert).toHaveBeenCalledTimes(1);
+    const [schritte, optionen] = animiert.mock.calls[0];
+    expect(schritte).toEqual([{ transform: 'translateY(9px)' }, { transform: 'translateY(0px)' }]);
+    expect(optionen).toMatchObject({ duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  });
+
+  it('rollt beim Verringern von oben', () => {
+    act(() => knopf('Menge verringern').click());
+    expect(animiert.mock.calls[0][0]).toEqual([{ transform: 'translateY(-9px)' }, { transform: 'translateY(0px)' }]);
+  });
+
+  it('animiert kein Innenmaß und keine Position (K-007)', () => {
+    act(() => knopf('Menge erhöhen').click());
+    const schritte = JSON.stringify(animiert.mock.calls[0][0]);
+    expect(schritte).not.toMatch(/padding|top|left|height|width/);
+  });
+
+  it('bewegt nichts bei „ruhig“', () => {
+    document.documentElement.dataset.bewegung = 'aus';
+    act(() => knopf('Menge erhöhen').click());
+    expect(animiert).not.toHaveBeenCalled();
+  });
+
+  it('schneidet die Walze im Rahmen ab, das Zahlfeld sitzt darin', () => {
+    const feld = container.querySelector<HTMLInputElement>('input[aria-label="Menge"]')!;
+    const rahmen = feld.parentElement!;
+    expect(rahmen.className).toContain('overflow-hidden');
+    expect(rahmen.className.split(' ')).toContain('border');
+    expect(rahmen.children).toHaveLength(1);
   });
 });

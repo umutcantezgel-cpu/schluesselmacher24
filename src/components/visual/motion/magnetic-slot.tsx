@@ -26,6 +26,7 @@ const FEDER = {
  * Magnetischer Halter (M0): Knopf oder Link folgt dem Zeiger höchstens 5 px und federt beim
  * Verlassen zurück. Nur mit feinem Zeiger und Bewegung „an“, sonst ruht es.
  */
+// Kennung B-66 (Register K-007): magnetischer Halter am Zeiger, Feder magnetic.
 export function MagneticSlot({ children, className, staerke = 5 }: MagneticSlotProps) {
   const bewegung = useBewegung();
   const fein = useZeigerFein();

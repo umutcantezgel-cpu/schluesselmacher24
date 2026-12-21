@@ -87,6 +87,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-21 · A-194 Welle Ü3: Prüftore nach dem Vorbild von ceoswoods und K-Aqua. CI prüft jetzt zusätzlich das
+  JavaScript je Seite und doppelt erzeugte Adressen; `_werkstatt/ausbau/werkzeuge/tore.sh a` (vor jedem Commit) und
+  `b` (vor jedem Livegang) bündeln alles Übrige. Gefunden und behoben: 404-Seiten verschoben sich beim Laden auf dem
+  Handy, trugen den Standardtitel und widersprüchliche Angaben für Suchmaschinen; Abtastlinie, Laserlinie und
+  Mengenwalze bewegen sich jetzt ohne Neuberechnung der Seite. Bewegungsregister vollständig (KERN 2.11).
 - 2026-12-21 · A-194 Welle Ü2: Die schmückenden Bühnen (Kopfbild der Startseite, dunkles Band) laden erst im
   Leerlauf und nahe am Bild, bei „Daten sparen“ gar nicht. Jede Dauerschleife hat jetzt einen Pause-Knopf. Die
   Zeiger-Parallaxe im Kopfbild reagiert auch über dem Text. Ein Test hält das Bewegungsregister und den Code gleich

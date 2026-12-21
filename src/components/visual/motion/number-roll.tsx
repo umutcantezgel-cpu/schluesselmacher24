@@ -26,6 +26,7 @@ export interface NumberRollProps {
  * mit `tabular-nums` und überdämpfter Feder (kein Überschwingen, R9). Bei „ruhig“, auf dem
  * Server und ohne JavaScript steht nur der Endwert da. Vorleser bekommen immer den Endwert.
  */
+// Kennung B-59 (Register K-007): Zahlen rollen ein, überdämpfte Feder.
 export function NumberRoll({ value, format, optionen, suffix = '', className, hochzaehlen = false }: NumberRollProps) {
   const bewegung = useBewegung();
   const formatieren = useMemo(() => {

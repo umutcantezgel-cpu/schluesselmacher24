@@ -3745,3 +3745,31 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Kopfbild B-48 und Band B-44 schalten an → aus, Animation pausiert; Fadenkreuz folgt; Parallaxe über dem Text
   wie lokal (−3,5 px, rechts +10,3 px). CI für 2db8b5a4 grün; keine Laufzeitfehler bei Vercel (1 h).
 
+
+## A-194 Welle Ü3: Prüftore aus ceoswoods und K-Aqua (2026-12-21, Orchestrator)
+
+- Gebaut: JS-Budget je Route und Vorab-Kollision (beide auch in CI), Sichtprüfung, Rundgang über alle Seitenvorlagen,
+  Onpage streng, Bewegungswächter zu K-007, Vollabgleich der Keyframes mit dem Register (KERN 2.11, B-50 bis B-76),
+  gebündelt in `werkzeuge/tore.sh a|b`. Übersicht: `berichte/A-194-UEBERNAHME.md`.
+- Vier Runden mit Gegenprüfung. Die dritte fand noch drei Muss-Befunde, die vierte keinen mehr: Das Budget-Tor hätte
+  CI wegen der zlib-Versionsnummer dauerhaft rot gemacht (jetzt zählt das Ergebnis der Kompression, nicht die Nummer),
+  die Sichtprüfung übersah nach einer Ausnahme abgeschnittenen Text, der Wächter erkannte den alten Fehler der
+  Mengenwalze nicht (jetzt Erlaubnisliste, und jeder nicht lesbare Aufruf braucht einen begründeten Eintrag).
+- 404-Seiten: Next 16 liefert nach `notFound()` eine leere Hülle und baut die Seite erst im Browser. Geprüft und
+  verworfen: `global-not-found`, Serverkomponente allein, `loading`, `dynamicParams=false`, Proxy mit Routenliste (Soft-404,
+  Betreiberseiten oder Pflegelast). Umgesetzt ist die Folge: `html, body { transition-property: none; }` (CLS gedrosselt
+  0,189 → 0,002) und eigene Metadaten (Titel, noindex) in `not-found.tsx` und `[...unbekannt]`.
+- Ladeweg-Ratsche misst blockierende Bytes statt Zeiten: Zeiten schwankten am unveränderten Build um das Vierfache.
+- Bildrate ist hier und in CI nicht bewertbar (Software-Zeichnung); das Werkzeug sagt das und wertet nicht.
+- Der Eingangsvorhang (B-54) dauert 2,05 s statt höchstens 1,6 s: bewusste Ausnahme aus A-187c, jederzeit abbrechbar.
+- `/auftrag-bestaetigen/[id]` antwortet für unbekannte Vorgänge absichtlich mit 200 und noindex (Vorgangsnummern
+  sollen sich nicht durchprobieren lassen); einziger Einzeleintrag im Rundgang.
+- Pflege: Steigt das JavaScript einer Route begründet, dann `gate:budget -- --anstieg-erlauben "<Grund>"`. `--neu-messen`
+  geht nur, wenn sich die Kompression selbst geändert hat. Schreiben mit `sicher.sh --als-root`, die Datei gehört root.
+- Folgepakete: Schwebeknöpfe überdecken bei 1024 px Verweise der Seitenspalte auf 16 von 92 geprüften Seiten; ungenutzter
+  Code hinter B-31, B-32 und `NumberRoll`; Name `sm24-vorhang` doppelt vergeben; 48 Seitentitel über der
+  Anzeigebreite; Strukturdaten-Name auf /abus-magtec ohne sichtbares Gegenstück.
+- Prüfungen vor dem Commit (`tore.sh b --db`, frischer Bau): tsc 0, ESLint ohne Warnung, 8908 Unit- und 251
+  Datenbanktests, Build, JS-Budget 114 Routen, Kollision 378 Adressen, 26 Ansichten bei 390 und 1440 px ohne Mangel,
+  Rundgang 224 Seiten ohne Befund (größter CLS 0,008), Onpage 238 Seiten ohne strengen Befund. Probebau unter Node 26
+  wie in CI: Build und beide Tore grün.

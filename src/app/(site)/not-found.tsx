@@ -1,32 +1,18 @@
-'use client';
+import type { Metadata } from 'next';
+
+import { NichtGefundenAnsicht } from './nicht-gefunden-ansicht';
 
 /*
- * Als Client-Komponente steht die Ansicht samt Bild nur einmal im Bündel von `error.tsx`
- * und nicht in den Seitendaten jeder Seite (E7-L-39). Vorgerendert wird sie weiterhin.
+ * Bei notFound() löst Next die Metadaten aus Layout und dieser Datei auf, nicht die der Seite. Ohne eigene Angabe
+ * standen dort der Standardtitel und das „index, follow“ des Layouts neben Nexts „noindex“ (A-194 Ü3). Metadaten
+ * darf nur eine Serverkomponente exportieren (Next-Doku file-conventions/not-found.md, „Metadata“); die Ansicht
+ * selbst bleibt Client-Komponente (nicht-gefunden-ansicht.tsx).
  */
-import { ButtonLink } from '@/components/ui/button';
-import { PfeilLink } from '@/components/ui/pfeil-link';
-import { FehlerAnsicht } from '@/components/layout/fehler-ansicht';
+export const metadata: Metadata = {
+  title: 'Seite nicht gefunden',
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
-  return (
-    <FehlerAnsicht
-      eyebrow="Fehler 404"
-      title="Diese Seite gibt es nicht."
-      lead="Die Adresse ist falsch geschrieben oder die Seite wurde verschoben. Unten finden Sie alle Bereiche im Überblick."
-      aktionen={
-        <>
-          <ButtonLink href="/" pfeil>
-            Zur Startseite
-          </ButtonLink>
-          <PfeilLink href="/service-und-termin/kontakt" variante="sektion">
-            Kontakt aufnehmen
-          </PfeilLink>
-          <PfeilLink href="/informationsportal/schluesselarten-erkennen" variante="sektion">
-            Oder eine Runde am Schlüsselbrett
-          </PfeilLink>
-        </>
-      }
-    />
-  );
+  return <NichtGefundenAnsicht />;
 }

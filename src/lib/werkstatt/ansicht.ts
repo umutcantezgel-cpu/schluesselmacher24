@@ -57,7 +57,7 @@ export async function eintauchen(ursprung?: { x: number; y: number }) {
 
 /**
  * Auftauchen: zurück zur gewohnten Ansicht. Bei Bewegung „an“ schließt sich eine kurze Blende am Knopf, die Seite
- * schaltet darunter um, und die Blende öffnet sich wieder; ruhig sofort.
+ * schaltet darunter um, und die Blende öffnet sich wieder; ruhig sofort. Kennung B-76.
  */
 export async function auftauchen(ursprung?: { x: number; y: number }) {
   if (laeuft) return;

@@ -24,7 +24,9 @@
     "test:unit": "vitest run",
     "test:db": "vitest run -c vitest.db.config.ts",
     "aufbewahrung:bereinigen": "payload run src/scripts/aufbewahrung-bereinigen.ts",
-    "pruefen:livegang": "payload run src/scripts/livegang-pruefen.ts"
+    "pruefen:livegang": "payload run src/scripts/livegang-pruefen.ts",
+    "gate:budget": "node scripts/gates/js-budget.mjs",
+    "gate:kollision": "node scripts/gates/vorab-kollision.mjs"
   },
   "engines": {
     "node": "26.x"

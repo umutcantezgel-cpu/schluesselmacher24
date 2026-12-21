@@ -22,6 +22,13 @@ const knopf =
   'disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-foreground-subtle ' +
   'lg:h-12 lg:w-12';
 
+// Rahmen des Zahlfelds: trägt Maße, Rand, Hintergrund und Fokusring, damit die Walze darin stillsteht.
+// Die durchsichtige Kontur zeigt den Fokus im Kontrastmodus (forced-colors), der den Ring entfernt.
+const rahmen =
+  'flex h-11 w-14 overflow-hidden rounded-feld border border-input bg-surface lg:h-12 ' +
+  'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background ' +
+  'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-transparent';
+
 export interface MengenWaehlerProps {
   /** Aktuelle Menge. */
   wert: number;
@@ -57,13 +64,17 @@ export function MengenWaehler({
   const feldRef = useRef<HTMLInputElement>(null);
   const obergrenze = max ?? Number.POSITIVE_INFINITY;
 
-  // Walze: Die neue Zahl kommt beim Erhöhen von unten, beim Verringern von oben.
+  // Walze (B-75): Die neue Zahl kommt beim Erhöhen von unten, beim Verringern von oben. Das Zahlfeld
+  // fährt per transform um 9 px auf 0 (wie der alte Innenabstand-Weg); der Rahmen darum schneidet ab
+  // und steht still (K-007: nur transform).
   const rollen = (richtung: 1 | -1) => {
     const feld = feldRef.current;
     if (!feld || typeof feld.animate !== 'function') return;
     if (document.documentElement.dataset.bewegung !== 'an') return;
-    const seite = richtung > 0 ? 'paddingTop' : 'paddingBottom';
-    feld.animate([{ [seite]: '18px' }, { [seite]: '0px' }], { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    feld.animate(
+      [{ transform: `translateY(${richtung * 9}px)` }, { transform: 'translateY(0px)' }],
+      { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
   };
 
   const begrenzen = (zahl: number) => Math.min(Math.max(Math.trunc(zahl), min), obergrenze);
@@ -94,24 +105,22 @@ export function MengenWaehler({
       >
         <GlyphMinus size={20} />
       </button>
-      <input
-        ref={feldRef}
-        id={id}
-        name={name}
-        type="text"
-        inputMode="numeric"
-        autoComplete="off"
-        aria-label={bezeichnung}
-        aria-describedby={beschreibtVon}
-        value={entwurf ?? String(wert)}
-        onChange={eingabe}
-        onBlur={() => setEntwurf(null)}
-        className={cn(
-          'h-11 w-14 rounded-feld border border-input bg-surface text-center text-eingabe font-semibold tabular-nums text-foreground',
-          'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-          'lg:h-12',
-        )}
-      />
+      <span className={rahmen}>
+        <input
+          ref={feldRef}
+          id={id}
+          name={name}
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          aria-label={bezeichnung}
+          aria-describedby={beschreibtVon}
+          value={entwurf ?? String(wert)}
+          onChange={eingabe}
+          onBlur={() => setEntwurf(null)}
+          className="h-full w-full border-0 bg-transparent text-center text-eingabe font-semibold tabular-nums text-foreground focus-visible:outline-hidden"
+        />
+      </span>
       <button
         type="button"
         aria-label="Menge erhöhen"

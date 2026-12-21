@@ -838,11 +838,13 @@ header a[aria-label$='Startseite'] > span {
    sichtbar.
    ========================================================================== */
 
+/* B-02: Linie zeichnet sich (Baustein) */
 @keyframes sm24-draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
 
+/* B-04: Abschnittsauftritt (Baustein) */
 @keyframes sm24-reveal {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
@@ -854,17 +856,20 @@ header a[aria-label$='Startseite'] > span {
   to { opacity: 1; transform: none; }
 }
 
+/* B-27: Beschriftung blendet ein (Baustein) */
 @keyframes sm24-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
+/* B-27: Marke oder Knoten springt auf (Baustein; auch Zähler B-20) */
 @keyframes sm24-pop {
   from { opacity: 0; transform: scale(0.6); }
   70% { opacity: 1; transform: scale(1.06); }
   to { opacity: 1; transform: none; }
 }
 
+/* B-27: Funk- und Signalbogen, ein Durchgang */
 @keyframes sm24-dash {
   to { stroke-dashoffset: -24; }
 }
@@ -875,16 +880,19 @@ header a[aria-label$='Startseite'] > span {
   to { opacity: 1; transform: none; }
 }
 
+/* B-11: Schrittwechsel zurück */
 @keyframes sm24-schritt-zurueck {
   from { opacity: 0; transform: translateX(-8px); }
   to { opacity: 1; transform: none; }
 }
 
+/* B-03: Ablauflinie am Scrollen */
 @keyframes sm24-scrub-y {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 }
 
+/* B-03: Schrittmarke am Scrollen */
 @keyframes sm24-scrub-marke {
   from { transform: scale(0.85); }
   to { transform: none; }
@@ -896,23 +904,27 @@ header a[aria-label$='Startseite'] > span {
   to { transform: none; }
 }
 
+/* B-25: Stift hebt sich */
 @keyframes sm24-stift-heben {
   from { transform: translateY(calc(var(--stift-von, 0) * 1px)); }
   to { transform: none; }
 }
 
+/* B-25: Feder hebt sich */
 @keyframes sm24-feder-heben {
   from { transform: scaleY(var(--feder-von, 1)); }
   to { transform: none; }
 }
 
+/* B-25: Prüfmarke erscheint zuletzt */
 @keyframes sm24-erscheinen {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 /* Fläche wird von links nach rechts aufgedeckt, im Takt einer sich zeichnenden Linie
-   (nur Malen über clip-path: inset(), ohne Kennung und ohne Layout) */
+   (nur Malen über clip-path: inset(), ohne Layout) */
+/* B-01: Fläche deckt sich auf (clip-path) */
 @keyframes sm24-aufdecken {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
@@ -942,6 +954,7 @@ header a[aria-label$='Startseite'] > span {
   transform-origin: center;
 }
 
+/* B-31: Teil läuft aus dem Startzustand */
 @keyframes sm24-eingang {
   from {
     transform: translate(var(--start-x, 0px), 0) rotate(var(--start-dreh, 0deg)) scale(var(--start-gross, 1));
@@ -1182,6 +1195,7 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
+/* B-24: Abschnittsnummer an der Leselinie */
 @keyframes sm24-lesen-aktiv {
   from,
   to {
@@ -1208,10 +1222,12 @@ header a[aria-label$='Startseite'] > span {
 /* Weicher Seitenwechsel ohne Blende (A-176; Zurück, Vor und Wechsel aus dem Code, A-187): Die alte Seite blendet
    schnell aus, die neue steigt 14 px weich ein. Topbar, Kopf, Aktionsleiste und Schwebeknöpfe stehen fest (Next-Doku „View transitions“,
    „Anchoring the header“): ohne alte Aufnahme, ohne Animation, über dem Inhalt. */
+/* B-50: Alte Seite blendet aus */
 @keyframes sm24-seite-aus {
   to { opacity: 0; }
 }
 
+/* B-50: Neue Seite steigt ein */
 @keyframes sm24-seite-ein {
   from { opacity: 0; transform: translate3d(0, 14px, 0); }
 }
@@ -1272,6 +1288,7 @@ header a[aria-label$='Startseite'] > span {
 /* Eingangsvorhang der Startseite: eingang.css (A-187). */
 
 /* Hinweis auf die Kacheln am Fuß des Telefon-Heros (A-176): der Winkel wippt zweimal, dann ruht er. */
+/* B-73: Hinweispfeil wippt zweimal */
 @keyframes sm24-weiter-wippen {
   0%, 40%, 100% { transform: none; }
   20% { transform: translate3d(0, 4px, 0); }
@@ -1311,6 +1328,7 @@ header a[aria-label$='Startseite'] > span {
   max-width: 100%;
 }
 
+/* B-47: Wort steigt aus der Maske */
 @keyframes sm24-maske {
   from {
     transform: translate3d(0, calc(100% + 0.3em), 0);
@@ -1401,6 +1419,7 @@ header a[aria-label$='Startseite'] > span {
 }
 
 /* Motion-Paket M1: Kachel-Einflug der Startseite (gestaffelt über --sm24-delay). */
+/* B-52: Kachel fliegt ein */
 @keyframes sm24-kachel-ein {
   from {
     opacity: 0;
@@ -1420,12 +1439,14 @@ header a[aria-label$='Startseite'] > span {
    ruht bei verborgenem Hero (display: none) und kostet beim Scrollen keinen Hauptthread. Beide sind
    Dauerschleifen: Sie halten an der Stelle an, an der sie stehen, solange `useDauerschleife` die Hülle auf
    `data-schleife="aus"` setzt (außerhalb des Bildes, verborgener Tab, Pause-Knopf, K-007). */
+/* B-48: Ring dreht über 50 s */
 @keyframes sm24-dreh-langsam {
   to {
     transform: rotate(360deg);
   }
 }
 
+/* B-48: Schlüssel schwebt, 5,5 s */
 @keyframes sm24-schweben {
   from {
     transform: translate3d(0, -4px, 0);
@@ -1449,6 +1470,7 @@ header a[aria-label$='Startseite'] > span {
 
 /* Motion-Paket M2: Einblendungen über den EinBeobachter (data-ein="wait" → "play").
    Füllmodus backwards: Nach der Einblendung gelten wieder die normalen Regeln (Hover, Einrasten). */
+/* B-53: Einblendung über den EinBeobachter */
 @keyframes sm24-ein {
   from {
     opacity: 0;
@@ -1460,6 +1482,7 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
+/* B-74: Bildvorhang schrumpft zum Rand */
 @keyframes sm24-vorhang {
   from {
     transform: scaleY(1);
@@ -1469,6 +1492,7 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
+/* B-49: Bild entspannt sich von 1,06 auf 1 */
 @keyframes sm24-ein-zoom {
   from {
     transform: scale(1.06);
@@ -1567,29 +1591,37 @@ html[data-bewegung='an'] .kachel-raster > * img {
   opacity: 0;
 }
 
-.sm24-scanlinie {
+.sm24-scanlinie,
+.sm24-laser {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Hülle der Scanlinie: füllt die Fläche, die Linie sitzt oben darin (K-007: bewegt wird die Hülle per transform). */
+.sm24-scanlinie > span {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
   height: 1px;
   background-color: oklch(var(--accent));
-  pointer-events: none;
 }
 
-.sm24-laser {
+/* Hülle der Laserlinie: füllt die Fläche, die Linie steht links darin (K-007: bewegt wird die Hülle per transform). */
+.sm24-laser > span {
   position: absolute;
   top: 1rem;
   bottom: 2.5rem;
   left: 0;
   width: 1px;
   background-color: oklch(var(--accent));
-  pointer-events: none;
 }
 
+/* B-55: Scanlinie läuft vertikal, die Hülle wandert über die volle Flächenhöhe */
 @keyframes sm24-scan {
   0% {
-    top: 0;
+    transform: translateY(0);
     opacity: 0;
   }
   10% {
@@ -1599,14 +1631,15 @@ html[data-bewegung='an'] .kachel-raster > * img {
     opacity: 1;
   }
   100% {
-    top: 100%;
+    transform: translateY(100%);
     opacity: 0;
   }
 }
 
+/* B-55: Laserlinie läuft horizontal, die Hülle wandert über die volle Flächenbreite */
 @keyframes sm24-laser {
   0% {
-    left: 0;
+    transform: translateX(0);
     opacity: 0;
   }
   10% {
@@ -1616,11 +1649,12 @@ html[data-bewegung='an'] .kachel-raster > * img {
     opacity: 1;
   }
   100% {
-    left: 100%;
+    transform: translateX(100%);
     opacity: 0;
   }
 }
 
+/* B-56: Maßzeichnung federt bei neuem Maß */
 @keyframes sm24-feder-dehnen {
   0% {
     transform: scaleX(0.96);
@@ -1633,6 +1667,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
   }
 }
 
+/* B-57: Bestätigungsring weitet sich */
 @keyframes sm24-welle {
   0% {
     opacity: 0.9;
@@ -1648,6 +1683,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
   }
 }
 
+/* B-58: Trennlinie blitzt */
 @keyframes sm24-blitz {
   0%,
   100% {
@@ -1690,6 +1726,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
 
 /* Motion-Paket M4: Beträge und Summen rollen ein (ohne Überschwingen, R9); der Haken einer
    Auswahl rastet mit kurzer Feder ein. Ohne „an“ steht alles sofort. */
+/* B-59: Betrag rollt ein */
 @keyframes sm24-wert-rollen {
   from {
     opacity: 0;
@@ -1701,6 +1738,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
   }
 }
 
+/* B-60: Haken rastet mit Feder ein */
 @keyframes sm24-haken-pop {
   0% {
     opacity: 0;
@@ -1725,6 +1763,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
 
 /* Motion-Paket M5: Brotkrumen und Suchtreffer laufen von links ein, die Vorschlagsliste klappt auf,
    FAQ-Antworten klappen in der Höhe (interpolate-size; ohne Unterstützung sofort), Plus/Minus dreht. */
+/* B-61: Eintrag läuft von links ein */
 @keyframes sm24-ein-links {
   from {
     opacity: 0;
@@ -1736,6 +1775,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
   }
 }
 
+/* B-62: Liste klappt auf */
 @keyframes sm24-aufklappen {
   from {
     opacity: 0;
@@ -1747,6 +1787,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
   }
 }
 
+/* B-09: Plus/Minus dreht herein */
 @keyframes sm24-dreh-ein {
   from {
     opacity: 0;
@@ -1807,6 +1848,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
   }
 }
 
+/* B-63: Abschnittstitel steigt aus der Maske */
 @keyframes sm24-titel-maske {
   from {
     opacity: 0;
@@ -1854,6 +1896,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
 }
 
 /* Motion-Paket M7: Die Aktionsleiste fährt nach dem ersten Bild federnd von unten ein. */
+/* B-51: Aktionsleiste federt ein */
 @keyframes sm24-leiste-ein {
   from {
     opacity: 0;
@@ -1871,6 +1914,7 @@ html[data-bewegung='an'] .kachel-raster > * img {
 
 /* Motion-Paket M7, Scroll-HUD: Fortschrittslinie an die Scroll-Timeline der Seite gebunden
    (Compositor statt Feder je Bild; Rückfall ohne Unterstützung in scroll-hud.tsx). */
+/* B-64: Fortschrittslinie am Scrollen, horizontal */
 @keyframes sm24-scrub-x {
   from {
     transform: scaleX(0);
@@ -1903,6 +1947,16 @@ html[data-bewegung='an'] .kachel-raster > * img {
 :where(:root:not([data-bewegung='an']))::view-transition-old(*),
 :where(:root:not([data-bewegung='an']))::view-transition-new(*) {
   animation: none !important;
+}
+
+/* html und body ohne Übergang (A-194 Ü3): Eine notFound()-Antwort kommt in Next 16 als leere Fehlerhülle
+   (<html id="__next_error__">), die der Client neu aufbaut. Ohne Startskript fehlt html[data-bewegung]; die Regel
+   oben gibt html und body dann 0,01 ms Dauer, und mit dem Anfangswert `transition-property: all` wird der Wechsel
+   zum Seitenstil ein Übergang über ein Bild: body springt von 11,11 auf 0,0 (CLS 0,19 gedrosselt bei 390 px, ohne
+   Übergang 0,0016). Gewollte Übergänge haben html und body nicht. */
+html,
+body {
+  transition-property: none;
 }
 
 /* ==========================================================================

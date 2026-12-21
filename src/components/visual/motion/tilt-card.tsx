@@ -27,6 +27,7 @@ const FEDER = {
  * Verlassen zurück. Nur mit feinem Zeiger und Bewegung „an“; auf Touch-Geräten und bei „ruhig“ ruht
  * sie. Kein Lichtglanz, weil Dokument 06 (Abschnitt 14) keine Verläufe zulässt.
  */
+// Kennung B-65 (Register K-007): 3D-Neigung der Karte, Feder der Gleitfeder.
 export function TiltCard({ children, className, maxGrad = 4 }: TiltCardProps) {
   const bewegung = useBewegung();
   const fein = useZeigerFein();

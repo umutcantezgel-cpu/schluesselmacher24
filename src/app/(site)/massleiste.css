@@ -11,6 +11,7 @@
     margin-block-start: 0;
   }
 
+  /* B-39: Maßleiste zieht sich auf */
   @keyframes sm24-massleiste-zug {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
