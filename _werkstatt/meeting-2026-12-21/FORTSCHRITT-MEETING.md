@@ -17,7 +17,7 @@ Stand-Werte: `offen` · `in Arbeit` · `erledigt` · `wartet-auf-inhaber` (gebau
 | M5 | Panikschloss, Sicherheit, Shop, Warenkorb, DHL | offen | | |
 | M6 | Hilfe-Box, E-Mails, Login-Konzept, Tracking, Anrede | offen | | |
 | M7 | Medien-Plätze | offen | | |
-| M8 | Wettbewerbs-Check | offen | | |
+| M8 | Wettbewerbs-Check | erledigt | dieser Commit | nur lesend, Grenzen im Dokument |
 | M9 | Vollabnahme und Klicktest | offen | | |
 
 ## Anforderungen
@@ -85,7 +85,7 @@ Stand-Werte: `offen` · `in Arbeit` · `erledigt` · `wartet-auf-inhaber` (gebau
 | REQ-59 | M6 | P0 | SEO-Dichte, Urheberrecht & R12 | offen | |
 | REQ-60 | M1 | P1 | Bildplatzierungen („out of place“) korrigieren | offen | |
 | REQ-61 | M9 | P0 | Status-Abgleich `A-192` vs. Meeting (`noindex`) | offen | |
-| REQ-62 | M8 | P2 | Wettbewerbs-UX-Check (`Gräfe24` & `Sicher24`) | offen | |
+| REQ-62 | M8 | P2 | Wettbewerbs-UX-Check (`Gräfe24` & `Sicher24`) | erledigt | `WETTBEWERB-CHECK.md`; Prinzipien 1 bis 5 folgen im Code nach M3 |
 | REQ-63 | M9 | P0 Blocker | Vollständiger End-to-End-Klicktest | offen | |
 | REQ-64 | M7 | P1 | Medien-Integration (`medien-paket/`) | offen | |
 | REQ-65 | M9 | P0 | Minimal-invasiv arbeiten („nicht die ganze Seite tot umbauen“) | offen | |
