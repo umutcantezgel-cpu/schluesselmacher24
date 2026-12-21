@@ -3733,3 +3733,15 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Offen für Ü3: Vollabgleich aller Keyframes mit dem Register; Titelmaske, Bildkarten-Auftritt und Trennlinien-Blitz
   haben noch keine eigene Zeile.
 
+
+## Livegang 89: A-194 Welle Ü2 auf main (2026-12-21 20:04 MEZ, Orchestrator)
+
+- Nach grünen Prüfungen (tsc 0, ESLint ohne Warnung, 8798 Tests in 518 Dateien, Build, Browser 14 Ansichten bei 390
+  und 1440 px ohne Mangel, Pause-Probe) main a1d34cb0 → 2db8b5a4 per Fast-Forward; Deployment ab 20:08 ausgeliefert.
+  Grundlinie diesmal vor dem Push gezogen.
+- Produktion gegen die Grundlinie: 245 Seiten Status 200, Text auf allen Seiten gleich, Messwerte ohne Abweichung,
+  nur Chunk- und CSS-Namen neu; robots.txt gleich, Beispiele 404, fünf Nebendomains 308 auf www.
+- Browser gegen die Produktion auf sieben Pfaden bei 390 und 1440 px ohne Überlauf und Konsolenfehler. Pause-Probe:
+  Kopfbild B-48 und Band B-44 schalten an → aus, Animation pausiert; Fadenkreuz folgt; Parallaxe über dem Text
+  wie lokal (−3,5 px, rechts +10,3 px). CI für 2db8b5a4 grün; keine Laufzeitfehler bei Vercel (1 h).
+

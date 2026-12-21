@@ -91,7 +91,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Leerlauf und nahe am Bild, bei „Daten sparen“ gar nicht. Jede Dauerschleife hat jetzt einen Pause-Knopf. Die
   Zeiger-Parallaxe im Kopfbild reagiert auch über dem Text. Ein Test hält das Bewegungsregister und den Code gleich
   (KERN 2.10, B-43 bis B-49). content-visibility für lange Listen wurde gemessen und verworfen (Sprungziele im
-  Lexikon verschoben, Fokusring bei den Marken abgeschnitten).
+  Lexikon verschoben, Fokusring bei den Marken abgeschnitten). Live seit Livegang 89 (main 2db8b5a4).
 - 2026-12-21 · A-194, Übernahme aus ceoswoods und K-Aqua, Welle Ü1: sechs Signaturen, in die technische Zeichnung
   übersetzt. Neu sind die Fräs-Szene auf /schluessel-nach-code, die Fuß-Wortmarke als Linie und die Maßleiste über
   dem ersten Ratgeber-Abschnitt. Dazu kommen die Kachel-Dämpfung (nur Bilder), die Hinweispunkte an der
