@@ -1,0 +1,82 @@
+{
+  "paket": "meeting-2026-12-21-medien",
+  "version": "1.0.0",
+  "quelle": "Meeting-Aufnahme 21.12.2026 (REQ-02, REQ-06, REQ-19, REQ-20, REQ-33, REQ-39, REQ-52, REQ-54, REQ-64)",
+  "hinweis_rechte": "Standardmaessig typgetreu und logofrei (R11/R12). Echte Markenlogos/Herstellerfotos erst nach schriftlicher Freigabe durch den Inhaber ersetzen.",
+  "konten_modus": "5 bestehende offene Gemini-Tabs in der vorhandenen Tab-Gruppe wiederverwenden; keine neuen Gemini-Tabs oeffnen; K3 (/u/9/) nie fuer W=true!",
+  "lose": [
+    {
+      "id": "L01",
+      "zip": "medien-L01.zip",
+      "protokoll": "protokoll-L01.txt",
+      "datei": "lose/L01-code-und-fotos.md",
+      "prioritaet": "P0",
+      "eintraege": [
+        { "id": "M01", "typ": "freisteller", "format": "1:1", "W": true, "haende": false, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/M01.txt", "beschreibung": "Haustuer-Profilzylinder mit Schluessel, freigestellt" },
+        { "id": "M02", "typ": "freisteller", "format": "1:1", "W": true, "haende": false, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/M02.txt", "beschreibung": "Briefkastenschloss mit kleinem Schluessel, freigestellt" },
+        { "id": "M03", "typ": "freisteller", "format": "1:1", "W": true, "haende": false, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/M03.txt", "beschreibung": "Vorhangschloss Messing mit zwei Schluesseln, freigestellt" },
+        { "id": "M04", "typ": "freisteller", "format": "1:1", "W": true, "haende": false, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/M04.txt", "beschreibung": "Spindschloss Metall mit kleinem Schluessel, freigestellt" },
+        { "id": "M05", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/M05.txt", "beschreibung": "Makro: Praegeflaeche am Schluesselkopf (Beispiel wo Code steht)" },
+        { "id": "M06", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/M06.txt", "beschreibung": "Geoeffneter Briefkasten mit blankem Innen-Aufkleber" },
+        { "id": "M07", "typ": "foto", "format": "4:3", "W": false, "haende": true, "ziel": "src/components/autoschluessel/schluessel-fotos.tsx", "prompt": "p/M07.txt", "beschreibung": "Handy fotografiert Schluessel frontal auf Spitze" },
+        { "id": "M08", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/components/forms/upload-beispiel.tsx", "prompt": "p/M08.txt", "beschreibung": "Sicherungskarte neutral, Vorder- und Rueckseite auf Tisch" }
+      ]
+    },
+    {
+      "id": "L02",
+      "zip": "medien-L02.zip",
+      "protokoll": "protokoll-L02.txt",
+      "datei": "lose/L02-zylinder-xray-und-schliessanlagen.md",
+      "prioritaet": "P0",
+      "eintraege": [
+        { "id": "Z01", "typ": "freisteller", "format": "16:9", "W": true, "haende": false, "ziel": "src/components/bks-pz88/erklaer-grafiken.tsx", "prompt": "p/Z01.txt", "beschreibung": "Standard-Profil-Doppelzylinder Aussenansicht (Basis fuer X-Ray)" },
+        { "id": "Z01-X", "typ": "xray", "format": "16:9", "W": true, "haende": false, "ziel": "src/components/bks-pz88/erklaer-grafiken.tsx", "prompt": "p/Z01-X.txt", "beschreibung": "Technischer Laengsschnitt/X-Ray Profilzylinder (Hover-Overlay zu Z01)" },
+        { "id": "Z02", "typ": "freisteller", "format": "16:9", "W": true, "haende": false, "ziel": "src/app/(site)/abus-magtec/", "prompt": "p/Z02.txt", "beschreibung": "Modularer Sicherheits-Profilzylinder Aussenansicht (Basis fuer X-Ray)" },
+        { "id": "Z02-X", "typ": "xray", "format": "16:9", "W": true, "haende": false, "ziel": "src/app/(site)/abus-magtec/", "prompt": "p/Z02-X.txt", "beschreibung": "Technischer Laengsschnitt/X-Ray modularer Zylinder mit Stahlsteg & Stiften" },
+        { "id": "Z03", "typ": "freisteller", "format": "16:9", "W": true, "haende": false, "ziel": "src/app/(site)/schliessanlagen/", "prompt": "p/Z03.txt", "beschreibung": "Blanker Schluessel-Rohling ungeschnitten (Ersatz 3x3-Titelbild)" },
+        { "id": "Z04", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/app/(site)/schliessanlagen/", "prompt": "p/Z04.txt", "beschreibung": "Schluessel-Hierarchie drei Ebenen sauber nebeneinander (ohne echte Nummern)" },
+        { "id": "Z05", "typ": "diagramm", "format": "16:9", "W": true, "haende": false, "ziel": "src/components/schliessanlagen/anlage-beispiele.tsx", "prompt": "p/Z05.txt", "beschreibung": "Markenfreier Muster-Schliessplan mit Farbcodes als saubere Grafik" }
+      ]
+    },
+    {
+      "id": "L03",
+      "zip": "medien-L03.zip",
+      "protokoll": "protokoll-L03.txt",
+      "datei": "lose/L03-autos-marken-12.md",
+      "prioritaet": "P1",
+      "hinweis": "12 Kernklassen aus content/vehicles.json (jeweils markenneutral/logofrei!). Prompt-Baukasten in L03 fuer spaetere Erweiterung auf fahrzeugkatalog.json (138 Marken / 2.987 Modelle).",
+      "eintraege": [
+        { "id": "A01", "typ": "freisteller", "format": "4:3", "W": true, "haende": false, "ziel": "content/vehicles.json#volkswagen", "prompt": "p/A01.txt", "beschreibung": "Kompakt-Schraegheck (neutral, VW-Segment)" },
+        { "id": "A02", "typ": "freisteller", "format": "4:3", "W": true, "haende": false, "ziel": "content/vehicles.json#bmw", "prompt": "p/A02.txt", "beschreibung": "Sportlimousine dunkelblau (neutral, BMW-Segment)" },
+        { "id": "A03", "typ": "freisteller", "format": "4:3", "W": true, "haende": false, "ziel": "content/vehicles.json#mercedes-benz", "prompt": "p/A03.txt", "beschreibung": "Oberklasse-Limousine silber (neutral, Mercedes-Segment)" },
+        { "id": "A04", "typ": "freisteller", "format": "4:3", "W": true, "haende": false, "ziel": "content/vehicles.json#audi", "prompt": "p/A04.txt", "beschreibung": "Kombi/Avant graphitgrau (neutral, Audi-Segment)" }
+      ]
+    },
+    {
+      "id": "L04",
+      "zip": "medien-L04.zip",
+      "protokoll": "protokoll-L04.txt",
+      "datei": "lose/L04-panik-zubehoer-und-icons.md",
+      "prioritaet": "P1",
+      "eintraege": [
+        { "id": "P01", "typ": "freisteller", "format": "4:3", "W": true, "haende": false, "ziel": "src/app/(site)/sicherheitstechnik/", "prompt": "p/P01.txt", "beschreibung": "Panikschloss-Einsteckkasten mit Druecker-Skizze, neutral" },
+        { "id": "P02", "typ": "freisteller", "format": "4:3", "W": true, "haende": false, "ziel": "src/app/(site)/bks-pz-88/konfigurator/", "prompt": "p/P02.txt", "beschreibung": "Vorhangschloss mit Profilzylinder-Aufnahme (30/0)" },
+        { "id": "P03", "typ": "freisteller", "format": "4:3", "W": true, "haende": false, "ziel": "src/app/(site)/bks-pz-88/konfigurator/", "prompt": "p/P03.txt", "beschreibung": "Zwei neue M5 Stulpschrauben 40mm Edelstahl neben Zylinder" },
+        { "id": "P04", "typ": "freisteller", "format": "1:1", "W": true, "haende": false, "ziel": "src/components/forms/hilfe.tsx", "prompt": "p/P04.txt", "beschreibung": "Freundliches Aufmass-Helfer-Icon (Schieblehre/Zylinder, eigenstaendig)" }
+      ]
+    },
+    {
+      "id": "L05",
+      "zip": "medien-L05.zip",
+      "protokoll": "protokoll-L05.txt",
+      "datei": "lose/L05-animationen-und-videos.md",
+      "prioritaet": "P1",
+      "eintraege": [
+        { "id": "V01", "typ": "video", "format": "16:9", "W": false, "haende": false, "ziel": "src/components/autoschluessel/", "prompt": "p/V01.txt", "beschreibung": "Auto faehrt ruhig ins dunkle Studio ein (Loop/Frame-Extraktion)" },
+        { "id": "V02", "typ": "video", "format": "16:9", "W": true, "haende": false, "ziel": "src/components/bks-pz88/erklaer-grafiken.tsx", "prompt": "p/V02.txt", "beschreibung": "Stifte im Schnittmodell bewegen sich beim Einfuehren des Schluessels" },
+        { "id": "V03", "typ": "video", "format": "16:9", "W": true, "haende": false, "ziel": "src/app/(site)/abus-magtec/", "prompt": "p/V03.txt", "beschreibung": "Sanfter X-Ray-Uebergang von Aussen- zu Schnittansicht eines Zylinders" },
+        { "id": "V04", "typ": "video", "format": "16:9", "W": false, "haende": true, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/V04.txt", "beschreibung": "Tutorial-Konzept: Schluessel Seite 1, gewendet Seite 2, Spitze von vorn" }
+      ]
+    }
+  ]
+}
