@@ -407,3 +407,4 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
 - 2026-12-20 22:25 · A-193: pdfkit 0.21 nicht übernommen (19 von 53 PDFs anders), CI auf actions/checkout und setup-node v7; CI-Lauf auf main folgt.
 - 2026-12-20 22:39 · Livegang 86: main b57b6e06 (A-193), CI mit actions v7 grün, Produktion gegen Livegang 85 gleich (Text 246/246, Messwerte 0), keine Laufzeitfehler.
 - 2026-12-20 22:43 · Stripe-Schlüssel: Anbindung abgewiesen; Vercel-Metadaten (zuletzt 05.12.) und Webhook-Eingang (www 400, ohne www 308) geprüft; Modus offen.
+- 2026-12-21 06:00 · Stripe gelesen: Live-Konto nicht freigeschaltet (18 Angaben überfällig), kein Live-Webhook, keine Live-Sitzungen; Schlüssel in Vercel stammen wohl aus dem Testmodus. Entscheidung beim Nutzer.

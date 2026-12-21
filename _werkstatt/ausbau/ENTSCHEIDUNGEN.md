@@ -3652,3 +3652,19 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Offen für die Prüfung in Stripe, sobald eine Verbindung besteht oder der Inhaber nachsieht: Modus des Schlüssels,
   Kontostatus (MA-93), Webhook-Endpunkt im passenden Modus mit www-Adresse, den sechs Ereignissen und
   derselben API-Version.
+
+## Stripe-Prüfung mit Verbindung (2026-12-21 06:00 MEZ, Orchestrator, nur lesend)
+
+- Erreichbar ist ein Konto, nur im Live-Modus („MS Schluesseldienst“, Deutschland, EUR). Den Testmodus gibt die
+  Verbindung nicht frei.
+- Live-Konto nicht freigeschaltet: Zahlungen und Auszahlungen aus, Angaben nicht eingereicht, Grund
+  „requirements.past_due“. 18 Angaben überfällig: Branche, Produktbeschreibung, Support-Telefon, Website, Rechtsform,
+  Bankkonto, Name, Anschrift, Geburtsdatum, Mail und Telefon der vertretenden Person, Annahme der Nutzungsbedingungen.
+  Alle Zahlarten inaktiv. Stand wie MA-93 am 13.12.
+- Live-Modus ohne Webhook-Endpunkt, ohne Checkout-Sitzungen und ohne Ereignisse.
+- Folgerung: Das Webhook-Geheimnis in Vercel (05.12.) gehört nicht zu einem Live-Endpunkt dieses Kontos. Es stammt
+  aus dem Testmodus oder aus einem anderen Konto, ebenso nach `docs/LIVEGANG.md` §7 wahrscheinlich der API-Schlüssel.
+  Beweisen lässt sich das nur im Dashboard oder mit einer Kasse bis Stripe, die ich nicht auslöse (G5).
+- Folge im vollen Betrieb: Mit Testschlüssel zeigt die Kasse eine Stripe-Testseite. Echte Karten werden abgelehnt;
+  mit Testkarten entstehen Vorgänge, die „bezahlt“ heißen, ohne dass Geld fließt. Mit einem Live-Schlüssel dieses
+  Kontos scheitert die Zahlung, solange MA-93 offen ist.
