@@ -13,6 +13,7 @@ import { GrossstaedteFuss } from '@/components/lokal/grossstaedte-fuss';
 import { Erreichbarkeit } from '@/components/vertrauen/erreichbarkeit';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { BILDREGISTER } from '@/bilder/register';
+import { FussWortmarke } from '@/components/layout/fuss-wortmarke';
 
 /**
  * Kennzeichnung generierter Bilder (Fusionslauf, R7): kein Etikett im Bild, sondern ein Satz im
@@ -235,6 +236,8 @@ export async function SiteFooter() {
           <p>Preise inklusive gesetzlicher Umsatzsteuer, zuzüglich Versandkosten.</p>
         </div>
         {kiSatzNoetig() && <p className="mt-4 text-small text-foreground-muted">{KI_SATZ}</p>}
+        {/* Wortmarke am unteren Ende des Fußes: dekorative Kontur, Name steht im Fuß als Text (aria-hidden). */}
+        <FussWortmarke />
       </div>
     </footer>
   );

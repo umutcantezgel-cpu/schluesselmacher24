@@ -241,7 +241,7 @@ export default async function HomePage() {
           lead="Auf jeder Seite sehen Sie, was Sie direkt bestellen und was Sie bei uns anfragen."
           link={shopLink}
         />
-        <ul className="grid grid-cols-2 gap-kachel md:grid-cols-4 lg:grid-cols-6 lg:gap-6">
+        <ul className="kachel-raster grid grid-cols-2 gap-kachel md:grid-cols-4 lg:grid-cols-6 lg:gap-6">
           {START_KATEGORIEN.map((k, index) => (
             <li key={k.id}>
               <KategorieKachel titel={k.titel} href={k.href} bildId={k.bildId} hinweis={startHinweis(k)} ueberschrift="h3" index={index} />
@@ -258,7 +258,7 @@ export default async function HomePage() {
           lead="Sie bekommen einen festen Termin in unserer Werkstatt in Wetzlar, auch wenn Sie von weiter her anreisen."
           link={{ href: '/autoschluessel', label: 'Alle Leistungen' }}
         />
-        <ul className="grid grid-cols-2 gap-kachel md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
+        <ul className="kachel-raster grid grid-cols-2 gap-kachel md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
           {fahrzeuge.map((f, index) => (
             <li key={f.id}>
               <KategorieKachel titel={f.titel} href={f.href} bildId={f.bildId} format="4/3" ueberschrift="h3" index={index} />

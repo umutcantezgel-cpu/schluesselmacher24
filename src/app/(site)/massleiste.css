@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Maßleiste über der ersten Zwischenüberschrift der Ratgeber (`Massleiste`, src/components/ui/massleiste.tsx).
+   Eine Haarlinie mit Teilstrichen wie ein Lineal. Beim ersten Erscheinen zieht sie sich von links nach rechts auf
+   (scaleX, nur transform, Dauer aus `--sm24-duration`, 600 ms). Sie wartet, bis ihr Bereich sichtbar ist
+   (`[data-zustand='wait']`, InView). Ohne `html[data-bewegung="an"]`, also bei „ruhig“ und ohne JavaScript, gibt es
+   keine Animation: die Leiste steht sofort ganz da.
+   ========================================================================== */
+@layer utilities {
+  /* Die Überschrift hängt an der Leiste (16 px über `mb-4`), nicht 48 px darunter wie sonst in `.prose-sm24`. */
+  .prose-sm24 .sm24-massleiste + h2 {
+    margin-block-start: 0;
+  }
+
+  @keyframes sm24-massleiste-zug {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-massleiste-zug {
+    transform-origin: left center;
+    animation: sm24-massleiste-zug var(--sm24-duration, 0.6s) var(--kurve-draw) var(--sm24-delay, 0s) both;
+  }
+
+  :where(:root[data-bewegung='an']) [data-zustand='wait'] .sm24-massleiste-zug {
+    animation-play-state: paused;
+  }
+}

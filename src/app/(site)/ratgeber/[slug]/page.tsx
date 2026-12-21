@@ -14,6 +14,7 @@ import { Profillinie } from '@/components/visual/profillinie';
 import { ratgeberBild } from '@/lib/ratgeber-bilder';
 import { bildAusRegister } from '@/bilder/register';
 import { motiveDerSeite } from '@/bilder/motive';
+import { Massleiste } from '@/components/ui/massleiste';
 import { Motivbild } from '@/components/ui/motivbild';
 import { bildAdresse, motivAdresse } from '@/lib/seo/motiv-schema';
 import { vertiefungFuer } from '@/lib/ratgeber/vertiefung';
@@ -188,6 +189,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
                   <section key={block.heading} className="flow-root" data-abschnitt={zu}>
                     {/* Trenner zwischen zwei Abschnitten: die Profillinie (B-02), gleicher Abstand oben und unten. Sie gehört zum Abschnitt, damit die Lesezeitleiste (B-24) lückenlos läuft. */}
                     {index > 0 && <Profillinie text={block.heading} className="my-12 text-accent" />}
+                    {/* Lesebeginn: die Maßleiste (A-194) steht nur über der ersten Überschrift; danach trennt die Profillinie. */}
+                    {index === 0 && <Massleiste className="mb-4" />}
                     <h2 id={ankerKennung(block.heading)} className="text-title font-bold text-foreground">
                       {normenZusammen(block.heading)}
                     </h2>

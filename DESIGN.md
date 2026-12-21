@@ -157,6 +157,24 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Eigenständig (R12, G-13, B-33): Motiv aus der Werkstatt (Werkzeug, Rohling, Schließcode), kein Zeichenregen, keine
   Zitate; Werke Dritter werden nirgends genannt.
 
+## Signaturen aus der Übernahme (A-194)
+Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt; Register B-37 bis B-42 (KERN K-007).
+- **Fräs-Szene** (`visual/szenen/`, `/schluessel-nach-code`): Der Ablauf aus den Rubrikdaten trägt je Schritt eine
+  Zeichnung in Markenblau. Ab 1024 px bei „an“ klebt links eine Bühne und zeichnet das Motiv des Schritts an der
+  Leselinie nach; Schritte bleiben kurz (Ausnahme zur Referenz-Regel „keine ganzen Bildschirmhöhen“: rund 40 % je
+  Schritt). Orange nur am Schnitt des Fräsers im Kaufweg. Telefon, ruhig und ohne Skript: alle Schritte vollständig.
+- **Fuß-Wortmarke** (`layout/fuss-wortmarke.tsx`): SCHLÜSSELMACHER24 als feine Kontur über die Inhaltsbreite am Ende
+  des Fußes, zeichnet sich einmal nach (900 ms); Strichstärke in vier Stufen nach der Breite.
+- **Maßleiste** (`ui/massleiste.tsx`): Lineal ohne Zahlen über der ersten Überschrift eines Ratgebers, zieht sich in
+  600 ms auf; die Überschrift hängt 16 px darunter. Zwischen den Abschnitten bleibt die Profillinie der Trenner.
+- **Kachel-Dämpfung** (`.kachel-raster`): Zeigt oder fokussiert man eine Kachel, treten die Bilder der übrigen zurück
+  (0,55, entsättigt). Nie der Text: Titel und Hinweise behalten vollen Kontrast.
+- **Hinweispunkte** (`visual/interaktiv/hinweispunkte.tsx`): 44-px-Punkte auf einer Zeichnung (nie auf Fotos) ab
+  640 px; Klick oder Fokus öffnet eine Beschriftung mit gezeichneter Linie, ein zweiter Klick oder Escape schließt.
+  Dieselbe Information steht immer als Liste darunter; am Telefon nur die Liste.
+- **Detail-Lupe** (`bild/detail-lupe.tsx`): Nur auf echten Produktfotos und nur bei feinem Zeiger: 2× Ausschnitt um
+  den Zeiger, sichtbar erst, wenn das große Bild geladen ist. Symbolbilder und Zeichnungen bekommen keine Lupe.
+
 ## Komponenten
 - Knopf (`ui/button.tsx`): primary (Orange, einer je Gruppe), secondary, outline, ghost, danger; 40/44/48 px;
   Druck `scale 0.98`; Laden mit Spinner und gesperrtem Knopf; Fokusring immer sichtbar.

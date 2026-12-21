@@ -11,6 +11,7 @@
 @import './werkstatt-ansicht.css';
 @import './eingang.css';
 @import './uebergaenge.css';
+@import './massleiste.css';
 
 /* Klassen nur aus dem Quelltext unter src/ (wie bisher `content` der Tailwind-Konfiguration) */
 @source '../../**/*.{ts,tsx}';
@@ -1528,6 +1529,30 @@ header a[aria-label$='Startseite'] > span {
 [data-wischfortschritt]:not([data-bereit]) {
   display: none;
 }
+
+/* A-194 Kachel-Dämpfung: Auf einer Kachel treten die Bilder der übrigen Kacheln des Rasters `.kachel-raster`
+   zurück (Deckkraft 0,55, leicht entsättigt). Nur das Bild, nie der Text: Titel und Hinweis behalten ihren
+   Kontrast (WCAG 1.4.3). Zeiger nur bei feinem Zeiger; Tastaturfokus wirkt gleich. Die gezeigte Kachel bleibt
+   unverändert. Reines CSS. Der Übergang (Dauer quick, Kurve standard) gilt nur bei Bewegung „an“;
+   bei „ruhig“ wechselt die Deckkraft sofort. */
+@media (hover: hover) and (pointer: fine) {
+  .kachel-raster:has(:hover) > :not(:hover):not(:has(:focus-visible)) img {
+    opacity: 0.55;
+    filter: saturate(0.6);
+  }
+}
+
+.kachel-raster:has(:focus-visible) > :not(:has(:focus-visible)):not(:hover) img {
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+
+html[data-bewegung='an'] .kachel-raster > * img {
+  transition:
+    opacity var(--dauer-quick) var(--kurve-standard),
+    filter var(--dauer-quick) var(--kurve-standard);
+}
+/* Ende A-194 Kachel-Dämpfung */
 
 /* Motion-Paket M3: Scannerlinie, Messstrahl, federndes Dehnen, Bestätigungswelle, Trennlinien-Blitz. */
 .sm24-scanlinie,

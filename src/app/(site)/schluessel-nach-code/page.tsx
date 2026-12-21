@@ -11,7 +11,8 @@ import type { NavLink } from '@/lib/navigation';
 import { ButtonLink } from '@/components/ui/button';
 import { SeitenMotiv } from '@/components/ui/motivbild';
 import { PageHeader } from '@/components/layout/page-header';
-import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
+import { FraesAblaufAbschnitt } from '@/components/visual/szenen/fraes-szene';
+import { nachweisInWorten } from '@/lib/kundenservice/nachweise';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 import { seitenWissen } from '@/lib/leistungen/wissen';
@@ -233,10 +234,11 @@ export default async function SchluesselNachCodePage() {
         </>
       )}
 
-      {/* Ablauf aus den Rubrikdaten (G-10, G-11); ohne Direktkauf die Schritte der Anfrage (FA-INHALT-03I) */}
-      <RubrikAblaufAbschnitt
+      {/* Ablauf aus den Rubrikdaten (G-10, G-11); ohne Direktkauf die Schritte der Anfrage (FA-INHALT-03I).
+          Als Fräs-Szene: je Schritt eine Zeichnung, der Nachweis beim Auftrag (R13). */}
+      <FraesAblaufAbschnitt
         rubrik={ablaufRubrik}
-        tone="muted"
+        nachweis={rubrik ? nachweisInWorten(rubrik) : undefined}
         titel={direktkauf ? 'Vom Code zum fertigen Schlüssel' : 'Vom Code zur Anfrage'}
         lead={
           direktkauf

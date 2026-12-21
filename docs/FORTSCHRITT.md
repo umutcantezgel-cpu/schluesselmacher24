@@ -87,6 +87,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-21 · A-194, Übernahme aus ceoswoods und K-Aqua, Welle Ü1: sechs Signaturen, in die technische Zeichnung
+  übersetzt. Neu sind die Fräs-Szene auf /schluessel-nach-code, die Fuß-Wortmarke als Linie und die Maßleiste über
+  dem ersten Ratgeber-Abschnitt. Dazu kommen die Kachel-Dämpfung (nur Bilder), die Hinweispunkte an der
+  Zylinderfigur und die Detail-Lupe auf echten Produktfotos. Gegenprüfung: 19 Befunde eingearbeitet. Bestand,
+  Wellen Ü2 bis Ü5 und was bewusst fehlt: `_werkstatt/ausbau/berichte/A-194-UEBERNAHME.md`.
 - 2026-12-21 · Stripe gelesen: Live-Konto noch nicht freigeschaltet (18 Angaben offen), kein Live-Webhook; die
   Schlüssel in Vercel stammen wohl aus dem Testmodus. Auf Entscheidung des Nutzers bleibt der volle Betrieb, der
   Inhaber richtet Stripe ein (`docs/LIVEGANG.md` Abschnitt 7).

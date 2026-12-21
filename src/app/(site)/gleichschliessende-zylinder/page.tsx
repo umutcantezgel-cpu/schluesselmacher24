@@ -39,6 +39,8 @@ import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { BAUFORM_BILD } from '@/lib/konfigurator/bauform-bild';
 import { GLEICHSCHLIESSUNG_FAQ } from './faq';
+import { Hinweispunkte, HinweisListe } from '@/components/visual/interaktiv/hinweispunkte';
+import { STIFTZUHALTUNG_HINWEISE } from '@/components/visual/interaktiv/stiftzuhaltung-hinweise';
 
 /** Telefon-Ausschnitt der Stiftzuhaltung (viewBox 480 × 270): Beschriftung „Trennlinie“, Gehäuse und alle fünf Stifte. */
 const STIFTZUHALTUNG_AUSSCHNITT = { x: 58, y: 30, breite: 370, hoehe: 200, vollBreite: 480, vollHoehe: 270 } as const;
@@ -129,6 +131,19 @@ export default async function CylinderOverviewPage() {
 
   // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle füllt den dunklen Kopf (vor dem Bild der Hero-Familie).
   const kopfFoto = mitFoto({ stelle: 'gleichschliessend-kopf', motif: 'Messzeichnung Profilzylinder mit Maß A und Maß B', ratio: '16/9' }, fotos).bild;
+
+  // Die Zeichnung des Schnitts (K-01) mit ihrer Bildstelle. Hinweispunkte liegen nur über der Zeichnung:
+  // hat die Bildstelle ein Foto, zeigt die Fläche das Foto, dessen Lagen wir nicht kennen, dann nur die Liste.
+  const stiftSlot = mitFoto(
+    {
+      stelle: 'gleichschliessend-stifte',
+      motif: 'Schnitt durch den Zylinder: der passende Schlüssel richtet die Stifte aus',
+      ratio: '16/9',
+      visual: { generator: 'stiftzuhaltung', params: { szene: 'scroll' } },
+    },
+    fotos,
+  );
+  const mitPunkten = !stiftSlot.bild?.url;
 
   return (
     <>
@@ -303,25 +318,31 @@ export default async function CylinderOverviewPage() {
             />
 
             {/* Kür K-01 (B-25): Beim Scrollen fährt der Schlüssel ein, die Stifte richten sich an der Trennlinie aus.
-                Mobil der Ausschnitt mit Trennlinie und Stiften bis an den Rand, damit die Beschriftung lesbar bleibt (KERN 1.8). */}
+                Mobil der Ausschnitt mit Trennlinie und Stiften bis an den Rand, damit die Beschriftung lesbar bleibt (KERN 1.8).
+                Ab 640 px liegen Hinweispunkte über der ganzen Zeichnung (nur ohne Foto der Bildstelle, siehe oben). */}
             <figure className="-mx-rand mt-10 sm:mx-0">
-              <ImagePlaceholder
-                frei
-                ausschnitt={STIFTZUHALTUNG_AUSSCHNITT}
-                slot={mitFoto(
-                  {
-                    stelle: 'gleichschliessend-stifte',
-                    motif: 'Schnitt durch den Zylinder: der passende Schlüssel richtet die Stifte aus',
-                    ratio: '16/9',
-                    visual: { generator: 'stiftzuhaltung', params: { szene: 'scroll' } },
-                  },
-                  fotos,
-                )}
-              />
+              {mitPunkten ? (
+                <Hinweispunkte titel="Bauteile im Schnitt durch den Profilzylinder" punkte={STIFTZUHALTUNG_HINWEISE} kennung="stiftzuhaltung">
+                  <ImagePlaceholder frei ausschnitt={STIFTZUHALTUNG_AUSSCHNITT} slot={stiftSlot} />
+                </Hinweispunkte>
+              ) : (
+                <ImagePlaceholder frei ausschnitt={STIFTZUHALTUNG_AUSSCHNITT} slot={stiftSlot} />
+              )}
               <figcaption className="mt-2 px-5 text-caption text-foreground-muted sm:px-0">
                 Im Zylinder: Der passende Schlüssel hebt jeden Stift bis an die Trennlinie
               </figcaption>
             </figure>
+
+            {/* Die Bauteile als Liste unter der Zeichnung; ab 640 px zeigen die Punkte in der Zeichnung, wo sie sitzen. */}
+            <div className="mt-14">
+              <h3 className="text-title-sm font-semibold text-foreground">Die Bauteile im Zylinder</h3>
+              <p className="mt-2 text-foreground-muted">
+                {mitPunkten
+                  ? 'Die Liste unter der Zeichnung erklärt jedes Bauteil. Auf größeren Bildschirmen zeigen Punkte in der Zeichnung, wo es sitzt.'
+                  : 'Die Liste unter der Zeichnung erklärt jedes Bauteil.'}
+              </p>
+              <HinweisListe punkte={STIFTZUHALTUNG_HINWEISE} kennung="stiftzuhaltung" className="mt-6 border-t border-border pt-4" />
+            </div>
 
             <SeitenMotiv seite="/gleichschliessende-zylinder" className="mt-10" />
           </div>

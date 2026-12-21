@@ -3681,3 +3681,22 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Abweichung, Sitemap 238 Pfade, robots.txt gleich, Nebendomains 308. Keine Laufzeitfehler bei Vercel (12 h).
 - Nicht auf main und ohne Freigabe des Inhabers nicht vorgesehen: Supabase-Sicherung, Social-Bilder, Logo-Entwurf.
   Verworfen: pdfkit 0.21 (A-193), graphql 17 (Payload verlangt 16).
+
+## A-194: Übernahme aus ceoswoods und K-Aqua, Welle Ü1 (2026-12-21, Orchestrator)
+
+- Auftrag des Nutzers vom 21.12., 05:23 („sämtliche Designelemente übernehmen und uminterpretieren …“) bezieht sich
+  auf Schlüsselmacher24; die Sitzung hatte ihn zuerst auf ceoswoods bezogen und das am 21.12. richtiggestellt.
+- Bestand: 479 Elemente aus beiden Projekten, gelesen und bewertet; nur lokal in `daten/a194` (beschreibt fremde
+  Projekte). Übernommen werden Muster, nie Texte, Bilder oder Identität (R11).
+- Ü1 umgesetzt: Fräs-Szene, Fuß-Wortmarke, Maßleiste, Kachel-Dämpfung, Hinweispunkte, Detail-Lupe (B-37 bis B-42).
+- Abwägungen: Die Maßleiste steht nur über der ersten Überschrift, weil die Profillinie (B-02) zwischen den
+  Abschnitten bleibt; zwei Trenner übereinander und dieselbe Einblendung auf jedem Abschnitt wären laut Meide-Liste
+  falsch. Die Kachel-Dämpfung senkt nur Bilder (Text sonst unter AA). Die Hinweispunkte sitzen auf der bestehenden
+  Figur K-01 statt auf einer zweiten Zeichnung. Die Fräs-Szene ist eine bewusste Ausnahme zur Referenz-Regel „keine
+  ganzen Bildschirmhöhen“: 40vh je Schritt.
+- Die Wächterprüfung „Ablauf aus den Rubrikdaten“ (`src/lib/wege/ablauf.test.tsx`) kennt jetzt auch die Fräs-Szene.
+  Ein neuer Fall belegt, dass sie jeden Schritt der Daten in Reihenfolge und mit `data-ablauf` zeigt; gelockert ist
+  nichts.
+- Nicht übernommen (Gründe im Bericht): Uhr mit Ort (R9), Glas, Scroll-Kapern, Plaketten und Kennzahlen (R4/R5),
+  Preis-Stufen (G9), zweiter Eingang, Zähler 01/02/03.
+

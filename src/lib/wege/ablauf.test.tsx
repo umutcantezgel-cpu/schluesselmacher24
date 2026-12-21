@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { ablaufIconKomponente, RubrikAblauf, RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
+import { FraesAblaufAbschnitt } from '@/components/visual/szenen/fraes-szene';
 import { RUBRIK_ICONS } from '@/lib/rubriken';
 
 import { defaults } from '../data/defaults';
@@ -60,9 +61,23 @@ describe('Ablauf je Rubrik aus den Daten (G-10, G-11, E6-OPUS-01)', () => {
       if (SPAETER[r.id]) continue;
       const datei = path.join(process.cwd(), 'src/app/(site)', r.ziel, 'page.tsx');
       const quelltext = readFileSync(datei, 'utf8');
-      expect(quelltext, `${r.id}: ${r.ziel}`).toMatch(/<RubrikAblauf(Abschnitt)?\b/);
+      // Darstellung aus den Rubrikdaten: Schrittliste (`RubrikAblauf`) oder Fräs-Szene (A-194, B-37), die dieselben Daten trägt.
+      expect(quelltext, `${r.id}: ${r.ziel}`).toMatch(/<(RubrikAblauf(Abschnitt)?|FraesAblaufAbschnitt)\b/);
       expect(quelltext, `${r.id}: ${r.ziel}`).toContain(`getRubrik('${r.id}')`);
     }
+  });
+
+  it('zeigt in der Fräs-Szene jeden Schritt der Rubrikdaten in Reihenfolge, mit Kennung der Rubrik (A-194)', () => {
+    const code = rubrik('schluessel-nach-code');
+    const html = renderToStaticMarkup(<FraesAblaufAbschnitt rubrik={code} titel="Vom Code zum fertigen Schlüssel" />);
+    expect(html).toContain(`data-ablauf="${code.id}"`);
+    let lage = -1;
+    for (const s of code.ablauf) {
+      const neu = html.indexOf(`>${s.titel}<`);
+      expect(neu, s.titel).toBeGreaterThan(lage);
+      lage = neu;
+    }
+    expect(renderToStaticMarkup(<FraesAblaufAbschnitt rubrik={null} titel="x" />)).toBe('');
   });
 
   it('kennt keine handgeschriebenen Schrittlisten mehr auf Seiten mit Ablauf aus den Daten', () => {

@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { CylinderCatalog } from '@/lib/types';
+import type { Bildstellenfotos, CylinderCatalog } from '@/lib/types';
 
 /* Rubrikseite (FA-SHOP-04, Nachbesserung): Ein Eintrag mit dem Haken „Preis nicht bestätigt“ nennt
  * keinen Betrag, sondern „Preis auf Anfrage“. Ohne Haken bleibt die Seite wie bisher. */
@@ -12,13 +12,13 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { katalog: CylinderCatalog | null } = { katalog: null };
+const zustand: { katalog: CylinderCatalog | null; fotos: Bildstellenfotos } = { katalog: null, fotos: {} };
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
   return {
     // Bildstellen (FA-INHALT-04): ohne Datenbank keine Fotos, jede Stelle zeigt ihre Zeichnung.
-    getBildstellen: async () => ({}),
+    getBildstellen: async () => zustand.fotos,
     getRubrik: async () => null,
     getPageContent: async () => null,
     getCollection: async () => zustand.katalog,
@@ -157,5 +157,39 @@ describe('Rubrikseite Gleichschließende Zylinder: Schließplan in der Abgrenzun
     const teil = await abgrenzung();
     expect(teil).not.toContain(SCHLIESSPLAN_PFAD);
     expect(teil).toContain('Zum Konfigurator');
+  });
+});
+
+/* Schnitt durch den Zylinder (K-01): Eine einzige Zeichnung, und Hinweispunkte liegen nur darüber, solange
+ * die Bildstelle kein Foto hat (ein Foto hat keine Lagen für die Punkte, dann steht nur die Liste darunter). */
+describe('Rubrikseite Gleichschließende Zylinder: Zeichnung und Hinweispunkte am Schnitt', () => {
+  beforeEach(() => {
+    zustand.katalog = cylinderCatalog();
+    zustand.fotos = {};
+  });
+
+  it('zeichnet den Schnitt nur einmal', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    // Ein SVG je Zeichnung: Rahmen mit Bildbeschriftung (`role="img" aria-label`), der Titel steht im SVG auch als <title>.
+    expect(html.split('role="img" aria-label="Stiftzuhaltung: Der Schlüssel passt"').length - 1).toBe(1);
+    expect(html).not.toContain('Schnitt durch einen Profilzylinder mit Bauteilen');
+  });
+
+  it('legt ohne Foto die Hinweispunkte über die Zeichnung, mit Verweisen auf die Liste', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    expect(html).toContain('aria-label="Bauteile im Schnitt durch den Profilzylinder"');
+    expect(html).toContain('aria-describedby="stiftzuhaltung-feder"');
+    expect(html).toContain('<dd id="stiftzuhaltung-feder"');
+    expect(html).toContain('Auf größeren Bildschirmen zeigen Punkte in der Zeichnung, wo es sitzt.');
+  });
+
+  it('zeigt mit Foto der Bildstelle keine Punkte, nur die Liste mit dem Satz ohne Verweis auf Punkte', async () => {
+    zustand.fotos = { 'gleichschliessend-stifte': { url: '/medien/stifte.jpg', alt: 'Schnitt durch einen Zylinder' } };
+    const html = renderToStaticMarkup(await Seite());
+    expect(html).not.toContain('aria-describedby="stiftzuhaltung-');
+    expect(html).not.toContain('aria-label="Bauteile im Schnitt durch den Profilzylinder"');
+    expect(html).toContain('<dd id="stiftzuhaltung-feder"');
+    expect(html).toContain('Die Liste unter der Zeichnung erklärt jedes Bauteil.</p>');
+    expect(html).not.toContain('Auf größeren Bildschirmen');
   });
 });

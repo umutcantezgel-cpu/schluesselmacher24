@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 
+import { DetailLupe } from '@/components/bild/detail-lupe';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { cn } from '@/lib/cn';
 import type { ImageSlot, MediaImage } from '@/lib/types';
@@ -60,14 +61,16 @@ export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: Artik
     <div>
       {aktivFoto ? (
         <div className={FOTO_RAHMEN}>
-          <Bildrahmen
-            foto={{ ...aktivFoto.bild, alt: aktivFoto.bild.alt || titel }}
-            ratio="1/1"
-            einpassen="contain"
-            radius="keiner"
-            className="bg-surface"
-            sizes={HAUPTBILD_SIZES}
-          />
+          <DetailLupe foto={aktivFoto.bild}>
+            <Bildrahmen
+              foto={{ ...aktivFoto.bild, alt: aktivFoto.bild.alt || titel }}
+              ratio="1/1"
+              einpassen="contain"
+              radius="keiner"
+              className="bg-surface"
+              sizes={HAUPTBILD_SIZES}
+            />
+          </DetailLupe>
         </div>
       ) : (
         hauptbild

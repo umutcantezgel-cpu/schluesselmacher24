@@ -27,6 +27,7 @@ import { cn } from '@/lib/cn';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { DetailLupe } from '@/components/bild/detail-lupe';
 import { bildAusRegister } from '@/bilder/register';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
@@ -51,6 +52,7 @@ import { artikelVerfuegbarkeit, hatVarianten, startVariante, variantenOhneBild, 
 import { typenZusammen } from '@/lib/wortfugen';
 
 import { WeiterLinks } from '../artikel-ansicht';
+
 import { ArtikelGalerie, FOTO_RAHMEN, HAUPTBILD_SIZES, type GalerieFoto } from './artikel-galerie';
 import { ArtikelKauf } from './artikel-kauf';
 import { ArtikelWahl } from './artikel-wahl';
@@ -218,15 +220,17 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                 hauptbild={
                   hauptFoto ? (
                     <div className={FOTO_RAHMEN}>
-                      <Bildrahmen
-                        foto={{ ...hauptFoto, alt: hauptFoto.alt || article.name }}
-                        ratio="1/1"
-                        einpassen="contain"
-                        radius="keiner"
-                        className="bg-surface"
-                        sizes={HAUPTBILD_SIZES}
-                        lcp
-                      />
+                      <DetailLupe foto={hauptFoto}>
+                        <Bildrahmen
+                          foto={{ ...hauptFoto, alt: hauptFoto.alt || article.name }}
+                          ratio="1/1"
+                          einpassen="contain"
+                          radius="keiner"
+                          className="bg-surface"
+                          sizes={HAUPTBILD_SIZES}
+                          lcp
+                        />
+                      </DetailLupe>
                     </div>
                   ) : symbolbildId ? (
                     // Ohne Foto das Produkt-Symbolbild des Festartikels mit der Zeile „Symbolbild“ (A-130, R7).
