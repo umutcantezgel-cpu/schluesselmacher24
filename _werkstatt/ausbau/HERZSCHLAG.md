@@ -1,7 +1,7 @@
 # HERZSCHLAG
-Zeit: 21.12.2026 21:24
+Zeit: 21.12.2026 22:04
 Sitzung: baa008e3 (Branch claude/charming-heisenberg-q4ocfc), Nachfolge von 47fcf878
-Zustand: ARBEITET · A-194 Ü3 Nacharbeit im Workflow (Tore, Leistung, Sicht, Onpage, Register, K-007, 404); KERN 2.11, tore.sh entworfen
+Zustand: ARBEITET · A-194 Ü3 Runde 3 (Tore: zlib-Fingerabdruck, Schalterprüfung, Onpage, Rundgang gedrosselt, Sichtprüfung aus dem Text; Mengenwalze nur Ziffer; Wächter WAAPI; 404-Abmilderung und not-found-Metadaten) im Workflow; KERN B-55 nachgeführt; danach tore.sh b und Livegang 90
 Stand Livegang: main auf c89d12e8 (A-187), Livegang 80 grün. Schaufenster bleibt an (MA-23).
 Etappe und Welle: Z1–Z5, Z7, Z8 erledigt; offen Z6/Z-04 (MA-88 bis MA-90), Z-05 (MA-34), Z-09 (MA-91 Messart), Z-12 (Lokal).
 Letzter grüner Commit: 92e3f83f (tsc 0, ESLint 0, volle Testreihe 491 Dateien grün, Build, Browser 390/1440, Proben gedrosselt)
