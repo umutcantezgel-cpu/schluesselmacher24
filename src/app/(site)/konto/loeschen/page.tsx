@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: 'Konto löschen',
   description: 'Ihr Konto bei uns löschen.',
   robots: { index: false, follow: false },
-  referrer: 'no-referrer',
+  referrer: 'strict-origin',
 };
 
 export default async function KontoLoeschenSeite() {
@@ -29,8 +30,8 @@ export default async function KontoLoeschenSeite() {
       <ul className="mb-8 max-w-measure list-disc space-y-2 pl-5 text-body text-foreground">
         <li>Wir löschen Ihr Konto und alle Anmeldungen sofort.</li>
         <li>
-          Ihre Bestellungen, Termine und Anfragen bleiben bei uns gespeichert, soweit Aufbewahrungspflichten gelten. Das
-          Löschen des Kontos storniert nichts.
+          Ihre Bestellungen, Termine und Anfragen bleiben bei uns gespeichert. Wie lange, steht in der{' '}
+          <Link href="/rechtliches/datenschutz">Datenschutzerklärung</Link>. Das Löschen des Kontos storniert nichts.
         </li>
         <li>Den Stand eines Vorgangs sehen Sie weiter mit Vorgangsnummer und E-Mail-Adresse.</li>
         <li>Melden Sie sich später wieder an, entsteht ein neues Konto.</li>

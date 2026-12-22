@@ -93,7 +93,7 @@ export const metadata: Metadata = {
   // Vorgangsdaten sind persönlich und gehören nicht in den Suchindex.
   robots: { index: false, follow: false },
   // Der Link-Schlüssel steht in der Adresse und darf nicht an andere Seiten gehen.
-  referrer: 'no-referrer',
+  referrer: 'strict-origin',
 };
 
 /** Beim Bestellen festgeschriebene Positionen — unabhängig von späteren Preisänderungen. */

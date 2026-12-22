@@ -315,7 +315,7 @@
     },
     {
       "heading": "So läuft die Anfrage",
-      "text": "Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch. Sind alle Schlüssel verloren, entfallen die Schlüsselfotos. Die Anfrage ist kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Wir prüfen Ihre Angaben und nennen Ihnen danach per E-Mail den verbindlichen Preis. Mit dem Link darin buchen Sie den Termin und leisten die Anzahlung, die voll auf den Preis angerechnet wird. Zum Termin zeigen Sie Ausweis und Fahrzeugschein.",
+      "text": "Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch. Sind alle Schlüssel verloren, entfallen die Schlüsselfotos. Die Anfrage ist kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Wir prüfen Ihre Angaben und nennen Ihnen danach per E-Mail den verbindlichen Preis. Mit dem Link darin buchen Sie den Termin mit einer Anzahlung, die voll auf den Preis angerechnet wird. Zum Termin zeigen Sie Ausweis und Fahrzeugschein.",
       "quelle": [
         "content/rubriken.json#autoschluessel"
       ]

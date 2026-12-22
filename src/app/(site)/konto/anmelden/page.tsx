@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: 'Anmeldung in Ihrem Konto mit dem Link aus unserer E-Mail.',
   robots: { index: false, follow: false },
   // Der Schlüssel aus der Mail steht in der Adresse und darf nicht an andere Seiten gehen.
-  referrer: 'no-referrer',
+  referrer: 'strict-origin',
 };
 
 interface AnmeldenSeiteProps {

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title: 'Mein Konto',
   description: 'Ihre Vorgänge bei uns auf einen Blick. Anmeldung mit einem Link per E-Mail, ohne Passwort.',
   robots: { index: false, follow: false },
-  referrer: 'no-referrer',
+  referrer: 'strict-origin',
 };
 
 interface KontoSeiteProps {

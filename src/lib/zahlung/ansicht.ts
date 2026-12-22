@@ -10,6 +10,8 @@ import { PARTNER_NICHT_ZUSTANDE, istPartnerAnfrage } from '@/lib/auftragsweg';
 import { istFotoanfrage } from '@/lib/foto-freigabe';
 import type { BusinessRecord } from '@/lib/types';
 
+import { VERLAUF } from './uebergaenge';
+
 export interface ZahlungsAnsicht {
   ton: 'info' | 'success' | 'warning' | 'danger';
   titel: string;
@@ -32,6 +34,16 @@ export interface AnsichtsUmfeld {
 
 /** Wie lange ein Termin ohne Checkout-Sitzung noch bezahlt werden kann. */
 export const TERMIN_OHNE_SITZUNG_MINUTEN = 45;
+
+/**
+ * Termin aus der Zeit ohne Online-Zahlung: Er wartet auf die Angaben des Betriebs zur Anzahlung und verfällt nicht, auch
+ * wenn die Online-Zahlung inzwischen eingerichtet ist (E-08).
+ */
+export function terminOhneAnbindung(vorgang: BusinessRecord): boolean {
+  return vorgang.kind === 'termin'
+    && !vorgang.payment?.checkoutSessionId
+    && vorgang.timeline.some((eintrag) => eintrag.message === VERLAUF.ohneAnbindung);
+}
 
 /** Darf für diesen Termin noch eine Zahlungsseite geöffnet werden? */
 export function terminNochBezahlbar(vorgang: BusinessRecord, jetzt: Date): boolean {
@@ -67,7 +79,18 @@ export function zahlungsAnsicht(vorgang: BusinessRecord, umfeld: AnsichtsUmfeld)
   // Erstattet, ganz oder teilweise (FA-KERN-04): Den Stand nennt die Vorgangsseite in einem eigenen Satz.
   if (zahlung.status === 'erstattet' || zahlung.status === 'teilweise-erstattet') return null;
 
-  if (!umfeld.online) {
+  // Storniert gilt vor allem anderen, auch ohne Online-Zahlung (M-2112b).
+  if (storniert) {
+    // Partnerweg (FA-KERN-03): Gesamtbetrag statt Anzahlung, kein reserviertes Zeitfenster.
+    if (gesamtTermin) {
+      return { ton: 'danger', titel: 'Auftrag storniert', text: 'Dieser Auftrag ist storniert. Gern können Sie ihn neu buchen.', neuBuchen: true };
+    }
+    return termin
+      ? { ton: 'danger', titel: 'Termin nicht mehr reserviert', text: 'Dieser Termin ist storniert. Gern können Sie einen neuen Termin buchen.', neuBuchen: true }
+      : { ton: 'danger', titel: 'Storniert', text: 'Eine Zahlung ist nicht mehr nötig. Sie müssen nichts mehr tun.' };
+  }
+
+  if (!umfeld.online || (vorgang.status === 'neu' && terminOhneAnbindung(vorgang))) {
     if (zahlung.status !== 'offen') return null;
     return {
       ton: 'info',
@@ -77,20 +100,10 @@ export function zahlungsAnsicht(vorgang: BusinessRecord, umfeld: AnsichtsUmfeld)
   }
 
   // Fotoanfrage: Bezahlt wird nur, solange sie freigegeben ist (nicht bei Rückfrage oder Absage).
-  if ((foto || partnerAnfrage) && !storniert && vorgang.status !== 'freigegeben') {
+  if ((foto || partnerAnfrage) && vorgang.status !== 'freigegeben') {
     return zahlung.status === 'offen'
       ? { ton: 'info', titel: 'Zahlung derzeit nicht möglich', text: 'Wir prüfen Ihre Anfrage noch einmal und melden uns bei Ihnen.' }
       : null;
-  }
-
-  if (storniert) {
-    // Partnerweg (FA-KERN-03): Gesamtbetrag statt Anzahlung, kein reserviertes Zeitfenster.
-    if (gesamtTermin) {
-      return { ton: 'danger', titel: 'Auftrag storniert', text: 'Dieser Auftrag ist storniert. Gern können Sie ihn neu buchen.', neuBuchen: true };
-    }
-    return termin
-      ? { ton: 'danger', titel: 'Termin nicht mehr reserviert', text: 'Dieser Termin ist storniert. Gern können Sie einen neuen Termin buchen.', neuBuchen: true }
-      : { ton: 'danger', titel: 'Storniert', text: 'Eine Zahlung ist nicht mehr nötig. Sie müssen nichts mehr tun.' };
   }
 
   if (zahlung.status === 'fehlgeschlagen') {

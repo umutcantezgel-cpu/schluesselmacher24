@@ -93,6 +93,7 @@ import bildK51 from './kategorien/sm24-k51-code-briefkasten.webp';
 import bildK52 from './kategorien/sm24-k52-code-vorhangschloss.webp';
 import bildK55 from './kategorien/sm24-k55-vorhaengeschloss-halbzylinder.webp';
 import bildK56 from './kategorien/sm24-k56-stulpschrauben-neu.webp';
+import bildK57 from './kategorien/sm24-k57-aufmass-zeichen.webp';
 import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
 import bildL03 from './leistungen/sm24-l03-autoschluessel-rohlinge.webp';
@@ -149,6 +150,7 @@ import bildL56 from './leistungen/sm24-l56-zutritt-pflege-tuer.webp';
 import bildL57 from './leistungen/sm24-l57-zutritt-verwaltung-technikraum.webp';
 import bildL58 from './leistungen/sm24-l58-zutritt-gewerbe-halle.webp';
 import bildL59 from './leistungen/sm24-l59-code-praegeflaeche.webp';
+import bildL60 from './leistungen/sm24-l60-code-briefkasten-innen.webp';
 import bildL61 from './leistungen/sm24-l61-foto-spitze-von-vorn.webp';
 import bildL62 from './leistungen/sm24-l62-sicherungskarte-beide-seiten.webp';
 import bildL63 from './leistungen/sm24-l63-zylinder-aussen.webp';
@@ -1053,6 +1055,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Zwei neue Stulpschrauben neben einem Profilzylinder',
     symbolbild: true,
   },
+  K57: {
+    id: 'K57',
+    datei: bildK57,
+    pfad: 'src/bilder/kategorien/sm24-k57-aufmass-zeichen.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Profilzylinder zwischen den Schenkeln eines Messschiebers',
+    symbolbild: true,
+  },
   L01: {
     id: 'L01',
     datei: bildL01,
@@ -1555,6 +1566,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1440,
     hoehe: 1080,
     alt: 'Hausschlüssel in Nahaufnahme auf hellem Holz, am Schlüsselkopf eine glatte, leere Fläche',
+    symbolbild: false,
+  },
+  L60: {
+    id: 'L60',
+    datei: bildL60,
+    pfad: 'src/bilder/leistungen/sm24-l60-code-briefkasten-innen.webp',
+    breite: 1320,
+    hoehe: 990,
+    alt: 'Geöffneter Briefkasten in Anthrazit, innen klebt ein leerer weißer Aufkleber',
     symbolbild: false,
   },
   L61: {

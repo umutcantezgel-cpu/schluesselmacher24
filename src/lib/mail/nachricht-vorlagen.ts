@@ -20,13 +20,23 @@ export const NACHRICHT_VORLAGEN: readonly NachrichtVorlage[] = [
     text: 'zu Ihrem Auftrag haben wir eine kurze Frage:\n\n\nBitte antworten Sie einfach auf diese E-Mail. Vielen Dank.',
   },
   {
+    // Führt zum Hochladen auf der Vorgangsseite (E-07) und setzt den Nachweis auf „fehlt“, daher nur für Nachweise.
+    id: 'nachweis-fehlt',
+    name: 'Nachweis fehlt (mit Link zum Hochladen)',
+    betreff: 'Bitte Nachweis nachreichen ({nummer})',
+    text:
+      'damit wir Ihren Auftrag bearbeiten können, fehlt uns noch ein Nachweis:\n\n\n'
+      + 'Bitte laden Sie ihn über diesen persönlichen Link hoch:\n\n{hochladen}\n\n'
+      + 'Der Link ersetzt frühere Links zu Ihrem Vorgang. Danach arbeiten wir an Ihrem Auftrag weiter.',
+  },
+  {
+    // Fotos, Pläne und alles andere: Die Vorgangsseite nimmt nur Nachweise an, deshalb Antwort per E-Mail.
     id: 'unterlagen-fehlen',
-    name: 'Unterlagen fehlen',
+    name: 'Fotos oder andere Unterlagen fehlen',
     betreff: 'Bitte Unterlagen nachreichen ({nummer})',
     text:
       'damit wir Ihren Auftrag bearbeiten können, fehlt uns noch etwas:\n\n\n'
-      + 'Bitte laden Sie es über diesen persönlichen Link hoch:\n\n{hochladen}\n\n'
-      + 'Der Link ersetzt frühere Links zu Ihrem Vorgang. Danach arbeiten wir an Ihrem Auftrag weiter.',
+      + 'Bitte schicken Sie es uns als Antwort auf diese E-Mail. Danach arbeiten wir an Ihrem Auftrag weiter.',
   },
   {
     id: 'termin-verschieben',
@@ -70,7 +80,7 @@ export const BETRIEB_BETREFF_ANFANG = 'Ihr ausführender Betrieb';
 export const BETRIEB_PLATZHALTER = /\{(firma|ort)\}/;
 
 /**
- * Platzhalter der Vorlage „Unterlagen fehlen“ (E-07), ein eigener Absatz: Der Server setzt dort den Knopf „Nachweis
+ * Platzhalter der Vorlage „Nachweis fehlt“ (E-07), ein eigener Absatz: Der Server setzt dort den Knopf „Nachweis
  * hochladen“ mit einem neuen persönlichen Link ein.
  */
 export const HOCHLADEN_PLATZHALTER = '{hochladen}';

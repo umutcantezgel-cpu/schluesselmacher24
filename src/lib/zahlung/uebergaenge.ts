@@ -100,6 +100,8 @@ export const VERLAUF = {
   gestartet: 'Online-Zahlung gestartet.',
   /** Merkmal für den Abgleich: Stripe war eingerichtet, die Sitzung kam nicht zustande. */
   nichtGestartet: 'Zahlung konnte nicht gestartet werden.',
+  /** Gebucht oder bestellt, als keine Online-Zahlung eingerichtet war (auch: Testschlüssel in der Produktion, E-08). */
+  ohneAnbindung: 'Zahlung offen: kein Zahlungsdienstleister angebunden.',
 } as const;
 
 function eintrag(at: string, message: string): TimelineEntry {

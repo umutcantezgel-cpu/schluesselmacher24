@@ -43,6 +43,20 @@ Detailfunde; „muss“ und „sollte“ sind mit `b63dc950` behoben oder stehen
 
 **Vor dem Übernehmen auf `main`:** Stoppliste in `OFFEN-FUER-INHABER.md`, Abschnitt 0, und die Folgeliste unten.
 
+## Nachtrag M-2112b (22.12.2026): offene Punkte umgesetzt
+
+Auftrag vom 22.12.2026: alles live, offene Punkte so weit wie möglich umsetzen. Was gilt und worauf es beruht, steht in
+`ENTSCHEIDUNGEN-UMSETZUNG.md` (E-01 bis E-20). Stand danach: 60 von 65 Anforderungen erledigt, fünf warten auf den Inhaber
+(REQ-02 Autobilder, REQ-13 eBay-Export, REQ-24 Preise ABUS 28/xx und Bravus, REQ-50 Stripe-Freischaltung, REQ-64 Autobilder und
+Videos). REQ-61 ist entschieden (E-15).
+
+**Gegenprüfung** durch drei unabhängige Prüfer (Sicherheit und Datenschutz, Kaufwege und Zahlung, Texte und Vorlagen), jeder Befund
+danach von einem zweiten angegriffen: kein Befund, der den Livegang verhindert hätte. Behoben sind unter anderem die Anmeldung
+ohne JavaScript (Verweisregel `strict-origin` statt `no-referrer`), stornierte Vorgänge ohne Online-Zahlung, Texte, die auch ohne
+Online-Zahlung stimmen müssen, und eine Vorlage für fehlende Nachweise.
+
+Die Folgeliste unten ist mit Punkt 1, 5, 6 und dem Schwebeknopf-Teil von Punkt 9 abgearbeitet.
+
 ## Wellen
 
 | Welle | Inhalt | Stand | Commit | Prüfergebnis |
@@ -66,9 +80,9 @@ Detailfunde; „muss“ und „sollte“ sind mit `b63dc950` behoben oder stehen
 | REQ-03 | M1 | P1 | Fahrzeugsuche nach oben | erledigt | Markenraster und Suche zuerst, Fotos danach |
 | REQ-04 | M1 | P0 | Unpassende Optionen aus dem Neuschlüssel-Flow entfernen | erledigt | Gehäuse und Fahrzeugöffnung aus dem Ablauf entfernt; Fahrzeugöffnung führt über den Kontakt |
 | REQ-05 | M1 | P1 | Redundante Leistungsauswahl vereinfachen | erledigt | Bei einem funktionierenden Schlüssel nur noch das Komplettpaket Zweitschlüssel |
-| REQ-06 | M1 | P1 | Schlüsselspitze von vorn + Beispielbilder | wartet-auf-inhaber | Drei Plätze (Seite 1, Seite 2, Spitze) mit Zeichnung; Bildaufträge M07, M09, M10 im Medien-Paket, Lieferung fehlt |
+| REQ-06 | M1 | P1 | Schlüsselspitze von vorn + Beispielbilder | erledigt | Drei Plätze (Seite 1, Seite 2, Spitze von vorn) mit eigenen 3D-Bildern (E-19); echte Fotos ersetzen sie später an derselben Stelle |
 | REQ-07 | M1 | P1 | Foto-Upload in einer Station | erledigt | Eine nummerierte Foto-Station in allen Schlüsselwegen (`schluessel-fotos.tsx`) |
-| REQ-08 | M1 | P0 | Kontakt-/Weiter-Bug beheben | erledigt | „Weiter“ nennt jede Lücke am Feld; Fahrzeugschein nachreichbar, ohne Nachweis keine Fertigung. Ablage per E-Mail nachgereichter Dateien: OFFEN |
+| REQ-08 | M1 | P0 | Kontakt-/Weiter-Bug beheben | erledigt | „Weiter“ nennt jede Lücke am Feld; Fahrzeugschein nachreichbar, jetzt auch online über den persönlichen Link (E-07), ohne Nachweis keine Fertigung |
 | REQ-09 | M1 | P0 | 20-Zeichen-Minimum entfernen | erledigt | Autoschlüssel, Vorlage, Gehäuse, Fahrzeug-Anfragen: Beschreibung freiwillig; Anfrage, Beratung, Kontakt, Vor-Ort: ein Wort genügt; Browser und Server gleich |
 | REQ-10 | M1 | P0 | Keine Festpreise in Autoschlüssel-Anfrage | erledigt | Überall „Auf Anfrage“; Preis laut Regeln nur in der internen Notiz. AGB-Text weicht ab: OFFEN |
 | REQ-11 | M1 | P1 | Ziel-E-Mail & Vorgangsnummer | erledigt | Ein Bauteil für die Vorgangsnummer mit „Nummer kopieren“ auf jeder Bestätigung, „Stand ansehen“ springt zum Ergebnis; Zieladresse steht in der Betriebskonfiguration (OFFEN 20) |
@@ -78,9 +92,9 @@ Detailfunde; „muss“ und „sollte“ sind mit `b63dc950` behoben oder stehen
 | REQ-15 | M2 | P0 | „Schlossart“ entfernen → Hersteller + optionales System | erledigt | „Schlossart“ im Code-Weg entfernt, „System (freiwillig)“ mit Beispiel |
 | REQ-16 | M2 | P1 | Code-Eingabe + 3-Foto-Pflicht/Tooltip + Video-Platzhalter | erledigt | Code, Foto-Station, Warnkasten „Bitte Bild machen“ in beiden Wegen; Video erscheint erst mit einer Datei (OFFEN 4) |
 | REQ-17 | M2 | P2 | Symmetrischer Mengen-Wähler (`+`/`-`) | erledigt | Plus und Minus mittig in gleich breiten Knöpfen, Rahmen endet am Plus |
-| REQ-18 | M2 | P1 | Sicherungskarte (beidseitig) bei Sperrschließung | erledigt | Antwort als eigenes Feld; bei „ja“ verlangen Browser, Anfrage und Kasse beide Kartenseiten; ohne Antwort steht „nicht beantwortet, bitte prüfen“ im Vorgang |
-| REQ-19 | M7 | P1 | Icons → generierte freigestellte Realbilder | wartet-auf-inhaber | Vier Produktbilder auf der Code-Seite aus dem Bestand, wechseln mit L01 auf die neuen |
-| REQ-20 | M2 | P1 | Beispielbild „Wo steht der Code?“ + Briefkasten-Hinweis | wartet-auf-inhaber | Abschnitt „Wo steht der Code?“ mit Zeichnung und Briefkasten-Satz; Beispielfoto fehlt (OFFEN 5) |
+| REQ-18 | M2 | P1 | Sicherungskarte (beidseitig) bei Sperrschließung | erledigt | Pflichtfrage mit „Ja“, „Nein“, „Weiß ich nicht“ (E-06); „Ja“ verlangt beide Kartenseiten, „Weiß ich nicht“ steht im Vorgang als offener Nachweis |
+| REQ-19 | M7 | P1 | Icons → generierte freigestellte Realbilder | erledigt | Produktbilder auf der Code-Seite aus eigenen 3D-Modellen (E-19), als Symbolbild gekennzeichnet |
+| REQ-20 | M2 | P1 | Beispielbild „Wo steht der Code?“ + Briefkasten-Hinweis | erledigt | Abschnitt „Wo steht der Code?“ mit Bild der Prägefläche, Markierung und Bild des offenen Briefkastens (E-19) |
 | REQ-21 | M2 | P0 | Roter Haftungsausschluss bei Briefkasten-Aufklebern | erledigt | Roter Hinweis auf Codeseite, in der Anfrage und im Bestellformular; anwaltliche Prüfung OFFEN 13 |
 | REQ-22 | M3 | P0 | Weg 1 / Weg 2 & Begriffe entwirren | erledigt | BKS „Einzelschließung / Gleichschließung“, Magtec „Einzelschließung / Sperrschließung“, alte Adressen 308 |
 | REQ-23 | M3 | P0 Blocker | BKS PZ88 Gefahrenfunktion (Release-Blocker!) | erledigt | 27 mm beidseitig gesperrt in Auswahl, Pflege und Server; Rückfrage 30/30 oder 31/31: OFFEN 8 |
@@ -93,13 +107,13 @@ Detailfunde; „muss“ und „sollte“ sind mit `b63dc950` behoben oder stehen
 | REQ-30 | M3 | P1 | Stückzahl-Deckel `20` + Sonderanfrage/WhatsApp-Popup | erledigt | Dialog mit E-Mail und WhatsApp in allen Zylinder-Konfiguratoren, Hinweis im Warenkorb; Höchstzahl aus den Daten (20, allgemein 30) |
 | REQ-31 | M3 | P1 | Stulpschraube-Option | erledigt | Als unverbindlicher Wunsch mit Länge; Preis OFFEN 12 |
 | REQ-32 | M3 | P1 | Vorhängeschloss mit Profilzylinder-Vorrichtung | erledigt | Beim Halbzylinder mit 30 mm Schlüsselseite als unverbindlicher Wunsch; Preis OFFEN |
-| REQ-33 | M3 | P1 | Zylinder-Visuals & X-Ray-Schnittansicht | erledigt | Schnittansicht (Zeigen, Tippen, Tastatur) auf beiden Systemseiten, Trennlinie weg; Fotos folgen mit L02 |
+| REQ-33 | M3 | P1 | Zylinder-Visuals & X-Ray-Schnittansicht | erledigt | Schnittansicht (Zeigen, Tippen, Tastatur) auf beiden Systemseiten; bei BKS mit eigenen 3D-Bildern, der Schnitt durch Magtec bleibt Zeichnung bis zur Klärung |
 | REQ-34 | M3 | P2 | Zusammenfassung & 48h-Prüffrist | erledigt | Maß-Zusammenfassung, Kästchen in der Kasse, 48 Stunden in Mail, PDF und Produktionsliste; Freigabe OFFEN 13 |
 | REQ-35 | M3 | P1 | Robustes Autosave / Zwischenspeicher | erledigt | Zwischenstand bleibt nach Neuladen (im Browser nachgestellt); gewählte Dateien gehen beim Folgen eines Verweises nicht mehr ohne Rückfrage verloren |
 | REQ-36 | M4 | P0 Blocker | „Schließplan selbst anlegen“ KOMPLETT ENTFERNEN | erledigt | Weg, Editor und Verweise entfernt, 308 auf den Konfigurator, Wächtertest |
 | REQ-37 | M4 | P0 | Schließplan-PDF am Einstieg & VOR der Kasse | erledigt | Vorlage zum Ausfüllen am Einstieg, eigener Plan als Tabelle und PDF vor dem Absenden, Kopie als PDF mit der Eingangsmail; hochgeladene Dateien gehen nie zurück |
 | REQ-38 | M4 | P1 | Beispiel-Schließanlage als „Vorspeise“ | erledigt | Muster-Anlage mit fünf Türen und vier Schlüsseln, als erfunden gekennzeichnet |
-| REQ-39 | M4 | P1 | Die 3 oberen `3×3`-Schlüsselbilder auf `/schliessanlagen` ENTFERNEN | erledigt | 3×3-Bilder ersetzt durch Muster-Anlage und Rangzeichnung; Fotos folgen mit L02 |
+| REQ-39 | M4 | P1 | Die 3 oberen `3×3`-Schlüsselbilder auf `/schliessanlagen` ENTFERNEN | erledigt | 3×3-Bilder ersetzt durch Muster-Anlage und Bild der Schlüssel nach Rang (E-19) |
 | REQ-40 | M4 | P2 | Prozess-Überschrift vereinfachen | erledigt | Überschrift „So läuft die Planung ab“ mit vier kurzen Schritten |
 | REQ-41 | M4 | P0 | „Die 5 Systeme in einfacher Sprache“ aufräumen | erledigt | Nur HS, GHS und erweiterbare Anlage; Gruppenschlüssel öffnen mindestens zwei Türen |
 | REQ-42 | M4 | P1 | Markenwahl (BKS/ABUS) + Werksprofil/Eigenprofil | erledigt | Markenwahl, Hinweis Werksprofil, Ersatz bei Schlüsselverlust; Umschaltung auf Eigenprofil unter Einstellungen › Schließanlagen, Text vom Inhaber offen |
@@ -116,15 +130,15 @@ Detailfunde; „muss“ und „sollte“ sind mit `b63dc950` behoben oder stehen
 | REQ-53 | M5 | P0 Sicherheit | Elektriker-pflichtige Fluchttür-Elektrik ENTFERNEN (nicht alles Elektronische!) | erledigt | Drei Positionen entfernt, 7 Weiterleitungen; Behaltenes per Test gesichert |
 | REQ-54 | M6 | P1 | Wiederkehrende Hilfe-/Aufmaß-Box (Anfang, Mitte, Ende) | erledigt | Sprechblase am Anfang, an den Maßen und am Ende von vier Konfigurator-Arten (`forms/aufmass-hinweis.tsx`) |
 | REQ-55 | M6 | P1 | Alle E-Mail-Vorlagen neu gestalten | erledigt | Alle Vorlagen mit Bereich, Nummer, Klartext; Tabellentest über alle, 43 Mustermails bei 320 bis 700 px gesichtet, Rechtsbausteine unverändert |
-| REQ-56 | M6 | P1 | Kunden-Login & Dashboard („ganz, ganz wichtig“) | erledigt | `KUNDEN-LOGIN-KONZEPT.md`, Freigabe durch den Inhaber offen |
+| REQ-56 | M6 | P1 | Kunden-Login & Dashboard („ganz, ganz wichtig“) | erledigt | Gebaut (E-14): Anmeldung per Einmal-Link, eigene Vorgänge, Abmelden, Konto löschen; `docs/betrieb/kundenkonto.md` |
 | REQ-57 | M6 | P1 | DSGVO-konformes Interaktions-/Funnel-Tracking | erledigt | Schritte und Abbrüche nur nach Einwilligung, vorher 0 Anfragen (Test und Browser); Datenschutzabsatz ist Entwurf (R10) |
 | REQ-58 | M6 | P2 | Sauberes Anrede-Dropdown | erledigt | Ein Anrede-Feld in 15 Formularen, freiwillig; „Divers“ nie als Namensvorsatz |
 | REQ-59 | M6 | P0 | SEO-Dichte, Urheberrecht & R12 | erledigt | Gesamtdiff geprüft: kein Fremdtext, kein Film- oder Comicbezug |
 | REQ-60 | M1 | P1 | Bildplatzierungen („out of place“) korrigieren | erledigt | 30 Seiten bei 320, 768, 1024 px und 26 Ansichten bei 390, 1440 px ohne Überlauf und verzerrte Bilder; Kopfbild springt nicht mehr (CLS 0,136 auf höchstens 0,022, gedrosselt gemessen) |
-| REQ-61 | M9 | P0 | Status-Abgleich `A-192` vs. Meeting (`noindex`) | wartet-auf-inhaber | Nur dokumentiert (OFFEN 17), `scripts/schaufenster.json` unverändert |
+| REQ-61 | M9 | P0 | Status-Abgleich `A-192` vs. Meeting (`noindex`) | erledigt | Voller Betrieb bleibt, die Seite ist auffindbar (E-15); Google-Unternehmensprofil liegt beim Inhaber |
 | REQ-62 | M8 | P2 | Wettbewerbs-UX-Check (`Gräfe24` & `Sicher24`) | erledigt | `WETTBEWERB-CHECK.md`; Prinzipien 1 bis 5 im Code: Maße bewusst wählen, Aufpreis an der Option, Karte neben der Schlüsselzahl, 3-mm-Regel, Anfrage nimmt die Auswahl mit |
 | REQ-63 | M9 | P0 Blocker | Vollständiger End-to-End-Klicktest | erledigt | Siehe Abschlussbericht: 26 Formularläufe und 2 Käufe am Endstand bis zur Nummer, 0 Konsolenfehler, 182 interne Links ohne Fehler |
-| REQ-64 | M7 | P1 | Medien-Integration (`medien-paket/`) | wartet-auf-inhaber | 31 Plätze für L01 bis L04 gebunden, Einlese-Anleitung fertig; ZIP-Dateien fehlen |
+| REQ-64 | M7 | P1 | Medien-Integration (`medien-paket/`) | wartet-auf-inhaber | Eigene 3D-Bilder an den Plätzen zu Code, Zylindern und Zubehör (E-19); Autobilder und Videos aus dem Medien-Paket fehlen |
 | REQ-65 | M9 | P0 | Minimal-invasiv arbeiten („nicht die ganze Seite tot umbauen“) | erledigt | Lokale Seiten, `_werkstatt/ausbau`, `scripts/schaufenster.json` und die Erweiterbare Anlage unverändert (im Gesamtdiff geprüft) |
 
 ## Folgeliste bei der Integration (nicht in diesem Branch geändert)

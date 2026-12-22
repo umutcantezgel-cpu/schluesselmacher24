@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: 'Bestätigen Sie, dass Ihr vermittelter Auftrag ausgeführt wurde.',
   // Persönlicher Link: nicht in den Suchindex, Schlüssel nicht an andere Seiten weitergeben.
   robots: { index: false, follow: false },
-  referrer: 'no-referrer',
+  referrer: 'strict-origin',
 };
 
 const erster = (wert: string | string[] | undefined) => (Array.isArray(wert) ? wert[0] : wert);

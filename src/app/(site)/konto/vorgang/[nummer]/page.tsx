@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: 'Ihr Vorgang',
   description: 'Stand Ihres Vorgangs im Konto.',
   robots: { index: false, follow: false },
-  referrer: 'no-referrer',
+  referrer: 'strict-origin',
 };
 
 export default async function KontoVorgangSeite({ params }: { params: Promise<{ nummer: string }> }) {
@@ -31,7 +31,8 @@ export default async function KontoVorgangSeite({ params }: { params: Promise<{ 
       <div className="space-y-6">
         <VorgangStand vorgang={vorgang} />
         <p className="max-w-measure text-body text-foreground-muted">
-          Zum Bezahlen oder Termin buchen nutzen Sie bitte den persönlichen Link aus unserer E-Mail zu diesem Vorgang.
+          Zum Bezahlen, Termin buchen oder Hochladen eines Nachweises nutzen Sie bitte den persönlichen Link aus unserer
+          E-Mail zu diesem Vorgang.
         </p>
         <VorgangHilfe />
         <ZurUebersicht />

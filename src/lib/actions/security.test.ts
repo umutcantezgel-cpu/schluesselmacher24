@@ -1050,7 +1050,9 @@ describe('submitRecord', () => {
       expect((await buchen(b, { contact: { ...contact, email: 'ERIKA@example.org' } })).ok).toBe(true);
       const dritte = await buchen(c);
       expect(dritte.ok).toBe(false);
-      expect(dritte.error).toContain('Anzahlung noch aussteht');
+      // Ohne Online-Zahlung kein Aufruf zum Bezahlen (E-08).
+      expect(dritte.error).toContain('die wir noch bearbeiten');
+      expect(dritte.error).not.toMatch(/Zahlung ab/);
       // Eine andere Adresse darf weiter buchen.
       expect((await buchen(c, { contact: { ...contact, email: 'max@example.org' } })).ok).toBe(true);
     });

@@ -9,7 +9,7 @@ import { verifyAccessToken } from '@/lib/server/access-token';
 import { neuBuchenWeg } from '@/lib/server/autoschluessel-buchung';
 import { OHNE_SPEICHER } from '@/lib/server/ohne-speicher';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
-import { terminNochBezahlbar } from '@/lib/zahlung/ansicht';
+import { terminNochBezahlbar, terminOhneAnbindung } from '@/lib/zahlung/ansicht';
 import { sitzungVerbuchen } from '@/lib/zahlung/verbuchen';
 import type { BusinessRecord } from '@/lib/types';
 import { istVorschauMitVerwaltung } from '@/lib/umgebung';
@@ -116,8 +116,9 @@ export async function zahlungFortsetzen(eingabe: { recordId: string; token: stri
       }
     }
 
-    // Ein Termin, den das Team schon bearbeitet, wird nicht neu gebucht (E6-OPUS-04, wie auf der Vorgangsseite).
-    if (termin && vorgang.status !== 'neu') {
+    // Ein Termin, den das Team schon bearbeitet, wird nicht neu gebucht (E6-OPUS-04, wie auf der Vorgangsseite), ebenso
+    // ein Termin aus der Zeit ohne Online-Zahlung.
+    if (termin && (vorgang.status !== 'neu' || terminOhneAnbindung(vorgang))) {
       return { ok: false, meldung: 'Ihr Termin wird bereits bearbeitet. Zur Anzahlung melden wir uns bei Ihnen.' };
     }
     // Neue Zahlungsseite — beim Termin nur, solange er reserviert ist.

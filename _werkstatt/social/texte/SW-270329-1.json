@@ -3,10 +3,10 @@
   "headline": "Türliste für Ihre Schließanlage",
   "unterzeile": "Welche Unterlagen bei der Planung helfen, alles freiwillig",
   "slides": [],
-  "caption_instagram": "Wer eine Schließanlage plant, kann vorab Unterlagen bereitstellen. Die Türliste gehört dazu.\n\nEine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage.\n\nWer vorab selbst planen möchte, legt im Schließplan selbst Türen und Schlüssel an und kreuzt an, wer welche Tür schließt.",
-  "caption_facebook": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage.",
-  "caption_linkedin": "Für die Planung einer Schließanlage sind Unterlagen hilfreich. Die Türliste gehört dazu.\n\nEine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt im Schließplan selbst Türen und Schlüssel an und kreuzt an, wer welche Tür schließt.",
-  "caption_google": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne. Alles ist freiwillig.",
+  "caption_instagram": "Wer eine Schließanlage plant, kann vorab Unterlagen bereitstellen. Die Türliste gehört dazu.\n\nEine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage.\n\nWer vorab planen möchte, füllt unseren Schließplan zum Ausdrucken aus und kreuzt an, wer welche Tür öffnet.",
+  "caption_facebook": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage.",
+  "caption_linkedin": "Für die Planung einer Schließanlage sind Unterlagen hilfreich. Die Türliste gehört dazu. Grundrisse und bestehende Schließpläne helfen ebenfalls.\n\nEine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und bestehende Schließpläne.\n\nAlles ist freiwillig, und jede Unterlage spart eine Rückfrage. Wer vorab planen möchte, füllt unseren Schließplan zum Ausdrucken aus und kreuzt an, wer welche Tür öffnet.",
+  "caption_google": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und bestehende Schließpläne. Alles ist freiwillig.",
   "story_text": "Türliste: Unterlagen für die Planung einer Schließanlage",
   "hashtags_thema": [
     "Schließanlage",
@@ -22,7 +22,7 @@
     },
     {
       "aussage": "Hilfreiche Unterlagen",
-      "zitat": "Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne."
+      "zitat": "Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und bestehende Schließpläne."
     },
     {
       "aussage": "Freiwillig, Rückfrage gespart",
@@ -30,7 +30,7 @@
     },
     {
       "aussage": "Selbst planen im Schließplan",
-      "zitat": "Wer vorab selbst planen möchte, legt im Schließplan selbst Türen und Schlüssel an und kreuzt an, wer welche Tür schließt."
+      "zitat": "Wer vorab planen möchte, füllt unseren Schließplan zum Ausdrucken aus und kreuzt an, wer welche Tür öffnet."
     }
   ],
   "motiv": {

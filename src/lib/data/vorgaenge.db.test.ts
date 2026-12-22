@@ -516,10 +516,21 @@ describe('Termine', () => {
     ).rejects.toBeInstanceOf(ZuVieleOffeneTermineFehler);
     // Die Ablehnung verbraucht keine Nummer.
     expect(await zaehlerstand('T-2097')).toBe(3);
+    // Ohne Online-Zahlung (E-08) zählen nur Termine, die das Team noch nicht bearbeitet hat.
+    const ohneOnline = { ...termin, kunde: { ...kunde, nurUnbearbeitete: true } };
+    await expect(
+      vorgangAnlegen({ art: 'termin', jahr: 2097, aufbauen: aufbauen('11:00'), termin: ohneOnline }),
+    ).rejects.toBeInstanceOf(ZuVieleOffeneTermineFehler);
+    await updateRecord(erster.id, { status: 'terminiert' });
+    await expect(
+      vorgangAnlegen({ art: 'termin', jahr: 2097, aufbauen: aufbauen('11:00'), termin }),
+    ).rejects.toBeInstanceOf(ZuVieleOffeneTermineFehler);
+    const trotzBestaetigtem = await vorgangAnlegen({ art: 'termin', jahr: 2097, aufbauen: aufbauen('12:00'), termin: ohneOnline });
+    await updateRecord(trotzBestaetigtem.id, { status: 'storniert' });
 
     await updateRecord(erster.id, { status: 'storniert' });
     const vierter = await vorgangAnlegen({ art: 'termin', jahr: 2097, aufbauen: aufbauen('11:00'), termin });
-    expect(vierter.reference).toBe('SM24-T-2097-0004');
+    expect(vierter.reference).toBe('SM24-T-2097-0005');
   });
 });
 

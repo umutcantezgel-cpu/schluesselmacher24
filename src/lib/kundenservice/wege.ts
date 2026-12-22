@@ -9,12 +9,12 @@ import type { Rubrik, RubrikAbschluss } from '@/lib/types';
 export const ABSCHLUSS_TEXT: Readonly<Record<RubrikAbschluss, { titel: string; satz: string }>> = {
   kasse: {
     titel: 'Direkt bestellen',
-    satz: 'Der Preis steht vorab fest. Sie legen den Artikel in den Warenkorb und bezahlen in der Kasse.',
+    satz: 'Der Preis steht vorab fest. Sie legen den Artikel in den Warenkorb und bestellen in der Kasse.',
   },
   'termin-anzahlung': {
     titel: 'Anfragen, dann Termin mit Anzahlung',
     satz:
-      'Sie fragen kostenlos an. Nach der Prüfung erhalten Sie den verbindlichen Preis und einen Link, über den Sie den Termin buchen und die Anzahlung leisten.',
+      'Sie fragen kostenlos an. Nach der Prüfung erhalten Sie den verbindlichen Preis und einen Link, über den Sie den Termin mit Anzahlung buchen.',
   },
   'angebot-zahlungslink': {
     titel: 'Prüfen lassen, dann mit der Zahlung beauftragen',

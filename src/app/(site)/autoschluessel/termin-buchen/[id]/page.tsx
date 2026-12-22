@@ -20,7 +20,7 @@ import { standorteErmitteln } from '@/lib/partner/partnerweg-daten';
 import { verifyAccessToken } from '@/lib/server/access-token';
 import { verifyAusAnfrage } from '@/lib/server/autoschluessel-buchung';
 import { verifyCarKeyBooking } from '@/lib/server/create-record';
-import { terminNochBezahlbar } from '@/lib/zahlung/ansicht';
+import { terminNochBezahlbar, terminOhneAnbindung } from '@/lib/zahlung/ansicht';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   description: 'Verbindliche Terminbuchung zu Ihrer geprüften Autoschlüssel-Anfrage.',
   robots: { index: false, follow: false },
   // Der Link-Schlüssel steht in der Adresse und darf nicht an andere Seiten gehen.
-  referrer: 'no-referrer',
+  referrer: 'strict-origin',
 };
 
 const erster = (wert: string | string[] | undefined) => (Array.isArray(wert) ? wert[0] : wert);
@@ -122,6 +122,7 @@ export default async function TerminBuchenSeite(props: TerminBuchenSeiteProps) {
       paymentStatus().configured
       && gebucht.status === 'neu'
       && (gebucht.payment?.status === 'offen' || gebucht.payment?.status === 'fehlgeschlagen')
+      && !terminOhneAnbindung(gebucht)
       && !terminNochBezahlbar(gebucht, new Date());
     return (
       <Hinweisseite
@@ -164,6 +165,7 @@ export default async function TerminBuchenSeite(props: TerminBuchenSeiteProps) {
     : quote.leadTimeDays;
   const kurz = anfrageKurz(anfrage.summary);
   const werkstatt = werkstattAngaben(settings.company);
+  const online = paymentStatus().configured;
 
   return (
     <>
@@ -171,7 +173,11 @@ export default async function TerminBuchenSeite(props: TerminBuchenSeiteProps) {
         art="arbeit"
         eyebrow="Termin buchen"
         title="Termin verbindlich buchen"
-        lead={`Ihre Anfrage ${anfrage.reference} ist geprüft. Wählen Sie Ihren Termin; erst mit der Zahlung wird die Buchung verbindlich.`}
+        lead={`Ihre Anfrage ${anfrage.reference} ist geprüft. ${
+          online
+            ? 'Wählen Sie Ihren Termin; erst mit der Zahlung wird die Buchung verbindlich.'
+            : 'Wählen Sie Ihren Termin. Die Angaben zur Anzahlung erhalten Sie danach von uns.'
+        }`}
         crumbs={CRUMBS(anfrage.id)}
       />
       <div className="shell py-8 md:py-12">
@@ -189,7 +195,7 @@ export default async function TerminBuchenSeite(props: TerminBuchenSeiteProps) {
           restZahlart={restZahlartenText(freigabe.restMethods)}
           fruehestens={freigabe.earliestDate}
           vorlaufTage={vorlauf}
-          paymentConfigured={paymentStatus().configured}
+          paymentConfigured={online}
           werkstatt={werkstatt}
           eigenbereichName={settings.booking.ownArea?.label}
           erreichbarkeit={erreichbarkeit(settings)}

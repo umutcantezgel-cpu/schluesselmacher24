@@ -3,6 +3,7 @@ import type { StaticImageData } from 'next/image';
 import type { MediaImage } from '@/lib/types';
 
 import halbzylinderSchloss from './kategorien/sm24-k55-vorhaengeschloss-halbzylinder.webp';
+import aufmass from './kategorien/sm24-k57-aufmass-zeichen.webp';
 import stulpschrauben from './kategorien/sm24-k56-stulpschrauben-neu.webp';
 import spitze from './leistungen/sm24-l61-foto-spitze-von-vorn.webp';
 import karten from './leistungen/sm24-l62-sicherungskarte-beide-seiten.webp';
@@ -30,4 +31,5 @@ export const FORMULARBILDER: Readonly<Partial<Record<Formularbild, MediaImage>>>
   M10: bild(seite2, 'Derselbe Funkschlüssel gewendet, die glatte Rückseite zeigt zur Kamera'),
   P02: bild(halbzylinderSchloss, 'Vorhängeschloss aus Stahl mit eingesetztem Halbzylinder, daneben ein Schlüssel'),
   P03: bild(stulpschrauben, 'Zwei neue Stulpschrauben neben einem Profilzylinder'),
+  P04: bild(aufmass, 'Profilzylinder zwischen den Schenkeln eines Messschiebers'),
 };

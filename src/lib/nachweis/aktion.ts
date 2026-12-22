@@ -7,6 +7,7 @@ import { DateienNichtZugeordnetFehler } from '@/lib/data/dateien-nicht-zugeordne
 import { storageStatus } from '@/lib/integrations';
 import { verifyAccessToken } from '@/lib/server/access-token';
 import { benachrichtigeNachweis } from '@/lib/server/benachrichtigungen';
+import { fehlerArt } from '@/lib/server/fehler-art';
 import { OHNE_SPEICHER } from '@/lib/server/ohne-speicher';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
 import { uploadMetaSchema } from '@/lib/server/record-schema';
@@ -120,7 +121,7 @@ export async function nachweisNachreichen(eingabe: NachweisEingabe): Promise<Nac
     return { ok: true, meldung: NACHWEIS_MELDUNG.gespeichert };
   } catch (fehler) {
     if (fehler instanceof DateienNichtZugeordnetFehler) return abgelehnt(NACHWEIS_MELDUNG.dateien);
-    console.error('[nachweis] Nachweis nicht gespeichert', fehler);
+    console.error('[nachweis] Nachweis nicht gespeichert:', fehlerArt(fehler));
     return abgelehnt(NACHWEIS_MELDUNG.fehler);
   }
 }

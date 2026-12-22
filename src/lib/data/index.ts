@@ -335,6 +335,8 @@ export interface KundenSperre {
   email: string;
   hoechstensOffen: number;
   abDatum: string;
+  /** Nur Termine im Status „neu“ zählen: ohne Online-Zahlung bleibt auch ein bestätigter Termin unbezahlt (E-08). */
+  nurUnbearbeitete?: boolean;
 }
 
 /**
@@ -480,6 +482,7 @@ export async function vorgangAnlegen(anlage: VorgangsAnlage): Promise<Vorgang> {
         WHERE art = 'termin'
           AND lower(kontakt_email) = ${email}
           AND status NOT IN ('storniert', 'abgeschlossen')
+          AND (status = 'neu' OR NOT ${kunde.nurUnbearbeitete === true}::boolean)
           AND zahlung_status IN ('offen', 'fehlgeschlagen')
           AND (
             termin_datum >= ${kunde.abDatum}
@@ -909,7 +912,7 @@ function terminImZeitraum(von: string, bis: string): Where {
 }
 
 /** Dateimodus: offene, unbezahlte Termine einer E-Mail-Adresse (wie die Abfrage in `vorgangAnlegen`). */
-function offeneTermine(items: Vorgang[], email: string, abDatum: string): number {
+function offeneTermine(items: Vorgang[], { email, abDatum, nurUnbearbeitete }: KundenSperre): number {
   const adresse = email.trim().toLowerCase();
   return items.filter(
     (r) =>
@@ -917,6 +920,7 @@ function offeneTermine(items: Vorgang[], email: string, abDatum: string): number
       && r.contact.email.trim().toLowerCase() === adresse
       && r.status !== 'storniert'
       && r.status !== 'abgeschlossen'
+      && (!nurUnbearbeitete || r.status === 'neu')
       && (r.payment?.status === 'offen' || r.payment?.status === 'fehlgeschlagen')
       && (r.appointment?.date
         ? r.appointment.date >= abDatum
@@ -975,7 +979,7 @@ async function vorgangAnlegenOhneDatenbank(anlage: VorgangsAnlage): Promise<Vorg
     });
   }
   const kunde = anlage.termin?.kunde ?? (anlage.art === 'termin' ? anlage.kunde : undefined);
-  if (kunde && offeneTermine(items, kunde.email, kunde.abDatum) >= kunde.hoechstensOffen) {
+  if (kunde && offeneTermine(items, kunde) >= kunde.hoechstensOffen) {
     throw new ZuVieleOffeneTermineFehler();
   }
   if (anlage.termin) {

@@ -195,3 +195,29 @@ Den Atlas unter `_werkstatt/ausbau/bilder/pixel-wand/` hat der Nutzer am 2026-12
 Gemini erzeugt. Ausgeliefert wird die Bilddatei nicht: `pixel-werkstatt.mjs` liest ihr Raster und schreibt Figuren als
 Code-Daten in den Rollenfarben des Designsystems (`src/components/pixel/werkstatt-figuren.ts`). Herkunft und Nutzungsrecht
 klärt der Inhaber; jede Figur lässt sich im Werkzeug streichen.
+
+## Eigene 3D-Bilder (M-2112, E-19)
+
+Selbst modelliert und mit Blender 3D gerechnet, 2026-12-22. Keine Fremdvorlage, keine Texturen oder Modelle Dritter,
+keine Marken, keine Schrift. Nutzungsrecht: eigenes Werk aus diesem Auftrag, keine Rechtefrage offen. Auf der Seite als
+„Symbolbild“ geführt, in den Strukturdaten als am Rechner erzeugte Darstellung. Szenen: `werkzeuge/render/`.
+Auswahl des Inhabers: offen; geliefertes Bildmaterial ersetzt sie an derselben Stelle.
+
+| Bild-ID | Datei | Katalog | Prüfer | SHA-256 Original |
+|---|---|---|---|---|
+| K50 | `sm24-k50-code-haustuer.webp` | M01 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `993a6d69419ec0f3a20364f37432a42b512896e5930b159d3db4e1a40cbb75c5` |
+| K51 | `sm24-k51-code-briefkasten.webp` | M02 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `d69dfd76f8f8a3b5c8d42431cdf62f478eafe96b8be49c619e1f3cab135dd311` |
+| K52 | `sm24-k52-code-vorhangschloss.webp` | M03 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `73427aa1616013d3ae43ae791cb1019060d07dcd881032ab3ea2f4007afbeb54` |
+| K55 | `sm24-k55-vorhaengeschloss-halbzylinder.webp` | P02 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `b01a6c639cd46da8e9a1374c382d52dcd73c68e71926f3c159c09c6d248c16fd` |
+| K56 | `sm24-k56-stulpschrauben-neu.webp` | P03 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `03f408b2d6ac6059c06454607333af0931eecf698559944bcb3d81c9ae56faf9` |
+| K57 | `sm24-k57-aufmass-zeichen.webp` | P04 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `03ac66715a0bf8feb153ac745b4534d281807b9c2eb2fe286559c55718d6ede8` |
+| L59 | `sm24-l59-code-praegeflaeche.webp` | M05 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `703bf933e1ca0f66b9c65aa536d64292af38ec497d53602b0077c412764d82a4` |
+| L60 | `sm24-l60-code-briefkasten-innen.webp` | M06 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `d1f75a4d814779798177aeef5bf663d4fd12e530f8a9ac832d4a8b9f40391f7c` |
+| L61 | `sm24-l61-foto-spitze-von-vorn.webp` | M07 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `7bdccde9a7107de65e97c60507e84d596e16a63c01d1a82ea6e5e19be836a955` |
+| L62 | `sm24-l62-sicherungskarte-beide-seiten.webp` | M08 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `002131211b4ec2e14014952071ab703ee57b835d4d5c5cd9bb8cf784865bedda` |
+| L63 | `sm24-l63-zylinder-aussen.webp` | Z01 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `acea7deb8a82dfcea95be39ecc1fc373150101d58cb73e94f041e5597d58370b` |
+| L64 | `sm24-l64-zylinder-schnitt.webp` | Z01-X | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `23fb4c59bc09100126fbe9777ab7f7341f4da2ecee1a81a05824aa40afe35bc9` |
+| L67 | `sm24-l67-schluesselrohling.webp` | Z03 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `ea7ec61d65d7efe38f3c7624de4366276b46fa6d906653ef009097639b09eb8b` |
+| L68 | `sm24-l68-schluessel-nach-rang.webp` | Z04 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `33bf41a34a3a1af06831ab4eb64c84ec98e2713e5b0fc2e0989943106322fe1e` |
+| L70 | `sm24-l70-foto-seite-1.webp` | M09 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `0e290965e3020140c155556fb027422e47614a4d4bda6b4bc8d93a2a6f7f2afe` |
+| L71 | `sm24-l71-foto-seite-2.webp` | M10 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `541b64fc569038aae661e98a7b390d3f09b10d56258543fbe0a2e424ed7b1d95` |

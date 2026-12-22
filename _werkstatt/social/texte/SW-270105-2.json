@@ -21,12 +21,12 @@
     },
     {
       "titel": "Unterlagen für die Planung",
-      "text": "Für die Planung brauchen wir unter anderem eine Liste der Türen mit Lage, die Zahl der Parteien und der Schlüssel je Partei sowie Fotos der eingebauten Zylinder."
+      "text": "Für die Planung brauchen wir unter anderem eine Liste der Türen mit Lage, die Zahl der Parteien und der Schlüssel je Partei sowie Bauform und Maße der eingebauten Zylinder, falls bekannt."
     }
   ],
   "caption_instagram": "Haustür, Keller, Müllraum und Wohnungen: In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung.\n\nVerliert ein Mieter einen Schlüssel, hängt das davon ab, welche Türen der Schlüssel öffnet. Im Schließplan sehen Sie es sofort. Danach entscheiden Sie, ob ein Zylinder getauscht wird.\n\nNachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag.\n\nNach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.",
   "caption_facebook": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
-  "caption_linkedin": "Für Hausverwaltungen beginnt die Planung mit dem Bedarf: Welche Türen gibt es, wer braucht sie, und wie viele Schlüssel fallen an?\n\nIn einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat. Bei Mieterwechsel prüfen Sie die Rückgabe der Schlüssel anhand des Schließplans.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung.\n\nNachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei elektronischem Zutritt klären Sie, wer Zutrittsdaten sieht und wie lange sie gespeichert bleiben.\n\nNach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.\n\nFür die Planung helfen unter anderem eine Liste der Türen mit Lage, die Zahl der Parteien und der Schlüssel je Partei sowie Fotos der eingebauten Zylinder.",
+  "caption_linkedin": "Für Hausverwaltungen beginnt die Planung mit dem Bedarf: Welche Türen gibt es, wer braucht sie, und wie viele Schlüssel fallen an?\n\nIn einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat. Bei Mieterwechsel prüfen Sie die Rückgabe der Schlüssel anhand des Schließplans.\n\nDer Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung.\n\nNachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Das gilt etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei elektronischem Zutritt klären Sie, wer Zutrittsdaten sieht und wie lange sie gespeichert bleiben.\n\nNach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das.\n\nFür die Planung helfen unter anderem eine Liste der Türen mit Lage, die Zahl der Parteien und der Schlüssel je Partei sowie Bauform und Maße der eingebauten Zylinder, falls bekannt.",
   "caption_google": "In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Sie bestätigen, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen.",
   "story_text": "Wohnanlage: Haustür, Keller und Wohnungen im Schließplan",
   "hashtags_thema": [
@@ -82,12 +82,12 @@
       "zitat": "Liste der Türen mit Lage, etwa Haustür, Keller, Müllraum, Technik und Wohnungen"
     },
     {
-      "aussage": "Parteien, Schlüssel und Fotos",
+      "aussage": "Parteien, Schlüssel und Bauform",
       "zitat": "Zahl der Parteien und der Schlüssel je Partei"
     },
     {
-      "aussage": "Fotos der Zylinder",
-      "zitat": "Fotos der eingebauten Zylinder"
+      "aussage": "Bauform und Maße der Zylinder",
+      "zitat": "Bauform und Maße der eingebauten Zylinder, falls bekannt"
     }
   ],
   "motiv": {

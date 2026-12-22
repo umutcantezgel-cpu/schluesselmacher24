@@ -89,9 +89,9 @@ beforeEach(() => {
 });
 
 describe('Seiten des Kundenkontos', () => {
-  it('stehen nicht in Suchmaschinen und geben keine Herkunft weiter', () => {
+  it('stehen nicht in Suchmaschinen und nennen anderen Seiten nur die Domain', () => {
     for (const { metadata } of Object.values(seiten)) {
-      expect(metadata).toMatchObject({ robots: { index: false, follow: false }, referrer: 'no-referrer' });
+      expect(metadata).toMatchObject({ robots: { index: false, follow: false }, referrer: 'strict-origin' });
     }
   });
 
@@ -159,7 +159,7 @@ describe('Seiten des Kundenkontos', () => {
     await expect(seiten.loeschen.default()).rejects.toThrow('WEITER /konto?ziel=loeschen');
     lage.sitzung = SITZUNG;
     const text = await html(await seiten.loeschen.default());
-    expect(text).toContain('soweit Aufbewahrungspflichten gelten');
+    expect(text).toContain('Ihre Bestellungen, Termine und Anfragen bleiben bei uns gespeichert.');
     expect(text).toMatch(/<input type="checkbox"[^>]*name="bestaetigt"[^>]*required|<input type="checkbox"[^>]*required[^>]*name="bestaetigt"/);
     expect(text).toContain('Konto endgültig löschen');
   });

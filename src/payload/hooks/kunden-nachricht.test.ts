@@ -153,8 +153,8 @@ describe('Nachricht an den Kunden', () => {
     expect((await versuch(FREI, { status: 'termin-bestaetigt' })).status).toBe(200);
   });
 
-  it('„Unterlagen fehlen“ schickt einen neuen persönlichen Link zum Hochladen und setzt den Nachweis auf „fehlt“ (E-07)', async () => {
-    const vorlage = vorlageFuer('unterlagen-fehlen', 'SM24-B-2026-0061')!;
+  it('„Nachweis fehlt“ schickt einen neuen persönlichen Link zum Hochladen und setzt den Nachweis auf „fehlt“ (E-07)', async () => {
+    const vorlage = vorlageFuer('nachweis-fehlt', 'SM24-B-2026-0061')!;
     const antwort = await kundenNachrichtHandler(req(vorlage));
     expect(antwort.status).toBe(200);
     const link = /\/bestellung\/61\?t=([\w-]+)/.exec(gesendet[0].text);
@@ -171,7 +171,7 @@ describe('Nachricht an den Kunden', () => {
 
   it('behält den bisherigen Link, wenn die Mail mit dem Hochladen scheitert (E-07)', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ message: 'kaputt' }), { status: 500 })));
-    expect((await kundenNachrichtHandler(req(vorlageFuer('unterlagen-fehlen', 'x')!))).status).toBe(502);
+    expect((await kundenNachrichtHandler(req(vorlageFuer('nachweis-fehlt', 'x')!))).status).toBe(502);
     const daten = update.mock.calls[0][0].data as Partial<Vorgaenge>;
     expect(daten).not.toHaveProperty('zugriffsHash');
     expect(daten).not.toHaveProperty('nachweis');
@@ -183,7 +183,7 @@ describe('Nachricht an den Kunden', () => {
       return { status: antwort.status, error: ((await antwort.json()) as { error?: string }).error };
     };
     expect(await fehler({ betreff: 'a', text: 'Hier: {hochladen}' })).toEqual({ status: 400, error: MELDUNG_HOCHLADEN_ABSATZ });
-    expect(await fehler(vorlageFuer('unterlagen-fehlen', 'x')!, vorgang({ status: 'abgeschlossen' }))).toEqual({ status: 400, error: MELDUNG_KEIN_HOCHLADEN });
+    expect(await fehler(vorlageFuer('nachweis-fehlt', 'x')!, vorgang({ status: 'abgeschlossen' }))).toEqual({ status: 400, error: MELDUNG_KEIN_HOCHLADEN });
     expect(gesendet).toHaveLength(0);
     expect(update).not.toHaveBeenCalled();
   });
@@ -204,7 +204,7 @@ describe('Nachricht an den Kunden', () => {
 
 describe('Vorlagen und Prüfung', () => {
   it('hat die fünf Vorlagen, kurz und ohne Gedankenstriche, mit Vorgangsnummer', () => {
-    expect(NACHRICHT_VORLAGEN.map((v) => v.id)).toEqual(['rueckfrage', 'unterlagen-fehlen', 'termin-verschieben', 'abholung-bereit', 'ausfuehrender-betrieb']);
+    expect(NACHRICHT_VORLAGEN.map((v) => v.id)).toEqual(['rueckfrage', 'nachweis-fehlt', 'unterlagen-fehlen', 'termin-verschieben', 'abholung-bereit', 'ausfuehrender-betrieb']);
     for (const v of NACHRICHT_VORLAGEN) {
       expect(`${v.betreff} ${v.text}`, v.id).not.toMatch(/[–—]| - /);
       expect(nachrichtPruefen(v.betreff, v.text), v.id).toBeNull();

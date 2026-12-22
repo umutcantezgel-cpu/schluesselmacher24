@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { MEDIENSTELLEN } from '@/bilder/medienstellen';
+import { bildAusRegister } from '@/bilder/register';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import type { StandardArticle } from '@/lib/types';
 
@@ -125,12 +127,16 @@ describe('Produktseite /bks-pz-88 (Shopvorgabe 10.12.2026, A-124)', () => {
 
   it('zeigt die Schnittansicht statt der früheren Erklärgrafiken: zwei Bilder mit eigenem Alternativtext (REQ-33)', async () => {
     const h = await html(Uebersicht);
-    expect(h).toContain('aria-label="Profilzylinder von der Seite, der Schlüssel steckt."');
-    expect(h).toContain('aria-label="Derselbe Profilzylinder im Schnitt: Fünf Stifte mit Federn, der passende Schlüssel hebt sie alle auf eine Höhe."');
+    // Eigene 3D-Bilder statt der Zeichnungen (E-19), immer beide Ansichten zusammen.
+    const [aussen, schnitt] = (['Z01', 'Z01-X'] as const).map((id) => bildAusRegister(MEDIENSTELLEN[id].bildId)!.alt);
+    expect(h).toContain(`alt="${aussen}"`);
+    expect(h).toContain(`alt="${schnitt}"`);
+    expect(aussen).not.toBe(schnitt);
     expect(h).toContain('data-schnittansicht');
     expect(h).not.toContain('Drei Zylinder');
     // Die alte Trennlinie ist weg: weder gestrichelt noch als Wort, auch nicht in Unterschrift und Alternativtext.
-    const ansicht = h.match(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*data-schnittansicht[\s\S]*?<\/figure>/)?.[0] ?? '';
+    const start = h.indexOf('data-schnittansicht');
+    const ansicht = h.slice(start, h.indexOf('</figcaption>', start));
     expect(ansicht).toContain('Schema, nicht maßstäblich.');
     expect(ansicht).not.toContain('stroke-dasharray');
     expect(h).not.toMatch(/Trennlinie/i);

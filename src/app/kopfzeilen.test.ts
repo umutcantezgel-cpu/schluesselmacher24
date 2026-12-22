@@ -159,13 +159,13 @@ describe('Kopfzeilen aus next.config.ts', () => {
     expect(quellen.map((datei) => datei.split(path.sep).join('/'))).toEqual(['components/berater/berater.tsx']);
   });
 
-  it('schickt von Seiten mit Zugangsschlüssel keinen Referer (A-169)', async () => {
+  it('nennt von Seiten mit Zugangsschlüssel nur die Domain, nie die Adresse mit dem Schlüssel (A-169, M-2112b)', async () => {
     const liste = await regeln();
     const trifft = (source: string, pfad: string) => pathToRegexp(source, [], { strict: true, sensitive: false, delimiter: '/' }).test(pfad);
     for (const adresse of ['/bestellung/abc', '/auftrag-bestaetigen/abc', '/autoschluessel/termin-buchen/abc', '/rechtliches/widerruf/erklaeren', '/konto', '/konto/anmelden', '/konto/vorgang/abc']) {
       const passend = liste.filter((r) => trifft(r.source, adresse));
       const letzte = passend.flatMap((r) => r.headers).filter((h) => h.key === 'Referrer-Policy').at(-1);
-      expect(letzte?.value, adresse).toBe('no-referrer');
+      expect(letzte?.value, adresse).toBe('strict-origin');
     }
     const start = liste.filter((r) => trifft(r.source, '/')).flatMap((r) => r.headers);
     expect(start.filter((h) => h.key === 'Referrer-Policy').at(-1)?.value).toBe('strict-origin-when-cross-origin');

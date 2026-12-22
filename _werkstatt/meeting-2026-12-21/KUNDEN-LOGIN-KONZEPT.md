@@ -136,7 +136,7 @@ Alle Werte sind Vorschläge. Sie stehen später an einer Stelle im Code.
 | Link einlösen je Anschluss | 20 in 15 Minuten | `allowRequest` |
 | Aufräumen | abgelaufene Links und Sitzungen täglich löschen | `api/cron/taeglich` |
 
-Seiten unter `/konto`: nicht im Suchindex, nicht zwischengespeichert, `Referrer-Policy: no-referrer`, Eintrag in `PRIVATE_PFADE`
+Seiten unter `/konto`: nicht im Suchindex, nicht zwischengespeichert, `Referrer-Policy: strict-origin`, Eintrag in `PRIVATE_PFADE`
 (keine Statistik, `src/components/statistik/google-analytics.tsx`) und in `src/app/robots.ts`.
 
 ## 8 · Bestehende Vorgänge übernehmen

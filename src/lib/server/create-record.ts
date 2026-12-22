@@ -12,11 +12,12 @@ import {
   type AusgangsBindung,
   type TerminSperre,
   type VorgangsAenderung,
+  type KundenSperre,
 } from '@/lib/data';
 import { AnlageAbgelehntFehler } from '@/lib/data/anlage-abgelehnt';
 import { nachweisBeimAnlegen } from '@/lib/nachweis/stand';
 import { buchungsOrt } from '@/lib/terminort';
-import { createPayment, storageStatus } from '@/lib/integrations';
+import { createPayment, paymentStatus, storageStatus } from '@/lib/integrations';
 import { quoteCarKeyService } from '@/lib/pricing';
 import { buildRecordId } from '@/lib/reference';
 import { VERLAUF } from '@/lib/zahlung/uebergaenge';
@@ -126,6 +127,20 @@ const ZU_VIELE_OFFENE_TERMINE =
   'Zu Ihrer E-Mail-Adresse sind bereits Termine offen, deren Anzahlung noch aussteht. Bitte schließen '
   + 'Sie zuerst deren Zahlung ab oder melden Sie sich bei uns — wir helfen gern weiter.';
 
+/** Ohne Online-Zahlung kann der Kunde nichts abschließen; dann zählen nur Termine, die das Team noch nicht bearbeitet hat. */
+const ZU_VIELE_UNBEARBEITETE_TERMINE =
+  'Zu Ihrer E-Mail-Adresse sind bereits Termine offen, die wir noch bearbeiten. Bitte warten Sie unsere '
+  + 'Rückmeldung ab oder melden Sie sich bei uns. Wir helfen gern weiter.';
+
+function kundenSperre(email: string): KundenSperre {
+  return {
+    email,
+    hoechstensOffen: OFFENE_TERMINE_JE_EMAIL,
+    abDatum: heuteInBerlin(),
+    ...(paymentStatus().configured ? {} : { nurUnbearbeitete: true }),
+  };
+}
+
 const PAYMENT_NOT_STARTED =
   'Die Online-Zahlung konnte gerade nicht gestartet werden. Ihre Angaben sind gespeichert; '
   + 'wir melden uns mit den Zahlungsinformationen.';
@@ -165,7 +180,7 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
       ...(input.ausgang ? { ausgang: input.ausgang } : {}),
       // Partnertermin ohne Zeitfenster mit Zahlung (FA-KERN-05): dieselbe Begrenzung je E-Mail-Adresse.
       ...(input.kind === 'termin' && !input.appointment && input.payment
-        ? { kunde: { email: input.contact.email, hoechstensOffen: OFFENE_TERMINE_JE_EMAIL, abDatum: heuteInBerlin() } }
+        ? { kunde: kundenSperre(input.contact.email) }
         : {}),
       aufbauen: (reference) => ({
         area: input.area,
@@ -230,7 +245,7 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
       return { ok: false, notices, error: SLOT_TAKEN };
     }
     if (error instanceof ZuVieleOffeneTermineFehler) {
-      return { ok: false, notices, error: ZU_VIELE_OFFENE_TERMINE };
+      return { ok: false, notices, error: paymentStatus().configured ? ZU_VIELE_OFFENE_TERMINE : ZU_VIELE_UNBEARBEITETE_TERMINE };
     }
     if (error instanceof AnlageAbgelehntFehler) {
       return { ok: false, notices, error: error.message };
@@ -325,7 +340,7 @@ async function startPayment(
       else if (result.status === 'offen') {
         verlauf = result.internalNote
           ? 'Zahlung offen – die Zahlungsinformationen erhalten Sie von uns.'
-          : 'Zahlung offen: kein Zahlungsdienstleister angebunden.';
+          : VERLAUF.ohneAnbindung;
       }
       if (verlauf) aenderung.timeline = [...aktuell.timeline, { at, actor: 'system', message: verlauf }];
       if (result.internalNote) {
@@ -402,7 +417,7 @@ async function slotLock(
   const blocked = await getCollection('blockedDays');
   return {
     datum: appointment.date,
-    ...(email ? { kunde: { email, hoechstensOffen: OFFENE_TERMINE_JE_EMAIL, abDatum: heuteInBerlin() } } : {}),
+    ...(email ? { kunde: kundenSperre(email) } : {}),
     istFrei: (existing) =>
       freeSlot({
         settings,

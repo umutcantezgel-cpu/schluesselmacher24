@@ -63,7 +63,7 @@ export function terminFreigabeMail({ vorgang, ergebnis, nachricht, kontext, term
       { art: 'knopf', href: terminLink, label: 'Termin wählen und verbindlich buchen' },
       {
         art: 'absatz',
-        text: `Über diesen persönlichen Link wählen Sie Ihren Termin und leisten die Anzahlung. ${ERST_MIT_BUCHUNG} Bitte geben Sie den Link nicht weiter.`,
+        text: `Über diesen persönlichen Link wählen Sie Ihren Termin. Dort steht auch, wie Sie die Anzahlung leisten. ${ERST_MIT_BUCHUNG} Bitte geben Sie den Link nicht weiter.`,
       },
     );
   } else {

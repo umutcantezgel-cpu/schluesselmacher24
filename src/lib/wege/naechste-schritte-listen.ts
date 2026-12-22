@@ -130,6 +130,6 @@ export const SCHRITTE_AUTOSCHLUESSEL_ANFRAGE: NaechsterSchritt[] = [
   },
   {
     titel: 'Termin buchen mit Anzahlung',
-    text: 'Über den Link wählen Sie Ihren Termin und leisten die Anzahlung, die wir voll auf den Preis anrechnen. Erst damit wird es verbindlich.',
+    text: 'Über den Link buchen Sie Ihren Termin mit einer Anzahlung, die wir voll auf den Preis anrechnen. Erst damit wird es verbindlich.',
   },
 ];

@@ -69,8 +69,10 @@ export default async function ZahlungPage() {
               : 'Die Zahlungsinformationen erhalten Sie mit unserer Bestätigung.'}
         </li>
         <li>
-          <strong>Termin für Autoschlüssel:</strong> Bei der Buchung leisten Sie die Anzahlung, den Rest zahlen Sie
-          beim Termin.
+          <strong>Termin für Autoschlüssel:</strong>{' '}
+          {online
+            ? 'Bei der Buchung leisten Sie die Anzahlung, den Rest zahlen Sie beim Termin.'
+            : 'Nach der Buchung erhalten Sie von uns die Angaben zur Anzahlung, den Rest zahlen Sie beim Termin.'}
           {partner && ' Vermitteln wir den Termin an einen Partnerbetrieb, zahlen Sie den Gesamtbetrag vorab.'}
         </li>
         <li>

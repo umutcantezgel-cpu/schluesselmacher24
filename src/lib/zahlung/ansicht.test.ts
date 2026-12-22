@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { BusinessRecord, PaymentInfo } from '@/lib/types';
 
 import { terminNochBezahlbar, zahlungsAnsicht } from './ansicht';
+import { VERLAUF } from './uebergaenge';
 
 const JETZT = new Date('2026-10-24T12:00:00.000Z');
 const UMFELD = { online: true, abbruch: false, rueckkehr: false, jetzt: JETZT };
@@ -82,6 +83,26 @@ describe('zahlungsAnsicht', () => {
       ton: 'info',
     });
     expect(zahlungsAnsicht(vorgang({}, { checkoutSessionId: undefined }), { ...UMFELD, online: false })?.knopf).toBeUndefined();
+  });
+
+  it('kündigt nach dem Storno keine Zahlung mehr an, auch ohne Online-Zahlung (E-08)', () => {
+    for (const online of [true, false]) {
+      expect(zahlungsAnsicht(vorgang({ status: 'storniert' }), { ...UMFELD, online })).toMatchObject({ titel: 'Storniert', text: 'Eine Zahlung ist nicht mehr nötig. Sie müssen nichts mehr tun.' });
+      expect(zahlungsAnsicht(termin({ status: 'storniert' }), { ...UMFELD, online })).toMatchObject({ titel: 'Termin nicht mehr reserviert', neuBuchen: true });
+    }
+  });
+
+  it('lässt einen Termin aus der Zeit ohne Online-Zahlung nicht verfallen, wenn sie später dazukommt (E-08)', () => {
+    const alt = termin(
+      { createdAt: '2026-10-22T12:00:00.000Z', timeline: [{ at: '2026-10-22T12:00:00.000Z', actor: 'system', message: VERLAUF.ohneAnbindung }] },
+      { checkoutSessionId: undefined, expiresAt: undefined },
+    );
+    const ansicht = zahlungsAnsicht(alt, UMFELD);
+    expect(ansicht).toMatchObject({ ton: 'info', titel: 'Zahlung noch offen' });
+    expect(ansicht?.text).toContain('Wir melden uns bei Ihnen');
+    expect(ansicht?.neuBuchen).toBeUndefined();
+    expect(zahlungsAnsicht({ ...alt, status: 'terminiert' }, UMFELD)?.titel).toBe('Anzahlung offen');
+    expect(zahlungsAnsicht({ ...alt, timeline: [] }, UMFELD)?.titel).toBe('Reservierung abgelaufen');
   });
 });
 

@@ -102,7 +102,11 @@ function cspBerater(): string {
     .join('; ');
 }
 
-/** Adressen, die einen Zugangsschlüssel tragen (Bestellung, Kundenkonto, Auftragsbestätigung, Terminbuchung, Widerruf). */
+/**
+ * Adressen, die einen Zugangsschlüssel tragen (Bestellung, Kundenkonto, Auftragsbestätigung, Terminbuchung, Widerruf).
+ * `strict-origin` nennt nur die Domain, nie Pfad oder Schlüssel. `no-referrer` wäre hier falsch: Der Browser schickt dann
+ * bei einem Formular ohne geladenes JavaScript „Origin: null“, und Next lehnt die Server-Aktion ab (M-2112b).
+ */
 const SEITEN_MIT_SCHLUESSEL = [
   '/bestellung/:path*',
   '/konto/:path*',
@@ -198,7 +202,7 @@ const nextConfig: NextConfig = {
       { source: '/_next/static/chunks/:datei(turbopack-worker-[\\w-]+\\.js)', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
       { source: '/_next/static/immutable/chunks/:datei(turbopack-worker-[\\w-]+\\.js)', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
       // Seiten mit Zugangsschlüssel in der Adresse (A-169): gar kein Referer, auch nicht der Ursprung.
-      ...SEITEN_MIT_SCHLUESSEL.map((source) => ({ source, headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] })),
+      ...SEITEN_MIT_SCHLUESSEL.map((source) => ({ source, headers: [{ key: 'Referrer-Policy', value: 'strict-origin' }] })),
       // Kundenkonto (E-14): nirgends zwischengespeichert. Das noindex steht in den Metadaten jeder Seite.
       { source: '/konto/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
       ...suchmaschinenKopfzeilen(),

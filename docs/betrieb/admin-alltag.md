@@ -54,7 +54,9 @@ Weitere Fälle:
 ### Mit Verlauf am Vorgang
 
 1. Im Vorgang rechts in der Seitenleiste auf **Nachricht an den Kunden** klicken.
-2. Unter **Vorlage** eine Vorlage wählen oder „Frei schreiben“. Es gibt Vorlagen für Rückfrage, Unterlagen fehlen, Termin verschieben und Abholung bereit.
+2. Unter **Vorlage** eine Vorlage wählen oder „Frei schreiben“. Es gibt Vorlagen für Rückfrage, Nachweis fehlt, Fotos oder andere Unterlagen fehlen, Termin verschieben und Abholung bereit.
+   - **Nachweis fehlt**: für Fahrzeugschein, Berechtigungsnachweis und Sicherungskarte. Der Kunde bekommt einen neuen persönlichen Link und lädt den Nachweis selbst hoch. Der Nachweis steht danach am Vorgang auf „fehlt“, auch wenn er vorher geprüft war.
+   - **Fotos oder andere Unterlagen fehlen**: für alles andere, etwa Fotos des Schlüssels oder Pläne. Der Kunde schickt sie als Antwort auf die E-Mail; am Nachweis ändert sich nichts.
 3. **Betreff** und **Text** anpassen. In den Vorlagen stehen leere Zeilen, in die Sie Ihre Frage oder die fehlenden Unterlagen schreiben.
 4. Anrede, Vorgangsnummer und Firmenangaben setzt die Mail selbst.
 5. Auf **Nachricht senden** klicken und die Rückfrage bestätigen.

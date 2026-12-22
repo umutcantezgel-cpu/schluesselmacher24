@@ -32,7 +32,7 @@ export const MELDUNG_BETRIEB_NICHT_FREI = (stand: string) =>
 export const MELDUNG_NICHT_ANGENOMMEN =
   'Der Partnerbetrieb hat den Auftrag noch nicht angenommen. Die Vorlage „Ihr ausführender Betrieb“ geht erst danach hinaus.';
 
-/** Vorlage „Unterlagen fehlen“ (E-07) an einem Vorgang, der zu Ende ist. */
+/** Vorlage „Nachweis fehlt“ (E-07) an einem Vorgang, der zu Ende ist. */
 export const MELDUNG_KEIN_HOCHLADEN =
   `Dieser Vorgang ist abgeschlossen, der Kunde kann nichts mehr hochladen. Bitte löschen Sie den Platzhalter ${HOCHLADEN_PLATZHALTER} aus dem Text.`;
 
@@ -139,7 +139,7 @@ export async function kundenNachrichtHandler(req: PayloadRequest): Promise<Respo
   const vorgang = vorgangZuSeite(doc);
   const einstellungen = await einstellungenLaden(req);
   const kontext = vorlagenKontext(einstellungen);
-  // Unterlagen fehlen (E-07): Der Kunde bekommt einen neuen persönlichen Link, der Nachweis steht danach auf „fehlt“.
+  // Nachweis fehlt (E-07): Der Kunde bekommt einen neuen persönlichen Link, der Nachweis steht danach auf „fehlt“.
   let neu: { token: string; hash: string } | undefined;
   if (gefuellt.text.includes(HOCHLADEN_PLATZHALTER)) {
     if (!gefuellt.text.split(/\n{2,}/).some((absatz) => absatz.trim() === HOCHLADEN_PLATZHALTER)) return json(400, { error: MELDUNG_HOCHLADEN_ABSATZ });

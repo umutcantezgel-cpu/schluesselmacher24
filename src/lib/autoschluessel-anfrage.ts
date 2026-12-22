@@ -57,9 +57,8 @@ export const ANFRAGE_WEITER =
   'Wir prüfen Ihre Angaben und Unterlagen und melden uns mit dem verbindlichen Preis und einem persönlichen Link, '
   + 'über den Sie Ihren Termin buchen.';
 
-/** Wann es verbindlich wird. */
-export const ERST_MIT_BUCHUNG =
-  'Verbindlich wird es erst, wenn Sie über diesen Link einen Termin wählen und die Anzahlung leisten.';
+/** Wann es verbindlich wird. Gilt mit und ohne Online-Zahlung (E-08): Wie die Anzahlung läuft, sagt die Buchungsseite. */
+export const ERST_MIT_BUCHUNG = 'Verbindlich wird es erst, wenn Sie über diesen Link einen Termin mit Anzahlung buchen.';
 
 /** In der Anfrage gibt es weder Termin noch Zahlung. */
 export const OHNE_TERMIN_OHNE_ZAHLUNG = 'In diesem Schritt wählen Sie keinen Termin und zahlen nichts.';
