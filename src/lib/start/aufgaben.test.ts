@@ -34,6 +34,12 @@ describe('AUFGABEN (Dokument 08, Abschnitt 5; Dokument 12, Abschnitt 3.1)', () =
     }
   });
 
+  it('nennt bei „Schlüssel nach Code“ die Beispiele Haustür, Briefkasten, Vorhangschloss und Spind, ohne „Möbel“ (REQ-12)', () => {
+    const kachel = AUFGABEN.find((a) => a.id === 'schluessel-nach-code')!;
+    expect(kachel.satz).toBe('Haustür, Briefkasten, Vorhangschloss, Spind');
+    expect(kachel.satz).not.toMatch(/Möbel/);
+  });
+
   it('hat kurze, sachliche Sätze ohne Preise, Zeiten oder Zahlen', () => {
     for (const aufgabe of AUFGABEN) {
       expect(aufgabe.satz.length).toBeLessThanOrEqual(60);

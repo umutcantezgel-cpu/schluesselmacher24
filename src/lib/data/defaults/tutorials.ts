@@ -153,7 +153,7 @@ export function tutorials(): Tutorial[] {
       slug: 'so-funktioniert-schluessel-nach-code',
       title: 'Wie funktioniert Schlüssel nach Code?',
       answer:
-        'Sie bestellen den Schlüssel über die Nummer, die auf Ihrem Schlüssel oder am Schloss steht. Ihren Schlüssel müssen Sie dafür nicht fotografieren. Bei einem geschützten Profil brauchen wir als Nachweis ein Foto Ihrer Sicherungskarte.',
+        'Sie bestellen den Schlüssel über die Nummer, die auf Ihrem Schlüssel oder am Schloss steht. Ihren Schlüssel müssen Sie dafür nicht fotografieren. Bei einem geschützten Profil brauchen wir als Nachweis Ihre Sicherungskarte, von vorn und von hinten fotografiert.',
       topic: 'schluessel-nach-code',
       steps: [
         {
@@ -166,7 +166,7 @@ export function tutorials(): Tutorial[] {
         },
         {
           heading: 'Bestellen',
-          text: 'Code eingeben, Stückzahl wählen, bezahlen. Bei geschütztem Profil laden Sie ein Foto der Sicherungskarte hoch. Sie ist Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen.',
+          text: 'Code eingeben, Stückzahl wählen, bezahlen. Bei geschütztem Profil laden Sie die Sicherungskarte von vorn und von hinten hoch. Sie ist Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen.',
         },
         {
           heading: 'Fertigung',

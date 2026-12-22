@@ -9,6 +9,7 @@ import { getVisual, schmaleFassung } from '@/components/visual/registry';
 import type { ImageSlot, UploadSteckplatz, VisualRef } from '@/lib/types';
 import { visualFuerMotiv, visualFuerSteckplatz } from '@/lib/visual/motiv';
 
+import { ZYLINDER_PHOTO_SLOTS } from '@/components/autoschluessel/foto-plaetze-zylinder';
 import { KEY_PHOTO_SLOTS, REGISTRATION_EXAMPLE } from '@/components/autoschluessel/optionen';
 import { BEISPIEL_ERSATZNACHWEIS, BEISPIEL_FAHRZEUGSCHEIN, BEISPIEL_TYPENSCHILD } from '@/components/fahrzeug-anfrage/kern';
 
@@ -99,7 +100,7 @@ const GELIEFERT: Record<string, ImageSlot[]> = {
   BEISPIEL_ERSATZNACHWEIS: [BEISPIEL_ERSATZNACHWEIS],
   BEISPIEL_TYPENSCHILD: [BEISPIEL_TYPENSCHILD],
   REGISTRATION_EXAMPLE: [REGISTRATION_EXAMPLE],
-  'slot.example': KEY_PHOTO_SLOTS.map((s) => s.example),
+  'slot.example': [...KEY_PHOTO_SLOTS, ...ZYLINDER_PHOTO_SLOTS].map((s) => s.example),
 };
 
 /** Eine Bildstelle als Objektliteral im Quelltext: Motiv und ausdrückliche Zeichnung. */

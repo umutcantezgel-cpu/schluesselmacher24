@@ -109,7 +109,7 @@ export interface FahrzeugWahl {
 }
 
 const HINWEIS: Record<FahrzeugZiel['art'], string> = {
-  gepflegt: 'Preis und Termin online',
+  gepflegt: 'Online anfragen',
   marke: 'Termin nach Prüfung Ihrer Angaben',
   anfrage: 'Anfrage mit Fahrzeugschein und drei Schlüsselfotos',
 };
@@ -117,7 +117,7 @@ const HINWEIS: Record<FahrzeugZiel['art'], string> = {
 /**
  * Fahrzeugsuche über den Pkw-Katalog (G-14): Marke und Modell in einem Feld, Tippfehler erlaubt,
  * gewichtet nach Bestand. Der Katalog kommt erst beim ersten Gebrauch aus `katalogAdresse` (A-047). Ein
- * Treffer führt je nach Datenlage in den Weg mit Preis und Anzahlung, in „Modell nicht aufgeführt“ oder
+ * Treffer führt je nach Datenlage in die kostenlose Anfrage, in „Modell nicht aufgeführt“ oder
  * in die Anfrage (G-15). „Nicht dabei“ führt immer in die Anfrage. Mit `onVorschlag` meldet die Suche den
  * ersten wählbaren Treffer, damit „Weiter“ ihn übernehmen kann (A-025); er trägt dann die Marke
  * „Vorschlag“. Ohne `mitQuelle` steht die Quelle des Katalogs nicht hier, sondern beim Aufrufer.

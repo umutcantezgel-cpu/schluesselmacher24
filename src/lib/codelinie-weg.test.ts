@@ -37,7 +37,7 @@ describe('Berechtigungsnachweis (R13)', () => {
 
   it('mit Pflichtfoto: nennt die Linien und die Sicherungskarte', () => {
     const text = nachweisSaetze([linie(0, { availability: 'lieferbar', photoUpload: 'pflicht' })]).join(' ');
-    expect(text).toContain('brauchen wir ein Foto der Sicherungskarte');
+    expect(text).toContain('brauchen wir die Sicherungskarte von vorn und von hinten');
     expect(text).toContain('Die Karte zeigt, dass Sie diesen Schlüssel bestellen dürfen.');
   });
 

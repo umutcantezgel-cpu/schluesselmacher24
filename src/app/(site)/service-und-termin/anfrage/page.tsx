@@ -63,7 +63,7 @@ export default async function AnfragePage(props: {
         title={codeAnfrage ? 'Code anfragen' : 'Anfrage zu einer Leistung'}
         lead={
           codeAnfrage
-            ? 'Nennen Sie Hersteller oder Schloss, den Code wie aufgedruckt und die Stückzahl. Wir prüfen den Code und melden uns mit einem Angebot oder einer Rückfrage.'
+            ? 'Nennen Sie den Hersteller, den Code genau wie aufgedruckt und die Stückzahl. Wir prüfen den Code und melden uns mit einem Angebot oder einer Rückfrage.'
             : artikelText && !fahrzeugText
               ? `Ihre Anfrage zu „${artikelText}“. Wählen Sie den Fachbereich und beschreiben Sie kurz, worum es geht. Wir melden uns mit einer Einschätzung.`
               : 'Wählen Sie den Fachbereich und beschreiben Sie kurz, worum es geht. Wir melden uns mit einer Einschätzung.'

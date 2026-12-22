@@ -123,7 +123,7 @@
     },
     {
       "heading": "Ihre Berechtigung bei der Bestellung",
-      "text": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen. Sie geben den Code ein, wählen die Stückzahl und bezahlen. Bei geschützten Profilen laden Sie zusätzlich ein Foto der Sicherungskarte hoch. Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen.",
+      "text": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen. Sie geben den Code ein, wählen die Stückzahl und bezahlen. Bei geschützten Profilen laden Sie zusätzlich die Sicherungskarte von vorn und von hinten hoch. Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen.",
       "quelle": [
         "content/lexikon.json#schluesselcode",
         "content/rubriken.json#schluessel-nach-code"

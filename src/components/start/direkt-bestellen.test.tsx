@@ -179,3 +179,15 @@ describe('DirektBestellen (A-110)', () => {
     expect(html).not.toContain('application/ld+json');
   });
 });
+
+describe('DirektBestellen: Fläche des Abschnitts (REQ-01)', () => {
+  function flaeche(html: string): string[] {
+    const tag = html.match(/<section[^>]*aria-labelledby="direkt-titel"[^>]*>/)?.[0] ?? '';
+    return (tag.match(/class="([^"]*)"/)?.[1] ?? '').split(/\s+/);
+  }
+
+  it('ist standardmäßig hell und wird mit tone="muted" getönt', () => {
+    expect(flaeche(renderToStaticMarkup(<DirektBestellen {...props()} />))).toContain('bg-surface');
+    expect(flaeche(renderToStaticMarkup(<DirektBestellen {...props({ tone: 'muted' })} />))).toContain('bg-surface-muted');
+  });
+});

@@ -104,7 +104,7 @@ export default async function MakePage(props: PageProps) {
   const models = [...make.models].sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const kinds = keyKindsOfMake(make);
   const onSiteCount = models.filter((m) => m.requiresVehicleOnSite).length;
-  // Preise je Modell wie im Termin-Assistenten; Vorlauf über alle Modelle und Leistungen. Die Anzahlung gehört zur
+  // Preise je Modell aus den Preisregeln; Vorlauf über alle Modelle und Leistungen. Die Anzahlung gehört zur
   // verbindlichen Buchung nach der Freigabe: deren Vorschlag aus den Einstellungen, nie aus den Preisregeln (B28-AUTO-01B).
   const preiseJeModell = new Map(
     models.map((model) => [model.id, leistungsPreise(make, model, { services, rules, booking: settings.booking })]),
@@ -149,7 +149,7 @@ export default async function MakePage(props: PageProps) {
         art="erzaehl"
         eyebrow="Fahrzeugmarke"
         title={`Autoschlüssel für ${markeImTitel}`}
-        lead={`Für ${aufzaehlung(models.map((m) => m.name))} sehen Sie Baujahre, Schlüsselarten und Preise. Es sind dieselben Preise wie bei der Terminanfrage.`}
+        lead={`Für ${aufzaehlung(models.map((m) => m.name))} sehen Sie Baujahre, Schlüsselarten und Preise. Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.`}
         crumbs={crumbs}
         actions={
           <ButtonLink href={`/autoschluessel/anfrage?marke=${make.slug}`} pfeil>
@@ -395,7 +395,7 @@ export default async function MakePage(props: PageProps) {
             <SectionHeading
               id="make-weiter"
               title="Der nächste Schritt"
-              lead={`Wählen Sie Ihr ${make.name}-Modell und laden Sie Fahrzeugschein und Schlüsselfotos hoch. Sind alle Schlüssel verloren, entfallen die Fotos. Den Preis oder Preisrahmen sehen Sie vor der Buchung.`}
+              lead={`Wählen Sie Ihr ${make.name}-Modell und laden Sie Fahrzeugschein und Schlüsselfotos hoch. Sind alle Schlüssel verloren, entfallen die Fotos. Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.`}
             />
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={`/autoschluessel/anfrage?marke=${make.slug}`} size="lg" pfeil>

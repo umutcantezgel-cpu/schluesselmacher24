@@ -2,7 +2,15 @@ import { describe, expect, it } from 'vitest';
 
 import type { DateiStand } from '@/components/forms/upload-stand';
 
-import { schluesselfotosFreiwillig, unterlagenSchrittErfuellt, unterlagenUploadGescheitert, type DateienJeFeld } from './unterlagen-pruefung';
+import {
+  fehlendeFotosSatz,
+  reichtNach,
+  schluesselfotosFreiwillig,
+  unterlagenFehler,
+  unterlagenSchrittErfuellt,
+  unterlagenUploadGescheitert,
+  type DateienJeFeld,
+} from './unterlagen-pruefung';
 
 /** Datei ohne Upload-Stand, wie bisher gezählt. */
 const DATEI: DateiStand & { name: string } = { name: 'foto.jpg' };
@@ -84,5 +92,33 @@ describe('Unterlagen im Autoschlüssel-Assistenten', () => {
     const totalverlust = { workingKeys: 0, keinSchluesselMehr: true, entitlementConfirmed: true };
     expect(unterlagenSchrittErfuellt('schluesselfotos', totalverlust, mitFehler)).toBe(true);
     expect(unterlagenUploadGescheitert('schluesselfotos', totalverlust, mitFehler)).toBe(false);
+  });
+
+  // REQ-08: Die Anfrage geht ohne Zulassungsbescheinigung, wenn der Kunde sie ausdrücklich nachreicht.
+  it('lässt den Fahrzeugschein nur mit der ausdrücklichen Angabe „nachreichen“ weg, die Berechtigung nie', () => {
+    const nachreichen = { workingKeys: 1, keinSchluesselMehr: false, entitlementConfirmed: true, unterlagenNachreichen: true };
+    expect(unterlagenSchrittErfuellt('fahrzeugschein', nachreichen, dateien())).toBe(true);
+    expect(unterlagenSchrittErfuellt('fahrzeugschein', { ...nachreichen, unterlagenNachreichen: false }, dateien())).toBe(false);
+    expect(unterlagenSchrittErfuellt('fahrzeugschein', { ...nachreichen, entitlementConfirmed: false }, dateien())).toBe(false);
+    expect(unterlagenFehler('fahrzeugschein', { ...nachreichen, entitlementConfirmed: false, unterlagenNachreichen: false }, dateien()).map((f) => f.feld)).toEqual(['fahrzeugschein', 'berechtigung']);
+    // Die Schlüsselfotos lockert das Nachreichen nicht.
+    expect(unterlagenSchrittErfuellt('schluesselfotos', nachreichen, dateien())).toBe(false);
+  });
+
+  it('vermerkt das Nachreichen nur, solange keine nutzbare Datei da ist', () => {
+    expect(reichtNach({ unterlagenNachreichen: true }, dateien())).toBe(true);
+    expect(reichtNach({ unterlagenNachreichen: true }, { ...dateien(), fahrzeugschein: [GESCHEITERT] })).toBe(true);
+    expect(reichtNach({ unterlagenNachreichen: true }, dateien({ fahrzeugschein: 1 }))).toBe(false);
+    expect(reichtNach({ unterlagenNachreichen: false }, dateien())).toBe(false);
+    expect(reichtNach({}, dateien())).toBe(false);
+  });
+
+  it('nennt die fehlenden Aufnahmen; ohne funktionierenden Schlüssel auch den anderen Ausweg', () => {
+    const angaben = { workingKeys: 1, keinSchluesselMehr: false, entitlementConfirmed: false };
+    const fehler = unterlagenFehler('schluesselfotos', angaben, dateien({ rueckseite: 1 }));
+    expect(fehler.map((f) => f.feld)).toEqual(['foto-schluessel-vorderseite', 'foto-schluessel-spitze']);
+    expect(fehlendeFotosSatz(fehler, 1)).toBe('Es fehlen noch Fotos: Seite 1, Spitze von vorn.');
+    expect(fehlendeFotosSatz(fehler, 0)).toContain('Oder bestätigen Sie, dass Sie keinen Schlüssel mehr haben.');
+    expect(fehlendeFotosSatz([], 0)).toBe('');
   });
 });

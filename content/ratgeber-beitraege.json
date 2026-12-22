@@ -2612,7 +2612,7 @@
         },
         {
           "heading": "Code, Stückzahl und Nachweis halten Sie bereit",
-          "text": "Bereiten Sie drei Dinge vor: den Code, die Stückzahl und den Nachweis. Bei der Anfrage nennen Sie Hersteller oder Schloss, den Code und die Stückzahl. Sie bestätigen außerdem, dass Sie den Schlüssel nachmachen lassen dürfen. Die Prüfung des Berechtigungsnachweises findet vor Beginn der Arbeit statt. Bei der Bestellung geben Sie den Code ein, wählen die Stückzahl und bezahlen. Bei einem geschützten Profil laden Sie ein Foto der Sicherungskarte hoch. Danach fertigen wir den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen. Ihren Originalschlüssel müssen Sie dafür nicht einsenden.",
+          "text": "Bereiten Sie drei Dinge vor: den Code, die Stückzahl und den Nachweis. Bei der Anfrage nennen Sie den Hersteller, den Code und die Stückzahl. Sie bestätigen außerdem, dass Sie den Schlüssel nachmachen lassen dürfen. Die Prüfung des Berechtigungsnachweises findet vor Beginn der Arbeit statt. Bei der Bestellung geben Sie den Code ein, wählen die Stückzahl und bezahlen. Bei einem geschützten Profil laden Sie die Sicherungskarte von vorn und von hinten hoch. Danach fertigen wir den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen. Ihren Originalschlüssel müssen Sie dafür nicht einsenden.",
           "quelle": [
             "content/berater/themen/schluessel-nach-code.md",
             "content/tutorials.json#so-funktioniert-schluessel-nach-code",
@@ -3611,7 +3611,7 @@
       "body": [
         {
           "heading": "Das Schloss bestimmt den Schlüssel",
-          "text": "Für den Schlüssel ist nicht das Fahrrad wichtig, sondern das Schloss. Gemeint sind Rahmenschloss, Bügelschloss, Faltschloss oder das Schloss am Akku eines E-Bikes. Die Anfrage fragt deshalb nach dem Schloss, und das Feld dafür heißt Schlossart oder Modell. Die Art nennen Sie als freiwillige Angabe, zum Beispiel Rahmenschloss oder Schloss am Akku. Hersteller und Baujahr des Fahrrads verlangt die Anfrage nicht. Wer die Art nicht kennt, lässt das Feld frei.",
+          "text": "Für den Schlüssel ist nicht das Fahrrad wichtig, sondern das Schloss. Gemeint sind Rahmenschloss, Bügelschloss, Faltschloss oder das Schloss am Akku eines E-Bikes. Die Anfrage fragt deshalb nach dem Schloss, und das Feld dafür heißt Bauform oder Modell. Die Bauform nennen Sie als freiwillige Angabe, zum Beispiel Rahmenschloss oder Schloss am Akku. Hersteller und Baujahr des Fahrrads verlangt die Anfrage nicht. Wer die Bauform nicht kennt, lässt das Feld frei.",
           "quelle": [
             "src/app/(site)/fahrradschluessel/page.tsx",
             "content/berater/themen/fahrradschluessel.md",
@@ -3903,7 +3903,7 @@
         },
         {
           "heading": "Diese Angaben halten Sie bereit",
-          "text": "Halten Sie einen gültigen amtlichen Ausweis bereit. Der Ausweis gehört der Person, die den Auftrag erteilt. Ergänzen Sie die Fahrzeugdaten mit Marke, Modell und Baujahr. Daran sehen wir, welche Technik in der Tür verbaut ist. Sagen Sie uns, wo das Fahrzeug steht und unter welcher Nummer wir Sie erreichen. Sagen Sie außerdem, ob der Schlüssel im Fahrzeug liegt, verloren oder abgebrochen ist. Davon hängt ab, was nach der Öffnung nötig ist. Die Zulassungsbescheinigung Teil I, im Alltag der Fahrzeugschein, gehört ebenfalls dazu. Wenn noch ein Schlüssel da ist, kommen Fotos davon dazu.",
+          "text": "Halten Sie einen gültigen amtlichen Ausweis bereit. Der Ausweis gehört der Person, die den Auftrag erteilt. Ergänzen Sie die Fahrzeugdaten mit Marke, Modell und Baujahr. Daran sehen wir, welche Technik in der Tür verbaut ist. Sagen Sie uns, wo das Fahrzeug steht und unter welcher Nummer wir Sie erreichen. Sagen Sie außerdem, ob der Schlüssel im Fahrzeug liegt, verloren oder abgebrochen ist. Davon hängt ab, was nach der Öffnung nötig ist. Die Zulassungsbescheinigung Teil I, im Alltag der Fahrzeugschein, gehört ebenfalls dazu. Fotos eines Schlüssels gehören erst zur Anfrage für einen Ersatzschlüssel.",
           "quelle": [
             "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx",
             "content/berater/themen/notoeffnung-und-service.md",
@@ -3921,12 +3921,10 @@
           ]
         },
         {
-          "heading": "Der nächste Schritt führt über die Anfrage",
-          "text": "Im nächsten Schritt geben Sie Ihr Fahrzeug an. Die Fahrzeugöffnung ist dabei schon ausgewählt. Sie laden ein Foto Ihres Fahrzeugscheins hoch und, wenn noch einer da ist, Fotos Ihres Schlüssels. Den Preis oder Preisrahmen sehen Sie, bevor Sie verbindlich buchen. Den Termin fragen Sie über den Knopf „Termin anfragen“ an. Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Den Nachweis prüfen wir zusätzlich vor Ort. Sind Sie gerade ausgesperrt und haben Fahrzeugschein oder Schlüssel nicht zur Hand, nutzen Sie bitte unseren Kontakt.",
+          "heading": "Der nächste Schritt führt über den Kontakt",
+          "text": "Rufen Sie uns an oder schreiben Sie uns über das Formular auf unserer Kontaktseite. Dort finden Sie auch unsere Erreichbarkeit. Nennen Sie Marke, Modell und Baujahr, den Standort des Fahrzeugs und Ihre Telefonnummer. Den Preis nennen wir Ihnen, bevor Sie uns beauftragen. Ihren Ausweis und den Fahrzeugschein prüfen wir vor Ort, bevor wir mit der Öffnung beginnen. Ist der Schlüssel verloren, fragen Sie den Ersatzschlüssel gesondert an. Den planen wir als eigenen Auftrag.",
           "quelle": [
-            "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx",
-            "content/rubriken.json#autoschluessel",
-            "content/seo.json"
+            "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx"
           ]
         }
       ],
@@ -3935,8 +3933,8 @@
         "ratio": "16/9"
       },
       "nextStep": {
-        "href": "/autoschluessel/anfrage",
-        "label": "Anfrage für Autoschlüssel starten"
+        "href": "/autoschluessel/fahrzeugoeffnung",
+        "label": "Zur Fahrzeugöffnung"
       },
       "seo": {
         "title": "Auto zugefallen: Fahrzeugöffnung und Nachweis",

@@ -8,11 +8,13 @@
  * ihre Auswahlwerte und Zahlen wie die Kundenmail; Freitext steht im Vorgangsblatt (PDF) und im Backend.
  */
 
+import { KEIN_ANLIEGEN, istAutoschluesselAnfrage } from '../../autoschluessel-anfrage';
 import { KATEGORIE_LABEL } from '../../druckansichten';
 import type { BusinessRecord } from '../../types';
 import { projektMailZeilen } from '../../projektanfrage/mail';
+import { NACHWEIS_FEHLT, nachweisNachzureichen } from '../../server/unterlagen-pflicht';
 import { dateiBezeichnung } from '../../wege/nachweis';
-import { baueMail, type MailInhalt } from '../html';
+import { baueMail, type Baustein, type MailInhalt } from '../html';
 import { ART_LABEL, BEREICH_LABEL, terminZeilen, zahlungsZeilen, type VorlagenKontext } from './gemeinsam';
 
 export interface BetriebNeuerVorgangDaten {
@@ -31,6 +33,9 @@ const ANHANG_ABSATZ: Record<'angehaengt' | 'fehlgeschlagen', string> = {
   fehlgeschlagen: 'Das Vorgangsblatt konnte nicht als PDF erzeugt werden. Im Backend können Sie es abrufen. Kontaktdaten, Angaben und Unterlagen stehen dort.',
 };
 
+/** Vorgangsnummer groß im Kopf der Teammail (REQ-11). */
+const nummer = (vorgang: BusinessRecord): Baustein => ({ art: 'nummer', label: 'Vorgangsnummer', nummer: vorgang.reference });
+
 export function betriebNeuerVorgang({ vorgang, adminUrl, kontext, anhang }: BetriebNeuerVorgangDaten): MailInhalt {
   const name = [vorgang.contact.firstName, vorgang.contact.lastName].filter(Boolean).join(' ');
   if (vorgang.kind === 'partner') return partnerBewerbung(vorgang, name, adminUrl, kontext);
@@ -42,16 +47,17 @@ export function betriebNeuerVorgang({ vorgang, adminUrl, kontext, anhang }: Betr
     anrede: 'Hallo Team,',
     bausteine: [
       { art: 'absatz', text: 'über die Website ist ein neuer Vorgang eingegangen.' },
+      nummer(vorgang),
       {
         art: 'felder',
         zeilen: [
-          ['Vorgangsnummer', vorgang.reference],
           ['Art', ART_LABEL[vorgang.kind]],
           ['Bereich', BEREICH_LABEL[vorgang.area] ?? vorgang.area],
           ['Name', name],
           ...terminZeilen(vorgang, kontext.firma),
           ...zahlungsZeilen(vorgang),
           ...unterlagenZeilen(vorgang),
+          ...autoAnfrageZeilen(vorgang),
         ],
       },
       ...(projekt?.length ? [{ art: 'ueberschrift' as const, text: 'Projektangaben' }, { art: 'felder' as const, zeilen: projekt }] : []),
@@ -76,6 +82,19 @@ export function unterlagenZeilen(vorgang: Pick<BusinessRecord, 'uploads'>): Arra
   return [['Unterlagen', [...anzahl].map(([name, n]) => (n > 1 ? `${name} (${n})` : name)).join(', ')]];
 }
 
+/**
+ * Kostenlose Autoschlüssel-Anfrage: der fehlende Nachweis (REQ-08) und ein leeres Anliegen (REQ-09), damit niemand
+ * danach sucht. Den Text eines Anliegens nennt die Mail nicht; er steht im Vorgangsblatt und im Backend.
+ */
+function autoAnfrageZeilen(vorgang: BusinessRecord): Array<[string, string]> {
+  if (!istAutoschluesselAnfrage(vorgang)) return [];
+  const anliegen = vorgang.payload.note;
+  return [
+    ...(nachweisNachzureichen(vorgang) ? [['Fahrzeugschein', NACHWEIS_FEHLT] as [string, string]] : []),
+    ...(typeof anliegen === 'string' && anliegen.trim() ? [] : [['Anliegen', KEIN_ANLIEGEN] as [string, string]]),
+  ];
+}
+
 /** Bewerbung über „Partner werden“ (Erg. Leitfaden §7): Firma statt Bereich, Hinweis auf die Prüfung. */
 function partnerBewerbung(vorgang: BusinessRecord, name: string, adminUrl: string, kontext: VorlagenKontext): MailInhalt {
   const firma = vorgang.contact.company?.trim();
@@ -85,10 +104,10 @@ function partnerBewerbung(vorgang: BusinessRecord, name: string, adminUrl: strin
     anrede: 'Hallo Team,',
     bausteine: [
       { art: 'absatz', text: 'über „Partner werden“ ist eine neue Bewerbung als Partnerbetrieb eingegangen.' },
+      nummer(vorgang),
       {
         art: 'felder',
         zeilen: [
-          ['Vorgangsnummer', vorgang.reference],
           ['Art', ART_LABEL.partner],
           ...(firma ? ([['Firma', firma]] as Array<[string, string]>) : []),
           ['Ansprechpartner', name],

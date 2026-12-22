@@ -26,14 +26,14 @@ interface NachbestellenAbschnittProps {
 
 /**
  * Nachbestellweg für Schließungen mit Sicherungskarte (Leitfaden Kap. 09/10): weitere Schlüssel
- * nach Code, mit Foto der Karte. Texte aus der Codelinie und der Katalog-Option „Sicherungskarte“.
+ * nach Code, mit beiden Seiten der Karte. Texte aus der Codelinie und der Katalog-Option „Sicherungskarte“.
  */
 export function NachbestellenAbschnitt({ linie, tone = 'default' }: NachbestellenAbschnittProps) {
   const punkte = [
     linie
       ? `Code der Schließung eingeben (${linie.codeFormatLabel}).`
       : 'Code der Schließung nennen. Er steht auf der Sicherungskarte.',
-    linie?.photoUploadHint ?? 'Foto Ihrer Sicherungskarte hochladen.',
+    linie?.photoUploadHint ?? 'Sicherungskarte von vorn und von hinten fotografieren und hochladen.',
     'Nachschlüssel werden nur gegen Vorlage der Sicherungskarte gefertigt.',
   ];
 

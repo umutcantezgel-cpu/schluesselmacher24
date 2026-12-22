@@ -184,7 +184,7 @@ const FALLBACK_FAQ = [
     answer:
       'In der Regel nicht. Ein digitaler Zylinder ersetzt meist den vorhandenen Zylinder, ein '
       + 'elektronischer Beschlag den vorhandenen Beschlag. Ob das bei Ihrer Tür geht, hängt von '
-      + 'Maßen, Schlossart und Einbau ab. Das klären wir vor dem Angebot.',
+      + 'Maßen, Türstärke und Einbau ab. Das klären wir vor dem Angebot.',
   },
   {
     question: 'Was passiert, wenn eine Karte oder ein Transponder verloren geht?',

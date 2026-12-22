@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 
-import type { CodeLine, ImageSlot, UploadRef, Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
+import type { CodeLine, UploadRef, Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
 import { unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents, formatNumber } from '@/lib/format';
-import { cn } from '@/lib/cn';
 import { useCartStore } from '@/lib/store/cart';
 import { VERSANDPARTNER_SATZ } from '@/lib/versand/versandpartner';
+import { BriefkastenHinweis, istBriefkastenLinie } from '@/components/recht/briefkasten-hinweis';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
@@ -17,17 +17,17 @@ import { Button, ButtonLink } from '@/components/ui/button';
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { Kaufbox } from '@/components/shop/kaufbox';
 import { KaufLeiste } from '@/components/shop/kauf-leiste';
-import { Field } from '@/components/forms/field';
-import { TextInput } from '@/components/forms/controls';
+import { LEERE_SCHLUESSELFOTOS, SchluesselFotoFelder, type SchluesselFotos } from '@/components/autoschluessel/schluessel-fotos';
+import { KartenNachweis, LEERE_KARTENFOTOS, fehlendeKartenseiten, type KartenFotos } from '@/components/forms/karten-nachweis';
 import { alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
-import { aktuellerStand, hatNutzbareDatei, mitUploadHinweis, uploadGescheitert } from '@/components/forms/upload-stand';
-import { PhotoUploadAlleZeichnungen as PhotoUpload } from '@/components/forms/photo-upload-voll';
-import { codeFotoKategorie } from '@/lib/wege/nachweis';
-import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
-import { GlyphHaken } from '@/components/visual/glyphen/haken';
+import { aktuelleFelder, hatNutzbareDatei, mitUploadHinweis, uploadGescheitert } from '@/components/forms/upload-stand';
+import { KARTEN_LABEL, SCHLUESSEL_STECKPLAETZE, codeVerlangtKarte, type KartenAntwort } from '@/lib/wege/nachweis';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphWarenkorb } from '@/components/visual/glyphen/warenkorb';
 import { LiveSchluessel } from '@/components/visual/interaktiv/live-schluessel';
+
+import { CodeFeld } from './code-feld';
+import { StaffelTabelle } from './staffel-tabelle';
 
 export interface BestellFormularProps {
   line: CodeLine;
@@ -56,8 +56,8 @@ export interface BestellFormularProps {
  * Zeichen bemängelt.
  *
  * Aufbau wie eine Kaufbox (A-110, Plan E1-06): Preis je Stück oben, Staffel,
- * Codefeld, Berechtigungsnachweis, dann Stückzahl und Knopf in einer Zeile.
- * Felder, Prüfungen und das Absenden bleiben unverändert.
+ * Codefeld, bei Briefkästen der Haftungshinweis (REQ-21), drei empfohlene
+ * Schlüsselfotos (REQ-16) und Sicherungskarte (REQ-18, R13), dann Stückzahl und Knopf.
  */
 export function BestellFormular({
   line,
@@ -71,8 +71,9 @@ export function BestellFormular({
   const [code, setCode] = useState(anfangsCode ?? '');
   const [touched, setTouched] = useState(false);
   const [qty, setQty] = useState(1);
-  const [photos, setPhotos] = useState<PickedFile[]>([]);
-  const [photoTouched, setPhotoTouched] = useState(false);
+  const [fotos, setFotos] = useState<SchluesselFotos>(LEERE_SCHLUESSELFOTOS);
+  const [karte, setKarte] = useState<KartenFotos>(LEERE_KARTENFOTOS);
+  const [kartenAntwort, setKartenAntwort] = useState<KartenAntwort>('');
   const [added, setAdded] = useState(false);
 
   // Kennungen für Box, Kaufleiste und die Verknüpfung von Knopf und Sperrgrund (A-110).
@@ -82,10 +83,11 @@ export function BestellFormular({
   const sperrId = `${kennung}-sperrgrund`;
   const mengeId = `${kennung}-menge`;
   const mengeHinweisId = `${kennung}-menge-hinweis`;
-  const nachweisId = `${kennung}-nachweis`;
   /** Bereich des Pflichtnachweises; Sprung- und Fokusziel der Kaufleiste, wenn nur noch das Foto fehlt (A-110). */
   const nachweisBereichId = `${kennung}-nachweis-bereich`;
   const bestaetigungId = `${kennung}-bestaetigt`;
+  const fotoHinweisId = `${kennung}-foto-hinweis`;
+  const briefkastenId = `${kennung}-briefkasten`;
   // Die Kaufleiste setzt den Fokus auf das Codefeld (A-110); dessen Kennung kommt aus der Feld-Hülle und steht erst nach dem Mount fest.
   const [codeFeldId, setCodeFeldId] = useState<string | undefined>(undefined);
   const codeFeldRef = useCallback((feld: HTMLInputElement | null) => setCodeFeldId(feld?.id), []);
@@ -126,10 +128,13 @@ export function BestellFormular({
   // Unpassender Code: Weg in die Code-Anfrage (FA-11-17), mit Code und Linie vorbelegt.
   const anfrageZeigen = touched && trimmed !== '' && !codeValid;
 
-  const showPhotoUpload = line.photoUpload !== 'nein';
-  const photoRequired = line.photoUpload === 'pflicht';
-  // Ein gescheiterter Upload zählt nicht als Foto der Karte (FA-QA-01-UPLOAD).
-  const photoMissing = photoRequired && !hatNutzbareDatei(photos);
+  const mitFotos = line.photoUpload !== 'nein';
+  const karteVerlangt = codeVerlangtKarte(line);
+  const karteNoetig = karteVerlangt || kartenAntwort === 'ja';
+  // Beide Seiten der Karte; ein gescheiterter Upload zählt nicht (FA-QA-01-UPLOAD).
+  const karteFehlt = karteNoetig ? fehlendeKartenseiten(karte) : undefined;
+  const fotoHinweis = mitFotos && codeValid && !Object.values(fotos).some(hatNutzbareDatei);
+  const briefkasten = istBriefkastenLinie(line);
 
   const unitPriceCents = unitPriceForCodeLine(line, qty);
   const totalCents = unitPriceCents * qty;
@@ -147,14 +152,8 @@ export function BestellFormular({
     0,
   );
 
-  const photoExample: ImageSlot = {
-    motif: `Beispielfoto: ${line.keyType} flach liegend, Beschriftung und Profil lesbar`,
-    ratio: '4/3',
-    note: 'Aufnahme bei Tageslicht ohne Blitz, Schlüssel formatfüllend im Bild.',
-  };
-
-  const canSubmit = codeValid && !photoMissing;
-  const nurNachweisFehlt = codeValid && photoMissing;
+  const canSubmit = codeValid && !karteFehlt;
+  const nurNachweisFehlt = codeValid && Boolean(karteFehlt);
 
   useEffect(() => {
     if (!added || !scrollZiel.current) return;
@@ -166,20 +165,28 @@ export function BestellFormular({
     const ausLeiste = leisteAusgeloest.current;
     leisteAusgeloest.current = false;
     setTouched(true);
-    setPhotoTouched(true);
     if (!canSubmit) return;
 
     // Laufende Uploads abschließen, damit Kennung und Schlüssel mitgehen.
     await uploadsAbwarten();
     // Der Stand aus dem Klick kennt Uploads nicht, die während des Wartens scheiterten. Ist die Karte danach nicht
     // hochgeladen, bleibt der Artikel draußen; das Formular zeigt dann den Hinweis am Knopf (FA-QA-01-UPLOAD).
-    const fotos = aktuellerStand(photos, uploadErgebnisVon);
-    if (photoRequired && !hatNutzbareDatei(fotos)) return;
-    const photoRefs: UploadRef[] = fotos.map((file) => ({
-      id: file.id,
-      ...alsUpload(file, codeFotoKategorie(line)),
-      uploadedAt: new Date().toISOString(),
-    }));
+    const fotosJetzt = aktuelleFelder(fotos, uploadErgebnisVon);
+    const karteJetzt = aktuelleFelder(karte, uploadErgebnisVon);
+    if (karteNoetig && fehlendeKartenseiten(karteJetzt)) return;
+    const uploadedAt = new Date().toISOString();
+    const photoRefs: UploadRef[] = [
+      ...SCHLUESSEL_STECKPLAETZE.flatMap((platz) =>
+        fotosJetzt[platz].map((datei) => ({ id: datei.id, ...alsUpload(datei, 'schluesselfoto', platz), uploadedAt })),
+      ),
+      ...(karteNoetig
+        ? [...karteJetzt.vorderseite, ...karteJetzt.rueckseite].map((datei) => ({
+            id: datei.id,
+            ...alsUpload(datei, 'sicherungskarte', 'sicherungskarte'),
+            uploadedAt,
+          }))
+        : []),
+    ];
 
     addCodeKey({
       codeLineId: line.id,
@@ -187,6 +194,8 @@ export function BestellFormular({
       qty,
       unitPriceCents,
       photoRefs,
+      // Die Antwort geht mit in den Vorgang, damit die Werkstatt „Weiß ich nicht“ vor der Fertigung klärt.
+      ...(!karteVerlangt && kartenAntwort ? { note: `Sicherungskarte: ${KARTEN_LABEL[kartenAntwort]}` } : {}),
     });
 
     setCode(normalized);
@@ -214,37 +223,30 @@ export function BestellFormular({
   const sperrgrund = canSubmit
     ? undefined
     : codeValid
-      ? mitUploadHinweis('Bitte fügen Sie noch das Foto Ihrer Sicherungskarte hinzu.', uploadGescheitert(photos))
+      ? mitUploadHinweis(karteFehlt ?? '', uploadGescheitert(karte.vorderseite, karte.rueckseite))
       : 'Bitte tragen Sie zuerst den Schlüsselcode ein.';
 
   const preisText = formatCents(unitPriceCents);
 
-  // Berechtigungsnachweis (R13): derselbe Upload wie bisher, nur im Kasten der Box, wenn er Pflicht ist.
-  const nachweisFeld = showPhotoUpload ? (
-    <PhotoUpload
-      category={codeFotoKategorie(line)}
-      kamera="ruhig"
-      id={`foto-${line.slug}`}
-      label={photoRequired ? 'Foto Ihrer Sicherungskarte' : 'Foto des Schlüssels (freiwillig)'}
-      description={
-        line.photoUploadHint
-        ?? 'Ein Foto hilft uns, Profil und Beschriftung vor der Fertigung abzugleichen.'
-      }
-      example={photoExample}
-      files={photos}
-      onChange={(next) => {
-        setPhotos(next);
-        setPhotoTouched(true);
+  // Sicherungskarte und Berechtigungsnachweis (REQ-18, R13)
+  const kartenNachweis = mitFotos && (
+    <KartenNachweis
+      idVorsilbe={`foto-${line.slug}`}
+      verlangt={karteVerlangt}
+      hinweis={line.photoUploadHint}
+      antwort={kartenAntwort}
+      onAntwort={(antwort) => {
+        setKartenAntwort(antwort);
         markDirty();
       }}
-      required={photoRequired}
-      error={
-        photoTouched && photoMissing
-          ? 'Für diesen Schlüssel brauchen wir ein Foto Ihrer Sicherungskarte. Die Karte zeigt, dass Sie diesen Schlüssel bestellen dürfen. Bitte fügen Sie das Foto hinzu.'
-          : undefined
-      }
+      fotos={karte}
+      onFotos={(seite, dateien) => {
+        setKarte((alt) => ({ ...alt, [seite]: dateien }));
+        markDirty();
+      }}
+      bereichId={nachweisBereichId}
     />
-  ) : null;
+  );
 
   return (
     <div>
@@ -282,7 +284,7 @@ export function BestellFormular({
             fullWidth
             onClick={handleAdd}
             disabled={!canSubmit}
-            aria-describedby={sperrgrund ? sperrId : undefined}
+            aria-describedby={[sperrgrund && sperrId, briefkasten && briefkastenId].filter(Boolean).join(' ') || undefined}
           >
             <GlyphWarenkorb size={18} />
             In den Warenkorb
@@ -290,154 +292,60 @@ export function BestellFormular({
         }
         vorKnopf={
           <>
-            {/* Staffel (A-110): die Tabelle bleibt vollständig im Markup (Preis-Schnappschuss) */}
-            {tiers.length > 1 && (
-              <div>
-                <p className="text-small font-semibold text-foreground">Staffelpreise</p>
-                <p className="mb-2 mt-1 text-small leading-normal text-foreground-muted">
-                  Ab bestimmten Stückzahlen sinkt der Preis je Schlüssel. Die Zwischensumme passt sich sofort an.
-                </p>
-                <div className="table-scroll">
-                  <table className="w-full border-collapse text-small">
-                    <caption className="sr-only">
-                      Staffelpreise für {line.name}: Preis je Stück nach Stückzahl.
-                    </caption>
-                    <thead>
-                      <tr className="h-10 border-b border-border-strong text-left">
-                        <th scope="col" className="pr-4 font-semibold text-foreground-muted">
-                          Ab Stückzahl
-                        </th>
-                        <th scope="col" className="text-right font-semibold text-foreground-muted">
-                          Preis je Stück
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {tiers.map((tier, index) => (
-                        <tr
-                          key={`${index}-${tier.minQty}`}
-                          className={cn(
-                            'h-10 border-b border-border last:border-0',
-                            index === activeTierIndex && 'bg-accent-soft',
-                          )}
-                        >
-                          <th
-                            scope="row"
-                            className={cn(
-                              'pl-2 pr-4 text-left font-medium tabular-nums text-foreground-muted',
-                              index === activeTierIndex && 'font-bold text-accent',
-                            )}
-                          >
-                            {formatNumber(tier.minQty)} Stück
-                            {index === activeTierIndex && (
-                              <span className="sr-only">: gilt für Ihre Auswahl</span>
-                            )}
-                          </th>
-                          <td
-                            className={cn(
-                              'pr-2 text-right tabular-nums text-foreground',
-                              index === activeTierIndex && 'font-bold text-accent',
-                            )}
-                          >
-                            {formatCents(tier.priceCents)}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
+            {tiers.length > 1 && <StaffelTabelle name={line.name} stufen={tiers} aktiv={activeTierIndex} />}
 
-            {/* Schlüsselcode (A-110): Feld, Live-Prüfung und Schlüsselbild wie bisher */}
-            <Field
-              label="Schlüsselcode"
-              required
-              error={codeError}
-              hint={`So sieht der Code aus: ${line.codeFormatLabel}, zum Beispiel ${line.codeExample}.`}
-              info={{
-                title: 'Wo steht der Code?',
-                body: fundstelle || line.codeHint,
-                figure: line.codeLocationImage,
+            <CodeFeld
+              line={line}
+              code={code}
+              gueltig={codeValid}
+              fehler={codeError}
+              anfrageZeigen={anfrageZeigen}
+              fundstelle={fundstelle}
+              fotoHinweisId={fotoHinweis ? fotoHinweisId : undefined}
+              feldRef={codeFeldRef}
+              onCode={(next) => {
+                setCode(next);
+                markDirty();
               }}
-            >
-              {({ id, describedBy, invalid }) => (
-                <>
-                  <div className="relative">
-                    <TextInput
-                      ref={codeFeldRef}
-                      id={id}
-                      aria-describedby={describedBy}
-                      invalid={invalid}
-                      value={code}
-                      autoComplete="off"
-                      autoCapitalize="characters"
-                      spellCheck={false}
-                      placeholder={line.codeExample}
-                      className={cn('font-mono', codeValid && 'pr-11')}
-                      onChange={(event) => {
-                        setCode(event.target.value);
-                        markDirty();
-                      }}
-                      onBlur={() => {
-                        setTouched(true);
-                        // Schreibweise angleichen, sobald das Feld verlassen wird.
-                        if (normalized !== code) setCode(normalized);
-                      }}
-                    />
-                    {codeValid && (
-                      <span
-                        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-success"
-                        aria-hidden
-                      >
-                        <GlyphHaken size={18} />
-                      </span>
-                    )}
-                  </div>
+              onVerlassen={() => {
+                setTouched(true);
+                // Schreibweise angleichen, sobald das Feld verlassen wird.
+                if (normalized !== code) setCode(normalized);
+              }}
+            />
 
-                  {/* Dauerhafter Bereich, damit die Rueckmeldung vorgelesen wird. */}
-                  <div aria-live="polite">
-                    {codeValid && (
-                      <p className="text-small font-semibold text-success">
-                        Der Code hat die richtige Form.
-                      </p>
-                    )}
-                  </div>
-                  {anfrageZeigen && (
-                    <p className="text-small text-foreground-muted">
-                      <Link
-                        href={codeAnfragePfad({ code: trimmed, schloss: line.name })}
-                        prefetch={false}
-                        className="inline-flex min-h-touch items-center font-semibold text-accent hover:underline"
-                      >
-                        Code anfragen
-                      </Link>
-                    </p>
-                  )}
-                </>
-              )}
-            </Field>
+            {/* Direkt am Codefeld, damit ihn auch sieht, wer über die Kaufleiste am Telefon bestellt (REQ-21). */}
+            {briefkasten && <BriefkastenHinweis id={briefkastenId} />}
 
             {/* Live-Schlüssel: das Profil folgt dem eingegebenen Code (B-15) */}
             <LiveSchluessel code={codeValid ? normalized : ''} />
 
-            {/* Berechtigungsnachweis (R13, A-110): Pflichtkarte im Kasten in info-Tönen, freiwilliges Foto ohne Kasten */}
-            {nachweisFeld &&
-              (photoRequired ? (
-                <section
-                  id={nachweisBereichId}
-                  tabIndex={-1}
-                  aria-labelledby={nachweisId}
-                  className="scroll-mt-28 rounded-karte bg-info-soft p-4 focus:outline-hidden sm:p-5"
-                >
-                  <h3 id={nachweisId} className="text-small font-semibold text-foreground">
-                    Berechtigungsnachweis
-                  </h3>
-                  <div className="mt-3">{nachweisFeld}</div>
-                </section>
-              ) : (
-                nachweisFeld
-              ))}
+            {/* Verlangt die Linie die Karte, steht die Pflicht vor den freiwilligen Fotos, sonst folgt die Frage danach. */}
+            {karteVerlangt && kartenNachweis}
+
+            {/* Drei Fotos in der gemeinsamen Station (REQ-16): empfohlen, nie Pflicht. */}
+            {mitFotos && (
+              <div>
+                <p className="mb-5 text-small leading-relaxed text-foreground-muted">
+                  {(!karteVerlangt && line.photoUploadHint)
+                    || 'Fotos helfen uns, Profil und Beschriftung vor der Fertigung abzugleichen.'}{' '}
+                  Haben Sie keinen Schlüssel mehr?{' '}
+                  {karteVerlangt ? 'Dann genügen der Code und die Sicherungskarte.' : 'Dann genügt der Code.'}
+                </p>
+                <SchluesselFotoFelder
+                  fotos={fotos}
+                  onChange={(platz, dateien: PickedFile[]) => {
+                    setFotos((alt) => ({ ...alt, [platz]: dateien }));
+                    markDirty();
+                  }}
+                  pflicht={false}
+                  art="zylinder"
+                  idVorsilbe={`foto-${line.slug}`}
+                />
+              </div>
+            )}
+
+            {!karteVerlangt && kartenNachweis}
 
             {/* Sichtbares Label und Höchstmenge direkt über dem Mengenwähler, wie auf der Artikelseite (A-110). */}
             <div>

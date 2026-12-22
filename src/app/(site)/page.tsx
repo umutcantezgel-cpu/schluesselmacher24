@@ -218,22 +218,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Direkt bestellen nach den Aufgaben-Kacheln (A-110, Plan E1-12): Kaufwege und Standardartikel aus den Daten */}
-      <DirektBestellen
-        anzahlKategorien={anzahlKategorien}
-        zylinder={zeigtZylinderSysteme(hauptKategorien)}
-        lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin direkt bestellen'}
-        bks={bks}
-        bksAb={pz88SeitenAb(bks, artikel)}
-        abus={abus}
-        fotos={fotos}
-        codeAb={codeAb}
-        artikel={sofortArtikel}
-        gzAb={abPreisKatalog(zylinderKatalog)}
-        schliessplan={kaufkarten(['schliessplan'], { bks, katalog: zylinderKatalog })[0]}
-      />
-
-      {/* Kategorieraster: zwölf Wege, Bilder der Familie K (Dokument 08, Abschnitt 6) */}
+      {/* Kategorieraster: zwölf Wege, Bilder der Familie K (Dokument 08, Abschnitt 6); steht vor „Direkt bestellen“ (REQ-01) */}
       <Section labelledBy="kategorien-titel" link={shopLink}>
         <SectionHeading
           id="kategorien-titel"
@@ -249,6 +234,22 @@ export default async function HomePage() {
           ))}
         </ul>
       </Section>
+
+      {/* Direkt bestellen nach „Leistungen und Produkte“ (A-110, Plan E1-12; REQ-01): Kaufwege und Standardartikel aus den Daten. Getönt, damit die Flächen wechseln. */}
+      <DirektBestellen
+        tone="muted"
+        anzahlKategorien={anzahlKategorien}
+        zylinder={zeigtZylinderSysteme(hauptKategorien)}
+        lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin direkt bestellen'}
+        bks={bks}
+        bksAb={pz88SeitenAb(bks, artikel)}
+        abus={abus}
+        fotos={fotos}
+        codeAb={codeAb}
+        artikel={sofortArtikel}
+        gzAb={abPreisKatalog(zylinderKatalog)}
+        schliessplan={kaufkarten(['schliessplan'], { bks, katalog: zylinderKatalog })[0]}
+      />
 
       {/* Autoschlüssel und Fahrzeugklassen mit Ablauf, Eckdaten und Nachweis (Dokument 08, Abschnitt 7) */}
       <Section labelledBy="autoschluessel-titel" link={{ href: '/autoschluessel', label: 'Alle Leistungen' }}>
@@ -353,7 +354,7 @@ export default async function HomePage() {
             kicker="Autoschlüssel"
             titel="Autoschlüssel anfragen"
             href="/autoschluessel/anfrage"
-            text="Kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Für viele Fahrzeuge sehen Sie vorab einen Preis zur Orientierung."
+            text="Kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Den Preis nennen wir Ihnen nach der Prüfung."
             aktion="Fahrzeug wählen"
           />
           {/* C05: Themenzeile und Text aus dem Bestand, je nachdem, ob Codeprodukte im Shop stehen (Dokument 08, Abschnitt 8) */}

@@ -1072,7 +1072,7 @@
     "scope": "1 Schlüssel je Stück, gefertigt nach angegebenem Code.",
     "maxQty": 20,
     "photoUpload": "pflicht",
-    "photoUploadHint": "Pflicht: Bitte laden Sie ein Foto Ihrer Sicherungskarte hoch. Bei Anlagen mit Sicherungskarte bestellt nur, wer die Karte vorlegt.",
+    "photoUploadHint": "Pflicht: Bitte laden Sie Ihre Sicherungskarte von vorn und von hinten hoch. Bei Anlagen mit Sicherungskarte bestellt nur, wer die Karte vorlegt.",
     "shippingClass": "code-schluessel",
     "active": true,
     "example": true,

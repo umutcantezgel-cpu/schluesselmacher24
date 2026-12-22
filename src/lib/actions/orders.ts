@@ -34,10 +34,11 @@ import { createRecord } from '@/lib/server/create-record';
 import { KUNDENDATEI_ID_MUSTER, UPLOAD_TOKEN_MUSTER } from '@/lib/server/datei-pruefung';
 import { botVerdachtMelden, formularSchutzPruefen, scheinNummer } from '@/lib/server/formular-schutz';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
-import { nachweisPruefen } from '@/lib/server/unterlagen-pflicht';
+import { unterlagenAusAblage } from '@/lib/server/unterlagen-ablage';
+import { kartenseitenPruefen } from '@/lib/server/unterlagen-pflicht';
 import { contactSchema } from '@/lib/server/record-schema';
 import type { Cart, CartItem, ContactDetails, OrderLine, OrderTotals, RecordConsents, SummarySection, Verfuegbarkeit } from '@/lib/types';
-import { codeVerlangtKarte } from '@/lib/wege/nachweis';
+import { UPLOAD_STECKPLAETZE, codeVerlangtKarte, steckplatzPasst } from '@/lib/wege/nachweis';
 
 export interface CheckoutInput {
   items: CartItem[];
@@ -80,7 +81,9 @@ const uploadRefSchema = z.object({
   storageKey: z.string().regex(KUNDENDATEI_ID_MUSTER).optional(),
   uploadToken: z.string().regex(UPLOAD_TOKEN_MUSTER).optional(),
   uploadedAt: z.string().max(40),
-});
+  // Ansicht des Schlüssels oder Sicherungskarte (REQ-16); mit Dateiablage gilt nur, was beim Hochladen gespeichert wurde.
+  steckplatz: z.enum(UPLOAD_STECKPLAETZE).optional(),
+}).refine((ref) => steckplatzPasst(ref.category, ref.steckplatz), 'Steckplatz und Art der Datei passen nicht zusammen.');
 
 /**
  * BKS PZ 88 (Paket B28-PZ88-01) und ABUS Magtec (B28-MAGTEC-01): nur die Form (gemeinsames Schema der
@@ -311,17 +314,22 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       if (item.qty > line.maxQty) {
         return fail(`Von „${line.name}“ sind höchstens ${line.maxQty} Stück je Bestellung möglich.`);
       }
-      // Berechtigungsnachweis (R13, E-102): Das Pflichtfoto einer Codelinie ist die Sicherungskarte.
+      // Fotos wie bei den Anfragen aus der Ablage bestätigen; was sich nicht bestätigen lässt, zählt nicht als hochgeladen.
+      const fotos = await unterlagenAusAblage(item.photoRefs);
+      if (!fotos.ok) return fail(fotos.error);
+      // Berechtigungsnachweis (R13, E-102): Das Pflichtfoto einer Codelinie ist die Sicherungskarte, beidseitig (REQ-18).
       if (codeVerlangtKarte(line)) {
-        const fehlt = nachweisPruefen('sicherungskarte', item.photoRefs, storageStatus().configured);
-        if (fehlt) return fail(fehlt);
+        const fehlt = kartenseitenPruefen(fotos.uploads, storageStatus().configured);
+        if (fehlt) return fail(`${fehlt} Legen Sie „${line.name}“ dafür noch einmal mit beiden Fotos in den Warenkorb.`);
       }
       const unit = unitPriceForCodeLine(line, item.qty);
-      verified.push({ ...item, unitPriceCents: unit });
+      verified.push({ ...item, photoRefs: fotos.uploads, unitPriceCents: unit });
       rows.push({
         label: line.name,
         value: `Code ${item.code} · ${item.qty} Stück · ${formatCents(unit * item.qty)}`,
       });
+      // Antwort zur Sicherungskarte aus dem Formular (REQ-18), damit die Werkstatt sie vor der Fertigung sieht.
+      if (item.note) rows.push({ label: '— Anmerkung', value: item.note });
       positions.push({
         kind: 'code-schluessel',
         productId: line.id,
@@ -499,6 +507,7 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
             sizeBytes: ref.sizeBytes,
             mimeType: ref.mimeType,
             category: ref.category,
+            steckplatz: ref.steckplatz,
             storageKey: ref.storageKey,
             uploadToken: ref.uploadToken,
           }))

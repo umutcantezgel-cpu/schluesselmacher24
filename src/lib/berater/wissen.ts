@@ -283,7 +283,7 @@ export function markenKarten(marken: readonly VehicleMake[]): Karte[] {
           stichworte: [...new Set([klein(marke.name), ...marke.models.map((m) => klein(`${marke.name} ${m.name}`)), ...marke.models.map((m) => klein(m.name))])],
         },
         `Auf der Seite für ${marke.name} sehen Sie zu ${aufzaehlung(marke.models.map(baujahre))} Baujahre, Schlüsselarten und Preise. ` +
-          'Es sind dieselben Preise wie bei der Terminanfrage.',
+          'Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.',
       ),
     );
 }

@@ -222,8 +222,8 @@ export default async function SmartKeyPage() {
       next={{
         title: 'Der nächste Schritt',
         lead:
-          'Wählen Sie Ihr Fahrzeug aus. Vorlauf, Termindauer und Preis oder Preisrahmen sehen Sie, '
-          + 'bevor Sie verbindlich buchen.',
+          'Wählen Sie Ihr Fahrzeug aus und fragen Sie kostenlos an. Den verbindlichen Preis nennen wir '
+          + 'Ihnen nach der Prüfung, bevor Sie einen Termin buchen.',
         primary: { href: '/autoschluessel/anfrage', label: 'Termin anfragen' },
         secondary: { href: '/autoschluessel/marken', label: 'Fahrzeug nachschlagen' },
       }}

@@ -65,3 +65,27 @@ describe('Startseite: Schließplan in „Direkt bestellen“ (A-119, V-03)', () 
     expect(renderToStaticMarkup(await Startseite())).not.toContain(`href="${SCHLIESSPLAN_PFAD}"`);
   });
 });
+
+/* Klassen des `<section>`-Elements, das zur Überschrift mit dieser Kennung gehört (Section, `labelledBy`). */
+function flaechenKlassen(html: string, labelledBy: string): string[] {
+  const tag = html.match(new RegExp(`<section[^>]*aria-labelledby="${labelledBy}"[^>]*>`))?.[0] ?? '';
+  return (tag.match(/class="([^"]*)"/)?.[1] ?? '').split(/\s+/);
+}
+
+describe('Startseite: Reihenfolge „Leistungen und Produkte“ vor „Direkt bestellen“ (REQ-01)', () => {
+  it('steht im Markup vor „Direkt bestellen“ und vor den Autoschlüsseln', async () => {
+    const html = renderToStaticMarkup(await Startseite());
+    const leistungen = html.indexOf('id="kategorien-titel"');
+    const direkt = html.indexOf('id="direkt-titel"');
+    expect(leistungen).toBeGreaterThan(-1);
+    expect(direkt).toBeGreaterThan(leistungen);
+    expect(html.indexOf('id="autoschluessel-titel"')).toBeGreaterThan(direkt);
+  });
+
+  it('wechselt die Flächen: Leistungen hell, Direkt bestellen getönt, Autoschlüssel wieder hell', async () => {
+    const html = renderToStaticMarkup(await Startseite());
+    expect(flaechenKlassen(html, 'kategorien-titel')).toContain('bg-surface');
+    expect(flaechenKlassen(html, 'direkt-titel')).toContain('bg-surface-muted');
+    expect(flaechenKlassen(html, 'autoschluessel-titel')).toContain('bg-surface');
+  });
+});

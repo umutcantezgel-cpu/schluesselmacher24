@@ -90,7 +90,7 @@ export function TerminStatusFormular() {
           <Field
             label="Vorgangsnummer"
             required
-            hint="Steht in Ihrer Bestätigung, zum Beispiel SM24-T-2026-0001."
+            hint="Die Nummer steht auf der Bestätigungsseite und in Ihrer Bestätigungsmail."
           >
             {({ id, describedBy }) => (
               <TextInput
@@ -122,7 +122,7 @@ export function TerminStatusFormular() {
 
         <Button type="submit" className="mt-5" loading={laeuft}>
           <GlyphSuche size={16} />
-          Stand abrufen
+          Stand ansehen
         </Button>
       </form>
 

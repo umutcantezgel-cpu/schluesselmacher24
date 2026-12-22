@@ -29,8 +29,8 @@ export function fundstellenBild(lines: CodeLine[]): ImageSlot | undefined {
 }
 
 /**
- * Berechtigungsnachweis (R13) im Wortlaut der Bestell- und Anfragewege: Pflichtfoto der Sicherungskarte bei den
- * Linien, die es verlangen; ohne Direktkauf die Bestätigung in der Anfrage.
+ * Berechtigungsnachweis (R13) im Wortlaut der Bestell- und Anfragewege: beide Seiten der Sicherungskarte bei den
+ * Linien, die sie verlangen (REQ-18); ohne Direktkauf die Bestätigung in der Anfrage.
  */
 export function nachweisSaetze(lines: CodeLine[]): string[] {
   if (!gruppeLieferbar(lines)) {
@@ -45,11 +45,11 @@ export function nachweisSaetze(lines: CodeLine[]): string[] {
   const saetze = ['Wir fertigen nur nach dem Code, den Sie bei der Bestellung angeben.'];
   if (pflicht.length) {
     saetze.push(
-      `Für ${pflicht.length === 1 ? pflicht[0] : `${pflicht.slice(0, -1).join(', ')} und ${pflicht.at(-1)}`} brauchen wir ein Foto der Sicherungskarte.`,
+      `Für ${pflicht.length === 1 ? pflicht[0] : `${pflicht.slice(0, -1).join(', ')} und ${pflicht.at(-1)}`} brauchen wir die Sicherungskarte von vorn und von hinten.`,
       'Die Karte zeigt, dass Sie diesen Schlüssel bestellen dürfen.',
     );
   } else {
-    saetze.push('Bei geschütztem Profil laden Sie ein Foto der Sicherungskarte hoch. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen.');
+    saetze.push('Bei geschütztem Profil laden Sie die Sicherungskarte von vorn und von hinten hoch. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen.');
   }
   return saetze;
 }

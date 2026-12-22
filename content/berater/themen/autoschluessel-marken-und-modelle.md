@@ -7,7 +7,7 @@ stichworte: autoschlüssel marke, autoschlüssel modell, modell nicht dabei, bau
 
 ## Marke und Modell wählen
 <!-- quelle: src/app/(site)/autoschluessel/marken/[make]/page.tsx -->
-Auf der Markenseite stehen alle erfassten Modelle der Marke. Zu jedem Modell sehen Sie Baujahre, Schlüsselarten und den niedrigsten Preis, dieselben Preise wie bei der Terminanfrage. Mit „Details“ öffnen Sie die Modellseite. Modelle mit eigener Seite stehen oben in der Liste der Modellreihen. Für alle anderen Reihen nennen wir den Preis nach Prüfung Ihrer Angaben.
+Auf der Markenseite stehen alle erfassten Modelle der Marke. Zu jedem Modell sehen Sie Baujahre, Schlüsselarten und den niedrigsten Preis. Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen. Mit „Details“ öffnen Sie die Modellseite. Modelle mit eigener Seite stehen oben in der Liste der Modellreihen. Für alle anderen Reihen nennen wir den Preis nach Prüfung Ihrer Angaben.
 
 ## Schlüsselarten
 <!-- quelle: src/components/autoschluessel/key-kinds.tsx -->
@@ -23,7 +23,7 @@ Die Angaben zu Baujahren und Schlüsselarten stammen aus unseren Fahrzeugdaten. 
 
 ## Preise nach Prüfung
 <!-- quelle: src/app/(site)/autoschluessel/marken/[make]/[model]/page.tsx -->
-Die Preise gelten, wenn Sie noch einen funktionierenden Schlüssel haben. Wo es ohne funktionierenden Schlüssel anders ist, steht das bei der Leistung. Bei einigen Leistungen ist der Preis erst verbindlich nach Prüfung der Unterlagen. Ist kein funktionierender Schlüssel mehr da, prüfen wir Unterlagen und Machbarkeit einzeln. Erst dann bestätigen wir den Termin. Den Preis oder Preisrahmen sehen Sie vor der Buchung.
+Die Preise gelten, wenn Sie noch einen funktionierenden Schlüssel haben. Wo es ohne funktionierenden Schlüssel anders ist, steht das bei der Leistung. Bei einigen Leistungen ist der Preis erst verbindlich nach Prüfung der Unterlagen. Ist kein funktionierender Schlüssel mehr da, prüfen wir Unterlagen und Machbarkeit einzeln. Erst dann bestätigen wir den Termin. Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.
 
 ## Modell nicht in der Liste
 <!-- quelle: src/app/(site)/autoschluessel/marken/[make]/page.tsx -->

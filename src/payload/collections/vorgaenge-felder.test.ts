@@ -4,6 +4,12 @@ import type { Field } from 'payload';
 
 import { Vorgaenge, steckplatzUebersicht } from './Vorgaenge';
 
+/** Virtuelles Anzeigefeld: Bedingung und Lese-Hook. */
+type Anzeigefeld = {
+  virtual?: boolean;
+  admin?: { condition?: (data: Record<string, unknown>) => boolean };
+  hooks?: { afterRead?: Array<(args: { siblingData: Record<string, unknown> }) => unknown> };
+};
 type MitName = Field & { name?: string; label?: string; fields?: Field[]; tabs?: Array<{ label?: string; fields: Field[]; admin?: { condition?: (data: Record<string, unknown>) => boolean } }> };
 
 function finde(felder: Field[], name: string): MitName | undefined {
@@ -37,17 +43,24 @@ describe('Backend-Felder der Vorgänge (E6-OPUS-04)', () => {
   });
 
   it('nennt den Telefontermin nur bei telefonisch eingetragenen Terminen, ohne Datenbankspalte (E-57)', () => {
-    const feld = finde(Vorgaenge.fields, 'telefonterminHinweis') as MitName & {
-      virtual?: boolean;
-      admin?: { condition?: (data: Record<string, unknown>) => boolean };
-      hooks?: { afterRead?: Array<(args: { siblingData: Record<string, unknown> }) => unknown> };
-    };
+    const feld = finde(Vorgaenge.fields, 'telefonterminHinweis') as MitName & Anzeigefeld;
     expect(feld?.virtual).toBe(true);
     expect(feld?.admin?.condition?.({ daten: { telefonisch: true } })).toBe(true);
     expect(feld?.admin?.condition?.({ daten: {} })).toBe(false);
     const lesen = feld?.hooks?.afterRead?.[0];
     expect(lesen?.({ siblingData: { daten: { telefonisch: true } } })).toContain('ohne Online-Anzahlung');
     expect(lesen?.({ siblingData: { daten: { quelle: 'kontakt' } } })).toBeNull();
+  });
+
+  it('warnt im Reiter „Terminbuchung freigeben“ vor fehlenden Unterlagen, ohne Datenbankspalte (REQ-08)', () => {
+    const feld = finde(Vorgaenge.fields, 'terminfreigabeWarnung') as MitName & Anzeigefeld;
+    expect(feld?.virtual).toBe(true);
+    const anfrage = { art: 'anfrage', bereich: 'autoschluessel', daten: { quelle: 'autoschluessel-anfrage', workingKeys: 0, keinSchluesselMehr: true }, uploads: [] };
+    expect(feld?.hooks?.afterRead?.[0]?.({ siblingData: anfrage })).toContain('Am Vorgang fehlt: Fahrzeugschein.');
+    expect(feld?.admin?.condition?.(anfrage)).toBe(true);
+    const mitSchein = { ...anfrage, uploads: [{ id: 'u1', fileName: 'schein.jpg', category: 'fahrzeugschein', steckplatz: 'fahrzeugschein', storageKey: '3' }] };
+    expect(feld?.hooks?.afterRead?.[0]?.({ siblingData: mitSchein })).toBeNull();
+    expect(feld?.admin?.condition?.(mitSchein)).toBe(false);
   });
 
   it('zeigt die Dateien mit Steckplatz und den Hinweis auf fehlende Pflicht-Steckplätze, ohne Datenbankspalte (FA-KERN-02)', () => {

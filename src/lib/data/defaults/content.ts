@@ -44,7 +44,7 @@ export function pages(): PageContent[] {
         + 'in unsere Werkstatt in Wetzlar, gern auch von weiter her.',
       intro:
         'Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, '
-        + 'was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den Preis oder einen Preisrahmen. Erst '
+        + 'was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den verbindlichen Preis. Erst '
         + 'danach buchen Sie einen Termin.',
       title: 'Autoschlüssel-Werkstatt in Wetzlar',
       description:
@@ -167,7 +167,7 @@ export function pages(): PageContent[] {
         'Wir öffnen Ihr Fahrzeug zerstörungsfrei, wenn Sie ausgesperrt sind. Vor Ort weisen Sie '
         + 'bitte nach, dass Sie über das Fahrzeug verfügen dürfen.',
       links: [
-        ['/autoschluessel/anfrage?leistung=fahrzeugoeffnung', 'Termin anfragen'],
+        ['/service-und-termin/kontakt', 'Fahrzeugöffnung anfragen'],
         ['/autoschluessel/nachmachen', 'Ersatzschlüssel anfertigen'],
       ],
     },

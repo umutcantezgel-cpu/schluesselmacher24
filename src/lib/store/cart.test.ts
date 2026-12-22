@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import type { CylinderOrderDraft } from '@/lib/types';
+import type { CylinderOrderDraft, UploadRef } from '@/lib/types';
 
 import { useCartStore } from './cart';
 
@@ -43,6 +43,32 @@ describe('Warenkorb-Store (Charakterisierung)', () => {
     const { items } = store();
     expect(items).toHaveLength(1);
     expect(items[0]).toMatchObject({ qty: 5, unitPriceCents: 1100 });
+  });
+
+  it('übernimmt beim zweiten Hinzufügen nachgereichte Fotos und die Kartenantwort (REQ-16, REQ-18)', () => {
+    const foto = (id: string, category: UploadRef['category'], steckplatz?: UploadRef['steckplatz']): UploadRef => ({
+      id, fileName: `${id}.jpg`, sizeBytes: 1, mimeType: 'image/jpeg', category, steckplatz, uploadedAt: '2026-12-21T10:00:00.000Z',
+    });
+    const position = () => {
+      const [erste] = store().items;
+      return erste.kind === 'code-schluessel' ? { fotos: erste.photoRefs.map((f) => f.id), note: erste.note, qty: erste.qty } : null;
+    };
+    store().addCodeKey(codeEingabe);
+    // Erst ohne Fotos gekauft, dann ergänzt: Nichts fällt weg.
+    store().addCodeKey({
+      ...codeEingabe,
+      photoRefs: [foto('seite-1', 'schluesselfoto', 'schluessel-vorderseite'), foto('karte-alt', 'sicherungskarte')],
+      note: 'Sicherungskarte: vorhanden, Foto liegt bei',
+    });
+    expect(position()).toEqual({ fotos: ['seite-1', 'karte-alt'], note: 'Sicherungskarte: vorhanden, Foto liegt bei', qty: 4 });
+    // Beide Seiten der Karte ersetzen die eine alte; die Schlüsselfotos und die Antwort bleiben.
+    const karte = [foto('karte-vorn', 'sicherungskarte', 'sicherungskarte'), foto('karte-hinten', 'sicherungskarte', 'sicherungskarte')];
+    store().addCodeKey({ ...codeEingabe, photoRefs: karte });
+    expect(position()).toEqual({ fotos: ['seite-1', 'karte-vorn', 'karte-hinten'], note: 'Sicherungskarte: vorhanden, Foto liegt bei', qty: 6 });
+    // Ein neues Foto am selben Steckplatz ersetzt das alte; ohne neue Fotos bleibt alles stehen.
+    store().addCodeKey({ ...codeEingabe, photoRefs: [foto('seite-1-neu', 'schluesselfoto', 'schluessel-vorderseite')] });
+    store().addCodeKey(codeEingabe);
+    expect(position()?.fotos).toEqual(['karte-vorn', 'karte-hinten', 'seite-1-neu']);
   });
 
   it('ein anderer Code ergibt einen zweiten Eintrag', () => {

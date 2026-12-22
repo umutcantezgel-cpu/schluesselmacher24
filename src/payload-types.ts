@@ -304,9 +304,10 @@ export interface Vorgaenge {
      */
     hinweis?: string | null;
   };
+  terminfreigabeWarnung?: string | null;
   terminfreigabe?: {
     /**
-     * Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis zur Orientierung steht unter „Übersicht“.
+     * Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis laut Preisregeln steht im Reiter „Notizen und Verlauf“ unter „Interne Notizen“; der Kunde sieht ihn nicht.
      */
     gesamtpreisCent?: number | null;
     /**
@@ -3065,6 +3066,7 @@ export interface VorgaengeSelect<T extends boolean = true> {
         sonderfallVersand?: T;
         hinweis?: T;
       };
+  terminfreigabeWarnung?: T;
   terminfreigabe?:
     | T
     | {

@@ -43,7 +43,7 @@ describe('leistungsPreise', () => {
     for (const eintrag of preise) {
       for (const zeile of eintrag.mitSchluessel) {
         for (const art of zeile.arten) {
-          // Derselbe Aufruf wie in fetchQuote (src/lib/actions/booking.ts) mit „ein funktionierender Schlüssel“.
+          // Derselbe Aufruf wie in der Prüfung des Servers (src/lib/server/create-record.ts) mit „ein funktionierender Schlüssel“.
           const erwartet = quoteCarKeyService(
             { make, model, service: eintrag.service, keyKind: art, workingKeys: 1 },
             RULES,

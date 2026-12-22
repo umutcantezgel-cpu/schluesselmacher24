@@ -219,8 +219,8 @@ export default async function ProgrammierenPage() {
       next={{
         title: 'Der nächste Schritt',
         lead:
-          'Fragen Sie einen Termin mit Fahrzeug an. Vorher sehen Sie, welche Angaben nötig sind und '
-          + 'welcher Preis oder Preisrahmen gilt.',
+          'Fragen Sie einen Termin mit Fahrzeug an. Die Anfrage führt Sie durch alle nötigen Angaben. Den '
+          + 'verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.',
         primary: { href: '/autoschluessel/anfrage', label: 'Termin anfragen' },
         secondary: { href: '/autoschluessel/marken', label: 'Fahrzeug nachschlagen' },
       }}

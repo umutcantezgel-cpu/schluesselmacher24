@@ -1,14 +1,17 @@
 /*
  * Code anfragen (FA-11-17, A-046): Wer einen Code hat, der zu keinem Produkt passt, oder solange es
  * noch keine Codeprodukte gibt, fragt ihn über die allgemeine Anfrage an (Thema
- * „schluessel-nach-code“). Pflicht sind Hersteller oder Schloss, der Code wie aufgedruckt, die
- * Stückzahl und die Bestätigung der Berechtigung (R13). Ein Foto von Schlüssel oder Schloss ist
- * freiwillig.
+ * „schluessel-nach-code“). Pflicht sind der Hersteller, der Code wie aufgedruckt, die Stückzahl und
+ * die Bestätigung der Berechtigung (R13). Das System und Fotos von Schlüssel und Schloss sind
+ * freiwillig (REQ-14, REQ-15). Wer eine Sicherungskarte angibt, lädt beide Seiten hoch (REQ-18).
  *
  * Reine Funktionen ohne Seiteneffekte, im Browser und auf dem Server nutzbar.
  */
 
+import { ANDERER_HERSTELLER, herstellerAusText } from '@/lib/schluessel-hersteller';
+import { slugify } from '@/lib/slug';
 import type { SummarySection } from '@/lib/types';
+import { KARTEN_LABEL, kartenAntwort, type KartenAntwort } from '@/lib/wege/nachweis';
 
 /** Thema der allgemeinen Anfrage für Codes (gleich dem Bereich). */
 export const CODE_ANFRAGE_THEMA = 'schluessel-nach-code';
@@ -39,16 +42,52 @@ export function vorbelegungAusAdresse(wert: unknown, laenge: number): string {
   return wert.replace(/[^\p{L}\p{N} .\-/]/gu, '').replace(/\s+/g, ' ').trim().slice(0, laenge);
 }
 
+/**
+ * Startwerte des Formulars aus `schloss` in der Adresse (Herstellerseite, Produkt, Kategorie): Beginnt der Text mit
+ * einem Hersteller der Auswahl, ist er vorgewählt. Was darüber hinausgeht, steht sichtbar in der Beschreibung.
+ */
+export function vorbelegungSchloss(schloss = ''): { hersteller: string; beschreibung: string } {
+  const hersteller = herstellerAusText(schloss) ?? '';
+  return { hersteller, beschreibung: slugify(schloss) === slugify(hersteller) ? '' : `Es geht um: ${schloss}.` };
+}
+
 export interface CodeAnfrageAngaben {
-  /** Hersteller oder Schloss, frei beschrieben. */
-  schloss: string;
+  /** Eintrag der Auswahl oder selbst getippter Name. */
+  hersteller?: string;
+  /** Name, wenn „Anderer Hersteller oder unbekannt“ gewählt ist; freiwillig. */
+  herstellerAngabe?: string;
+  /** Schließsystem des Herstellers, freiwillig. */
+  system?: string;
+  /** Frühere Vorgänge: ein gemeinsames Feld „Hersteller oder Schloss“ statt Hersteller und System. */
+  schloss?: string;
   /** Code wie aufgedruckt. */
   code: string;
   stueckzahl: number;
+  /** Antwort auf die Frage nach der Sicherungskarte; ohne Antwort leer (frühere Vorgänge kennen sie nicht). */
+  sicherungskarte?: KartenAntwort;
 }
 
 /** Grenzen der Felder (Zeichen). */
-export const CODE_ANFRAGE_LAENGE = { schloss: 120, code: 40 } as const;
+export const CODE_ANFRAGE_LAENGE = { hersteller: 60, system: 80, schloss: 120, code: 40 } as const;
+
+/** Einzeiliger Text ohne doppelte Leerzeichen; alles andere wird leer. */
+function einzeilig(wert: unknown): string {
+  return typeof wert === 'string' ? wert.replace(/\s+/g, ' ').trim() : '';
+}
+
+/** Hersteller und System, bei früheren Vorgängen das gemeinsame Feld; `null`, wenn etwas fehlt oder zu lang ist. */
+function herstellerPruefen(payload: Record<string, unknown>): Pick<CodeAnfrageAngaben, 'hersteller' | 'herstellerAngabe' | 'system' | 'schloss'> | null {
+  if (payload.hersteller === undefined) {
+    const schloss = einzeilig(payload.schloss);
+    return schloss.length < 2 || schloss.length > CODE_ANFRAGE_LAENGE.schloss ? null : { schloss };
+  }
+  const hersteller = einzeilig(payload.hersteller);
+  const herstellerAngabe = hersteller === ANDERER_HERSTELLER ? einzeilig(payload.herstellerAngabe) : '';
+  const system = einzeilig(payload.system);
+  if (hersteller.length < 2 || hersteller.length > CODE_ANFRAGE_LAENGE.hersteller) return null;
+  if (herstellerAngabe.length > CODE_ANFRAGE_LAENGE.hersteller || system.length > CODE_ANFRAGE_LAENGE.system) return null;
+  return { hersteller, herstellerAngabe, system };
+}
 
 /**
  * Prüft die Pflichtangaben der Code-Anfrage. Liefert die bereinigten Angaben oder `null`, wenn etwas
@@ -56,14 +95,14 @@ export const CODE_ANFRAGE_LAENGE = { schloss: 120, code: 40 } as const;
  * Anfrage nicht an (R13).
  */
 export function codeAnfragePruefen(payload: Record<string, unknown>): CodeAnfrageAngaben | null {
-  const schloss = typeof payload.schloss === 'string' ? payload.schloss.replace(/\s+/g, ' ').trim() : '';
+  const hersteller = herstellerPruefen(payload);
   const code = typeof payload.code === 'string' ? payload.code.trim() : '';
   const roh = typeof payload.stueckzahl === 'string' ? Number(payload.stueckzahl) : payload.stueckzahl;
-  if (schloss.length < 2 || schloss.length > CODE_ANFRAGE_LAENGE.schloss) return null;
+  if (!hersteller) return null;
   if (code === '' || code.length > CODE_ANFRAGE_LAENGE.code || /[\r\n]/.test(code)) return null;
   if (typeof roh !== 'number' || !Number.isInteger(roh) || roh < 1 || roh > CODE_ANFRAGE_HOECHSTENS) return null;
   if (payload.berechtigt !== true) return null;
-  return { schloss, code, stueckzahl: roh };
+  return { ...hersteller, code, stueckzahl: roh, sicherungskarte: kartenAntwort(payload.sicherungskarte) || undefined };
 }
 
 /** Titel des Abschnitts „Code“ in der Zusammenfassung. */
@@ -72,21 +111,23 @@ export const CODE_ANFRAGE_ABSCHNITT = 'Code';
 /**
  * Abschnitt „Code“ der Zusammenfassung. Der Browser zeigt ihn vor dem Absenden, der Server baut ihn
  * nach der Prüfung aus den geprüften Angaben neu, damit Zusammenfassung, Mail und PDF dieselben
- * Werte tragen wie der Vorgang.
+ * Werte tragen wie der Vorgang. Frühere Angaben ohne `hersteller` behalten ihre gemeinsame Zeile.
  */
-export function codeAnfrageAbschnitt(angaben: {
-  schloss: string;
-  code: string;
-  stueckzahl: number;
-  berechtigt: boolean;
-}): SummarySection {
+export function codeAnfrageAbschnitt(angaben: CodeAnfrageAngaben & { berechtigt: boolean }): SummarySection {
+  const name = angaben.hersteller === ANDERER_HERSTELLER && angaben.herstellerAngabe?.trim();
   return {
     title: CODE_ANFRAGE_ABSCHNITT,
     rows: [
-      { label: 'Hersteller oder Schloss', value: angaben.schloss.trim() || '—' },
+      ...(angaben.hersteller === undefined
+        ? [{ label: 'Hersteller oder Schloss', value: angaben.schloss?.trim() || '—' }]
+        : [
+            { label: 'Hersteller', value: name ? `Anderer Hersteller: ${name}` : angaben.hersteller.trim() || '—' },
+            { label: 'System', value: angaben.system?.trim() || 'keine Angabe' },
+          ]),
       { label: 'Code wie aufgedruckt', value: angaben.code.trim() || '—' },
       { label: 'Stückzahl', value: String(angaben.stueckzahl) },
       { label: 'Berechtigung', value: angaben.berechtigt ? 'bestätigt' : 'nicht bestätigt' },
+      ...(angaben.sicherungskarte ? [{ label: 'Sicherungskarte', value: KARTEN_LABEL[angaben.sicherungskarte] }] : []),
     ],
   };
 }
@@ -100,7 +141,7 @@ export function mitGeprueftemCode(summary: SummarySection[], angaben: CodeAnfrag
 }
 
 /** Felder, die nur die Code-Anfrage abfragt. */
-export const CODE_ANFRAGE_FELDER = ['schloss', 'code', 'stueckzahl', 'berechtigt'] as const;
+export const CODE_ANFRAGE_FELDER = ['hersteller', 'herstellerAngabe', 'system', 'schloss', 'code', 'stueckzahl', 'berechtigt', 'sicherungskarte'] as const;
 
 /** Angaben ohne die Felder der Code-Anfrage, für alle anderen Themen (dort wurde nicht danach gefragt). */
 export function ohneCodeFelder<T extends Record<string, unknown>>(daten: T): Omit<T, (typeof CODE_ANFRAGE_FELDER)[number]> {

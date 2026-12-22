@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 
-import { ANFRAGE_KOSTENLOS, ORIENTIERUNG_HINWEIS } from '@/lib/autoschluessel-anfrage';
+import { ANFRAGE_KOSTENLOS, PREIS_AUF_ANFRAGE, PREIS_NACH_PRUEFUNG } from '@/lib/autoschluessel-anfrage';
 import { SCHRITTE_AUTOSCHLUESSEL_ANFRAGE } from '@/lib/wege/naechste-schritte-listen';
 import type { SummarySection } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
-import { ButtonLink } from '@/components/ui/button';
+import { Button, ButtonLink } from '@/components/ui/button';
 import { SummaryList } from '@/components/layout/summary-list';
 import { CheckDraw } from '@/components/visual/motion/check-draw';
 
@@ -14,15 +15,53 @@ export interface AnfrageBestaetigungProps {
   reference: string;
   summary: SummarySection[];
   notices: string[];
-  /** Preis aus den Preisregeln als Text, nur zur Orientierung; `null` ohne Preis. */
-  orientierung?: string | null;
+}
+
+const KOPIERT = 'Die Nummer ist kopiert.';
+const NICHT_KOPIERT = 'Kopieren hat nicht geklappt. Bitte markieren Sie die Nummer und kopieren Sie sie von Hand.';
+
+/** Vorgangsnummer groß, mit einem Klick markierbar und kopierbar, dazu der Weg zum Stand (REQ-11). */
+function Vorgangsnummer({ reference }: { reference: string }) {
+  const [meldung, setMeldung] = useState('');
+
+  async function kopieren() {
+    try {
+      await navigator.clipboard.writeText(reference);
+      setMeldung(KOPIERT);
+    } catch {
+      // Ohne Freigabe des Browsers oder ohne sichere Verbindung: sagen, wie es trotzdem geht.
+      setMeldung(NICHT_KOPIERT);
+    }
+  }
+
+  return (
+    <div className="mt-5 rounded-karte bg-surface-muted p-5 sm:p-6">
+      <p className="text-caption font-semibold text-foreground-muted">Ihre Vorgangsnummer</p>
+      <p className="mt-1 select-all break-words font-mono text-headline tabular-nums text-foreground">{reference}</p>
+      <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+        Bitte heben Sie diese Nummer auf. Mit ihr und Ihrer E-Mail-Adresse sehen Sie jederzeit
+        den Stand nach.
+      </p>
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <Button type="button" variant="outline" onClick={kopieren}>
+          Nummer kopieren
+        </Button>
+        <ButtonLink href="/service-und-termin/terminstatus" variant="ghost" pfeil>
+          Stand ansehen
+        </ButtonLink>
+      </div>
+      <p role="status" aria-live="polite" className="mt-3 min-h-6 text-small font-semibold text-foreground">
+        {meldung}
+      </p>
+    </div>
+  );
 }
 
 /**
  * Abschluss der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01): eingegangen, kostenlos und unverbindlich,
  * kein Termin, keine Zahlung. Wie es weitergeht, sagt dieselbe Liste wie die Vorgangsseite.
  */
-export function AnfrageBestaetigung({ reference, summary, notices, orientierung }: AnfrageBestaetigungProps) {
+export function AnfrageBestaetigung({ reference, summary, notices }: AnfrageBestaetigungProps) {
   return (
     <div className="space-y-6">
       <div>
@@ -33,14 +72,7 @@ export function AnfrageBestaetigung({ reference, summary, notices, orientierung 
           {ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt.
         </p>
 
-        <div className="mt-5 rounded-karte bg-surface-muted p-5 sm:p-6">
-          <p className="text-caption font-semibold text-foreground-muted">Ihre Vorgangsnummer</p>
-          <p className="mt-1 break-words font-mono text-headline tabular-nums text-foreground">{reference}</p>
-          <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-            Bitte heben Sie diese Nummer auf. Mit ihr und Ihrer E-Mail-Adresse sehen Sie jederzeit
-            den Stand nach.
-          </p>
-        </div>
+        <Vorgangsnummer reference={reference} />
       </div>
 
       <section aria-labelledby="anfrage-weiter">
@@ -55,11 +87,9 @@ export function AnfrageBestaetigung({ reference, summary, notices, orientierung 
         </ol>
       </section>
 
-      {orientierung && (
-        <p className="max-w-measure text-small leading-relaxed text-foreground-muted">
-          Preis zur Orientierung: <span className="tabular-nums text-foreground">{orientierung}</span>. {ORIENTIERUNG_HINWEIS}
-        </p>
-      )}
+      <p className="max-w-measure text-small leading-relaxed text-foreground-muted">
+        <span className="font-semibold text-foreground">Preis: {PREIS_AUF_ANFRAGE}.</span> {PREIS_NACH_PRUEFUNG}
+      </p>
 
       {notices.length > 0 && (
         <Alert tone="info" title="Was Sie noch wissen sollten">
@@ -77,10 +107,7 @@ export function AnfrageBestaetigung({ reference, summary, notices, orientierung 
       </div>
 
       <div className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row">
-        <ButtonLink href="/service-und-termin/terminstatus" variant="outline">
-          Stand abrufen
-        </ButtonLink>
-        <ButtonLink href="/autoschluessel" variant="ghost">
+        <ButtonLink href="/autoschluessel" variant="outline">
           Zurück zum Bereich Autoschlüssel
         </ButtonLink>
       </div>

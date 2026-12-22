@@ -78,11 +78,14 @@ describe('Pflichtprüfungen der übrigen Formulare', () => {
     expect(quelle).not.toMatch(/\?\.length \?\? 1/);
   });
 
-  it('Schlüssel nach Code: Das Pflichtfoto der Karte zählt nur als nutzbare Datei', () => {
+  it('Schlüssel nach Code: Beide Seiten der Karte zählen nur als nutzbare Datei', () => {
     const quelle = lies('src/app/(site)/schluessel-nach-code/[slug]/bestell-formular.tsx');
-    expect(quelle).toContain('const photoMissing = photoRequired && !hatNutzbareDatei(photos);');
-    expect(quelle).toContain("mitUploadHinweis('Bitte fügen Sie noch das Foto Ihrer Sicherungskarte hinzu.', uploadGescheitert(photos))");
-    expect(quelle).not.toMatch(/photos\.length === 0/);
+    expect(quelle).toContain('const karteFehlt = karteNoetig ? fehlendeKartenseiten(karte) : undefined;');
+    expect(quelle).toContain("mitUploadHinweis(karteFehlt ?? '', uploadGescheitert(karte.vorderseite, karte.rueckseite))");
+    const seiten = lies('src/components/forms/karten-nachweis.tsx');
+    expect(seiten).toContain('const vorn = hatNutzbareDatei(fotos.vorderseite);');
+    expect(seiten).toContain('const hinten = hatNutzbareDatei(fotos.rueckseite);');
+    expect(quelle + seiten).not.toMatch(/\.length === 0/);
   });
 });
 
@@ -96,9 +99,16 @@ describe('Absenden nach dem Warten auf die Uploads (FA-QA-01-UPLOAD)', () => {
     {
       name: 'Schlüssel nach Code (Warenkorb)',
       datei: 'src/app/(site)/schluessel-nach-code/[slug]/bestell-formular.tsx',
-      pruefung: 'if (photoRequired && !hatNutzbareDatei(fotos)) return;',
-      stand: 'const fotos = aktuellerStand(photos, uploadErgebnisVon);',
+      pruefung: 'if (karteNoetig && fehlendeKartenseiten(karteJetzt)) return;',
+      stand: 'const karteJetzt = aktuelleFelder(karte, uploadErgebnisVon);',
       ziel: 'addCodeKey({',
+    },
+    {
+      name: 'Code-Anfrage',
+      datei: 'src/app/(site)/service-und-termin/anfrage/anfrage-formular.tsx',
+      pruefung: 'if (mitKarte && fehlendeKartenseiten(aktuelleFelder(karte, uploadErgebnisVon))) {',
+      stand: 'aktuelleFelder(karte, uploadErgebnisVon)',
+      ziel: 'await submitRecord(',
     },
     {
       name: 'Gehäuse-Anfrage',

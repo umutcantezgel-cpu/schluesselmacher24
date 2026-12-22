@@ -13,7 +13,8 @@ import {
   ANFRAGE_KOSTENLOS,
   ANFRAGE_WEITER,
   ERST_MIT_BUCHUNG,
-  ORIENTIERUNG_TITEL,
+  PREIS_AUF_ANFRAGE,
+  PREIS_NACH_PRUEFUNG,
   anfrageKurz,
   baujahrGueltig,
   baujahrText,
@@ -21,6 +22,7 @@ import {
   restZahlartenText,
 } from '../../autoschluessel-anfrage';
 import { istEinsendung } from '../../einsenden/vorgang';
+import { nachweisNachzureichen } from '../../server/unterlagen-pflicht';
 import { PROJEKT_ANGABEN_TITEL, PROJEKT_FREITEXT_HINWEIS, projektMailZeilen } from '../../projektanfrage/mail';
 import { VERPACKUNG_HINWEIS, versandBezeichnung } from '../../versand/varianten';
 import { formatDateTime } from '../../format';
@@ -114,20 +116,31 @@ function zahlungsHinweis(vorgang: BusinessRecord, onlineZahlung: boolean): Baust
  * Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): eingegangen, kostenlos und unverbindlich, ohne Termin und
  * ohne Zahlung. Verbindlich wird es erst mit der Buchung über den Link nach der Prüfung.
  */
-const AUTO_ANFRAGE_EINLEITUNG =
-  `vielen Dank für Ihre Anfrage. ${ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt. `
+const AUTO_ANFRAGE_DANK = 'vielen Dank für Ihre Anfrage. Sie ist bei uns eingegangen.';
+
+/** Steht unter der Vorgangsnummer, damit die Nummer im Kopf der Mail bleibt (REQ-11). */
+const AUTO_ANFRAGE_ABLAUF =
+  `${ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt. `
   + `${ANFRAGE_WEITER} ${ERST_MIT_BUCHUNG}`;
 
-/** Leistung und Fahrzeug der Autoschlüssel-Anfrage, dazu der Preis zur Orientierung, falls es einen gibt. */
+/** Nachzureichender Fahrzeugschein (REQ-08): was fehlt, wie er zu uns kommt und dass ohne ihn nichts gefertigt wird (R13). */
+const NACHREICHEN_HINWEIS: Baustein = {
+  art: 'hinweis',
+  titel: 'Bitte reichen Sie noch nach',
+  text:
+    'Zulassungsbescheinigung Teil I (Fahrzeugschein): als Foto oder PDF, vollständig und lesbar. Antworten Sie dafür auf '
+    + 'diese E-Mail und hängen Sie die Datei an. Ohne diesen Nachweis fertigen wir keinen Schlüssel.',
+};
+
+/** Leistung und Fahrzeug der Autoschlüssel-Anfrage; statt eines Betrags „Auf Anfrage“ (REQ-10). */
 function autoAnfrageZeilen(vorgang: BusinessRecord): Array<[string, string]> {
   const kurz = anfrageKurz(vorgang.summary);
-  const orientierung = vorgang.summary.find((abschnitt) => abschnitt.title === ORIENTIERUNG_TITEL)?.rows ?? [];
   return [
     ...(kurz.leistung ? [['Leistung', kurz.leistung] as [string, string]] : []),
     ...(kurz.fahrzeug ? [['Fahrzeug', kurz.fahrzeug] as [string, string]] : []),
     // Vom Server beim Absenden geprüft (vier Ziffern oder „weiß ich nicht“), nie freier Text.
     ...(baujahrGueltig(vorgang.payload?.year) ? [['Baujahr / Erstzulassung', baujahrText(vorgang.payload?.year)] as [string, string]] : []),
-    ...orientierung.map((zeile): [string, string] => [zeile.label, zeile.value]),
+    ['Preis', `${PREIS_AUF_ANFRAGE}. ${PREIS_NACH_PRUEFUNG}`],
   ];
 }
 
@@ -145,8 +158,10 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
     : autoAnfrage
       ? `Ihre kostenlose Anfrage ${vorgang.reference} ist eingegangen`
       : BETREFF[art].replace('{nr}', vorgang.reference);
-  const einleitung = einsendung ? EINSENDUNG_EINLEITUNG : autoAnfrage ? AUTO_ANFRAGE_EINLEITUNG : EINLEITUNG[art];
+  const einleitung = einsendung ? EINSENDUNG_EINLEITUNG : autoAnfrage ? AUTO_ANFRAGE_DANK : EINLEITUNG[art];
   const bausteine: Baustein[] = [{ art: 'absatz', text: einleitung }, nummerBaustein(vorgang)];
+  if (autoAnfrage) bausteine.push({ art: 'absatz', text: AUTO_ANFRAGE_ABLAUF });
+  if (nachweisNachzureichen(vorgang)) bausteine.push(NACHREICHEN_HINWEIS);
   // Einsendung (A-050, Punkt 5): gewählter Versand und der Verpackungshinweis des Inhabers.
   if (einsendung) {
     bausteine.push({ art: 'absatz', text: `Ihr Versand: ${versandBezeichnung(vorgang.payload?.versand, kontext.sendIn)}. ${VERPACKUNG_HINWEIS}` });

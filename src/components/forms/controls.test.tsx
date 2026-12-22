@@ -87,4 +87,15 @@ describe('QuantityInput', () => {
     expect(html).toContain('Schlüssel erhöhen');
     expect(html).toContain('aria-label="Schlüssel"');
   });
+
+  it('zentriert Minus und Plus in gleich breiten Knöpfen (REQ-17)', () => {
+    const html = renderToStaticMarkup(<QuantityInput value={2} onChange={() => {}} label="Schlüssel" />);
+    const knoepfe = html.match(/<button[^>]*>/g) ?? [];
+    expect(knoepfe).toHaveLength(2);
+    // Der Rahmen endet am Plus, auch in der gestreckten Spalte eines Formularfelds.
+    expect(klassen(html)).toContain('w-fit');
+    for (const knopf of knoepfe) {
+      for (const klasse of ['inline-flex', 'items-center', 'justify-center', 'w-12', 'min-h-touch', 'min-w-touch']) expect(klassen(knopf)).toContain(klasse);
+    }
+  });
 });

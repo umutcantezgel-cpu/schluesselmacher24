@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { istPartnerAnfrage } from './auftragsweg';
 import {
+  ANFRAGE_PREIS_ABSCHNITT,
   ANZAHLUNG_BEI_BUCHUNG,
   AUTOSCHLUESSEL_ANFRAGE_QUELLE,
   BAUJAHR_UNBEKANNT,
@@ -14,7 +15,6 @@ import {
   freigabeZeilen,
   fruehestensTag,
   istAutoschluesselAnfrage,
-  orientierungAbschnitt,
   orientierungText,
   restZahlartenText,
   terminBuchenPfad,
@@ -79,15 +79,18 @@ describe('kostenlose Anfrage', () => {
     expect(baujahrText('2018')).toBe('2018');
   });
 
-  it('nennt den Preis aus den Preisregeln nur zur Orientierung, nie als Zusage', () => {
+  it('nennt dem Kunden „Auf Anfrage“ statt eines Betrags; der Preis aus den Preisregeln bleibt dem Team (REQ-10)', () => {
     expect(orientierungText({ mode: 'fest', priceCents: 24_900 })).toBe(formatCents(24_900));
     expect(orientierungText({ mode: 'rahmen', priceFromCents: 19_900, priceToCents: 29_900 })).toBe(`${formatCents(19_900)} bis ${formatCents(29_900)}`);
     expect(orientierungText({ mode: 'rahmen', priceFromCents: 19_900 })).toBe(`ab ${formatCents(19_900)}`);
     expect(orientierungText({ mode: 'pruefung' })).toBeNull();
-    const abschnitt = orientierungAbschnitt({ mode: 'fest', priceCents: 24_900 });
-    expect(abschnitt.title).toContain('unverbindliche Orientierung');
-    expect(abschnitt.rows).toContainEqual({ label: 'Verbindlicher Preis', value: 'Den verbindlichen Preis nennen wir nach Prüfung.' });
-    expect(abschnitt.rows).toContainEqual({ label: 'Kosten der Anfrage', value: 'keine, die Anfrage ist kostenlos und unverbindlich' });
+    expect(ANFRAGE_PREIS_ABSCHNITT).toEqual({
+      title: 'Preis',
+      rows: [
+        { label: 'Preis', value: 'Auf Anfrage' },
+        { label: 'Kosten der Anfrage', value: 'keine, die Anfrage ist kostenlos und unverbindlich' },
+      ],
+    });
   });
 
   it('liest Leistung und Fahrzeug aus den Zeilen der Stammdaten; die Modellangabe des Kunden bleibt getrennt', () => {

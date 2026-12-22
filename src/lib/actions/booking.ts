@@ -8,55 +8,10 @@ import { einsendeKundenStatus, kundenEinsendeSendung } from '@/lib/einsenden/sen
 import { istEinsendung } from '@/lib/einsenden/vorgang';
 import { kundenSendung } from '@/lib/kundenstatus';
 import { addDays, availableSlots, bookableDays, earliestBookableDate, minutenInBerlin } from '@/lib/scheduling';
-import { quoteCarKeyService } from '@/lib/pricing';
 import { vorgangOrtText } from '@/lib/terminort';
 import type { Auftragsweg, Terminstandort } from '@/lib/auftragsweg';
 import { standorteErmitteln } from '@/lib/partner/partnerweg-daten';
-import type { KeyKind, PriceQuote, TimeSlot } from '@/lib/types';
-
-export interface QuoteRequest {
-  makeSlug: string;
-  modelSlug?: string;
-  serviceId: string;
-  keyKind: KeyKind;
-  workingKeys: number;
-}
-
-export interface QuoteResponse {
-  ok: boolean;
-  quote?: PriceQuote;
-  error?: string;
-}
-
-/** Ermittelt Preis, Anzahlung, Terminlänge und Vorlauf für einen Fall. */
-export async function fetchQuote(request: QuoteRequest): Promise<QuoteResponse> {
-  if (!(await allowRequest(LIMITS.preis))) return { ok: false, error: RATE_LIMIT_MESSAGE };
-
-  const [makes, services, rules, settings] = await Promise.all([
-    getCollection('vehicleMakes'),
-    getCollection('carKeyServices'),
-    getCollection('pricingRules'),
-    getSettings(),
-  ]);
-
-  const make = makes.find((m) => m.slug === request.makeSlug);
-  if (!make) return { ok: false, error: 'Fahrzeugmarke nicht gefunden.' };
-
-  const model = request.modelSlug
-    ? make.models.find((m) => m.slug === request.modelSlug) ?? null
-    : null;
-
-  const service = services.find((s) => s.id === request.serviceId && s.active);
-  if (!service) return { ok: false, error: 'Leistung nicht gefunden.' };
-
-  const quote = quoteCarKeyService(
-    { make, model, service, keyKind: request.keyKind, workingKeys: request.workingKeys },
-    rules,
-    settings.booking,
-  );
-
-  return { ok: true, quote };
-}
+import type { TimeSlot } from '@/lib/types';
 
 export interface StandorteResponse {
   /** Standorte, die der Kunde wählen kann; die Werkstatt steht immer zuerst. */

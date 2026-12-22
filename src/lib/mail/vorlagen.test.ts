@@ -156,6 +156,70 @@ describe('Eingangsbestätigung an den Kunden', () => {
   });
 });
 
+describe('Kostenlose Autoschlüssel-Anfrage (REQ-08 bis REQ-11)', () => {
+  const schein = { id: 'u1', fileName: 'schein.jpg', sizeBytes: 1, mimeType: 'image/jpeg', uploadedAt: '2026-12-21T08:00:00.000Z', category: 'fahrzeugschein' as const, steckplatz: 'fahrzeugschein' as const, storageKey: '7' };
+  const anfrage = (payload: Record<string, unknown> = {}, teil: Partial<BusinessRecord> = {}) =>
+    vorgang({
+      kind: 'anfrage',
+      reference: 'SM24-A-2026-0011',
+      area: 'autoschluessel',
+      process: 'gefuehrte-anfrage',
+      lines: undefined,
+      totals: undefined,
+      payment: undefined,
+      payload: { quelle: 'autoschluessel-anfrage', year: '2018', note: 'Zweitschlüssel gewünscht', ...payload },
+      summary: [
+        { title: 'Leistung und Fahrzeug', rows: [{ label: 'Gewünschte Leistung', value: 'Zweitschlüssel anfertigen' }, { label: 'Marke', value: 'Volkswagen' }] },
+        // Abschnitt eines Vorgangs von vor dem 21.12.2026: Er bleibt gespeichert, die Mail nennt ihn nicht mehr.
+        { title: 'Preis (unverbindliche Orientierung)', rows: [{ label: 'Preis zur Orientierung', value: '249,00 €' }] },
+      ],
+      uploads: [schein],
+      ...teil,
+    });
+  const kunde = (v: BusinessRecord) => kundeEingang({ vorgang: v, token: TOKEN, onlineZahlung: false, kontext: { site: SITE, firma: FIRMA } });
+  const team = (v: BusinessRecord) => betriebNeuerVorgang({ vorgang: v, adminUrl: `${SITE}/admin/collections/vorgaenge/42`, kontext: { site: SITE } });
+
+  it('nennt dem Kunden „Auf Anfrage“ und nie einen Betrag', () => {
+    const mail = kunde(anfrage());
+    expect(mail.text).toContain('Preis: Auf Anfrage. Wir prüfen Ihre Anfrage einzeln und kontaktieren Sie mit dem Preis.');
+    for (const inhalt of [mail.html, mail.text]) {
+      expect(inhalt).not.toMatch(/€|EUR|Orientierung/);
+      expect(inhalt).toContain('Zweitschlüssel anfertigen');
+    }
+  });
+
+  it('trägt die Vorgangsnummer im Kopf: im Betreff und gleich nach dem Dank, beim Team vor den Eckdaten', () => {
+    const mail = kunde(anfrage());
+    expect(mail.betreff).toBe('Ihre kostenlose Anfrage SM24-A-2026-0011 ist eingegangen');
+    expect(mail.text).toContain('Sie ist bei uns eingegangen.\n\nIhre Vorgangsnummer: SM24-A-2026-0011\n\nIhre Anfrage ist kostenlos und unverbindlich.');
+    expect(mail.text).toContain('Stand ansehen');
+    const teammail = team(anfrage());
+    expect(teammail.betreff).toContain('SM24-A-2026-0011');
+    expect(teammail.text.match(/Vorgangsnummer: SM24-A-2026-0011/g)).toHaveLength(1);
+    expect(teammail.text.indexOf('Vorgangsnummer:')).toBeLessThan(teammail.text.indexOf('Art: Anfrage'));
+  });
+
+  it('sagt dem Kunden, was er nachreicht und dass ohne Nachweis kein Schlüssel gefertigt wird; das Team sieht den Vermerk', () => {
+    const offen = anfrage({ unterlagenNachreichen: true }, { uploads: [] });
+    expect(kunde(offen).text).toContain('Bitte reichen Sie noch nach');
+    expect(kunde(offen).text).toContain('Zulassungsbescheinigung Teil I (Fahrzeugschein)');
+    expect(kunde(offen).text).toContain('Ohne diesen Nachweis fertigen wir keinen Schlüssel.');
+    expect(team(offen).text).toContain('Fahrzeugschein: Nachweis fehlt, vor der Fertigung anfordern');
+    // Liegt der Fahrzeugschein vor, steht nichts davon in den Mails.
+    for (const v of [anfrage(), anfrage({ unterlagenNachreichen: true })]) {
+      expect(kunde(v).text).not.toContain('reichen Sie noch nach');
+      expect(team(v).text).not.toContain('Nachweis fehlt');
+    }
+  });
+
+  it('nennt dem Team ein leeres Anliegen, den Text eines Anliegens nie', () => {
+    for (const note of ['', '  ', undefined]) expect(team(anfrage({ note })).text).toContain('Anliegen: kein Anliegen angegeben');
+    expect(team(anfrage()).text).not.toContain('Anliegen');
+    expect(team(anfrage()).text).not.toContain('Zweitschlüssel gewünscht');
+    expect(team(vorgang()).text).not.toContain('Anliegen');
+  });
+});
+
 describe('Mail an den Betrieb', () => {
   it('sagt, ob das Vorgangsblatt angehängt ist, oder dass es nicht erzeugt werden konnte', () => {
     const daten = { vorgang: vorgang(), adminUrl: 'https://schluesselmacher24.de/admin/collections/vorgaenge/42', kontext: { site: SITE } };

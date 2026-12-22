@@ -1,5 +1,5 @@
 import { fahrzeugVorOrtNoetig } from '@/lib/fahrzeug-vor-ort';
-import type { CarKeyService, ImageSlot, InfoHint, KeyKind, UploadSteckplatz, VehicleModel } from '@/lib/types';
+import type { CarKeyService, ImageSlot, InfoHint, KeyKind, MediaImage, UploadSteckplatz, VehicleModel, VisualRef } from '@/lib/types';
 
 /* ==========================================================================
    Beschriftungen für den Autoschlüssel-Assistenten
@@ -126,8 +126,8 @@ export const WORKING_KEYS_INFO: InfoHint = {
   title: 'Warum diese Angabe wichtig ist',
   body:
     'Ist noch ein funktionierender Schlüssel vorhanden, lässt sich der Aufwand meist gut abschätzen. '
-    + 'Ohne funktionierenden Schlüssel sind zusätzliche Arbeitsschritte nötig; wir nennen dann zuerst '
-    + 'einen Preisrahmen und prüfen Ihren Fall.',
+    + 'Ohne funktionierenden Schlüssel sind zusätzliche Arbeitsschritte nötig; wir prüfen Ihren '
+    + 'Fall dann zuerst einzeln.',
 };
 
 export const VIN_INFO: InfoHint = {
@@ -145,72 +145,89 @@ export interface PhotoSlotDef {
   /** Steckplatz der Datei (FA-KERN-02); der Server prüft die drei Pflichtaufnahmen daran. */
   steckplatz: UploadSteckplatz;
   label: string;
+  /** Kurzer Name der Ansicht für Aufzählungen und die Auswahlliste („Seite 2“). */
+  kurz: string;
   description: string;
   example: ImageSlot;
   required: boolean;
 }
 
+/** Hinweis unter jedem gezeichneten Beispiel; ein echtes Foto braucht ihn nicht. */
+const ZEICHNUNG_HINWEIS = 'Zeichnung zur Orientierung.';
+
+/**
+ * Echte Beispielfotos der Fotoplätze (REQ-06), Seitenverhältnis 4:3. Ein Eintrag genügt, dann ersetzt das Foto die
+ * Zeichnung an jedem Weg; ohne Eintrag bleibt die Zeichnung. Die Formulare laden diese Datei im Browser, das
+ * Bildregister darf nicht hinein (`register-grenze.test.ts`): Deshalb wird wie in `visual/moment-bild.tsx` nur das
+ * einzelne Bild eingebunden, Adresse, Alt-Text und Maße wie im Register.
+ * Vorgesehen: `bart` = M07 aus dem Medien-Paket vom 21.12.2026 (Los L01); für beide Seiten fehlt dort ein Motiv.
+ */
+const BEISPIELFOTOS: Partial<Record<PhotoSlotDef['id'], MediaImage>> = {};
+
+function beispiel(id: PhotoSlotDef['id'], motif: string, visual: VisualRef): ImageSlot {
+  const bild = BEISPIELFOTOS[id];
+  return { motif, ratio: '4/3', visual, ...(bild ? { bild } : { note: ZEICHNUNG_HINWEIS }) };
+}
+
+/** Die drei Pflichtaufnahmen in der Reihenfolge der Foto-Station (REQ-07), danach die freiwillige Nahaufnahme. */
 export const KEY_PHOTO_SLOTS: PhotoSlotDef[] = [
   {
     id: 'vorderseite',
     steckplatz: 'schluessel-vorderseite',
-    label: 'Vorderseite des Schlüssels',
+    label: 'Seite 1',
+    kurz: 'Seite 1',
     description:
       // Untergrund und Blitz stehen einmal in den Fototipps über den Feldern (E4-JURY-02).
-      'Tastenseite vollständig im Bild, von oben aufgenommen.',
-    example: {
-      motif: 'Beispielfoto: Autoschlüssel von vorn, Tastenseite vollständig und scharf',
-      ratio: '16/9',
-      note: 'Eigene Aufnahme aus der Werkstatt, kein Herstellerbild.',
-      visual: { generator: 'schluessel', params: { typ: 'funk', ansicht: 'vorn' } },
-    },
+      'Legen Sie den Schlüssel hin und fotografieren Sie die Vorderseite von oben. Hat er Tasten, zeigen sie zur Kamera.',
+    example: beispiel('vorderseite', 'Beispielfoto: Autoschlüssel von vorn, Tastenseite vollständig und scharf', {
+      generator: 'schluessel',
+      params: { typ: 'funk', ansicht: 'vorn' },
+    }),
     required: true,
   },
   {
     id: 'rueckseite',
     steckplatz: 'schluessel-rueckseite',
-    label: 'Rückseite des Schlüssels',
+    label: 'Schlüssel wenden: Seite 2',
+    kurz: 'Seite 2',
     description:
-      'Rückseite mit allen Aufdrucken. Häufig stehen dort Hersteller- und Teilenummern, die wir '
-      + 'für die Zuordnung brauchen.',
-    example: {
-      motif: 'Beispielfoto: Autoschlüssel von hinten mit lesbarer Kennzeichnung',
-      ratio: '16/9',
-      note: 'Eigene Aufnahme aus der Werkstatt, kein Herstellerbild.',
-      visual: { generator: 'schluessel', params: { typ: 'funk', ansicht: 'hinten' } },
-    },
+      'Drehen Sie den Schlüssel um und fotografieren Sie die Rückseite mit allen Aufdrucken. Häufig stehen dort '
+      + 'Nummern, die wir für die Zuordnung brauchen.',
+    example: beispiel('rueckseite', 'Beispielfoto: Autoschlüssel von hinten mit lesbarer Kennzeichnung', {
+      generator: 'schluessel',
+      params: { typ: 'funk', ansicht: 'hinten' },
+    }),
     required: true,
   },
   {
     id: 'bart',
     steckplatz: 'schluessel-spitze',
-    // Wortlaut des Inhabers (FA-06-10, A-048): Spitze beziehungsweise Profil von vorne.
-    label: 'Spitze beziehungsweise Profil von vorne',
+    // Blick auf das Profil: dritte Ansicht nach dem Meeting vom 21.12.2026 (REQ-06), bisher FA-06-10.
+    label: 'Spitze von vorn',
+    kurz: 'Spitze von vorn',
     description:
-      'Den Schlüssel so halten, dass die Spitze zur Kamera zeigt. Profil und Fräsungen müssen erkennbar '
-      + 'sein. Bei einem Klappschlüssel bitte ausgeklappt fotografieren.',
-    example: {
-      motif: 'Beispielfoto: Blick von vorne auf die Spitze, Profil deutlich erkennbar',
-      ratio: '4/3',
-      note: 'Eigene Aufnahme aus der Werkstatt, kein Herstellerbild.',
-      // Dieselbe Zeichnung wie bei der Vorlage-Anfrage: das Profil von vorne, bis echte Fotos vorliegen (MA-05).
-      visual: { generator: 'profilschnitt', params: { beschriftung: false } },
-    },
+      'Blick auf das Profil: Halten Sie den Schlüssel so, dass die Spitze zur Kamera zeigt. Profil und Fräsungen '
+      + 'müssen erkennbar sein. Einen Klappschlüssel klappen Sie dafür aus, bei einem Smart Key ziehen Sie den '
+      + 'Notschlüssel heraus.',
+    // Das Upload-Feld zeichnet am Steckplatz den Querschnitt von vorn (`visualFuerSteckplatz`).
+    example: beispiel('bart', 'Beispielfoto: Blick von vorne auf die Spitze, Profil deutlich erkennbar', {
+      generator: 'profilschnitt',
+      params: { beschriftung: false },
+    }),
     required: true,
   },
   {
     id: 'detail',
     steckplatz: 'sonstiges',
     label: 'Nahaufnahme von Nummern oder Logos (freiwillig)',
+    kurz: 'Nahaufnahme',
     description:
       'Wenn auf dem Schlüssel Nummern, Buchstabenfolgen oder ein Logo stehen, hilft uns eine '
       + 'Nahaufnahme davon bei der Zuordnung.',
-    example: {
-      motif: 'Beispielfoto: Nahaufnahme der eingeprägten Nummern auf dem Schlüsselgehäuse',
-      ratio: '16/9',
-      note: 'Eigene Aufnahme aus der Werkstatt, kein Herstellerbild.',
-      visual: { generator: 'schluessel', params: { typ: 'funk', ansicht: 'detail' } },
-    },
+    example: beispiel('detail', 'Beispielfoto: Nahaufnahme der eingeprägten Nummern auf dem Schlüsselgehäuse', {
+      generator: 'schluessel',
+      params: { typ: 'funk', ansicht: 'detail' },
+    }),
     required: false,
   },
 ];
@@ -218,7 +235,7 @@ export const KEY_PHOTO_SLOTS: PhotoSlotDef[] = [
 export const REGISTRATION_EXAMPLE: ImageSlot = {
   motif: 'Beispielfoto: Zulassungsbescheinigung Teil I, vollständig im Bild und lesbar',
   ratio: '3/2',
-  note: 'Nachgestelltes Musterdokument ohne echte Daten.',
+  note: ZEICHNUNG_HINWEIS,
 };
 
 /**

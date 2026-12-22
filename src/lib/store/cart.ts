@@ -43,6 +43,15 @@ interface CartState {
   count: () => number;
 }
 
+/**
+ * Verweise einer Codeposition nach erneutem Hinzufügen: Ein neues Foto ersetzt das alte an seinem Steckplatz (ohne
+ * Steckplatz das alte derselben Art). Sonst gingen nachgereichte Fotos verloren, obwohl das Formular „Im Warenkorb“ meldet.
+ */
+function fotosUebernehmen(alt: UploadRef[], neu: UploadRef[]): UploadRef[] {
+  const ersetzt = (a: UploadRef) => neu.some((n) => (a.steckplatz ? n.steckplatz === a.steckplatz : n.category === a.category));
+  return [...alt.filter((a) => !ersetzt(a)), ...neu];
+}
+
 let counter = 0;
 function nextUid(prefix: string): string {
   counter += 1;
@@ -66,7 +75,7 @@ export const useCartStore = create<CartState>()(
             return {
               items: state.items.map((i) =>
                 i.uid === existing.uid && i.kind === 'code-schluessel'
-                  ? { ...i, qty: i.qty + qty, unitPriceCents }
+                  ? { ...i, qty: i.qty + qty, unitPriceCents, photoRefs: fotosUebernehmen(i.photoRefs, photoRefs), ...(note ? { note } : {}) }
                   : i,
               ),
             };

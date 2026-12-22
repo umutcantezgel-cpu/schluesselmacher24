@@ -3,8 +3,9 @@
  * Rubriken-Modell (`nachweis`) und in unterlagen-pflicht.ts; hier steht, wann ein Weg sie verlangt:
  *
  * - Schlüssel nach Code: Ein Pflichtfoto der Codelinie ist der Nachweis der Rubrik, die
- *   Sicherungskarte eines geschützten Profils (heute ZY-02). Codelinien mit freiwilligem Foto
- *   bleiben, wie sie sind; die Kasse prüft das Pflichtfoto jetzt auch auf dem Server.
+ *   Sicherungskarte eines geschützten Profils (heute ZY-02), von vorn und von hinten (REQ-18). Codelinien
+ *   mit freiwilligem Foto bleiben, wie sie sind; die Kasse prüft die Karte auch auf dem Server. In der
+ *   Code-Anfrage verlangt die Antwort „ja“ dieselben zwei Seiten.
  * - Schlüssel nach Vorlage (Anfrage mit Fotos): Gehört der Schlüssel zu einer Anlage mit Sicherungskarte („ja“), ist ein
  *   Foto der Karte Pflicht. „Nein“ und „weiß ich nicht“ halten die Anfrage nicht auf; die Werkstatt
  *   prüft vor der Fertigung (die Antwort steht im Vorgang).

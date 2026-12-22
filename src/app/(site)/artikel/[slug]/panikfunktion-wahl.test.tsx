@@ -114,7 +114,7 @@ describe('Auswahl der Panikfunktion (REQ-52)', () => {
   it('steht in der Zusammenfassung der Anfrage, die an den Vorgang geht', async () => {
     const gewaehlt = panikschlossAnfrage(NAME, 'b');
     // Zwischenstand auf dem letzten Schritt: Die Seite zeigt dieselbe Zusammenfassung, die sie absendet.
-    window.localStorage.setItem('sm24:flow:allgemeine-anfrage', JSON.stringify({ version: 1, stepId: 'pruefen', data: { thema: 'tuer-und-schliesstechnik' } }));
+    window.localStorage.setItem('sm24:flow:allgemeine-anfrage', JSON.stringify({ version: 2, stepId: 'pruefen', data: { thema: 'tuer-und-schliesstechnik' } }));
     await act(async () =>
       wurzel.render(
         <AllgemeineAnfrage

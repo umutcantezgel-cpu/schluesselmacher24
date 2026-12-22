@@ -32,6 +32,8 @@ const SYSTEM_MOTIV = {
 } as const;
 
 export interface DirektBestellenProps {
+  /** Hintergrund des Abschnitts; die Startseite wechselt die Flächen (`Section`, DESIGN.md „Abschnitt“). */
+  tone?: 'default' | 'muted';
   /** Zahl der sichtbaren Hauptkategorien: Zähler des Links „Alle Kategorien im Shop“ (E2-07). */
   anzahlKategorien: number;
   /** Gleichschließende Systeme und Konfigurator zeigen: nur mit sichtbarer Kategorie (`zeigtZylinderSysteme`). */
@@ -130,7 +132,7 @@ const MAGTEC_WEGE = [
   { href: MAGTEC_POSITION.sperr.konfigurator, label: 'Gleichschließend' },
 ] as const;
 
-export function DirektBestellen({ anzahlKategorien, zylinder, lead, bks, bksAb, abus, fotos, codeAb, artikel, gzAb, schliessplan }: DirektBestellenProps) {
+export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, lead, bks, bksAb, abus, fotos, codeAb, artikel, gzAb, schliessplan }: DirektBestellenProps) {
   const link: SektionsLink = { href: '/shop', label: 'Alle Kategorien im Shop', anzahl: anzahlKategorien };
   const bksFoto = fotoDerStelle(mitFoto({ stelle: 'bks-pz-88-produkt', motif: SYSTEM_MOTIV.bks, ratio: '4/3' }, fotos));
   const abusFoto = fotoDerStelle(mitFoto({ stelle: 'abus-magtec-produkt', motif: SYSTEM_MOTIV.abus, ratio: '4/3' }, fotos));
@@ -197,7 +199,7 @@ export function DirektBestellen({ anzahlKategorien, zylinder, lead, bks, bksAb, 
   if (karten.length === 0) return null;
 
   return (
-    <Section labelledBy="direkt-titel" link={link}>
+    <Section labelledBy="direkt-titel" tone={tone} link={link}>
       <SectionHeading id="direkt-titel" title="Direkt bestellen" lead={lead} link={link} />
       <Wischleiste labelledBy="direkt-titel" spalten={4}>
         {karten}

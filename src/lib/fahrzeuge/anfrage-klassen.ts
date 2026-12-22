@@ -279,7 +279,7 @@ export const ANFRAGE_FORMULAR: Readonly<Record<FormularKlasse, AnfrageFormularDa
     fahrzeugHinweis: 'Hersteller und Schlüsselnummer stehen oft auf dem Schlüssel, auf dem Schloss oder auf der Codekarte.',
     fahrzeugKurz: 'Schloss',
     hersteller: null,
-    modell: { label: 'Schlossart oder Modell (freiwillig)', hinweis: 'Zum Beispiel Rahmenschloss, Bügelschloss oder Schloss am Akku.', pflicht: false, max: 80 },
+    modell: { label: 'Bauform oder Modell (freiwillig)', hinweis: 'Zum Beispiel Rahmenschloss, Bügelschloss oder Schloss am Akku.', pflicht: false, max: 80 },
     baujahr: null,
     katalog: null,
     chip: false,

@@ -95,13 +95,13 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id }:
   const clamp = (next: number) => Math.min(max, Math.max(min, next));
 
   return (
-    <div className="inline-flex h-12 items-stretch overflow-hidden rounded-feld border border-input">
+    <div className="inline-flex h-12 w-fit items-stretch overflow-hidden rounded-feld border border-input">
       <button
         type="button"
         onClick={() => onChange(clamp(value - 1))}
         disabled={value <= min}
         className={cn(
-          'min-h-touch min-w-touch w-12 bg-surface-muted text-foreground-muted transition-colors duration-quick',
+          'inline-flex min-h-touch min-w-touch w-12 items-center justify-center bg-surface-muted text-foreground-muted transition-colors duration-quick',
           'hover:bg-surface-sunken hover:text-foreground active:bg-surface-sunken',
           'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface-muted disabled:hover:text-foreground-muted',
         )}
@@ -125,7 +125,7 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id }:
         onClick={() => onChange(clamp(value + 1))}
         disabled={value >= max}
         className={cn(
-          'min-h-touch min-w-touch w-12 bg-surface-muted text-foreground-muted transition-colors duration-quick',
+          'inline-flex min-h-touch min-w-touch w-12 items-center justify-center bg-surface-muted text-foreground-muted transition-colors duration-quick',
           'hover:bg-surface-sunken hover:text-foreground active:bg-surface-sunken',
           'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface-muted disabled:hover:text-foreground-muted',
         )}

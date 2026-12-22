@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { GlyphBildHochladen } from '@/components/visual/glyphen/bild-hochladen';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphKamera } from '@/components/visual/glyphen/kamera';
@@ -12,6 +12,7 @@ import type { ImageSlot, UploadRef, UploadSteckplatz } from '@/lib/types';
 import { cn } from '@/lib/cn';
 import Image from 'next/image';
 import { formatFileSize } from '@/lib/format';
+import { Zahlkreis } from '@/components/ui/zahlkreis';
 import { UploadBeispiel, type BeispielFlaeche } from './upload-beispiel';
 import { visualFuerMotiv, visualFuerSteckplatz } from '@/lib/visual/motiv';
 import type { UploadErgebnis } from './upload-stand';
@@ -243,6 +244,11 @@ async function hochladen(
   }
 }
 
+/** Zugriff von außen auf ein Feld: Dateien annehmen, als hätte der Kunde sie hier ausgewählt (REQ-07). */
+export interface PhotoUploadZugriff {
+  annehmen: (dateien: File[]) => void;
+}
+
 export interface PhotoUploadProps {
   id: string;
   label: string;
@@ -273,6 +279,11 @@ export interface PhotoUploadProps {
    * vorkommen; `photo-upload-voll.tsx` setzt `ImagePlaceholder` mit allen Generatoren (FA-SEO-03D).
    */
   beispielFlaeche?: BeispielFlaeche;
+  /** Nummer in einer Schrittfolge (Foto-Station, REQ-07): Zahlkreis vor der Beschriftung. */
+  schritt?: number;
+  /** Zeile unter dem Beispiel, etwa „Zeichnung zur Orientierung.“ (REQ-06). */
+  beispielHinweis?: string;
+  ref?: Ref<PhotoUploadZugriff>;
 }
 
 /**
@@ -333,6 +344,9 @@ export function PhotoUpload({
   error,
   kamera = 'betont',
   beispielFlaeche: Beispiel = UploadBeispiel,
+  schritt,
+  beispielHinweis,
+  ref,
 }: PhotoUploadProps) {
   const cameraRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
@@ -388,14 +402,14 @@ export function PhotoUpload({
 
   const accept = allowDocuments ? 'image/*,application/pdf' : 'image/*';
 
-  function handleFiles(list: FileList | null) {
-    if (!list || list.length === 0) return;
+  function handleFiles(list: File[]) {
+    if (list.length === 0) return;
     setLocalError(null);
 
     const aktuell = stand.current;
     const incoming: PickedFile[] = [];
     const neueDateien = new Map<string, File>();
-    for (const file of Array.from(list)) {
+    for (const file of list) {
       // Fotos dürfen größer sein (sie werden verkleinert), PDF nicht.
       const grenze = auswahlGrenze(file);
       if (file.size > grenze) {
@@ -431,6 +445,15 @@ export function PhotoUpload({
     }
   }
 
+  /** Dateien aus der Auswahl; das Feld wird geleert, damit dieselbe Datei nach dem Entfernen wieder wählbar ist. */
+  function ausAuswahl(eingabe: HTMLInputElement) {
+    const dateien = Array.from(eingabe.files ?? []);
+    eingabe.value = '';
+    handleFiles(dateien);
+  }
+
+  useImperativeHandle(ref, () => ({ annehmen: handleFiles }));
+
   function remove(fileId: string) {
     const target = stand.current.find((f) => f.id === fileId);
     if (target) URL.revokeObjectURL(target.previewUrl);
@@ -457,17 +480,21 @@ export function PhotoUpload({
   const satz = beispielSatzSichtbar(beispiel) ? beispielSatz(beispiel) : '';
 
   return (
-    <div className="flex flex-col gap-3">
-      <div>
-        <p className="text-small font-semibold text-foreground">
-          {label}
-          {required && (
-            <span className="ml-1 text-danger" aria-hidden>
-              *
-            </span>
-          )}
-        </p>
-        <p className="mt-1 text-small leading-relaxed text-foreground-muted">{description}</p>
+    <div role="group" aria-labelledby={`${id}-titel`} aria-describedby={shownError ? `${id}-fehler` : undefined} className="flex flex-col gap-3">
+      <div className={schritt ? 'flex gap-3' : undefined}>
+        {schritt && <Zahlkreis n={schritt} />}
+        <div className="min-w-0">
+          <p id={`${id}-titel`} className={schritt ? 'text-body font-semibold text-foreground' : 'text-small font-semibold text-foreground'}>
+            {schritt && <span className="sr-only">Schritt {schritt}: </span>}
+            {label}
+            {required && (
+              <span className="ml-1 text-danger" aria-hidden>
+                *
+              </span>
+            )}
+          </p>
+          <p className="mt-1 text-small leading-relaxed text-foreground-muted">{description}</p>
+        </div>
       </div>
 
       {/* Spalten nach verfügbarer Breite: in schmalen Formularspalten untereinander (Befund E4-B-09) */}
@@ -485,6 +512,7 @@ export function PhotoUpload({
               {satz}
             </p>
           )}
+          {beispielHinweis && <p className="mt-1.5 text-small leading-snug text-foreground-muted">{beispielHinweis}</p>}
         </div>
 
         <div
@@ -529,7 +557,7 @@ export function PhotoUpload({
         capture="environment"
         multiple={multiple}
         className="sr-only"
-        onChange={(e) => handleFiles(e.target.files)}
+        onChange={(e) => ausAuswahl(e.currentTarget)}
       />
       <input
         ref={galleryRef}
@@ -540,7 +568,7 @@ export function PhotoUpload({
         accept={accept}
         multiple={multiple}
         className="sr-only"
-        onChange={(e) => handleFiles(e.target.files)}
+        onChange={(e) => ausAuswahl(e.currentTarget)}
       />
 
       {files.length > 0 && (
@@ -614,7 +642,7 @@ export function PhotoUpload({
       )}
 
       {shownError && (
-        <p className="flex items-start gap-1.5 text-small font-semibold text-danger" role="alert">
+        <p id={`${id}-fehler`} className="flex items-start gap-1.5 text-small font-semibold text-danger" role="alert">
           <GlyphWarnung size={16} aria-hidden className="mt-px shrink-0" />
           <span>{shownError}</span>
         </p>

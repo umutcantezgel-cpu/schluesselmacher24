@@ -128,6 +128,19 @@ describe('Übersicht Schlüssel nach Code', () => {
     expect(html).not.toMatch(/ab 9,00\s€|ab 7,00\s€/);
   });
 
+  it('zeigt die Fundstelle mit Zeichnung, Briefkasten-Satz und rotem Haftungshinweis, mit und ohne Produkte (REQ-20, REQ-21)', async () => {
+    for (const lines of [[], mit('lieferbar')]) {
+      zustand.lines = lines;
+      const html = await seite();
+      expect(html).toContain('Wo steht der Code?');
+      expect(html).toContain('aria-label="Wo steht die Schlüsselnummer?"');
+      expect(html.split('Bei Briefkästen klebt der Code oft innen im Briefkasten.')).toHaveLength(2);
+      const hinweis = html.slice(html.indexOf('id="briefkasten-hinweis"'));
+      expect(hinweis.slice(0, 400)).toMatch(/bg-danger-soft[^"]*text-danger/);
+      expect(hinweis).toContain('Wir haften nicht, wenn der Code auf dem Aufkleber im Briefkasten nicht passt.');
+    }
+  });
+
   it('ohne Produkte: keine Herstellerkacheln (A-046)', async () => {
     const html = await seite();
     expect(html).not.toContain('Schlüssel nach Hersteller');

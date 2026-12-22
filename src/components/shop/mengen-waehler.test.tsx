@@ -67,6 +67,20 @@ describe('MengenWaehler (Markup)', () => {
     expect(feld).not.toContain('bg-surface');
   });
 
+  it('steht symmetrisch: gleich breite Knöpfe um das Zahlfeld, am Telefon über die ganze Zeile (REQ-17)', () => {
+    const html = renderToStaticMarkup(<MengenWaehler wert={7} beiAenderung={() => {}} />);
+    const [minus, plus] = (html.match(/<button[^>]*>/g) ?? []).map(klassen);
+    expect(minus).toEqual(plus);
+    // Reihenfolge Minus, Zahlfeld, Plus; der Abstand kommt für beide Seiten aus derselben Lücke.
+    expect(html.search(/verringern/)).toBeLessThan(html.indexOf('<input'));
+    expect(html.indexOf('<input')).toBeLessThan(html.search(/erhöhen/));
+    // Unter 454 px füllt die Gruppe ihre Zeile, und nur das Zahlfeld wächst: Mitte der Zahl = Mitte der Spalte.
+    const gruppe = klassen(html);
+    expect(gruppe).toEqual(expect.arrayContaining(['items-center', 'gap-2', 'max-[454px]:w-full']));
+    expect(klassen(html.match(/<span[^>]*>/)?.[0] ?? '')).toContain('max-[454px]:flex-1');
+    for (const k of minus) expect(k).not.toMatch(/^(?:max-\[454px\]:)?(?:flex-1|grow|w-full)$/);
+  });
+
   it('zeigt den Tastaturfokus am Rahmen: als Ring und als Kontur für den Kontrastmodus', () => {
     const html = renderToStaticMarkup(<MengenWaehler wert={7} beiAenderung={() => {}} />);
     const rahmen = klassen(html.match(/<span[^>]*>/)?.[0] ?? '');

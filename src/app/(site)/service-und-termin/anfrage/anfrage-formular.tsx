@@ -10,11 +10,16 @@ import { Alert } from '@/components/ui/alert';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
+import { BriefkastenHinweis } from '@/components/recht/briefkasten-hinweis';
+import { LEERE_SCHLUESSELFOTOS, schluesselfotosAlsUploads, type SchluesselFotos } from '@/components/autoschluessel/schluessel-fotos';
+import { AuswahlSuche, passendeEintraege } from '@/components/forms/auswahl-suche';
 import { Field } from '@/components/forms/field';
-import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
+import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
+import { LEERE_KARTENFOTOS, fehlendeKartenseiten, type KartenFotos } from '@/components/forms/karten-nachweis';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { aktuelleFelder, mitUploadHinweis, uploadGescheitert } from '@/components/forms/upload-stand';
 import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
 import { SummaryList } from '@/components/layout/summary-list';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
@@ -28,13 +33,23 @@ import {
   codeAnfragePruefen,
   codeAnfrageUploadKategorie,
   ohneCodeFelder,
+  vorbelegungSchloss,
 } from '@/lib/wege/code-anfrage';
+import {
+  ANDERER_HERSTELLER,
+  HERSTELLER_HINWEIS,
+  SCHLUESSEL_HERSTELLER,
+  SYSTEM_FELD,
+  SYSTEM_HINWEIS,
+} from '@/lib/schluessel-hersteller';
+import type { KartenAntwort } from '@/lib/wege/nachweis';
+import { CodeUnterlagen } from './code-unterlagen';
 
 /** Was im Schritt noch fehlt, in einem Satz (FA-QA-02); die Angaben, die die Prüfung verlangt. */
 const GESPERRT: Record<string, string> = {
   thema: 'Bitte wählen Sie ein Thema.',
   anliegen: 'Bitte beschreiben Sie Ihr Anliegen mit mindestens 20 Zeichen.',
-  'anliegen-code': 'Bitte tragen Sie Hersteller oder Schloss und den Code ein, wählen Sie die Stückzahl und bestätigen Sie Ihre Berechtigung.',
+  'anliegen-code': 'Bitte wählen Sie den Hersteller, tragen Sie den Code ein, wählen Sie die Stückzahl und bestätigen Sie Ihre Berechtigung.',
   kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus.',
 };
 
@@ -55,7 +70,7 @@ const SCHLUESSEL_THEMEN = new Set(['autoschluessel', 'schluessel-nach-vorlage'])
 /** Geführte Wege mit Unterlagen je Thema, statt einer Schlüsselanfrage ohne Unterlagen. */
 const GEFUEHRTE_WEGE: Record<string, Array<{ href: string; titel: string; satz: string }>> = {
   autoschluessel: [
-    { href: '/autoschluessel/anfrage', titel: 'Autoschlüssel', satz: 'Fahrzeug wählen, Termin anfragen. Für viele Modelle sehen Sie den Preis sofort.' },
+    { href: '/autoschluessel/anfrage', titel: 'Autoschlüssel', satz: 'Fahrzeug wählen und kostenlos anfragen. Den Preis nennen wir Ihnen nach der Prüfung.' },
     { href: '/autoschluessel/fahrzeug-nicht-gefunden', titel: 'Auto nicht in der Liste', satz: 'Anfrage mit Fahrzeugschein und drei Fotos des Schlüssels.' },
     { href: '/motorradschluessel/anfrage', titel: 'Motorrad', satz: 'Anfrage mit Fahrzeugschein und drei Fotos des Schlüssels.' },
     { href: '/roller-und-kleinstfahrzeuge/anfrage', titel: 'Roller, Mofa oder Moped', satz: 'Mit Fahrzeugschein oder Versicherungskennzeichen.' },
@@ -84,11 +99,15 @@ interface FormData {
   telefon: string;
   plz: string;
   ort: string;
-  /** Code anfragen (Thema „schluessel-nach-code“): Hersteller oder Schloss, Code, Stückzahl, Berechtigung. */
-  schloss: string;
+  /** Code anfragen (Thema „schluessel-nach-code“): Hersteller, System, Code, Stückzahl, Berechtigung. */
+  hersteller: string;
+  /** Name des Herstellers bei „Anderer Hersteller oder unbekannt“. */
+  herstellerAngabe: string;
+  system: string;
   code: string;
   stueckzahl: number;
   berechtigt: boolean;
+  sicherungskarte: KartenAntwort;
 }
 
 const LEER: FormData = {
@@ -105,11 +124,17 @@ const LEER: FormData = {
   telefon: '',
   plz: '',
   ort: '',
-  schloss: '',
+  hersteller: '',
+  herstellerAngabe: '',
+  system: '',
   code: '',
   stueckzahl: 1,
   berechtigt: false,
+  sicherungskarte: '',
 };
+
+/** Kennung des Haftungshinweises; er beschreibt auch das Codefeld. */
+const BRIEFKASTEN_ID = 'anfrage-briefkasten';
 
 const DRINGLICHKEIT = [
   { id: 'normal', label: 'Keine Eile', description: 'Wir melden uns im üblichen Rahmen.' },
@@ -147,8 +172,10 @@ export function AllgemeineAnfrage({
   themaFest?: boolean;
 }) {
   const [dateien, setDateien] = useState<PickedFile[]>([]);
-  // Code-Anfrage: freiwillig ein Foto der Sicherungskarte, als Nachweis bei geschützten Profilen (R13).
-  const [karte, setKarte] = useState<PickedFile[]>([]);
+  // Code-Anfrage: eigene Felder, denn der Server prüft Art und Steckplatz jeder Datei (REQ-16, REQ-18, R13).
+  const [fotos, setFotos] = useState<SchluesselFotos>(LEERE_SCHLUESSELFOTOS);
+  const [schloss, setSchloss] = useState<PickedFile[]>([]);
+  const [karte, setKarte] = useState<KartenFotos>(LEERE_KARTENFOTOS);
   const [senden, setSenden] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
   const [erfolg, setErfolg] = useState<{ reference: string; notices: string[]; summary: SummarySection[]; schritte: NaechsterSchritt[] } | null>(null);
@@ -159,13 +186,22 @@ export function AllgemeineAnfrage({
   const flow = useFlow<FormData>({
     id: 'allgemeine-anfrage',
     steps: STEPS,
+    version: 2,
     initial: {
       ...LEER,
       thema: vorauswahl && themen.some((t) => t.key === vorauswahl) ? vorauswahl : '',
       anliegenArt: vorauswahl && anliegenVorauswahl ? anliegenVorauswahl : '',
       objekt: fahrzeug ?? '',
       code: codeVorbelegung?.code ?? '',
-      schloss: codeVorbelegung?.schloss ?? '',
+      ...vorbelegungSchloss(codeVorbelegung?.schloss),
+      // Von „Nachschlüssel anfragen (mit Sicherungskarte)“: Die Karte ist dann schon genannt.
+      sicherungskarte: /sicherungskarte/i.test(codeVorbelegung?.schloss ?? '') ? 'ja' : '',
+    },
+    onReset: () => {
+      setDateien([]);
+      setFotos(LEERE_SCHLUESSELFOTOS);
+      setSchloss([]);
+      setKarte(LEERE_KARTENFOTOS);
     },
     validate: (data, stepId) => {
       // Autoschlüssel und Vorlage: Hier geht es nur mit einer Frage weiter; Schlüssel über den geführten Weg.
@@ -195,13 +231,29 @@ export function AllgemeineAnfrage({
   useEffect(() => {
     if (fahrzeug && flow.restored && !data.objekt.includes(fahrzeug)) flow.set('objekt', fahrzeug);
   }, [fahrzeug, data.objekt, flow]);
+
+  /** Wer erst einen Namen tippt, der nicht in der Liste steht, muss ihn nach „Anderer Hersteller“ nicht noch einmal tippen. */
+  function herstellerWaehlen(hersteller: string) {
+    const unbekannterName =
+      hersteller === ANDERER_HERSTELLER && passendeEintraege([...SCHLUESSEL_HERSTELLER, ANDERER_HERSTELLER], data.hersteller).length === 0;
+    flow.update(unbekannterName ? { hersteller, herstellerAngabe: data.hersteller } : { hersteller });
+  }
+
   const thema = themen.find((t) => t.key === data.thema);
   const schluesselThema = SCHLUESSEL_THEMEN.has(data.thema);
   const codeAnfrage = data.thema === CODE_ANFRAGE_THEMA;
   // Dieselbe Kategorie am Upload-Feld und im Vorgang (Frist der gespeicherten Datei).
   const uploadKategorie = codeAnfrageUploadKategorie(data.thema);
-  const karteMit = codeAnfrage ? karte : [];
-  const anzahlUnterlagen = dateien.length + karteMit.length;
+  // Mit Sicherungskarte gehören beide Seiten dazu (REQ-18). Dateien liegen nicht im Zwischenstand: Nach einem
+  // Neuladen fehlen sie, darum gilt die Sperre auch vor dem Absenden.
+  const mitKarte = codeAnfrage && data.sicherungskarte === 'ja';
+  const karteFehlt = mitKarte ? fehlendeKartenseiten(karte) : undefined;
+  const karteOffen = karteFehlt && (flow.step?.id === 'unterlagen' || flow.step?.id === 'pruefen')
+    ? mitUploadHinweis(karteFehlt, uploadGescheitert(karte.vorderseite, karte.rueckseite))
+    : undefined;
+  const shellFlow = { ...flow, canContinue: flow.canContinue && !karteOffen };
+  const kartenDateien = mitKarte ? [...karte.vorderseite, ...karte.rueckseite] : [];
+  const unterlagen = codeAnfrage ? [...Object.values(fotos).flat(), ...schloss, ...kartenDateien] : dateien;
 
   const zusammenfassung: SummarySection[] = [
     // Der Server baut diesen Abschnitt nach seiner Prüfung neu (records.ts).
@@ -217,7 +269,7 @@ export function AllgemeineAnfrage({
         { label: 'Beschreibung', value: data.beschreibung || (codeAnfrage ? 'keine Angabe' : '—') },
         ...(schluesselThema ? [{ label: 'Art des Anliegens', value: 'Frage' }] : []),
         ...(codeAnfrage ? [] : [{ label: 'Objekt oder Fahrzeug', value: data.objekt || 'keine Angabe' }]),
-        { label: 'Unterlagen', value: anzahlUnterlagen > 0 ? `${anzahlUnterlagen} Datei(en)` : 'keine' },
+        { label: 'Unterlagen', value: unterlagen.length > 0 ? `${unterlagen.length} Datei(en)` : 'keine' },
       ],
     },
     {
@@ -240,6 +292,11 @@ export function AllgemeineAnfrage({
     setFehler(null);
     // Laufende Uploads abschließen, damit ihre Kennungen mitgehen.
     await uploadsAbwarten();
+    // Scheiterte eine Seite der Karte währenddessen, geht nichts ab; am Knopf steht dann, was fehlt (FA-QA-01-UPLOAD).
+    if (mitKarte && fehlendeKartenseiten(aktuelleFelder(karte, uploadErgebnisVon))) {
+      setSenden(false);
+      return;
+    }
 
     const area = (data.thema || 'service-und-termin') as AreaKey;
     // Ohne Verbindung bleibt es nicht beim drehenden Knopf: Meldung, Angaben bleiben (FA-QA-02).
@@ -263,13 +320,16 @@ export function AllgemeineAnfrage({
         },
         // Andere Themen senden die Felder der Code-Anfrage nicht mit; danach wurde nicht gefragt.
         payload: codeAnfrage
-          ? { ...data, quelle: CODE_ANFRAGE_QUELLE, dateien: [...dateien, ...karteMit].map((f) => f.name) }
-          : { ...ohneCodeFelder({ ...data }), anliegenArt: schluesselThema ? 'frage' : undefined, dateien: dateien.map((f) => f.name) },
+          ? { ...data, quelle: CODE_ANFRAGE_QUELLE, dateien: unterlagen.map((f) => f.name) }
+          : { ...ohneCodeFelder({ ...data }), anliegenArt: schluesselThema ? 'frage' : undefined, dateien: unterlagen.map((f) => f.name) },
         summary: zusammenfassung,
-        uploads: [
-          ...dateien.map((f) => alsUpload(f, uploadKategorie)),
-          ...karteMit.map((f) => alsUpload(f, 'sicherungskarte')),
-        ],
+        uploads: codeAnfrage
+          ? [
+              ...schluesselfotosAlsUploads(fotos),
+              ...schloss.map((f) => alsUpload(f, uploadKategorie, 'sonstiges')),
+              ...kartenDateien.map((f) => alsUpload(f, 'sicherungskarte', 'sicherungskarte')),
+            ]
+          : dateien.map((f) => alsUpload(f, uploadKategorie)),
       });
     } catch {
       setSenden(false);
@@ -315,7 +375,7 @@ export function AllgemeineAnfrage({
       <FlowShell
         schutz={schutz}
         abschlussHinweis={<AnfrageHinweis />}
-        flow={flow}
+        flow={shellFlow}
         title={themaFest ? 'Code anfragen' : 'Anfrage zu einer Leistung'}
         submitLabel="Anfrage absenden"
         onSubmit={absenden}
@@ -323,9 +383,9 @@ export function AllgemeineAnfrage({
         blockedHint={
           flow.step?.id === 'thema' && schluesselThema && data.anliegenArt !== 'frage'
             ? 'Für einen Schlüssel nutzen Sie bitte einen der geführten Wege oben. Hier geht es mit einer Frage weiter.'
-            : GESPERRT[flow.step?.id === 'anliegen' && codeAnfrage ? 'anliegen-code' : (flow.step?.id ?? '')]
+            : karteOffen ?? GESPERRT[flow.step?.id === 'anliegen' && codeAnfrage ? 'anliegen-code' : (flow.step?.id ?? '')]
         }
-        ungesichert={dateien.length > 0 || karte.length > 0}
+        ungesichert={unterlagen.length > 0}
         mitDateien
       >
         {flow.step?.id === 'thema' && (
@@ -402,18 +462,48 @@ export function AllgemeineAnfrage({
 
         {flow.step?.id === 'anliegen' && codeAnfrage && (
           <div className="space-y-6">
-            <Field
-              label="Hersteller oder Schloss"
-              required
-              hint="Was auf dem Schloss oder Schlüssel steht, etwa Hersteller, Schlossart oder Möbelstück."
-            >
+            <Field label="Hersteller" required hint={HERSTELLER_HINWEIS}>
+              {({ id, describedBy }) => (
+                <AuswahlSuche
+                  id={id}
+                  describedBy={describedBy}
+                  listenName="Hersteller"
+                  optionen={SCHLUESSEL_HERSTELLER}
+                  immerAmEnde={ANDERER_HERSTELLER}
+                  maxLength={CODE_ANFRAGE_LAENGE.hersteller}
+                  value={data.hersteller}
+                  onChange={herstellerWaehlen}
+                />
+              )}
+            </Field>
+
+            {data.hersteller === ANDERER_HERSTELLER && (
+              <Field
+                label="Name des Herstellers (freiwillig)"
+                hint="Wie er auf Schloss oder Schlüssel steht. Ist nichts zu lesen, lassen Sie das Feld frei."
+              >
+                {({ id, describedBy }) => (
+                  <TextInput
+                    id={id}
+                    aria-describedby={describedBy}
+                    maxLength={CODE_ANFRAGE_LAENGE.hersteller}
+                    autoComplete="off"
+                    value={data.herstellerAngabe}
+                    onChange={(e) => flow.set('herstellerAngabe', e.target.value)}
+                  />
+                )}
+              </Field>
+            )}
+
+            <Field label={SYSTEM_FELD} hint={SYSTEM_HINWEIS}>
               {({ id, describedBy }) => (
                 <TextInput
                   id={id}
                   aria-describedby={describedBy}
-                  maxLength={CODE_ANFRAGE_LAENGE.schloss}
-                  value={data.schloss}
-                  onChange={(e) => flow.set('schloss', e.target.value)}
+                  maxLength={CODE_ANFRAGE_LAENGE.system}
+                  autoComplete="off"
+                  value={data.system}
+                  onChange={(e) => flow.set('system', e.target.value)}
                 />
               )}
             </Field>
@@ -426,7 +516,7 @@ export function AllgemeineAnfrage({
               {({ id, describedBy }) => (
                 <TextInput
                   id={id}
-                  aria-describedby={describedBy}
+                  aria-describedby={[describedBy, BRIEFKASTEN_ID].filter(Boolean).join(' ')}
                   maxLength={CODE_ANFRAGE_LAENGE.code}
                   autoComplete="off"
                   autoCapitalize="characters"
@@ -437,6 +527,9 @@ export function AllgemeineAnfrage({
                 />
               )}
             </Field>
+
+            {/* Haftung bei Codes vom Aufkleber (REQ-21): Ob es ein Briefkasten ist, weiß die Anfrage nicht, darum steht er immer da. */}
+            <BriefkastenHinweis id={BRIEFKASTEN_ID} />
 
             <Field label="Stückzahl" required hint="Wie viele Schlüssel Sie brauchen.">
               {({ id }) => (
@@ -451,7 +544,7 @@ export function AllgemeineAnfrage({
               )}
             </Field>
 
-            <Field label="Was sollten wir noch wissen?" hint="Freiwillig. Zum Beispiel, wo der Code steht.">
+            <Field label="Was sollten wir noch wissen?" hint="Freiwillig. Zum Beispiel, wo der Code steht oder ob er zu Briefkasten, Möbel oder Tür gehört.">
               {({ id, describedBy }) => (
                 <TextArea
                   id={id}
@@ -537,38 +630,36 @@ export function AllgemeineAnfrage({
 
         {flow.step?.id === 'unterlagen' && (
           <div className="space-y-8">
-            <PhotoUpload
-              category={uploadKategorie}
-              id="anfrage-dateien"
-              label="Fotos oder Unterlagen"
-              description={
-                codeAnfrage
-                  ? 'Freiwillig. Ein Foto von Schlüssel oder Schloss, auf dem der Code lesbar ist, hilft uns beim Abgleich.'
-                  : schluesselThema
-                  ? 'Freiwillig. Für eine Frage brauchen wir keine Unterlagen. Hilft ein Foto, Ihre Frage zu verstehen, legen Sie es gern bei.'
-                  : 'Freiwillig. Fotos der betroffenen Tür, des Schlüssels oder vorhandene Unterlagen helfen uns sehr.'
-              }
-              example={{
-                motif: 'Beispielfoto: betroffene Tür mit Schloss, gut ausgeleuchtet',
-                ratio: '4/3',
-              }}
-              files={dateien}
-              onChange={setDateien}
-              multiple
-              maxFiles={5}
-              allowDocuments
-            />
-            {codeAnfrage && (
+            {codeAnfrage ? (
+              <CodeUnterlagen
+                fotos={fotos}
+                onFoto={(platz, neu) => setFotos((alt) => ({ ...alt, [platz]: neu }))}
+                schloss={schloss}
+                onSchloss={setSchloss}
+                antwort={data.sicherungskarte}
+                onAntwort={(antwort) => flow.set('sicherungskarte', antwort)}
+                karte={karte}
+                onKarte={(seite, neu) => setKarte((alt) => ({ ...alt, [seite]: neu }))}
+              />
+            ) : (
               <PhotoUpload
-                category="sicherungskarte"
-                id="anfrage-sicherungskarte"
-                label="Foto Ihrer Sicherungskarte"
-                description="Freiwillig. Gehört zu Ihrem Schloss eine Sicherungskarte, etwa bei einer Schließanlage, legen Sie hier ein Foto der ganzen Karte bei. Schlüssel mit geschütztem Profil fertigen wir nur gegen die Karte."
-                example={{ motif: 'Beispielfoto: Sicherungskarte, ganz im Bild und gut lesbar', ratio: '3/2' }}
-                files={karte}
-                onChange={setKarte}
+                category={uploadKategorie}
+                id="anfrage-dateien"
+                label="Fotos oder Unterlagen"
+                description={
+                  schluesselThema
+                    ? 'Freiwillig. Für eine Frage brauchen wir keine Unterlagen. Hilft ein Foto, Ihre Frage zu verstehen, legen Sie es gern bei.'
+                    : 'Freiwillig. Fotos der betroffenen Tür, des Schlüssels oder vorhandene Unterlagen helfen uns sehr.'
+                }
+                example={{
+                  motif: 'Beispielfoto: betroffene Tür mit Schloss, gut ausgeleuchtet',
+                  ratio: '4/3',
+                }}
+                files={dateien}
+                onChange={setDateien}
                 multiple
-                maxFiles={2}
+                maxFiles={5}
+                allowDocuments
               />
             )}
             <HilfeBlock hilfe={hilfe} stelle="unterlagen" titel="Unsicher, was Sie hochladen sollen?" spaeter mitDateien />
@@ -688,6 +779,7 @@ export function AllgemeineAnfrage({
 
         {flow.step?.id === 'pruefen' && (
           <div>
+            {karteOffen && <OffenerSchritt text={karteOffen} schritt="Unterlagen" onGehe={() => flow.goTo('unterlagen')} />}
             <SummaryList sections={zusammenfassung} />
 
             <Alert tone="info" className="mt-6">

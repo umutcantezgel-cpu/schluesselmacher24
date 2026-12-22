@@ -229,6 +229,28 @@ describe('PhotoUpload · Größengrenzen (Vercel: 4,5 MB je Anfrage)', () => {
   });
 });
 
+describe('PhotoUpload · Schritt der Foto-Station (REQ-07)', () => {
+  const feld = (mehr: { schritt?: number; beispielHinweis?: string } = {}) =>
+    renderToStaticMarkup(<PhotoUpload id="foto-test" label="Seite 1" description="" example={beispiel} files={[]} onChange={() => {}} {...mehr} />);
+
+  it('trägt mit Nummer den Zahlkreis und liest „Schritt 1“ vor, ohne Nummer nicht', () => {
+    expect(feld({ schritt: 1 })).toMatch(/<span aria-hidden="true" class="[^"]*rounded-full[^"]*">1<\/span>/);
+    expect(feld({ schritt: 1 })).toContain('<span class="sr-only">Schritt 1: </span>Seite 1');
+    expect(feld()).not.toContain('Schritt');
+    expect(feld()).not.toContain('rounded-full');
+  });
+
+  it('fasst jedes Feld mit seiner Beschriftung zusammen, damit „Foto aufnehmen“ eindeutig ist', () => {
+    expect(feld()).toMatch(/^<div role="group" aria-labelledby="foto-test-titel"/);
+    expect(feld()).toContain('id="foto-test-titel"');
+  });
+
+  it('zeigt den Hinweis zum Beispiel nur, wenn es einen gibt', () => {
+    expect(feld({ beispielHinweis: 'Zeichnung zur Orientierung.' })).toContain('>Zeichnung zur Orientierung.</p>');
+    expect(feld()).not.toContain('Zeichnung zur Orientierung.');
+  });
+});
+
 describe('PhotoUpload · gescheiterter Upload in der Datei-Zeile (FA-QA-01-UPLOAD)', () => {
   it('zeigt den Grund und lässt die Datei entfernen', () => {
     const html = renderToStaticMarkup(

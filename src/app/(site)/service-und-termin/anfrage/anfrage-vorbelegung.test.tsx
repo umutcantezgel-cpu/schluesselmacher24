@@ -41,7 +41,7 @@ afterEach(async () => {
 
 /** Objektzeile der Zusammenfassung bei gespeichertem Objekt und Artikel aus der Adresse. */
 async function zusammenfassung(gespeichert: string, ausAdresse?: string): Promise<string> {
-  const stand = { version: 1, stepId: 'pruefen', data: { thema: 'tuer-und-schliesstechnik', beschreibung: 'Die Tür klemmt seit Wochen.', objekt: gespeichert } };
+  const stand = { version: 2, stepId: 'pruefen', data: { thema: 'tuer-und-schliesstechnik', beschreibung: 'Die Tür klemmt seit Wochen.', objekt: gespeichert } };
   window.localStorage.setItem(SPEICHER, JSON.stringify(stand));
   await act(async () => wurzel.render(<AllgemeineAnfrage themen={THEMEN} fahrzeug={ausAdresse} />));
   return kasten.textContent ?? '';

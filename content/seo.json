@@ -34,7 +34,7 @@
     "route": "autoschluessel",
     "headline": "Autoschlüssel",
     "subline": "Wir machen Autoschlüssel nach, programmieren und reparieren sie. Sie kommen mit festem Termin in unsere Werkstatt in Wetzlar, gern auch von weiter her.",
-    "intro": "Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den Preis oder einen Preisrahmen. Erst danach buchen Sie einen Termin.",
+    "intro": "Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den verbindlichen Preis. Erst danach buchen Sie einen Termin.",
     "sections": [],
     "faq": [],
     "seo": {
@@ -235,8 +235,8 @@
       "description": "Wir öffnen Ihr Fahrzeug zerstörungsfrei, wenn Sie ausgesperrt sind. Vor Ort weisen Sie bitte nach, dass Sie über das Fahrzeug verfügen dürfen.",
       "internalLinks": [
         {
-          "href": "/autoschluessel/anfrage?leistung=fahrzeugoeffnung",
-          "label": "Termin anfragen"
+          "href": "/service-und-termin/kontakt",
+          "label": "Fahrzeugöffnung anfragen"
         },
         {
           "href": "/autoschluessel/nachmachen",
