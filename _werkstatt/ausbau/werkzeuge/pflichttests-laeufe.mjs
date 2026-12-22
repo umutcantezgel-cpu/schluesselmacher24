@@ -467,7 +467,7 @@ export async function p04({ lauf, browser, geraet, voll, h }) {
     await laden(page, '/service-und-termin/terminstatus');
     await page.getByLabel(/^Vorgangsnummer/).fill(nummer);
     await page.getByLabel(/^E-Mail/).fill(KUNDE.email);
-    await page.getByRole('button', { name: 'Stand abrufen', exact: true }).click();
+    await page.getByRole('button', { name: 'Stand ansehen', exact: true }).click();
     await warteBis(async () => /Freigegeben/.test(await hauptText(page)), 10000);
     const t = await hauptText(page);
     return ja(d?.status === 'freigegeben' && d?.freigabe?.preisCent === 2490 && /Freigegeben/.test(t), `Admin ${d?.status} ${centText(d?.freigabe?.preisCent ?? null)}; Kunde: ${/Freigegeben/.test(t) ? '„Freigegeben“' : 'ohne Status'}`);
@@ -562,7 +562,7 @@ export async function p05({ lauf, browser, geraet, voll, h }) {
     await laden(page, '/service-und-termin/terminstatus');
     await page.getByLabel(/^Vorgangsnummer/).fill(nummer);
     await page.getByLabel(/^E-Mail/).fill(KUNDE.email);
-    await page.getByRole('button', { name: 'Stand abrufen', exact: true }).click();
+    await page.getByRole('button', { name: 'Stand ansehen', exact: true }).click();
     await warteBis(async () => /Versendet|versendet/i.test(await hauptText(page)), 10000);
     const t = await hauptText(page);
     return ja(d?.status === 'versendet' && d?.versand?.sendungsnummer && /versendet/i.test(t), `Admin ${d?.status} ${d?.versand?.sendungsnummer ?? '–'}; Kunde ${/versendet/i.test(t) ? 'zeigt Versendet' : 'ohne'}${/0034043416109409999/.test(t) || /verfolgen/i.test(t) ? ', Sendungsverfolgung sichtbar' : ''}`);
@@ -636,7 +636,7 @@ export async function p06({ lauf, browser, geraet, voll, h }) {
     await laden(page, '/service-und-termin/terminstatus');
     await page.getByLabel(/^Vorgangsnummer/).fill(nummer);
     await page.getByLabel(/^E-Mail/).fill(KUNDE.email);
-    await page.getByRole('button', { name: 'Stand abrufen', exact: true }).click();
+    await page.getByRole('button', { name: 'Stand ansehen', exact: true }).click();
     await warteBis(async () => /In Prüfung|wird geprüft|prüfen/i.test(await hauptText(page)), 10000);
     const t = await hauptText(page);
     return ja(d?.status === 'in-pruefung' && /In Prüfung/.test(t), `Admin ${d?.status}; Kunde ${/In Prüfung/.test(t) ? '„In Prüfung“' : (t.match(/Stand[^\n]*\n+[^\n]*/) ?? ['–'])[0].replace(/\n+/g, ' ').slice(0, 100)}`);

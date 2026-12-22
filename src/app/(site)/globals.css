@@ -533,6 +533,16 @@ header a[aria-label$='Startseite'] > span {
     max-width: var(--shell-max-shop);
   }
 
+  /* Ab 1024 px hält die Seite rechts 36 px mehr frei: Die kompakten Schwebeknöpfe (44 px, 12 px vom Rand, 8 px
+     Abstand) ragen so nie über Kaufknöpfe und Links des Inhalts (E-18). Rechnung in der Anmerkung oben. */
+  @media (min-width: 1024px) {
+    .shell,
+    .shell-shop,
+    .shell-wide {
+      padding-right: calc(var(--rand-seite) + 2.25rem);
+    }
+  }
+
   /* Vertikaler Rhythmus — oben 80/72 px, unten 56/48 px (Dokument 03, 2.2; A-092-06, A-171) */
   .section {
     padding-top: var(--space-section);
@@ -2002,6 +2012,7 @@ body {
 :root {
   --untere-leiste: 5rem;
   --schwebe-rand: 1rem;
+  --schwebe-groesse: 3.25rem;
 }
 
 @media (min-width: 768px) {
@@ -2013,6 +2024,8 @@ body {
 
 .sm24-schwebend {
   position: fixed;
+  width: var(--schwebe-groesse);
+  height: var(--schwebe-groesse);
   right: calc(var(--schwebe-rand) + env(safe-area-inset-right));
   bottom: calc(max(var(--untere-leiste), env(safe-area-inset-bottom)) + var(--schwebe-rand));
   z-index: 30;
@@ -2024,10 +2037,15 @@ body {
     transform var(--dauer-quick) ease-out;
 }
 
-/* Am Desktop neben der Inhaltsspalte (1232 px), solange der Rand reicht (wie in der Schmiede). */
+/* Ab 1024 px kompakt: 44 px (Mindestziel), 12 px vom rechten Rand. Die Seiten halten rechts 36 px frei (`.shell`,
+   Schicht utilities), dazwischen liegen 8 px Abstand. Vorher lag der Knopf in einem Rand von nur 28 px über dem
+   Inhalt, bei 1024 bis 1280 px über „In den Warenkorb“ und Formularknöpfen (E-18). */
 @media (min-width: 1024px) {
+  :root {
+    --schwebe-groesse: 2.75rem;
+  }
   .sm24-schwebend {
-    right: max(var(--schwebe-rand), calc((100vw - 1232px) / 2 - 3.25rem - 1rem));
+    right: calc(0.75rem + env(safe-area-inset-right));
   }
 }
 
@@ -2050,9 +2068,9 @@ body {
   }
 }
 
-/* Der Berater steht über dem WhatsApp-Knopf: dessen Höhe (3,25rem) plus 0,75rem Abstand. */
+/* Der Berater steht über dem WhatsApp-Knopf: dessen Größe (`--schwebe-groesse`) plus 0,75rem Abstand. */
 .sm24-schwebend[data-ueber-whatsapp] {
-  bottom: calc(max(var(--untere-leiste), env(safe-area-inset-bottom)) + var(--schwebe-rand) + 4rem);
+  bottom: calc(max(var(--untere-leiste), env(safe-area-inset-bottom)) + var(--schwebe-rand) + var(--schwebe-groesse) + 0.75rem);
 }
 
 .sm24-whatsapp {

@@ -779,7 +779,7 @@ async function f08({ page }) {
   // Eigene Adresse ohne Bestandteil der Prüf-E-Mail, damit die lesende Status-Action den echten Server erreicht.
   await page.getByLabel(/^E-Mail/).fill('status-kontrolle@example.invalid');
   const vorher = await hauptText(page);
-  await page.getByRole('button', { name: 'Stand abrufen', exact: true }).click();
+  await page.getByRole('button', { name: 'Stand ansehen', exact: true }).click();
   const geaendert = await warteBis(async () => (await hauptText(page)) !== vorher, 10000, 300);
   const meldung = await page.evaluate(() => [...document.querySelectorAll('main [role="alert"], main [aria-live]')]
     .map((e) => e.textContent.trim()).filter(Boolean).join(' | ').slice(0, 200));

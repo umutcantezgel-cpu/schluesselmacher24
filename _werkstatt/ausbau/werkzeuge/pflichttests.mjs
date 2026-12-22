@@ -243,7 +243,7 @@ async function p01({ lauf, browser, geraet, voll }) {
     if (/Wie viele funktionierende/.test(t)) return [{ wahl: /^Ein funktionierender/ }];
     if (/Was sollen wir/.test(t)) return [{ wahl: /^Zweitschlüssel/, optional: true }];
     if (/Fotos Ihres Schlüssels/.test(t)) return [];
-    if (/Wie erreichen/.test(t)) return [{ feld: /Beschreibung Ihres Anliegens/, wert: 'Erfundene Prüfanfrage FA-QA-01: Zweitschlüssel für den Golf, ein Funkschlüssel ist vorhanden.' }];
+    if (/Wie erreichen/.test(t)) return [{ feld: /Ihr Anliegen/, wert: 'Erfundene Prüfanfrage FA-QA-01: Zweitschlüssel für den Golf, ein Funkschlüssel ist vorhanden.' }];
     return [];
   }, {
     dateienAuto: false,
@@ -253,9 +253,9 @@ async function p01({ lauf, browser, geraet, voll }) {
           await lauf.schritt('Fehlerfall: falsche Datei als Schlüsselfoto (Textdatei)', 'Server lehnt ab, Meldung sichtbar, nichts gespeichert', () => falscheDateiPruefen(page, 'schluessel-vorderseite-gallery'));
         }
         await lauf.schritt('Drei Schlüsselfotos hochladen (Vorderseite, Rückseite, Spitze)', 'drei Dateien „Gespeichert“', async () => {
-          await page.locator('[id="schluessel-vorderseite-gallery"]').setInputFiles(DATEI.vorne);
-          await page.locator('[id="schluessel-rueckseite-gallery"]').setInputFiles(DATEI.hinten);
-          await page.locator('[id="schluessel-bart-gallery"]').setInputFiles(DATEI.bart);
+          await page.locator('[id="foto-schluessel-vorderseite-gallery"]').setInputFiles(DATEI.vorne);
+          await page.locator('[id="foto-schluessel-rueckseite-gallery"]').setInputFiles(DATEI.hinten);
+          await page.locator('[id="foto-schluessel-spitze-gallery"]').setInputFiles(DATEI.bart);
           const up = await uploadsAbwarten(page);
           return ja(up.gespeichert >= 3 && up.fehler.length === 0, `gespeichert ${up.gespeichert}, Fehler ${up.fehler.length}`);
         });

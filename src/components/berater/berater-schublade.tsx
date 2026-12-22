@@ -126,7 +126,7 @@ export function BeraterSchublade({ ueberWhatsApp }: { ueberWhatsApp: boolean }) 
         data-nicht-drucken
         className={cn(
           // Dunkle Fläche statt Handlungsfarbe: Der Hauptknopf der Seite bleibt der auffälligste.
-          'sm24-schwebend inline-flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-knopf bg-surface-ink text-foreground-inverse shadow-overlay hover:bg-surface-ink/90 bewegt:active:scale-[0.97]',
+          'sm24-schwebend inline-flex items-center justify-center rounded-knopf bg-surface-ink text-foreground-inverse shadow-overlay hover:bg-surface-ink/90 bewegt:active:scale-[0.97]',
           offen && 'pointer-events-none opacity-0',
         )}
       >
