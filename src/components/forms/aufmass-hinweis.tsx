@@ -47,10 +47,9 @@ export function AufmassHinweis({ position }: AufmassHinweisProps) {
             <p className="mt-1 max-w-measure text-small text-foreground-muted">{satz}</p>
           </div>
         </div>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- bewusst volle Navigation wie bei „Rückruf erbitten“, damit die Rückfrage vor dem Verlassen greift (verlassen-warnung.ts) */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- wie „Rückruf erbitten“ (RUECKRUF_HREF in hilfe.tsx): Die Rückfrage vor dem Verlassen greift auch vor dem Start der Skripte */}
         <a
           href={VOR_ORT_HREF}
-          data-volle-navigation=""
           className="mt-3 flex min-h-touch shrink-0 items-center justify-center rounded-knopf border-2 border-accent px-3 text-center text-body font-semibold text-foreground transition-colors duration-quick ease-standard hover:bg-accent-soft sm:mt-0 sm:px-5"
         >
           Vor-Ort-Termin vereinbaren

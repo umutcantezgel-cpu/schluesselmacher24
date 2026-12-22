@@ -150,9 +150,7 @@ export function blendeFuer(pfad: string): { typ: Uebergang; titel: string | null
 /**
  * Ziel eines Klicks: nur bei einem einfachen Linksklick auf einen Link derselben Herkunft, der auf einen anderen
  * Pfad führt (sonst gibt es keinen Seitenwechsel, oder er geht in einen neuen Tab). Schnittstellen und Dateien
- * (`/api/…`, `….pdf`) wechseln keine Seite. `data-volle-navigation` am Link lädt das Ziel neu: Nur dann fragt der
- * Browser vor dem Verlassen nach, solange Dateien gewählt sind (`verlassen-warnung.ts`); `router.push` täte es nicht.
- * Liefert Pfad, Abfrage und Anker des Ziels.
+ * (`/api/…`, `….pdf`) wechseln keine Seite. Liefert Pfad, Abfrage und Anker des Ziels.
  */
 export function zielAusKlick(
   event: Pick<MouseEvent, 'button' | 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey' | 'target'>,
@@ -161,7 +159,7 @@ export function zielAusKlick(
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null;
   const ziel = event.target as Element | null;
   const link = ziel?.closest?.('a[href]') as HTMLAnchorElement | null | undefined;
-  if (!link || link.hasAttribute('download') || link.hasAttribute('data-volle-navigation')) return null;
+  if (!link || link.hasAttribute('download')) return null;
   const fenster = link.getAttribute('target');
   if (fenster && fenster !== '_self') return null;
   let url: URL;

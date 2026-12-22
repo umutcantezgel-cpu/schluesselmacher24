@@ -26,7 +26,7 @@ describe('Aufmaß-Hinweis (REQ-54)', () => {
     expect(html(position)).toContain(`data-block="${AUFMASS_HINWEIS}"`);
     expect(html(position)).toContain(`data-position="${position}"`);
     expect(text(position)).toContain('Vereinbaren Sie einen Termin: Wir kommen vorbei, nehmen das Aufmaß und beraten Sie.');
-    expect(html(position)).toMatch(new RegExp(`<a href="${VOR_ORT_HREF}" data-volle-navigation="" class="[^"]*\\bmin-h-touch\\b[^"]*">Vor-Ort-Termin vereinbaren</a>`));
+    expect(html(position)).toMatch(new RegExp(`<a href="${VOR_ORT_HREF}" class="[^"]*\\bmin-h-touch\\b[^"]*">Vor-Ort-Termin vereinbaren</a>`));
   });
 
   it('beginnt am Anfang und in der Mitte verschieden: Beide stehen in einem Schritt untereinander', () => {
@@ -56,11 +56,11 @@ describe('Aufmaß-Hinweis (REQ-54)', () => {
     expect(ANLIEGEN).toContain('Aufmaß und Beratung');
   });
 
-  it('lädt die Seite neu: Die Übergangsblende lässt den Klick durch, die Rückfrage vor dem Verlassen bleibt', () => {
+  it('geht durch die Übergangsblende, die mit gewählten Dateien vor dem Verlassen fragt (uebergang-blende.test.tsx)', () => {
     const link = document.createElement('div');
     link.innerHTML = html('ende');
     const ort = { href: 'https://schluesselmacher24.de/schliessanlagen/konfigurator', origin: 'https://schluesselmacher24.de', pathname: '/schliessanlagen/konfigurator' };
     const klick = { button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, target: link.querySelector('a') };
-    expect(zielAusKlick(klick, ort)).toBeNull();
+    expect(zielAusKlick(klick, ort)).toBe(VOR_ORT_HREF);
   });
 });

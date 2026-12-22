@@ -99,8 +99,8 @@ function TelefonMitErreichbarkeit({ telefon, erreichbarkeit }: { telefon?: strin
 function RueckrufZeile() {
   return (
     <>
-      {/* Volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF). */}
-      <a href={RUECKRUF_HREF} data-volle-navigation="" className="font-semibold text-accent underline">
+      {/* Als <a>, damit die Rückfrage vor dem Verlassen immer greift (RUECKRUF_HREF). */}
+      <a href={RUECKRUF_HREF} className="font-semibold text-accent underline">
         Rückruf erbitten
       </a>
       : Wir rufen Sie an und klären Ihre Fragen.

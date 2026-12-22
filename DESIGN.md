@@ -102,8 +102,6 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Link (Warenkorb-Schublade), bleibt die Blende weg. Gingen gewählte Dateien verloren, lädt jeder Link das Ziel neu,
   auch aus dem KI-Berater: Nur dann fragt der Browser nach. Leisten einzelner Seiten gehören zur Seite. Zurück und Vor
   springen ohne Blende sofort an die alte Stelle (A-177); „ruhig“ wechselt sofort.
-- **Volle Navigation:** Verweise aus Formularen mit gewählten Dateien tragen `data-volle-navigation`. Sie laden die Seite
-  neu, ohne Blende, damit die Rückfrage vor dem Verlassen kommt.
 - **Vor dem ersten Bild entscheiden (A-177):** Was vom Scrollstand oder von der Seite abhängt (Kopf, Schwebeknöpfe,
   Vorhang), steht beim Laden per Startskript (im Kopf oder direkt vor dem Element) und beim Seitenwechsel per
   Layout-Effekt fest, bevor das Bild gemalt oder für den Übergang aufgenommen wird. Die echte Lage prüft das nächste

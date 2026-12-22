@@ -129,8 +129,10 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id, o
         min={min}
         max={max}
         aria-label={label}
-        // Beim Fokus markiert: Die neue Zahl ersetzt die alte, statt sich anzuhängen (aus 1 wird 10, nicht 110; REQ-27).
+        // Beim Fokus und bei jedem Klick markiert: Die neue Zahl ersetzt die alte, statt sich anzuhängen (aus 1 wird
+        // 10, nicht 110; aus 10 und einem zweiten Klick wird 1, nicht 101; REQ-27).
         onFocus={(e) => e.target.select()}
+        onClick={(e) => e.currentTarget.select()}
         onChange={(e) => setze(Math.trunc(Number(e.target.value)) || min)}
         className={cn('zahl-ohne-pfeile w-16 border-x border-input bg-surface text-center text-eingabe font-semibold tabular-nums text-foreground', ringInnen)}
       />

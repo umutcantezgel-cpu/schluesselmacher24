@@ -19,9 +19,9 @@ import type { HilfeKontakt } from './hilfe-daten';
 export const HILFE_BLOCK = 'hilfe';
 
 /**
- * Ziel „Rückruf erbitten“. Bewusst als `<a>` gesetzt, nicht als `next/link`: Ein Wechsel innerhalb der
- * App löst weder `beforeunload` noch `popstate` aus, und gewählte Dateien gingen ohne Rückfrage verloren.
- * `data-volle-navigation` nimmt den Verweis aus der Übergangsblende, die sonst ebenso innerhalb der App wechselt.
+ * Ziel „Rückruf erbitten“. Als `<a>` gesetzt, nicht als `next/link`: Auch vor dem Start der Skripte lädt der Verweis
+ * die Seite neu, und der Browser fragt nach, solange Dateien gewählt sind. Danach fragt die Übergangsblende
+ * (`uebergang-blende.tsx`) dieselbe Warnung.
  */
 export const RUECKRUF_HREF = '/beratung#rueckruf';
 
@@ -113,7 +113,7 @@ export function HilfeBlock({
           {rueckruf && (
             <li>
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- bewusst volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF, verlassen-warnung.ts) */}
-              <a href={RUECKRUF_HREF} data-volle-navigation="" className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
+              <a href={RUECKRUF_HREF} className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
                 Rückruf erbitten
               </a>
               : Wir rufen Sie an und klären Ihre Fragen.
@@ -153,7 +153,7 @@ export function AbsendeFehler({
           <>
             {' '}oder{' '}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- bewusst volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF, verlassen-warnung.ts) */}
-            <a href={RUECKRUF_HREF} data-volle-navigation="" className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
+            <a href={RUECKRUF_HREF} className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
               erbitten Sie einen Rückruf
             </a>
             .

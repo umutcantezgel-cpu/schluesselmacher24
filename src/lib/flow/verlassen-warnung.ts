@@ -77,9 +77,9 @@ function ruecknahmeVon(fenster: WachFenster) {
 /**
  * Richtet die Warnung ein und gibt das Aufräumen zurück:
  *
- * - Neuladen, Schließen, Adresse eingeben und Verweise, die die Seite neu laden (`<a>`): die
- *   Rückfrage des Browsers (`beforeunload`). Ein Wechsel innerhalb der App über `next/link` löst sie
- *   nicht aus; deshalb führen die Verweise in den Hilfeblöcken der Formulare als `<a>` hinaus.
+ * - Neuladen, Schließen, Adresse eingeben: die Rückfrage des Browsers (`beforeunload`). Ein Wechsel
+ *   innerhalb der App löst sie nicht aus; deshalb fragen die Übergangsblende (jeder Link) und der
+ *   KI-Berater diesen Hörer und laden das Ziel neu, solange etwas verloren ginge.
  * - Browser- oder Android-Zurück: Ein Wacheintrag mit derselben Adresse liegt oben in der Historie.
  *   Zurück nimmt ihn weg; die Seite bleibt, und das Formular fragt. Wer verlassen will, geht weiter
  *   zurück, sonst kommt die Wache wieder. Next.js übernimmt eigene `pushState`-Aufrufe (Dokumentation

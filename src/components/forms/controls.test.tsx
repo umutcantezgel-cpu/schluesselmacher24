@@ -193,4 +193,12 @@ describe('QuantityInput: über der Höchstzahl (REQ-30) und Markieren beim Fokus
     act(() => feld().focus());
     expect(markieren).toHaveBeenCalled();
   });
+
+  it('markiert auch beim Klick in das schon aktive Feld: aus 10 und einem Klick wird 1, nicht 101', () => {
+    rendern(false);
+    act(() => feld().focus());
+    const markieren = vi.spyOn(feld(), 'select');
+    act(() => feld().click());
+    expect(markieren).toHaveBeenCalledTimes(1);
+  });
 });
