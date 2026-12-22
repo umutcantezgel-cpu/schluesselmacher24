@@ -163,7 +163,33 @@ export function bauformWechsel(door: DoorEntry, type: string, bauformen: Bauform
   };
 }
 
-/** BKS liefert die Gefahrenfunktion bei 27 mm nur einseitig von außen (content/bks-pz88.json): Hinweis, keine Sperre. */
+/**
+ * BKS hat 27 mm nur außen (E-05, REQ-23): Die kurze Seite liegt immer außen, innen ist 27 mm bei BKS nicht wählbar.
+ * Liste der Maße innen; bei BKS ohne 27 mm.
+ */
+export function masseInnenFuer(marke: ProjectData['desiredSystem'], liste: number[]): number[] {
+  return marke === 'bks' ? liste.filter((mm) => mm !== 27) : liste;
+}
+
+/** Steht bei BKS das Maß 27 mm innen? Das ist ungültig; Browser und Server lehnen es ab. */
+export function bksInnen27(marke: ProjectData['desiredSystem'], measureB: string): boolean {
+  return marke === 'bks' && measureB === '27';
+}
+
+/**
+ * Marke wählen: Bei BKS fällt ein Maß 27 mm innen weg (E-05). Liefert die Änderung für die Angaben und, wie viele
+ * Türen dabei ein Maß verloren haben, damit der Hinweis es erklären kann.
+ */
+export function markeWechsel(
+  d: Pick<ProjectData, 'doors' | 'desiredSystem'>,
+  marke: ProjectData['desiredSystem'],
+): { patch: Pick<ProjectData, 'desiredSystem' | 'doors'>; geleert: number } {
+  const geleert = d.doors.filter((door) => bksInnen27(marke, door.measureB)).length;
+  const doors = geleert === 0 ? d.doors : d.doors.map((door) => (bksInnen27(marke, door.measureB) ? { ...door, measureB: '' } : door));
+  return { patch: { desiredSystem: marke, doors }, geleert };
+}
+
+/** BKS liefert die Gefahrenfunktion bei 27 mm außen nur einseitig von außen (content/bks-pz88.json): Hinweis, keine Sperre. */
 export function gefahrenfunktionEinseitig(door: DoorEntry, marke: ProjectData['desiredSystem']): boolean {
-  return marke === 'bks' && (door.measureA === '27' || door.measureB === '27');
+  return marke === 'bks' && door.measureA === '27';
 }

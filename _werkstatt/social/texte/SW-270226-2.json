@@ -1,103 +1,117 @@
 {
   "id": "SW-270226-2",
-  "headline": "DIN EN 13637 kurz erklärt",
-  "unterzeile": "Die Norm für elektrisch gesteuerte Fluchttüranlagen in Fluchtwegen",
+  "headline": "Gleichschließung: ein Schlüssel für alle",
+  "unterzeile": "Alle Zylinder einer Bestellung schließen gleich",
   "slides": [
     {
-      "titel": "Was regelt DIN EN 13637?",
-      "text": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest."
+      "titel": "Ein Schlüssel für alle",
+      "text": "Gleichschließende Zylinder haben alle dieselbe Schließung. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung."
     },
     {
-      "titel": "Die Bausteine",
-      "text": "Mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung besteht eine solche Anlage. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen."
+      "titel": "Jede Tür einzeln messen",
+      "text": "Messen Sie jeden vorhandenen Zylinder einzeln aus. Gemessen wird immer ab der Mitte der Stulpschraube. Für die Bestellung brauchen wir beide Maße."
     },
     {
-      "titel": "Im Alltag und im Notfall",
-      "text": "Mit einer solchen Anlage bleibt eine Fluchttür im Alltag elektrisch verriegelt, und das Auslöseelement gibt sie im Notfall frei."
+      "titel": "Bauform je Tür",
+      "text": "Die Bauform wählen Sie für jede Tür getrennt. Für die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen."
     },
     {
-      "titel": "Abgrenzung zu mechanischen Verschlüssen",
-      "text": "Für rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125."
+      "titel": "Wann eine Anlage passt",
+      "text": "Sobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage. Welcher Schlüssel welche Tür öffnet, steht im Schließplan."
     }
   ],
-  "caption_instagram": "DIN EN 13637 regelt elektrisch gesteuerte Fluchttüranlagen. Die Norm legt Anforderungen und Prüfverfahren für Türen in Fluchtwegen fest.\n\nEine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.\n\nIm Alltag bleibt eine Fluchttür mit einer solchen Anlage elektrisch verriegelt. Das Auslöseelement gibt sie im Notfall frei.\n\nFür rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.\n\nWischen Sie durch die Folien für die Kurzfassung.",
-  "caption_facebook": "DIN EN 13637 legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest.\n\nEine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Im Alltag bleibt die Fluchttür elektrisch verriegelt, und das Auslöseelement gibt sie im Notfall frei.\n\nFür rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
-  "caption_linkedin": "DIN EN 13637 legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest. Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.\n\nMit einer solchen Anlage bleibt eine Fluchttür im Alltag elektrisch verriegelt, und das Auslöseelement gibt sie im Notfall frei.\n\nFür rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
-  "caption_google": "DIN EN 13637 legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest. Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung.",
-  "story_text": "DIN EN 13637: Anforderungen an elektrisch gesteuerte Fluchttüren",
+  "caption_instagram": "Haustür, Nebentür und Garage mit einem Schlüssel: Das ist die Gleichschließung. Gleichschließende Zylinder haben alle dieselbe Schließung. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung.\n\nMessen Sie jeden vorhandenen Zylinder einzeln aus. Gemessen wird immer ab der Mitte der Stulpschraube. Die Zylinder dürfen verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür.\n\nFür die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen.\n\nSobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage.",
+  "caption_facebook": "Gleichschließung heißt: Alle Zylinder einer Bestellung schließen gleich, und jeder Schlüssel öffnet jede Tür der Bestellung. Messen Sie jeden Zylinder einzeln aus, ab der Mitte der Stulpschraube. Für die Bestellung brauchen wir beide Maße.\n\nSobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage.",
+  "caption_linkedin": "Für Hausverwaltungen, Betriebe und Planer beginnt die Wahl mit einer Frage: Soll jeder Schlüssel nur bestimmte Türen öffnen, oder reicht ein Schlüssel für alle?\n\nGleichschließende Zylinder haben alle dieselbe Schließung. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung. Alle Zylinder einer Schließung kommen vom selben Hersteller.\n\nJede Tür messen Sie einzeln aus. Gemessen wird immer ab der Mitte der Stulpschraube, Maß A nach außen und Maß B nach innen. Die Bauform wählen Sie für jede Tür getrennt.\n\nSobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage. Welcher Schlüssel welche Tür öffnet, steht dann im Schließplan.",
+  "caption_google": "Gleichschließende Zylinder haben alle dieselbe Schließung. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung. Messen Sie jeden Zylinder einzeln aus, ab der Mitte der Stulpschraube.",
+  "story_text": "Gleichschließung: ein Schlüssel für mehrere Türen",
   "hashtags_thema": [
-    "Fluchttüranlagen",
-    "Fluchtwege",
-    "Türtechnik"
+    "Gleichschließung",
+    "Zylinder",
+    "Schließtechnik"
   ],
-  "alt_text": "KI-generierte Illustration: Draufsicht auf eine gerade Druckstange aus gebürstetem Stahl mit flacher Auslöseplatte und ein kleines graues Steuermodul auf einem hellen Holztisch.",
+  "alt_text": "KI-generierte Illustration: zwei gleiche Profilzylinder aus Messing liegen nebeneinander auf einer grauen Stahlplatte, von oben gesehen; links bleibt die Fläche ruhig.",
   "berechtigung_noetig": false,
   "belege": [
     {
-      "aussage": "Anforderungen und Prüfverfahren für Fluchttüranlagen",
-      "zitat": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest."
+      "aussage": "Gleiche Schließung",
+      "zitat": "Gleichschließende Zylinder haben alle dieselbe Schließung."
     },
     {
-      "aussage": "Mindestbestandteile einer Anlage",
-      "zitat": "Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung."
+      "aussage": "Jeder Schlüssel öffnet jede Tür",
+      "zitat": "Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung."
     },
     {
-      "aussage": "Zeitverzögerung oder Sperrmodus",
-      "zitat": "Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen."
+      "aussage": "Maß ab der Stulpschraube",
+      "zitat": "Gemessen wird immer ab der Mitte der Stulpschraube."
     },
     {
-      "aussage": "Im Alltag verriegelt, im Notfall frei",
-      "zitat": "Mit einer solchen Anlage bleibt eine Fluchttür im Alltag elektrisch verriegelt, und das Auslöseelement gibt sie im Notfall frei."
+      "aussage": "Beide Maße für die Bestellung",
+      "zitat": "Für die Bestellung brauchen wir beide Maße."
     },
     {
-      "aussage": "Normen für mechanische Verschlüsse",
-      "zitat": "Für rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125."
+      "aussage": "Bauform je Tür",
+      "zitat": "Die Bauform wählen Sie für jede Tür getrennt."
+    },
+    {
+      "aussage": "Gleichschließung zählt die Bestellung",
+      "zitat": "Für die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen."
+    },
+    {
+      "aussage": "Verschiedene Bauformen und Längen",
+      "zitat": "Die Zylinder dürfen verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür."
+    },
+    {
+      "aussage": "Schließanlage ab einer Grenze",
+      "zitat": "Sobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage."
+    },
+    {
+      "aussage": "Schlüssel und Tür im Schließplan",
+      "zitat": "Welcher Schlüssel welche Tür öffnet, steht im Schließplan."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "tuer",
-      "elektronik"
+      "zylinder",
+      "tuer"
     ],
     "kamera": "draufsicht",
-    "camera_angle": "straight top down view over a light wooden table, the push bar and the module sit on the right half of the frame and the left half stays free",
-    "subject_main": "a brushed steel push bar with a flat release plate and a small grey electronic control module lying side by side on a light wooden table",
+    "camera_angle": "straight top-down view, the two cylinders lie in the right half of the frame and the left half stays calm",
+    "subject_main": "two brushed brass profile cylinders of the same design lie side by side on a light grey steel plate, seen from directly above",
     "subject_details": [
-      "The push bar is a straight brushed steel bar with rounded ends and two plain fixing brackets",
-      "The release plate sits at the middle of the bar and is flush with the bar surface",
-      "The control module is a small flat grey housing with a plain cover and two cable entries on one side",
-      "A short grey cable runs from the module towards the edge of the table, out of focus",
-      "Both parts lie parallel to each other, and the bar is aligned with the table edge",
-      "Fine machining marks are visible on the steel surface of the bar",
-      "The wood grain of the table runs horizontally across the frame"
+      "Each cylinder is a short brass body with a flat round front side",
+      "The keyway on each front side is a narrow profiled slot",
+      "The two cylinders have the same length and the same finish",
+      "A small screw hole sits at the top of each cylinder body",
+      "The steel plate is matt grey with a fine brushed grain",
+      "Soft daylight from above gives both bodies a calm shine",
+      "No engraving or marking is visible on the front sides"
     ],
     "counts": [
-      "exactly one push bar",
-      "exactly one control module"
+      "exactly two profile cylinders"
     ],
-    "scene_location": "a plain workshop table made of pale oak in winter daylight",
+    "scene_location": "a light grey steel plate on a clean workbench in a bright workshop in winter",
     "scene_details": [
-      "A folded dark cloth lies at the far edge of the table",
-      "Soft daylight falls from the upper left onto the wood",
-      "The table surface shows faint traces of use but no dirt"
+      "A folded dark cloth lies at the top edge, out of focus",
+      "The workbench edge runs across the lower corner of the frame",
+      "Fine metal filings are scattered faintly far from the cylinders"
     ],
     "props_allowed": [
-      "a folded dark cloth at the table edge",
-      "a short grey cable"
+      "a folded dark cloth out of focus"
     ],
     "props_forbidden": [
       "keys",
       "packaging",
       "price tags",
       "paper documents",
-      "tools with scales",
-      "name plates"
+      "warning symbols",
+      "labels"
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "a calm top down view of safety hardware on a workbench, precise and technical",
-    "story_en": "a steel push bar and a small control module prepared for an escape door system",
-    "focus_point_en": "the release plate on the push bar",
-    "pruefen_de": "Genau eine Druckstange aus Stahl, genau ein kleines Steuermodul, keine Schrift oder Prägung, keine Hände, rechte Bildhälfte ruhig für Text."
+    "intent_en": "calm technical view of two matching cylinders",
+    "story_en": "two matching cylinders on a plate, planned for one key",
+    "focus_point_en": "the two cylinder fronts",
+    "pruefen_de": "Genau zwei Zylinder nebeneinander auf grauem Blech, keine Schrift oder Prägung, keine Menschen, rechte Bildhälfte mit den Zylindern, linke Bildhälfte ruhig für Text."
   }
 }

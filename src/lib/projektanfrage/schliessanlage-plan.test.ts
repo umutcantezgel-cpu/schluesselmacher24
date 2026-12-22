@@ -15,6 +15,7 @@ import {
   WOHNUNGEN_HOECHSTENS,
   bauformWechsel,
   bauformenAusKatalog,
+  bksInnen27,
   buildPayloadBase,
   buildSummary,
   gefahrenfunktionEinseitig,
@@ -22,7 +23,9 @@ import {
   lieferZeilen,
   lieferprofilAus,
   listenLeer,
+  markeWechsel,
   masseFuer,
+  masseInnenFuer,
   masseText,
   mitHauptschluessel,
   mitNeuerTuer,
@@ -157,11 +160,38 @@ describe('Bauform, Maß und Gefahrenfunktion (REQ-43e, REQ-43f)', () => {
     expect(masseText({ ...tuer, type: 'vorhangschloss' })).toBe('Größe klären wir im Angebot');
   });
 
-  it('weist nur bei BKS und 27 mm auf die einseitige Funktion hin', () => {
-    const tuer = { ...neueTuer('t'), measureA: '30', measureB: '27' };
+  it('weist nur bei BKS und 27 mm außen auf die einseitige Funktion hin (E-05)', () => {
+    const tuer = { ...neueTuer('t'), measureA: '27', measureB: '35' };
     expect(gefahrenfunktionEinseitig(tuer, 'bks')).toBe(true);
     expect(gefahrenfunktionEinseitig(tuer, 'abus')).toBe(false);
-    expect(gefahrenfunktionEinseitig({ ...tuer, measureB: '35' }, 'bks')).toBe(false);
+    expect(gefahrenfunktionEinseitig({ ...tuer, measureA: '30' }, 'bks')).toBe(false);
+  });
+
+  it('lässt bei BKS 27 mm innen nicht zu, bei ABUS und offen schon (E-05)', () => {
+    expect(bksInnen27('bks', '27')).toBe(true);
+    expect(bksInnen27('bks', '35')).toBe(false);
+    expect(bksInnen27('abus', '27')).toBe(false);
+    expect(bksInnen27('offen', '27')).toBe(false);
+    expect(masseInnenFuer('bks', [27, 30, 35])).toEqual([30, 35]);
+    expect(masseInnenFuer('abus', [27, 30, 35])).toEqual([27, 30, 35]);
+  });
+
+  it('leert beim Wechsel zu BKS nur das Maß 27 mm innen und zählt die Türen (E-05)', () => {
+    const doors = [
+      { ...neueTuer('a', 'A'), measureA: '27', measureB: '27' },
+      { ...neueTuer('b', 'B'), measureA: '30', measureB: '27' },
+      { ...neueTuer('c', 'C'), measureA: '30', measureB: '35' },
+    ];
+    const wechsel = markeWechsel({ doors, desiredSystem: 'abus' }, 'bks');
+    expect(wechsel.geleert).toBe(2);
+    expect(wechsel.patch.desiredSystem).toBe('bks');
+    expect(wechsel.patch.doors.map((door) => [door.measureA, door.measureB])).toEqual([
+      ['27', ''],
+      ['30', ''],
+      ['30', '35'],
+    ]);
+    // Ohne Treffer bleiben die Türen unverändert, auch bei anderen Marken.
+    expect(markeWechsel({ doors, desiredSystem: 'bks' }, 'abus').patch.doors).toBe(doors);
   });
 
   it('nennt die Einschränkung auch in Worten: im Überblick und auf dem PDF-Blatt, bei anderen Marken und Maßen nicht (REQ-23)', () => {
@@ -169,8 +199,8 @@ describe('Bauform, Maß und Gefahrenfunktion (REQ-43e, REQ-43f)', () => {
     const beidseitig = 'mit Not- und Gefahrenfunktion';
     const faelle: Array<[ProjectData['desiredSystem'], string, string, string]> = [
       ['bks', '27', '35', einseitig],
-      ['bks', '35', '27', einseitig],
       ['bks', '30', '35', beidseitig],
+      ['bks', '27', '35', einseitig],
       ['abus', '27', '35', beidseitig],
       ['offen', '27', '35', beidseitig],
     ];

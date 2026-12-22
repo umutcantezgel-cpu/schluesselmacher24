@@ -2565,10 +2565,10 @@
       "anlass": null,
       "format": "karussell",
       "quelle": {
-        "datei": "content/normen.json",
-        "id": "din-en-179",
-        "titel": "DIN EN 179",
-        "bereich": "flucht-und-brandschutz"
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "panikschloss-welche-funktion",
+        "titel": "Panikschloss: Welche Funktion passt, E, B, D oder C",
+        "bereich": "tuer-und-schliesstechnik"
       },
       "saison": "winter",
       "textzone": "links"
@@ -3405,10 +3405,10 @@
       "anlass": null,
       "format": "karussell",
       "quelle": {
-        "datei": "content/normen.json",
-        "id": "din-en-13637",
-        "titel": "DIN EN 13637",
-        "bereich": "flucht-und-brandschutz"
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "gleichschliessend-haus-und-garage",
+        "titel": "Gleichschließende Zylinder: ein Schlüssel für Haus und Garage",
+        "bereich": "gleichschliessende-zylinder"
       },
       "saison": "winter",
       "textzone": "links"
@@ -3585,10 +3585,10 @@
       "anlass": null,
       "format": "einzelbild",
       "quelle": {
-        "datei": "content/service-pages.json",
-        "id": "sicherheit-panik-und-alarmtaster",
-        "titel": "Panik- und Alarmtaster",
-        "bereich": "sicherheitstechnik"
+        "datei": "content/ratgeber-beitraege.json",
+        "id": "briefkastenschluessel-nachbestellen",
+        "titel": "Briefkastenschlüssel nachbestellen: Code und Nachweis klären",
+        "bereich": "schluessel-nach-code"
       },
       "saison": "spaetwinter",
       "textzone": "rechts"

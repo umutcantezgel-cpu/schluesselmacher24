@@ -9,7 +9,7 @@ import { zielAusKlick } from '@/lib/uebergang';
 
 import { AUFMASS_HINWEIS, AufmassHinweis, VOR_ORT_HREF } from './aufmass-hinweis';
 
-/* Aufmaß-Hinweis (REQ-54): Wortlaut des Meetings ohne „sofort“, eingebettet, mit Weg zum Termin vor Ort. */
+/* Aufmaß-Hinweis (REQ-54, E-13): Wortlaut des Inhabers mit „sofort einen Termin“, eingebettet, mit Weg zum Termin vor Ort. */
 
 const STELLEN = ['anfang', 'mitte', 'ende'] as const;
 const html = (position: (typeof STELLEN)[number]) => renderToStaticMarkup(<AufmassHinweis position={position} />);
@@ -18,14 +18,14 @@ const text = (position: (typeof STELLEN)[number]) => html(position).replace(/<[^
 describe('Aufmaß-Hinweis (REQ-54)', () => {
   it('nennt am Anfang den ganzen Satz des Fachberaters', () => {
     expect(text('anfang')).toBe(
-      'Keine Lust, selbst auszumessen? Ist es Ihnen zu kompliziert? Vereinbaren Sie einen Termin: Wir kommen vorbei, nehmen das Aufmaß und beraten Sie. Vor-Ort-Termin vereinbaren',
+      'Keine Lust, selbst auszumessen? Ist es Ihnen zu kompliziert? Vereinbaren Sie sofort einen Termin: Wir kommen vorbei, nehmen das Aufmaß und beraten Sie. Vor-Ort-Termin vereinbaren',
     );
   });
 
   it.each(STELLEN)('%s: Angebot, Stelle und Verweis auf die Seite „Vor Ort“ mit 44 px Höhe', (position) => {
     expect(html(position)).toContain(`data-block="${AUFMASS_HINWEIS}"`);
     expect(html(position)).toContain(`data-position="${position}"`);
-    expect(text(position)).toContain('Vereinbaren Sie einen Termin: Wir kommen vorbei, nehmen das Aufmaß und beraten Sie.');
+    expect(text(position)).toContain('Vereinbaren Sie sofort einen Termin: Wir kommen vorbei, nehmen das Aufmaß und beraten Sie.');
     expect(html(position)).toMatch(new RegExp(`<a href="${VOR_ORT_HREF}" class="[^"]*\\bmin-h-touch\\b[^"]*">Vor-Ort-Termin vereinbaren</a>`));
   });
 
@@ -37,7 +37,8 @@ describe('Aufmaß-Hinweis (REQ-54)', () => {
   });
 
   it.each(STELLEN)('%s: kein Versprechen zu Zeit, Kosten oder Gebiet', (position) => {
-    expect(text(position)).not.toMatch(/sofort|24|rund um die Uhr|heute|kostenlos|€|Pauschale|km\b/i);
+    // „sofort“ steht nur beim Vereinbaren des Termins, nicht als Zusage zur Anfahrt (E-13).
+    expect(text(position)).not.toMatch(/sofort(?! einen Termin)|24|rund um die Uhr|heute|kostenlos|€|Pauschale|km\b/i);
     expect(text(position)).not.toMatch(/[–—]/);
   });
 

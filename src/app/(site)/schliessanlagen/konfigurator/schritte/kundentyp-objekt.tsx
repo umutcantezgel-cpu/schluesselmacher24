@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 import {
   CROSS_KEY_LABELS,
   CUSTOMER_TYPES,
@@ -11,7 +13,14 @@ import {
   type Lieferprofil,
   type ProjectData,
 } from '@/lib/projektanfrage/schliessanlage-daten';
-import { istVorbelegung, listenLeer, tuerenFuerWohnungen, wohnungenHinweis, wohnungenInListe } from '@/lib/projektanfrage/schliessanlage-plan';
+import {
+  istVorbelegung,
+  listenLeer,
+  markeWechsel,
+  tuerenFuerWohnungen,
+  wohnungenHinweis,
+  wohnungenInListe,
+} from '@/lib/projektanfrage/schliessanlage-plan';
 import type { InfoHint } from '@/lib/types';
 import { Field } from '@/components/forms/field';
 import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
@@ -63,6 +72,14 @@ type ZaehlerFeld = 'buildings' | 'properties' | 'areas' | 'doorCount' | 'lockPoi
 export function SchrittKundentyp({ flow, lieferprofil = WERKSPROFIL }: { flow: Ablauf; lieferprofil?: Lieferprofil }) {
   const d = flow.data;
   const profil = profilHinweis(lieferprofil);
+  // Wie viele Türen beim Wechsel zu BKS das Maß 27 mm innen verloren haben; der Hinweis erklärt es (E-05).
+  const [geleert, setGeleert] = useState(0);
+
+  function waehleMarke(marke: ProjectData['desiredSystem']) {
+    const { patch, geleert: anzahl } = markeWechsel(d, marke);
+    flow.update(patch);
+    setGeleert(anzahl);
+  }
 
   function waehleKundentyp(value: string) {
     const customerType = value as ProjectData['customerType'];
@@ -108,12 +125,19 @@ export function SchrittKundentyp({ flow, lieferprofil = WERKSPROFIL }: { flow: A
             name="marke"
             value={value}
             checked={d.desiredSystem === value}
-            onSelect={() => flow.set('desiredSystem', value)}
+            onSelect={() => waehleMarke(value)}
             title={DESIRED_SYSTEM_LABELS[value]}
             description={value === 'offen' ? 'Welche Marke zu Ihrem Objekt passt, klären wir mit Ihnen.' : undefined}
           />
         ))}
       </Question>
+
+      {geleert > 0 && (
+        <Alert tone="info" title="Maß 27 mm innen geleert">
+          Bei BKS liegt 27 mm nur außen. Deshalb haben wir das Maß innen bei {geleert === 1 ? 'einer Tür' : `${geleert} Türen`} geleert.
+          Bitte wählen Sie es im Schritt Türen neu.
+        </Alert>
+      )}
 
       <Alert tone="info" title={profil.titel}>
         {profil.text}

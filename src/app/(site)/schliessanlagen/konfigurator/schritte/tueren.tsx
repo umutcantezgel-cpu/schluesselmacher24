@@ -10,7 +10,15 @@ import {
   type DoorTypeOption,
   type ProjectData,
 } from '@/lib/projektanfrage/schliessanlage-daten';
-import { bauformWechsel, gefahrenfunktionEinseitig, masseFuer, mitNeuerTuer, ohneTuer } from '@/lib/projektanfrage/schliessanlage-plan';
+import {
+  bauformWechsel,
+  bksInnen27,
+  gefahrenfunktionEinseitig,
+  masseFuer,
+  masseInnenFuer,
+  mitNeuerTuer,
+  ohneTuer,
+} from '@/lib/projektanfrage/schliessanlage-plan';
 import type { InfoHint } from '@/lib/types';
 import { Field } from '@/components/forms/field';
 import { QuantityInput, Select, TextInput } from '@/components/forms/controls';
@@ -111,29 +119,40 @@ function TuerFelder({
 }) {
   const { masseA, masseB } = masseFuer(doorTypes, door.type);
   const einseitig = gefahrenfunktionEinseitig(door, marke);
+  // BKS hat 27 mm nur außen (E-05): innen fällt das Maß weg. Eine gespeicherte Angabe bleibt sichtbar, mit Hinweis.
+  const innenGesperrt = bksInnen27(marke, door.measureB);
   // ABUS führt 27 mm nicht, dafür 28/32 bis 28/47 (REQ-24). Die Maßreihen je Marke klärt der Inhaber: Hinweis, keine Sperre.
   const abusHinweis = marke === 'abus' && masseA.includes(27);
   const hinweisId = useId();
+  const innenHinweisId = useId();
 
-  const mass = (label: string, feld: 'measureA' | 'measureB', liste: number[], info?: InfoHint) => (
-    <Field label={label} info={info}>
-      {({ id }) => (
-        <Select
-          id={id}
-          aria-describedby={abusHinweis ? hinweisId : undefined}
-          value={door[feld]}
-          onChange={(e) => onChange({ [feld]: e.target.value })}
-        >
-          <option value="">Noch nicht gemessen</option>
-          {liste.map((mm) => (
-            <option key={mm} value={mm}>
-              {mm} mm
-            </option>
-          ))}
-        </Select>
-      )}
-    </Field>
-  );
+  const mass = (label: string, feld: 'measureA' | 'measureB', liste: number[], info?: InfoHint) => {
+    const beschrieben = [feld === 'measureB' && innenGesperrt && innenHinweisId, abusHinweis && hinweisId].filter(Boolean).join(' ');
+    return (
+      <Field label={label} info={info}>
+        {({ id }) => (
+          <Select
+            id={id}
+            aria-describedby={beschrieben || undefined}
+            value={door[feld]}
+            onChange={(e) => onChange({ [feld]: e.target.value })}
+          >
+            <option value="">Noch nicht gemessen</option>
+            {liste.map((mm) => (
+              <option key={mm} value={mm}>
+                {mm} mm
+              </option>
+            ))}
+            {feld === 'measureB' && innenGesperrt && (
+              <option value={door.measureB} disabled>
+                27 mm, bei BKS nur außen
+              </option>
+            )}
+          </Select>
+        )}
+      </Field>
+    );
+  };
 
   return (
     // Ab 1280 px alle Angaben in einer Reihe; ab 1024 px rückt die Anzahl darunter, sonst bräche „Noch nicht gemessen“ ab.
@@ -161,7 +180,12 @@ function TuerFelder({
         <p className="py-3 text-small text-foreground-muted sm:col-span-2">Beim Vorhangschloss klären wir Größe und Bügel im Angebot.</p>
       )}
       {masseA.length > 0 && mass('Maß außen', 'measureA', masseA, measuringInfo)}
-      {masseB.length > 0 && mass('Maß innen', 'measureB', masseB)}
+      {masseB.length > 0 && mass('Maß innen', 'measureB', masseInnenFuer(marke, masseB))}
+      {innenGesperrt && (
+        <p id={innenHinweisId} className="text-small text-foreground-muted sm:col-span-full">
+          Bei BKS liegt 27 mm nur außen. Wählen Sie innen ein anderes Maß.
+        </p>
+      )}
       {abusHinweis && (
         <p id={hinweisId} className="text-small text-foreground-muted sm:col-span-full">
           ABUS führt 27 mm nicht. Die verkürzten Maße 28/32 bis 28/47 mm tragen Sie bitte unter „Bemerkung“ ein.
@@ -185,7 +209,6 @@ function TuerFelder({
               <span className="block font-semibold text-foreground">Mit Not- und Gefahrenfunktion</span>
               Sie können von außen aufschließen, auch wenn innen ein Schlüssel steckt.
               {einseitig && ' Bei 27 mm gibt es diese Funktion bei BKS nur einseitig von außen. Das berücksichtigen wir im Angebot.'}
-              {einseitig && door.measureB === '27' && ' Die kurze Seite mit 27 mm liegt dabei immer außen, nicht innen. Bitte prüfen Sie Ihre Maße.'}
             </span>
           </label>
         </div>

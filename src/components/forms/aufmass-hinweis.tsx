@@ -16,7 +16,7 @@ export const AUFMASS_HINWEIS = 'aufmass';
 /** Die Terminanfrage auf der Seite „Vor Ort“, direkt am Formular. */
 export const VOR_ORT_HREF = '/service-und-termin/vor-ort#einsatz';
 
-const ANGEBOT = 'Vereinbaren Sie einen Termin: Wir kommen vorbei, nehmen das Aufmaß und beraten Sie.';
+const ANGEBOT = 'Vereinbaren Sie sofort einen Termin: Wir kommen vorbei, nehmen das Aufmaß und beraten Sie.';
 
 /** Der Satz des Fachberaters. Anfang und Mitte stehen oft auf einer Seite, darum beginnen sie verschieden. */
 const TEXTE = {

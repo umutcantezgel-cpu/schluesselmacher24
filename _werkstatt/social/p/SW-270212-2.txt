@@ -15,28 +15,29 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     "medium": "single still photograph, no collage, no split screen, no frame, no border"
   },
   "subject": {
-    "main": "a brushed steel emergency exit lever handle with a flat rectangular escutcheon plate, lying flat on a light grey workbench seen from directly above",
+    "main": "a brushed steel lever handle with a flat round rosette on a pale wooden door, seen close in the right half of the frame",
     "details": [
-      "The escutcheon is a flat rectangular steel plate with rounded corners and four small screws",
-      "The lever handle is a straight brushed steel bar, one end rounded and the other fixed to the plate",
-      "The handle has a smooth, slightly worn surface from years of use",
-      "A thin rectangular cut-out in the plate shows only a dark shadow",
-      "The workbench shows faint scratches and a few fine saw marks",
-      "No engraving or marking is visible on the plate or on the handle"
+      "The lever handle is a straight brushed steel bar with a rounded end",
+      "The rosette is a flat round steel plate slightly larger than the handle base",
+      "Two small screws fix the rosette and their heads sit flush with the metal",
+      "The door is pale wood with a fine vertical grain and a clean edge",
+      "A narrow dark gap separates the handle from the door surface",
+      "Soft daylight from the left touches the top edge of the handle",
+      "No engraving or marking is visible on the rosette or the handle"
     ],
     "exact_counts": [
       "exactly one lever handle",
-      "exactly one escutcheon plate"
+      "exactly one rosette"
     ],
-    "emotional_intent": "clear technical calm about emergency exit hardware",
-    "what_the_image_says": "a brushed steel emergency exit handle and its plate on a clean workbench"
+    "emotional_intent": "calm and clear view of an outer handle choice on a panic lock",
+    "what_the_image_says": "a calm door detail where the outside handle decides the function"
   },
   "scene": {
-    "location": "a light grey steel workbench in a bright workshop in winter, seen from directly above",
+    "location": "a pale wooden door in a plain stone hallway in late winter",
     "details": [
-      "A folded dark cloth lies at the top edge of the bench, out of focus",
-      "Fine metal filings are scattered faintly on the bench far from the handle",
-      "The edge of the bench runs diagonally across the lower corner of the frame"
+      "Soft daylight comes from a window at the left, out of frame",
+      "The wall beside the door is smooth, pale and free of marks",
+      "The floor at the bottom edge is out of focus"
     ],
     "season": [
       "Season: winter in central Germany (January or February).",
@@ -44,14 +45,15 @@ Generate exactly one photograph that follows this JSON specification precisely. 
       "People's clothing is not visible; indoor scenes feel warm and dry against the cold outside."
     ],
     "props_allowed": [
-      "a folded dark cloth",
-      "fine metal filings out of focus"
+      "a folded dark cloth out of focus"
     ],
     "props_forbidden": [
-      "papers",
-      "price tags",
+      "keys",
       "packaging",
-      "tools with scales",
+      "price tags",
+      "paper documents",
+      "warning symbols",
+      "labels",
       "anything with text, numbers or logos",
       "decorative clutter"
     ]
@@ -82,12 +84,12 @@ Generate exactly one photograph that follows this JSON specification precisely. 
     ]
   },
   "camera": {
-    "type": "full-frame digital camera with a 50 mm lens mounted straight above",
-    "aperture": "f/8, everything on the surface sharp",
-    "distance": "top-down flat lay from directly above, perfectly parallel to the surface",
-    "height": "directly above the surface",
-    "angle": "straight top-down view of the workbench, the handle and its plate lie in the right half of the frame",
-    "focus_point": "the lever handle on the rectangular plate",
+    "type": "full-frame digital camera with an 85 mm lens",
+    "aperture": "f/2.8 to f/4 with a soft background",
+    "distance": "close-up, the subject fills about 40 to 55 percent of the frame",
+    "height": "slightly above the subject",
+    "angle": "the subject sits in the right half of the frame, the left half stays calm and pale",
+    "focus_point": "the lever handle and its rosette",
     "rules": [
       "Natural perspective with no wide-angle distortion and no fisheye effect.",
       "Focus exactly on the most important detail of the subject.",
