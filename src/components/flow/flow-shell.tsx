@@ -223,6 +223,7 @@ export function FlowShell<T extends object>({
   const weiterFrei = flow.canContinue || Boolean(vorschlag);
   const gesperrtHinweis = flow.canContinue ? '' : (vorschlag?.hinweis || blockedHint || GESPERRT_STANDARD);
   const percent = Math.round(flow.progress * 100);
+  const summeNebenKnopf = Boolean(summe) && flow.isFirst;
   const mitSeite = raster === 'seite';
 
   // Schrittwechsel (B-11): Nur ein Wechsel über die eigenen Knöpfe bewegt sich, in seiner
@@ -522,9 +523,18 @@ export function FlowShell<T extends object>({
                 {gesperrtHinweis}
               </p>
             )}
+            {/* Mobil steht die laufende Summe links neben „Weiter“, wie in der Leiste des Warenkorbs. Mit „Zurück“
+                reicht der Platz dafür nicht (der Knopf läge auf dem Betrag): Dann bekommt sie eine eigene Zeile. */}
+            {summe && !summeNebenKnopf && (
+              <p className="mb-2 flex items-baseline justify-between gap-3 md:hidden">
+                <span className="text-caption font-semibold text-foreground-muted">{summe.label}</span>
+                <span key={summe.wert} className="sm24-wert-rollen text-lead font-bold tabular-nums text-foreground">
+                  {summe.wert}
+                </span>
+              </p>
+            )}
             <div className="mx-auto flex max-w-shell items-center gap-3 md:mx-0">
-              {/* Mobil steht die laufende Summe links, wie in der Leiste des Warenkorbs. */}
-              {summe && (
+              {summe && summeNebenKnopf && (
                 <p className="mr-auto flex min-w-0 flex-col md:hidden">
                   <span className="text-caption font-semibold text-foreground-muted">{summe.label}</span>
                   <span
@@ -547,7 +557,7 @@ export function FlowShell<T extends object>({
               {flow.isLast ? (
                 <Button
                   size="lg"
-                  fullWidth={!summe}
+                  fullWidth={!summeNebenKnopf}
                   className="md:ml-auto md:w-auto"
                   onClick={onSubmit}
                   disabled={!flow.canContinue}
@@ -559,7 +569,7 @@ export function FlowShell<T extends object>({
               ) : (
                 <Button
                   size="lg"
-                  fullWidth={!summe}
+                  fullWidth={!summeNebenKnopf}
                   className="md:ml-auto md:w-auto"
                   onClick={weiter}
                   disabled={!weiterFrei}

@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import { fetchRecordStatus } from '@/lib/actions/booking';
 import { formatCents, formatDate, formatDateTime, formatDuration } from '@/lib/format';
 import type { AppointmentInfo, PaymentInfo, RecordStatus, SummarySection } from '@/lib/types';
+import { scrollVerhalten } from '@/lib/bewegung';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -64,6 +65,14 @@ export function TerminStatusFormular() {
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
   const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);
+  const ergebnisRef = useRef<HTMLDivElement>(null);
+
+  // Am Telefon liegt das Ergebnis unter dem sichtbaren Bereich: hinspringen und den Fokus mitnehmen.
+  useEffect(() => {
+    if (!ergebnis) return;
+    ergebnisRef.current?.focus({ preventScroll: true });
+    ergebnisRef.current?.scrollIntoView({ block: 'start', behavior: scrollVerhalten() });
+  }, [ergebnis]);
 
   async function suchen(event: React.FormEvent) {
     event.preventDefault();
@@ -137,7 +146,13 @@ export function TerminStatusFormular() {
       )}
 
       {ergebnis && (
-        <div className="mt-8 space-y-6">
+        <div
+          ref={ergebnisRef}
+          tabIndex={-1}
+          role="group"
+          aria-label={`Stand Ihres Auftrags ${ergebnis.reference}`}
+          className="mt-8 scroll-mt-24 space-y-6 outline-none"
+        >
           <div>
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
               <div>
