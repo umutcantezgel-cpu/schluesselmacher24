@@ -31,7 +31,8 @@
  * (bestellbar)“ der Zylindersysteme, der einem neuen Startwert nur bei nie
  * gespeichertem, unberührtem Block folgt (A-122), siehe `freigabeAbgleichen`,
  * dazu bei BKS PZ 88 der Zusatzschlüsselpreis und die entfallene Ausführung ohne
- * Gefahrenfunktion (REQ-23, REQ-26), siehe `pz88Abgleichen`.
+ * Gefahrenfunktion (REQ-23, REQ-26), siehe `pz88Abgleichen`; und die Beschreibungen
+ * der Versandarten (E-12), siehe `versandAbgleichen`.
  */
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -55,6 +56,7 @@ import { ladeBksPz88 } from '../lib/bks-pz88/laden';
 import { pz88Abgleich, systemZuPflege, type SystemPflege } from '../lib/zylindersystem/pflege';
 import { ortsstammUebernehmen, umfangAusUmgebung, type OrtsstammUmfang } from '../lib/orte/uebernahme';
 import { altAufpreis, istVariantenKennung } from '../lib/versand/varianten';
+import { versandAbgleich } from './versand-abgleich';
 
 const context = { disableRevalidate: true };
 
@@ -707,6 +709,21 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     if (preisFolgt) await payload.kv.set(preisVermerk, { abgeglichen: true });
   }
 
+  /** Versandarten mit DHL in der Beschreibung (E-12): nur wo noch die frühere Startfassung steht, siehe versand-abgleich.ts. */
+  async function versandAbgleichen() {
+    const slug = 'einstellungen';
+    const { versand } = await payload.findGlobal({ slug, depth: 0 });
+    const neu = versandAbgleich(versand ?? [], m.einstellungenZuPayload(await quelle.read('settings')).versand ?? []);
+    if (!neu) return;
+    try {
+      // Ist das Global gerade im Admin geöffnet, schreibt der Seed nicht dazwischen; der nächste Lauf versucht es erneut.
+      await payload.updateGlobal({ slug, data: { versand: neu }, depth: 0, overrideLock: false, context });
+      console.log(`  ${slug}: Versandarten abgeglichen`);
+    } catch (fehler) {
+      console.warn(`  ${slug}: Versandarten nicht abgeglichen – ${fehler instanceof Error ? fehler.message : String(fehler)}`);
+    }
+  }
+
   async function seed() {
     console.log('Inhalte übernehmen …');
 
@@ -715,6 +732,7 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       (d) => Boolean((d.firma as { marke?: string } | undefined)?.marke),
       async () => m.einstellungenZuPayload(await quelle.read('settings')) as unknown as Record<string, unknown>,
     );
+    await versandAbgleichen();
     await globalUebernehmen(
       'zylinderkatalog',
       (d) => Boolean((d.bauformen as unknown[] | undefined)?.length),

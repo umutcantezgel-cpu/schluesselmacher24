@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { echteEinstellungen, mitSchrittenUndAbbruechen } from '@/lib/rechtliches/test-hilfen';
+import { echteEinstellungen, mitDhlUndSchliessplan, mitSchrittenUndAbbruechen } from '@/lib/rechtliches/test-hilfen';
 // Vorab erfasster Stand der Erklärung (FA-INHALT-01B), hier zum Beleg, dass sonst kein Wort wechselt.
 import VORHER from '@/lib/tutorials/freigabe-vorher.json';
 
@@ -20,13 +20,13 @@ describe('Datenschutzerklärung: Schritte und Abbrüche (REQ-57)', () => {
   it('ergänzt mit Statistik genau einen Absatz im Abschnitt zu Google Analytics und die zwei Halbsätze, sonst nichts', () => {
     const html = renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik videos={false} />);
     expect(html.match(ABSATZ)).toHaveLength(1);
-    expect(html.replace(ABSATZ, '')).toBe(mitSchrittenUndAbbruechen(VORHER.datenschutz.mitStatistik));
+    expect(html.replace(ABSATZ, '')).toBe(mitDhlUndSchliessplan(mitSchrittenUndAbbruechen(VORHER.datenschutz.mitStatistik)));
     const abschnitt = html.slice(html.indexOf('id="verarbeitung-statistik"'));
     expect(abschnitt.slice(0, abschnitt.indexOf('</section>'))).toMatch(ABSATZ);
   });
 
   it('fehlt ohne Google Analytics ganz', () => {
-    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} videos={false} />)).toBe(VORHER.datenschutz.ohneStatistik);
+    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} videos={false} />)).toBe(mitDhlUndSchliessplan(VORHER.datenschutz.ohneStatistik));
   });
 
   it('sagt, was gemeldet wird, wann, und was ausdrücklich nicht', () => {

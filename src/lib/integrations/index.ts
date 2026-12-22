@@ -11,11 +11,13 @@
 import { sendeUeberResend } from '@/lib/mail/transport-resend';
 import type { AppointmentInfo, OrderLine, RecordKind } from '@/lib/types';
 import {
+  TESTSCHLUESSEL_HINWEIS,
   dateiablage,
   dateisystemSchreibbar,
   datenbankUrl,
   mailKonfiguration,
   mitDatenbank,
+  testschluesselInProduktion,
   zahlungKonfiguration,
 } from '@/lib/umgebung';
 
@@ -29,6 +31,8 @@ export interface IntegrationStatus {
   missingEnv: string[];
   /** Was ohne diese Anbindung passiert. */
   fallback: string;
+  /** Grund, wenn alles gesetzt ist und die Anbindung trotzdem aus bleibt. Nie ein Wert. */
+  hinweis?: string;
 }
 
 export function integrationStatuses(): IntegrationStatus[] {
@@ -66,6 +70,7 @@ export function paymentStatus(): IntegrationStatus {
     fallback:
       'Vorgänge werden mit dem Zahlungsstatus „offen“ angelegt. Die Zahlung wird außerhalb '
       + 'des Systems abgewickelt und im Backend manuell auf „bezahlt“ gesetzt.',
+    ...(testschluesselInProduktion() && { hinweis: TESTSCHLUESSEL_HINWEIS }),
   };
 }
 

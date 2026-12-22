@@ -172,8 +172,8 @@ export default async function SchluesselNachVorlagePage() {
           {
             question: 'Wie erteile ich den Auftrag?',
             answer:
-              'Ist die Anfertigung möglich, erhalten Sie von uns die Freigabe mit Preis und einem '
-              + 'persönlichen Zahlungslink. Mit Ihrer Zahlung erteilen Sie den Auftrag; erst danach '
+              'Ist die Anfertigung möglich, erhalten Sie von uns die Freigabe mit Preis und '
+              + 'erfahren, wie Sie bezahlen. Mit Ihrer Zahlung erteilen Sie den Auftrag; erst danach '
               + 'fertigen wir. Die Freigabe allein ist noch keine Fertigungszusage.',
           },
           {

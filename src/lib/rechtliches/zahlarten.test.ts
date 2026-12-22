@@ -34,4 +34,18 @@ describe('Zahlarten', () => {
     vi.stubEnv('SM24_DATA', '');
     expect(onlineZahlarten()).toEqual([ZAHLART_TEXTE.card, 'PayPal']);
   });
+
+  it('E-08: in der Produktion mit Testschlüssel keine Online-Zahlung, mit Live-Schlüssel wie bisher', () => {
+    vi.stubEnv('PAYMENT_PROVIDER', 'stripe');
+    vi.stubEnv('PAYMENT_WEBHOOK_SECRET', 'whsec_x');
+    vi.stubEnv('PAYMENT_METHODS', 'card');
+    vi.stubEnv('DATABASE_URL', 'postgres://localhost/x');
+    vi.stubEnv('SM24_DATA', '');
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('PAYMENT_API_KEY', 'sk_test_x');
+    expect(onlineZahlarten()).toBeNull();
+    vi.stubEnv('PAYMENT_API_KEY', 'sk_live_x');
+    expect(onlineZahlarten()).toEqual([ZAHLART_TEXTE.card]);
+  });
 });

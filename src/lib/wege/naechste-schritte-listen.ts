@@ -54,7 +54,7 @@ export const SCHRITTE_FOTOANFRAGE: NaechsterSchritt[] = [
   },
   {
     titel: 'Auftrag mit der Zahlung',
-    text: 'Mit der Freigabe bekommen Sie einen persönlichen Link zum Bezahlen. Erst mit Ihrer Zahlung erteilen Sie den Auftrag. Bis dahin entstehen Ihnen keine Verpflichtungen.',
+    text: 'Nach der Freigabe erfahren Sie, wie Sie bezahlen. Erst mit Ihrer Zahlung erteilen Sie den Auftrag. Bis dahin entstehen Ihnen keine Verpflichtungen.',
   },
   {
     titel: 'Anfertigung',
@@ -74,7 +74,7 @@ export const SCHRITTE_EINSENDUNG: NaechsterSchritt[] = [
   },
   {
     titel: 'Preis und Auftrag',
-    text: 'Ist eine Kopie möglich, bekommen Sie per E-Mail die Freigabe mit Preis und einen persönlichen Link zum Bezahlen. Erst mit Ihrer Zahlung erteilen Sie den Auftrag. Geht es nicht, schicken wir Ihnen Ihr Original zurück.',
+    text: 'Ist eine Kopie möglich, bekommen Sie per E-Mail die Freigabe mit Preis und erfahren, wie Sie bezahlen. Erst mit Ihrer Zahlung erteilen Sie den Auftrag. Geht es nicht, schicken wir Ihnen Ihr Original zurück.',
   },
   {
     titel: 'Anfertigung und Rückversand',

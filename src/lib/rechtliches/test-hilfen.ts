@@ -27,8 +27,18 @@ export function platzhalterEinstellungen(): Settings {
   return defaults.settings();
 }
 
+type Stellen = ReadonlyArray<readonly [vorher: string, jetzt: string]>;
+
+/** Ersetzt jede Stelle; jede muss genau einmal im erfassten Stand stehen. */
+function mitStellen(erfasst: string, stellen: Stellen): string {
+  return stellen.reduce((text, [vorher, jetzt]) => {
+    if (text.split(vorher).length !== 2) throw new Error(`Nicht genau einmal im erfassten Stand: ${vorher}`);
+    return text.replace(vorher, jetzt);
+  }, erfasst);
+}
+
 /** REQ-57: die zwei Stellen der Verarbeitungsliste, die Schritte und Abbrüche jetzt nennen (Entwurf, R10): vorher, jetzt. */
-const STATISTIK_STELLEN: ReadonlyArray<readonly [string, string]> = [
+const STATISTIK_STELLEN: Stellen = [
   [
     'Herkunft der Besuche und abgeschlossene Abläufe wie',
     'Herkunft der Besuche, angezeigte Schritte in Formularen und Konfiguratoren sowie abgeschlossene und abgebrochene Abläufe wie',
@@ -42,8 +52,18 @@ const STATISTIK_STELLEN: ReadonlyArray<readonly [string, string]> = [
 
 /** Vorab erfasster Stand mit genau diesen zwei Änderungen; alles andere vergleichen die Tests weiter Zeichen für Zeichen. */
 export function mitSchrittenUndAbbruechen(erfasst: string): string {
-  return STATISTIK_STELLEN.reduce((text, [vorher, jetzt]) => {
-    if (text.split(vorher).length !== 2) throw new Error(`Nicht genau einmal im erfassten Stand: ${vorher}`);
-    return text.replace(vorher, jetzt);
-  }, erfasst);
+  return mitStellen(erfasst, STATISTIK_STELLEN);
+}
+
+const DHL_STELLE = ['bei Versand das Versandunternehmen (', 'bei Versand DHL als Versandunternehmen ('] as const;
+const SCHLIESSPLAN = 'bei Schließanlagen Ihr Schließplan als PDF';
+
+/** Vorab erfasste Datenschutzerklärung (HTML) mit den Änderungen vom 22.12.2026: DHL, Schließplan und Fassung (E-10, E-11). */
+export function mitDhlUndSchliessplan(erfasst: string): string {
+  return mitStellen(erfasst, [DHL_STELLE, ['; Zustellstatus', `; ${SCHLIESSPLAN}; Zustellstatus`], ['Fassung 2, Stand 25.10.2026', 'Fassung 3, Stand 22.12.2026']]);
+}
+
+/** Dasselbe für die vorab erfasste Verarbeitungsliste. */
+export function listeMitDhlUndSchliessplan<T>(erfasst: T): T {
+  return JSON.parse(mitStellen(JSON.stringify(erfasst), [DHL_STELLE, ['"Zustellstatus"', `"${SCHLIESSPLAN}","Zustellstatus"`]])) as T;
 }

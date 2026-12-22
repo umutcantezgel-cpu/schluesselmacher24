@@ -312,8 +312,8 @@ export function rubriken(): Rubrik[] {
           icon: "pruefung",
         },
         {
-          titel: "Auftrag mit dem Zahlungslink",
-          text: "Mit der Freigabe erhalten Sie einen persönlichen Zahlungslink. Erst mit Ihrer Zahlung erteilen Sie den Auftrag.",
+          titel: "Auftrag mit der Zahlung",
+          text: "Nach der Freigabe erfahren Sie, wie Sie bezahlen. Erst mit Ihrer Zahlung erteilen Sie den Auftrag.",
           icon: "zahlung",
         },
         {
@@ -667,7 +667,7 @@ export function rubriken(): Rubrik[] {
       name: "Schlüssel einschicken",
       laienname: "Schlüssel einschicken",
       erklaerung:
-        "Per Post aus ganz Deutschland an die Werkstatt, ohne Anfahrt: Einsendung anmelden, Begleitschein beilegen, Angebot mit Zahlungslink.",
+        "Per Post aus ganz Deutschland an die Werkstatt, ohne Anfahrt: Einsendung anmelden, Begleitschein beilegen, Angebot mit Preis erhalten.",
       icon: "versand-paket",
       ziel: "/schluessel-einschicken",
       ablauf: [

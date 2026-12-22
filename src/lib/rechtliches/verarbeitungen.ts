@@ -17,7 +17,7 @@ import type { Settings } from '@/lib/types';
    ========================================================================== */
 
 /** Fassung der Liste. Bei jeder inhaltlichen Änderung hochzählen. */
-export const VERARBEITUNGEN_FASSUNG = { nummer: 2, stand: '2026-10-25' } as const;
+export const VERARBEITUNGEN_FASSUNG = { nummer: 3, stand: '2026-12-22' } as const;
 
 export interface Dienstleister {
   id: 'vercel' | 'supabase' | 'stripe' | 'resend' | 'google' | 'youtube';
@@ -255,7 +255,7 @@ export function verarbeitungen(
       rechtsgrundlage:
         'Art. 6 Abs. 1 lit. b DSGVO (Vertrag und vorvertragliche Maßnahmen); für die Aufbewahrung Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit § 257 HGB und § 147 AO.',
       empfaenger:
-        'Hosting- und Datenbankdienstleister (siehe oben); bei Versand das Versandunternehmen (Name und Lieferanschrift).',
+        'Hosting- und Datenbankdienstleister (siehe oben); bei Versand DHL als Versandunternehmen (Name und Lieferanschrift).',
       drittland: null,
       speicherdauer:
         'Für die Dauer der Bearbeitung. Danach bewahren wir Geschäftsunterlagen nach den gesetzlichen Fristen auf – je nach Art bis zu zehn Jahre (§ 257 HGB, § 147 AO). Anfragen, aus denen kein Auftrag entsteht, löschen wir, sobald sie nicht mehr benötigt werden und keine Aufbewahrungspflicht besteht.',
@@ -325,7 +325,12 @@ export function verarbeitungen(
       id: 'email',
       titel: 'Versand von E-Mails',
       zweck: 'Eingangs- und Vertragsbestätigungen, Mitteilungen zum Stand Ihres Vorgangs und Antworten auf Ihre Nachrichten.',
-      daten: ['E-Mail-Adresse und Name', 'Vorgangsnummer und Inhalt der Nachricht', 'Zustellstatus'],
+      daten: [
+        'E-Mail-Adresse und Name',
+        'Vorgangsnummer und Inhalt der Nachricht',
+        'bei Schließanlagen Ihr Schließplan als PDF',
+        'Zustellstatus',
+      ],
       rechtsgrundlage: 'Art. 6 Abs. 1 lit. b DSGVO; bei Bestätigungen, die wir gesetzlich schulden, Art. 6 Abs. 1 lit. c DSGVO.',
       empfaenger: 'Resend Inc. (E-Mail-Versand, Auftragsverarbeiter)',
       drittland: 'USA (Resend Inc.): EU-US Data Privacy Framework bzw. Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO).',

@@ -32,6 +32,13 @@ describe('Zahlung und Versand', () => {
     expect(html).toContain('Werkstattweg 7');
   });
 
+  it('nennt DHL als Versandunternehmen, bei reiner Abholung nicht (E-10)', () => {
+    expect(renderToStaticMarkup(<VersandInhalt settings={settings} zahlarten={null} />)).toContain('<p>Den Versand übernimmt DHL.</p>');
+    const nurAbholung = { ...settings, shipping: settings.shipping.filter((option) => option.id === 'abholung') };
+    expect(nurAbholung.shipping).toHaveLength(1);
+    expect(renderToStaticMarkup(<VersandInhalt settings={nurAbholung} zahlarten={null} />)).not.toContain('DHL');
+  });
+
   it('zeigt Lieferzeiten nur, wenn sie gepflegt sind', () => {
     expect(renderToStaticMarkup(<VersandInhalt settings={settings} zahlarten={null} />)).not.toContain('Lieferzeiten</h2>');
     const mit = {

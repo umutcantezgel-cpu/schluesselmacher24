@@ -5,6 +5,7 @@ import { WIDERRUF_ERKLAEREN_HREF } from '@/lib/navigation';
 import { angabe, standort } from '@/lib/rechtliches/firma';
 import { ZAHLUNG_OHNE_ONLINE } from '@/lib/rechtliches/zahlarten';
 import type { Settings } from '@/lib/types';
+import { mitLieferung } from '@/lib/versand/versandpartner';
 
 interface VersandInhaltProps {
   settings: Pick<Settings, 'company' | 'shipping' | 'booking'>;
@@ -89,6 +90,8 @@ export function VersandInhalt({ settings, zahlarten }: VersandInhaltProps) {
         Welche Versandart zur Verfügung steht, hängt von den bestellten Artikeln ab. Die Auswahl
         erfolgt im Warenkorb.
       </p>
+      {/* E-10: Rechtstext, anwaltliche Prüfung steht aus (R10). */}
+      {mitLieferung(shipping) && <p>Den Versand übernimmt DHL.</p>}
       {werkstatt && (
         <p>
           Bei Abholung holen Sie Ihre Bestellung nach unserer Benachrichtigung in unserer Werkstatt

@@ -26,6 +26,7 @@ export function Anbindungen() {
               Fehlt: <code>{status.missingEnv.join(', ')}</code>
             </p>
           )}
+          {status.hinweis && <p style={{ margin: '0 0 calc(var(--base) / 2)' }}>{status.hinweis}</p>}
           {!status.configured && <p style={{ margin: 0, opacity: 0.8 }}>Ohne Anbindung: {status.fallback}</p>}
           {status.id === 'zahlung' && (
             <p style={{ margin: 'calc(var(--base) / 2) 0 0', opacity: 0.8 }}>

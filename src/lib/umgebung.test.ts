@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  auszahlungsWeg,
   dateiablage,
   dateisystemSchreibbar,
   datenbankUrl,
@@ -21,6 +22,7 @@ import {
   serverUrl,
   speichernMoeglich,
   suchmaschinenKopfzeilen,
+  testschluesselInProduktion,
   zahlungKonfiguration,
 } from './umgebung';
 
@@ -32,7 +34,7 @@ const VARIABLEN = [
   'SM24_STORAGE', 'STORAGE_ENDPOINT', 'STORAGE_REGION', 'STORAGE_BUCKET', 'STORAGE_ACCESS_KEY', 'STORAGE_SECRET_KEY',
   'MAIL_PROVIDER', 'MAIL_API_KEY', 'MAIL_FROM_ADDRESS', 'MAIL_FROM_NAME', 'MAIL_REPLY_TO', 'MAIL_TEAM_ADDRESS',
   'MAIL_REDIRECT_TO', 'PAYMENT_PROVIDER', 'PAYMENT_API_KEY', 'PAYMENT_WEBHOOK_SECRET', 'PAYMENT_METHODS',
-  'PAYMENT_INVOICES', 'GOOGLE_SITE_VERIFICATION', 'SM24_INDEXIERUNG', 'SM24_SCHAUFENSTER', 'SM24_SCHAUFENSTER_DATEI',
+  'PAYMENT_INVOICES', 'PARTNER_AUSZAHLUNG', 'GOOGLE_SITE_VERIFICATION', 'SM24_INDEXIERUNG', 'SM24_SCHAUFENSTER', 'SM24_SCHAUFENSTER_DATEI',
 ];
 
 beforeEach(() => {
@@ -423,6 +425,37 @@ describe('Zahlung', () => {
     });
     vi.stubEnv('PAYMENT_PROVIDER', 'paypal');
     expect(zahlungKonfiguration()).toBeNull();
+  });
+
+  it.each(['sk_test_123', 'rk_test_123', ' sk_test_123 '])('E-08: Testschlüssel „%s“ gilt in der Produktion nicht', (schluessel) => {
+    vi.stubEnv('PAYMENT_PROVIDER', 'stripe');
+    vi.stubEnv('PAYMENT_API_KEY', schluessel);
+    vi.stubEnv('PAYMENT_WEBHOOK_SECRET', 'whsec_123');
+    vi.stubEnv('PARTNER_AUSZAHLUNG', 'stripe-connect');
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    expect(testschluesselInProduktion()).toBe(true);
+    expect(zahlungKonfiguration()).toBeNull();
+    expect(auszahlungsWeg()).toBe('manuell');
+
+    // Vorschau und lokaler Build (NODE_ENV=production ohne Vercel) behalten den Testmodus.
+    vi.stubEnv('VERCEL_ENV', 'preview');
+    expect(testschluesselInProduktion()).toBe(false);
+    expect(zahlungKonfiguration()?.apiKey).toBe(schluessel.trim());
+    vi.stubEnv('VERCEL', undefined);
+    vi.stubEnv('VERCEL_ENV', undefined);
+    vi.stubEnv('NODE_ENV', 'production');
+    expect(zahlungKonfiguration()?.apiKey).toBe(schluessel.trim());
+  });
+
+  it.each(['sk_live_123', 'rk_live_123'])('E-08: Live-Schlüssel %s gilt in der Produktion wie bisher', (schluessel) => {
+    vi.stubEnv('PAYMENT_PROVIDER', 'stripe');
+    vi.stubEnv('PAYMENT_API_KEY', schluessel);
+    vi.stubEnv('PAYMENT_WEBHOOK_SECRET', 'whsec_123');
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    expect(testschluesselInProduktion()).toBe(false);
+    expect(zahlungKonfiguration()).toMatchObject({ apiKey: schluessel, zahlarten: ['card'] });
   });
 
   it('Zahlarten und Rechnungen aus der Umgebung', () => {

@@ -14,7 +14,12 @@ export const ABHOLUNG = 'abholung';
 /** Der Satz selbst, für Stellen, die immer eine Lieferung anbieten und die Versandarten nicht kennen. */
 export const VERSANDPARTNER_SATZ = 'Wir versenden Ihre Bestellung mit DHL.';
 
+/** Ist unter den Versandarten eine Lieferung (nicht nur Abholung)? */
+export function mitLieferung(versandarten: readonly Pick<ShippingOption, 'id'>[]): boolean {
+  return versandarten.some((option) => option.id !== ABHOLUNG);
+}
+
 /** Der Satz zum Versandpartner, sobald eine der Versandarten eine Lieferung ist; bei reiner Abholung `null`. */
 export function versandpartnerSatz(versandarten: readonly Pick<ShippingOption, 'id'>[]): string | null {
-  return versandarten.some((option) => option.id !== ABHOLUNG) ? VERSANDPARTNER_SATZ : null;
+  return mitLieferung(versandarten) ? VERSANDPARTNER_SATZ : null;
 }

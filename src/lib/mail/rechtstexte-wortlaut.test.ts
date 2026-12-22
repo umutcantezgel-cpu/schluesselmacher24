@@ -51,7 +51,7 @@ const WORTLAUT: Array<[mail: string, saetze: string[]]> = [
       'vielen Dank für Ihre Buchung. Hiermit bestätigen wir Ihnen den Vertrag über Ihren Termin.',
       '– Die Anzahlung wird vollständig mit dem Endpreis verrechnet; der Restbetrag ist mit Abschluss der Leistung fällig.',
       '– Wir arbeiten nur für Berechtigte. Bitte bringen Sie die Zulassungsbescheinigung Teil I mit.',
-      '– Steht der Preis erst nach einer Prüfung fest oder liegt er über dem genannten Rahmen, führen wir die Leistung nur mit Ihrer Zustimmung aus.',
+      '– Ergibt sich bei der Arbeit, dass eine andere Leistung nötig ist, führen wir sie nur mit Ihrer Zustimmung zu einem vorher genannten Preis aus.',
     ],
   ],
   [
