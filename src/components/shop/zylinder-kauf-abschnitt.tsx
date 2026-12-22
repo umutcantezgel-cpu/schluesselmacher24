@@ -3,6 +3,7 @@ import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { ProduktKarte } from '@/components/shop/produkt-karte';
 import { ButtonLink } from '@/components/ui/button';
 import { fotoDerStelle, mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
+import { registerbild } from '@/components/ui/bildstelle-register';
 import { HINWEIS_ZYLINDER, abPreisJeSystem, abPreisKatalog, zeigtZylinderSysteme } from '@/app/(site)/shop/kategorie-weg';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
@@ -400,7 +401,7 @@ export function ZylinderKaufAbschnitt({
             titel={k.titel}
             href={k.href}
             text={k.text}
-            bildId={k.bildId}
+            registerbild={registerbild(k.bildId)}
             foto={k.weg === 'bks-sperr' ? bksFoto : undefined}
             preis={k.ab === null ? undefined : `ab ${formatCents(k.ab)}`}
             preisHinweis={k.ab === null ? undefined : <div className="relative z-10"><PreisHinweis alle /></div>}

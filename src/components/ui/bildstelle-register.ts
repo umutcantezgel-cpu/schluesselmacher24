@@ -1,4 +1,5 @@
 import { bildAusRegister } from '@/bilder/register';
+import type { Registerbild } from '@/components/ui/bild-ansicht';
 import type { ImageSlot, InfoHint, MediaImage } from '@/lib/types';
 
 /* ==========================================================================
@@ -23,6 +24,22 @@ export function registerbildDaten(bildId: string): MediaImage | undefined {
   const url = typeof datei === 'string' ? datei : eintrag.datei.src;
   if (!url) return undefined;
   return { url, alt: eintrag.alt, width: eintrag.breite, height: eintrag.hoehe };
+}
+
+/** Das Registerbild für `BildAnsicht` in einem Client-Baustein; `undefined` ohne ID oder wenn sie nicht eingelesen ist. */
+export function registerbild(bildId: string | undefined): Registerbild | undefined {
+  const eintrag = bildId ? bildAusRegister(bildId) : undefined;
+  return eintrag && { id: eintrag.id, datei: eintrag.datei, alt: eintrag.alt, symbolbild: eintrag.symbolbild };
+}
+
+/** Die Registerbilder der genannten IDs, für Client-Bausteine mit mehreren Bildern (Warenkorb). Unbekannte entfallen. */
+export function registerbilder(bildIds: Iterable<string | undefined>): Record<string, Registerbild> {
+  const auswahl: Record<string, Registerbild> = {};
+  for (const id of bildIds) {
+    const bild = registerbild(id);
+    if (bild) auswahl[bild.id] = bild;
+  }
+  return auswahl;
 }
 
 /** Die Bildstelle mit ihrem Registerbild, wenn sie kein Foto hat und eine bekannte `bildId` trägt. */

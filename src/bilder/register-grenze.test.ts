@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 
 /*
  * Grenze der Importe (A-160, Muster `src/components/tutorial/tutorial-grenze.test.ts`): Das Bildregister mit den
- * Daten aller Bilder (rund 87 KB Skript) bleibt auf dem Server. Was ein Client-Modul importiert, lädt der Browser
- * mit; erreicht ein Client-Modul der Startseite oder des Layouts das Register, lädt es jede dieser Seiten.
+ * Daten aller Bilder bleibt auf dem Server. Was ein Client-Modul importiert, lädt der Browser mit; Client-Bausteine
+ * nehmen darum `BildAnsicht` und bekommen einzelne Bilder als Daten (`registerbild` in `bildstelle-register.ts`).
  */
 
 const ziele = (quelle: string) =>
@@ -39,25 +39,13 @@ function erreichbar(start: string): Set<string> {
 const REGISTER = path.normalize('src/bilder/register.ts');
 const istClient = (datei: string) => /^['"]use client['"]/m.test(readFileSync(datei, 'utf8'));
 
-/** Client-Module, die ein Server-Einstieg einbindet: die Grenzen, an denen das Browser-Bündel beginnt. */
-function clientGrenzen(einstieg: string): string[] {
-  const gesehen = new Set<string>();
-  const grenzen: string[] = [];
-  const offen = [path.normalize(einstieg)];
-  while (offen.length) {
-    const datei = offen.pop()!;
-    if (gesehen.has(datei)) continue;
-    gesehen.add(datei);
-    if (istClient(datei)) {
-      grenzen.push(datei);
-      continue;
-    }
-    for (const ziel of ziele(readFileSync(datei, 'utf8'))) {
-      const naechste = aufloesen(datei, ziel);
-      if (naechste) offen.push(naechste);
-    }
-  }
-  return grenzen;
+/** Alle Quelldateien unter `src`, ohne Tests. */
+function quelldateien(ordner = 'src'): string[] {
+  return readdirSync(ordner, { withFileTypes: true }).flatMap((eintrag) => {
+    const datei = path.join(ordner, eintrag.name);
+    if (eintrag.isDirectory()) return quelldateien(datei);
+    return /\.tsx?$/.test(eintrag.name) && !/\.test\.tsx?$/.test(eintrag.name) ? [datei] : [];
+  });
 }
 
 describe('Bildregister: Grenze der Importe', () => {
@@ -71,21 +59,12 @@ describe('Bildregister: Grenze der Importe', () => {
     expect(graph.has(REGISTER)).toBe(false);
   });
 
-  it.each(['src/app/(site)/layout.tsx', 'src/app/(site)/page.tsx'])('kein Client-Modul von %s erreicht das Register', (einstieg) => {
-    const grenzen = clientGrenzen(einstieg);
-    expect(grenzen.length).toBeGreaterThan(5);
-    expect(grenzen.filter((datei) => erreichbar(datei).has(REGISTER))).toEqual([]);
+  it('kein Client-Modul erreicht das Register', () => {
+    const clientModule = quelldateien().filter(istClient);
+    expect(clientModule.length).toBeGreaterThan(20);
+    expect(clientModule.filter((datei) => erreichbar(datei).has(REGISTER))).toEqual([]);
   });
 });
-
-/** Alle Quelldateien unter `src`, ohne Tests. */
-function quelldateien(ordner = 'src'): string[] {
-  return readdirSync(ordner, { withFileTypes: true }).flatMap((eintrag) => {
-    const datei = path.join(ordner, eintrag.name);
-    if (eintrag.isDirectory()) return quelldateien(datei);
-    return /\.tsx?$/.test(eintrag.name) && !/\.test\.tsx?$/.test(eintrag.name) ? [datei] : [];
-  });
-}
 
 describe('Motivbilder: Grenze der Importe (A-186)', () => {
   const MOTIVE = path.normalize('src/bilder/motive.ts');

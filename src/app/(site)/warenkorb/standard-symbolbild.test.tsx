@@ -21,6 +21,7 @@ const { defaults } = await import('@/lib/data/defaults');
 const { bildAusRegister } = await import('@/bilder/register');
 const { BKS_PZ88_ARTIKEL_ID, FESTARTIKEL } = await import('@/lib/festartikel');
 const { useCartStore } = await import('@/lib/store/cart');
+const { warenkorbSymbolbilder } = await import('./symbolbilder');
 const { WarenkorbAnsicht } = await import('./warenkorb-ansicht');
 
 const settings = defaults.settings();
@@ -64,6 +65,7 @@ describe('Warenkorb: Bild der Position eines Festartikels', () => {
           shipping={settings.shipping}
           codeLines={[]}
           standardArticles={[PZ88]}
+          registerbilder={warenkorbSymbolbilder([PZ88])}
           catalog={defaults.cylinderCatalog()}
           pz88={defaults.bksPz88()}
         />,

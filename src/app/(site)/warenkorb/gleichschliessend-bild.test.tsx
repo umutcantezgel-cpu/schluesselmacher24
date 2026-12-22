@@ -22,6 +22,7 @@ vi.mock('next/navigation', () => ({
 const { defaults } = await import('@/lib/data/defaults');
 const { bildAusRegister } = await import('@/bilder/register');
 const { useCartStore } = await import('@/lib/store/cart');
+const { warenkorbSymbolbilder } = await import('./symbolbilder');
 const { WarenkorbAnsicht } = await import('./warenkorb-ansicht');
 
 const settings = defaults.settings();
@@ -62,6 +63,7 @@ describe('Warenkorb: Bild der Position „Gleichschließende Zylinder“', () =>
           shipping={settings.shipping}
           codeLines={[]}
           standardArticles={[]}
+          registerbilder={warenkorbSymbolbilder([])}
           catalog={defaults.cylinderCatalog()}
           pz88={defaults.bksPz88()}
         />,

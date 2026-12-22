@@ -20,7 +20,7 @@ import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
-import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
+import { GLEICHSCHLIESSEND_BILD, SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
 import { aufstellungZeilen, preisAufstellung, preiseBestaetigt, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { ABHOLUNG } from '@/lib/versand/versandpartner';
@@ -47,7 +47,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardBody } from '@/components/ui/card';
 import { EntfernenKnopf } from '@/components/ui/entfernen-knopf';
-import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { BildAnsicht, type Registerbild } from '@/components/ui/bild-ansicht';
 import { InfoTip } from '@/components/ui/info-tip';
 import { feldFokussieren } from '@/components/forms/feld-fehler';
 import { OptionCard } from '@/components/forms/option-card';
@@ -79,6 +79,8 @@ export interface WarenkorbAnsichtProps {
   werkstatt?: WerkstattAngaben;
   /** Eigene Fotos der Zusammenstellungen aus dem Global „Bildstellen“ (FA-INHALT-04); ohne Foto das Fach-Icon. */
   bildstellen?: Bildstellenfotos;
+  /** Symbolbilder der Positionen aus dem Register, vom Server nachgeschlagen (`warenkorbSymbolbilder`). */
+  registerbilder?: Record<string, Registerbild>;
   /** Aus `onlineZahlarten()`; `null` ohne Online-Zahlung (dann entfällt die Zeile). */
   zahlarten?: string[] | null;
   /** E-Mail und WhatsApp für mehr BKS PZ88 als die Höchstmenge (REQ-30), aus den Einstellungen. */
@@ -224,6 +226,7 @@ function WarenkorbInhalt({
   magtec,
   werkstatt,
   bildstellen,
+  registerbilder,
   zahlarten,
   sonderanfrage,
   entfernen,
@@ -546,12 +549,13 @@ function WarenkorbInhalt({
               </li>
             ) : position.art === 'system' ? (
               <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
-                <SystemPositionKarte position={position} bildstellen={bildstellen} onRemove={(name) => entfernen(position.item.uid, name)} />
+                <SystemPositionKarte position={position} bildstellen={bildstellen} registerbilder={registerbilder} onRemove={(name) => entfernen(position.item.uid, name)} />
               </li>
             ) : position.art === 'standard' ? (
               <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <StandardPositionKarte
                   position={position}
+                  registerbilder={registerbilder}
                   sonderanfrage={sonderanfrage}
                   onQty={(wert) => {
                     const daten = position.article
@@ -567,7 +571,7 @@ function WarenkorbInhalt({
                 <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
                   <div className="hidden sm:col-span-2 sm:block">
                     {/* Ohne Echtfoto das Symbolbild K07 mit der Zeile „Symbolbild“: der Warenkorb ist ein Kaufweg (Dokument 10, F-10-2). */}
-                    <Bildrahmen
+                    <BildAnsicht
                       foto={fotoDerStelle(mitFoto(
                         {
                           stelle: 'warenkorb-gleichschliessend',
@@ -576,7 +580,8 @@ function WarenkorbInhalt({
                         },
                         bildstellen,
                       ))}
-                      bildId="K07"
+                      bildId={GLEICHSCHLIESSEND_BILD}
+                      registerbild={registerbilder?.[GLEICHSCHLIESSEND_BILD]}
                       kaufweg
                       ratio="1/1"
                       einpassen="contain"
@@ -848,10 +853,12 @@ function WarenkorbInhalt({
 function SystemPositionKarte({
   position,
   bildstellen,
+  registerbilder,
   onRemove,
 }: {
   position: Extract<Position, { art: 'system' }>;
   bildstellen?: Bildstellenfotos;
+  registerbilder?: Record<string, Registerbild>;
   onRemove: (name: string) => void;
 }) {
   const { item, profil, name, aufstellung, problem } = position;
@@ -860,7 +867,7 @@ function SystemPositionKarte({
     <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
       <div className="hidden sm:col-span-2 sm:block">
         {/* Produktfoto der Bildstelle; ohne Foto das Formbild des Systems mit der Zeile „Symbolbild“ (R7, A-119). */}
-        <Bildrahmen
+        <BildAnsicht
           foto={fotoDerStelle(mitFoto(
             {
               // Dasselbe Produktfoto wie auf der Seite des Systems (Global „Bildstellen“, FA-INHALT-04).
@@ -871,6 +878,7 @@ function SystemPositionKarte({
             bildstellen,
           ))}
           bildId={SYSTEM_POSITION_BILD[item.kind]}
+          registerbild={registerbilder?.[SYSTEM_POSITION_BILD[item.kind]]}
           kaufweg
           ratio="1/1"
           einpassen="contain"
@@ -932,11 +940,13 @@ function SystemPositionKarte({
 /** Position eines Standardartikels aus dem Shop. */
 function StandardPositionKarte({
   position,
+  registerbilder,
   sonderanfrage,
   onQty,
   onRemove,
 }: {
   position: Extract<Position, { art: 'standard' }>;
+  registerbilder?: Record<string, Registerbild>;
   sonderanfrage?: Sonderanfrage;
   onQty: (qty: number) => void;
   onRemove: (name: string) => void;
@@ -947,6 +957,7 @@ function StandardPositionKarte({
   const pruefung = article ? standardPositionPruefen(article, item.variantId, item.zusatzschluessel) : null;
   const daten = article ? standardPreisdaten(article, item.variantId, item.zusatzschluessel) : null;
   const bild = variante?.bild ? { motif: variante.bild.alt || article!.name, ratio: '1/1' as const, bild: variante.bild } : article?.image;
+  const symbolbildId = variante?.bild ? undefined : article?.image.bildId;
   const merkmale = article && variante ? varianteMerkmalText(article.merkmale, variante) : '';
   // Gespeichertes Produktfoto der Position (A-110, Plan E1-08): gleich groß wie in der Schublade. Ein eigenes
   // Foto der gewählten Ausführung bleibt bei seinem großen Rahmen.
@@ -963,9 +974,10 @@ function StandardPositionKarte({
         ) : bild && (
           <div className="hidden sm:col-span-2 sm:block">
             {/* Ohne Foto das Produkt-Symbolbild des Artikels mit der Zeile „Symbolbild“ (A-130, R7); ein Foto bleibt vorn. */}
-            <Bildrahmen
+            <BildAnsicht
               foto={bild ? fotoDerStelle(bild) : undefined}
-              bildId={variante?.bild ? undefined : article?.image.bildId}
+              bildId={symbolbildId}
+              registerbild={symbolbildId ? registerbilder?.[symbolbildId] : undefined}
               kaufweg
               ratio="1/1"
               einpassen="contain"

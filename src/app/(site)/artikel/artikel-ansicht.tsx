@@ -4,6 +4,7 @@ import { formatNumber } from '@/lib/format';
 import type { NavLink } from '@/lib/navigation';
 import { kategorieBildId } from '@/lib/shop/kategorie-bild';
 import { hatVarianten, variantenOhneBild } from '@/lib/varianten';
+import { registerbild } from '@/components/ui/bildstelle-register';
 import { ButtonLink } from '@/components/ui/button';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
@@ -17,6 +18,7 @@ import type { ListenArtikel } from './artikel-liste';
 
 /** Nur die Felder, die die Karten brauchen, gehen an den Browser. */
 export function zuListenArtikel(a: StandardArticle): ListenArtikel {
+  const symbolbild = a.image?.bild?.url ? undefined : registerbild(a.image?.bildId);
   return {
     id: a.id,
     slug: a.slug,
@@ -27,6 +29,7 @@ export function zuListenArtikel(a: StandardArticle): ListenArtikel {
     bulkPrices: a.bulkPrices,
     maxQty: a.maxQty,
     image: a.image,
+    ...(symbolbild ? { registerbild: symbolbild } : {}),
     tags: a.tags,
     example: a.example,
     shippingClass: a.shippingClass,

@@ -8,6 +8,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { InDenWarenkorb } from '@/components/shop/in-den-warenkorb';
 import { ProduktKarte } from '@/components/shop/produkt-karte';
+import type { Registerbild } from '@/components/ui/bild-ansicht';
 
 /*
  * Kachel der Artikellisten ohne `'use client'` (A-160): Startseite, /shop, Suche und Kategorieseiten setzen sie auf
@@ -33,6 +34,8 @@ export type ListenArtikel = Pick<
   Partial<Pick<StandardArticle, 'availability' | 'deliveryTime' | 'merkmale' | 'varianten'>> & {
     /** Fahrzeugteil (Autoschlüssel-Gehäuse, Ersatzteil): kein Schnellkauf, bis die Nachweisfrage geklärt ist (R13). */
     istFahrzeugteil?: boolean;
+    /** Symbolbild aus dem Register zu `image.bildId`, vom Server nachgeschlagen; nur ohne eigenes Foto. */
+    registerbild?: Registerbild;
   };
 
 /** Staffel- und Variantenzeile unter dem Preis, Text wie bisher in der Zeile (Dokument 10, Abschnitt 4.2). */
@@ -119,7 +122,7 @@ export function ArtikelKachel({ article }: { article: ListenArtikel }) {
       kennzeichen={article.example ? 'Beispiel' : undefined}
       foto={foto}
       // Ohne Foto das Produkt-Symbolbild der Festartikel mit der Zeile „Symbolbild“ (A-130); ein Foto bleibt vorn.
-      bildId={foto ? undefined : article.image?.bildId}
+      registerbild={foto ? undefined : article.registerbild}
       preis={lieferbar ? preisAbText(article) : undefined}
       preisHinweis={
         <>

@@ -38,3 +38,6 @@ export const SYSTEM_BILD = { 'bks-pz-88': 'K19', 'abus-magtec': 'K20' } as const
 export function kategorieBildId(slug: string): string | undefined {
   return Object.hasOwn(KATEGORIE_BILD, slug) ? KATEGORIE_BILD[slug] : undefined;
 }
+
+/** Symbolbild der Position „Gleichschließende Zylinder“ aus dem Konfigurator im Warenkorb. */
+export const GLEICHSCHLIESSEND_BILD = 'K07';

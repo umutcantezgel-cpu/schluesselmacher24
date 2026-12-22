@@ -28,6 +28,7 @@ import { cn } from '@/lib/cn';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { registerbild } from '@/components/ui/bildstelle-register';
 import { DetailLupe } from '@/components/bild/detail-lupe';
 import { bildAusRegister } from '@/bilder/register';
 import { PfeilLink } from '@/components/ui/pfeil-link';
@@ -255,6 +256,7 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                   )
                 }
                 hauptVorschau={article.image}
+                hauptRegisterbild={registerbild(article.image.bildId)}
                 fotos={fotos}
               />
             </div>

@@ -5,7 +5,7 @@ import { codelinienKennung, codelinienTitel, gepflegt, verfuegbarkeitVon, VERFUE
 import { staffelZeile, staffelStufen } from '@/lib/codelinie-texte';
 import { formatCents } from '@/lib/format';
 import { cn } from '@/lib/cn';
-import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { BildAnsicht } from '@/components/ui/bild-ansicht';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphSchluessel } from '@/components/visual/glyphen/schluessel';
 import { GlyphUhr } from '@/components/visual/glyphen/uhr';
@@ -63,7 +63,7 @@ export function LinienZeileInhalt({
     <>
       {/* Nur ein echtes Produktfoto, sonst die ruhige Fläche (Dokument 10, Abschnitt 0, Punkt 4). */}
       <span aria-hidden className="w-12 shrink-0 self-start sm:w-14">
-        <Bildrahmen
+        <BildAnsicht
           foto={line.productImage.bild?.url ? { ...line.productImage.bild, alt: '' } : undefined}
           ratio="1/1"
           einpassen="contain"
@@ -148,7 +148,7 @@ export function LinienKaufInhalt({ line, zusatz }: { line: CodeLine; zusatz?: Re
       {/* Nur ein echtes Produktfoto, sonst die ruhige Fläche mit dem Fach-Glyphen Schlüssel. */}
       <span aria-hidden className="row-span-2 w-14 shrink-0 self-start sm:w-16 md:row-span-1">
         {foto ? (
-          <Bildrahmen
+          <BildAnsicht
             foto={foto}
             ratio="1/1"
             einpassen="contain"
@@ -206,7 +206,7 @@ export function LinienKachelInhalt({ line, hersteller, zusatz }: { line: CodeLin
     <>
       <span aria-hidden className="block">
         {foto ? (
-          <Bildrahmen
+          <BildAnsicht
             foto={foto}
             ratio="4/3"
             einpassen="contain"

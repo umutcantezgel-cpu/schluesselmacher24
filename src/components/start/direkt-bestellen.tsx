@@ -5,6 +5,7 @@ import { ProduktKarte } from '@/components/shop/produkt-karte';
 import { Section, SectionHeading, type SektionsLink } from '@/components/layout/section';
 import { ButtonLink } from '@/components/ui/button';
 import { fotoDerStelle, mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
+import { registerbild } from '@/components/ui/bildstelle-register';
 import { Wischleiste } from '@/components/ui/wischleiste';
 import { ArtikelKachel, type ListenArtikel } from '@/app/(site)/artikel/artikel-kachel';
 import { abPreisJeSystem } from '@/app/(site)/shop/kategorie-weg';
@@ -87,7 +88,7 @@ function SystemKarte({
       titel={titel}
       href={href}
       foto={foto}
-      bildId={bildId}
+      registerbild={registerbild(bildId)}
       preis={ab === null ? undefined : `ab ${formatCents(ab)}`}
       preisHinweis={ab === null ? undefined : <div className="relative z-10"><PreisHinweis alle /></div>}
       handlung={
@@ -141,7 +142,7 @@ export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, 
             key="konfigurator"
             titel="Gleichschließende Zylinder"
             href="/gleichschliessende-zylinder/konfigurator"
-            bildId={kategorieBildId('gleichschliessende-zylinder')}
+            registerbild={registerbild(kategorieBildId('gleichschliessende-zylinder'))}
             preis={gzAb == null ? undefined : `ab ${formatCents(gzAb)}`}
             preisHinweis={gzAb == null ? undefined : <div className="relative z-10"><PreisHinweis alle /></div>}
             handlung={
@@ -160,7 +161,7 @@ export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, 
             key="code"
             titel="Schlüssel nach Code"
             href="/schluessel-nach-code"
-            bildId={kategorieBildId('schluessel-nach-code')}
+            registerbild={registerbild(kategorieBildId('schluessel-nach-code'))}
             preis={`ab ${formatCents(codeAb)}`}
             preisHinweis={<div className="relative z-10"><PreisHinweis alle /></div>}
             handlung={

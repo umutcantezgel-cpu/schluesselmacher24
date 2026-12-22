@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 
 import { DetailLupe } from '@/components/bild/detail-lupe';
-import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { BildAnsicht, type Registerbild } from '@/components/ui/bild-ansicht';
 import { cn } from '@/lib/cn';
 import type { ImageSlot, MediaImage } from '@/lib/types';
 
@@ -23,6 +23,8 @@ export interface ArtikelGalerieProps {
   hauptbild: ReactNode;
   /** Produktbild als Vorschau in der Leiste (Foto, Symbolbild aus `bildId` oder ruhige Fläche). */
   hauptVorschau: ImageSlot;
+  /** Das Symbolbild zu `hauptVorschau.bildId`, vom Server nachgeschlagen (`registerbild`). */
+  hauptRegisterbild?: Registerbild;
   /** Weitere Fotos und Fotos der Varianten, ohne Doppelte. */
   fotos: GalerieFoto[];
 }
@@ -40,7 +42,7 @@ export const HAUPTBILD_SIZES = '(min-width: 1024px) 584px, 100vw';
  * sind Knöpfe (Tab, Eingabe- und Leertaste) mit Namen und Stellung; die Wahl sagt eine Live-Region an. Wählt der
  * Kunde eine Variante mit eigenem Foto, zeigt die Galerie dieses Foto, bis er selbst ein anderes wählt.
  */
-export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: ArtikelGalerieProps) {
+export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, hauptRegisterbild, fotos }: ArtikelGalerieProps) {
   const wahl = useArtikelWahl();
   // Eigene Wahl des Kunden, gemerkt mit der Variante, unter der er sie traf.
   const [manuell, setManuell] = useState<{ schluessel: string; variante: string | undefined } | null>(null);
@@ -62,7 +64,7 @@ export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: Artik
       {aktivFoto ? (
         <div className={FOTO_RAHMEN}>
           <DetailLupe foto={aktivFoto.bild}>
-            <Bildrahmen
+            <BildAnsicht
               foto={{ ...aktivFoto.bild, alt: aktivFoto.bild.alt || titel }}
               ratio="1/1"
               einpassen="contain"
@@ -97,12 +99,12 @@ export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: Artik
                     )}
                   >
                     {foto ? (
-                      <Bildrahmen foto={{ ...foto.bild, alt: '' }} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
+                      <BildAnsicht foto={{ ...foto.bild, alt: '' }} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
                     ) : hauptVorschau.bild?.url ? (
-                      <Bildrahmen foto={{ ...hauptVorschau.bild, alt: '' }} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
+                      <BildAnsicht foto={{ ...hauptVorschau.bild, alt: '' }} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
                     ) : (
                       // Ohne Foto die Vorschau des Produkt-Symbolbilds (A-130), sonst die ruhige Fläche.
-                      <Bildrahmen bildId={hauptVorschau.bildId} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
+                      <BildAnsicht bildId={hauptVorschau.bildId} registerbild={hauptRegisterbild} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
                     )}
                   </button>
                 </li>

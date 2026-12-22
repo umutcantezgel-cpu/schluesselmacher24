@@ -9,6 +9,7 @@ import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { kontakt } from '@/lib/rechtliches/firma';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { warenkorbSymbolbilder } from './symbolbilder';
 import { WarenkorbAnsicht } from './warenkorb-ansicht';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
@@ -94,6 +95,7 @@ export default async function WarenkorbPage() {
             magtec={magtec}
             werkstatt={werkstattAngaben(settings.company)}
             bildstellen={fotos}
+            registerbilder={warenkorbSymbolbilder(standardArticles)}
             zahlarten={onlineZahlarten()}
             sonderanfrage={{ email: kontakt(settings.company).email, whatsapp: settings.company.whatsapp }}
           />

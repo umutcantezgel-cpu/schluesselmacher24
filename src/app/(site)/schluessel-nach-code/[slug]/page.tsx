@@ -12,6 +12,7 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { registerbild } from '@/components/ui/bildstelle-register';
 import { JsonLd, codelinieSchema } from '@/components/seo/json-ld';
 import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
@@ -306,6 +307,7 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
                 )
               }
               hauptVorschau={line.productImage}
+              hauptRegisterbild={registerbild(line.productImage.bildId)}
               fotos={fotos}
             />
           </div>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { Badge } from '@/components/ui/badge';
-import { Bildrahmen, SZENENFOTOS, hatBild, type BildrahmenProps } from '@/components/ui/bildrahmen';
+import { BildAnsicht, SZENENFOTOS, type BildAnsichtProps } from '@/components/ui/bild-ansicht';
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { cn } from '@/lib/cn';
 import type { Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
@@ -37,8 +37,12 @@ export interface ProduktKarteProps {
   preisErsatz?: string;
   verfuegbarkeit?: VerfuegbarkeitWert;
   lieferzeit?: string;
-  bildId?: BildrahmenProps['bildId'];
-  foto?: BildrahmenProps['foto'];
+  /**
+   * Bild aus dem Register, vom Server nachgeschlagen (`registerbild` in `bildstelle-register.ts`): Die Karte steht auch
+   * in Client-Listen, das Register bleibt auf dem Server. Ein `foto` hat Vorrang.
+   */
+  registerbild?: BildAnsichtProps['registerbild'];
+  foto?: BildAnsichtProps['foto'];
   /**
    * Handlung unter der Kaufzone (A-110): Schnellkauf, „Ausführung wählen“ oder „Anfragen“. Ohne Angabe bleibt
    * der Titel der einzige Link der Karte.
@@ -59,7 +63,7 @@ export function ProduktKarte({
   kennzeichen,
   verfuegbarkeit,
   lieferzeit,
-  bildId,
+  registerbild,
   foto,
   handlung,
   className,
@@ -74,13 +78,13 @@ export function ProduktKarte({
       )}
       data-ein="wait"
     >
-      <Bildrahmen
-        bildId={bildId}
+      <BildAnsicht
+        registerbild={registerbild}
         foto={foto}
         ratio="1/1"
         sizes="(min-width: 1280px) 330px, (min-width: 768px) 45vw, 100vw"
         // Produktfotos stehen ganz im Rahmen; ein Szenenfoto aus dem Register füllt ihn ohne weiße Bänder (A-177).
-        einpassen={SZENENFOTOS.has(bildId ?? '') ? 'cover' : 'contain'}
+        einpassen={SZENENFOTOS.has(registerbild?.id ?? '') ? 'cover' : 'contain'}
         radius="bild"
         kaufweg
         // Ohne Foto und Registerbild am Telefon kein Bildfeld: In der einspaltigen Liste stand dort eine fast
@@ -88,7 +92,7 @@ export function ProduktKarte({
         // Platzhalter die Titel bündig.
         className={cn(
           'sm24-foto-zoom overflow-hidden bg-surface',
-          !hatBild({ bildId, foto }) && 'max-md:hidden max-md:[[data-wischleiste]_&]:block',
+          !registerbild && !foto && 'max-md:hidden max-md:[[data-wischleiste]_&]:block',
         )}
       />
 
