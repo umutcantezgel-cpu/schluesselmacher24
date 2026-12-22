@@ -78,6 +78,10 @@ describe('ProduktKarte', () => {
     expect(mit).not.toContain('max-md:hidden');
   });
 
+  it('nennt im Platzhalter die Bild-ID, die im Register fehlt, damit Prüfungen die Lücke finden', () => {
+    expect(renderToStaticMarkup(<ProduktKarte {...basis} bildId="K99" />)).toContain('data-bild-id="K99"');
+  });
+
   it('nennt keine Bewertungen, Siegel oder Sterne', () => {
     const html = renderToStaticMarkup(<ProduktKarte {...basis} />);
     expect(html).not.toMatch(/Bestseller|Topseller|Sterne|Bewertung/i);

@@ -401,6 +401,7 @@ export function ZylinderKaufAbschnitt({
             titel={k.titel}
             href={k.href}
             text={k.text}
+            bildId={k.bildId}
             registerbild={registerbild(k.bildId)}
             foto={k.weg === 'bks-sperr' ? bksFoto : undefined}
             preis={k.ab === null ? undefined : `ab ${formatCents(k.ab)}`}

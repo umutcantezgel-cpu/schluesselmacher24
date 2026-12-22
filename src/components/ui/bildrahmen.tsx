@@ -11,11 +11,6 @@ export { istFreisteller, SZENENFOTOS, type BildrahmenProps, type Bildverhaeltnis
  * Nur für den Server: Das Bildregister bleibt dort. Client-Bausteine nehmen `BildAnsicht`.
  */
 
-/** Zeigt der Rahmen ein Bild (Foto oder Register) oder nur den Platzhalter? Für Karten, die am Telefon ohne Bild auskommen. */
-export function hatBild({ bildId, foto }: Pick<BildrahmenProps, 'bildId' | 'foto'>): boolean {
-  return Boolean(foto) || Boolean(bildId && bildAusRegister(bildId));
-}
-
 export function Bildrahmen(props: BildrahmenProps) {
   return <BildAnsicht {...props} registerbild={props.bildId ? bildAusRegister(props.bildId) : undefined} />;
 }

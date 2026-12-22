@@ -24,7 +24,7 @@ export interface ArtikelGalerieProps {
   /** Produktbild als Vorschau in der Leiste (Foto, Symbolbild aus `bildId` oder ruhige Fläche). */
   hauptVorschau: ImageSlot;
   /** Das Symbolbild zu `hauptVorschau.bildId`, vom Server nachgeschlagen (`registerbild`). */
-  hauptRegisterbild?: Registerbild;
+  hauptRegisterbild: Registerbild | undefined;
   /** Weitere Fotos und Fotos der Varianten, ohne Doppelte. */
   fotos: GalerieFoto[];
 }

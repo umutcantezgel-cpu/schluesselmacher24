@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
  */
 
 const ziele = (quelle: string) =>
-  [...quelle.matchAll(/^import\s+(?!type\s)[^;]*?from\s+'([^']+)'|import\(\s*'([^']+)'\s*\)/gm)].map((m) => m[1] ?? m[2]);
+  [...quelle.matchAll(/^(?:import|export)\s+(?!type\s)[^;]*?from\s+'([^']+)'|import\(\s*'([^']+)'\s*\)/gm)].map((m) => m[1] ?? m[2]);
 
 function aufloesen(datei: string, ziel: string): string | null {
   const basis = ziel.startsWith('@/') ? path.join('src', ziel.slice(2)) : ziel.startsWith('.') ? path.join(path.dirname(datei), ziel) : null;
@@ -51,6 +51,11 @@ function quelldateien(ordner = 'src'): string[] {
 describe('Bildregister: Grenze der Importe', () => {
   it('Selbsttest: der Graph findet das Register hinter dem Bildrahmen', () => {
     expect(erreichbar('src/components/ui/bildrahmen.tsx').has(REGISTER)).toBe(true);
+  });
+
+  it('Selbsttest: der Graph folgt auch Weiterexporten (`export … from`)', () => {
+    const graph = erreichbar('src/lib/projektanfrage/schliessanlage.ts');
+    expect(graph.has(path.normalize('src/lib/projektanfrage/schliessanlage-mail.ts'))).toBe(true);
   });
 
   it('die Warenkorb-Schublade auf jeder Seite zieht das Register nicht herein', () => {

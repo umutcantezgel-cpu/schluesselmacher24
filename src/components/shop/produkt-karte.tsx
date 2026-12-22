@@ -37,8 +37,10 @@ export interface ProduktKarteProps {
   preisErsatz?: string;
   verfuegbarkeit?: VerfuegbarkeitWert;
   lieferzeit?: string;
+  /** Bild-ID der Karte; fehlt das Bild im Register, nennt der Platzhalter sie (`data-bild-id`). */
+  bildId?: BildAnsichtProps['bildId'];
   /**
-   * Bild aus dem Register, vom Server nachgeschlagen (`registerbild` in `bildstelle-register.ts`): Die Karte steht auch
+   * Das Bild zur `bildId`, vom Server nachgeschlagen (`registerbild` in `bildstelle-register.ts`): Die Karte steht auch
    * in Client-Listen, das Register bleibt auf dem Server. Ein `foto` hat Vorrang.
    */
   registerbild?: BildAnsichtProps['registerbild'];
@@ -63,6 +65,7 @@ export function ProduktKarte({
   kennzeichen,
   verfuegbarkeit,
   lieferzeit,
+  bildId,
   registerbild,
   foto,
   handlung,
@@ -79,12 +82,13 @@ export function ProduktKarte({
       data-ein="wait"
     >
       <BildAnsicht
+        bildId={bildId}
         registerbild={registerbild}
         foto={foto}
         ratio="1/1"
         sizes="(min-width: 1280px) 330px, (min-width: 768px) 45vw, 100vw"
         // Produktfotos stehen ganz im Rahmen; ein Szenenfoto aus dem Register füllt ihn ohne weiße Bänder (A-177).
-        einpassen={SZENENFOTOS.has(registerbild?.id ?? '') ? 'cover' : 'contain'}
+        einpassen={SZENENFOTOS.has(bildId ?? '') ? 'cover' : 'contain'}
         radius="bild"
         kaufweg
         // Ohne Foto und Registerbild am Telefon kein Bildfeld: In der einspaltigen Liste stand dort eine fast

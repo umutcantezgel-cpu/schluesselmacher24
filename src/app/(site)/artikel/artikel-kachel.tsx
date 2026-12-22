@@ -122,6 +122,7 @@ export function ArtikelKachel({ article }: { article: ListenArtikel }) {
       kennzeichen={article.example ? 'Beispiel' : undefined}
       foto={foto}
       // Ohne Foto das Produkt-Symbolbild der Festartikel mit der Zeile „Symbolbild“ (A-130); ein Foto bleibt vorn.
+      bildId={foto ? undefined : article.image?.bildId}
       registerbild={foto ? undefined : article.registerbild}
       preis={lieferbar ? preisAbText(article) : undefined}
       preisHinweis={

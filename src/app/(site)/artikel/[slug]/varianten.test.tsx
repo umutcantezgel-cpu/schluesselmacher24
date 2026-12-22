@@ -96,7 +96,7 @@ const knopf = (beschriftung: RegExp) =>
 function seite() {
   zeichnen(
     <ArtikelWahl start="l-e">
-      <ArtikelGalerie titel={GARNITUR.name} hauptbild={<div data-hauptbild />} hauptVorschau={GARNITUR.image} fotos={[
+      <ArtikelGalerie titel={GARNITUR.name} hauptbild={<div data-hauptbild />} hauptVorschau={GARNITUR.image} hauptRegisterbild={undefined} fotos={[
         { schluessel: 'foto-1', bild: GARNITUR.gallery[0], varianten: [] },
         { schluessel: 'foto-2', bild: GARNITUR.varianten![2].bild!, varianten: ['l-m'] },
       ]} />

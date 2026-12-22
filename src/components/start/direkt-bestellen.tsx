@@ -88,6 +88,7 @@ function SystemKarte({
       titel={titel}
       href={href}
       foto={foto}
+      bildId={bildId}
       registerbild={registerbild(bildId)}
       preis={ab === null ? undefined : `ab ${formatCents(ab)}`}
       preisHinweis={ab === null ? undefined : <div className="relative z-10"><PreisHinweis alle /></div>}
@@ -142,6 +143,7 @@ export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, 
             key="konfigurator"
             titel="Gleichschließende Zylinder"
             href="/gleichschliessende-zylinder/konfigurator"
+            bildId={kategorieBildId('gleichschliessende-zylinder')}
             registerbild={registerbild(kategorieBildId('gleichschliessende-zylinder'))}
             preis={gzAb == null ? undefined : `ab ${formatCents(gzAb)}`}
             preisHinweis={gzAb == null ? undefined : <div className="relative z-10"><PreisHinweis alle /></div>}
@@ -161,6 +163,7 @@ export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, 
             key="code"
             titel="Schlüssel nach Code"
             href="/schluessel-nach-code"
+            bildId={kategorieBildId('schluessel-nach-code')}
             registerbild={registerbild(kategorieBildId('schluessel-nach-code'))}
             preis={`ab ${formatCents(codeAb)}`}
             preisHinweis={<div className="relative z-10"><PreisHinweis alle /></div>}
