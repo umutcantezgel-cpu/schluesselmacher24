@@ -31,7 +31,7 @@ export function Medienbild({ id, statt, children, sizes, unterschrift, ohneZeile
   const bildId = geliefert ?? statt;
   const eintrag = bildId ? bildAusRegister(bildId) : undefined;
   if (!eintrag) return children;
-  const { ratio, einpassen, ring, seite } = MEDIENSTELLEN[id];
+  const { ratio, einpassen, ring, seite, herkunft } = MEDIENSTELLEN[id];
   return (
     <figure className={className} data-medienplatz={id}>
       <div className="relative">
@@ -50,7 +50,7 @@ export function Medienbild({ id, statt, children, sizes, unterschrift, ohneZeile
           {unterschrift ? `${unterschrift} ·\u00a0Symbolbild` : 'Symbolbild'}
         </figcaption>
       )}
-      {geliefert && <JsonLd data={motivSchema({ ...eintrag, herkunft: id, seite, unterschrift: unterschrift ?? eintrag.alt })} />}
+      {geliefert && <JsonLd data={motivSchema({ ...eintrag, herkunft: id, seite, unterschrift: unterschrift ?? eintrag.alt }, herkunft)} />}
     </figure>
   );
 }

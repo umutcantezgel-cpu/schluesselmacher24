@@ -63,6 +63,9 @@ describe('Medienbild nach der Lieferung', () => {
     const graph = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)![1])['@graph'][0];
     expect(graph).toMatchObject({ '@type': 'ImageObject', caption: 'Rohling', description: 'Testbild L67' });
     expect(graph['@id']).toMatch(/\/schliessanlagen#bild-L67$/);
+    // Eigenes 3D-Modell, nicht mit KI erzeugt (E-19); ohne Angabe gilt das Bild als mit KI erzeugt.
+    expect(graph.digitalSourceType).toBe('https://schema.org/AlgorithmicMediaDigitalSource');
+    expect(zeige(<Medienbild id="Z05" sizes="50vw" />, 'L69')).toContain('https://schema.org/TrainedAlgorithmicMediaDigitalSource');
   });
 
   it('ersetzt die Zeichnung und lässt die Bildzeile auf Wunsch weg', () => {

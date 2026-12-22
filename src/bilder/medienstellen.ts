@@ -1,3 +1,5 @@
+import type { Bildherkunft } from '@/lib/seo/motiv-schema';
+
 import { bildAusRegister } from './register';
 
 /* ==========================================================================
@@ -7,6 +9,9 @@ import { bildAusRegister } from './register';
    die Stelle ihre vorhandene Zeichnung oder ihr vorhandenes Bild; steht die Kennung im Register, zeigt sie das neue
    (`Medienbild`). Die Kennungen folgen den Familien des Einlese-Werkzeugs: K und F sind Freisteller, L sind Szenen.
    Eine Katalognummer ist keine Registerkennung: `A01` heißt im Register schon die Aufgaben-Kachel.
+
+   Seit dem 22.12.2026 stehen eigene 3D-Bilder an den Plätzen mit `herkunft: '3d-modell'` (E-19). Ersetzt ein geliefertes
+   Bild eines davon, entfällt die Angabe.
 
    Einlesen, Alternativtexte und Abnahme: _werkstatt/meeting-2026-12-21/medien-paket/EINLESEN.md.
    Nur auf dem Server verwenden (Bildregister); Bilder in Formularen stehen in `formularbilder.ts`.
@@ -25,6 +30,8 @@ export interface Medienstelle {
   paar?: string;
   /** Mitte des Rings um die gezeigte Stelle, in Prozent des Bildes; erst am gelieferten Bild gemessen. */
   ring?: { x: number; y: number };
+  /** Herkunft für die Strukturdaten; ohne Angabe mit KI erzeugt. */
+  herkunft?: Bildherkunft;
   /** Kennung der Marke aus content/vehicles.json; später der Slug einer Marke aus content/fahrzeugkatalog.json. */
   fahrzeug?: string;
 }
@@ -45,25 +52,25 @@ const auto = (bildId: string, fahrzeug: string): Medienstelle => ({
 
 const STELLEN = {
   // Los L01: Codeseite, Fundstelle, Foto-Anleitung
-  M01: { bildId: 'K50', ratio: '1/1', seite: CODE },
-  M02: { bildId: 'K51', ratio: '1/1', seite: CODE },
-  M03: { bildId: 'K52', ratio: '1/1', seite: CODE },
-  M04: { bildId: 'K53', ratio: '1/1', seite: CODE },
-  M05: { bildId: 'L59', ratio: '4/3', seite: CODE },
-  M06: { bildId: 'L60', ratio: '4/3', seite: CODE },
-  M07: { bildId: 'L61', ratio: '4/3', seite: FOTOS },
-  M08: { bildId: 'L62', ratio: '4/3', seite: '/service-und-termin/anfrage' },
+  M01: { bildId: 'K50', ratio: '1/1', seite: CODE, herkunft: '3d-modell' },
+  M02: { bildId: 'K51', ratio: '1/1', seite: CODE, herkunft: '3d-modell' },
+  M03: { bildId: 'K52', ratio: '1/1', seite: CODE, herkunft: '3d-modell' },
+  M04: { bildId: 'K53', ratio: '1/1', seite: CODE, herkunft: '3d-modell' },
+  M05: { bildId: 'L59', ratio: '4/3', seite: CODE, ring: { x: 30, y: 40 }, herkunft: '3d-modell' },
+  M06: { bildId: 'L60', ratio: '4/3', seite: CODE, herkunft: '3d-modell' },
+  M07: { bildId: 'L61', ratio: '4/3', seite: FOTOS, herkunft: '3d-modell' },
+  M08: { bildId: 'L62', ratio: '4/3', seite: '/service-und-termin/anfrage', herkunft: '3d-modell' },
   // Ein Paar: Seite 1 und Seite 2 desselben Funkschlüssels (REQ-06)
-  M09: { bildId: 'L70', ratio: '4/3', seite: FOTOS },
-  M10: { bildId: 'L71', ratio: '4/3', seite: FOTOS },
+  M09: { bildId: 'L70', ratio: '4/3', seite: FOTOS, herkunft: '3d-modell' },
+  M10: { bildId: 'L71', ratio: '4/3', seite: FOTOS, herkunft: '3d-modell' },
 
   // Los L02: Zylinder mit Schnitt, Schließanlagen
-  Z01: { bildId: 'L63', ratio: '16/9', seite: BKS, einpassen: 'contain', paar: 'L64' },
-  'Z01-X': { bildId: 'L64', ratio: '16/9', seite: BKS, einpassen: 'contain', paar: 'L63' },
+  Z01: { bildId: 'L63', ratio: '16/9', seite: BKS, einpassen: 'contain', paar: 'L64', herkunft: '3d-modell' },
+  'Z01-X': { bildId: 'L64', ratio: '16/9', seite: BKS, einpassen: 'contain', paar: 'L63', herkunft: '3d-modell' },
   Z02: { bildId: 'L65', ratio: '16/9', seite: ABUS, einpassen: 'contain', paar: 'L66' },
   'Z02-X': { bildId: 'L66', ratio: '16/9', seite: ABUS, einpassen: 'contain', paar: 'L65' },
-  Z03: { bildId: 'L67', ratio: '16/9', seite: ANLAGEN, einpassen: 'contain' },
-  Z04: { bildId: 'L68', ratio: '4/3', seite: ANLAGEN },
+  Z03: { bildId: 'L67', ratio: '16/9', seite: ANLAGEN, einpassen: 'contain', herkunft: '3d-modell' },
+  Z04: { bildId: 'L68', ratio: '4/3', seite: ANLAGEN, herkunft: '3d-modell' },
   Z05: { bildId: 'L69', ratio: '16/9', seite: ANLAGEN, einpassen: 'contain' },
 
   // Los L03: je Marke ein Fahrzeug
@@ -81,10 +88,10 @@ const STELLEN = {
   A12: auto('F18', 'hyundai'),
 
   // Los L04: Panikschloss, Zubehör, Aufmaß
-  P01: { bildId: 'K54', ratio: '16/9', seite: '/ratgeber/panikschloss-welche-funktion' },
-  P02: { bildId: 'K55', ratio: '4/3', seite: `${BKS}/konfigurator` },
-  P03: { bildId: 'K56', ratio: '4/3', seite: `${BKS}/konfigurator` },
-  P04: { bildId: 'K57', ratio: '1/1', seite: `${BKS}/konfigurator` },
+  P01: { bildId: 'K54', ratio: '16/9', seite: '/ratgeber/panikschloss-welche-funktion', herkunft: '3d-modell' },
+  P02: { bildId: 'K55', ratio: '4/3', seite: `${ABUS}/einzelschliessung`, herkunft: '3d-modell' },
+  P03: { bildId: 'K56', ratio: '4/3', seite: `${BKS}/einzelschliessung`, herkunft: '3d-modell' },
+  P04: { bildId: 'K57', ratio: '1/1', seite: `${BKS}/einzelschliessung`, herkunft: '3d-modell' },
 } satisfies Record<string, Medienstelle>;
 
 /** Nummer im Katalog des Medien-Pakets. */

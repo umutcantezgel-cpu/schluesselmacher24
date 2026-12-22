@@ -35,3 +35,10 @@ Preise, die niemand genannt hat, werden nicht erfunden; dort bleibt „Preis auf
 - **Anwalt:** E-09 bis E-11, Datenschutz zum Kundenkonto (E-14), Briefkasten-Hinweis, Statistik.
 - **Bestätigung durch BKS und ABUS** zur gemeinsamen Planung mit Mitarbeitern des Werks (`REQ-46`).
 - **Autobilder und Videos (`REQ-02`, `REQ-16`):** Lieferung aus dem Medien-Paket.
+
+## Nachgeprüfte Herstellerangaben (22.12.2026, öffentlich, nur gelesen)
+
+- **BKS PZ 88:** Das kleinste gleichseitige Maß ist 31/31 (Bestellnummer B 8812 0014). „30/30“ aus dem Meeting meint dieses Maß; die
+  Seite führt weiter 31.
+- **ABUS Magtec:** Datenblatt mit bis zu 32 gefederten Zuhaltungen auf vier Ebenen, Grundlänge 30/30. Eine Quelle zu den verkürzten
+  Maßen 28/xx gibt es nicht, ebenso keine zum Knaufzylinder 8896 mit 27 mm auf beiden Seiten. Beides bleibt Frage an den Inhaber.

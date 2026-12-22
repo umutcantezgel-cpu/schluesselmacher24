@@ -39,6 +39,7 @@ export function SchnittAnsicht({ aussen, schnitt, unterschrift, className }: Sch
     <figure className={className}>
       <div
         data-schnittansicht
+        data-motion="B-77"
         // Die Maus zeigt nur, solange sie über dem Bild steht; ein Tipp oder Klick hält die Ansicht fest.
         onPointerEnter={(ereignis) => ereignis.pointerType === 'mouse' && setZeiger(true)}
         onPointerLeave={() => setZeiger(false)}

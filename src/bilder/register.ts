@@ -88,6 +88,11 @@ import bildK46 from './kategorien/sm24-k46-kategorie-zusatzschloesser.webp';
 import bildK47 from './kategorien/sm24-k47-kategorie-tuerschliesser.webp';
 import bildK48 from './kategorien/sm24-k48-kategorie-vorhangschloesser.webp';
 import bildK49 from './kategorien/sm24-k49-kategorie-schluesseltresore.webp';
+import bildK50 from './kategorien/sm24-k50-code-haustuer.webp';
+import bildK51 from './kategorien/sm24-k51-code-briefkasten.webp';
+import bildK52 from './kategorien/sm24-k52-code-vorhangschloss.webp';
+import bildK55 from './kategorien/sm24-k55-vorhaengeschloss-halbzylinder.webp';
+import bildK56 from './kategorien/sm24-k56-stulpschrauben-neu.webp';
 import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
 import bildL03 from './leistungen/sm24-l03-autoschluessel-rohlinge.webp';
@@ -143,6 +148,15 @@ import bildL55 from './leistungen/sm24-l55-zutritt-hotel-wellness.webp';
 import bildL56 from './leistungen/sm24-l56-zutritt-pflege-tuer.webp';
 import bildL57 from './leistungen/sm24-l57-zutritt-verwaltung-technikraum.webp';
 import bildL58 from './leistungen/sm24-l58-zutritt-gewerbe-halle.webp';
+import bildL59 from './leistungen/sm24-l59-code-praegeflaeche.webp';
+import bildL61 from './leistungen/sm24-l61-foto-spitze-von-vorn.webp';
+import bildL62 from './leistungen/sm24-l62-sicherungskarte-beide-seiten.webp';
+import bildL63 from './leistungen/sm24-l63-zylinder-aussen.webp';
+import bildL64 from './leistungen/sm24-l64-zylinder-schnitt.webp';
+import bildL67 from './leistungen/sm24-l67-schluesselrohling.webp';
+import bildL68 from './leistungen/sm24-l68-schluessel-nach-rang.webp';
+import bildL70 from './leistungen/sm24-l70-foto-seite-1.webp';
+import bildL71 from './leistungen/sm24-l71-foto-seite-2.webp';
 import bildR01 from './ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp';
 import bildR02 from './ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp';
 import bildR03 from './ratgeber/sm24-r03-ratgeber-zylinder-messen.webp';
@@ -994,6 +1008,51 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Geöffneter Schlüsseltresor mit gerändelten Zahlenrädern und einem Schlüssel am Haken',
     symbolbild: true,
   },
+  K50: {
+    id: 'K50',
+    datei: bildK50,
+    pfad: 'src/bilder/kategorien/sm24-k50-code-haustuer.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Vernickelter Profilzylinder mit halb eingestecktem Hausschlüssel',
+    symbolbild: true,
+  },
+  K51: {
+    id: 'K51',
+    datei: bildK51,
+    pfad: 'src/bilder/kategorien/sm24-k51-code-briefkasten.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Kleines Briefkastenschloss mit flachem Hebel neben dem passenden Schlüssel',
+    symbolbild: true,
+  },
+  K52: {
+    id: 'K52',
+    datei: bildK52,
+    pfad: 'src/bilder/kategorien/sm24-k52-code-vorhangschloss.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Geschlossenes Vorhangschloss aus Messing mit zwei gleichen Schlüsseln',
+    symbolbild: true,
+  },
+  K55: {
+    id: 'K55',
+    datei: bildK55,
+    pfad: 'src/bilder/kategorien/sm24-k55-vorhaengeschloss-halbzylinder.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Vorhängeschloss aus Stahl mit eingesetztem Halbzylinder, daneben ein Schlüssel',
+    symbolbild: true,
+  },
+  K56: {
+    id: 'K56',
+    datei: bildK56,
+    pfad: 'src/bilder/kategorien/sm24-k56-stulpschrauben-neu.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Zwei neue Stulpschrauben neben einem Profilzylinder',
+    symbolbild: true,
+  },
   L01: {
     id: 'L01',
     datei: bildL01,
@@ -1487,6 +1546,87 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Stahltür und geschlossenes Rolltor in einer hellen Halle, dazwischen ein Wandleser, ohne Personen',
+    symbolbild: false,
+  },
+  L59: {
+    id: 'L59',
+    datei: bildL59,
+    pfad: 'src/bilder/leistungen/sm24-l59-code-praegeflaeche.webp',
+    breite: 1440,
+    hoehe: 1080,
+    alt: 'Hausschlüssel in Nahaufnahme auf hellem Holz, am Schlüsselkopf eine glatte, leere Fläche',
+    symbolbild: false,
+  },
+  L61: {
+    id: 'L61',
+    datei: bildL61,
+    pfad: 'src/bilder/leistungen/sm24-l61-foto-spitze-von-vorn.webp',
+    breite: 1440,
+    hoehe: 1080,
+    alt: 'Smartphone im Holzständer, auf dem Bildschirm die Spitze eines Hausschlüssels von vorn',
+    symbolbild: false,
+  },
+  L62: {
+    id: 'L62',
+    datei: bildL62,
+    pfad: 'src/bilder/leistungen/sm24-l62-sicherungskarte-beide-seiten.webp',
+    breite: 1440,
+    hoehe: 1080,
+    alt: 'Zwei leere weiße Karten im Scheckkartenformat neben einem Hausschlüssel',
+    symbolbild: false,
+  },
+  L63: {
+    id: 'L63',
+    datei: bildL63,
+    pfad: 'src/bilder/leistungen/sm24-l63-zylinder-aussen.webp',
+    breite: 1520,
+    hoehe: 855,
+    alt: 'Vernickelter Profil-Doppelzylinder von der Seite, in der Mitte der Schließbart',
+    symbolbild: false,
+  },
+  L64: {
+    id: 'L64',
+    datei: bildL64,
+    pfad: 'src/bilder/leistungen/sm24-l64-zylinder-schnitt.webp',
+    breite: 1520,
+    hoehe: 855,
+    alt: 'Derselbe Profilzylinder im Längsschnitt, sichtbar sind Stifte, Federn und Schließbart',
+    symbolbild: false,
+  },
+  L67: {
+    id: 'L67',
+    datei: bildL67,
+    pfad: 'src/bilder/leistungen/sm24-l67-schluesselrohling.webp',
+    breite: 1536,
+    hoehe: 864,
+    alt: 'Einzelner Schlüsselrohling ohne Einschnitte vor weißem Grund',
+    symbolbild: false,
+  },
+  L68: {
+    id: 'L68',
+    datei: bildL68,
+    pfad: 'src/bilder/leistungen/sm24-l68-schluessel-nach-rang.webp',
+    breite: 1440,
+    hoehe: 1080,
+    alt: 'Sieben Schlüssel in drei Reihen auf Schiefer: oben einer, in der Mitte zwei, unten vier',
+    symbolbild: false,
+  },
+  L70: {
+    id: 'L70',
+    datei: bildL70,
+    pfad: 'src/bilder/leistungen/sm24-l70-foto-seite-1.webp',
+    breite: 1440,
+    hoehe: 1080,
+    alt: 'Funkschlüssel flach von oben, die glatten Tasten zeigen zur Kamera',
+    symbolbild: false,
+  },
+  L71: {
+    id: 'L71',
+    datei: bildL71,
+    pfad: 'src/bilder/leistungen/sm24-l71-foto-seite-2.webp',
+    breite: 1440,
+    hoehe: 1080,
+    alt: 'Derselbe Funkschlüssel gewendet, die glatte Rückseite zeigt zur Kamera',
     symbolbild: false,
   },
   R01: {

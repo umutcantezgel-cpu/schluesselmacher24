@@ -2,6 +2,8 @@
 
 Zu REQ-02, REQ-19 und REQ-64. Stand 22.12.2026: Es liegt noch keine ZIP-Datei vor. Jeder Eintrag der Lose L01 bis L04 hat einen Platz, bis zur Lieferung zeigt die Seite dort ihre Zeichnung oder ein vorhandenes Bild. Nach der Lieferung genügen Datei und Registereintrag.
 
+**Eigene 3D-Bilder (E-19, 22.12.2026):** Bis zur Lieferung stehen an den Plätzen aus L01, an Z01, Z01-X, Z03, Z04 und an L04 eigene, aus 3D-Modellen gerechnete Bilder. Offen bleiben Z02 und Z02-X (Schnitt nicht bestätigt), Z05 (gezeichnet) und die Autos A01 bis A12. Kommt ein geliefertes Bild, gilt der Ablauf unten unverändert: gleiche Kennung, gleiche Zieldatei. Dazu in `medienstellen.ts` die Angabe `herkunft: '3d-modell'` streichen, bei M05 den Ring neu messen und die Alternativtexte in `auftraege.csv` und `formularbilder.ts` an das neue Bild anpassen.
+
 - Plätze im Code: `src/bilder/medienstellen.ts` (Katalognummer → Registerkennung, Seitenverhältnis, Seite), gezeigt von `src/components/ui/medienbild.tsx`.
 - Bilder in Formularen und Konfiguratoren: `src/bilder/formularbilder.ts`, weil das Bildregister nicht in den Browser darf.
 - Prüfung: `src/bilder/medienstellen.test.ts` gleicht Katalog, Plätze, Marken und Register ab.
@@ -44,9 +46,9 @@ Zu REQ-02, REQ-19 und REQ-64. Stand 22.12.2026: Es liegt noch keine ZIP-Datei vo
 | A11 | `F17` | „Diese Schlüssel gibt es für …“ | /autoschluessel/marken/fiat | 4:3 | 1200 px | L01 | ja, „Symbolbild“ | Kleiner Stadtwagen in Cremegrau ohne Markenzeichen, schräg von vorn |
 | A12 | `F18` | „Diese Schlüssel gibt es für …“ | /autoschluessel/marken/hyundai | 4:3 | 1200 px | L01 | ja, „Symbolbild“ | Kompakter Geländewagen in dunklem Bronzegrau ohne Markenzeichen, schräg von vorn |
 | P01 | `K54` | Kopfbild des Ratgebers (Fläche 16:9, Bild ganz eingepasst) | /ratgeber/panikschloss-welche-funktion | 4:3 | 1200 px | K40 | nein | Panik-Einsteckschloss aus Stahl mit Falle, Riegel, geteilter Nuss und Ausschnitt für den Zylinder |
-| P02² | `K55` | Zubehör: Vorhängeschloss für den Halbzylinder | /bks-pz-88/konfigurator, /abus-magtec/konfigurator | 4:3 | 1200 px | kein Bild, Text | nein | Vorhängeschloss aus Stahl mit eingesetztem Halbzylinder, daneben ein Schlüssel |
-| P03² | `K56` | Zubehör: neue Stulpschraube | /bks-pz-88/konfigurator, /abus-magtec/konfigurator | 4:3 | 1200 px | kein Bild, Text | nein | Zwei neue Stulpschrauben neben einem Profilzylinder |
-| P04² | `K57` | Aufmaß-Hinweis in den Konfiguratoren | /bks-pz-88/konfigurator und weitere | 1:1 | 960 px | gezeichnetes Lineal | nein, Zierbild (leerer Alternativtext) | Zeichnung eines Profilzylinders zwischen den Schenkeln eines Messschiebers |
+| P02² | `K55` | Zubehör: Vorhängeschloss für den Halbzylinder | /bks-pz-88/einzelschliessung, /abus-magtec/einzelschliessung | 4:3 | 1200 px | kein Bild, Text | nein | Vorhängeschloss aus Stahl mit eingesetztem Halbzylinder, daneben ein Schlüssel |
+| P03² | `K56` | Zubehör: neue Stulpschraube | /bks-pz-88/einzelschliessung, /abus-magtec/einzelschliessung | 4:3 | 1200 px | kein Bild, Text | nein | Zwei neue Stulpschrauben neben einem Profilzylinder |
+| P04² | `K57` | Aufmaß-Hinweis in den Konfiguratoren | /bks-pz-88/einzelschliessung und weitere | 1:1 | 960 px | gezeichnetes Lineal | nein, Zierbild (leerer Alternativtext) | Zeichnung eines Profilzylinders zwischen den Schenkeln eines Messschiebers |
 
 ² Steht zusätzlich in `src/bilder/formularbilder.ts` (Schritt 6).
 

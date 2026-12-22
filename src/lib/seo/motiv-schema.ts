@@ -22,11 +22,19 @@ export function bildAdresse(pfad: string): string {
 /** Breite oder Höhe in Pixeln (UN/CEFACT E37). */
 const pixel = (wert: number) => ({ '@type': 'QuantitativeValue' as const, value: wert, unitCode: 'E37' });
 
+/** Herkunft eines Bildes: mit KI erzeugt oder aus einem eigenen 3D-Modell gerechnet (ohne trainiertes Modell). */
+export type Bildherkunft = 'ki' | '3d-modell';
+
+const HERKUNFT = {
+  ki: 'https://schema.org/TrainedAlgorithmicMediaDigitalSource',
+  '3d-modell': 'https://schema.org/AlgorithmicMediaDigitalSource',
+} as const satisfies Record<Bildherkunft, string>;
+
 /**
  * Ein sichtbares Motivbild als ImageObject (R8: steht nur dort, wo `Motivbild` das Bild mit Unterschrift zeigt).
- * Die KI-Herkunft steht offen als `digitalSourceType` (R7); der Betrieb ist Urheber, keine Lizenzangaben (R10).
+ * Die Herkunft steht offen als `digitalSourceType` (R7); der Betrieb ist Urheber, keine Lizenzangaben (R10).
  */
-export function motivBildObjekt(motiv: MotivEintrag): ImageObject {
+export function motivBildObjekt(motiv: MotivEintrag, herkunft: Bildherkunft = 'ki'): ImageObject {
   const adresse = motivAdresse(motiv);
   return {
     '@type': 'ImageObject',
@@ -41,11 +49,11 @@ export function motivBildObjekt(motiv: MotivEintrag): ImageObject {
     inLanguage: 'de-DE',
     creator: { '@id': KENNUNG.organisation },
     creditText: 'SCHLÜSSELMACHER24',
-    digitalSourceType: 'https://schema.org/TrainedAlgorithmicMediaDigitalSource',
+    digitalSourceType: HERKUNFT[herkunft],
   };
 }
 
 /** Graph mit einem Motivbild, zum Einbetten neben dem sichtbaren Bild. */
-export function motivSchema(motiv: MotivEintrag): Graph {
-  return { '@context': 'https://schema.org', '@graph': [motivBildObjekt(motiv)] };
+export function motivSchema(motiv: MotivEintrag, herkunft?: Bildherkunft): Graph {
+  return { '@context': 'https://schema.org', '@graph': [motivBildObjekt(motiv, herkunft)] };
 }
