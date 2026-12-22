@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { DatenschutzInhalt } from '@/app/(site)/rechtliches/datenschutz/datenschutz-inhalt';
-import { echteEinstellungen } from '@/lib/rechtliches/test-hilfen';
+import { echteEinstellungen, mitSchrittenUndAbbruechen } from '@/lib/rechtliches/test-hilfen';
 import { dienstleister, verarbeitungen } from '@/lib/rechtliches/verarbeitungen';
 
 import {
@@ -82,21 +82,24 @@ describe('Sicherheitsrichtlinie', () => {
 
 describe('Datenschutzerklärung und Verarbeitungsübersicht', () => {
   const settings = echteEinstellungen();
-  /** Absatz zu Schritten und Abbrüchen (REQ-57), nach diesem Paket ergänzt; geprüft in `datenschutz/statistik-ablaeufe.test.tsx`. */
+  /** Absatz und zwei Stellen zu Schritten und Abbrüchen (REQ-57), nach diesem Paket ergänzt; geprüft in `datenschutz/statistik-ablaeufe.test.tsx`. */
   const ABLAEUFE = /<p id="statistik-ablaeufe">[\s\S]*?<\/p>/;
+  const MIT_STATISTIK = mitSchrittenUndAbbruechen(VORHER.datenschutz.mitStatistik);
 
   it('ohne Schalter: beide Fassungen Zeichen für Zeichen wie vor dem Paket', () => {
     vi.stubEnv('SM24_VIDEOS', '');
     // Ohne Angabe gilt der Schalter des Servers (so rendert die Seite), ausdrücklich `false` ebenso.
     expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} />)).toBe(VORHER.datenschutz.ohneStatistik);
-    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik />).replace(ABLAEUFE, '')).toBe(VORHER.datenschutz.mitStatistik);
+    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik />).replace(ABLAEUFE, '')).toBe(MIT_STATISTIK);
     expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} videos={false} />)).toBe(VORHER.datenschutz.ohneStatistik);
-    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik videos={false} />).replace(ABLAEUFE, '')).toBe(VORHER.datenschutz.mitStatistik);
+    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik videos={false} />).replace(ABLAEUFE, '')).toBe(MIT_STATISTIK);
   });
 
   it('ohne Schalter: Verarbeitungen und Dienstleister unverändert', () => {
     expect(JSON.parse(JSON.stringify(verarbeitungen(settings)))).toEqual(VORHER.verarbeitungen.ohneStatistik);
-    expect(JSON.parse(JSON.stringify(verarbeitungen(settings, { statistik: true })))).toEqual(VORHER.verarbeitungen.mitStatistik);
+    expect(JSON.parse(JSON.stringify(verarbeitungen(settings, { statistik: true })))).toEqual(
+      JSON.parse(mitSchrittenUndAbbruechen(JSON.stringify(VORHER.verarbeitungen.mitStatistik))),
+    );
     expect(JSON.parse(JSON.stringify(verarbeitungen(settings, { videos: false })))).toEqual(VORHER.verarbeitungen.ohneStatistik);
     expect(JSON.parse(JSON.stringify(dienstleister()))).toEqual(VORHER.dienstleister);
     expect(dienstleister({ statistik: true }).map((d) => d.id)).toEqual(['vercel', 'supabase', 'stripe', 'resend', 'google']);

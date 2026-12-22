@@ -73,6 +73,19 @@ describe('Alle Vorlagen', () => {
     }
   });
 
+  it('nennen den Weg zur Statusseite überall „Stand ansehen“, in HTML und Klartext (REQ-11)', () => {
+    let mitWeg = 0;
+    for (const { name, mail } of MAILS) {
+      expect(`${sichtbar(mail.html)} ${mail.text}`, name).not.toContain('Stand abrufen');
+      const knoepfe = [...mail.html.matchAll(/<a [^>]*href="[^"]*\/terminstatus"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => sichtbar(m[1]));
+      if (knoepfe.length === 0) continue;
+      mitWeg += 1;
+      expect(knoepfe, name).toContain('Stand ansehen');
+      expect(mail.text, name).toMatch(/Stand ansehen:?\s+https:\/\/\S+\/terminstatus/);
+    }
+    expect(mitWeg).toBeGreaterThanOrEqual(5);
+  });
+
   it.each(jede)('%s: Betreff mit Bereich, Anlass und Nummer, kurz genug', (_name, { mail, bereich, nummer }) => {
     expect(mail.betreff.startsWith(bereich)).toBe(true);
     if (nummer) expect(mail.betreff.split(nummer)).toHaveLength(2);

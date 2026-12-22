@@ -90,7 +90,7 @@ describe('Freigabe-Mail', () => {
       expect(inhalt).not.toContain('4711');
     }
     expect(mail.text).toContain('Stückzahl laut Ihrer Anfrage');
-    // Mit Zahlknopf kein zweiter Knopf „Stand abrufen“.
+    // Mit Zahlknopf kein zweiter Knopf „Stand ansehen“.
     expect(mail.text).not.toContain('/service-und-termin/terminstatus');
   });
 

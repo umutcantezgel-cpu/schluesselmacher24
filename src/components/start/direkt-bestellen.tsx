@@ -17,7 +17,7 @@ import type { ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 
 /*
- * Abschnitt „Direkt bestellen“ der Startseite (A-110, Plan E1-12): direkt nach den Aufgaben-Kacheln. Karten für
+ * Abschnitt „Direkt bestellen“ der Startseite (A-110, Plan E1-12): nach „Leistungen und Produkte“ (REQ-01). Karten für
  * die Kaufwege, dann bis zu vier Standardartikel. Alles aus den Daten: Preise mit Pflichtzusatz, Ab-Preise aus
  * der Preisliste, keine Strukturdaten, keine Bestseller. Desktop vier Spalten, mobil eine Wischleiste.
  * Schlüssel nach Code führen in die Liste (R13), nie direkt in den Warenkorb. Die gleichschließenden Systeme und der

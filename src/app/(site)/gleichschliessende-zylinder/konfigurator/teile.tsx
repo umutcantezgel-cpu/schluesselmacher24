@@ -3,6 +3,8 @@ import Link from 'next/link';
 
 import { OptionCard } from '@/components/forms/option-card';
 import { Alert } from '@/components/ui/alert';
+import { ABUS_OHNE_KURZMASS, KURZMASS_MM } from '@/lib/cylinder-rules';
+import { MAGTEC_PFAD } from '@/lib/abus-magtec/kern';
 import { HERSTELLER_ANGABE_SATZ, KEINE_HERSTELLER_VORGABE, type HerstellerSystem } from '@/lib/konfigurator';
 
 /*
@@ -74,6 +76,34 @@ export function HerstellerAngabeWahl({ systeme, wert, onWahl }: HerstellerAngabe
         .
       </p>
     </div>
+  );
+}
+
+/** ABUS ohne 27 mm (REQ-24): derselbe Satz wie in Warenkorb und Kasse, dazu der Weg zu den verkürzten Maßen. */
+export function AbusKurzmass() {
+  return (
+    <>
+      {ABUS_OHNE_KURZMASS}{' '}
+      <Link href={MAGTEC_PFAD} className="-my-3 inline-block py-3 font-semibold text-accent hover:underline">
+        Zu ABUS Magtec
+      </Link>
+    </>
+  );
+}
+
+/** Herstellerschritt nach dem Wechsel zu ABUS: Positionen mit 27 mm bleiben, wie sie sind; der Kunde wählt das Maß neu. */
+export function AbusKurzmassHinweis({ positionen }: { positionen: number[] }) {
+  if (positionen.length === 0) return null;
+  return (
+    <Alert tone="warning" title={`${KURZMASS_MM} mm gibt es bei ABUS nicht`}>
+      <p>
+        {positionen.length === 1 ? `Position ${positionen[0]} hat` : `Die Positionen ${positionen.join(', ')} haben`} noch{' '}
+        {KURZMASS_MM} mm. Im nächsten Schritt wählen Sie das Maß neu.
+      </p>
+      <p className="mt-2">
+        <AbusKurzmass />
+      </p>
+    </Alert>
   );
 }
 

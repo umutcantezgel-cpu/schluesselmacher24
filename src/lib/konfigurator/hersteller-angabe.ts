@@ -60,7 +60,7 @@ export function herstellerAngabeProblem(
   const angabe = entwurf.herstellerAngabe?.trim();
   if (!angabe) return null;
   if (aktiveHersteller(katalog).length > 0 || !systeme.some((s) => s.name === angabe)) {
-    // Gilt für beide Wege in den Warenkorb (Konfigurator und Schließplan-Planer); der Planer kann den Hersteller nicht ändern.
+    // Trifft Warenkörbe von früher: Der Konfigurator bietet nur Hersteller an, die gerade zur Wahl stehen.
     return `Den Hersteller „${angabe}“ können wir für diese Zusammenstellung nicht übernehmen. Bitte entfernen Sie die Position und stellen Sie die Zylinder im Konfigurator neu zusammen, oder schicken Sie uns eine Anfrage.`;
   }
   return null;

@@ -7,7 +7,7 @@ import { VERSANDPARTNER_SATZ } from './versandpartner';
 
 /*
  * DHL auf den Produktseiten (REQ-49): Artikel, Schlüssel nach Code und BKS PZ 88 nennen den Versandpartner in ihrem
- * eigenen Text. Die Versandarten tragen hier alte Beschreibungen ohne DHL, wie eine schon gepflegte Datenbank.
+ * eigenen Text, ebenso die Seite „Zahlung“ bei den Versandkosten. Die Versandarten tragen hier alte Beschreibungen ohne DHL, wie eine schon gepflegte Datenbank.
  * Erfundener Artikel und Musterlinie (G4).
  */
 
@@ -67,6 +67,7 @@ function artikel(availability: 'lieferbar' | 'auf-anfrage'): StandardArticle {
 const { default: ArtikelSeite } = await import('@/app/(site)/artikel/[slug]/page');
 const { default: CodeSeite } = await import('@/app/(site)/schluessel-nach-code/[slug]/page');
 const { default: Pz88Seite } = await import('@/app/(site)/bks-pz-88/page');
+const { default: ZahlungSeite } = await import('@/app/(site)/kundenservice/zahlung/page');
 
 const artikelSeite = (slug: string) => ArtikelSeite({ params: Promise.resolve({ slug }) });
 const codeSeite = () => CodeSeite({ params: Promise.resolve({ slug: LINIE.slug }) });
@@ -100,10 +101,17 @@ describe('Versandpartner auf den Produktseiten (REQ-49)', () => {
     expect(html.replace(/<script[\s\S]*?<\/script>/g, '')).toContain(satz);
   });
 
-  it('nur Abholung: Artikelseite, technische Angaben und BKS PZ 88 nennen keinen Versandpartner', async () => {
+  it('Kundenservice Zahlung: bei den Versandkosten', async () => {
+    const html = await markup(ZahlungSeite());
+    const absatz = html.slice(html.indexOf('Endpreise und Versandkosten'));
+    expect(absatz.slice(0, absatz.indexOf('</p>'))).toContain(VERSANDPARTNER_SATZ);
+  });
+
+  it('nur Abholung: Artikelseite, technische Angaben, BKS PZ 88 und Zahlung nennen keinen Versandpartner', async () => {
     zustand.nurAbholung = true;
     expect(await markup(artikelSeite('test-lieferbar'))).not.toContain(VERSANDPARTNER_SATZ);
     expect(await markup(Pz88Seite())).not.toContain(VERSANDPARTNER_SATZ);
+    expect(await markup(ZahlungSeite())).not.toContain(VERSANDPARTNER_SATZ);
     expect(await markup(codeSeite())).not.toMatch(/>Versand<\/th><td[^>]*>[^<]*DHL/);
   });
 });

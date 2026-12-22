@@ -158,7 +158,9 @@ export function mustermails(eingabe = ''): Mustermail[] {
     contact: { ...kontakt, company: mit('Schlüsseldienst Nord GmbH') },
   });
 
-  const eingang = (v: BusinessRecord) => kundeEingang({ vorgang: v, token: 'link-schluessel-1234567890', onlineZahlung: Boolean(v.payment), kontext });
+  // Projektanfragen kommen mit dem Schließplan als Anhang (REQ-37).
+  const eingang = (v: BusinessRecord) =>
+    kundeEingang({ vorgang: v, token: 'link-schluessel-1234567890', onlineZahlung: Boolean(v.payment), kontext, schliessplanAngehaengt: v.kind === 'projekt' });
   const team = (v: BusinessRecord) => betriebNeuerVorgang({ vorgang: v, adminUrl: ADMIN, kontext, anhang: 'angehaengt' });
   const status = (v: BusinessRecord, s: StatusMailDaten['status'], teil: Partial<StatusMailDaten> = {}) =>
     statusMail({ vorgang: { ...v, status: s }, status: s, nachricht: mit('Vielen Dank für Ihre Geduld.'), kontext, ...teil });

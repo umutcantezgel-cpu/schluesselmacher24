@@ -40,6 +40,7 @@ vi.mock('@/components/forms/formular-schutz', () => ({
 const { defaults } = await import('@/lib/data/defaults');
 const { formatCents } = await import('@/lib/format');
 const { useCartStore } = await import('@/lib/store/cart');
+const { VERSANDPARTNER_SATZ } = await import('@/lib/versand/versandpartner');
 const { SperrKonfigurator } = await import('./sperr');
 const { EinzelKonfigurator } = await import('./einzel');
 
@@ -154,6 +155,7 @@ describe('Gleichschließung', () => {
     // Der einzige Zylinder ist zum Bearbeiten offen.
     expect(text()).toContain('Maße dieses Zylinders');
     expect(text()).toContain('Sie haben mit Ihrem Zylinder bereits 3 Schlüssel inklusive. Möchten Sie weitere bestellen?');
+    expect(text()).toContain(`${VERSANDPARTNER_SATZ} Die Versandart wählen Sie im Warenkorb.`);
     masseWaehlen('31', '31');
 
     klicken(knopf('Zusätzliche Schlüssel erhöhen'), 2);

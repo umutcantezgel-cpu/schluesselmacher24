@@ -622,7 +622,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                   href="/service-und-termin/terminstatus"
                   className="mt-3 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                 >
-                  Stand abrufen
+                  Stand ansehen
                   <GlyphPfeilRechts size={18} />
                 </Link>
               </div>

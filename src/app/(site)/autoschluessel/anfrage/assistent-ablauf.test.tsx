@@ -210,6 +210,9 @@ describe('Jede Kombination läuft bis zur Bestätigung (REQ-08)', () => {
 
     // Bestätigung mit Vorgangsnummer; wer nachreicht, liest dort noch einmal, was fehlt.
     expect(behaelter.textContent).toContain('SM24-A-2026-0042');
+    // Der Fokus geht mit: Sonst stünde am Telefon die alte Stelle im Bild, mitten in den Angaben.
+    expect(document.activeElement?.tagName).toBe('H2');
+    expect(document.activeElement?.textContent).toBe('Ihre kostenlose Anfrage ist bei uns eingegangen');
     expect(behaelter.textContent?.includes(OHNE_NACHWEIS_KEIN_SCHLUESSEL)).toBe(!mitSchein);
     expect(window.localStorage.getItem(SPEICHER)).toBeNull();
   });

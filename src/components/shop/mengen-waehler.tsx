@@ -120,6 +120,9 @@ export function MengenWaehler({
           aria-label={bezeichnung}
           aria-describedby={beschreibtVon}
           value={entwurf ?? String(wert)}
+          // Beim Fokus und bei jedem Klick markiert wie im QuantityInput: Die neue Zahl ersetzt die alte (REQ-27).
+          onFocus={(e) => e.target.select()}
+          onClick={(e) => e.currentTarget.select()}
           onChange={eingabe}
           onBlur={() => setEntwurf(null)}
           className="h-full w-full border-0 bg-transparent text-center text-eingabe font-semibold tabular-nums text-foreground focus-visible:outline-hidden"

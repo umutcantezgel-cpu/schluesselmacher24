@@ -52,7 +52,7 @@ describe('WegBestaetigung (G-38, E6-OPUS-01)', () => {
 
   it('führt zum Statusabruf und zurück in den Bereich, ohne Statusabruf nur zurück', () => {
     const mit = html();
-    expect(mit).toContain(`href="${STATUS_HREF}"`);
+    expect(mit).toMatch(new RegExp(`<a [^>]*href="${STATUS_HREF}"[^>]*>(?:<[^>]+>)*Stand ansehen`));
     expect(mit).toContain('href="/schluessel-nach-vorlage"');
     const ohne = html({ statusAbrufbar: false });
     expect(ohne).not.toContain(`href="${STATUS_HREF}"`);

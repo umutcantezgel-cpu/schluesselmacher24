@@ -427,10 +427,10 @@ export interface MenueKaufwege {
   magtec?: boolean;
 }
 
-/** Systemseite ABUS Magtec.1500 mit Einzelschließung und gleichschließender Gruppe. */
+/** Systemseite ABUS Magtec.1500 mit Einzelschließung und Sperrschließung (mit Sicherungskarte, REQ-22). */
 export const ABUS_MAGTEC_HREF = '/abus-magtec';
 
-/** Systemseite BKS PZ 88 mit Einzel- und Sperrschließung. */
+/** Systemseite BKS PZ 88 mit Einzel- und Gleichschließung (ohne Sicherungskarte, REQ-22). */
 export const BKS_PZ88_HREF = '/bks-pz-88';
 
 /** Spalte „Direkt bestellen“ der Gruppe „Sperrschließungen“; ohne freien Kaufweg keine Spalte. */

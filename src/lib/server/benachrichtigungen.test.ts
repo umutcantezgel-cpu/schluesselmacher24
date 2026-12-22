@@ -3,7 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { VorgangsAenderung } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
 import { MAIL_NICHT_EINGERICHTET, MAIL_NICHT_VERSENDET } from '@/lib/mail/hinweise';
+import { SCHLIESSPLAN_KOPIE_HOECHSTENS } from '@/lib/pdf/schliessplan-kopie';
+import { SCHLIESSANLAGE_QUELLE } from '@/lib/projektanfrage/schliessanlage-daten';
+import { ZUTRITT_QUELLE } from '@/lib/projektanfrage/zutritt';
 import type { BusinessRecord, Settings } from '@/lib/types';
+import { FORM, SCHLIESSANLAGE_EINGABE, SCHLIESSANLAGE_UPLOADS, ZUTRITT_EINGABE } from '@/test/projektanfrage-eingaben';
 
 /* Benachrichtigungen mit ersetztem fetch (Resend) und ersetzter Datenschicht. */
 
@@ -26,6 +30,13 @@ vi.mock('@/lib/data', () => ({
     return gespeichert;
   },
 }));
+
+// Echter Renderer; einzelne Prüfungen lassen ihn einmal scheitern oder zu viel liefern.
+vi.mock('@/lib/pdf/erzeuge-pdf', async (original) => {
+  const echt = await original<typeof import('@/lib/pdf/erzeuge-pdf')>();
+  return { ...echt, erzeugePdf: vi.fn(echt.erzeugePdf) };
+});
+const { erzeugePdf } = await import('@/lib/pdf/erzeuge-pdf');
 
 const { benachrichtigeNeuerVorgang, benachrichtigeZahlung, sendeWiderrufBetrieb, sendeWiderrufEingang } = await import(
   './benachrichtigungen'
@@ -59,6 +70,7 @@ type Aufruf = {
   schluessel?: string;
   anhaenge?: Array<{ filename: string; content: string; content_type?: string }>;
   text?: string;
+  html?: string;
 };
 const aufrufe: Aufruf[] = [];
 let antworten: Array<{ status: number; body: unknown }> = [];
@@ -73,6 +85,7 @@ function fetchErsatz() {
       schluessel: (init.headers as Record<string, string>)['Idempotency-Key'],
       anhaenge: body.attachments,
       text: body.text,
+      html: body.html,
     });
     const naechste = antworten.shift() ?? { status: 200, body: { id: `re_${aufrufe.length}` } };
     return new Response(JSON.stringify(naechste.body), { status: naechste.status });
@@ -169,6 +182,86 @@ describe('benachrichtigeNeuerVorgang', () => {
     await benachrichtigeNeuerVorgang({ saved: vorgang(), token: 'tok', settings: defaults.settings() });
     expect(aufrufe).toHaveLength(1);
     expect(aufrufe[0].antwortAn).toBeUndefined();
+  });
+});
+
+describe('Schließplan-Kopie an der Eingangsbestätigung (REQ-37)', () => {
+  const ANHANG_SATZ = 'Ihr Schließplan hängt als PDF an dieser E-Mail';
+
+  /** Projektanfrage aus einem Konfigurator, mit hochgeladenen Dateien. */
+  function projekt(teil: Partial<BusinessRecord> = {}): BusinessRecord {
+    return {
+      ...vorgang(),
+      reference: 'SM24-P-2026-0004',
+      kind: 'projekt',
+      area: 'schliessanlagen',
+      process: 'projektkonfigurator',
+      payload: { ...SCHLIESSANLAGE_EINGABE, quelle: SCHLIESSANLAGE_QUELLE, bauformen: { [FORM.id]: FORM.label } },
+      uploads: SCHLIESSANLAGE_UPLOADS.map((u, i) => ({ ...u, id: `datei-${i}`, uploadedAt: '2026-10-24T10:00:00.000Z' })),
+      appointment: undefined,
+      payment: undefined,
+      ...teil,
+    };
+  }
+
+  async function senden(saved: BusinessRecord) {
+    mailEinrichten();
+    gespeichert = saved;
+    const hinweise = await benachrichtigeNeuerVorgang({ saved, token: 'tok', settings: ECHTE_FIRMA });
+    const an = (adresse: string) => aufrufe.find((a) => a.an.includes(adresse))!;
+    return { hinweise, kunde: an('erika@example.org'), team: an('team@schluesselmacher24.de') };
+  }
+
+  it('der Kunde bekommt genau das selbst erzeugte PDF, die Mail nennt es in HTML und Klartext', async () => {
+    const { hinweise, kunde, team } = await senden(projekt());
+    expect(hinweise).toEqual([]);
+    // Zwei hochgeladene Dateien, aber nur ein Anhang: Hochgeladenes geht nie zurück.
+    expect(kunde.anhaenge?.map((a) => [a.filename, a.content_type])).toEqual([['Schliessplan-SM24-P-2026-0004.pdf', 'application/pdf']]);
+    const pdf = Buffer.from(kunde.anhaenge![0].content, 'base64');
+    expect(pdf.subarray(0, 5).toString('latin1')).toBe('%PDF-');
+    expect(pdf.byteLength).toBeLessThan(SCHLIESSPLAN_KOPIE_HOECHSTENS);
+    for (const fassung of [kunde.text, kunde.html]) {
+      expect(fassung).toContain(ANHANG_SATZ);
+      // Die Bezeichnungen stehen im Anhang; „wiederholen wir nicht“ gilt nur noch für den Rest.
+      expect(fassung).toContain('Hinweise und Dateinamen wiederholen wir in dieser E-Mail nicht.');
+      expect(fassung).not.toContain('Bezeichnungen, Hinweise und Dateinamen');
+      expect(fassung).not.toContain('Haustür Test');
+    }
+    // Betriebsmail wie bisher: nur das Vorgangsblatt, kein Wort zur Kopie.
+    expect(team.anhaenge?.map((a) => a.filename)).toEqual(['Vorgangsblatt-SM24-P-2026-0004.pdf']);
+    expect(team.text).not.toContain(ANHANG_SATZ);
+    expect(gespeichert.mailLog?.map((m) => [m.kind, m.result])).toEqual([['eingang-kunde', 'gesendet'], ['eingang-team', 'gesendet']]);
+  });
+
+  it.each([
+    ['scheitert das PDF', () => vi.mocked(erzeugePdf).mockRejectedValueOnce(new Error('Schrift fehlt für Haustür Test'))],
+    ['wird das PDF zu groß', () => vi.mocked(erzeugePdf).mockResolvedValueOnce(Buffer.alloc(SCHLIESSPLAN_KOPIE_HOECHSTENS + 1))],
+  ])('%s, geht die Mail ohne Anhang und ohne den Satz hinaus, das Protokoll ohne Kundendaten', async (_fall, stoeren) => {
+    const zeilen: unknown[][] = [];
+    const spione = (['error', 'warn'] as const).map((art) => vi.spyOn(console, art).mockImplementation((...teile) => void zeilen.push(teile)));
+    stoeren();
+    const { hinweise, kunde, team } = await senden(projekt());
+    spione.forEach((spion) => spion.mockRestore());
+    expect(hinweise).toEqual([]);
+    expect(kunde.anhaenge).toBeUndefined();
+    for (const fassung of [kunde.text, kunde.html]) {
+      expect(fassung).not.toContain(ANHANG_SATZ);
+      expect(fassung).toContain('Bezeichnungen, Hinweise und Dateinamen wiederholen wir in dieser E-Mail nicht.');
+    }
+    expect(team.anhaenge?.map((a) => a.filename)).toEqual(['Vorgangsblatt-SM24-P-2026-0004.pdf']);
+    expect(zeilen).toHaveLength(1);
+    expect(String(zeilen[0][0])).toContain('Schließplan-Kopie');
+    expect(JSON.stringify(zeilen)).not.toMatch(/Haustür|Erika|example\.org|SM24-P/);
+  });
+
+  it.each([
+    ['Zutrittslösung', { area: 'elektronische-zutrittsloesungen' as const, payload: { ...ZUTRITT_EINGABE, quelle: ZUTRITT_QUELLE } }],
+    ['Anfrage mit gleicher Quelle, aber kein Projekt', { kind: 'anfrage' as const }],
+    ['Projekt ohne lesbaren Plan', { payload: { quelle: SCHLIESSANLAGE_QUELLE, doors: 'kaputt' } }],
+  ])('andere Vorgänge bleiben ohne Anhang: %s', async (_fall, teil) => {
+    const { kunde } = await senden(projekt(teil));
+    expect(kunde.anhaenge).toBeUndefined();
+    expect(kunde.text).not.toContain(ANHANG_SATZ);
   });
 });
 

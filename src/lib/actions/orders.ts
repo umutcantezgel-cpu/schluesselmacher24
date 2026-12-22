@@ -39,7 +39,14 @@ import { unterlagenAusAblage } from '@/lib/server/unterlagen-ablage';
 import { kartenseitenPruefen } from '@/lib/server/unterlagen-pflicht';
 import { contactSchema } from '@/lib/server/record-schema';
 import type { Cart, CartItem, ContactDetails, OrderLine, OrderTotals, RecordConsents, SummarySection, Verfuegbarkeit } from '@/lib/types';
-import { UPLOAD_STECKPLAETZE, codeVerlangtKarte, steckplatzPasst } from '@/lib/wege/nachweis';
+import {
+  KARTENANTWORT_VERALTET,
+  UPLOAD_STECKPLAETZE,
+  codeVerlangtKarte,
+  kartenAntwortVeraltet,
+  kartenVermerk,
+  steckplatzPasst,
+} from '@/lib/wege/nachweis';
 
 export interface CheckoutInput {
   items: CartItem[];
@@ -106,6 +113,8 @@ const cartItemSchema = z.discriminatedUnion('kind', [
     qty: z.number().int().min(1).max(999),
     unitPriceCents: z.number().int().min(0),
     photoRefs: z.array(uploadRefSchema).max(6),
+    sicherungskarte: z.enum(['ja', 'nein', 'unklar']).optional(),
+    // Nur noch zum Lesen früherer Körbe (`kartenAntwortVeraltet`); in den Vorgang geht der Text nicht.
     note: z.string().max(1000).optional(),
   }),
   z.object({
@@ -319,22 +328,27 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       if (item.qty > line.maxQty) {
         return fail(`Von „${line.name}“ sind höchstens ${line.maxQty} Stück je Bestellung möglich.`);
       }
+      if (kartenAntwortVeraltet(item)) return fail(`„${line.name}“: ${KARTENANTWORT_VERALTET}`);
       // Fotos wie bei den Anfragen aus der Ablage bestätigen; was sich nicht bestätigen lässt, zählt nicht als hochgeladen.
       const fotos = await unterlagenAusAblage(item.photoRefs);
       if (!fotos.ok) return fail(fotos.error);
-      // Berechtigungsnachweis (R13, E-102): Das Pflichtfoto einer Codelinie ist die Sicherungskarte, beidseitig (REQ-18).
-      if (codeVerlangtKarte(line)) {
+      // Berechtigungsnachweis (R13, E-102): Das Pflichtfoto einer Codelinie ist die Sicherungskarte, beidseitig. Dieselben
+      // zwei Seiten verlangt die Antwort „ja“ bei allen anderen Linien, wie in der Code-Anfrage (REQ-18).
+      if (codeVerlangtKarte(line) || item.sicherungskarte === 'ja') {
         const fehlt = kartenseitenPruefen(fotos.uploads, storageStatus().configured);
         if (fehlt) return fail(`${fehlt} Legen Sie „${line.name}“ dafür noch einmal mit beiden Fotos in den Warenkorb.`);
       }
+      // Die Frage zur Karte hält die Bestellung nicht auf. Fehlt die Antwort, steht das für die Werkstatt im Vorgang (REQ-18).
+      const sicherungskarte = item.sicherungskarte ?? (line.photoUpload === 'optional' ? '' : undefined);
       const unit = unitPriceForCodeLine(line, item.qty);
-      verified.push({ ...item, photoRefs: fotos.uploads, unitPriceCents: unit });
+      verified.push({ ...item, sicherungskarte, note: undefined, photoRefs: fotos.uploads, unitPriceCents: unit });
       rows.push({
         label: line.name,
         value: `Code ${item.code} · ${item.qty} Stück · ${formatCents(unit * item.qty)}`,
       });
-      // Antwort zur Sicherungskarte aus dem Formular (REQ-18), damit die Werkstatt sie vor der Fertigung sieht.
-      if (item.note) rows.push({ label: '— Anmerkung', value: item.note });
+      // Antwort zur Sicherungskarte (REQ-18), damit die Werkstatt sie vor der Fertigung sieht; der Satz kommt vom Server.
+      const vermerk = kartenVermerk(sicherungskarte);
+      if (vermerk) rows.push({ label: '— Sicherungskarte', value: vermerk });
       positions.push({
         kind: 'code-schluessel',
         productId: line.id,

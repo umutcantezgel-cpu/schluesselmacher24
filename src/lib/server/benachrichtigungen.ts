@@ -26,6 +26,7 @@ import {
   type StatusMitMail,
 } from '@/lib/mail/vorlagen';
 import { betriebAnzahlungOffen, betriebRueckrufEmpfohlen } from '@/lib/mail/vorlagen/team-hinweis';
+import { schliessplanKopie } from '@/lib/pdf/schliessplan-kopie';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import type { BusinessRecord, MailLogEntry, Settings } from '@/lib/types';
 import type { MailAnhang } from '@/lib/mail/transport-resend';
@@ -111,18 +112,28 @@ export interface NeuerVorgangMail {
  * Eingangsbestätigung an den Kunden und Benachrichtigung an den Betrieb. Auf
  * die Kundenmail wird gewartet (höchstens 8 s), damit ein Fehler als Hinweis
  * erscheint; die Betriebsmail mit dem Vorgangsblatt als PDF (G-37) entsteht
- * und läuft nach der Antwort. Liefert die Hinweise für den Kunden.
+ * und läuft nach der Antwort. Anfragen aus dem Schließanlagen-Konfigurator
+ * bringen dem Kunden seinen Schließplan als PDF mit (REQ-37). Liefert die
+ * Hinweise für den Kunden.
  */
 export async function benachrichtigeNeuerVorgang({ saved, token, settings }: NeuerVorgangMail): Promise<string[]> {
   if (!mailKonfiguration()) return [MAIL_NICHT_EINGERICHTET];
 
   const kontext = vorlagenKontext(settings);
+  const schliessplan = await schliessplanKopie(saved);
   const kunde = sendeVorlage({
     art: 'eingang-kunde',
     an: saved.contact.email,
-    inhalt: kundeEingang({ vorgang: saved, token, onlineZahlung: Boolean(saved.payment?.checkoutSessionId), kontext }),
+    inhalt: kundeEingang({
+      vorgang: saved,
+      token,
+      onlineZahlung: Boolean(saved.payment?.checkoutSessionId),
+      kontext,
+      schliessplanAngehaengt: Boolean(schliessplan),
+    }),
     antwortAn: antwortAdresse(settings.company),
     idempotenzSchluessel: idempotenzSchluessel(saved.reference, 'eingang-kunde'),
+    ...(schliessplan ? { anhaenge: [schliessplan] } : {}),
   });
 
   const teamAn = teamEmpfaenger(settings.company);

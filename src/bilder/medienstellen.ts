@@ -53,7 +53,7 @@ const STELLEN = {
   M06: { bildId: 'L60', ratio: '4/3', seite: CODE },
   M07: { bildId: 'L61', ratio: '4/3', seite: FOTOS },
   M08: { bildId: 'L62', ratio: '4/3', seite: '/service-und-termin/anfrage' },
-  // Vorschlag für zwei fehlende Einträge: Seite 1 und Seite 2 des Schlüssels
+  // Ein Paar: Seite 1 und Seite 2 desselben Funkschlüssels (REQ-06)
   M09: { bildId: 'L70', ratio: '4/3', seite: FOTOS },
   M10: { bildId: 'L71', ratio: '4/3', seite: FOTOS },
 

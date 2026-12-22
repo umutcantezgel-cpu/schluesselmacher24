@@ -84,8 +84,8 @@ export function preisSperreText(treffer: UnbestaetigterPreis[]): string | null {
 }
 
 /**
- * Weg aus der Sperre für Warenkorb und Kasse: Ein älterer Warenkorb endet sonst ohne Ausweg. Der
- * Schließplan-Planer nennt sein eigenes Angebot und lässt diesen Satz weg (`ohneSperreWeg`).
+ * Weg aus der Sperre für Warenkorb und Kasse: Ein älterer Warenkorb endet sonst ohne Ausweg. Das Preisurteil
+ * zu einem Schließplan (preis.ts) nennt sein eigenes Angebot und lässt diesen Satz weg (`ohneSperreWeg`).
  */
 export const PREIS_SPERRE_WEG =
   'Bitte schicken Sie Ihre Zusammenstellung im Konfigurator für gleichschließende Zylinder als Anfrage. Sie bekommen dann ein Angebot.';

@@ -27,7 +27,7 @@ import {
   type Lieferprofil,
   type ProjectData,
 } from './schliessanlage-daten';
-import { gruppenTueren, isFilled, schluesselName, tuerName, type PlanDaten } from './schliessanlage-plan';
+import { gefahrenfunktionEinseitig, gruppenTueren, isFilled, schluesselName, tuerName, type PlanDaten } from './schliessanlage-plan';
 import type { Recommendation } from './schliessanlage-regeln';
 
 /** Dateien der Zusammenfassung: Name und Art. */
@@ -41,7 +41,10 @@ type SummaryRow = SummarySection['rows'][number];
 
 const KEINE_ANGABE = 'Keine Angabe';
 
-export const GEFAHRENFUNKTION_TEXT = 'mit Not- und Gefahrenfunktion';
+/** Not- und Gefahrenfunktion in Worten; bei BKS mit 27 mm gibt es sie nur einseitig (REQ-23). Für Überblick, Mails und PDF. */
+export function gefahrenfunktionText(door: DoorEntry, marke: ProjectData['desiredSystem']): string {
+  return `mit Not- und Gefahrenfunktion${gefahrenfunktionEinseitig(door, marke) ? ', nur einseitig von außen' : ''}`;
+}
 
 /** Beschriftung zu einem Auswahlwert, ohne Auswahl „Keine Angabe“. */
 export function beschriftung(liste: Record<string, string>, wert: string): string {
@@ -67,8 +70,8 @@ export function masseText(door: Pick<DoorEntry, 'type' | 'measureA' | 'measureB'
 }
 
 /** Bauform, Maß, Funktion und Stückzahl einer Tür: feste Texte und Zahlen, daher auch für die Mails. */
-export function tuerAngaben(door: DoorEntry, bauform = 'Bauform offen'): string {
-  return [bauform, masseText(door), ...(door.gefahrenfunktion ? [GEFAHRENFUNKTION_TEXT] : []), stueckText(door.qty)].join(' · ');
+export function tuerAngaben(door: DoorEntry, marke: ProjectData['desiredSystem'], bauform = 'Bauform offen'): string {
+  return [bauform, masseText(door), ...(door.gefahrenfunktion ? [gefahrenfunktionText(door, marke)] : []), stueckText(door.qty)].join(' · ');
 }
 
 /** Anzahl aller bestellten Schlüssel. */
@@ -168,7 +171,7 @@ export function buildSummary(
         label: `Tür ${index + 1}`,
         value: [
           tuerName(door, index),
-          tuerAngaben(door, bauformen.find((form) => form.id === door.type)?.label),
+          tuerAngaben(door, d.desiredSystem, bauformen.find((form) => form.id === door.type)?.label),
           ...(isFilled(door.note) ? [door.note.trim()] : []),
         ].join(' · '),
       })),

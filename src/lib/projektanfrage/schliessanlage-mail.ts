@@ -21,6 +21,7 @@ import {
   TIMEFRAME_LABELS,
   UNTERLAGEN_ARTEN,
   WERKSPROFIL,
+  type Lieferprofil,
   type ProjectData,
 } from './schliessanlage-daten';
 import { isFilled } from './schliessanlage-plan';
@@ -56,6 +57,16 @@ const gespeichertSchema = projektSchema.extend({
     .default(WERKSPROFIL),
 });
 
+/** Angaben eines gespeicherten Vorgangs für Mails und Schließplan-Kopie; `null`, wenn er nicht aus diesem Konfigurator stammt. */
+export function projektAusPayload(
+  payload: Record<string, unknown> | undefined,
+): { d: ProjectData; bauformen: Record<string, string>; lieferprofil: Lieferprofil } | null {
+  const gelesen = gespeichertSchema.safeParse(payload);
+  if (!gelesen.success) return null;
+  const { bauformen, lieferprofil, ...rest } = gelesen.data;
+  return { d: { ...rest, contact: INITIAL.contact }, bauformen, lieferprofil };
+}
+
 /**
  * Alle Auswahlwerte, Zahlen und Anhänge der Anfrage als Zeilen für die Mails: Bezeichnungen aus festen Listen
  * und dem Katalog, Zahlen, die Matrix als Türnummern, Unterlagen nach Art und Anzahl. Freitext und
@@ -66,10 +77,9 @@ export function schliessanlageMailZeilen(
   payload: Record<string, unknown> | undefined,
   uploads: Array<Pick<UploadRef, 'category'>>,
 ): Array<[string, string]> | null {
-  const gelesen = gespeichertSchema.safeParse(payload);
-  if (!gelesen.success) return null;
-  const { bauformen, lieferprofil, ...rest } = gelesen.data;
-  const d: ProjectData = { ...rest, contact: INITIAL.contact };
+  const gelesen = projektAusPayload(payload);
+  if (!gelesen) return null;
+  const { d, bauformen, lieferprofil } = gelesen;
   const frei = freieAngaben(d);
   return [
     ['Art des Auftraggebers', beschriftung(CUSTOMER_LABELS, d.customerType)],
@@ -89,7 +99,7 @@ export function schliessanlageMailZeilen(
     ...(d.hasExisting === 'ja' ? [['Vorhandene Sicherungskarte', beschriftung(CARD_LABELS, d.securityCard)] as [string, string]] : []),
     ['Geplante Ergänzungen', erweiterungText(d)],
     ['Zeitliche Einschätzung', beschriftung(HORIZON_LABELS, d.expansionHorizon)],
-    ...d.doors.map((door, index): [string, string] => [`Tür ${index + 1}`, tuerAngaben(door, bauformen[door.type])]),
+    ...d.doors.map((door, index): [string, string] => [`Tür ${index + 1}`, tuerAngaben(door, d.desiredSystem, bauformen[door.type])]),
     ...planTabelle(d).schluessel.map((schluessel, index): [string, string] => [
       `Schlüssel ${index + 1}`,
       `öffnet ${schluessel.tueren.length ? `Tür ${schluessel.tueren.join(', ')}` : 'noch keine Tür'} · ${stueckText(d.groups[index].schluessel)}`,

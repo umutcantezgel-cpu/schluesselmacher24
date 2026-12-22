@@ -112,6 +112,7 @@ describe('Übersicht /abus-magtec', () => {
     const start = h.indexOf('>ABUS Bravus</h3>');
     expect(start).toBeGreaterThan(-1);
     const abschnitt = h.slice(start, h.indexOf('</section>', start));
+    expect(abschnitt).toContain('Die Not- und Gefahrenfunktion gibt es auch bei diesen Maßen.');
     expect(abschnitt).toContain('ABUS Bravus bieten wir auf Anfrage an.');
     expect(abschnitt).toContain('/service-und-termin/anfrage?thema=gleichschliessende-zylinder&amp;artikel=ABUS%20Bravus');
     expect(abschnitt).not.toMatch(/\d,\d{2}/);

@@ -5,7 +5,8 @@
  */
 
 import type { SchliessplanSchnappschuss } from '../konfigurator/vorgang';
-import { stueckText } from '../projektanfrage/schliessanlage-zusammenfassung';
+import type { Lieferprofil } from '../projektanfrage/schliessanlage-daten';
+import { lieferZeilen, stueckText } from '../projektanfrage/schliessanlage-zusammenfassung';
 import type { Blatt, BlattAbschnitt, BlattZeile } from './blatt';
 
 /** Türen je Matrixtabelle; mehr Spalten passen auf A4 hoch nicht lesbar nebeneinander. */
@@ -93,6 +94,14 @@ export function schliessplanAbschnitte(s: SchliessplanSchnappschuss, { eineAnzah
     abschnitte.push({ titel: 'Schließplan: Eckdaten', zeilen });
   }
   return abschnitte;
+}
+
+/** Marke und Angaben zur Lieferung für den Kopf des Blatts: gleich beim Herunterladen und in der Kopie zur Eingangsmail. */
+export function schliessplanLieferung(s: Pick<SchliessplanSchnappschuss, 'system'>, lieferprofil: Lieferprofil): BlattZeile[] {
+  return [
+    { name: 'Marke', wert: s.system ?? 'Keine Angabe' },
+    ...lieferZeilen(lieferprofil).map((zeile) => ({ name: zeile.label, wert: zeile.value })),
+  ];
 }
 
 /** Eigenes Blatt zum Herunterladen: Eckdaten und Angaben zur Lieferung im Kopf, danach Türen, Schlüssel und Matrix. */

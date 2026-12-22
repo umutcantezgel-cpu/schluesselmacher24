@@ -3,6 +3,7 @@
 import type { ImageSlot } from '@/lib/types';
 import type { KartenAntwort } from '@/lib/wege/nachweis';
 import { SchluesselFotoFelder, type SchluesselFotos, type SchluesselSteckplatz } from '@/components/autoschluessel/schluessel-fotos';
+import { BildMachenHinweis } from '@/components/forms/bild-machen-hinweis';
 import { KartenNachweis, type KartenFotos, type KartenSeite } from '@/components/forms/karten-nachweis';
 import { PhotoUpload, type PickedFile } from '@/components/forms/photo-upload';
 
@@ -33,11 +34,8 @@ export interface CodeUnterlagenProps {
 export function CodeUnterlagen({ fotos, onFoto, schloss, onSchloss, antwort, onAntwort, karte, onKarte }: CodeUnterlagenProps) {
   return (
     <>
-      <div>
-        <p className="mb-5 text-small leading-relaxed text-foreground-muted">
-          <strong className="text-foreground">Bitte Bild machen:</strong> Mit drei Fotos prüfen wir, ob Code und Schlüssel
-          zusammenpassen. Haben Sie keinen Schlüssel mehr? Dann genügt der Code.
-        </p>
+      <div className="space-y-5">
+        <BildMachenHinweis>Haben Sie keinen Schlüssel mehr? Dann genügt der Code.</BildMachenHinweis>
         <SchluesselFotoFelder fotos={fotos} onChange={onFoto} pflicht={false} art="zylinder" idVorsilbe="anfrage-foto" />
       </div>
 

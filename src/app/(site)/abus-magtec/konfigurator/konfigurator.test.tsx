@@ -43,6 +43,7 @@ vi.mock('@/components/forms/formular-schutz', () => ({
 const { defaults } = await import('@/lib/data/defaults');
 const { formatCents } = await import('@/lib/format');
 const { useCartStore } = await import('@/lib/store/cart');
+const { VERSANDPARTNER_SATZ } = await import('@/lib/versand/versandpartner');
 const { SYSTEM_ANFRAGE_QUELLE } = await import('@/lib/zylindersystem/anfrage');
 const { PREISE_IN_ABSTIMMUNG } = await import('@/lib/zylindersystem/kern');
 const { nachbestellHinweis } = await import('@/lib/abus-magtec/fragen');
@@ -203,7 +204,7 @@ describe('Preise freigegeben: derselbe Weg wie BKS PZ 88', () => {
     expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
     rendern(<MagtecEinzelKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
     expect(text()).not.toContain(PREISE_IN_ABSTIMMUNG);
-    expect(text()).toContain('Die Versandart wählen Sie im Warenkorb.');
+    expect(text()).toContain(`${VERSANDPARTNER_SATZ} Die Versandart wählen Sie im Warenkorb.`);
 
     const halb = [...behaelter.querySelectorAll<HTMLInputElement>('input[type="radio"]')].find((i) => i.value === 'halbzylinder');
     if (!halb) throw new Error('Auswahl Halbzylinder fehlt');

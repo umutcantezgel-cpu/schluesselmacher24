@@ -8,22 +8,24 @@ import { MomentBild } from '@/components/visual/moment-bild';
 import { useCartStore } from '@/lib/store/cart';
 import { availableShipping, cartTotals, priceCylinderOrder, type CylinderPriceBreakdown, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
-import { validateCylinderDraft } from '@/lib/cylinder-rules';
+import { korbSperre, zusammenstellungProblem } from '@/lib/korb-sperre';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import { VERFUEGBARKEIT_LABEL, verfuegbarkeitVon } from '@/lib/data/shop';
 import { artikelAnfragePfad } from '@/lib/artikel';
+import { BKS_PZ88_ARTIKEL_ID } from '@/lib/artikel-seiten';
 import { MAGTEC_PFAD } from '@/lib/abus-magtec/kern';
 import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
-import { anfrageNoetig, aufstellungZeilen, bestellungProblem, preisAufstellung, preiseBestaetigt, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
+import { aufstellungZeilen, preisAufstellung, preiseBestaetigt, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { ABHOLUNG } from '@/lib/versand/versandpartner';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
+import { KARTENANTWORT_VERALTET, KARTEN_LABEL, kartenAntwortVeraltet } from '@/lib/wege/nachweis';
 import {
   standardPositionPruefen,
   standardPreisdaten,
@@ -51,6 +53,7 @@ import { OptionCard } from '@/components/forms/option-card';
 import { QuantityInput } from '@/components/forms/controls';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphLaden } from '@/components/visual/glyphen/laden';
+import { MengenHinweis, type Sonderanfrage } from '@/components/zylindersystem/mengen-dialog';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
 
@@ -76,6 +79,8 @@ export interface WarenkorbAnsichtProps {
   bildstellen?: Bildstellenfotos;
   /** Aus `onlineZahlarten()`; `null` ohne Online-Zahlung (dann entfällt die Zeile). */
   zahlarten?: string[] | null;
+  /** E-Mail und WhatsApp für mehr BKS PZ88 als die Höchstmenge (REQ-30), aus den Einstellungen. */
+  sonderanfrage?: Sonderanfrage;
 }
 
 /** Vorschaubild einer Position: höchstens 96 px breit, ab sm sichtbar. */
@@ -145,9 +150,6 @@ function ZusammenstellungProblem({ problem }: { problem: string | null }) {
     </p>
   );
 }
-
-/** Position eines Zylindersystems ohne Daten (etwa ohne Preisraster): nicht bestellbar. */
-const SYSTEM_FEHLT = 'Die Angaben zu diesem System sind gerade nicht verfügbar.';
 
 /** Versandarten, die zu allen Produktklassen im Warenkorb passen. */
 function passendeVersandarten(items: CartItem[], shipping: ShippingOption[]): ShippingOption[] {
@@ -221,6 +223,7 @@ function WarenkorbInhalt({
   werkstatt,
   bildstellen,
   zahlarten,
+  sonderanfrage,
   entfernen,
 }: WarenkorbAnsichtProps & { entfernen: (uid: string, name: string) => void }) {
   const items = useCartStore((state) => state.items);
@@ -258,12 +261,12 @@ function WarenkorbInhalt({
           };
         }
         if (item.kind === 'bks-pz88' || item.kind === 'abus-magtec') {
-          // Preis wie beim Absenden aus den Daten des Systems; eine nicht mehr bestellbare Position ist gesperrt,
-          // ebenso eine, deren Preise die Inhaberin noch nicht freigegeben hat (ABUS Magtec).
+          // Preis wie beim Absenden aus den Daten des Systems.
           const daten: ZylinderSystemDaten | undefined = item.kind === 'bks-pz88' ? pz88 : magtec;
           const profil = SYSTEM_PROFIL[item.kind];
+          const problem = zusammenstellungProblem(item, { catalog, pz88, magtec });
           if (!daten) {
-            return { art: 'system', item, profil, name: profil.position[item.bestellung.weg].label, aufstellung: null, problem: SYSTEM_FEHLT };
+            return { art: 'system', item, profil, name: profil.position[item.bestellung.weg].label, aufstellung: null, problem };
           }
           const aufstellung = preisAufstellung(daten, item.bestellung);
           return {
@@ -272,7 +275,7 @@ function WarenkorbInhalt({
             profil: daten.profil,
             name: daten.name,
             aufstellung,
-            problem: preisSperre(daten) ?? bestellungProblem(daten, item.bestellung) ?? anfrageNoetig(daten, item.bestellung),
+            problem,
           };
         }
         const breakdown = priceCylinderOrder(item.draft, catalog);
@@ -280,8 +283,7 @@ function WarenkorbInhalt({
           art: 'zylinder',
           item: { ...item, unitPriceCents: breakdown.totalCents },
           breakdown,
-          // Dieselbe Regel wie beim Absenden: Ein älterer Korb kann 27 mm mit Gefahrenfunktion tragen (REQ-23).
-          problem: validateCylinderDraft(item.draft, catalog),
+          problem: zusammenstellungProblem(item, { catalog, pz88, magtec }),
         };
       }),
     [items, codeLines, standardArticles, catalog, pz88, magtec],
@@ -304,16 +306,11 @@ function WarenkorbInhalt({
 
   const summen = cartTotals(cart, shipping);
   const gewaehlteVersandart = shipping.find((option) => option.id === shippingOptionId) ?? null;
-  const nichtVerfuegbar = positionen.some(
-    (position) =>
-      (position.art === 'code' && (!position.line || !position.line.active || verfuegbarkeitVon(position.line) !== 'lieferbar'))
-      || (position.art === 'standard'
-        && (!position.article
-          || position.article.example
-          || verfuegbarkeitVon(position.article) !== 'lieferbar'
-          || !standardPositionPruefen(position.article, position.item.variantId, position.item.zusatzschluessel).ok))
-      || ((position.art === 'system' || position.art === 'zylinder') && position.problem !== null),
-  );
+  // Dieselbe Prüfung wie in der Kasse.
+  const sperren = items.map((item) => korbSperre(item, { codeLines, standardArticles, catalog, pz88, magtec })).filter((sperre) => sperre !== null);
+  const nichtVerfuegbar = sperren.length > 0;
+  /** Nur Antworten zur Sicherungskarte sind veraltet: Der Schlüssel ist bestellbar, es braucht keine Anfrage. */
+  const nurKartenantwort = sperren.every((sperre) => sperre === 'kartenantwort');
   // Warum „Zur Kasse“ gesperrt ist, steht direkt am Knopf (A-164, Kaufweg WK-1); Wortlaut aus den Hinweisen der Seite.
   const kasseGesperrt = nichtVerfuegbar
     ? 'Bitte entfernen Sie zuerst die Position, die derzeit nicht bestellbar ist.'
@@ -382,11 +379,17 @@ function WarenkorbInhalt({
           <Alert tone="warning" title="Eine Position ist derzeit nicht bestellbar">
             {/* Kein Verweis auf einen Link an der Position: den gibt es nur bei „auf Anfrage“ (FA-INHALT-03I, L-12, L-18).
                 „Position“ bleibt, weil der Knopf „Position entfernen“ heißt. */}
-            Bitte entfernen Sie die betroffene Position. Brauchen Sie das Produkt trotzdem, schreiben Sie uns über das{' '}
-            <Link href="/service-und-termin/kontakt" prefetch={false} className="font-semibold text-accent hover:underline">
-              Kontaktformular
-            </Link>
-            .
+            {nurKartenantwort ? (
+              'Bitte entfernen Sie den Schlüssel und legen Sie ihn noch einmal in den Warenkorb. Warum das nötig ist, steht direkt an der Position.'
+            ) : (
+              <>
+                Bitte entfernen Sie die betroffene Position. Brauchen Sie das Produkt trotzdem, schreiben Sie uns über das{' '}
+                <Link href="/service-und-termin/kontakt" prefetch={false} className="font-semibold text-accent hover:underline">
+                  Kontaktformular
+                </Link>
+                .
+              </>
+            )}
           </Alert>
         )}
 
@@ -443,6 +446,12 @@ function WarenkorbInhalt({
                             </dd>
                           </div>
                         )}
+                        {position.item.sicherungskarte && (
+                          <div className="flex flex-wrap gap-x-2">
+                            <dt className="font-semibold text-foreground-muted">Sicherungskarte:</dt>
+                            <dd className="text-foreground">{KARTEN_LABEL[position.item.sicherungskarte]}</dd>
+                          </div>
+                        )}
                         {position.item.note && (
                           <div className="flex flex-wrap gap-x-2">
                             <dt className="font-semibold text-foreground-muted">Anmerkung:</dt>
@@ -451,6 +460,11 @@ function WarenkorbInhalt({
                         )}
                       </dl>
 
+                      {kartenAntwortVeraltet(position.item) && (
+                        <p className="mt-3 text-small font-semibold text-danger" role="note">
+                          {KARTENANTWORT_VERALTET}
+                        </p>
+                      )}
                       {position.line && !position.line.active && (
                         <p className="mt-3 text-small font-semibold text-danger">
                           Dieser Schlüssel ist derzeit nicht bestellbar. Bitte entfernen Sie die Position.
@@ -529,6 +543,7 @@ function WarenkorbInhalt({
               <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <StandardPositionKarte
                   position={position}
+                  sonderanfrage={sonderanfrage}
                   onQty={(wert) => {
                     const daten = position.article
                       ? standardPreisdaten(position.article, position.item.variantId, position.item.zusatzschluessel)
@@ -908,10 +923,12 @@ function SystemPositionKarte({
 /** Position eines Standardartikels aus dem Shop. */
 function StandardPositionKarte({
   position,
+  sonderanfrage,
   onQty,
   onRemove,
 }: {
   position: Extract<Position, { art: 'standard' }>;
+  sonderanfrage?: Sonderanfrage;
   onQty: (qty: number) => void;
   onRemove: (name: string) => void;
 }) {
@@ -925,6 +942,8 @@ function StandardPositionKarte({
   // Gespeichertes Produktfoto der Position (A-110, Plan E1-08): gleich groß wie in der Schublade. Ein eigenes
   // Foto der gewählten Ausführung bleibt bei seinem großen Rahmen.
   const eigenesBild = eigeneBildUrl(item.bildUrl);
+  // BKS PZ88 an der Höchstmenge: derselbe Weg ins Angebot wie auf der Produktseite, statt still zu enden (REQ-30).
+  const amDeckel = daten !== null && item.productId === BKS_PZ88_ARTIKEL_ID && item.qty >= daten.maxQty;
   return (
     <div className="flex flex-col gap-4 sm:grid sm:grid-cols-12 sm:gap-x-4">
       <div className="flex gap-4 sm:contents">
@@ -1025,6 +1044,17 @@ function StandardPositionKarte({
       </div>
 
       <div className="sm:col-span-7 sm:col-start-3">
+        <div aria-live="polite" className="empty:hidden">
+          {article && amDeckel && (
+            <MengenHinweis
+              name={article.name}
+              hoechstens={daten.maxQty}
+              kontakt={sonderanfrage}
+              auswahl={[`${item.qty} × ${item.label}`]}
+              className="mb-4"
+            />
+          )}
+        </div>
         <EntfernenKnopf
           text="Position entfernen"
           gegenstand={article?.name ?? item.label}

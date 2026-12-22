@@ -195,6 +195,12 @@ describe('Code anfragen: Briefkasten, Fotos und Sicherungskarte (REQ-16, REQ-18,
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it('nennt als Beispiele die vier Schlösser der Codeseite, nicht mehr „Möbel“ (REQ-12)', () => {
+    zumAnliegen();
+    expect(behaelter.textContent).toContain('ob er zu Haustür, Briefkasten, Vorhangschloss oder Spind gehört.');
+    expect(behaelter.textContent).not.toContain('Möbel');
+  });
+
   it('zeigt den roten Haftungshinweis direkt unter dem Codefeld, also vor dem Absenden', () => {
     zumAnliegen();
     const text = behaelter.textContent ?? '';
@@ -208,7 +214,13 @@ describe('Code anfragen: Briefkasten, Fotos und Sicherungskarte (REQ-16, REQ-18,
   it('bittet um drei Fotos in der gemeinsamen Station, freiwillig und mit einem einfachen Schlüssel als Beispiel', () => {
     stand('unterlagen');
     rendern();
-    expect(behaelter.textContent).toContain('Bitte Bild machen:');
+    // Derselbe Warnkasten mit Ausrufezeichen wie im Bestellformular einer Codelinie (REQ-16).
+    const kasten = [...behaelter.querySelectorAll('[role="note"]')].find((e) => e.textContent?.startsWith('Bitte Bild machen:'));
+    expect(kasten?.textContent).toBe(
+      'Bitte Bild machen: Mit drei Fotos prüfen wir, ob Code und Schlüssel zusammenpassen. Haben Sie keinen Schlüssel mehr? Dann genügt der Code.',
+    );
+    expect(kasten?.className).toContain('border-l-warning');
+    expect(kasten?.querySelector('svg')).toBeTruthy();
     expect([...behaelter.querySelectorAll('ol [id$="-titel"]')].map((e) => e.textContent)).toEqual([
       'Schritt 1: Seite 1',
       'Schritt 2: Schlüssel wenden: Seite 2',

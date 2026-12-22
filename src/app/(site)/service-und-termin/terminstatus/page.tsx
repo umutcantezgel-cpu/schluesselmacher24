@@ -7,7 +7,7 @@ import { SeitenDaten } from '@/components/seo/seiten-daten';
 export const metadata: Metadata = {
   title: 'Terminstatus',
   description:
-    'Rufen Sie den Stand Ihres Auftrags mit Vorgangsnummer und E-Mail-Adresse ab.',
+    'Sehen Sie den Stand Ihres Auftrags mit Vorgangsnummer und E-Mail-Adresse an.',
   alternates: { canonical: '/service-und-termin/terminstatus' },
   robots: { index: false, follow: true },
 };

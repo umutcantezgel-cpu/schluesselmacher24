@@ -2,7 +2,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import codeLinesJson from '../../../../content/code-lines.json';
-import type { CodeLine, Verfuegbarkeit } from '@/lib/types';
+import seiten from '../../../../content/seo.json';
+import { pages } from '@/lib/data/defaults/content';
+import type { CodeLine, PageContent, Verfuegbarkeit } from '@/lib/types';
 
 /* Übersicht „Schlüssel nach Code“ (FA-INHALT-03I, L-14 bis L-16, L-21, L-22): Der Kopf beschreibt den
  * Direktkauf nur, wenn mindestens ein Produkt lieferbar ist; der Leerzustand sagt nur, was heute gilt.
@@ -14,13 +16,13 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { lines: CodeLine[] } = { lines: [] };
+const zustand: { lines: CodeLine[]; page: PageContent | null } = { lines: [], page: null };
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
   return {
     getRubrik: async (id: string) => defaults.rubriken().find((r) => r.id === id) ?? null,
-    getPageContent: async () => null,
+    getPageContent: async () => zustand.page,
     getCodeLines: async () => zustand.lines,
     getSettings: async () => defaults.settings(),
     getGuide: async () => null,
@@ -44,6 +46,36 @@ async function seite(): Promise<string> {
 describe('Übersicht Schlüssel nach Code', () => {
   beforeEach(() => {
     zustand.lines = [];
+    zustand.page = null;
+  });
+
+  it('nennt Haustür, Briefkasten, Vorhangschloss und Spind in der Unterzeile mit und ohne Codeprodukte, in der Suchbeschreibung mit lieferbaren (REQ-12)', async () => {
+    const gepflegt = (seiten as unknown as PageContent[]).find((s) => s.route === 'schluessel-nach-code')!;
+    const vorgabe = pages().find((s) => s.route === 'schluessel-nach-code')!;
+    for (const page of [gepflegt, vorgabe, null]) {
+      zustand.page = page;
+      for (const staende of [[], ['lieferbar'], ['auf-anfrage']] as Verfuegbarkeit[][]) {
+        zustand.lines = mit(...staende);
+        const fall = `${page ? 'gepflegt' : 'Rückfall'} · ${staende.join() || 'ohne Produkte'}`;
+        const kopf = (await seite()).split('</h1>')[1].slice(0, 700);
+        const beschreibung = String((await generateMetadata()).description);
+        expect(kopf, fall).toContain('Haustür (Profilzylinder');
+        for (const schloss of ['Haustür', 'Briefkasten', 'Vorhangschloss', 'Spind']) {
+          expect(kopf, fall).toContain(schloss);
+          // Ohne lieferbares Produkt nennt die Suchbeschreibung kein Sortiment (beispiele-oeffentlich.test.ts).
+          expect(beschreibung.includes(schloss), `${fall} · ${schloss}`).toBe(staende.includes('lieferbar'));
+        }
+        expect(kopf + beschreibung, fall).not.toContain('Möbel');
+        expect([...beschreibung].length, fall).toBeGreaterThanOrEqual(120);
+        expect([...beschreibung].length, fall).toBeLessThanOrEqual(160);
+      }
+    }
+  });
+
+  it('bittet ohne Produkte um drei freiwillige Fotos wie die Code-Anfrage selbst (REQ-16)', async () => {
+    const html = await seite();
+    expect(html).toContain('Drei Fotos Ihres Schlüssels helfen uns, sind aber freiwillig.');
+    expect(html).not.toContain('Ein Foto von Schlüssel oder Schloss');
   });
 
   it('mit einem lieferbaren Produkt: Direktkauf im Kopf', async () => {

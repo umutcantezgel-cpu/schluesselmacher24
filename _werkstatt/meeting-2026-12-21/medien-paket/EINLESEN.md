@@ -22,6 +22,8 @@ Zu REQ-02, REQ-19 und REQ-64. Stand 22.12.2026: Es liegt noch keine ZIP-Datei vo
 | M06 | `L60` | „Wo steht der Code?“, unter dem Briefkasten-Hinweis | /schluessel-nach-code | 4:3 | 1200 px | Text und Zeichnung daneben, der Platz entfällt | ja | Geöffneter Briefkasten in Anthrazit, innen klebt ein leerer weißer Aufkleber |
 | M07² | `L61` | Foto-Station, Schritt 3 „Spitze von vorn“ | alle Wege mit Schlüsselfotos, etwa /autoschluessel/anfrage | 4:3 | 1200 px | Zeichnung der Spitze | ja, „Symbolbild.“ | Hand hält ein Smartphone waagerecht vor die Spitze eines Hausschlüssels |
 | M08² | `L62` | Frage nach der Sicherungskarte, neben der Erklärung | Code-Anfrage und Produktseiten unter /schluessel-nach-code | 4:3 | 1200 px | DE-05 | ja, „Symbolbild“ | Zwei leere weiße Karten im Scheckkartenformat neben einem Hausschlüssel |
+| M09² | `L70` | Foto-Station, Schritt 1 „Seite 1“ | /autoschluessel/anfrage | 4:3 | 1200 px | Zeichnung | ja, „Symbolbild.“ | Funkschlüssel flach von oben, die glatten Tasten zeigen zur Kamera |
+| M10² | `L71` | Foto-Station, Schritt 2 „Seite 2“ | /autoschluessel/anfrage | 4:3 | 1200 px | Zeichnung | ja, „Symbolbild.“ | Derselbe Funkschlüssel gewendet, die glatte Rückseite zeigt zur Kamera |
 | Z01 | `L63` | Schnittansicht, Außenansicht | /bks-pz-88 | 16:9 | 1376 px | Zeichnung | nein, die Schnittansicht trägt eine eigene | Vernickelter Profil-Doppelzylinder von der Seite, in der Mitte der Schließbart |
 | Z01-X | `L64` | Schnittansicht, Schnitt | /bks-pz-88 | 16:9 | 1376 px | Zeichnung | nein | Derselbe Profilzylinder im Längsschnitt, sichtbar sind Stifte, Federn und Schließbart |
 | Z02 | `L65` | Schnittansicht, Außenansicht | /abus-magtec | 16:9 | 1376 px | Zeichnung | nein, wie Z01 | Modularer Doppelzylinder von der Seite mit fein gebürsteter Oberfläche |
@@ -45,12 +47,8 @@ Zu REQ-02, REQ-19 und REQ-64. Stand 22.12.2026: Es liegt noch keine ZIP-Datei vo
 | P02² | `K55` | Zubehör: Vorhängeschloss für den Halbzylinder | /bks-pz-88/konfigurator, /abus-magtec/konfigurator | 4:3 | 1200 px | kein Bild, Text | nein | Vorhängeschloss aus Stahl mit eingesetztem Halbzylinder, daneben ein Schlüssel |
 | P03² | `K56` | Zubehör: neue Stulpschraube | /bks-pz-88/konfigurator, /abus-magtec/konfigurator | 4:3 | 1200 px | kein Bild, Text | nein | Zwei neue Stulpschrauben neben einem Profilzylinder |
 | P04² | `K57` | Aufmaß-Hinweis in den Konfiguratoren | /bks-pz-88/konfigurator und weitere | 1:1 | 960 px | gezeichnetes Lineal | nein, Zierbild (leerer Alternativtext) | Zeichnung eines Profilzylinders zwischen den Schenkeln eines Messschiebers |
-| M09² | `L70` | Foto-Station, Schritt 1 „Seite 1“ | /autoschluessel/anfrage | 4:3 | 1200 px | Zeichnung | ja, „Symbolbild.“ | Funkschlüssel flach von oben, die glatten Tasten zeigen zur Kamera |
-| M10² | `L71` | Foto-Station, Schritt 2 „Seite 2“ | /autoschluessel/anfrage | 4:3 | 1200 px | Zeichnung | ja, „Symbolbild.“ | Derselbe Funkschlüssel gewendet, die glatte Rückseite zeigt zur Kamera |
 
 ² Steht zusätzlich in `src/bilder/formularbilder.ts` (Schritt 6).
-
-M09 und M10 fehlen im Katalog, Vorschlag in Abschnitt 4.
 
 ## 2 · Ablauf je ZIP
 
@@ -98,28 +96,13 @@ Punkte, auf die der Katalog selbst nicht hinweist:
 - **P01:** Die Tabelle nennt zwei Türdrücker, der Prompt nicht. Beides ist in Ordnung, den Alternativtext anpassen.
 - **A05 bis A12** stehen nur im Los L03, nicht in `katalog.json`. Die Plätze sind trotzdem da.
 
-## 4 · Fehlende Einträge: Seite 1 und Seite 2 des Schlüssels
+## 4 · Seite 1 und Seite 2 des Schlüssels (M09, M10)
 
-Die Foto-Station verlangt drei Aufnahmen: Seite 1, Seite 2, Spitze von vorn (REQ-06, REQ-07). Der Katalog enthält nur die Spitze (M07). Vorschlag für zwei neue Zeilen im Los L01:
+Die Foto-Station verlangt drei Aufnahmen: Seite 1, Seite 2, Spitze von vorn (REQ-06, REQ-07). M09 und M10 gehören zusammen und stehen seit dem 22.12.2026 im Katalog und im Los L01, die Prompts in `p/M09.txt` und `p/M10.txt`. M10 entsteht im selben Chat direkt nach M09, sonst passen die zwei Seiten nicht zusammen (`START-CHROME.md`, Abschnitt 2).
 
-| ID | Format | W | Hände | Motiv | Besonders prüfen | Korrektur |
-|---|---|---|---|---|---|---|
-| M09 | 4:3 | nein | nein | Funkschlüssel mit festem Bart flach von oben, Tastenseite zur Kamera | Tasten völlig leer, Schlüssel ganz im Bild, kein Schatten der Kamera | TASTEN, SCHRIFT, BART, RAND |
-| M10 | 4:3 | nein | nein | derselbe Schlüssel gewendet, Rückseite zur Kamera | gleiche Form, Größe und Lage wie M09, Bart gespiegelt, Rückseite ohne Tasten | SCHRIFT, BART, RAND |
+Beim Abnehmen nebeneinanderlegen: gleiche Form, Größe und Lage, der Bart gespiegelt, auf M10 keine Tasten. Passt eines nicht zum anderen, beide liegen lassen.
 
-`p/M09.txt`:
-
-```text
-Generate exactly one realistic instructional photograph showing how to photograph side one of a car key. Subject: one plain matte black car remote key with a fixed cut metal blade lying completely flat on a matte pale grey paper sheet, its button side facing the camera, the whole key including the blade tip fully inside the frame. The three buttons are completely smooth and blank. Camera: exact top-down view from directly above, the key horizontal and filling about two thirds of the image width, everything in sharp focus. Lighting: calm bright natural window light, one soft short shadow. Strict rules: NO text, NO letters, NO numbers, NO symbols or pictograms on the buttons, NO logo, NO emblem, NO brand shape, NO hands, NO people, NO watermark. Aspect ratio 4:3.
-```
-
-`p/M10.txt`, im selben Chat direkt nach M09:
-
-```text
-Generate exactly one realistic instructional photograph showing side two of the same car key. Subject: exactly the same plain matte black car remote key with the same fixed cut metal blade as in the previous image, now turned over so that its smooth back side without any buttons faces the camera, the blade mirrored accordingly. It lies completely flat on the same matte pale grey paper sheet, same size and same position in the frame. Camera: exact top-down view from directly above, everything in sharp focus. Lighting: identical calm bright natural window light, one soft short shadow. Strict rules: NO buttons, NO text, NO letters, NO numbers, NO embossed marks, NO logo, NO emblem, NO brand shape, NO hands, NO people, NO watermark. Aspect ratio 4:3.
-```
-
-Die Plätze (`L70`, `L71`) und die Zeilen in Abschnitt 6 sind vorbereitet. Für Haustür, Briefkasten und Spind bleiben die Zeichnungen des einfachen Schlüssels; dort passen später die Standbilder `V04-F1` und `V04-F2` aus dem Los L05 (`src/components/autoschluessel/foto-plaetze-zylinder.ts`).
+Für Haustür, Briefkasten und Spind bleiben die Zeichnungen des einfachen Schlüssels; dort passen später die Standbilder `V04-F1` und `V04-F2` aus dem Los L05 (`src/components/autoschluessel/foto-plaetze-zylinder.ts`).
 
 ## 5 · Plätze auf den Zylinderseiten und in den Konfiguratoren
 
@@ -144,6 +127,8 @@ M2112-L01,5,L59a,-,-,M2112:M05,meeting-2026-12-21/medien-paket/p/M05.txt,4:3,L59
 M2112-L01,6,L60a,-,-,M2112:M06,meeting-2026-12-21/medien-paket/p/M06.txt,4:3,L60,a,"Wo steht der Code?, unter dem Briefkasten-Hinweis",P1,sm24-l60-code-briefkasten-innen.webp,src/bilder/leistungen/,"Geöffneter Briefkasten in Anthrazit, innen klebt ein leerer weißer Aufkleber","Medien-Paket 21.12.2026, Katalog M06"
 M2112-L01,7,L61a,-,-,M2112:M07,meeting-2026-12-21/medien-paket/p/M07.txt,4:3,L61,a,"Foto-Station, Schritt 3 Spitze von vorn",P1,sm24-l61-foto-spitze-von-vorn.webp,src/bilder/leistungen/,Hand hält ein Smartphone waagerecht vor die Spitze eines Hausschlüssels,"Medien-Paket 21.12.2026, Katalog M07"
 M2112-L01,8,L62a,-,-,M2112:M08,meeting-2026-12-21/medien-paket/p/M08.txt,4:3,L62,a,"Frage nach der Sicherungskarte, neben der Erklärung",P1,sm24-l62-sicherungskarte-beide-seiten.webp,src/bilder/leistungen/,Zwei leere weiße Karten im Scheckkartenformat neben einem Hausschlüssel,"Medien-Paket 21.12.2026, Katalog M08"
+M2112-L01,9,L70a,-,-,M2112:M09,meeting-2026-12-21/medien-paket/p/M09.txt,4:3,L70,a,"Foto-Station, Schritt 1 Seite 1",P1,sm24-l70-foto-seite-1.webp,src/bilder/leistungen/,"Funkschlüssel flach von oben, die glatten Tasten zeigen zur Kamera","Medien-Paket 21.12.2026, Katalog M09"
+M2112-L01,10,L71a,-,-,M2112:M10,meeting-2026-12-21/medien-paket/p/M10.txt,4:3,L71,a,"Foto-Station, Schritt 2 Seite 2",P1,sm24-l71-foto-seite-2.webp,src/bilder/leistungen/,"Derselbe Funkschlüssel gewendet, die glatte Rückseite zeigt zur Kamera","Medien-Paket 21.12.2026, Katalog M10"
 M2112-L02,1,L63a,-,-,M2112:Z01,meeting-2026-12-21/medien-paket/p/Z01.txt,16:9,L63,a,"Schnittansicht, Außenansicht",P1,sm24-l63-zylinder-aussen.webp,src/bilder/leistungen/,"Vernickelter Profil-Doppelzylinder von der Seite, in der Mitte der Schließbart","Medien-Paket 21.12.2026, Katalog Z01"
 M2112-L02,2,L64a,-,-,M2112:Z01-X,meeting-2026-12-21/medien-paket/p/Z01-X.txt,16:9,L64,a,"Schnittansicht, Schnitt",P1,sm24-l64-zylinder-schnitt.webp,src/bilder/leistungen/,"Derselbe Profilzylinder im Längsschnitt, sichtbar sind Stifte, Federn und Schließbart","Medien-Paket 21.12.2026, Katalog Z01-X"
 M2112-L02,3,L65a,-,-,M2112:Z02,meeting-2026-12-21/medien-paket/p/Z02.txt,16:9,L65,a,"Schnittansicht, Außenansicht",P1,sm24-l65-modulzylinder-aussen.webp,src/bilder/leistungen/,Modularer Doppelzylinder von der Seite mit fein gebürsteter Oberfläche,"Medien-Paket 21.12.2026, Katalog Z02"
@@ -167,8 +152,6 @@ M2112-L04,1,K54a,-,-,M2112:P01,meeting-2026-12-21/medien-paket/p/P01.txt,4:3,K54
 M2112-L04,2,K55a,-,-,M2112:P02,meeting-2026-12-21/medien-paket/p/P02.txt,4:3,K55,a,Zubehör: Vorhängeschloss für den Halbzylinder,P1,sm24-k55-vorhaengeschloss-halbzylinder.webp,src/bilder/kategorien/,"Vorhängeschloss aus Stahl mit eingesetztem Halbzylinder, daneben ein Schlüssel","Medien-Paket 21.12.2026, Katalog P02"
 M2112-L04,3,K56a,-,-,M2112:P03,meeting-2026-12-21/medien-paket/p/P03.txt,4:3,K56,a,Zubehör: neue Stulpschraube,P1,sm24-k56-stulpschrauben-neu.webp,src/bilder/kategorien/,Zwei neue Stulpschrauben neben einem Profilzylinder,"Medien-Paket 21.12.2026, Katalog P03"
 M2112-L04,4,K57a,-,-,M2112:P04,meeting-2026-12-21/medien-paket/p/P04.txt,1:1,K57,a,Aufmaß-Hinweis in den Konfiguratoren,P1,sm24-k57-aufmass-zeichen.webp,src/bilder/kategorien/,Zeichnung eines Profilzylinders zwischen den Schenkeln eines Messschiebers,"Medien-Paket 21.12.2026, Katalog P04"
-M2112-NEU,1,L70a,-,-,M2112:M09,meeting-2026-12-21/medien-paket/EINLESEN.md,4:3,L70,a,"Foto-Station, Schritt 1 Seite 1",P1,sm24-l70-foto-seite-1.webp,src/bilder/leistungen/,"Funkschlüssel flach von oben, die glatten Tasten zeigen zur Kamera","Medien-Paket 21.12.2026, Katalog M09"
-M2112-NEU,2,L71a,-,-,M2112:M10,meeting-2026-12-21/medien-paket/EINLESEN.md,4:3,L71,a,"Foto-Station, Schritt 2 Seite 2",P1,sm24-l71-foto-seite-2.webp,src/bilder/leistungen/,"Derselbe Funkschlüssel gewendet, die glatte Rückseite zeigt zur Kamera","Medien-Paket 21.12.2026, Katalog M10"
 ```
 
 ## 7 · Weitere Marken aus dem Fahrzeugkatalog

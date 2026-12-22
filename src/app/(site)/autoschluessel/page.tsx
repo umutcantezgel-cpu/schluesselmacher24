@@ -234,7 +234,7 @@ const ZUM_NACHLESEN = [
   { href: '/autoschluessel/anfrage', label: 'Termin anfragen', description: 'Kostenlos anfragen, nach der Prüfung Termin buchen' },
   { href: '/autoschluessel/marken', label: 'Marken und Modelle', description: 'Schlüsselarten je Fahrzeug nachschlagen' },
   { href: '/schluessel-nach-vorlage', label: 'Schlüssel nach Vorlage', description: 'Für Schlüssel ohne Fahrzeugbezug' },
-  { href: '/service-und-termin/terminstatus', label: 'Terminstatus', description: 'Stand Ihres Auftrags abrufen' },
+  { href: '/service-und-termin/terminstatus', label: 'Terminstatus', description: 'Stand Ihres Auftrags ansehen' },
 ];
 
 const AUFBAU_TEXTE: Record<number, { text: string; links: { href: string; label: string }[] }> = {

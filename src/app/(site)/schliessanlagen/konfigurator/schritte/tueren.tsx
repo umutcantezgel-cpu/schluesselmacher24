@@ -1,6 +1,15 @@
 'use client';
 
-import { DOPPELZYLINDER, TUEREN_HOECHSTENS, VORHANGSCHLOSS, type DoorEntry, type DoorTypeOption } from '@/lib/projektanfrage/schliessanlage-daten';
+import { useId } from 'react';
+
+import {
+  DOPPELZYLINDER,
+  TUEREN_HOECHSTENS,
+  VORHANGSCHLOSS,
+  type DoorEntry,
+  type DoorTypeOption,
+  type ProjectData,
+} from '@/lib/projektanfrage/schliessanlage-daten';
 import { bauformWechsel, gefahrenfunktionEinseitig, masseFuer, mitNeuerTuer, ohneTuer } from '@/lib/projektanfrage/schliessanlage-plan';
 import type { InfoHint } from '@/lib/types';
 import { Field } from '@/components/forms/field';
@@ -62,7 +71,7 @@ export function SchrittTueren({ flow, doorTypes, measuringInfo }: { flow: Ablauf
               nummer={index + 1}
               doorTypes={doorTypes}
               measuringInfo={measuringInfo}
-              einseitig={gefahrenfunktionEinseitig(door, d.desiredSystem)}
+              marke={d.desiredSystem}
               onChange={(patch) => flow.update({ doors: d.doors.map((x) => (x.uid === door.uid ? { ...x, ...patch } : x)) })}
             />
           </ListRow>
@@ -90,22 +99,31 @@ function TuerFelder({
   nummer,
   doorTypes,
   measuringInfo,
-  einseitig,
+  marke,
   onChange,
 }: {
   door: DoorEntry;
   nummer: number;
   doorTypes: DoorTypeOption[];
   measuringInfo: InfoHint;
-  einseitig: boolean;
+  marke: ProjectData['desiredSystem'];
   onChange: (patch: Partial<DoorEntry>) => void;
 }) {
   const { masseA, masseB } = masseFuer(doorTypes, door.type);
+  const einseitig = gefahrenfunktionEinseitig(door, marke);
+  // ABUS führt 27 mm nicht, dafür 28/32 bis 28/47 (REQ-24). Die Maßreihen je Marke klärt der Inhaber: Hinweis, keine Sperre.
+  const abusHinweis = marke === 'abus' && masseA.includes(27);
+  const hinweisId = useId();
 
   const mass = (label: string, feld: 'measureA' | 'measureB', liste: number[], info?: InfoHint) => (
     <Field label={label} info={info}>
       {({ id }) => (
-        <Select id={id} value={door[feld]} onChange={(e) => onChange({ [feld]: e.target.value })}>
+        <Select
+          id={id}
+          aria-describedby={abusHinweis ? hinweisId : undefined}
+          value={door[feld]}
+          onChange={(e) => onChange({ [feld]: e.target.value })}
+        >
           <option value="">Noch nicht gemessen</option>
           {liste.map((mm) => (
             <option key={mm} value={mm}>
@@ -144,8 +162,13 @@ function TuerFelder({
       )}
       {masseA.length > 0 && mass('Maß außen', 'measureA', masseA, measuringInfo)}
       {masseB.length > 0 && mass('Maß innen', 'measureB', masseB)}
+      {abusHinweis && (
+        <p id={hinweisId} className="text-small text-foreground-muted sm:col-span-full">
+          ABUS führt 27 mm nicht. Die verkürzten Maße 28/32 bis 28/47 mm tragen Sie bitte unter „Bemerkung“ ein.
+        </p>
+      )}
 
-      <Field label="Anzahl" info={HINT_ANZAHL} className="lg:max-xl:self-start xl:col-start-5">
+      <Field label="Anzahl" info={HINT_ANZAHL} className="lg:max-xl:self-start xl:col-start-5 xl:row-start-1">
         {({ id }) => <QuantityInput id={id} label={`Anzahl für Tür ${nummer}`} value={door.qty} min={0} max={500} onChange={(qty) => onChange({ qty })} />}
       </Field>
 
@@ -162,6 +185,7 @@ function TuerFelder({
               <span className="block font-semibold text-foreground">Mit Not- und Gefahrenfunktion</span>
               Sie können von außen aufschließen, auch wenn innen ein Schlüssel steckt.
               {einseitig && ' Bei 27 mm gibt es diese Funktion bei BKS nur einseitig von außen. Das berücksichtigen wir im Angebot.'}
+              {einseitig && door.measureB === '27' && ' Die kurze Seite mit 27 mm liegt dabei immer außen, nicht innen. Bitte prüfen Sie Ihre Maße.'}
             </span>
           </label>
         </div>

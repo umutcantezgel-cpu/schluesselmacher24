@@ -3,6 +3,7 @@ import type {
   CylinderForm,
   CylinderFormOption,
   CylinderFunctionOption,
+  CylinderLineItem,
   CylinderManufacturer,
   CylinderOrderDraft,
 } from '@/lib/types';
@@ -44,6 +45,14 @@ export function gewaehlterHersteller(
   return aktiveHersteller(catalog).find((hersteller) => hersteller.id === draft.manufacturerId);
 }
 
+/** Name des gewählten Herstellers: aus dem Katalog oder als Angabe ohne Preiswirkung (FA-SHOP-04B). */
+export function herstellerName(
+  draft: Pick<CylinderOrderDraft, 'manufacturerId' | 'herstellerAngabe'>,
+  catalog: Pick<CylinderCatalog, 'manufacturers'>,
+): string | undefined {
+  return gewaehlterHersteller(draft, catalog)?.name ?? draft.herstellerAngabe?.trim();
+}
+
 /** Liefert der Hersteller diese Bauform? Eine leere Liste heißt: alle Bauformen. */
 export function herstellerFuehrtBauform(hersteller: CylinderManufacturer | undefined, form: CylinderForm): boolean {
   return !hersteller || hersteller.forms.length === 0 || hersteller.forms.includes(form);
@@ -67,6 +76,17 @@ export const KURZMASS_MM = 27;
 export const KURZMASS_OHNE_GEFAHRENFUNKTION =
   `Mit ${KURZMASS_MM} mm ist die Not- und Gefahrenfunktion hier nicht möglich. Bitte wählen Sie ein längeres Maß oder die Standardfunktion.`;
 
+/** Meldung und Hinweis zu 27 mm bei ABUS, gleich in Konfigurator, Warenkorb und Kasse (REQ-24: „nicht 27/30“). */
+export const ABUS_OHNE_KURZMASS =
+  `Bei ABUS gibt es ${KURZMASS_MM} mm nicht. Bitte wählen Sie ein längeres Maß. Die verkürzten Maße 28/32 bis 28/47 mm finden Sie bei ABUS Magtec.`;
+
+const istAbus = (hersteller: string | undefined): boolean => /^abus\b/i.test(hersteller?.trim() ?? '');
+
+/** Trägt dieser Zylinder bei der Herstellerangabe ABUS noch das Maß 27 mm, außen oder innen? */
+export function abusMitKurzmass(item: Pick<CylinderLineItem, 'measureAMm' | 'measureBMm'>, hersteller: string | undefined): boolean {
+  return istAbus(hersteller) && [item.measureAMm, item.measureBMm].some((mm) => mm !== undefined && mm <= KURZMASS_MM);
+}
+
 /**
  * Hat ein Doppelzylinder mit dieser Funktion eine Gefahrenfunktion? Der Katalog unterscheidet nicht zwischen ein- und
  * beidseitig; darum gilt für ihn die strengere Regel. Beim Knaufzylinder gibt es sie nur einseitig.
@@ -75,10 +95,14 @@ function mitGefahrenfunktion(form: CylinderForm, fn: Pick<CylinderFunctionOption
   return form === 'doppelzylinder' && fn !== undefined && /gefahr/i.test(`${fn.id} ${fn.label}`);
 }
 
-/** Wählbare Maße einer Bauform zu einer Funktion: mit Gefahrenfunktion ohne das verkürzte Maß. */
-export function masseZurFunktion(form: CylinderFormOption, fn: Pick<CylinderFunctionOption, 'id' | 'label'> | undefined): number[] {
+/** Wählbare Maße einer Bauform zu Funktion und Hersteller: mit Gefahrenfunktion und bei ABUS ohne das verkürzte Maß. */
+export function masseZurFunktion(
+  form: CylinderFormOption,
+  fn: Pick<CylinderFunctionOption, 'id' | 'label'> | undefined,
+  hersteller?: string,
+): number[] {
   const werte = measureOptions(form);
-  return mitGefahrenfunktion(form.id, fn) ? werte.filter((mm) => mm > KURZMASS_MM) : werte;
+  return mitGefahrenfunktion(form.id, fn) || istAbus(hersteller) ? werte.filter((mm) => mm > KURZMASS_MM) : werte;
 }
 
 /**
@@ -88,6 +112,7 @@ export function masseZurFunktion(form: CylinderFormOption, fn: Pick<CylinderFunc
 export function validateCylinderDraft(draft: CylinderOrderDraft, catalog: CylinderCatalog): string | null {
   if (draft.items.length === 0) return 'Die Zusammenstellung enthält keinen Zylinder.';
 
+  const hersteller = herstellerName(draft, catalog);
   let cylinders = 0;
   for (const item of draft.items) {
     const form = catalog.forms.find((f) => f.id === item.form && f.active);
@@ -102,6 +127,7 @@ export function validateCylinderDraft(draft: CylinderOrderDraft, catalog: Cylind
     } else if (item.measureBMm !== undefined) {
       return `${form.label} hat nur ein Maß.`;
     }
+    if (abusMitKurzmass(item, hersteller)) return ABUS_OHNE_KURZMASS;
 
     if (item.functionId) {
       const fn = catalog.functions.find((f) => f.id === item.functionId && f.active);

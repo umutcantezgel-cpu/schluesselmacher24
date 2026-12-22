@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { defaults } from '@/lib/data/defaults';
 import {
+  ABUS_OHNE_KURZMASS,
   ERWEITERBAR_OPTION_ID,
   KURZMASS_OHNE_GEFAHRENFUNKTION,
   masseZurFunktion,
@@ -66,6 +67,42 @@ describe('27 mm und Gefahrenfunktion (REQ-23)', () => {
     // Beim Knaufzylinder ist die Gefahrenfunktion einseitig, 27 mm bleibt wählbar.
     const knauf = katalog.forms.find((f) => f.id === 'knaufzylinder')!;
     expect(masseZurFunktion(knauf, funktion('not-gefahr'))).toContain(27);
+  });
+});
+
+describe('27 mm und Herstellerangabe ABUS (REQ-24: „nicht 27/30“)', () => {
+  const doppel = (measureAMm: number, measureBMm: number, functionId = 'standard'): CylinderOrderDraft['items'] => [
+    { uid: 'a', form: 'doppelzylinder', measureAMm, measureBMm, functionId, qty: 1 },
+  ];
+
+  it('die Kasse lehnt 27 mm bei ABUS in jeder Bauform und Funktion ab, außen wie innen', () => {
+    const angabe = { ...entwurf, herstellerAngabe: 'ABUS' };
+    const mit27: Array<CylinderOrderDraft['items']> = [
+      doppel(27, 30),
+      doppel(30, 27),
+      doppel(27, 35, 'not-gefahr'),
+      [{ uid: 'k', form: 'knaufzylinder', measureAMm: 27, measureBMm: 30, functionId: 'standard', qty: 1 }],
+      [{ uid: 'h', form: 'halbzylinder', measureAMm: 27, qty: 1 }],
+      [...doppel(30, 30), { uid: 'z', form: 'doppelzylinder', measureAMm: 27, measureBMm: 40, functionId: 'standard', qty: 1 }],
+    ];
+    for (const items of mit27) expect(validateCylinderDraft({ ...angabe, items }, katalog), JSON.stringify(items)).toBe(ABUS_OHNE_KURZMASS);
+    expect(validateCylinderDraft({ ...angabe, items: doppel(30, 30) }, katalog)).toBeNull();
+    // Mit einem Hersteller des Katalogs gilt dieselbe Regel.
+    expect(validateCylinderDraft({ ...entwurf, manufacturerId: 'abus', items: doppel(27, 30) }, mitHersteller)).toBe(ABUS_OHNE_KURZMASS);
+  });
+
+  it('ohne Angabe und bei anderen Herstellern bleibt 27 mm mit Standardfunktion bestellbar', () => {
+    for (const herstellerAngabe of [undefined, 'BKS']) {
+      expect(validateCylinderDraft({ ...entwurf, herstellerAngabe, items: doppel(27, 30) }, katalog), herstellerAngabe).toBeNull();
+    }
+  });
+
+  it('die Auswahl zeigt bei ABUS in keiner Bauform 27 mm, der Hinweis nennt die verkürzten Maße', () => {
+    for (const form of katalog.forms) {
+      expect(masseZurFunktion(form, undefined, 'ABUS'), form.id).toEqual(measureOptions(form).filter((mm) => mm !== 27));
+      expect(masseZurFunktion(form, undefined, 'BKS'), form.id).toEqual(measureOptions(form));
+    }
+    expect(ABUS_OHNE_KURZMASS).toContain('28/32 bis 28/47 mm finden Sie bei ABUS Magtec');
   });
 });
 

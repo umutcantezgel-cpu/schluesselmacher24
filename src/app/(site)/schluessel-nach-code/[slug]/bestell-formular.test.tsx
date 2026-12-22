@@ -389,7 +389,7 @@ describe('Drei Schlüsselfotos im Code-Weg (REQ-16)', () => {
     expect(knopfMitText('In den Warenkorb')?.disabled).toBe(false);
     await inDenWarenkorb();
     expect(spy.mock.calls[0][0]).toMatchObject({ photoRefs: [] });
-    expect(spy.mock.calls[0][0]).not.toHaveProperty('note');
+    expect(spy.mock.calls[0][0]).not.toHaveProperty('sicherungskarte');
   });
 
   it('die Fotos landen mit Steckplatz, Kennung und Einmal-Schlüssel im Warenkorb', async () => {
@@ -483,10 +483,11 @@ describe('Sicherungskarte von beiden Seiten (REQ-18, R13)', () => {
     const eingabe = spy.mock.calls[0][0] as CodeEingabe;
     expect(eingabe.photoRefs!.map((ref) => `${ref.category}:${ref.steckplatz}`)).toEqual(['sicherungskarte:sicherungskarte', 'sicherungskarte:sicherungskarte']);
     expect(new Set(eingabe.photoRefs!.map((ref) => ref.storageKey)).size).toBe(2);
-    expect(eingabe.note).toBe('Sicherungskarte: vorhanden, Foto liegt bei');
+    // Die Antwort geht als eigenes Feld mit; den Satz für die Werkstatt bildet der Server.
+    expect(eingabe.sicherungskarte).toBe('ja');
   });
 
-  it('„Weiß ich nicht“ hält nicht auf und geht als Vermerk mit; Kartenfotos eines früheren „Ja“ bleiben draußen', async () => {
+  it('„Weiß ich nicht“ hält nicht auf und geht als Antwort mit; Kartenfotos eines früheren „Ja“ bleiben draußen', async () => {
     rendern({ line: FREIWILLIG });
     tippe(codeFeld(), LINIE.codeExample);
     antworte('ja');
@@ -494,7 +495,7 @@ describe('Sicherungskarte von beiden Seiten (REQ-18, R13)', () => {
     antworte('unklar');
     expect(behaelter.textContent).not.toContain(TITEL);
     await inDenWarenkorb();
-    expect(spy.mock.calls[0][0]).toMatchObject({ photoRefs: [], note: 'Sicherungskarte: unklar, bitte prüfen' });
+    expect(spy.mock.calls[0][0]).toMatchObject({ photoRefs: [], sicherungskarte: 'unklar' });
   });
 });
 

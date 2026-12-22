@@ -175,6 +175,32 @@ describe('Startwert-Abgleich', () => {
     expect(await firma()).toMatchObject({ ustId: 'DE 999999999', steuernummer: '12/345/67890' });
     await db.execute(sql`UPDATE einstellungen SET firma_ust_id = 'DE282140471', firma_steuernummer = '039/863/00160'`);
   });
+
+  it('hebt den Messhinweis der Zylinder von beiden früheren Fassungen auf die neue und lässt eigene Texte stehen (M-2112)', async () => {
+    const db = payload.db.drizzle as unknown as { execute: (q: ReturnType<typeof sql>) => Promise<unknown> };
+    const katalog = async () => payload.findGlobal({ slug: 'zylinderkatalog', depth: 0 });
+    const ohneStand = ({ updatedAt, ...rest }: Awaited<ReturnType<typeof katalog>>) => (void updatedAt, rest);
+    const neu = (await dateien.read('cylinderCatalog')).measuringInfo.body;
+    expect(neu).toMatch(/möglichst nicht mehr als 3\smm überstehen/);
+    const mitKomma = neu.slice(0, neu.indexOf(' Außen sollte der Zylinder'));
+    const mitStrich = mitKomma.replace('Ende des Zylinders, einmal', 'Ende des Zylinders — einmal');
+    expect(new Set([neu, mitKomma, mitStrich]).size).toBe(3);
+    const vorher = ohneStand(await katalog());
+    expect(vorher.messInfo.text).toBe(neu);
+
+    for (const frueher of [mitStrich, mitKomma]) {
+      await db.execute(sql`UPDATE zylinderkatalog SET mess_info_text = ${frueher}`);
+      await inhalteUebernehmen(payload, { startwerte: [] });
+      // Nur dieses Feld folgt: Titel, Bauformen, Preise und alles Weitere bleiben, wie sie waren.
+      expect(ohneStand(await katalog())).toEqual(vorher);
+    }
+
+    const eigener = `${mitKomma} Fragen Sie uns gern.`;
+    await db.execute(sql`UPDATE zylinderkatalog SET mess_info_text = ${eigener}`);
+    await inhalteUebernehmen(payload, { startwerte: [] });
+    expect((await katalog()).messInfo.text).toBe(eigener);
+    await db.execute(sql`UPDATE zylinderkatalog SET mess_info_text = ${neu}`);
+  });
 });
 
 describe('Beispiel-Einträge (A-046)', () => {

@@ -4,7 +4,9 @@ import { einstellungenZuPayload } from '../../lib/data/payload-mapping';
 import { formatCents } from '../../lib/format';
 import { einstellungenMitWerkstatt } from '../../lib/rechtliches/test-hilfen';
 import { hashToken } from '../../lib/server/access-token';
+import { SCHLIESSANLAGE_QUELLE } from '../../lib/projektanfrage/schliessanlage-daten';
 import type { Vorgaenge } from '../../payload-types';
+import { SCHLIESSANLAGE_EINGABE } from '@/test/projektanfrage-eingaben';
 import { bestaetigungSendenHandler } from './bestaetigung-senden';
 import {
   MELDUNG_TERMIN_FREIGEGEBEN,
@@ -62,7 +64,7 @@ function req(user: unknown = TEAM) {
 const vor = (args: Record<string, unknown>) => vorgangVorAenderung(args as never) as Partial<Vorgaenge>;
 const nach = (args: Record<string, unknown>) => vorgangNachAenderung(args as never) as Promise<Vorgaenge>;
 
-const gesendet: Array<{ an: string[]; betreff: string; schluessel?: string }> = [];
+const gesendet: Array<{ an: string[]; betreff: string; schluessel?: string; text: string; anhaenge?: string[] }> = [];
 
 beforeEach(() => {
   gesendet.length = 0;
@@ -76,7 +78,13 @@ beforeEach(() => {
     'fetch',
     vi.fn(async (_url: string, init: RequestInit) => {
       const body = JSON.parse(init.body as string);
-      gesendet.push({ an: body.to, betreff: body.subject, schluessel: (init.headers as Record<string, string>)['Idempotency-Key'] });
+      gesendet.push({
+        an: body.to,
+        betreff: body.subject,
+        schluessel: (init.headers as Record<string, string>)['Idempotency-Key'],
+        text: body.text,
+        anhaenge: body.attachments?.map((a: { filename: string }) => a.filename),
+      });
       return new Response(JSON.stringify({ id: 're_1' }), { status: 200 });
     }),
   );
@@ -431,6 +439,25 @@ describe('POST /api/vorgaenge/:id/bestaetigung-senden', () => {
     expect(daten.mails?.[0]).toMatchObject({ art: 'eingang-kunde', ergebnis: 'gesendet' });
     expect(daten.notizen?.at(-1)?.text).toContain('erneut gesendet (Mina Saad)');
     expect(hashToken('irgendwas')).not.toBe(daten.zugriffsHash);
+  });
+
+  it('hängt bei Schließanlagen den Schließplan wieder an, sonst nichts (REQ-37)', async () => {
+    const r = req();
+    r.payload.findByID.mockResolvedValueOnce(
+      doc({
+        nummer: 'SM24-P-2026-0004',
+        art: 'projekt',
+        bereich: 'schliessanlagen',
+        prozess: 'projektkonfigurator',
+        zahlung: undefined,
+        daten: { ...SCHLIESSANLAGE_EINGABE, quelle: SCHLIESSANLAGE_QUELLE },
+      } as Partial<Vorgaenge>),
+    );
+    expect((await aufruf(r)).status).toBe(200);
+    r.payload.findByID.mockResolvedValueOnce(doc());
+    expect((await aufruf(r)).status).toBe(200);
+    expect(gesendet.map((mail) => mail.anhaenge)).toEqual([['Schliessplan-SM24-P-2026-0004.pdf'], undefined]);
+    expect(gesendet.map((mail) => mail.text.includes('Ihr Schließplan hängt als PDF an dieser E-Mail'))).toEqual([true, false]);
   });
 
   it('behält den alten Link, wenn die Mail scheitert', async () => {

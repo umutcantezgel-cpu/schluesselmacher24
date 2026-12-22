@@ -82,7 +82,7 @@ const TRUST_POINTS = [
     body: 'Vor der Terminbestätigung sagen wir Ihnen, was machbar ist und was es kostet.',
   },
   {
-    title: 'Stand selbst abrufen',
+    title: 'Stand selbst ansehen',
     body: 'Jeder Auftrag bekommt eine Vorgangsnummer. Mit ihr und Ihrer E-Mail-Adresse sehen Sie den Stand selbst nach.',
   },
   {

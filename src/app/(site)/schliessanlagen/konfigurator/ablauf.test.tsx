@@ -149,6 +149,8 @@ describe('Projektkonfigurator Schließanlage: Bedienung (REQ-43)', () => {
     fuellen(feld('E-Mail'), 'erika@example.org');
     fuellen(feld('Telefon'), '0301234567');
     expect(knopf('Projekt absenden').disabled).toBe(true);
+    // REQ-37: Der Plan kommt nach dem Absenden auch per E-Mail (Anhang der Eingangsbestätigung).
+    expect(text()).toContain('Danach bekommen Sie den Plan auch mit der Eingangsbestätigung per E-Mail.');
     klick([...behaelter.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].at(-1)!);
     await act(async () => knopf('Projekt absenden').click());
     expect(text()).toContain('SM24-P-2026-0001');
@@ -295,8 +297,36 @@ describe('Projektkonfigurator Schließanlage: Bedienung (REQ-43)', () => {
     expect(erste.textContent).not.toContain('nur einseitig von außen');
     fuellen(feld<HTMLSelectElement>('Maß innen', erste), '27');
     expect(erste.textContent).toContain('Bei 27 mm gibt es diese Funktion bei BKS nur einseitig von außen.');
+    // Die kurze Seite liegt immer außen (REQ-23): 27 mm innen ist meist vertauscht gemessen.
+    const vertauscht = 'Die kurze Seite mit 27 mm liegt dabei immer außen, nicht innen. Bitte prüfen Sie Ihre Maße.';
+    expect(erste.textContent).toContain(vertauscht);
+    fuellen(feld<HTMLSelectElement>('Maß innen', erste), '35');
+    fuellen(feld<HTMLSelectElement>('Maß außen', erste), '27');
+    expect(erste.textContent).toContain('nur einseitig von außen');
+    expect(erste.textContent).not.toContain(vertauscht);
     fuellen(feld<HTMLSelectElement>('Bauform', erste), 'halbzylinder');
     expect(stand().doors[0].gefahrenfunktion).toBe(false);
+  });
+
+  it('REQ-24: bei ABUS nennt der Hinweis am Maß die verkürzten Maße; andere Marken und das Vorhangschloss haben keinen', () => {
+    const satz = 'ABUS führt 27 mm nicht. Die verkürzten Maße 28/32 bis 28/47 mm tragen Sie bitte unter „Bemerkung“ ein.';
+    oeffnen('tueren', { ...ZWEI_TUEREN, desiredSystem: 'abus' });
+    const [erste] = zeilen();
+    expect(erste.textContent).toContain(satz);
+    for (const name of ['Maß außen', 'Maß innen']) {
+      const hinweisId = feld<HTMLSelectElement>(name, erste).getAttribute('aria-describedby')!;
+      expect(document.getElementById(hinweisId)?.textContent, name).toBe(satz);
+    }
+    // Hinweis, keine Sperre: Die Maßreihen je Marke sind noch offen.
+    expect(optionen(feld<HTMLSelectElement>('Maß außen', erste))).toContain('27 mm');
+    fuellen(feld<HTMLSelectElement>('Bauform', erste), 'vorhangschloss');
+    expect(erste.textContent).not.toContain(satz);
+  });
+
+  it('REQ-24: bei BKS und ohne Vorgabe steht kein ABUS-Hinweis am Maß', () => {
+    oeffnen('tueren', { ...ZWEI_TUEREN, desiredSystem: 'bks' });
+    expect(text()).not.toContain('ABUS führt');
+    expect(feld('Maß außen', zeilen()[0]).getAttribute('aria-describedby')).toBeNull();
   });
 
   it('REQ-43g: „Fertig, weiter“ und „Weitere … hinzufügen“ sind klar getrennt', () => {

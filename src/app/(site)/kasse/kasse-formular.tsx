@@ -16,6 +16,7 @@ import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { aufstellungZeilen, preisAufstellung } from '@/lib/zylindersystem/kern';
 import { LIEFERLAND, istMassbestellung, istSonderanfertigung } from '@/lib/kasse';
+import { korbSperre } from '@/lib/korb-sperre';
 import { standardPreisdaten, varianteBezeichnung, varianteNachId, zusatzschluesselText } from '@/lib/varianten';
 import { aktionMelden } from '@/lib/statistik';
 import type {
@@ -205,6 +206,8 @@ export function KasseFormular({
   // Schlüssel nach Code und Zylinder werden nach Kundenangaben gefertigt — nur dann ist der Hinweis nötig.
   const mitAnfertigung = positionen.some(istSonderanfertigung);
   const mitMassen = positionen.some(istMassbestellung);
+  // Die Schublade führt direkt hierher: Was der Warenkorb sperrt, steht vor dem Ausfüllen da, nicht erst nach dem Absenden.
+  const gesperrt = items.some((item) => korbSperre(item, { codeLines, standardArticles, catalog, pz88, magtec }) !== null);
 
   const cart: Cart = useMemo(
     // Der Zeitstempel wird erst beim Absenden auf dem Server gesetzt.
@@ -439,6 +442,16 @@ export function KasseFormular({
     <form onSubmit={absenden} noValidate className="relative grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-gutter lg:col-span-12">
       <SchutzFelder schutz={schutz} />
       <div className="space-y-10 lg:col-span-7">
+        {gesperrt && (
+          <Alert tone="warning" title="Eine Position ist so nicht bestellbar">
+            Bitte prüfen Sie zuerst Ihren{' '}
+            <Link href="/warenkorb" className="font-semibold text-accent hover:underline">
+              Warenkorb
+            </Link>
+            . Dort steht an der Position, was zu tun ist.
+          </Alert>
+        )}
+
         {nimmtAn && !paymentConfigured && (
           <Alert tone="warning" title="Online bezahlen geht zurzeit nicht">
             Sie können trotzdem bestellen. Die Zahlung steht dann auf „offen“. Wir melden uns

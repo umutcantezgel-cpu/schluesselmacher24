@@ -1,6 +1,6 @@
 {
   "paket": "meeting-2026-12-21-medien",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "quelle": "Meeting-Aufnahme 21.12.2026 (REQ-02, REQ-06, REQ-19, REQ-20, REQ-33, REQ-39, REQ-52, REQ-54, REQ-64)",
   "hinweis_rechte": "Standardmaessig typgetreu und logofrei (R11/R12). Echte Markenlogos/Herstellerfotos erst nach schriftlicher Freigabe durch den Inhaber ersetzen.",
   "konten_modus": "5 bestehende offene Gemini-Tabs in der vorhandenen Tab-Gruppe wiederverwenden; keine neuen Gemini-Tabs oeffnen; K3 (/u/9/) nie fuer W=true!",
@@ -19,7 +19,9 @@
         { "id": "M05", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/M05.txt", "beschreibung": "Makro: Praegeflaeche am Schluesselkopf (Beispiel wo Code steht)" },
         { "id": "M06", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/app/(site)/schluessel-nach-code/", "prompt": "p/M06.txt", "beschreibung": "Geoeffneter Briefkasten mit blankem Innen-Aufkleber" },
         { "id": "M07", "typ": "foto", "format": "4:3", "W": false, "haende": true, "ziel": "src/components/autoschluessel/schluessel-fotos.tsx", "prompt": "p/M07.txt", "beschreibung": "Handy fotografiert Schluessel frontal auf Spitze" },
-        { "id": "M08", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/components/forms/upload-beispiel.tsx", "prompt": "p/M08.txt", "beschreibung": "Sicherungskarte neutral, Vorder- und Rueckseite auf Tisch" }
+        { "id": "M08", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/components/forms/upload-beispiel.tsx", "prompt": "p/M08.txt", "beschreibung": "Sicherungskarte neutral, Vorder- und Rueckseite auf Tisch" },
+        { "id": "M09", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/components/autoschluessel/schluessel-fotos.tsx", "prompt": "p/M09.txt", "beschreibung": "Funkschluessel Seite 1, Tastenseite zur Kamera" },
+        { "id": "M10", "typ": "foto", "format": "4:3", "W": false, "haende": false, "ziel": "src/components/autoschluessel/schluessel-fotos.tsx", "prompt": "p/M10.txt", "beschreibung": "Derselbe Funkschluessel gewendet, Seite 2 (im selben Chat direkt nach M09)" }
       ]
     },
     {

@@ -1081,6 +1081,19 @@ const GLOBAL_ABGLEICH: Partial<Record<keyof typeof GLOBAL_ERGAENZUNGEN, Record<s
     'firma.ustId': ['DE 282140471'],
     'firma.steuernummer': ['03986300160'],
   },
+  // M-2112: Der Messhinweis nennt den höchsten Überstand am Beschlag. Mit Datenbank liest die Seite den Text von dort.
+  zylinderkatalog: {
+    'messInfo.text': [
+      'Gemessen wird immer von der Mitte der Stulpschraube bis zum äußeren Ende des Zylinders — einmal nach '
+        + 'außen (Maß A) und einmal nach innen (Maß B). Messen Sie den eingebauten Zylinder oder legen Sie den '
+        + 'ausgebauten Zylinder an ein Lineal. Ein zu kurzer Zylinder lässt sich nicht sicher schließen, ein zu '
+        + 'langer steht vor und lässt sich leichter angreifen.',
+      'Gemessen wird immer von der Mitte der Stulpschraube bis zum äußeren Ende des Zylinders, einmal nach '
+        + 'außen (Maß A) und einmal nach innen (Maß B). Messen Sie den eingebauten Zylinder oder legen Sie den '
+        + 'ausgebauten Zylinder an ein Lineal. Ein zu kurzer Zylinder lässt sich nicht sicher schließen, ein zu '
+        + 'langer steht vor und lässt sich leichter angreifen.',
+    ],
+  },
 };
 
 /**

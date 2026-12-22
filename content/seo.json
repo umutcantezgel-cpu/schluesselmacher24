@@ -311,13 +311,13 @@
   {
     "route": "schluessel-nach-code",
     "headline": "Schlüssel nach Code",
-    "subline": "Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.",
+    "subline": "Für Haustür (Profilzylinder), Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.",
     "intro": "Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Schlüssel nach Code bestellen",
-      "description": "Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.",
+      "description": "Für Haustür, Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.",
       "internalLinks": [
         {
           "href": "/schluessel-nach-vorlage",
@@ -514,7 +514,7 @@
         },
         {
           "href": "/service-und-termin/terminstatus",
-          "label": "Terminstatus abrufen"
+          "label": "Stand Ihres Auftrags ansehen"
         }
       ],
       "socialImage": {

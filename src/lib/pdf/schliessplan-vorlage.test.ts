@@ -51,6 +51,9 @@ describe('Schließplan zum Ausfüllen (REQ-37)', () => {
     expect(senden.text).toContain('schluesselmacher24.de/schliessanlagen/konfigurator');
     // Wer das Blatt ausgefüllt hat, tippt im Konfigurator nichts doppelt.
     expect(senden.text).toContain('In den Schritten Türen und Schlüssel genügt dann je eine Zeile, zum Beispiel „siehe Plan“.');
+    // Zurück kommt der eingetragene Plan als PDF, nie die hochgeladene Datei (pdf/schliessplan-kopie.ts).
+    expect(senden.text).toContain('Eingangsbestätigung per E-Mail. Daran hängt der Schließplan, den Sie im Konfigurator eingetragen haben, als PDF.');
+    expect(senden.text).toContain('Die hochgeladene Datei schicken wir nicht zurück.');
   });
 
   it('jedes Feld hat einen eigenen, sprechenden Namen', async () => {

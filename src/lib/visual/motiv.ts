@@ -116,7 +116,7 @@ export function fachIconFuerMotiv(motif: string | undefined | null): FachIconNam
   const voll = normalisieren(motif);
   const t = ohneArt(voll);
   if (hat(t, 'video', 'kamera')) return 'videoueberwachung';
-  if (hat(t, 'panik')) return 'panik-alarmtaster';
+  if (hat(t, 'panik')) return 'panik-fluchttuer';
   if (hat(t, 'alarm', 'melder')) return 'alarmtechnik';
   if (hat(t, 'aussenhaut')) return 'aussenhautsicherung';
   if (hat(t, 'mechanischer schutz', 'mechanische sicherung')) return 'mechanischer-schutz';
@@ -137,7 +137,7 @@ export function fachIconFuerMotiv(motif: string | undefined | null): FachIconNam
 export type FachIconName =
   | 'videoueberwachung'
   | 'alarmtechnik'
-  | 'panik-alarmtaster'
+  | 'panik-fluchttuer'
   | 'aussenhautsicherung'
   | 'mechanischer-schutz'
   | 'kombinierte-konzepte'

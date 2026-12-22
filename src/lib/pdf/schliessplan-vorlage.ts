@@ -10,7 +10,7 @@ export const SCHLIESSPLAN_VORLAGE_PFAD = '/schliessanlagen/schliessplan-vorlage.
 export const SCHLIESSPLAN_VORLAGE_DATEINAME = 'Schliessplan-zum-Ausfuellen.pdf';
 
 /** Stand des Blatts; erscheint im Kopf und in den Metadaten. */
-export const SCHLIESSPLAN_VORLAGE_STAND = new Date('2026-12-21T12:00:00+01:00');
+export const SCHLIESSPLAN_VORLAGE_STAND = new Date('2026-12-22T12:00:00+01:00');
 
 /** Zeilen und Spalten der Vorlage: So viel passt lesbar auf zwei Seiten A4. */
 export const VORLAGE_TUEREN = 12;
@@ -79,7 +79,8 @@ export function schliessplanVorlageBlatt(): Blatt {
         text:
           'Laden Sie den ausgefüllten Plan unter schluesselmacher24.de/schliessanlagen/konfigurator im Schritt Unterlagen hoch, '
           + 'als PDF oder als Foto. In den Schritten Türen und Schlüssel genügt dann je eine Zeile, zum Beispiel „siehe Plan“. '
-          + 'Sie bekommen automatisch eine Eingangsbestätigung per E-Mail.',
+          + 'Nach dem Absenden bekommen Sie automatisch eine Eingangsbestätigung per E-Mail. Daran hängt der Schließplan, den '
+          + 'Sie im Konfigurator eingetragen haben, als PDF. Die hochgeladene Datei schicken wir nicht zurück.',
       },
     ],
     fuss: 'Schließplan zum Ausfüllen von schluesselmacher24.de. Dieses Blatt ist keine Bestellung.',

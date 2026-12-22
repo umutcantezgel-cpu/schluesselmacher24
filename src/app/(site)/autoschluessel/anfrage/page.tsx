@@ -79,7 +79,7 @@ const RELATED_LINKS = [
   },
   {
     href: '/service-und-termin/terminstatus',
-    label: 'Terminstatus abrufen',
+    label: 'Stand Ihres Auftrags ansehen',
     description: 'Stand eines bestehenden Vorgangs mit Nummer und E-Mail-Adresse.',
   },
   {

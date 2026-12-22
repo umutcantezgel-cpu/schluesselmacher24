@@ -313,6 +313,7 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     payload = { ...payload };
     delete payload[AUFTRAGSWEG_DATEN];
   }
+  // Schließplan-Planer (entfallen, REQ-36): nur noch für Browserfenster, die vor dem 22.12.2026 offen waren.
   if (data.kind === 'projekt' && payload.quelle === PLANER_QUELLE) {
     const vorgang = planerVorgang(payload, await getCollection('cylinderCatalog'));
     if (!vorgang.ok) {

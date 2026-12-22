@@ -159,8 +159,8 @@ const SYMBOLBILD_HINWEIS = 'Symbolbild.';
 
 /**
  * Beispielfotos der Fotoplätze (REQ-06), Seitenverhältnis 4:3, aus dem Medien-Paket vom 21.12.2026. Steht das Bild in
- * `formularbilder.ts`, ersetzt es die Zeichnung an jedem Weg. Für beide Seiten fehlt im Katalog noch ein Motiv
- * (Vorschlag M09 und M10); Schlüssel ohne Fahrzeug behalten dort ihre Zeichnung (`foto-plaetze-zylinder.ts`).
+ * `formularbilder.ts`, ersetzt es die Zeichnung an jedem Weg. Seite 1 und Seite 2 (M09, M10) zeigen einen
+ * Funkschlüssel; Schlüssel ohne Fahrzeug behalten dort ihre Zeichnung (`foto-plaetze-zylinder.ts`).
  */
 const BEISPIELFOTOS: Partial<Record<PhotoSlotDef['id'], MediaImage>> = {
   vorderseite: FORMULARBILDER.M09,

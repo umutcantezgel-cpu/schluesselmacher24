@@ -3,9 +3,9 @@
  * Rubriken-Modell (`nachweis`) und in unterlagen-pflicht.ts; hier steht, wann ein Weg sie verlangt:
  *
  * - Schlüssel nach Code: Ein Pflichtfoto der Codelinie ist der Nachweis der Rubrik, die
- *   Sicherungskarte eines geschützten Profils (heute ZY-02), von vorn und von hinten (REQ-18). Codelinien
- *   mit freiwilligem Foto bleiben, wie sie sind; die Kasse prüft die Karte auch auf dem Server. In der
- *   Code-Anfrage verlangt die Antwort „ja“ dieselben zwei Seiten.
+ *   Sicherungskarte eines geschützten Profils (heute ZY-02), von vorn und von hinten (REQ-18). Andere
+ *   Codelinien und die Code-Anfrage fragen nach der Karte; die Antwort „ja“ verlangt dieselben zwei Seiten.
+ *   Kasse und Anfrage prüfen sie auch auf dem Server (`kartenseitenPruefen`).
  * - Schlüssel nach Vorlage (Anfrage mit Fotos): Gehört der Schlüssel zu einer Anlage mit Sicherungskarte („ja“), ist ein
  *   Foto der Karte Pflicht. „Nein“ und „weiß ich nicht“ halten die Anfrage nicht auf; die Werkstatt
  *   prüft vor der Fertigung (die Antwort steht im Vorgang).
@@ -62,6 +62,29 @@ export function vorOrtOhneBerechtigung(payload: Record<string, unknown>): boolea
 /** Gültige Antwort aus dem payload, sonst leer (ältere Anfragen kennen die Frage nicht). */
 export function kartenAntwort(wert: unknown): KartenAntwort {
   return wert === 'ja' || wert === 'nein' || wert === 'unklar' ? wert : '';
+}
+
+/**
+ * Zeile zur Sicherungskarte für die Werkstatt, in der Bestellung und in der Produktionsliste (REQ-18, R13). Die Kasse
+ * speichert `''`, wenn die Linie nach der Karte fragt und die Antwort fehlt. Ohne Feld wurde nicht gefragt: `null`.
+ */
+export function kartenVermerk(wert: unknown): string | null {
+  if (wert === '') return 'nicht beantwortet, bitte prüfen';
+  const antwort = kartenAntwort(wert);
+  return antwort ? KARTEN_LABEL[antwort] : null;
+}
+
+/** Meldung zu einer Codeposition mit veralteter Antwort, gleich im Warenkorb und an der Kasse. */
+export const KARTENANTWORT_VERALTET =
+  'Ihre Angabe zur Sicherungskarte stammt aus einer früheren Fassung dieser Seite und lässt sich nicht mehr prüfen. '
+  + 'Bitte entfernen Sie den Schlüssel aus dem Warenkorb und legen Sie ihn noch einmal hinein.';
+
+/**
+ * Körbe aus der Zeit vor dem Feld `sicherungskarte` tragen die Antwort als freien Text in `note`. Sie bleiben lesbar,
+ * bestellt wird aber erst nach einer neuen, prüfbaren Antwort (REQ-18, R13).
+ */
+export function kartenAntwortVeraltet(position: { note?: string; sicherungskarte?: KartenAntwort }): boolean {
+  return Boolean(position.note?.trim()) && !position.sicherungskarte;
 }
 
 /**

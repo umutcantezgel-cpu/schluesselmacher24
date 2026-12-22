@@ -6,7 +6,7 @@ import { auftragsartFuerVorgang } from '@/lib/partner/leistungen';
 import { zylinderDetails } from '@/lib/cylinder-summary';
 import { priceCylinderOrder } from '@/lib/pricing';
 import { buildReference } from '@/lib/reference';
-import type { BusinessRecord, CylinderOrderDraft, TerminFreigabeInfo, UploadRef, UploadSteckplatz } from '@/lib/types';
+import type { BusinessRecord, CartItem, CylinderOrderDraft, TerminFreigabeInfo, UploadRef, UploadSteckplatz } from '@/lib/types';
 
 /* Eingaben aus dem Browser dürfen keine Beträge, Termine oder Bestellungen
  * setzen. Diese Tests rufen die öffentlichen Aktionen so auf, wie es ein
@@ -1927,19 +1927,80 @@ describe('submitOrder', () => {
     ]);
   });
 
-  it('übernimmt die Antwort zur Sicherungskarte in die Zusammenfassung des Vorgangs (REQ-18)', async () => {
+  describe('Antwort zur Sicherungskarte bei Linien ohne Kartenpflicht (REQ-18, R13)', () => {
     const line = testLinien().find((l) => l.photoUpload === 'optional' && l.active && !l.example)!;
-    const note = 'Sicherungskarte: unklar, bitte prüfen';
-    const result = await submitOrder({
-      items: [{ kind: 'code-schluessel', uid: 'k', codeLineId: line.id, code: line.codeExample, qty: 1, unitPriceCents: 1, photoRefs: [], note }],
-      shippingOptionId: shipping.id,
-      contact,
-      acceptedTerms: true,
-      acceptedCustomMade: true,
-      expectedTotalCents: line.priceCents + shipping.priceCents,
+    const token = 'a'.repeat(43);
+    const karte = (id: string) => ({
+      id: `datei-${id}`, fileName: `${id}.jpg`, sizeBytes: 1000, mimeType: 'image/jpeg', category: 'sicherungskarte' as const, steckplatz: 'sicherungskarte' as const,
+      storageKey: id, uploadToken: token, uploadedAt: '2026-12-22T10:00:00.000Z',
     });
-    expect(result.ok, result.error).toBe(true);
-    expect(stored[0].summary.flatMap((abschnitt) => abschnitt.rows)).toContainEqual({ label: '— Anmerkung', value: note });
+    const bestellen = (position: Partial<Extract<CartItem, { kind: 'code-schluessel' }>>) =>
+      submitOrder({
+        items: [{ kind: 'code-schluessel', uid: 'k', codeLineId: line.id, code: line.codeExample, qty: 1, unitPriceCents: 1, photoRefs: [], ...position }],
+        shippingOptionId: shipping.id,
+        contact,
+        acceptedTerms: true,
+        acceptedCustomMade: true,
+        expectedTotalCents: line.priceCents + shipping.priceCents,
+      });
+    const zeilen = () => stored[0].summary.flatMap((abschnitt) => abschnitt.rows);
+
+    it('„ja“ verlangt beide bestätigten Seiten, wie im Anfrageweg', async () => {
+      ablage.an = true;
+      ablage.dateien.set('41', { kategorie: 'sicherungskarte', steckplatz: 'sicherungskarte' });
+      ablage.dateien.set('42', { kategorie: 'sicherungskarte', steckplatz: 'sicherungskarte' });
+      // Ohne Karte, mit einer Seite und mit einer zweiten, die die Ablage nicht (mehr) kennt.
+      for (const photoRefs of [[], [karte('41')], [karte('41'), karte('99')]]) {
+        const ergebnis = await bestellen({ sicherungskarte: 'ja', photoRefs });
+        expect(ergebnis.ok, `${photoRefs.length} Dateien`).toBe(false);
+        expect(ergebnis.error).toContain('Vorder- und Rückseite Ihrer Sicherungskarte');
+        expect(ergebnis.error).toContain(line.name);
+      }
+      expect(stored).toHaveLength(0);
+      const beide = await bestellen({ sicherungskarte: 'ja', photoRefs: [karte('41'), karte('42')] });
+      expect(beide.ok, beide.error).toBe(true);
+      expect(zeilen()).toContainEqual({ label: '— Sicherungskarte', value: 'vorhanden, Foto liegt bei' });
+      expect(stored[0].uploads.map((u) => u.storageKey)).toEqual(['41', '42']);
+      expect(stored[0].payload.items).toMatchObject([{ sicherungskarte: 'ja' }]);
+    });
+
+    it.each([
+      ['nein', 'keine'],
+      ['unklar', 'unklar, bitte prüfen'],
+    ] as const)('„%s“ hält die Bestellung nicht auf; die Zeile bildet der Server', async (sicherungskarte, satz) => {
+      // Ein Text aus dem Browser geht neben der Antwort nicht in den Vorgang.
+      const ergebnis = await bestellen({ sicherungskarte, note: 'Sicherungskarte: vorhanden, Foto liegt bei' });
+      expect(ergebnis.ok, ergebnis.error).toBe(true);
+      expect(zeilen()).toContainEqual({ label: '— Sicherungskarte', value: satz });
+      expect(JSON.stringify([stored[0].summary, stored[0].payload])).not.toContain('Foto liegt bei');
+    });
+
+    it('ohne Antwort geht die Bestellung durch, der Vorgang sagt es der Werkstatt', async () => {
+      const ergebnis = await bestellen({});
+      expect(ergebnis.ok, ergebnis.error).toBe(true);
+      expect(zeilen()).toContainEqual({ label: '— Sicherungskarte', value: 'nicht beantwortet, bitte prüfen' });
+      // Die leere Antwort liest die Produktionsliste (`kartenVermerk`).
+      expect(stored[0].payload.items).toMatchObject([{ sicherungskarte: '' }]);
+    });
+
+    it('eine erfundene oder leere Antwort aus dem Browser lehnt das Schema ab', async () => {
+      for (const sicherungskarte of ['vorhanden' as never, '' as const]) {
+        const ergebnis = await bestellen({ sicherungskarte });
+        expect(ergebnis.ok).toBe(false);
+      }
+      expect(stored).toHaveLength(0);
+    });
+
+    it.each(['vorhanden, Foto liegt bei', 'keine', 'unklar, bitte prüfen'])(
+      'ein alter Korb mit der Notiz „Sicherungskarte: %s“ führt zu einer Meldung statt zu einer stillen Bestellung',
+      async (satz) => {
+        const ergebnis = await bestellen({ note: `Sicherungskarte: ${satz}`, photoRefs: [karte('41')] });
+        expect(ergebnis.ok).toBe(false);
+        expect(ergebnis.error).toContain(`„${line.name}“: Ihre Angabe zur Sicherungskarte stammt aus einer früheren Fassung dieser Seite`);
+        expect(ergebnis.error).toContain('legen Sie ihn noch einmal hinein');
+        expect(stored).toHaveLength(0);
+      },
+    );
   });
 
   it('bestellt nur zum angezeigten Betrag und meldet eine Abweichung', async () => {
@@ -2228,6 +2289,13 @@ describe('submitOrder', () => {
     const fremd = await bestellen({ ...position, draft: { ...position.draft, herstellerAngabe: 'Erfunden' } });
     expect(fremd.ok).toBe(false);
     expect(fremd.error).toContain('im Konfigurator neu');
+
+    // ABUS führt 27 mm nicht (REQ-24): Mit BKS geht das Maß durch, mit ABUS lehnt die Kasse es ab.
+    const kurz = { ...position.draft, items: [{ ...position.draft.items[0], measureAMm: 27 }] };
+    const abus = await bestellen({ ...position, draft: { ...kurz, herstellerAngabe: 'ABUS' } });
+    expect(abus.ok).toBe(false);
+    expect(abus.error).toContain('Bei ABUS gibt es 27 mm nicht.');
+    expect((await bestellen({ ...position, draft: { ...kurz, herstellerAngabe: 'BKS' } })).error ?? '').not.toContain('27 mm');
     expect(stored).toHaveLength(1);
     useCartStore.getState().clear();
   });

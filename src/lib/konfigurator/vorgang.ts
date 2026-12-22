@@ -135,6 +135,9 @@ export function planerZusammenfassung(s: SchliessplanSchnappschuss, notiz = ''):
 export type PlanerVorgang = { ok: true; payload: Record<string, unknown>; summary: SummarySection[] } | { ok: false };
 
 /**
+ * Nur noch für Browserfenster, die vor dem 22.12.2026 offen waren: Den Planer gibt es nicht mehr (REQ-36), keine Seite
+ * schickt diese Quelle. Danach samt Annahme in `actions/records.ts` entfernen; das Lesen alter Vorgänge bleibt.
+ *
  * Prüft das payload einer Anfrage aus dem Planer und baut es neu: Plan nach Schema und ohne Fehler,
  * nur bekannte Zusatzwünsche, Notiz gekürzt, Schnappschuss vom Server. Felder aus dem Browser, die
  * der Planer nicht schickt, fallen weg; ein mitgeschickter Schnappschuss wird nie übernommen.
@@ -152,7 +155,7 @@ export function planerVorgang(payload: Record<string, unknown>, katalog: Cylinde
   };
 }
 
-/** Wunschkennungen aus einer Liste (etwa `?wuensche=` am PDF-Link), nur bekannte, ohne Doppel. */
+/** Wunschkennungen aus einer Liste, nur bekannte, ohne Doppel. */
 export function bekannteWuensche(roh: unknown[], katalog: CylinderCatalog): string[] {
   const bekannt = new Set(katalog.extras.map((e) => e.id));
   return [...new Set(roh.filter((id): id is string => typeof id === 'string' && bekannt.has(id)))].slice(0, 20);

@@ -428,6 +428,16 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
     expect(JSON.stringify(vorgang.summary)).not.toContain('Gefahrenfunktion');
   });
 
+  it('REQ-23: BKS mit 27 mm steht in Vorgang, Vorgangsblatt und beiden Mails als „nur einseitig von außen“', async () => {
+    const { antwort, vorgang } = await absenden({ ...EINGABE, doors: [{ ...EINGABE.doors[0], measureA: '27' }, EINGABE.doors[1]] });
+    expect(antwort.ok).toBe(true);
+    const tuer1 = `${FORM.label} · 27 / 35 mm · mit Not- und Gefahrenfunktion, nur einseitig von außen · 2 Stück`;
+    expect(vorgang.summary.flatMap((s) => s.rows).find((r) => r.label === 'Tür 1')?.value).toContain(tuer1);
+    expect(blattText(vorgangsblattInhalt({ vorgang, firma: defaults.settings().company, jetzt: JETZT }))).toContain(tuer1);
+    expect(kundeEingang({ vorgang, token: 'x'.repeat(43), onlineZahlung: false, kontext: { site: SITE } }).text).toContain(`Tür 1: ${tuer1}`);
+    expect(betriebNeuerVorgang({ vorgang, adminUrl: `${SITE}/admin/42`, kontext: { site: SITE }, anhang: 'angehaengt' }).text).toContain(`Tür 1: ${tuer1}`);
+  });
+
   it('REQ-43j: Fotos von Türen und Zylindern nimmt dieser Weg nicht mehr an', async () => {
     const foto = { fileName: 'tuer-test.jpg', sizeBytes: 1000, mimeType: 'image/jpeg', category: 'objektfoto' as const };
     expect((await submitRecord(eingabe(EINGABE, { uploads: [...UPLOADS, foto] }))).ok).toBe(false);

@@ -166,7 +166,7 @@ function freigegeben({ vorgang, nachricht, kontext, zahlungsLink, einsendeAnschr
   }
 
   if (einsenden && !bezahlt) bausteine.push(...einsendeBausteine(vorgang, Boolean(preis), einsendeAnschrift, kontext));
-  if (!zahlungsLink) bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' });
+  if (!zahlungsLink) bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' });
   bausteine.push(ANTWORT_HINWEIS);
 
   return baueMail({
@@ -241,7 +241,7 @@ function rueckfrage({ vorgang, nachricht, kontext }: FreigabeMailDaten): MailInh
           ? 'Ihr Schlüssel bleibt so lange bei uns.'
           : 'Ihren Originalschlüssel senden Sie bitte erst ein, wenn wir Sie ausdrücklich darum bitten.'),
     },
-    { art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' },
+    { art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' },
   ];
   return baueMail({
     kopf: vorgangskopf(vorgang),

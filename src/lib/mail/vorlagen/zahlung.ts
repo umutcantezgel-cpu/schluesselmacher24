@@ -54,7 +54,7 @@ export function kundeBezahlt({ vorgang, kontext }: ZahlungsDaten): MailInhalt {
         + `Ihre Vorgangsnummer ${vorgang.reference} bei. Wir fertigen, sobald Ihr Schlüssel bei uns ist.`,
     });
   }
-  bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' }, ANTWORT_HINWEIS);
+  bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' }, ANTWORT_HINWEIS);
   return baueMail({
     kopf: vorgangskopf(vorgang),
     anlass: 'Zahlung erhalten',

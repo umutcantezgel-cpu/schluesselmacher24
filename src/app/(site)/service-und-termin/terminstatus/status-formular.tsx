@@ -63,7 +63,7 @@ export function TerminStatusFormular() {
   const [nummer, setNummer] = useState('');
   const [email, setEmail] = useState('');
   const [laeuft, setLaeuft] = useState(false);
-  const [fehler, setFehler] = useState<string | null>(null);
+  const [fehler, setFehler] = useState<{ text: string; grenze: boolean } | null>(null);
   const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);
   const ergebnisRef = useRef<HTMLDivElement>(null);
 
@@ -84,7 +84,7 @@ export function TerminStatusFormular() {
     setLaeuft(false);
 
     if (!antwort.ok) {
-      setFehler(antwort.error);
+      setFehler({ text: antwort.error, grenze: 'grenze' in antwort });
       return;
     }
 
@@ -136,8 +136,9 @@ export function TerminStatusFormular() {
       </form>
 
       {fehler && (
-        <Alert tone="warning" title="Nichts gefunden" className="mt-6" role="alert">
-          {fehler} Wenn Sie die Nummer nicht mehr haben, helfen wir Ihnen über die{' '}
+        // An der Abfragegrenze wurde nicht gesucht: „Nichts gefunden“ klänge, als gäbe es den Vorgang nicht.
+        <Alert tone="warning" title={fehler.grenze ? 'Bitte später noch einmal versuchen' : 'Nichts gefunden'} className="mt-6" role="alert">
+          {fehler.text} {fehler.grenze ? 'Wenn es eilt' : 'Wenn Sie die Nummer nicht mehr haben'}, helfen wir Ihnen über die{' '}
           <Link href="/service-und-termin/kontakt" className="font-semibold underline">
             Kontaktseite
           </Link>

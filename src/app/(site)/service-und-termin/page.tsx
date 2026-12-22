@@ -40,7 +40,7 @@ const ENTRIES: Array<{ href: string; label: string; description: string }> = [
   {
     href: '/service-und-termin/terminstatus',
     label: 'Terminstatus',
-    description: 'Stand Ihres Auftrags mit Vorgangsnummer und E-Mail-Adresse abrufen.',
+    description: 'Stand Ihres Auftrags mit Vorgangsnummer und E-Mail-Adresse ansehen.',
   },
   {
     href: '/service-und-termin/vor-ort',

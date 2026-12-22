@@ -154,6 +154,15 @@ describe('ohne Einwilligung', () => {
     expect(anfragen).not.toHaveBeenCalled();
   });
 
+  it('der Hinweis nennt vor der Wahl Formularschritte und Abbrüche und bleibt am Telefon kurz', async () => {
+    await zeigen(<Seite messId={messId} />);
+    const hinweis = document.querySelector('[aria-labelledby="einwilligung-titel"]')!;
+    const text = hinweis.querySelector('p')!.textContent!.replace(/\s+/g, ' ');
+    expect(text).toContain('wie Sie die Seite nutzen, welche Formularschritte Sie sehen und wo Sie abbrechen.');
+    expect(text).toContain('Ohne Einwilligung bleibt die Statistik aus.');
+    expect(text.length).toBeLessThanOrEqual(330);
+  });
+
   it('„Ablehnen“ und „Erlauben“ sind gleichwertig gestaltet', async () => {
     await zeigen(<Seite messId={messId} />);
     const [ablehnen, erlauben] = [/^Ablehnen$/, /^Erlauben$/].map((name) => [...document.querySelectorAll('button')].find((k) => name.test(k.textContent ?? ''))!);

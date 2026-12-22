@@ -6,6 +6,7 @@ import { fotosFuer } from '@/components/ui/bildstelle';
 import { PageHeader } from '@/components/layout/page-header';
 import { OhneAnnahmeHinweis } from '@/components/shop/ohne-annahme-hinweis';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
+import { kontakt } from '@/lib/rechtliches/firma';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { WarenkorbAnsicht } from './warenkorb-ansicht';
@@ -94,6 +95,7 @@ export default async function WarenkorbPage() {
             werkstatt={werkstattAngaben(settings.company)}
             bildstellen={fotos}
             zahlarten={onlineZahlarten()}
+            sonderanfrage={{ email: kontakt(settings.company).email, whatsapp: settings.company.whatsapp }}
           />
 
           {/* Mobil Abstand von 64 px zur Summe; unten Platz für die Leiste „Gesamtbetrag · Zur Kasse“ (nur mit Positionen). */}

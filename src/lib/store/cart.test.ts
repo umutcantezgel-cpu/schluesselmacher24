@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import type { CylinderOrderDraft, UploadRef } from '@/lib/types';
+import type { CartItem, CylinderOrderDraft, UploadRef } from '@/lib/types';
 
 import { useCartStore } from './cart';
 
@@ -51,24 +51,33 @@ describe('Warenkorb-Store (Charakterisierung)', () => {
     });
     const position = () => {
       const [erste] = store().items;
-      return erste.kind === 'code-schluessel' ? { fotos: erste.photoRefs.map((f) => f.id), note: erste.note, qty: erste.qty } : null;
+      return erste.kind === 'code-schluessel' ? { fotos: erste.photoRefs.map((f) => f.id), karte: erste.sicherungskarte, note: erste.note, qty: erste.qty } : null;
     };
     store().addCodeKey(codeEingabe);
     // Erst ohne Fotos gekauft, dann ergänzt: Nichts fällt weg.
     store().addCodeKey({
       ...codeEingabe,
       photoRefs: [foto('seite-1', 'schluesselfoto', 'schluessel-vorderseite'), foto('karte-alt', 'sicherungskarte')],
-      note: 'Sicherungskarte: vorhanden, Foto liegt bei',
+      sicherungskarte: 'ja',
     });
-    expect(position()).toEqual({ fotos: ['seite-1', 'karte-alt'], note: 'Sicherungskarte: vorhanden, Foto liegt bei', qty: 4 });
+    expect(position()).toEqual({ fotos: ['seite-1', 'karte-alt'], karte: 'ja', qty: 4 });
     // Beide Seiten der Karte ersetzen die eine alte; die Schlüsselfotos und die Antwort bleiben.
     const karte = [foto('karte-vorn', 'sicherungskarte', 'sicherungskarte'), foto('karte-hinten', 'sicherungskarte', 'sicherungskarte')];
     store().addCodeKey({ ...codeEingabe, photoRefs: karte });
-    expect(position()).toEqual({ fotos: ['seite-1', 'karte-vorn', 'karte-hinten'], note: 'Sicherungskarte: vorhanden, Foto liegt bei', qty: 6 });
+    expect(position()).toEqual({ fotos: ['seite-1', 'karte-vorn', 'karte-hinten'], karte: 'ja', qty: 6 });
     // Ein neues Foto am selben Steckplatz ersetzt das alte; ohne neue Fotos bleibt alles stehen.
     store().addCodeKey({ ...codeEingabe, photoRefs: [foto('seite-1-neu', 'schluesselfoto', 'schluessel-vorderseite')] });
     store().addCodeKey(codeEingabe);
     expect(position()?.fotos).toEqual(['karte-vorn', 'karte-hinten', 'seite-1-neu']);
+
+    // Ein Korb aus der Zeit vor dem Feld behält seine Notiz, bis eine neue Antwort kommt.
+    const [alt] = store().items;
+    const note = 'Sicherungskarte: vorhanden, Foto liegt bei';
+    useCartStore.setState({ items: [{ ...alt, sicherungskarte: undefined, note } as CartItem] });
+    store().addCodeKey(codeEingabe);
+    expect(position()).toMatchObject({ karte: undefined, note });
+    store().addCodeKey({ ...codeEingabe, sicherungskarte: 'nein' });
+    expect(position()).toMatchObject({ karte: 'nein', note: undefined });
   });
 
   it('ein anderer Code ergibt einen zweiten Eintrag', () => {

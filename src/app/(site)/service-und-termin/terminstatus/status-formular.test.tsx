@@ -14,6 +14,19 @@ import { TerminStatusFormular } from './status-formular';
 
 vi.mock('@/lib/actions/booking', () => ({ fetchRecordStatus: vi.fn() }));
 
+/** Formular rendern, absenden und die Ansicht dem Test übergeben. */
+async function absenden(pruefen: (ansicht: HTMLElement) => void) {
+  const ansicht = document.body.appendChild(document.createElement('div'));
+  const wurzel = createRoot(ansicht);
+  await act(async () => wurzel.render(<TerminStatusFormular />));
+  await act(async () => {
+    ansicht.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  });
+  pruefen(ansicht);
+  await act(async () => wurzel.unmount());
+  ansicht.remove();
+}
+
 describe('Terminstatus-Formular (REQ-11)', () => {
   const html = renderToStaticMarkup(<TerminStatusFormular />);
 
@@ -30,6 +43,22 @@ describe('Terminstatus-Formular (REQ-11)', () => {
     expect(html).not.toMatch(/value="SM24/);
   });
 
+  it('unterscheidet die Abfragegrenze von „Nichts gefunden“: Gesucht wurde dort nicht', async () => {
+    vi.mocked(fetchRecordStatus).mockResolvedValue({ ok: false, grenze: true, error: 'Zu viele Anfragen in kurzer Zeit.' });
+    await absenden((ansicht) => {
+      const meldung = ansicht.querySelector('[role="alert"]')!.textContent;
+      expect(meldung).toContain('Bitte später noch einmal versuchen');
+      expect(meldung).toContain('Zu viele Anfragen in kurzer Zeit. Wenn es eilt, helfen wir Ihnen über die Kontaktseite weiter.');
+      expect(meldung).not.toContain('Nichts gefunden');
+    });
+    vi.mocked(fetchRecordStatus).mockResolvedValue({ ok: false, error: 'Zu dieser Kombination wurde nichts gefunden.' });
+    await absenden((ansicht) => {
+      const meldung = ansicht.querySelector('[role="alert"]')!.textContent;
+      expect(meldung).toContain('Nichts gefunden');
+      expect(meldung).toContain('Wenn Sie die Nummer nicht mehr haben, helfen wir Ihnen über die Kontaktseite weiter.');
+    });
+  });
+
   it('springt zum Ergebnis und setzt den Fokus darauf, weil es am Telefon unter dem Bild liegt', async () => {
     vi.mocked(fetchRecordStatus).mockResolvedValue({
       ok: true,
@@ -40,15 +69,9 @@ describe('Terminstatus-Formular (REQ-11)', () => {
     } as never);
     const sprung = vi.fn();
     Element.prototype.scrollIntoView = sprung;
-    const behaelter = document.body.appendChild(document.createElement('div'));
-    const wurzel = createRoot(behaelter);
-    await act(async () => wurzel.render(<TerminStatusFormular />));
-    await act(async () => {
-      behaelter.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await absenden(() => {
+      expect(document.activeElement?.getAttribute('aria-label')).toBe('Stand Ihres Auftrags SM24-A-2026-0001');
+      expect(sprung).toHaveBeenCalledTimes(1);
     });
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('Stand Ihres Auftrags SM24-A-2026-0001');
-    expect(sprung).toHaveBeenCalledTimes(1);
-    await act(async () => wurzel.unmount());
-    behaelter.remove();
   });
 });

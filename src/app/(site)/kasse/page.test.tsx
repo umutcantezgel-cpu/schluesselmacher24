@@ -132,6 +132,26 @@ describe('/kasse: Hinweis vor dem Absenden (A-119, V-10)', () => {
   });
 });
 
+/* Die Schublade führt direkt zur Kasse: Eine gesperrte Position steht vor dem Ausfüllen da (REQ-18, REQ-24). */
+describe('/kasse: gesperrte Position im Korb', () => {
+  const hinweis = () => [...behaelter.querySelectorAll('[role="note"]')].find((n) => n.textContent?.includes('Eine Position ist so nicht bestellbar'));
+
+  it('nennt sie vor den Kontaktdaten und führt in den Warenkorb', () => {
+    useCartStore.getState().addCylinderOrder(
+      { items: [{ uid: 'z', form: 'doppelzylinder', measureAMm: 27, measureBMm: 30, functionId: 'standard', qty: 1 }], keyCount: 3, extraIds: [], expandable: false, herstellerAngabe: 'ABUS' },
+      5100,
+    );
+    const text = zeigen(true);
+    expect(hinweis()?.querySelector('a[href="/warenkorb"]')).not.toBeNull();
+    expect(text.indexOf('Eine Position ist so nicht bestellbar')).toBeLessThan(text.indexOf('Kontaktdaten'));
+  });
+
+  it('bestellbare Positionen bleiben ohne Hinweis', () => {
+    kasse(true);
+    expect(hinweis()).toBeUndefined();
+  });
+});
+
 /* Maße prüfen (REQ-34): freiwilliges Kästchen nur bei Zylindern nach Maß. Gesendet wird an eine Attrappe (G5). */
 describe('/kasse: Maße noch einmal prüfen', () => {
   const kaestchen = () => {

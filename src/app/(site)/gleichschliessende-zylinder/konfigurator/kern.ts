@@ -9,7 +9,8 @@
  * Link nicht; sie wählt, wer den Link öffnet.
  */
 
-import { aktiveHersteller, masseZurFunktion, wirksameZusatzIds } from '@/lib/cylinder-rules';
+import { aktiveHersteller, herstellerName, masseZurFunktion, wirksameZusatzIds } from '@/lib/cylinder-rules';
+import { formatMillimeter } from '@/lib/format';
 import {
   KEINE_HERSTELLER_VORGABE,
   SCHUTZ_OPTION_ID,
@@ -21,6 +22,7 @@ import {
   type Schliessplan,
 } from '@/lib/konfigurator';
 import type { CylinderCatalog, CylinderComponentChoice, CylinderLineItem, CylinderOrderDraft } from '@/lib/types';
+import { mengenZeilen } from '@/lib/zylindersystem/mengen-nachricht';
 
 /** Übliche Größe einer Sperrschließung (G-28); bestellbar bleibt alles bis `maxCylinders` des Katalogs. */
 export const SET_UEBLICH = { von: 2, bis: 10 } as const;
@@ -189,6 +191,25 @@ export function zuEntwurf(z: Zusammenstellung, katalog: CylinderCatalog, systeme
   const system = gewaehltesSystem(z, systeme);
   if (system) entwurf.herstellerAngabe = system.name;
   return entwurf;
+}
+
+/** Auswahl für die Nachricht nach dem Dialog „Mehr als 30 Stück?“ (REQ-30), aufgebaut wie bei den Zylindersystemen. */
+export function auswahlZeilen(entwurf: CylinderOrderDraft, katalog: CylinderCatalog): string[] {
+  const hersteller = herstellerName(entwurf, katalog);
+  return [
+    ...(hersteller ? [`Hersteller: ${hersteller}`] : []),
+    ...mengenZeilen(
+      entwurf.items.map((item) => {
+        const form = katalog.forms.find((f) => f.id === item.form)?.label ?? item.form;
+        const funktion = katalog.functions.find((fn) => fn.id === item.functionId)?.label;
+        const masse =
+          item.measureBMm === undefined
+            ? `Schlüsselseite ${formatMillimeter(item.measureAMm)}`
+            : `außen ${formatMillimeter(item.measureAMm)}, innen ${formatMillimeter(item.measureBMm)}`;
+        return [[form, funktion, masse].filter(Boolean).join(', '), item.qty];
+      }),
+    ),
+  ];
 }
 
 /**

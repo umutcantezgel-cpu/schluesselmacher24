@@ -99,7 +99,8 @@ function EigenerPlan({ flow }: { flow: Ablauf }) {
         </Button>
       </form>
       <p className="mt-2 text-small text-foreground-muted">
-        Das PDF ist zum Prüfen und Aufheben. Ihre Anfrage senden Sie erst mit „Projekt absenden“ ab.
+        Das PDF ist zum Prüfen und Aufheben. Ihre Anfrage senden Sie erst mit „Projekt absenden“ ab. Danach bekommen Sie
+        den Plan auch mit der Eingangsbestätigung per E-Mail.
       </p>
     </section>
   );

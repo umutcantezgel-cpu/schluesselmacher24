@@ -13,6 +13,10 @@ Gehört zu `../START-CHROME.md` (5 bestehende Gemini-Tabs wiederverwenden; **kei
 | 6 | M06 | 4:3 | nein | nein | Geöffneter deutscher Wohnungs-Briefkasten von vorn, innen ein blanker weißer Klebestreifen | Deutsches Briefkastenmodell, kein Name/Hausnummer, blanker Sticker ohne Text (für Hinweis „Code teils innen eingeklebt“) | SCHRIFT, AUFLAGE, PERSON |
 | 7 | M07 | 4:3 | nein | ja | Eine Hand hält ein Smartphone frontal auf die Spitze eines liegenden Hausschlüssels | Genau 5 Finger ohne Ring/Uhr, Handybildschirm zeigt nur unscharfe Schlüsselspitze ohne UI/Text, Schlüsselbart scharf von vorn | SCHRIFT, HAND, AUFLAGE, PERSON |
 | 8 | M08 | 4:3 | nein | nein | Zwei neutrale weiße Plastikkarten im Scheckkartenformat (Vorder- und Rückseite) neben einem Messingschlüssel | Komplett ohne Schrift/Logo/Nummer, zeigt „beidseitig“ für Sicherungskarten-Upload | SCHRIFT, BART, AUFLAGE, PERSON |
+| 9 | M09 | 4:3 | nein | nein | Funkschlüssel mit festem Bart flach von oben, Tastenseite zur Kamera (Foto-Anleitung „Seite 1“) | Tasten völlig leer, Schlüssel samt Spitze ganz im Bild, kein Schatten der Kamera | TASTEN, SCHRIFT, BART, RAND |
+| 10 | M10 | 4:3 | nein | nein | Derselbe Schlüssel gewendet, Rückseite zur Kamera (Foto-Anleitung „Seite 2“) | Gleiche Form, Größe und Lage wie `M09`, Bart gespiegelt, Rückseite ohne Tasten und Prägung | SCHRIFT, BART, RAND |
 
-Prompt-Dateien: `../p/M01.txt` bis `../p/M08.txt`.
+**`M09` und `M10` sind ein Paar:** `M10` im selben Chat direkt nach dem bestandenen `M09` absenden, ohne „Neuer Chat“. Fällt `M10` durch, beide Zeilen im nächsten Konto-Tab neu erzeugen.
+
+Prompt-Dateien: `../p/M01.txt` bis `../p/M10.txt`.
 Ergebnis-ZIP: **`medien-L01.zip`** + **`protokoll-L01.txt`**.

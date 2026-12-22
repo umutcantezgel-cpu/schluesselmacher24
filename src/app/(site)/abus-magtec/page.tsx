@@ -357,8 +357,8 @@ export default async function AbusMagtecSeite() {
         <h3 className="mt-12 text-title-sm font-semibold text-foreground">ABUS Bravus</h3>
         <p className="mt-2 max-w-[797px] text-body leading-relaxed text-foreground">
           Auch das System ABUS Bravus ist modular aufgebaut, mit einem Steg aus Stahl im Zylinder. Verkürzte Zylinder gibt es
-          mit 28/32, 28/37, 28/42 und 28/47&nbsp;mm, danach ab 30/30&nbsp;mm in Schritten von 5&nbsp;mm. ABUS Bravus bieten
-          wir auf Anfrage an.
+          mit 28/32, 28/37, 28/42 und 28/47&nbsp;mm, danach ab 30/30&nbsp;mm in Schritten von 5&nbsp;mm. Die Not- und
+          Gefahrenfunktion gibt es auch bei diesen Maßen. ABUS Bravus bieten wir auf Anfrage an.
         </p>
         <PfeilLink href={BRAVUS_ANFRAGE} className="mt-1">
           ABUS Bravus anfragen

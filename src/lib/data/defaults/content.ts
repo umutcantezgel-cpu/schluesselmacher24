@@ -193,14 +193,16 @@ export function pages(): PageContent[] {
     {
       route: 'schluessel-nach-code',
       headline: 'Schlüssel nach Code',
-      subline: 'Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.',
+      subline:
+        'Für Haustür (Profilzylinder), Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl '
+        + 'wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.',
       intro:
         'Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code '
         + 'fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
       title: 'Schlüssel nach Code bestellen',
       description:
-        'Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir '
-        + 'den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
+        'Für Haustür, Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, '
+        + 'bestellen. Ihr Originalschlüssel bleibt bei Ihnen.',
       links: [
         ['/schluessel-nach-vorlage', 'Kein Code? Schlüssel nach Vorlage'],
         ['/gleichschliessende-zylinder', 'Mehrere Türen mit einem Schlüssel'],
@@ -325,7 +327,7 @@ export function pages(): PageContent[] {
         + 'unverbindlich. Nach der Prüfung buchen Sie Ihren Termin mit Anzahlung.',
       links: [
         ['/autoschluessel', 'Alle Autoschlüssel-Leistungen'],
-        ['/service-und-termin/terminstatus', 'Terminstatus abrufen'],
+        ['/service-und-termin/terminstatus', 'Stand Ihres Auftrags ansehen'],
       ],
     },
     {

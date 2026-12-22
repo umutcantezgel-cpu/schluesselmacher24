@@ -163,6 +163,26 @@ describe('Bauform, Maß und Gefahrenfunktion (REQ-43e, REQ-43f)', () => {
     expect(gefahrenfunktionEinseitig(tuer, 'abus')).toBe(false);
     expect(gefahrenfunktionEinseitig({ ...tuer, measureB: '35' }, 'bks')).toBe(false);
   });
+
+  it('nennt die Einschränkung auch in Worten: im Überblick und auf dem PDF-Blatt, bei anderen Marken und Maßen nicht (REQ-23)', () => {
+    const einseitig = 'mit Not- und Gefahrenfunktion, nur einseitig von außen';
+    const beidseitig = 'mit Not- und Gefahrenfunktion';
+    const faelle: Array<[ProjectData['desiredSystem'], string, string, string]> = [
+      ['bks', '27', '35', einseitig],
+      ['bks', '35', '27', einseitig],
+      ['bks', '30', '35', beidseitig],
+      ['abus', '27', '35', beidseitig],
+      ['offen', '27', '35', beidseitig],
+    ];
+    for (const [desiredSystem, measureA, measureB, erwartet] of faelle) {
+      const d = buildPayloadBase({ ...EINGABE, desiredSystem, doors: [{ ...EINGABE.doors[0], measureA, measureB }, EINGABE.doors[1]] });
+      const fall = `${desiredSystem} ${measureA}/${measureB}`;
+      const tuer1 = buildSummary(d, BAUFORMEN, [], recommend(d)).find((a) => a.title === '5. Türen')!.rows[0].value;
+      expect(tuer1, fall).toContain(`· ${measureA} / ${measureB} mm · ${erwartet} · 2 Stück`);
+      const blatt = schliessplanBlatt(projektSchnappschuss(d, BAUFORMEN));
+      expect(blatt.abschnitte.find((a) => a.titel === 'Schließplan: Türen')!.tabelle!.zeilen[0][4], fall).toBe(erwartet);
+    }
+  });
 });
 
 describe('Lieferprofil (REQ-42)', () => {

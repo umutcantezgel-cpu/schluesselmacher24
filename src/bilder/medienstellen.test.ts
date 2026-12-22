@@ -20,14 +20,11 @@ import { bildAusRegister } from './register';
 const nummern = (vorsilbe: string, anzahl: number) => Array.from({ length: anzahl }, (_, i) => `${vorsilbe}${String(i + 1).padStart(2, '0')}`);
 
 const KATALOG = {
-  L01: nummern('M', 8),
+  L01: nummern('M', 10),
   L02: ['Z01', 'Z01-X', 'Z02', 'Z02-X', 'Z03', 'Z04', 'Z05'],
   L03: nummern('A', 12),
   L04: nummern('P', 4),
 } as const;
-
-/** Vorschlag aus EINLESEN.md: Seite 1 und Seite 2 des Schlüssels fehlen im Katalog. */
-const VORSCHLAG = ['M09', 'M10'];
 
 /** Reinweißer Grund laut Katalog (`W`). */
 const FREISTELLER = [...nummern('M', 4), 'Z01', 'Z01-X', 'Z02', 'Z02-X', 'Z03', 'Z05', ...KATALOG.L03, ...KATALOG.L04];
@@ -52,8 +49,8 @@ describe('Medien-Paket: Katalog und Bildstellen', () => {
       ? quelle.includes('platzDerMarke(make.slug)')
       : [`id="${id}"`, `id: '${id}'`, `FORMULARBILDER.${id}`, `MEDIENSTELLEN.${id}`, `gelieferteBildId('${id}')`].some((form) => quelle.includes(form));
 
-  it('jede Nummer der Lose L01 bis L04 hat einen Platz, dazu nur die zwei vorgeschlagenen', () => {
-    expect([...alle].sort()).toEqual([...Object.values(KATALOG).flat(), ...VORSCHLAG].sort());
+  it('jede Nummer der Lose L01 bis L04 hat genau einen Platz, und kein Platz ist ohne Auftrag', () => {
+    expect([...alle].sort()).toEqual(Object.values(KATALOG).flat().sort());
   });
 
   it.each(alle)('%s ist im Code gebunden', (id) => {

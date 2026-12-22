@@ -1102,12 +1102,12 @@
     "bereich": "auftrag",
     "text": [
       "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.",
-      "Mit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.",
+      "Mit der Vorgangsnummer und Ihrer Mailadresse sehen Sie den Stand Ihres Auftrags oder Ihrer Anfrage.",
       "Schicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen."
     ],
     "mehr": {
       "href": "/service-und-termin/terminstatus",
-      "label": "Terminstatus abrufen"
+      "label": "Stand Ihres Auftrags ansehen"
     },
     "siehe": [
       "anfertigung-nach-kundenangaben"

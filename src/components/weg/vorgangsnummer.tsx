@@ -9,7 +9,7 @@ const NICHT_KOPIERT = 'Kopieren hat nicht geklappt. Bitte markieren Sie die Numm
 
 export interface VorgangsnummerProps {
   reference: string;
-  /** Wozu die Nummer dient; ohne Angabe: Stand abrufen. */
+  /** Wozu die Nummer dient; ohne Angabe: Stand ansehen. */
   hinweis?: ReactNode;
   /** Kennung für Beschriftung und Nummer, damit eine Überschrift auf beides verweisen kann (`aria-describedby`). */
   nummerId?: string;

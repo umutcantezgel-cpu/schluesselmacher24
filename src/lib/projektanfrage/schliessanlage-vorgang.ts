@@ -27,7 +27,7 @@ import {
 } from './schliessanlage-daten';
 import { masseGueltig, type PlanDaten } from './schliessanlage-plan';
 import { PRUEFSCHRITTE, buildPayloadBase, recommend, validateStep } from './schliessanlage-regeln';
-import { GEFAHRENFUNKTION_TEXT, beschriftung, buildSummary, masseText, planTabelle, stueckText } from './schliessanlage-zusammenfassung';
+import { beschriftung, buildSummary, gefahrenfunktionText, masseText, planTabelle, stueckText } from './schliessanlage-zusammenfassung';
 
 /** Bauformen der Schließanlage: aktive Formen des Zylinderkatalogs ohne Preise, dazu das Vorhangschloss (REQ-43e). */
 export function bauformenAusKatalog(katalog: Pick<CylinderCatalog, 'forms'>): DoorTypeOption[] {
@@ -190,7 +190,7 @@ export function projektSchnappschuss(
       bezeichnung: door.qty === 1 ? plan.tueren[index] : `${plan.tueren[index]} (${stueckText(door.qty)})`,
       bauform: bauformen.find((form) => form.id === door.type)?.label ?? 'Bauform offen',
       masse: masseText(door),
-      ...(door.gefahrenfunktion ? { funktion: GEFAHRENFUNKTION_TEXT } : {}),
+      ...(door.gefahrenfunktion ? { funktion: gefahrenfunktionText(door, d.desiredSystem) } : {}),
     })),
     schluessel: plan.schluessel.map((schluessel, index) => ({
       nr: index + 1,

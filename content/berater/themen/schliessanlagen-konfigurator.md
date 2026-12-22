@@ -7,7 +7,7 @@ stichworte: schließanlage konfigurator, schließanlage projekt erfassen, schlie
 
 ## Was der Projektkonfigurator erfasst
 <!-- quelle: src/app/(site)/schliessanlagen/konfigurator/schritte/liste.ts -->
-Der Konfigurator führt Schritt für Schritt durch das Projekt: Auftraggeber und gewünschte Marke, Objekt und Standort, bestehende Anlage, Erweiterung, Türen, Schlüssel, Unterlagen, Service sowie Kontakt. Grobe Zahlen genügen, Sie können später noch korrigieren. Vor dem Absenden sehen Sie Ihren Schließplan als Tabelle und können ihn als PDF herunterladen. Am Ende steht eine Zusammenfassung, die wir als Projektbericht übernehmen. Ihr Zwischenstand bleibt in diesem Browser erhalten.
+Der Konfigurator führt Schritt für Schritt durch das Projekt: Auftraggeber und gewünschte Marke, Objekt und Standort, bestehende Anlage, Erweiterung, Türen, Schlüssel, Unterlagen, Service sowie Kontakt. Grobe Zahlen genügen, Sie können später noch korrigieren. Vor dem Absenden sehen Sie Ihren Schließplan als Tabelle und können ihn als PDF herunterladen. Nach dem Absenden bekommen Sie ihn auch mit der Eingangsbestätigung per E-Mail. Am Ende steht eine Zusammenfassung, die wir als Projektbericht übernehmen. Ihr Zwischenstand bleibt in diesem Browser erhalten.
 
 ## Bereiche und Liegenschaft
 <!-- quelle: src/app/(site)/schliessanlagen/konfigurator/schritte/kundentyp-objekt.tsx -->

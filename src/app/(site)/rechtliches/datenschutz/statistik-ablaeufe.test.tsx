@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { echteEinstellungen } from '@/lib/rechtliches/test-hilfen';
+import { echteEinstellungen, mitSchrittenUndAbbruechen } from '@/lib/rechtliches/test-hilfen';
 // Vorab erfasster Stand der Erklärung (FA-INHALT-01B), hier zum Beleg, dass sonst kein Wort wechselt.
 import VORHER from '@/lib/tutorials/freigabe-vorher.json';
 
@@ -9,17 +9,18 @@ import { DatenschutzInhalt } from './datenschutz-inhalt';
 
 /*
  * REQ-57: Die Erklärung beschreibt Schritte und Abbrüche geführter Abläufe (Entwurf zur anwaltlichen Prüfung, R10).
- * Der Absatz steht nur mit Google Analytics da; alle übrigen Texte bleiben Zeichen für Zeichen.
+ * Der Absatz steht nur mit Google Analytics da, Zweck und Ereignisse nennen beides in zwei Halbsätzen; alle übrigen Texte
+ * bleiben Zeichen für Zeichen.
  */
 
 const settings = echteEinstellungen();
 const ABSATZ = /<p id="statistik-ablaeufe">[\s\S]*?<\/p>/g;
 
 describe('Datenschutzerklärung: Schritte und Abbrüche (REQ-57)', () => {
-  it('ergänzt mit Statistik genau einen Absatz im Abschnitt zu Google Analytics, sonst nichts', () => {
+  it('ergänzt mit Statistik genau einen Absatz im Abschnitt zu Google Analytics und die zwei Halbsätze, sonst nichts', () => {
     const html = renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik videos={false} />);
     expect(html.match(ABSATZ)).toHaveLength(1);
-    expect(html.replace(ABSATZ, '')).toBe(VORHER.datenschutz.mitStatistik);
+    expect(html.replace(ABSATZ, '')).toBe(mitSchrittenUndAbbruechen(VORHER.datenschutz.mitStatistik));
     const abschnitt = html.slice(html.indexOf('id="verarbeitung-statistik"'));
     expect(abschnitt.slice(0, abschnitt.indexOf('</section>'))).toMatch(ABSATZ);
   });

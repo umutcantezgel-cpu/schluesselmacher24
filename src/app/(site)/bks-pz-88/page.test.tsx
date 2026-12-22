@@ -193,6 +193,15 @@ describe('Produktseite /bks-pz-88 (Shopvorgabe 10.12.2026, A-124)', () => {
     // Das Wort steht nur in der Erklärung, nie als Name eines BKS-Wegs.
     expect(t).not.toMatch(/Sperrschließung (zusammenstellen|bestellen)|als Sperrschließung/);
     expect(h).not.toContain('/bks-pz-88/sperrschliessung');
+    // Karten gibt es bei geschützten Einzelprofilen und bei Schließanlagen, wie auf „Schlüssel nach Code“ erklärt (REQ-18).
+    expect(t).toContain('Dann gehört sie zu einem Zylinder mit geschütztem Profil oder zu einer Schließanlage, nicht zu BKS PZ 88.');
+    // Wer schon eine Karte hat, findet den Weg dorthin schon im Kaufbereich, vor den Beschreibungen.
+    const verweis = h.indexOf('href="#sicherungskarte"');
+    expect(h.indexOf('Ohne Sicherungskarte')).toBeLessThan(verweis);
+    expect(verweis).toBeGreaterThan(-1);
+    expect(verweis).toBeLessThan(h.indexOf('id="beschreibung"'));
+    expect(h.indexOf('id="sicherungskarte"')).toBeGreaterThan(verweis);
+    expect(h.indexOf('id="sicherungskarte"')).toBeLessThan(erklaerung);
   });
 
   it('liefert 404, wenn der Artikel fehlt', async () => {

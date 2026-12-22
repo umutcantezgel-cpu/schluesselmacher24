@@ -81,8 +81,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.seo.title ?? 'Schlüssel nach Code bestellen',
     description:
       page?.seo.description
-      ?? 'Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir den '
-        + 'passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
+      ?? 'Für Haustür, Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, bestellen. '
+        + 'Ihr Originalschlüssel bleibt bei Ihnen.',
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
@@ -132,8 +132,8 @@ export default async function SchluesselNachCodePage() {
           ohneProdukte
             ? 'Für Haustür (Profilzylinder, der Schließzylinder im Türschloss), Briefkasten, Vorhangschloss oder Spind: Nennen Sie uns den Code Ihres Schlosses. Wir prüfen ihn und melden uns. Ihr Originalschlüssel bleibt bei Ihnen.'
             : direktkauf
-              ? (page?.subline ?? 'Code eingeben, Stückzahl wählen, bestellen.')
-              : GRUPPE_AUF_ANFRAGE
+              ? (page?.subline ?? 'Für Haustür (Profilzylinder), Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, bestellen.')
+              : `Schlüssel für Haustür (Profilzylinder), Briefkasten, Vorhangschloss oder Spind. ${GRUPPE_AUF_ANFRAGE}`
         }
         crumbs={[{ href: '/schluessel-nach-code', label: 'Schlüssel nach Code' }]}
         bereich="schluessel-nach-code"
@@ -196,8 +196,8 @@ export default async function SchluesselNachCodePage() {
                   <p className="text-body font-semibold text-foreground">Direkt bestellen können Sie hier derzeit nicht.</p>
                   <p className="mt-2 text-body text-foreground-muted">
                     Wir prüfen Ihren Code auf Anfrage. Nennen Sie uns den Hersteller,
-                    den Code genau wie aufgedruckt und die Stückzahl. Ein Foto von Schlüssel oder Schloss hilft
-                    uns, ist aber freiwillig. Außerdem bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen.
+                    den Code genau wie aufgedruckt und die Stückzahl. Drei Fotos Ihres Schlüssels helfen
+                    uns, sind aber freiwillig. Außerdem bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen.
                     So schützen wir Ihr Schloss vor Unbefugten. Wir melden uns mit einem Angebot oder einer Rückfrage.
                   </p>
                   <div className="mt-6">

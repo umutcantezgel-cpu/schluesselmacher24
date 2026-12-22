@@ -6,7 +6,8 @@
  * Vertragsbestätigung mit AGB und Widerrufsbelehrung kommt als eigene Vorlage
  * (`vertragsbestaetigung`) nach Zahlung bzw. Vertragsschluss hinzu.
  * Kein Freitext aus dem Formular außer dem streng geprüften Namen. Projektanfragen nennen ihre Auswahlwerte, Zahlen
- * und Anhänge nach Art (B28-OBJEKT-01, `projektMailZeilen`), Freitext nur als „übermittelt“.
+ * und Anhänge nach Art (B28-OBJEKT-01, `projektMailZeilen`), Freitext nur als „übermittelt“. Bei Schließanlagen hängt
+ * der eingetragene Schließplan als PDF an (REQ-37, `pdf/schliessplan-kopie.ts`).
  */
 
 import {
@@ -23,7 +24,13 @@ import {
 } from '../../autoschluessel-anfrage';
 import { istEinsendung } from '../../einsenden/vorgang';
 import { nachweisNachzureichen } from '../../server/unterlagen-pflicht';
-import { PROJEKT_ANGABEN_TITEL, PROJEKT_FREITEXT_HINWEIS, projektMailZeilen } from '../../projektanfrage/mail';
+import {
+  PROJEKT_ANGABEN_TITEL,
+  PROJEKT_FREITEXT_HINWEIS,
+  PROJEKT_FREITEXT_HINWEIS_MIT_PLAN,
+  SCHLIESSPLAN_ANHANG_HINWEIS,
+  projektMailZeilen,
+} from '../../projektanfrage/mail';
 import { VERPACKUNG_HINWEIS, versandBezeichnung } from '../../versand/varianten';
 import { formatDateTime } from '../../format';
 import type { BusinessRecord } from '../../types';
@@ -46,6 +53,8 @@ export interface KundeEingangDaten {
   /** Wird online bezahlt (Stripe angebunden)? */
   onlineZahlung: boolean;
   kontext: VorlagenKontext;
+  /** Hängt der Schließplan als PDF an dieser Mail (REQ-37)? Nur dann nennt sie ihn. */
+  schliessplanAngehaengt?: boolean;
 }
 
 const ANLASS: Record<BusinessRecord['kind'], string> = {
@@ -147,7 +156,7 @@ const EINSENDUNG_EINLEITUNG =
   'vielen Dank für Ihre Anmeldung. Bitte schicken Sie Ihren Schlüssel mit dem Begleitschein an unsere Werkstatt. '
   + 'Die Anschrift steht darauf. Den Begleitschein finden Sie über den Knopf unten.';
 
-export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEingangDaten): MailInhalt {
+export function kundeEingang({ vorgang, token, onlineZahlung, kontext, schliessplanAngehaengt = false }: KundeEingangDaten): MailInhalt {
   const art = vorgang.kind;
   const einsendung = istEinsendung(vorgang);
   const autoAnfrage = istAutoschluesselAnfrage(vorgang);
@@ -155,6 +164,7 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
   const einleitung = einsendung ? EINSENDUNG_EINLEITUNG : autoAnfrage ? AUTO_ANFRAGE_DANK : EINLEITUNG[art];
   const bausteine: Baustein[] = [{ art: 'absatz', text: einleitung }];
   if (autoAnfrage) bausteine.push({ art: 'absatz', text: AUTO_ANFRAGE_ABLAUF });
+  if (schliessplanAngehaengt) bausteine.push({ art: 'absatz', text: SCHLIESSPLAN_ANHANG_HINWEIS });
   if (nachweisNachzureichen(vorgang)) bausteine.push(NACHREICHEN_HINWEIS);
   // Einsendung (A-050, Punkt 5): gewählter Versand und der Verpackungshinweis des Inhabers.
   if (einsendung) {
@@ -184,7 +194,7 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
     bausteine.push(
       { art: 'ueberschrift', text: PROJEKT_ANGABEN_TITEL },
       { art: 'felder', zeilen: projekt },
-      { art: 'absatz', text: PROJEKT_FREITEXT_HINWEIS },
+      { art: 'absatz', text: schliessplanAngehaengt ? PROJEKT_FREITEXT_HINWEIS_MIT_PLAN : PROJEKT_FREITEXT_HINWEIS },
     );
   }
   if (art === 'termin' && vorgang.quote?.mode === 'pruefung') {

@@ -1200,7 +1200,7 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
 
           <Alert tone="info" title="Was danach passiert">
             Wir prüfen Ihre Angaben und melden uns mit einer Einschätzung und den nächsten
-            Schritten. Sie erhalten eine Vorgangsnummer, über die Sie den Stand abrufen können. Ein
+            Schritten. Sie erhalten eine Vorgangsnummer, mit der Sie den Stand ansehen können. Ein
             Preis wird erst nach der Prüfung genannt.
           </Alert>
         </div>

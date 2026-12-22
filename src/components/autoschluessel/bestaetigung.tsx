@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import Link from 'next/link';
 import type { AppointmentInfo, CompanyLocation, PriceQuote, SummarySection } from '@/lib/types';
 import { formatCents, formatDate, formatDuration, formatTime } from '@/lib/format';
@@ -11,6 +12,7 @@ import { Card, CardBody } from '@/components/ui/card';
 import { SummaryList } from '@/components/layout/summary-list';
 import { CheckDraw } from '@/components/visual/motion/check-draw';
 import { GlyphKalender } from '@/components/visual/glyphen/kalender';
+import { useBestaetigungFokus } from '@/components/weg/bestaetigung-fokus';
 import { Vorgangsnummer } from '@/components/weg/vorgangsnummer';
 
 export interface BestaetigungProps {
@@ -50,19 +52,21 @@ export function Bestaetigung({
 }: BestaetigungProps) {
   const plan = zahlungsPlan(weg, quote);
   const partner = weg === 'partner';
+  const { rahmen, ueberschrift } = useBestaetigungFokus();
+  const nummerId = useId();
   return (
-    <div className="space-y-6">
+    <div ref={rahmen} className="space-y-6">
       <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
         <CheckDraw title="Eingegangen" size={56} />
         <p className="mt-4 text-caption font-semibold text-success">
           Eingegangen
         </p>
-        <h2 className="mt-2 text-headline text-foreground">
+        <h2 ref={ueberschrift} tabIndex={-1} aria-describedby={nummerId} className="mt-2 text-headline text-foreground focus:outline-hidden">
           {titel}
         </h2>
 
         <div className="mt-5 rounded-karte border border-border bg-surface p-5">
-          <Vorgangsnummer reference={reference} />
+          <Vorgangsnummer reference={reference} nummerId={nummerId} />
         </div>
       </div>
 
@@ -169,7 +173,7 @@ export function Bestaetigung({
 
       <div className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row">
         <ButtonLink href="/service-und-termin/terminstatus" variant="outline">
-          Stand abrufen
+          Stand ansehen
         </ButtonLink>
         <ButtonLink href="/autoschluessel" variant="ghost">
           Zurück zum Bereich Autoschlüssel

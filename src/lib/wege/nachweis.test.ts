@@ -15,6 +15,8 @@ import {
   dateiBezeichnung,
   fotoAnfrageVerlangtKarte,
   kartenAntwort,
+  kartenAntwortVeraltet,
+  kartenVermerk,
   pflichttextFehler,
   steckplatzPasst,
   textZuLang,
@@ -36,6 +38,21 @@ describe('Berechtigungsnachweis in den Schlüsselwegen (R13, E6-OPUS-01)', () =>
     expect(kartenAntwort('unklar')).toBe('unklar');
     expect(kartenAntwort('JA')).toBe('');
     expect(kartenAntwort(undefined)).toBe('');
+  });
+
+  it('erkennt Körbe aus der Zeit vor dem eigenen Feld: Notiz ohne Antwort (REQ-18)', () => {
+    const note = 'Sicherungskarte: vorhanden, Foto liegt bei';
+    expect(kartenAntwortVeraltet({ note })).toBe(true);
+    expect(kartenAntwortVeraltet({ note, sicherungskarte: 'nein' })).toBe(false);
+    expect(kartenAntwortVeraltet({ note: ' ' })).toBe(false);
+    expect(kartenAntwortVeraltet({})).toBe(false);
+  });
+
+  it('unterscheidet im Vermerk für die Werkstatt „nicht beantwortet“ von „nicht gefragt“ (REQ-18)', () => {
+    expect(kartenVermerk('ja')).toBe(KARTEN_LABEL.ja);
+    expect(kartenVermerk('')).toBe('nicht beantwortet, bitte prüfen');
+    expect(kartenVermerk(undefined)).toBeNull();
+    expect(kartenVermerk('vorhanden')).toBeNull();
   });
 
   it('hat für jede Antwort einen Text im Formular und in der Zusammenfassung, ohne Gedankenstriche', () => {

@@ -6,9 +6,9 @@ import Link from 'next/link';
 import type { CodeLine } from '@/lib/types';
 import { cn } from '@/lib/cn';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
+import { BildMachenHinweis } from '@/components/forms/bild-machen-hinweis';
 import { Field } from '@/components/forms/field';
 import { TextInput } from '@/components/forms/controls';
-import { Alert } from '@/components/ui/alert';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 
 export interface CodeFeldProps {
@@ -112,11 +112,7 @@ export function CodeFeld({
       <div aria-live="polite">
         {fotoHinweisId && (
           <div id={fotoHinweisId} className="mt-3">
-            <Alert tone="warning">
-              <p>
-                <strong>Bitte Bild machen:</strong> Mit drei Fotos prüfen wir, ob Code und Schlüssel zusammenpassen.
-              </p>
-            </Alert>
+            <BildMachenHinweis />
           </div>
         )}
       </div>

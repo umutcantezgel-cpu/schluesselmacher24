@@ -15,6 +15,7 @@ import {
   type SystemAufstellung,
 } from '@/lib/zylindersystem/kern';
 import { abBestellung } from '@/lib/zylindersystem/ab-preis';
+import { VERSANDPARTNER_SATZ } from '@/lib/versand/versandpartner';
 import { massFehlt } from '@/lib/zylindersystem/masse';
 import type { SystemBestellung, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { clearFlow, useFlow, type FlowState, type FlowStep } from '@/lib/flow/use-flow';
@@ -211,7 +212,7 @@ export function SystemAblauf<T extends MitAnfrage>({ daten, flow, bestellung, an
         <LaufendeSumme
           aufstellung={anzeige}
           ab={ab}
-          zusatz={preisHinweis ? `${preisHinweis}.` : anfrageModus ? 'Sie schicken uns eine kostenlose Anfrage.' : 'Die Versandart wählen Sie im Warenkorb.'}
+          zusatz={preisHinweis ? `${preisHinweis}.` : anfrageModus ? 'Sie schicken uns eine kostenlose Anfrage.' : `${VERSANDPARTNER_SATZ} Die Versandart wählen Sie im Warenkorb.`}
         />
 
         {schritt === ersterSchritt && (

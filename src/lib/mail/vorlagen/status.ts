@@ -161,7 +161,7 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
   const text = nachricht?.trim();
   if (text) bausteine.push({ art: 'nachricht', titel: 'Nachricht von uns', text: text.slice(0, 4000) });
 
-  if (!verfolgung) bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' });
+  if (!verfolgung) bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' });
   bausteine.push(ANTWORT_HINWEIS);
 
   return baueMail({ kopf: vorgangskopf(vorgang), anlass, anrede: anrede(vorgang.contact), bausteine, firma: kontext.firma, site: kontext.site });

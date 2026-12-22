@@ -1,7 +1,7 @@
 import { getCollection, getSettings } from '@/lib/data';
 import { erzeugePdf } from '@/lib/pdf/erzeuge-pdf';
-import { SCHLIESSPLAN_DATEINAME, schliessplanBlatt } from '@/lib/pdf/schliessplan';
-import { bauformenAusKatalog, lieferZeilen, lieferprofilAus, planAusFormular } from '@/lib/projektanfrage/schliessanlage';
+import { SCHLIESSPLAN_DATEINAME, schliessplanBlatt, schliessplanLieferung } from '@/lib/pdf/schliessplan';
+import { bauformenAusKatalog, lieferprofilAus, planAusFormular } from '@/lib/projektanfrage/schliessanlage';
 import { leseBegrenzt } from '@/lib/server/anfrage-koerper';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
 
@@ -31,11 +31,7 @@ export async function POST(request: Request) {
     const plan = planAusFormular(feld, bauformen);
     if (!plan) return ungueltig;
     const lieferprofil = lieferprofilAus((await getSettings()).keyProfile);
-    const lieferung = [
-      { name: 'Marke', wert: plan.system ?? 'Keine Angabe' },
-      ...lieferZeilen(lieferprofil).map((zeile) => ({ name: zeile.label, wert: zeile.value })),
-    ];
-    const daten = await erzeugePdf(schliessplanBlatt(plan, { lieferung }));
+    const daten = await erzeugePdf(schliessplanBlatt(plan, { lieferung: schliessplanLieferung(plan, lieferprofil) }));
     return new Response(new Uint8Array(daten), {
       headers: { ...KOPF, 'content-type': 'application/pdf', 'content-disposition': `attachment; filename="${SCHLIESSPLAN_DATEINAME}"` },
     });

@@ -62,7 +62,7 @@ export function kundeErinnerung({ vorgang, kontext }: ErinnerungDaten): MailInha
       text: 'Bitte sagen Sie uns rechtzeitig Bescheid. Rufen Sie an oder antworten Sie auf diese E-Mail.',
     },
     { art: 'absatz', text: 'Im Anhang finden Sie den Termin als Datei für Ihren Kalender.' },
-    { art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' },
+    { art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' },
     ANTWORT_HINWEIS,
   );
 
@@ -109,7 +109,7 @@ export function terminKalender({ vorgang, kontext }: ErinnerungDaten, jetzt: Dat
     ...(telefon ? [`Telefon: ${telefon}`] : []),
     ...(liste.length ? ['', 'Bitte mitbringen:', ...liste.map((punkt) => `- ${punkt}`)] : []),
     '',
-    `Stand abrufen: ${statusLink(kontext.site)}`,
+    `Stand ansehen: ${statusLink(kontext.site)}`,
   ].join('\n');
 
   return {

@@ -1,6 +1,6 @@
 # Kunden-Login: Konzept und Entscheidungsgrundlage (REQ-56)
 
-**Stand:** 22.12.2026, Payload 3.96.0. **Status:** Konzept, kein Code. An Supabase, Vercel und Resend ist nichts geändert (G3).
+**Stand:** 22.12.2026, Payload 3.96.0. **Status:** Konzept, Stufe 0 erledigt, sonst kein Code. An Supabase, Vercel und Resend ist nichts geändert (G3).
 Dieses Dokument nennt bewusst keine Beträge und keine Tarife (G13).
 
 ## 1 · Ergebnis in Kürze
@@ -10,8 +10,7 @@ Dieses Dokument nennt bewusst keine Beträge und keine Tarife (G13).
 - **Nicht über die eingebaute Payload-Anmeldung.** Sie ist auf Passwörter ausgelegt und teilt sich mit dem Team ein Cookie
   (Abschnitt 3). Kundenkonten bekommen eine eigene, kleine Sitzung nach dem Muster des vorhandenen Zugriffslinks.
 - **Alles Bisherige bleibt:** Bestellen ohne Konto, der persönliche Link in jeder Mail und die Statusabfrage.
-- **Vorab härten:** Die Zugriffsregel der Team-Konten prüft nur die Nummer des Kontos, nicht die Sammlung (Abschnitt 2). Heute
-  ist das unkritisch, und Weg B löst es nicht aus. Mit einer zweiten Anmeldung in Payload selbst wäre es eine Lücke.
+- **Vorab gehärtet (erledigt am 22.12.2026):** Team-Konten sind nur für Konten der Sammlung `benutzer` les- und änderbar.
 
 ## 2 · Ist-Stand am Code
 
@@ -30,10 +29,8 @@ Dieses Dokument nennt bewusst keine Beträge und keine Tarife (G13).
 **Grenzen für Kunden:** Wer mehrere Vorgänge hat, sucht je Vorgang die richtige Mail. Eine Übersicht fehlt, und angefangene
 Zusammenstellungen bleiben auf dem Gerät (REQ-35).
 
-**Befund, unabhängig vom Weg zu beheben:** In `Benutzer.ts` lauten die Regeln für Lesen und Ändern sinngemäß „angemeldet und
-gleiche Nummer“. Die Nummern zählt die Datenbank je Sammlung ab 1. Bekäme eine zweite Sammlung die eingebaute Anmeldung, dürfte
-dort Konto Nr. 3 über `/api/benutzer/3` das Team-Konto Nr. 3 lesen und ändern. Die Regeln sollen zusätzlich
-`user.collection === 'benutzer'` verlangen, mit eigenem Test. Alle anderen Sammlungen prüfen Rollen.
+**Erledigt am 22.12.2026:** Lesen und Ändern in `Benutzer.ts` verlangen zusätzlich die Sammlung `benutzer`
+(`src/payload/collections/benutzer-zugriff.test.ts`).
 
 ## 3 · Was Payload dafür mitbringt (geprüft in `node_modules/payload`, 3.96.0)
 
@@ -167,8 +164,7 @@ Zu ergänzen sind ein Eintrag „Kundenkonto“ in `src/lib/rechtliches/verarbei
 
 ### Stufe 0 · Vorbereitung (ohne sichtbare Änderung)
 
-- [ ] `Benutzer.ts`: Lesen und Ändern nur für Konten der Sammlung `benutzer`.
-- Tests: Ein Nutzer mit gleicher Nummer aus einer anderen Sammlung bekommt `false`; Inhaber und Mitarbeiter wie bisher.
+- [x] `Benutzer.ts`: Lesen und Ändern nur für Konten der Sammlung `benutzer`, mit Test (22.12.2026).
 
 ### Stufe 1 · Anmelden und Übersicht
 
@@ -199,7 +195,7 @@ Zu ergänzen sind ein Eintrag „Kundenkonto“ in `src/lib/rechtliches/verarbei
 
 ## 11 · Was der Inhaber entscheidet
 
-1. **Weg B freigeben,** mit Stufe 1 als erstem Schritt? Stufe 0 ist unabhängig davon sinnvoll.
+1. **Weg B freigeben,** mit Stufe 1 als erstem Schritt? Stufe 0 ist erledigt.
 2. **Umfang der Übersicht:** Reichen die Angaben aus Abschnitt 6, oder sollen Belege von Anfang an dabei sein?
 3. **Dauer der Anmeldung:** 14 Tage oder kürzer?
 4. **Löschfrist** für ungenutzte Konten und für Anfragen, aus denen kein Auftrag wurde.

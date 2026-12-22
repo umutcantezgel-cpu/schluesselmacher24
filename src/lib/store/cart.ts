@@ -7,6 +7,8 @@ import type { Pz88Bestellung } from '@/lib/bks-pz88/typen';
 import type { SystemBestellung } from '@/lib/zylindersystem/typen';
 import type { CartItem, CylinderOrderDraft, ProductClass, UploadRef } from '@/lib/types';
 
+type CodePosition = Extract<CartItem, { kind: 'code-schluessel' }>;
+
 interface CartState {
   items: CartItem[];
   shippingOptionId?: string;
@@ -16,12 +18,13 @@ interface CartState {
     qty: number;
     unitPriceCents: number;
     photoRefs?: UploadRef[];
-    note?: string;
+    /** Antwort zur Sicherungskarte (REQ-18). */
+    sicherungskarte?: CodePosition['sicherungskarte'];
   }) => void;
   addCylinderOrder: (draft: CylinderOrderDraft, unitPriceCents: number, note?: string) => void;
-  /** BKS PZ 88: Einzel- oder Sperrschließung als eine Position (Paket B28-PZ88-01). */
+  /** BKS PZ 88: Einzel- oder Gleichschließung als eine Position (Paket B28-PZ88-01, REQ-22). */
   addPz88: (bestellung: Pz88Bestellung, unitPriceCents: number) => void;
-  /** ABUS Magtec.1500: Einzelschließung oder gleichschließende Gruppen als eine Position (Paket B28-MAGTEC-01). */
+  /** ABUS Magtec.1500: Einzel- oder Sperrschließung als eine Position (Paket B28-MAGTEC-01, REQ-22). */
   addMagtec: (bestellung: SystemBestellung, unitPriceCents: number) => void;
   addStandard: (input: {
     productId: string;
@@ -65,7 +68,7 @@ export const useCartStore = create<CartState>()(
       items: [],
       shippingOptionId: undefined,
 
-      addCodeKey: ({ codeLineId, code, qty, unitPriceCents, photoRefs = [], note }) =>
+      addCodeKey: ({ codeLineId, code, qty, unitPriceCents, photoRefs = [], sicherungskarte }) =>
         set((state) => {
           // Gleiche Codelinie mit gleichem Code wird zusammengefasst.
           const existing = state.items.find(
@@ -75,7 +78,14 @@ export const useCartStore = create<CartState>()(
             return {
               items: state.items.map((i) =>
                 i.uid === existing.uid && i.kind === 'code-schluessel'
-                  ? { ...i, qty: i.qty + qty, unitPriceCents, photoRefs: fotosUebernehmen(i.photoRefs, photoRefs), ...(note ? { note } : {}) }
+                  ? {
+                      ...i,
+                      qty: i.qty + qty,
+                      unitPriceCents,
+                      photoRefs: fotosUebernehmen(i.photoRefs, photoRefs),
+                      // Eine neue Antwort ersetzt die alte, auch den freien Text früherer Körbe.
+                      ...(sicherungskarte ? { sicherungskarte, note: undefined } : {}),
+                    }
                   : i,
               ),
             };
@@ -91,7 +101,7 @@ export const useCartStore = create<CartState>()(
                 qty,
                 unitPriceCents,
                 photoRefs,
-                note,
+                ...(sicherungskarte ? { sicherungskarte } : {}),
               },
             ],
           };

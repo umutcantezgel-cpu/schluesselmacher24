@@ -21,7 +21,7 @@ import { LEERE_SCHLUESSELFOTOS, SchluesselFotoFelder, type SchluesselFotos } fro
 import { KartenNachweis, LEERE_KARTENFOTOS, fehlendeKartenseiten, type KartenFotos } from '@/components/forms/karten-nachweis';
 import { alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { aktuelleFelder, hatNutzbareDatei, mitUploadHinweis, uploadGescheitert } from '@/components/forms/upload-stand';
-import { KARTEN_LABEL, SCHLUESSEL_STECKPLAETZE, codeVerlangtKarte, type KartenAntwort } from '@/lib/wege/nachweis';
+import { SCHLUESSEL_STECKPLAETZE, codeVerlangtKarte, type KartenAntwort } from '@/lib/wege/nachweis';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphWarenkorb } from '@/components/visual/glyphen/warenkorb';
 import { LiveSchluessel } from '@/components/visual/interaktiv/live-schluessel';
@@ -194,8 +194,8 @@ export function BestellFormular({
       qty,
       unitPriceCents,
       photoRefs,
-      // Die Antwort geht mit in den Vorgang, damit die Werkstatt „Weiß ich nicht“ vor der Fertigung klärt.
-      ...(!karteVerlangt && kartenAntwort ? { note: `Sicherungskarte: ${KARTEN_LABEL[kartenAntwort]}` } : {}),
+      // Die Antwort geht mit in den Vorgang: Der Server prüft bei „ja“ beide Seiten, „Weiß ich nicht“ klärt die Werkstatt.
+      ...(!karteVerlangt && kartenAntwort ? { sicherungskarte: kartenAntwort } : {}),
     });
 
     setCode(normalized);

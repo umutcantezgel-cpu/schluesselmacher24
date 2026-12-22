@@ -461,7 +461,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
           + 'Ein Vertrag ist damit noch nicht geschlossen, und die Prüfung ist noch keine Fertigungszusage.'
         }
         reference={result.reference ?? ''}
-        nummerHinweis="Bitte notieren Sie diese Nummer. Sie brauchen sie für jede Rückfrage und für den Abruf des Bearbeitungsstands."
+        nummerHinweis="Bitte notieren Sie diese Nummer. Mit ihr und Ihrer E-Mail-Adresse sehen Sie den Stand Ihrer Anfrage. Bitte nennen Sie sie bei Rückfragen."
         notices={result.notices}
         schritte={SCHRITTE_FOTOANFRAGE}
         summary={summary}

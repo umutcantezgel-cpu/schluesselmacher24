@@ -43,6 +43,7 @@ Sonst tust du nichts: nichts hochladen, nichts teilen oder posten, keine Einstel
   - **Rechnet noch:** sofort weiter zum nächsten Konto-Tab (nicht warten/blockieren!).
 - **Tab-Zustand:** Pro Konto immer nur **1 Auftrag gleichzeitig**; im selben Konto **mindestens 60 Sekunden** zwischen zwei Sendungen.
 - **Neuer Chat im selben Tab:** Für jede neue Aufgabe im **bestehenden Konto-Tab** auf **„Neuer Chat“** klicken (also kein neuer Browser-Tab!).
+- **Einzige Ausnahme `M10` (Los `L01`):** direkt nach dem bestandenen `M09` im **selben Chat** absenden, weil es denselben Schlüssel gewendet zeigt. Fällt `M10` durch, `M09` und `M10` zusammen im nächsten Konto-Tab neu erzeugen; das zählt als 2. Versuch.
 - **Freisteller / weißer Hintergrund (`W`):** **Niemals in `K3` (`/u/9/`)!** Überspringe `K3` für `W`-Zeilen und gib sie an `K1`, `K2`, `K4` oder `K5`.
 - **Zweiter Versuch** läuft immer in einem **anderen** offenen Konto-Tab als der erste.
 - **Download-Abstand:** Mindestens **5 Sekunden** zwischen zwei Downloads, und direkt nach jedem Download sofort eine Protokollzeile schreiben, damit die Dateizeiten die Zuordnung eindeutig machen.
@@ -130,7 +131,7 @@ Am Ende jedes Loses (`L01` → `L05`) eine kompakte Übergabe mit allen Zeilen (
 
 Starte direkt mit **`L01`**, dann ohne Pause weiter mit **`L02` → `L03` → `L04` → `L05`**:
 
-1. `L01-code-und-fotos.md` — Freisteller Code-Seite, Beispielbild Schlüsselcode & Briefkasten, 3-Foto-Anleitungen inkl. Spitze von vorn
+1. `L01-code-und-fotos.md` (10 Bilder) — Freisteller Code-Seite, Beispielbild Schlüsselcode & Briefkasten, Sicherungskarte, 3-Foto-Anleitung (Seite 1, Seite 2, Spitze von vorn)
 2. `L02-zylinder-xray-und-schliessanlagen.md` — Profilzylinder, X-Ray-Schnittansicht-Paare, Rohling, GHS/HGS-Hierarchie, markenfreier Muster-Schließplan
 3. `L03-autos-marken-12.md` — 12 Kernmarken-Studiofahrzeuge (neutral/logofrei, sauber für `vehicles.json`)
 4. `L04-panik-zubehoer-und-icons.md` — Panikschloss-Funktionen `E/B/D/C`, Vorhängeschloss `30/0`, Stulpschraube, Stahlsteg-Modularität, DHL-Paket, Aufmaß-Helfer

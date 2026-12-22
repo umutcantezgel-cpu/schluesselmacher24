@@ -155,6 +155,11 @@ describe('Produktionsliste', () => {
       hinweise: ['Anmerkung: Bitte zwei Anhänger', 'Lieferhinweis: Beim Nachbarn abgeben', 'Versand: Paket versichert'],
     });
     expect(positionen[1].hinweise[0]).toBe('Anmerkung: Not- und Gefahrenfunktion');
+    // Antwort zur Sicherungskarte (REQ-18): Die Werkstatt sieht sie vor der Fertigung.
+    const [mitKarte] = produktionsPositionen([bestellung({ payload: { items: [{ sicherungskarte: 'unklar' }] } })]);
+    expect(mitKarte.hinweise[0]).toBe('Sicherungskarte: unklar, bitte prüfen');
+    const [ohneAntwort] = produktionsPositionen([bestellung({ payload: { items: [{ sicherungskarte: '' }] } })]);
+    expect(ohneAntwort.hinweise[0]).toBe('Sicherungskarte: nicht beantwortet, bitte prüfen');
   });
 
   it('nennt bei Zylindern nach Maß, ob die Maße geprüft sind oder die Prüfzeit läuft (REQ-34)', () => {

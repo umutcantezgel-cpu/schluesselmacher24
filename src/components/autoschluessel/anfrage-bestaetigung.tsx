@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import Link from 'next/link';
 
 import { ANFRAGE_KOSTENLOS, PREIS_AUF_ANFRAGE, PREIS_NACH_PRUEFUNG } from '@/lib/autoschluessel-anfrage';
@@ -9,6 +10,7 @@ import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { SummaryList } from '@/components/layout/summary-list';
 import { CheckDraw } from '@/components/visual/motion/check-draw';
+import { useBestaetigungFokus } from '@/components/weg/bestaetigung-fokus';
 import { Vorgangsnummer } from '@/components/weg/vorgangsnummer';
 
 export interface AnfrageBestaetigungProps {
@@ -22,18 +24,22 @@ export interface AnfrageBestaetigungProps {
  * kein Termin, keine Zahlung. Wie es weitergeht, sagt dieselbe Liste wie die Vorgangsseite.
  */
 export function AnfrageBestaetigung({ reference, summary, notices }: AnfrageBestaetigungProps) {
+  const { rahmen, ueberschrift } = useBestaetigungFokus();
+  const nummerId = useId();
   return (
-    <div className="space-y-6">
+    <div ref={rahmen} className="space-y-6">
       <div>
         <CheckDraw title="Eingegangen" size={56} />
         <p className="mt-4 text-caption font-semibold text-success">Eingegangen</p>
-        <h2 className="mt-2 text-headline text-foreground">Ihre kostenlose Anfrage ist bei uns eingegangen</h2>
+        <h2 ref={ueberschrift} tabIndex={-1} aria-describedby={nummerId} className="mt-2 text-headline text-foreground focus:outline-hidden">
+          Ihre kostenlose Anfrage ist bei uns eingegangen
+        </h2>
         <p className="mt-3 max-w-measure text-body leading-relaxed text-foreground-muted">
           {ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt.
         </p>
 
         <div className="mt-5 rounded-karte bg-surface-muted p-5 sm:p-6">
-          <Vorgangsnummer reference={reference}>
+          <Vorgangsnummer reference={reference} nummerId={nummerId}>
             <ButtonLink href="/service-und-termin/terminstatus" variant="ghost" pfeil>
               Stand ansehen
             </ButtonLink>

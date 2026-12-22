@@ -6,7 +6,7 @@ import { IconAlarmtechnik } from '@/components/visual/icons/alarmtechnik';
 import { IconAussenhautsicherung } from '@/components/visual/icons/aussenhautsicherung';
 import { IconKombinierteKonzepte } from '@/components/visual/icons/kombinierte-konzepte';
 import { IconMechanischerSchutz } from '@/components/visual/icons/mechanischer-schutz';
-import { IconPanikAlarmtaster } from '@/components/visual/icons/panik-alarmtaster';
+import { IconPanikFluchttuer } from '@/components/visual/icons/panik-fluchttuer';
 import { IconSmarteFunktionen } from '@/components/visual/icons/smarte-funktionen';
 import { IconAutoschluessel } from '@/components/visual/icons/autoschluessel';
 import { IconFotoHochladen } from '@/components/visual/icons/foto-hochladen';
@@ -37,7 +37,7 @@ export const ratios: Record<ImageSlot['ratio'], string> = {
 export const FACH_ICONS: Record<FachIconName, ComponentType<IconProps>> = {
   videoueberwachung: IconVideoueberwachung,
   alarmtechnik: IconAlarmtechnik,
-  'panik-alarmtaster': IconPanikAlarmtaster,
+  'panik-fluchttuer': IconPanikFluchttuer,
   aussenhautsicherung: IconAussenhautsicherung,
   'mechanischer-schutz': IconMechanischerSchutz,
   'kombinierte-konzepte': IconKombinierteKonzepte,

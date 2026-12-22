@@ -43,7 +43,7 @@ export function partnerFreigabeMail({ vorgang, nachricht, kontext, zahlungsLink 
   } else {
     bausteine.push(
       { art: 'hinweis', titel: 'Zahlung', text: 'Die Zahlungsinformationen erhalten Sie von uns zu Ihrer Vorgangsnummer.' },
-      { art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' },
+      { art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' },
     );
   }
   bausteine.push(ANTWORT_HINWEIS);

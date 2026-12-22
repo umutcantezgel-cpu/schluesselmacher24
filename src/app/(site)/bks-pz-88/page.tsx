@@ -261,6 +261,14 @@ export default async function BksPz88Seite() {
             {/* Berechtigung bei Nachbestellungen (R13), wie in den bisherigen PZ-88-Wegen. */}
             <Alert tone="nachweis" title="Ohne Sicherungskarte" className="mt-6">
               <p>{PZ88_NACHBESTELLUNG}</p>
+              {/* Kunden mit Karte früh abholen (REQ-22); die Erklärung steht unten vor den Konfiguratoren. */}
+              <p className="mt-2">
+                Haben Sie schon eine Sicherungskarte? Dann gehört sie zu einem Zylinder mit geschütztem Profil oder zu
+                einer Schließanlage, nicht zu BKS PZ 88.{' '}
+                <a href="#sicherungskarte" className="font-semibold text-accent underline">
+                  So bekommen Sie Schlüssel dazu
+                </a>
+              </p>
             </Alert>
           </div>
         </div>
@@ -456,7 +464,9 @@ export default async function BksPz88Seite() {
           title="Knauf- oder Halbzylinder, 27 mm oder andere Längen?"
           lead="Für andere Bauformen, 27 mm Außenseite und Längen über 60 mm stellen Sie BKS-PZ-88-Servicezylinder nach Maß zusammen. Dort gilt die eigene Preisliste dieser Ausführungen."
         />
-        <SperrschliessungErklaerung zusatz="BKS PZ 88 liefern wir ohne Sicherungskarte." className="mt-8" />
+        <div id="sicherungskarte" className="mt-8 scroll-mt-28">
+          <SperrschliessungErklaerung zusatz="BKS PZ 88 liefern wir ohne Sicherungskarte." />
+        </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href={PZ88_POSITION.einzel.konfigurator} variant="outline">
             Einzelschließung zusammenstellen

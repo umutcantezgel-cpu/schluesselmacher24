@@ -33,7 +33,7 @@ export function terminFreigabeMail({ vorgang, ergebnis, nachricht, kontext, term
     });
     const begruendung = zusatz || hinweis;
     if (begruendung) bausteine.push({ art: 'nachricht', titel: 'Begründung', text: begruendung.slice(0, 4000) });
-    bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' }, ANTWORT_HINWEIS);
+    bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' }, ANTWORT_HINWEIS);
     return baueMail({
       kopf: vorgangskopf(vorgang),
       anlass: 'Ergebnis Ihrer Anfrage',
@@ -69,7 +69,7 @@ export function terminFreigabeMail({ vorgang, ergebnis, nachricht, kontext, term
   } else {
     bausteine.push(
       { art: 'hinweis', titel: 'Terminbuchung', text: 'Den Link zur Terminbuchung erhalten Sie von uns gesondert.' },
-      { art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' },
+      { art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' },
     );
   }
   bausteine.push(ANTWORT_HINWEIS);

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
+import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -132,6 +132,36 @@ describe('MengenWaehler (Bedienung)', () => {
     expect(aenderung).toHaveBeenLastCalledWith(10);
     act(() => tippen(feld, '0'));
     expect(aenderung).toHaveBeenLastCalledWith(1);
+  });
+
+  it('markiert die Zahl beim Fokus und bei jedem Klick: 1 anklicken, 10 tippen ergibt 10, nicht 110 (REQ-27)', () => {
+    function Probe() {
+      const [menge, setMenge] = useState(1);
+      return <MengenWaehler wert={menge} max={20} beiAenderung={setMenge} />;
+    }
+    act(() => root.render(<Probe />));
+    const feld = container.querySelector<HTMLInputElement>('input[aria-label="Menge"]')!;
+    // Wie der Browser: Ein Zeichen ersetzt die Markierung, danach steht die Schreibmarke dahinter.
+    const taste = (zeichen: string) => {
+      const von = feld.selectionStart ?? feld.value.length;
+      const bis = feld.selectionEnd ?? feld.value.length;
+      act(() => tippen(feld, feld.value.slice(0, von) + zeichen + feld.value.slice(bis)));
+      feld.setSelectionRange(von + 1, von + 1);
+    };
+    const klicken = () =>
+      act(() => {
+        feld.setSelectionRange(feld.value.length, feld.value.length);
+        feld.focus();
+        feld.click();
+      });
+    klicken();
+    taste('1');
+    taste('0');
+    expect(feld.value).toBe('10');
+    // Zweiter Klick in das schon aktive Feld: Auch dann ersetzt die neue Zahl die alte.
+    klicken();
+    taste('2');
+    expect(feld.value).toBe('2');
   });
 
   it('lässt keine Buchstaben in das Zahlfeld und ruft bei leerem Feld nichts auf', () => {

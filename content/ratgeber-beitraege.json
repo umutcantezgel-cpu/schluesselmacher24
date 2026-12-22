@@ -2925,7 +2925,7 @@
         },
         {
           "heading": "Der Begleitschein trägt Ihre Vorgangsnummer",
-          "text": "Der Begleitschein trägt Ihre Vorgangsnummer und Ihre Rücksendeanschrift. Die Vorgangsnummer ist die Nummer, unter der wir Ihren Auftrag führen. Sie steht außerdem auf der Bestätigung nach dem Absenden und in unseren E-Mails zu Ihrem Auftrag. Mit der Vorgangsnummer und Ihrer E-Mail rufen Sie den Stand Ihres Auftrags ab. Die Seite finden Sie unter Stand Ihres Auftrags im Bereich Service und Termin. Die Vorgangsnummer steht unter anderem in der Freigabe. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen. Der Begleitschein ist das Dokument, das Sie bei einer Einsendung zu einem Schlüssel mitschicken.",
+          "text": "Der Begleitschein trägt Ihre Vorgangsnummer und Ihre Rücksendeanschrift. Die Vorgangsnummer ist die Nummer, unter der wir Ihren Auftrag führen. Sie steht außerdem auf der Bestätigung nach dem Absenden und in unseren E-Mails zu Ihrem Auftrag. Mit der Vorgangsnummer und Ihrer E-Mail sehen Sie den Stand Ihres Auftrags. Die Seite finden Sie unter Stand Ihres Auftrags im Bereich Service und Termin. Die Vorgangsnummer steht unter anderem in der Freigabe. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen. Der Begleitschein ist das Dokument, das Sie bei einer Einsendung zu einem Schlüssel mitschicken.",
           "quelle": [
             "content/lexikon.json#begleitschein",
             "content/lexikon.json#vorgangsnummer",

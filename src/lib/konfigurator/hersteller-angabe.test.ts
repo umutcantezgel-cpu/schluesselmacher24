@@ -6,8 +6,8 @@ import { priceCylinderOrder } from '@/lib/pricing';
 import type { CylinderCatalog, CylinderManufacturer, ShopHersteller } from '@/lib/types';
 
 import { herstellerAngabeProblem, herstellerModus, systemeFuerSperrschliessung } from './hersteller-angabe';
-import { planZuEntwurf, preisFuerPlan, wuenscheAusLink } from './preis';
-import { schluesselHinzufuegen, leererPlan, tuerHinzufuegen, type Schliessplan } from './schliessplan';
+import { planZuEntwurf, preisFuerPlan } from './preis';
+import type { Schliessplan } from './schliessplan';
 import { planerZusammenfassung, schnappschuss } from './vorgang';
 
 /* Erfundene Testdaten (G4). */
@@ -37,11 +37,17 @@ function mitLogo(h: ShopHersteller, freigabe: boolean): ShopHersteller {
 
 /** Sperrschließung mit drei verschiedenen Maßen, ein Schlüssel für alle Türen. */
 function sperrPlan(system?: string): Schliessplan {
-  let plan = leererPlan(system);
-  plan = tuerHinzufuegen(plan, { bezeichnung: 'Haustür', form: 'doppelzylinder', a: 30, b: 35 });
-  plan = tuerHinzufuegen(plan, { bezeichnung: 'Keller', form: 'doppelzylinder', a: 40, b: 45 });
-  plan = tuerHinzufuegen(plan, { bezeichnung: 'Garage', form: 'halbzylinder', a: 40 });
-  return schluesselHinzufuegen(plan, { bezeichnung: 'Familie', anzahl: 3 }, true);
+  return {
+    version: 1,
+    ...(system ? { system } : {}),
+    tueren: [
+      { id: 't1', bezeichnung: 'Haustür', form: 'doppelzylinder', a: 30, b: 35 },
+      { id: 't2', bezeichnung: 'Keller', form: 'doppelzylinder', a: 40, b: 45 },
+      { id: 't3', bezeichnung: 'Garage', form: 'halbzylinder', a: 40 },
+    ],
+    schluessel: [{ id: 's1', bezeichnung: 'Familie', anzahl: 3 }],
+    berechtigungen: { s1: ['t1', 't2', 't3'] },
+  };
 }
 
 describe('Herstellerwahl im Konfigurator (FA-SHOP-04B, FA-15-01, FA-15-02)', () => {
@@ -82,14 +88,7 @@ describe('Herstellerwahl im Konfigurator (FA-SHOP-04B, FA-15-01, FA-15-02)', () 
 });
 
 describe('Schließplan-Planer übernimmt Optionen und Hersteller aus dem Konfigurator (FA-SHOP-04B, Punkt 9)', () => {
-  it('liest nur angebotene Wünsche, ohne Schutz, Vormerkung und Doppel', () => {
-    expect(wuenscheAusLink('sicherungskarte,ziehschutz,gleichschliessung-erweiterbar,erfunden,sicherungskarte', KATALOG)).toEqual(['sicherungskarte']);
-    expect(wuenscheAusLink(null, KATALOG)).toEqual([]);
-    const aus = { ...KATALOG, extras: KATALOG.extras.map((e) => (e.id === 'sicherungskarte' ? { ...e, active: false } : e)) };
-    expect(wuenscheAusLink('sicherungskarte', aus)).toEqual([]);
-  });
-
-  it('rechnet mit der Sicherungskarte aus dem Link und trägt den Hersteller als Angabe in den Entwurf', () => {
+  it('rechnet mit der Sicherungskarte als Wunsch und trägt den Hersteller als Angabe in den Entwurf', () => {
     const preis = preisFuerPlan(sperrPlan('BKS'), KATALOG, ['sicherungskarte']);
     expect(preis.art).toBe('preis');
     if (preis.art !== 'preis') return;
@@ -109,9 +108,9 @@ describe('Schließplan-Planer übernimmt Optionen und Hersteller aus dem Konfigu
     expect(meldung).not.toContain('wählen Sie ihn');
   });
 
-  it('eine unbestätigte Option aus dem Link führt im Planer in das Angebot, nicht in einen Preis ohne sie', () => {
+  it('eine unbestätigte Option führt in das Angebot, nicht in einen Preis ohne sie', () => {
     const katalog = { ...KATALOG, extras: KATALOG.extras.map((e) => (e.id === 'sicherungskarte' ? { ...e, priceUnconfirmed: true } : e)) };
-    const preis = preisFuerPlan(sperrPlan('BKS'), katalog, wuenscheAusLink('sicherungskarte', katalog));
+    const preis = preisFuerPlan(sperrPlan('BKS'), katalog, ['sicherungskarte']);
     expect(preis.art).toBe('angebot');
     if (preis.art === 'angebot') expect(preis.grund).toContain('Sicherungskarte');
   });

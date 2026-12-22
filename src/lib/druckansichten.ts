@@ -24,7 +24,7 @@ import { vermittlungZeilen } from './partner/vermittlung';
 import { vorgangOrtText } from './terminort';
 import type { BusinessRecord, CompanyProfile, OrderLine, UploadRef } from './types';
 import { STATUS_LABEL } from './vorgang-status';
-import { dateiBezeichnung } from './wege/nachweis';
+import { dateiBezeichnung, kartenVermerk } from './wege/nachweis';
 import { systemZurPosition } from './zylindersystem/positionen';
 
 export const KATEGORIE_LABEL: Record<UploadRef['category'], string> = {
@@ -336,8 +336,9 @@ function masseHinweis(vorgang: BusinessRecord): string | undefined {
 
 /**
  * Offene Code- und Zylinderpositionen, älteste Zahlung zuerst. Hinweise: die
- * Prüfung der Maße (nur Zylinder nach Maß), die Anmerkung zum Artikel (Warenkorb,
- * gleiche Reihenfolge wie die Positionen), der Lieferhinweis und die Versandart.
+ * Prüfung der Maße (nur Zylinder nach Maß), die Antwort zur Sicherungskarte und die
+ * Anmerkung zum Artikel (Warenkorb, gleiche Reihenfolge wie die Positionen), der
+ * Lieferhinweis und die Versandart.
  */
 export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsposition[] {
   const positionen: Produktionsposition[] = [];
@@ -349,6 +350,7 @@ export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsp
     (vorgang.lines ?? []).forEach((line, index) => {
       if (!FERTIGUNG.includes(line.kind)) return;
       const notiz = text(artikel[index]?.note);
+      const karte = kartenVermerk(artikel[index]?.sicherungskarte);
       positionen.push({
         vorgangId: vorgang.id,
         nummer: vorgang.reference,
@@ -361,6 +363,7 @@ export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsp
         stueck: line.qty,
         hinweise: [
           ...(masse && istMassbestellung(line) ? [masse] : []),
+          ...(karte ? [`Sicherungskarte: ${karte}`] : []),
           ...(notiz ? [`Anmerkung: ${notiz}`] : []),
           ...(lieferhinweis ? [`Lieferhinweis: ${lieferhinweis}`] : []),
           ...(versand ? [`Versand: ${versand}`] : []),

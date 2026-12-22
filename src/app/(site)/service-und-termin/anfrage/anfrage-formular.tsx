@@ -554,7 +554,7 @@ export function AllgemeineAnfrage({
               )}
             </Field>
 
-            <Field label="Was sollten wir noch wissen?" hint="Freiwillig. Zum Beispiel, wo der Code steht oder ob er zu Briefkasten, Möbel oder Tür gehört." error={textFehler}>
+            <Field label="Was sollten wir noch wissen?" hint="Freiwillig. Zum Beispiel, wo der Code steht oder ob er zu Haustür, Briefkasten, Vorhangschloss oder Spind gehört." error={textFehler}>
               {({ id, describedBy, invalid }) => (
                 <TextArea
                   id={id}
