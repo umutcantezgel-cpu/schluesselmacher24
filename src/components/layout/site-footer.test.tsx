@@ -43,6 +43,24 @@ describe('SiteFooter', () => {
     expect(html).toContain('Langgasse 61');
   });
 
+  it('nennt „Mein Konto“ nur, wenn Datenbank und Mailversand eingerichtet sind (E-14)', async () => {
+    zustand.fehler = false;
+    expect(renderToStaticMarkup(await SiteFooter())).not.toContain('Mein Konto');
+    for (const [name, wert] of [
+      ['SM24_DATA', undefined],
+      ['DATABASE_URL', 'postgres://test'],
+      ['MAIL_PROVIDER', 'resend'],
+      ['MAIL_API_KEY', 're_test'],
+      ['MAIL_FROM_ADDRESS', 'info@example.com'],
+    ] as const) {
+      vi.stubEnv(name, wert);
+    }
+    expect(renderToStaticMarkup(await SiteFooter())).toMatch(/href="\/konto"[^>]*>Mein Konto</);
+    vi.stubEnv('SM24_KUNDENKONTO', 'aus');
+    expect(renderToStaticMarkup(await SiteFooter())).not.toContain('Mein Konto');
+    vi.unstubAllEnvs();
+  });
+
   it('nennt die Erreichbarkeit im Wortlaut des Inhabers und keine Öffnungszeiten (FA-23)', async () => {
     zustand.fehler = false;
     const html = renderToStaticMarkup(await SiteFooter());

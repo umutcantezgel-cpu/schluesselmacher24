@@ -29,6 +29,7 @@ import { terminfreigabeWarnung, unterlagenHinweis } from '../../lib/server/unter
 import type { AreaKey, NachweisStand, RecordKind, UploadRef } from '../../lib/types';
 import { dateiBezeichnung } from '../../lib/wege/nachweis';
 import { SENDUNGSNUMMER_MAX, bereinigeSendungsnummer, teamSendungAenderung } from '../../lib/einsenden/sendung';
+import { emailSchluessel } from '../../lib/konto/regeln';
 
 /** Der Vorgang aus dem Backend in der Form, die die Pflichtregel liest (unterlagen-pflicht.ts). */
 function fuerPflichtregel(daten: Record<string, unknown>) {
@@ -1160,6 +1161,17 @@ export const Vorgaenge: CollectionConfig = {
                     { name: 'email', type: 'email', label: 'E-Mail', required: true, admin: { width: '50%' } },
                     { name: 'telefon', type: 'text', label: 'Telefon', required: true, admin: { width: '50%' } },
                   ],
+                },
+                // Kundenkonto (E-14): Vergleichswert der Adresse; folgt bei jedem Speichern der Adresse daneben.
+                {
+                  name: 'emailSchluessel',
+                  type: 'text',
+                  index: true,
+                  admin: { hidden: true },
+                  access: { read: () => false, update: () => false },
+                  hooks: {
+                    beforeChange: [({ siblingData }) => (typeof siblingData.email === 'string' ? emailSchluessel(siblingData.email) : undefined)],
+                  },
                 },
                 { name: 'strasse', type: 'text', label: 'Straße und Hausnummer' },
                 {

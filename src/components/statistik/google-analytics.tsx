@@ -51,7 +51,7 @@ function gaCookiesLoeschen() {
  * messbar (ihre Adresse ist neutral), dort entsteht das Ereignis „bestellung“. Jede Route mit
  * `[id]` gehört hierher; ein Test hält das fest (A-168).
  */
-export const PRIVATE_PFADE = ['/bestellung', '/auftrag-bestaetigen', '/autoschluessel/termin-buchen', '/rechtliches/widerruf/erklaeren'];
+export const PRIVATE_PFADE = ['/bestellung', '/konto', '/auftrag-bestaetigen', '/autoschluessel/termin-buchen', '/rechtliches/widerruf/erklaeren'];
 
 export function istPrivaterPfad(pfad: string): boolean {
   return PRIVATE_PFADE.some((privat) => pfad === privat || pfad.startsWith(`${privat}/`));

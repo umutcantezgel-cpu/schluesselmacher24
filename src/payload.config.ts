@@ -19,7 +19,10 @@ import { Fahrzeugmarken } from './payload/collections/Fahrzeugmarken';
 import { Hersteller } from './payload/collections/Hersteller';
 import { InterneDateien } from './payload/collections/InterneDateien';
 import { Kategorien } from './payload/collections/Kategorien';
+import { Kunden } from './payload/collections/Kunden';
 import { Kundendateien } from './payload/collections/Kundendateien';
+import { Kundenlinks } from './payload/collections/Kundenlinks';
+import { Kundensitzungen } from './payload/collections/Kundensitzungen';
 import { Leistungsseiten } from './payload/collections/Leistungsseiten';
 import { Medien } from './payload/collections/Medien';
 import { Nachweise } from './payload/collections/Nachweise';
@@ -83,6 +86,7 @@ export default buildConfig({
     Vorgaenge,
     Partnerbetriebe,
     Kundendateien,
+    Kunden,
     Widerrufe,
     // Shop
     Produkte,
@@ -113,6 +117,9 @@ export default buildConfig({
     Benutzer,
     InterneDateien,
     WebhookEreignisse,
+    // Kundenkonto (E-14): Links und Anmeldungen, nur lesbar
+    Kundenlinks,
+    Kundensitzungen,
   ],
   // Erklärtexte (FA-INHALT-06) und Bildstellen (FA-INHALT-04) in der Gruppe Inhalte.
   globals: [Zylinderkatalog, Zylindersysteme, Richtwerte, Systemerklaerungen, Bildstellen, Einstellungen],

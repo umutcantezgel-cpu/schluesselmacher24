@@ -24,7 +24,7 @@ import { telefonLink } from '@/lib/telefon';
 import { whatsappNummer } from '@/lib/whatsapp';
 import { getSiteUrl } from '@/lib/site-url';
 import { gaMessId } from '@/lib/statistik';
-import { googleVerifizierung, indexierungErlaubt } from '@/lib/umgebung';
+import { googleVerifizierung, indexierungErlaubt, kundenkontoVerfuegbar } from '@/lib/umgebung';
 import { FARBVARIANTE } from '@/lib/visual/area-theme';
 import { MotionProvider } from '@/components/visual/motion/motion-provider';
 import { ScrollHud } from '@/components/visual/motion/scroll-hud';
@@ -173,7 +173,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <MotionProvider>
           {/* Erreichbarkeit über dem Kopf (Dokument 07, Abschnitt 1); der Kopf steht im Fluss, `main` braucht keinen Abstand. */}
           <Topbar kernaussage={kernaussage} zeilen={zeilen} telefon={telefon} />
-          <SiteHeader gruppen={gruppen} telefon={telefon} erreichbarkeit={{ kernaussage, zeilen }} shop={shop} />
+          <SiteHeader gruppen={gruppen} telefon={telefon} erreichbarkeit={{ kernaussage, zeilen }} shop={shop} konto={kundenkontoVerfuegbar()} />
 
           <main id="inhalt" className="flex-1">
             {children}

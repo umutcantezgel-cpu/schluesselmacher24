@@ -305,6 +305,19 @@ export function mailKonfiguration(): MailKonfiguration | null {
   return konfiguration;
 }
 
+/* ---------- Kundenkonto -------------------------------------------------- */
+
+/**
+ * Gibt es das Kundenkonto (REQ-56, E-14)? Es braucht die Datenbank und den Mailversand, denn die Anmeldung läuft über
+ * einen Link per E-Mail, und die Seite muss Kundenvorgänge annehmen. `SM24_KUNDENKONTO=aus` schaltet es ab; ohne
+ * Angabe ist es an. Fehlt etwas, erscheinen keine Zugänge, und /konto nennt die anderen Wege. Kopf, Fuß und
+ * statische Seiten lesen den Wert beim Build: Nach einer Änderung neu deployen.
+ */
+export function kundenkontoVerfuegbar(): boolean {
+  if (process.env.SM24_KUNDENKONTO?.trim().toLowerCase() === 'aus') return false;
+  return mitDatenbank() && mailKonfiguration() !== null && kundenvorgaengeAnnehmen();
+}
+
 /* ---------- Zahlung ------------------------------------------------------ */
 
 export interface ZahlungKonfiguration {

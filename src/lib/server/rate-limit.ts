@@ -1,6 +1,5 @@
 import 'server-only';
 
-import { type PostgresAdapter } from '@payloadcms/db-postgres';
 import { headers } from 'next/headers';
 
 import { mitDatenbank } from '@/lib/umgebung';
@@ -12,8 +11,8 @@ import {
   zaehleImSpeicher,
   zaehleInDatenbank,
   type RateLimitRule,
-  type SqlAusfuehrer,
 } from './ratenzaehler';
+import { sqlDatenbank } from './sql-datenbank';
 
 export type { RateLimitRule };
 
@@ -48,6 +47,10 @@ export const LIMITS = {
   // Schließplan als PDF aus dem Planer: je Aufruf ein Satz mit pdfkit, darum knapper.
   schliessplanPdf: { name: 'schliessplan-pdf', limit: 20, windowMs: 10 * 60 * 1000 },
   begleitschein: { name: 'begleitschein', limit: 20, windowMs: 10 * 60 * 1000 },
+  // Kundenkonto (E-14): Link anfordern je Adresse und je Anschluss, Link einlösen je Anschluss.
+  kontoLinkJeAdresse: { name: 'konto-link-adresse', limit: 5, windowMs: 60 * 60 * 1000 },
+  kontoLink: { name: 'konto-link', limit: 10, windowMs: 15 * 60 * 1000 },
+  kontoEinloesen: { name: 'konto-einloesen', limit: 20, windowMs: 15 * 60 * 1000 },
 } satisfies Record<string, RateLimitRule>;
 
 export const RATE_LIMIT_MESSAGE =
@@ -69,14 +72,6 @@ function datenbankVerwenden(now: number): boolean {
   // Deckt auch Einheitstests ab: dort gibt es keine Datenbankverbindung.
   if (!mitDatenbank()) return false;
   return now >= dbPauseBis;
-}
-
-async function datenbank(): Promise<SqlAusfuehrer> {
-  // Dynamisch: Die Payload-Konfiguration verlangt Geheimnisse, die es ohne
-  // Datenbank (z. B. in Einheitstests) nicht gibt.
-  const { payloadInstanz } = await import('@/lib/data/payload-adapter');
-  const payload = await payloadInstanz();
-  return (payload.db as unknown as PostgresAdapter).drizzle as unknown as SqlAusfuehrer;
 }
 
 /* ---------- Rückfall im Arbeitsspeicher --------------------------------- */
@@ -101,7 +96,7 @@ export async function allowRequestJe(rule: RateLimitRule, kennung: string, now =
 async function zaehlen(rule: RateLimitRule, schluessel: string, now: number): Promise<boolean> {
   if (datenbankVerwenden(now)) {
     try {
-      return (await zaehleInDatenbank(await datenbank(), schluessel, rule, now)) <= rule.limit;
+      return (await zaehleInDatenbank(await sqlDatenbank(), schluessel, rule, now)) <= rule.limit;
     } catch (error) {
       dbPauseBis = now + DB_PAUSE_MS;
       console.warn('[ratenbegrenzung] Datenbank nicht erreichbar, zähle vorübergehend im Speicher.', error);
@@ -116,7 +111,7 @@ async function zaehlen(rule: RateLimitRule, schluessel: string, now: number): Pr
  */
 export async function alteZaehlerLoeschen(now = Date.now()): Promise<number> {
   if (!mitDatenbank()) return 0;
-  return loescheAlteZaehler(await datenbank(), now);
+  return loescheAlteZaehler(await sqlDatenbank(), now);
 }
 
 /** Nur für Tests: leert den Speicher und hebt eine Datenbank-Pause auf. */

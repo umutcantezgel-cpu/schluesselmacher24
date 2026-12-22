@@ -38,6 +38,7 @@ import * as migration_20261128_234244_bilder from './20261128_234244_bilder';
 import * as migration_20261129_003304_medien_wortmarke from './20261129_003304_medien_wortmarke';
 import * as migration_20261213_195951_firma_whatsapp from './20261213_195951_firma_whatsapp';
 import * as migration_20261222_005511_schluesselprofil from './20261222_005511_schluesselprofil';
+import * as migration_20261222_054546_kundenkonto from './20261222_054546_kundenkonto';
 import * as migration_20261222_055942_vorgang_nachweis from './20261222_055942_vorgang_nachweis';
 
 export const migrations = [
@@ -240,6 +241,11 @@ export const migrations = [
     up: migration_20261222_005511_schluesselprofil.up,
     down: migration_20261222_005511_schluesselprofil.down,
     name: '20261222_005511_schluesselprofil',
+  },
+  {
+    up: migration_20261222_054546_kundenkonto.up,
+    down: migration_20261222_054546_kundenkonto.down,
+    name: '20261222_054546_kundenkonto',
   },
   {
     up: migration_20261222_055942_vorgang_nachweis.up,

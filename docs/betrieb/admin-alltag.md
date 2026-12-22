@@ -8,7 +8,7 @@ Grundsätze:
 - Jede wichtige Änderung steht danach mit Zeit und Namen im Vorgang unter **Notizen und Verlauf**.
 - Die Seite bewegt selbst kein Geld. Erstattungen machen Sie im Stripe-Dashboard, per Überweisung oder bar und tragen sie danach ein.
 
-Weitere Anleitungen: [Mail einrichten](mail-einrichten.md) und [Partnerauftrag abrechnen](partnerauftrag-abrechnen.md).
+Weitere Anleitungen: [Mail einrichten](mail-einrichten.md), [Partnerauftrag abrechnen](partnerauftrag-abrechnen.md) und [Kundenkonto](kundenkonto.md).
 
 ## 1. Bestellung ansehen und Status ändern
 

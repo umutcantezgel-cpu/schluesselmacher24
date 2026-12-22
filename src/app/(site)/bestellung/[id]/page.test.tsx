@@ -21,6 +21,12 @@ vi.mock('@/lib/server/access-token', async (original) => ({
   verifyAccessToken: (token: string) => token === 'schluessel',
 }));
 
+const konto = vi.hoisted(() => ({ an: false }));
+vi.mock('@/lib/umgebung', async (original) => ({
+  ...(await original<typeof import('@/lib/umgebung')>()),
+  kundenkontoVerfuegbar: () => konto.an,
+}));
+
 const { defaults } = await import('@/lib/data/defaults');
 // Mit Dateiablage; der Fall ohne steht im Test.
 const ablage = vi.hoisted(() => ({ configured: true }));
@@ -105,5 +111,15 @@ describe('Vorgangsseite: Nachweis nachreichen (E-07)', () => {
     expect(bereich(html)).toContain('Hier können gerade keine Dateien angenommen werden.');
     expect(bereich(html)).not.toContain('Nachweis absenden');
     expect(html).toContain('href="/service-und-termin/kontakt"');
+  });
+});
+
+describe('Vorgangsseite: Hinweis aufs Kundenkonto (E-14)', () => {
+  it('steht nur da, wenn es das Konto gibt', async () => {
+    konto.an = false;
+    expect(await seite(undefined)).not.toContain('href="/konto"');
+    konto.an = true;
+    expect(await seite(undefined)).toContain('href="/konto"');
+    konto.an = false;
   });
 });

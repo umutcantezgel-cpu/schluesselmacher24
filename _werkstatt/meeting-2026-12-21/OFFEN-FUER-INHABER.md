@@ -48,7 +48,7 @@ Alles hier ist gebaut und ginge mit dem Übernehmen sofort live. Was nicht best�
 19. **Stripe-Live-Aktivierung** (`REQ-50`): Pflichtangaben im Stripe-Dashboard ergänzen und Live-Schlüssel in Vercel hinterlegen (siehe `docs/LIVEGANG.md` Abschnitt 7).
 20. **Postfach `info@schluesselmacher24.de` (Zoho / MX)** (`REQ-11`): Sicherstellen, dass Mails von außen tatsächlich im Postfach ankommen.
 21. **Admin-Zugang für Fachberater** (Meeting 37:26): Im Backend `/admin` ein eigenes Konto mit gewünschter Rolle anlegen (keine Passwörter über GitHub!).
-22. **Kunden-Login-Hosting / Budgetentscheidung** (`REQ-56`): Entscheidung über Payload-Auth vs. Supabase-Tarif nach Vorlage des Architekturvorschlags.
+22. **Kunden-Login** (`REQ-56`): entschieden mit E-14, Anmeldung per Einmal-Link ohne neuen Dienst und ohne Tarifwechsel.
 
 ## 4 · Neu aus der Umsetzung (22.12.2026)
 - **DHL (`REQ-49`):** umgesetzt (E-12). Die Beschreibungen der Versandarten nennen DHL; in der Verwaltung zieht der nächste Deploy sie nach, wo noch der alte Starttext steht. Selbst gepflegte Texte bleiben.
@@ -73,7 +73,7 @@ Alles hier ist gebaut und ginge mit dem Übernehmen sofort live. Was nicht best�
 ## 5 · Neu aus Welle M6 und M7 (22.12.2026)
 - **Statistik (`REQ-57`, `R10`):** Die Datenschutzerklärung hat einen neuen Absatz zu Schritten und Abbrüchen in Formularen, auch der Einwilligungshinweis und die Cookie-Einstellungen nennen sie. Beides ist ein Entwurf: bitte anwaltlich prüfen lassen, bevor die Mess-ID von Google Analytics gesetzt wird. Ohne Mess-ID misst die Seite nichts und zeigt den Absatz nicht. Nach der Freigabe zählt die Entwicklung die Fassung der Erklärung um eins hoch (seit E-10 und E-11 steht sie auf 3) und setzt das Datum der Freigabe (`docs/LIVEGANG.md`, „Google Analytics 4“).
 - **Einwilligung (`REQ-57`):** Weil neue Messdaten dazukommen, gilt keine frühere Zustimmung und keine frühere Ablehnung mehr: Der Hinweis fragt jeden Besucher einmal neu. Bitte mit dem Anwalt bestätigen.
-- **Kunden-Login (`REQ-56`):** `KUNDEN-LOGIN-KONZEPT.md` empfiehlt die Anmeldung per Einmal-Link ohne neuen Dienst (Weg B). Bitte Weg und Stufe 1 freigeben und die sechs Fragen in Abschnitt 11 beantworten.
+- **Kunden-Login (`REQ-56`):** Stufe 1 ist gebaut (E-14, `docs/betrieb/kundenkonto.md`). Offen sind die anwaltliche Prüfung der neuen Absätze in Datenschutzerklärung und Cookie-Einstellungen, der Text zur Kontolöschung und eine zuverlässige Mailzustellung (Punkt 20).
 - **Eigenprofil (`REQ-42`):** Die Umschaltung steht unter Einstellungen › Schließanlagen, voreingestellt ist das Werksprofil. Wann liefern Sie im Eigenprofil, und was soll der Kunde dazu lesen (ein bis zwei Sätze)? Vor dem Umstellen bitte der Entwicklung Bescheid geben, der KI-Berater nennt das Werksprofil in einem festen Text.
 - **Aufmaß vor Ort (`REQ-54`):** Die Konfiguratoren bieten jetzt an drei Stellen an: „Wir kommen vorbei, nehmen das Aufmaß und beraten Sie.“ In welchem Gebiet gilt das, und was kostet der Termin? Bis dahin nennt der Hinweis weder Gebiet noch Kosten.
 - **Medien-Paket (`REQ-64`):** Der Schnitt durch ABUS Magtec (`Z02-X`) soll laut Prompt Stifte und Federn zeigen, Magtec arbeitet aber mit Magnettechnik. Bitte bestätigen, was zu sehen sein darf; vorher wird das Bild nicht eingelesen.

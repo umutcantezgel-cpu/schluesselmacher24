@@ -1,4 +1,5 @@
 import { cronAbgelehnt } from '@/lib/server/cron-zugriff';
+import { fehlerArt } from '@/lib/server/fehler-art';
 import { mitDatenbank } from '@/lib/umgebung';
 
 /*
@@ -6,6 +7,8 @@ import { mitDatenbank } from '@/lib/umgebung';
  * - Kundendateien mit abgelaufener Aufbewahrungsfrist und nie zugeordnete
  *   Uploads (älter als 24 Stunden) löschen,
  * - überholte Zähler der Ratenbegrenzung löschen,
+ * - Kundenkonto: abgelaufene Links und Anmeldungen löschen, an die Löschung ungenutzter Konten erinnern und sie
+ *   nach Ablauf der Frist löschen (src/lib/server/konto-aufraeumen.ts),
  * - an Termine in „Tage vorher“ Tagen erinnern (Einstellungen → Buchung;
  *   Vercel Hobby erlaubt nur tägliche Crons, deshalb hier und nicht stündlich).
  *
@@ -29,16 +32,23 @@ export async function GET(request: Request): Promise<Response> {
 
   try {
     // Erst hier laden: Ohne Datenbank verlangt die Payload-Konfiguration nichts.
-    const [{ bereinigeKundendateien }, { alteZaehlerLoeschen }, { terminErinnerungenSenden }] = await Promise.all([
+    const [{ bereinigeKundendateien }, { alteZaehlerLoeschen }, { terminErinnerungenSenden }, { kundenkontoAufraeumen }] = await Promise.all([
       import('@/lib/server/kundendateien'),
       import('@/lib/server/rate-limit'),
       import('@/lib/server/termin-erinnerungen'),
+      import('@/lib/server/konto-aufraeumen'),
     ]);
     const dateien = await bereinigeKundendateien();
     const zaehler = await alteZaehlerLoeschen();
     // Ein Fehler bei den Erinnerungen hält die Bereinigung nicht auf (und umgekehrt).
     const erinnerungen = await terminErinnerungenSenden().catch((error: unknown) => {
       console.error('[cron/taeglich] Termin-Erinnerungen fehlgeschlagen', error);
+      return null;
+    });
+
+    const kundenkonto = await kundenkontoAufraeumen().catch((error: unknown) => {
+      // Nur Art und Code: Die Meldung der Datenbank nennt auch Adressen.
+      console.error('[cron/taeglich] Kundenkonto nicht aufgeräumt:', fehlerArt(error));
       return null;
     });
 
@@ -53,8 +63,14 @@ export async function GET(request: Request): Promise<Response> {
       },
       ratenzaehler: { geloescht: zaehler },
       erinnerungen: erinnerungen ?? { fehler: 'Lauf fehlgeschlagen.' },
+      kundenkonto: kundenkonto ?? { fehler: 'Lauf fehlgeschlagen.' },
     };
-    const fehlschlag = dateien.fehlgeschlagen.length > 0 || !erinnerungen || erinnerungen.fehlgeschlagen > 0;
+    const fehlschlag =
+      dateien.fehlgeschlagen.length > 0 ||
+      !erinnerungen ||
+      erinnerungen.fehlgeschlagen > 0 ||
+      !kundenkonto ||
+      kundenkonto.fehlgeschlagen > 0;
     return Response.json(body, { status: fehlschlag ? 500 : 200, headers: KEIN_CACHE });
   } catch (error) {
     console.error('[cron/taeglich] Lauf fehlgeschlagen', error);

@@ -1,6 +1,6 @@
 import type { Access, FieldAccess } from 'payload';
 
-/** Rollen im Backend. Kundinnen und Kunden melden sich nicht an. */
+/** Rollen im Backend. Kundinnen und Kunden melden sich hier nie an; ihr Konto (E-14) hat eine eigene Sitzung. */
 export const ROLLEN = [
   { label: 'Inhaber', value: 'inhaber' },
   { label: 'Mitarbeiter', value: 'mitarbeiter' },

@@ -40,7 +40,7 @@ export const EIGENE_DOMAINS: readonly string[] = [PRODUKTIONSDOMAIN, `www.${PROD
 
 /**
  * Bereiche, die nie Hauptadresse einer Seite sein dürfen: Backend, Schnittstellen, Kasse, Warenkorb,
- * Bestell- und Vorgangsseiten. Gilt für den Pfad selbst und alles darunter.
+ * Bestell- und Vorgangsseiten, Kundenkonto. Gilt für den Pfad selbst und alles darunter.
  */
 export const CANONICAL_GESPERRT: readonly string[] = [
   '/admin',
@@ -48,6 +48,7 @@ export const CANONICAL_GESPERRT: readonly string[] = [
   '/kasse',
   '/warenkorb',
   '/bestellung',
+  '/konto',
   '/auftrag-bestaetigen',
   '/autoschluessel/termin-buchen',
   '/service-und-termin/terminstatus',

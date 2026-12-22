@@ -6,13 +6,20 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { fetchRecordStatus } from '@/lib/actions/booking';
 
+import TerminStatusPage from './page';
 import { TerminStatusFormular } from './status-formular';
 
 /* Statusseite (REQ-11): einheitlich „Stand ansehen“, Hinweis auf den Ort der Vorgangsnummer, keine Vorausfüllung. */
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
+vi.mock('next/navigation', () => ({ usePathname: () => '/service-und-termin/terminstatus', useRouter: () => ({}) }));
 vi.mock('@/lib/actions/booking', () => ({ fetchRecordStatus: vi.fn() }));
+const konto = vi.hoisted(() => ({ an: false }));
+vi.mock('@/lib/umgebung', async (original) => ({
+  ...(await original<typeof import('@/lib/umgebung')>()),
+  kundenkontoVerfuegbar: () => konto.an,
+}));
 
 /** Formular rendern, absenden und die Ansicht dem Test übergeben. */
 async function absenden(pruefen: (ansicht: HTMLElement) => void) {
@@ -84,5 +91,16 @@ describe('Terminstatus-Formular (REQ-11)', () => {
       expect(sprung.mock.contexts[0]).toBe(ansicht.querySelector('[role="alert"]')!.parentElement);
       expect(document.activeElement?.getAttribute('role')).not.toBe('group');
     });
+  });
+});
+
+describe('Statusseite: Hinweis aufs Kundenkonto (E-14)', () => {
+  it('steht nur da, wenn es das Konto gibt; die Abfrage selbst bleibt', () => {
+    for (const an of [false, true]) {
+      konto.an = an;
+      const seite = renderToStaticMarkup(<TerminStatusPage />);
+      expect(seite.includes('href="/konto"')).toBe(an);
+      expect(seite).toContain('Stand ansehen');
+    }
   });
 });

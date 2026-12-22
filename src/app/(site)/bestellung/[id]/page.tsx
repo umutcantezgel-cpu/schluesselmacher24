@@ -9,7 +9,8 @@ import { istFotoanfrage } from '@/lib/foto-freigabe';
 import { einsendeAnschrift } from '@/lib/mail/einsendung';
 import { verifyAccessToken } from '@/lib/server/access-token';
 import { mailStatus, paymentStatus, storageStatus } from '@/lib/integrations';
-import { widerrufErklaerenHref } from '@/lib/navigation';
+import { kundenkontoVerfuegbar } from '@/lib/umgebung';
+import { KONTO_LINK, widerrufErklaerenHref } from '@/lib/navigation';
 import { formatCents, formatDate, formatDateTime, formatDuration } from '@/lib/format';
 import { mailHinweis } from '@/lib/mail/hinweise';
 import { vorgangOrtText, werkstattAnschrift } from '@/lib/terminort';
@@ -628,6 +629,15 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                   Stand ansehen
                   <GlyphPfeilRechts size={18} />
                 </Link>
+                {kundenkontoVerfuegbar() && (
+                  <p className="mt-3 text-small leading-relaxed text-foreground-muted">
+                    Alle Vorgänge zu Ihrer E-Mail-Adresse sehen Sie in{' '}
+                    <Link href={KONTO_LINK.href} prefetch={false} className="font-semibold text-accent underline">
+                      {KONTO_LINK.label}
+                    </Link>
+                    , ohne Passwort.
+                  </p>
+                )}
               </div>
             </section>
 

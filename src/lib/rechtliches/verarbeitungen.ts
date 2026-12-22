@@ -1,3 +1,4 @@
+import { LINK_GUELTIG_MINUTEN, LOESCHFRIST_MONATE, SITZUNG_TAGE } from '@/lib/konto/regeln';
 import type { Settings } from '@/lib/types';
 
 /* ==========================================================================
@@ -6,11 +7,13 @@ import type { Settings } from '@/lib/types';
    wozu, auf welcher Grundlage, an wen es geht und wie lange es bleibt.
    Bewusst eine feste Liste und keine, die sich nach Umgebungsvariablen
    richtet — der Text soll genau der sein, den der Inhaber freigegeben hat.
-   Einzige Ausnahmen: Google Analytics erscheint genau dann, wenn eine
+   Ausnahmen: Google Analytics erscheint genau dann, wenn eine
    Mess-ID gesetzt ist (`statistik`), denn nur dann wird es geladen; die
    Videos von YouTube genau dann, wenn die Einbettung mit dem Schalter
    `SM24_VIDEOS=an` freigeschaltet ist (`videos`, FA-INHALT-01B). Der Text zu
-   den Videos ist ein Entwurf zur anwaltlichen Prüfung (R10).
+   den Videos ist ein Entwurf zur anwaltlichen Prüfung (R10). Dasselbe gilt
+   für das Kundenkonto (`konto`, E-14): Der Eintrag erscheint nur, wenn es
+   „Mein Konto“ auf der Seite gibt.
 
    Kommt ein Dienst hinzu oder fällt einer weg: Liste ändern, Fassung
    hochzählen, Text freigeben lassen.
@@ -103,6 +106,8 @@ export interface VerarbeitungsOptionen {
   statistik?: boolean;
   /** Die Einbettung der Videos von YouTube ist freigeschaltet (Schalter `SM24_VIDEOS=an`). */
   videos?: boolean;
+  /** Das Kundenkonto „Mein Konto“ ist verfügbar (`kundenkontoVerfuegbar`). */
+  konto?: boolean;
 }
 
 /** Dienstleister in der Reihenfolge der Datenschutzerklärung. */
@@ -140,6 +145,37 @@ export const VIDEOS_VERARBEITUNG: Verarbeitung = {
   pruefhinweis:
     'Einwilligung durch den Klick ohne Speicherung, Rolle von Google (Art. 26 DSGVO) und '
     + 'Übermittlungsgrundlage (DPF-Zertifizierung von Google LLC) anwaltlich prüfen.',
+};
+
+/**
+ * Kundenkonto (REQ-56, E-14). Entwurf zur anwaltlichen Prüfung (R10); erscheint nur, wenn „Mein Konto“ verfügbar ist.
+ * Die Fristen kommen aus den Regeln, nach denen der Code arbeitet.
+ */
+export const KONTO_VERARBEITUNG: Verarbeitung = {
+  id: 'konto',
+  titel: 'Kundenkonto „Mein Konto“ (freiwillig)',
+  zweck:
+    'Anmeldung mit einem Link per E-Mail und Übersicht Ihrer Vorgänge an einer Stelle. Bestellen und anfragen können Sie '
+    + 'auch ohne Konto.',
+  daten: [
+    'E-Mail-Adresse',
+    'Zeitpunkt der ersten und der letzten Anmeldung',
+    'Prüfwerte (Hash) des Links und Ihrer Anmeldung mit Zeitpunkt und Versandstand, nicht der Link selbst',
+    'ein notwendiges Cookie mit einer zufälligen Kennung, solange Sie angemeldet sind',
+    'zum Schutz vor Missbrauch ein aus der E-Mail-Adresse gebildeter Prüfwert (HMAC) und die Anzahl der Anforderungen',
+    'Ihre vorhandenen Vorgänge zu dieser E-Mail-Adresse, die wir Ihnen anzeigen',
+  ],
+  rechtsgrundlage:
+    'Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des von Ihnen gewünschten Kontos); für das Cookie § 25 Abs. 2 Nr. 2 TDDDG '
+    + '(unbedingt erforderlich für den von Ihnen gewünschten Dienst).',
+  empfaenger:
+    'Supabase Inc. (Datenbank, Auftragsverarbeiter) und Resend Inc. (Versand der Links, siehe „Versand von E-Mails“)',
+  drittland: null,
+  speicherdauer:
+    `Der Link gilt ${LINK_GUELTIG_MINUTEN} Minuten, die Anmeldung ${SITZUNG_TAGE} Tage; danach löschen wir beides beim `
+    + 'täglichen Aufräumen. Ihr Konto können Sie jederzeit selbst löschen. Sonst löschen wir es '
+    + `${LOESCHFRIST_MONATE} Monate nach Ihrer letzten Anmeldung. Ihre Vorgänge bleiben nach den dafür geltenden Fristen gespeichert.`,
+  pruefhinweis: 'Rechtsgrundlage, Löschfrist und Text zur Kontolöschung anwaltlich prüfen; danach die Fassung hochzählen.',
 };
 
 export interface Verarbeitung {
@@ -365,6 +401,7 @@ export function verarbeitungen(
     },
     ...statistik,
     ...(optionen.videos ? [VIDEOS_VERARBEITUNG] : []),
+    ...(optionen.konto ? [KONTO_VERARBEITUNG] : []),
     {
       id: 'ratenbegrenzung',
       titel: 'Schutz vor Missbrauch (Ratenbegrenzung)',

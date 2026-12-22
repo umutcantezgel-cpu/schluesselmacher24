@@ -128,7 +128,7 @@ describe('Werkstattregal', () => {
     for (const pfad of ['/', '/informationsportal', '/autoschluessel/vw', '/shop', '/kassenhinweise', null]) {
       expect(regalErlaubt(pfad), String(pfad)).toBe(true);
     }
-    for (const pfad of ['/kasse', '/kasse/zahlung', '/warenkorb', '/bestellung/abc', '/auftrag-bestaetigen/abc', '/rechtliches/impressum']) {
+    for (const pfad of ['/kasse', '/kasse/zahlung', '/warenkorb', '/bestellung/abc', '/auftrag-bestaetigen/abc', '/konto', '/konto/vorgang/abc', '/rechtliches/impressum']) {
       expect(regalErlaubt(pfad), pfad).toBe(false);
     }
   });

@@ -7,6 +7,7 @@ import { formatDateShort } from '@/lib/format';
 import { telefonLink } from '@/lib/telefon';
 import { videosFreigegeben } from '@/lib/tutorials/freigabe';
 import type { Settings } from '@/lib/types';
+import { kundenkontoVerfuegbar } from '@/lib/umgebung';
 
 interface DatenschutzInhaltProps {
   settings: Pick<Settings, 'company' | 'retentionDays'>;
@@ -20,6 +21,8 @@ interface DatenschutzInhaltProps {
    * sie hier. Ohne Angabe gilt der Schalter des Servers. Der Text dazu ist ein Entwurf zur Prüfung (R10).
    */
   videos?: boolean;
+  /** Es gibt „Mein Konto“ (E-14). Ohne Angabe entscheidet der Server. Der Text dazu ist ein Entwurf zur Prüfung (R10). */
+  konto?: boolean;
 }
 
 function Pruefhinweis({ children }: { children: ReactNode }) {
@@ -59,9 +62,10 @@ export function DatenschutzInhalt({
   hinweis,
   statistik = false,
   videos = videosFreigegeben(),
+  konto = kundenkontoVerfuegbar(),
 }: DatenschutzInhaltProps) {
   const { company } = settings;
-  const liste = verarbeitungen(settings, { statistik, videos });
+  const liste = verarbeitungen(settings, { statistik, videos, konto });
   const drittland = liste.filter((eintrag) => eintrag.drittland);
   const { telefon, email } = kontakt(company);
   const telefonHref = telefonLink(telefon);
@@ -224,6 +228,13 @@ export function DatenschutzInhalt({
         und Unterlagen, die Sie in einem Formular auswählen, werden dagegen sofort an uns übertragen
         (siehe 2.{liste.findIndex((e) => e.id === 'dateien') + 1}).
       </p>
+      {konto && (
+        <p>
+          Wenn Sie sich in „Mein Konto“ anmelden, setzen wir zusätzlich ein Cookie. Es enthält nur eine zufällige
+          Kennung für Ihre Anmeldung und ist dafür unbedingt nötig (siehe
+          2.{liste.findIndex((e) => e.id === 'konto') + 1}). Ohne Anmeldung setzen wir es nicht.
+        </p>
+      )}
       {videos && (
         <p>
           Videos auf unseren Tutorial-Seiten und Leistungsseiten kommen von YouTube, einem Dienst der Google Ireland Limited. Wir

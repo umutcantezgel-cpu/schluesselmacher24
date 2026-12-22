@@ -74,6 +74,8 @@ describe('Feldprüfung Canonical', () => {
       '/kasse',
       '/warenkorb',
       '/bestellung/abc123',
+      '/konto',
+      '/konto/anmelden',
       '/auftrag-bestaetigen/abc123',
       '/autoschluessel/termin-buchen/abc123',
       '/service-und-termin/terminstatus',

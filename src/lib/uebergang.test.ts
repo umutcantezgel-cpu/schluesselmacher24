@@ -62,6 +62,7 @@ describe('Übergang je Rubrik', () => {
     expect(uebergangFuer('/shop?kategorie=zylinder#liste')).toBe('kasse');
     expect(uebergangFuer('/rechtliches/impressum')).toBe('blaettern');
     expect(uebergangFuer('/bestellung/beispiel')).toBe('kasse');
+    expect(uebergangFuer('/konto/vorgang/beispiel')).toBe('kasse');
     // Ohne eigenen Typ: die Blende zeigt die Marke
     expect(uebergangFuer('/standorte/beispiel')).toBeNull();
     expect(blendeFuer('/standorte/beispiel')).toEqual({ typ: 'start', titel: null });

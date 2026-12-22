@@ -85,3 +85,18 @@ describe('Cookie-Einstellungen und Videos', () => {
     }
   });
 });
+
+describe('Cookie-Einstellungen und Kundenkonto (E-14, Entwurf R10)', () => {
+  it('nennt das Cookie der Anmeldung nur, wenn es das Konto gibt', () => {
+    expect(renderToStaticMarkup(<CookieEinstellungenPage />)).not.toContain('Mein Konto');
+    vi.stubEnv('SM24_DATA', undefined);
+    vi.stubEnv('DATABASE_URL', 'postgres://test');
+    vi.stubEnv('MAIL_PROVIDER', 'resend');
+    vi.stubEnv('MAIL_API_KEY', 're_test');
+    vi.stubEnv('MAIL_FROM_ADDRESS', 'info@example.com');
+    const html = renderToStaticMarkup(<CookieEinstellungenPage />).replace(/<!-- -->/g, '');
+    expect(html).toContain('Eine Ausnahme ist „Mein Konto“');
+    expect(html).toContain('<code>__Host-sm24-kunde</code>');
+    expect(html).toContain('Es gilt 14 Tage');
+  });
+});

@@ -1457,6 +1457,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "kontakt_email_schluessel": {
+          "name": "kontakt_email_schluessel",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "kontakt_telefon": {
           "name": "kontakt_telefon",
           "type": "varchar",
@@ -1676,21 +1682,6 @@
           "method": "btree",
           "with": {}
         },
-        "vorgaenge_nachweis_idx": {
-          "name": "vorgaenge_nachweis_idx",
-          "columns": [
-            {
-              "expression": "nachweis",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "vorgaenge_auftragsweg_idx": {
           "name": "vorgaenge_auftragsweg_idx",
           "columns": [
@@ -1781,6 +1772,21 @@
           "method": "btree",
           "with": {}
         },
+        "vorgaenge_kontakt_kontakt_email_schluessel_idx": {
+          "name": "vorgaenge_kontakt_kontakt_email_schluessel_idx",
+          "columns": [
+            {
+              "expression": "kontakt_email_schluessel",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "vorgaenge_zahlung_zahlung_anbieter_ref_idx": {
           "name": "vorgaenge_zahlung_zahlung_anbieter_ref_idx",
           "columns": [
@@ -1846,6 +1852,21 @@
           "columns": [
             {
               "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "vorgaenge_nachweis_idx": {
+          "name": "vorgaenge_nachweis_idx",
+          "columns": [
+            {
+              "expression": "nachweis",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -2917,19 +2938,6 @@
         }
       },
       "foreignKeys": {
-        "partnerbetriebe_pruefliste_standard_datei_id_interne_dateien_id_fk": {
-          "name": "partnerbetriebe_pruefliste_standard_datei_id_interne_dateien_id_fk",
-          "tableFrom": "partnerbetriebe",
-          "tableTo": "interne_dateien",
-          "columnsFrom": [
-            "pruefliste_standard_datei_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
         "partnerbetriebe_vertrag_datei_id_interne_dateien_id_fk": {
           "name": "partnerbetriebe_vertrag_datei_id_interne_dateien_id_fk",
           "tableFrom": "partnerbetriebe",
@@ -2949,6 +2957,19 @@
           "tableTo": "vorgaenge",
           "columnsFrom": [
             "bewerbung_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "partnerbetriebe_pruefliste_standard_datei_id_interne_dateien_id_fk": {
+          "name": "partnerbetriebe_pruefliste_standard_datei_id_interne_dateien_id_fk",
+          "tableFrom": "partnerbetriebe",
+          "tableTo": "interne_dateien",
+          "columnsFrom": [
+            "pruefliste_standard_datei_id"
           ],
           "columnsTo": [
             "id"
@@ -3310,6 +3331,137 @@
           "onUpdate": "no action"
         }
       },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kunden": {
+      "name": "kunden",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email_schluessel": {
+          "name": "email_schluessel",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "letzte_anmeldung_am": {
+          "name": "letzte_anmeldung_am",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "erinnert_am": {
+          "name": "erinnert_am",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gesperrt": {
+          "name": "gesperrt",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "sperr_grund": {
+          "name": "sperr_grund",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "kunden_email_schluessel_idx": {
+          "name": "kunden_email_schluessel_idx",
+          "columns": [
+            {
+              "expression": "email_schluessel",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kunden_letzte_anmeldung_am_idx": {
+          "name": "kunden_letzte_anmeldung_am_idx",
+          "columns": [
+            {
+              "expression": "letzte_anmeldung_am",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kunden_updated_at_idx": {
+          "name": "kunden_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kunden_created_at_idx": {
+          "name": "kunden_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -9821,19 +9973,6 @@
         }
       },
       "foreignKeys": {
-        "_fahrzeugmarken_v_version_modelle_preisgruppe_id_preisgruppen_id_fk": {
-          "name": "_fahrzeugmarken_v_version_modelle_preisgruppe_id_preisgruppen_id_fk",
-          "tableFrom": "_fahrzeugmarken_v_version_modelle",
-          "tableTo": "preisgruppen",
-          "columnsFrom": [
-            "preisgruppe_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
         "_fahrzeugmarken_v_version_modelle_bild_id_medien_id_fk": {
           "name": "_fahrzeugmarken_v_version_modelle_bild_id_medien_id_fk",
           "tableFrom": "_fahrzeugmarken_v_version_modelle",
@@ -9858,6 +9997,19 @@
             "id"
           ],
           "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "_fahrzeugmarken_v_version_modelle_preisgruppe_id_preisgruppen_id_fk": {
+          "name": "_fahrzeugmarken_v_version_modelle_preisgruppe_id_preisgruppen_id_fk",
+          "tableFrom": "_fahrzeugmarken_v_version_modelle",
+          "tableTo": "preisgruppen",
+          "columnsFrom": [
+            "preisgruppe_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
           "onUpdate": "no action"
         }
       },
@@ -21203,6 +21355,298 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.kundenlinks": {
+      "name": "kundenlinks",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email_schluessel": {
+          "name": "email_schluessel",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "laeuft_ab_am": {
+          "name": "laeuft_ab_am",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "verbraucht_am": {
+          "name": "verbraucht_am",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ziel": {
+          "name": "ziel",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "versand": {
+          "name": "versand",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "kundenlinks_token_hash_idx": {
+          "name": "kundenlinks_token_hash_idx",
+          "columns": [
+            {
+              "expression": "token_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kundenlinks_email_schluessel_idx": {
+          "name": "kundenlinks_email_schluessel_idx",
+          "columns": [
+            {
+              "expression": "email_schluessel",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kundenlinks_laeuft_ab_am_idx": {
+          "name": "kundenlinks_laeuft_ab_am_idx",
+          "columns": [
+            {
+              "expression": "laeuft_ab_am",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kundenlinks_updated_at_idx": {
+          "name": "kundenlinks_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kundenlinks_created_at_idx": {
+          "name": "kundenlinks_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kundensitzungen": {
+      "name": "kundensitzungen",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kunde_id": {
+          "name": "kunde_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "laeuft_ab_am": {
+          "name": "laeuft_ab_am",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "beendet_am": {
+          "name": "beendet_am",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "kundensitzungen_token_hash_idx": {
+          "name": "kundensitzungen_token_hash_idx",
+          "columns": [
+            {
+              "expression": "token_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kundensitzungen_kunde_idx": {
+          "name": "kundensitzungen_kunde_idx",
+          "columns": [
+            {
+              "expression": "kunde_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kundensitzungen_laeuft_ab_am_idx": {
+          "name": "kundensitzungen_laeuft_ab_am_idx",
+          "columns": [
+            {
+              "expression": "laeuft_ab_am",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kundensitzungen_updated_at_idx": {
+          "name": "kundensitzungen_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kundensitzungen_created_at_idx": {
+          "name": "kundensitzungen_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "kundensitzungen_kunde_id_kunden_id_fk": {
+          "name": "kundensitzungen_kunde_id_kunden_id_fk",
+          "tableFrom": "kundensitzungen",
+          "tableTo": "kunden",
+          "columnsFrom": [
+            "kunde_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.payload_kv": {
       "name": "payload_kv",
       "schema": "",
@@ -21735,6 +22179,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "kunden_id": {
+          "name": "kunden_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "widerrufe_id": {
           "name": "widerrufe_id",
           "type": "integer",
@@ -21878,6 +22328,18 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "kundenlinks_id": {
+          "name": "kundenlinks_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kundensitzungen_id": {
+          "name": "kundensitzungen_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -21961,6 +22423,21 @@
           "columns": [
             {
               "expression": "kundendateien_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "payload_locked_documents_rels_kunden_id_idx": {
+          "name": "payload_locked_documents_rels_kunden_id_idx",
+          "columns": [
+            {
+              "expression": "kunden_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -22330,6 +22807,36 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "payload_locked_documents_rels_kundenlinks_id_idx": {
+          "name": "payload_locked_documents_rels_kundenlinks_id_idx",
+          "columns": [
+            {
+              "expression": "kundenlinks_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "payload_locked_documents_rels_kundensitzungen_id_idx": {
+          "name": "payload_locked_documents_rels_kundensitzungen_id_idx",
+          "columns": [
+            {
+              "expression": "kundensitzungen_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
@@ -22378,6 +22885,19 @@
           "tableTo": "kundendateien",
           "columnsFrom": [
             "kundendateien_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "payload_locked_documents_rels_kunden_fk": {
+          "name": "payload_locked_documents_rels_kunden_fk",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "kunden",
+          "columnsFrom": [
+            "kunden_id"
           ],
           "columnsTo": [
             "id"
@@ -22690,6 +23210,32 @@
           "tableTo": "webhook_ereignisse",
           "columnsFrom": [
             "webhook_ereignisse_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "payload_locked_documents_rels_kundenlinks_fk": {
+          "name": "payload_locked_documents_rels_kundenlinks_fk",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "kundenlinks",
+          "columnsFrom": [
+            "kundenlinks_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "payload_locked_documents_rels_kundensitzungen_fk": {
+          "name": "payload_locked_documents_rels_kundensitzungen_fk",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "kundensitzungen",
+          "columnsFrom": [
+            "kundensitzungen_id"
           ],
           "columnsTo": [
             "id"
@@ -26891,15 +27437,6 @@
         "storniert"
       ]
     },
-    "public.enum_vorgaenge_nachweis": {
-      "name": "enum_vorgaenge_nachweis",
-      "schema": "public",
-      "values": [
-        "fehlt",
-        "liegt-vor",
-        "geprueft"
-      ]
-    },
     "public.enum_vorgaenge_auftragsweg": {
       "name": "enum_vorgaenge_auftragsweg",
       "schema": "public",
@@ -29022,6 +29559,15 @@
       "values": [
         "werksprofil",
         "eigenprofil"
+      ]
+    },
+    "public.enum_vorgaenge_nachweis": {
+      "name": "enum_vorgaenge_nachweis",
+      "schema": "public",
+      "values": [
+        "fehlt",
+        "liegt-vor",
+        "geprueft"
       ]
     }
   },

@@ -70,6 +70,7 @@ export interface Config {
     vorgaenge: Vorgaenge;
     partnerbetriebe: Partnerbetriebe;
     kundendateien: Kundendateien;
+    kunden: Kunden;
     widerrufe: Widerrufe;
     produkte: Produkte;
     kategorien: Kategorien;
@@ -94,6 +95,8 @@ export interface Config {
     benutzer: Benutzer;
     'interne-dateien': InterneDateien;
     'webhook-ereignisse': WebhookEreignisse;
+    kundenlinks: Kundenlink;
+    kundensitzungen: Kundensitzungen;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -110,6 +113,7 @@ export interface Config {
     vorgaenge: VorgaengeSelect<false> | VorgaengeSelect<true>;
     partnerbetriebe: PartnerbetriebeSelect<false> | PartnerbetriebeSelect<true>;
     kundendateien: KundendateienSelect<false> | KundendateienSelect<true>;
+    kunden: KundenSelect<false> | KundenSelect<true>;
     widerrufe: WiderrufeSelect<false> | WiderrufeSelect<true>;
     produkte: ProdukteSelect<false> | ProdukteSelect<true>;
     kategorien: KategorienSelect<false> | KategorienSelect<true>;
@@ -134,6 +138,8 @@ export interface Config {
     benutzer: BenutzerSelect<false> | BenutzerSelect<true>;
     'interne-dateien': InterneDateienSelect<false> | InterneDateienSelect<true>;
     'webhook-ereignisse': WebhookEreignisseSelect<false> | WebhookEreignisseSelect<true>;
+    kundenlinks: KundenlinksSelect<false> | KundenlinksSelect<true>;
+    kundensitzungen: KundensitzungenSelect<false> | KundensitzungenSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -509,6 +515,7 @@ export interface Vorgaenge {
     firma?: string | null;
     email: string;
     telefon: string;
+    emailSchluessel?: string | null;
     strasse?: string | null;
     plz?: string | null;
     ort?: string | null;
@@ -967,6 +974,29 @@ export interface InterneDateien {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Konten entstehen mit der ersten Anmeldung über einen Link per E-Mail. Vorgänge gehören über die E-Mail-Adresse dazu. Konten ohne Anmeldung löscht der tägliche Lauf nach 12 Monaten.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kunden".
+ */
+export interface Kunden {
+  id: number;
+  email: string;
+  emailSchluessel: string;
+  letzteAnmeldungAm: string;
+  erinnertAm?: string | null;
+  /**
+   * Beendet alle Anmeldungen sofort und verhindert neue. Persönliche Links und Statusabfrage bleiben.
+   */
+  gesperrt?: boolean | null;
+  /**
+   * Nur für das Team sichtbar.
+   */
+  sperrGrund?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Über die Seite eingegangene Widerrufserklärungen. Neueste oben.
@@ -2740,6 +2770,38 @@ export interface WebhookEreignisse {
   createdAt: string;
 }
 /**
+ * Nur zum Nachsehen, ob ein Link gesendet wurde. Der Link selbst ist nicht gespeichert.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kundenlinks".
+ */
+export interface Kundenlink {
+  id: number;
+  tokenHash: string;
+  emailSchluessel: string;
+  laeuftAbAm: string;
+  verbrauchtAm?: string | null;
+  ziel: string;
+  versand?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Eintrag löschen beendet diese Anmeldung sofort. Alle Anmeldungen auf einmal beendet die Sperre am Kundenkonto.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kundensitzungen".
+ */
+export interface Kundensitzungen {
+  id: number;
+  tokenHash: string;
+  kunde: number | Kunden;
+  laeuftAbAm: string;
+  beendetAm?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -2868,6 +2930,10 @@ export interface PayloadLockedDocument {
         value: number | Kundendateien;
       } | null)
     | ({
+        relationTo: 'kunden';
+        value: number | Kunden;
+      } | null)
+    | ({
         relationTo: 'widerrufe';
         value: number | Widerrufe;
       } | null)
@@ -2962,6 +3028,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'webhook-ereignisse';
         value: number | WebhookEreignisse;
+      } | null)
+    | ({
+        relationTo: 'kundenlinks';
+        value: number | Kundenlink;
+      } | null)
+    | ({
+        relationTo: 'kundensitzungen';
+        value: number | Kundensitzungen;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -3194,6 +3268,7 @@ export interface VorgaengeSelect<T extends boolean = true> {
         firma?: T;
         email?: T;
         telefon?: T;
+        emailSchluessel?: T;
         strasse?: T;
         plz?: T;
         ort?: T;
@@ -3440,6 +3515,20 @@ export interface KundendateienSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kunden_select".
+ */
+export interface KundenSelect<T extends boolean = true> {
+  email?: T;
+  emailSchluessel?: T;
+  letzteAnmeldungAm?: T;
+  erinnertAm?: T;
+  gesperrt?: T;
+  sperrGrund?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4411,6 +4500,32 @@ export interface WebhookEreignisseSelect<T extends boolean = true> {
   typ?: T;
   vorgang?: T;
   ergebnis?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kundenlinks_select".
+ */
+export interface KundenlinksSelect<T extends boolean = true> {
+  tokenHash?: T;
+  emailSchluessel?: T;
+  laeuftAbAm?: T;
+  verbrauchtAm?: T;
+  ziel?: T;
+  versand?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kundensitzungen_select".
+ */
+export interface KundensitzungenSelect<T extends boolean = true> {
+  tokenHash?: T;
+  kunde?: T;
+  laeuftAbAm?: T;
+  beendetAm?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -25,7 +25,7 @@ import { GlyphUhr } from '@/components/visual/glyphen/uhr';
 import { GlyphWinkelRechts } from '@/components/visual/glyphen/winkel-rechts';
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import { SM24_CADENCE } from '@/components/visual/motion/springs';
-import { aktiverEintrag, rubrikAbschnitte, type NavGruppe, type ShopMenue } from '@/lib/navigation';
+import { KONTO_LINK, aktiverEintrag, rubrikAbschnitte, type NavGruppe, type ShopMenue } from '@/lib/navigation';
 import { formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
 
@@ -239,11 +239,13 @@ export interface MenueProps {
   telefon?: { anzeige: string; href: string | null } | null;
   /** Block „Shop“ (A-110) am Anfang des schmalen Menüs; ohne Kategorien entfällt er. */
   shop?: ShopMenue | null;
+  /** Zugang zum Kundenkonto (E-14); nur, wenn es eingerichtet ist. */
+  konto?: boolean;
   /** Bekommt beim Schließen den Fokus zurück: der Menüknopf, der das Menü geöffnet hat. */
   rueckfokus?: RefObject<HTMLElement | null>;
 }
 
-export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, telefon, shop, rueckfokus }: MenueProps) {
+export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, telefon, shop, konto = false, rueckfokus }: MenueProps) {
   // Großstädte als eigener Bereich nach den fünf Gruppen (L-063, Auftrag „Lokal“).
   const baum = useMemo(() => [...menueBaum(gruppen), GROSSSTAEDTE_BEREICH], [gruppen]);
   const breit = useSyncExternalStore(breitAbonnieren, breitJetzt, breitServer);
@@ -342,6 +344,7 @@ export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, 
     schliessenRef,
     onSchliessen,
     beiLinkKlick,
+    konto,
   };
 
   return (
@@ -395,6 +398,7 @@ interface InhaltProps {
   schliessenRef: RefObject<HTMLButtonElement | null>;
   onSchliessen: () => void;
   beiLinkKlick: (event: ReactMouseEvent<HTMLElement>) => void;
+  konto: boolean;
 }
 
 /** Gewählter Bereich und gewählte Kategorie (mit Rückfall auf den ersten Eintrag). */
@@ -447,7 +451,7 @@ function AlleAnzeigen({ bereich, pathname, className }: { bereich: MenueBereich;
    Ab 1024 px: drei Spalten (Dokument 07, Abschnitt 3; Dokument 03, Abschnitt 4.3)
    -------------------------------------------------------------------------- */
 
-function BreitesMenue({ baum, auswahl, setAuswahl, pathname, basis, schliessenRef, onSchliessen, beiLinkKlick }: InhaltProps) {
+function BreitesMenue({ baum, auswahl, setAuswahl, pathname, basis, schliessenRef, onSchliessen, beiLinkKlick, konto }: InhaltProps) {
   const { bereich, kategorie } = gewaehlt(baum, auswahl);
   const spalte2 = `${basis}-spalte-2`;
   const spalte3 = `${basis}-spalte-3`;
@@ -471,7 +475,20 @@ function BreitesMenue({ baum, auswahl, setAuswahl, pathname, basis, schliessenRe
             </>
           )}
         </p>
-        <SchliessenKnopf knopfRef={schliessenRef} onClick={onSchliessen} />
+        <div className="flex shrink-0 items-center gap-2">
+          {konto && (
+            <Link
+              href={KONTO_LINK.href}
+              prefetch={false}
+              aria-current={istSeite(pathname, KONTO_LINK.href) ? 'page' : undefined}
+              onClick={beiLinkKlick}
+              className={cn('inline-flex min-h-touch items-center px-2 text-small', PFEIL_LINK)}
+            >
+              {KONTO_LINK.label}
+            </Link>
+          )}
+          <SchliessenKnopf knopfRef={schliessenRef} onClick={onSchliessen} />
+        </div>
       </div>
       {/* Balken 4 px in Akzentfarbe über die volle Breite */}
       <div aria-hidden="true" className="h-1 shrink-0 bg-accent" />
@@ -633,6 +650,7 @@ function SchmalesMenue({
   schliessenRef,
   onSchliessen,
   beiLinkKlick,
+  konto,
   erreichbarkeit,
   telefon,
   shop,
@@ -701,6 +719,16 @@ function SchmalesMenue({
               </li>
             ))}
           </ul>
+          {konto && (
+            <Link
+              href={KONTO_LINK.href}
+              prefetch={false}
+              aria-current={istSeite(pathname, KONTO_LINK.href) ? 'page' : undefined}
+              className={cn(ZEILE_SCHMAL, 'border-b border-border font-medium text-foreground')}
+            >
+              {KONTO_LINK.label}
+            </Link>
+          )}
 
           <div className="px-6 py-6">
             {erreichbarkeit && (

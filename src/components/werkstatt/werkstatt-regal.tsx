@@ -13,8 +13,8 @@ import { useSammlung } from '@/lib/werkstatt/sammlung';
 
 import { Brett, FUND_FIGUREN, StandFigur, WerkstattFunken } from './teile';
 
-/** Wo der Fuß ohne Regal bleibt: Kasse, Warenkorb, Bestätigungen und Rechtstexte (DESIGN.md, Werkstatt-Spiel). */
-export const OHNE_REGAL = ['/kasse', '/warenkorb', '/bestellung', '/auftrag-bestaetigen', '/rechtliches'] as const;
+/** Wo der Fuß ohne Regal bleibt: Kasse, Warenkorb, Bestätigungen, Kundenkonto und Rechtstexte (DESIGN.md, Werkstatt-Spiel). */
+export const OHNE_REGAL = ['/kasse', '/warenkorb', '/bestellung', '/konto', '/auftrag-bestaetigen', '/rechtliches'] as const;
 
 export function regalErlaubt(pfad: string | null): boolean {
   if (!pfad) return true;

@@ -4,8 +4,8 @@ import { indexierungErlaubt } from '@/lib/umgebung';
 
 const siteUrl = getSiteUrl();
 
-/** Vorgangsdaten, Warenkorb, Backend und Schnittstellen gehören in keiner Umgebung in den Index. */
-const NIE_CRAWLEN = ['/admin', '/api/', '/kasse', '/warenkorb', '/bestellung'];
+/** Vorgangsdaten, Kundenkonto, Warenkorb, Backend und Schnittstellen gehören in keiner Umgebung in den Index. */
+const NIE_CRAWLEN = ['/admin', '/api/', '/kasse', '/warenkorb', '/bestellung', '/konto'];
 
 export default function robots(): MetadataRoute.Robots {
   // Vorschau, Schaufenster und lokale Umgebungen sperren hier bewusst nicht alles: Eine Suchmaschine
