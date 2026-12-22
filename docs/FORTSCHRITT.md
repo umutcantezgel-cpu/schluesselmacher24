@@ -91,6 +91,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   kostenlose Autoschlüssel-Anfrage ohne Preis, drei Schlüsselfotos, Sicherungskarte, BKS PZ 88 mit 7,90 € je Zusatzschlüssel,
   Schließplan als PDF, Panikschloss auf Anfrage, DHL. Einzelheiten: `_werkstatt/meeting-2026-12-21/FORTSCHRITT-MEETING.md`.
   Live seit Livegang 91 (main 7803c0c6). Die offenen Punkte folgen als M-2112b nach `ENTSCHEIDUNGEN-UMSETZUNG.md` dort.
+- 2026-12-22 · M-2112b, offene Punkte aus dem Meeting: Kundenkonto per Anmeldelink, Nachweis online nachreichen, Pflichtfrage zur
+  Sicherungskarte, drei Schlüssel je Zylinder, höchstens 20 Zylinder, DHL in Texten und Versandarten, eigene 3D-Bilder, keine
+  Online-Zahlung mit Testschlüssel. Live seit Livegang 92 (main 7bafb83a). Was nur der Inhaber liefern kann, steht in
+  `_werkstatt/meeting-2026-12-21/OFFEN-FUER-INHABER.md`.
 - 2026-12-21 · A-194 Welle Ü3: Prüftore nach dem Vorbild von ceoswoods und K-Aqua. CI prüft jetzt zusätzlich das
   JavaScript je Seite und doppelt erzeugte Adressen; `_werkstatt/ausbau/werkzeuge/tore.sh a` (vor jedem Commit) und
   `b` (vor jedem Livegang) bündeln alles Übrige. Gefunden und behoben: 404-Seiten verschoben sich beim Laden auf dem

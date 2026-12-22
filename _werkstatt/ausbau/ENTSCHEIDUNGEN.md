@@ -3804,3 +3804,25 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Browser gegen die Produktion: neun Seiten bei 390 und 1440 px ohne Konsolenfehler und ohne seitliches Scrollen. CI grün,
   keine Laufzeitfehler.
 - Danach beginnt M-2112b: die offenen Punkte so weit wie möglich umsetzen (E-01 bis E-20), dann Livegang 92.
+
+## Livegang 92: offene Punkte aus dem Meeting (M-2112b) auf main (2026-12-22 09:58 MEZ, Orchestrator)
+
+- Auftrag des Nutzers vom 22.12., 06:15: alle offenen Punkte so weit wie möglich umsetzen und live stellen. Umgesetzt sind E-01
+  bis E-20 aus `_werkstatt/meeting-2026-12-21/ENTSCHEIDUNGEN-UMSETZUNG.md`; was nur der Inhaber liefern kann, steht in
+  `OFFEN-FUER-INHABER.md` dort.
+- Vor dem Push: Prüftor Stufe b auf c23612ee grün bis auf zwei Befunde. (1) JS-Budget: Der Nachweis-Upload der Bestellansicht lädt
+  jetzt nur bei Bedarf (30 KB weniger); der Rest sind neue Bilder und gewollte Funktionen, Grundlinie mit Begründung angehoben.
+  (2) Rundgang: `/konto/vorgang/[nummer]` antwortet ohne Anmeldung absichtlich gleich, Ausnahme mit Beleg. Danach auf 7bafb83a
+  Build mit Datenbank, Budget, Rundgang (230 Seiten, 0 Fehler), ESLint und die betroffenen Tests grün.
+- main 7803c0c6 → 7bafb83a per Fast-Forward, ausgeliefert ab 10:02. Bauprotokoll: beide neuen Migrationen angewandt, Seed ohne
+  Fehler (Versandarten mit DHL, Höchstzahl 30 auf 20, 1 Kategorie, 5 Rubriken, 1 Seite). Die Produktionsdatenbank selbst ist
+  diesmal nicht abgefragt.
+- Produktion gegen die Grundlinie: 241 Seiten Status 200, Sitemap unverändert 234 Adressen, robots.txt zusätzlich mit
+  „Disallow: /konto“, fünf Nebendomains 308 auf www. Der sichtbare Text unterscheidet sich nur wie im Paket vorgesehen.
+- Browser gegen die Produktion: 22 Seiten bei 390 und 1440 px ohne Konsolenfehler und ohne seitliches Scrollen, `/konto` mit
+  noindex, no-store und Referrer `strict-origin`. CI grün, keine Laufzeitfehler.
+- Folge aus E-08: Solange in Vercel nur ein Stripe-Testschlüssel steht, bietet die Seite keine Online-Zahlung an; Bestellungen
+  laufen über Rechnung oder Zahlung vor Ort. Mit dem Live-Schlüssel erscheint sie von selbst.
+- Am Commit steht bei GitHub ein roter Vercel-Eintrag: Er gehört zum zweiten Vercel-Projekt am selben Repository, wie schon bei
+  Livegang 91, und betrifft die Domain nicht. Lösen kann das nur der Inhaber (steht in `docs/FORTSCHRITT.md`).
+- Folgepunkt: Bildverzeichnis `src/bilder/register.ts` aus dem Browserpaket der Artikel- und Codeseiten holen.
