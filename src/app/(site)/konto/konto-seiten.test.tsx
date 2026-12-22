@@ -192,6 +192,14 @@ describe('Bedienung', () => {
     expect(ansicht.querySelector('[role="alert"]')?.textContent).toContain('konnte gerade nicht angefordert werden');
   });
 
+  it('Link anfordern ohne JavaScript: Die Seite sagt, was fehlt und welcher Weg trotzdem geht', async () => {
+    const { AnmeldeFormular } = await import('./anmelde-formular');
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    const hinweis = renderToStaticMarkup(<AnmeldeFormular ziel="uebersicht" />).match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? '';
+    expect(hinweis).toContain('JavaScript');
+    expect(hinweis).toContain('persönlichen Link in unserer E-Mail');
+  });
+
   it('Einlösen: zeigt die Meldung der Aktion als Alarm', async () => {
     const { EinloeseFormular } = await import('./konto-aktionen');
     aktionen.kontoAnmelden.mockResolvedValue({ ok: false, meldung: 'Dieser Link gilt nicht mehr.' });

@@ -91,6 +91,8 @@ import bildK49 from './kategorien/sm24-k49-kategorie-schluesseltresore.webp';
 import bildK50 from './kategorien/sm24-k50-code-haustuer.webp';
 import bildK51 from './kategorien/sm24-k51-code-briefkasten.webp';
 import bildK52 from './kategorien/sm24-k52-code-vorhangschloss.webp';
+import bildK53 from './kategorien/sm24-k53-code-spind.webp';
+import bildK54 from './kategorien/sm24-k54-panikschloss-einsteckschloss.webp';
 import bildK55 from './kategorien/sm24-k55-vorhaengeschloss-halbzylinder.webp';
 import bildK56 from './kategorien/sm24-k56-stulpschrauben-neu.webp';
 import bildK57 from './kategorien/sm24-k57-aufmass-zeichen.webp';
@@ -1035,6 +1037,24 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 960,
     hoehe: 960,
     alt: 'Geschlossenes Vorhangschloss aus Messing mit zwei gleichen Schlüsseln',
+    symbolbild: true,
+  },
+  K53: {
+    id: 'K53',
+    datei: bildK53,
+    pfad: 'src/bilder/kategorien/sm24-k53-code-spind.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Zylinderschloss für einen Spind neben dem passenden kleinen Schlüssel',
+    symbolbild: true,
+  },
+  K54: {
+    id: 'K54',
+    datei: bildK54,
+    pfad: 'src/bilder/kategorien/sm24-k54-panikschloss-einsteckschloss.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Einsteckschloss aus Stahl mit Falle, Riegel, Nuss und Ausschnitt für den Zylinder',
     symbolbild: true,
   },
   K55: {

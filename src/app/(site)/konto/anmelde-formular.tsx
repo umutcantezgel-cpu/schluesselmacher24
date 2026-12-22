@@ -34,6 +34,12 @@ export function AnmeldeFormular({ ziel }: { ziel: KontoZiel }) {
   return (
     <form onSubmit={absenden} className="relative rounded-karte bg-surface-muted p-5 md:p-6">
       <SchutzFelder schutz={schutz} />
+      <noscript>
+        <Alert tone="warning" className="mb-5">
+          Um den Link anzufordern, schalten Sie bitte JavaScript in Ihrem Browser ein. Einen einzelnen Vorgang öffnen Sie
+          auch ohne Anmeldung über den persönlichen Link in unserer E-Mail dazu.
+        </Alert>
+      </noscript>
       <Field label="E-Mail-Adresse" required hint="Die Adresse, die Sie bei Ihrem Auftrag oder Ihrer Anfrage angegeben haben.">
         {({ id, describedBy }) => (
           <TextInput
