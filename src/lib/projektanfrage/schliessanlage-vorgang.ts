@@ -25,7 +25,7 @@ import {
   type Objektart,
   type ProjectData,
 } from './schliessanlage-daten';
-import { masseGueltig, type PlanDaten } from './schliessanlage-plan';
+import { bksInnen27, masseGueltig, type PlanDaten } from './schliessanlage-plan';
 import { PRUEFSCHRITTE, buildPayloadBase, recommend, validateStep } from './schliessanlage-regeln';
 import { beschriftung, buildSummary, gefahrenfunktionText, masseText, planTabelle, stueckText } from './schliessanlage-zusammenfassung';
 
@@ -104,10 +104,17 @@ const ERLAUBTE_ARTEN = new Set<UploadRef['category']>(['dokument', 'grundriss'])
 
 const eindeutig = (eintraege: Array<{ uid: string }>) => new Set(eintraege.map((x) => x.uid)).size === eintraege.length;
 
-/** Bauformen aus der Liste, Maße aus der Liste der Bauform, eindeutige Kennungen (sonst ist die Matrix es nicht). */
-function planGueltig(d: PlanDaten, bauformen: DoorTypeOption[]): boolean {
+/**
+ * Bauformen aus der Liste, Maße aus der Liste der Bauform, bei BKS kein 27 mm innen (E-05), eindeutige Kennungen
+ * (sonst ist die Matrix es nicht).
+ */
+function planGueltig(d: PlanDaten & Pick<ProjectData, 'desiredSystem'>, bauformen: DoorTypeOption[]): boolean {
   const bekannt = new Set(['', ...bauformen.map((form) => form.id)]);
-  return d.doors.every((door) => bekannt.has(door.type) && masseGueltig(door, bauformen)) && eindeutig(d.doors) && eindeutig(d.groups);
+  return (
+    d.doors.every((door) => bekannt.has(door.type) && masseGueltig(door, bauformen) && !bksInnen27(d.desiredSystem, door.measureB))
+    && eindeutig(d.doors)
+    && eindeutig(d.groups)
+  );
 }
 
 /* ==========================================================================

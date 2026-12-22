@@ -19,8 +19,13 @@ import {
   LIEFERZEIT_LANG,
   PRUEFSCHRITTE,
   SCHLIESSANLAGE_QUELLE,
+  bauformenAusKatalog,
   buildPayloadBase,
+  buildSummary,
+  gesperrtHinweis,
+  recommend,
   tuerenFuerWohnungen,
+  validateStep,
   type DoorEntry,
   type ProjectData,
 } from './schliessanlage';
@@ -420,6 +425,31 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
       resetRateLimits();
       expect((await absenden(mitTuer(teil))).antwort.ok, JSON.stringify(teil)).toBe(false);
     }
+  });
+
+  it('E-05: BKS mit 27 mm innen lehnt der Server ab, ABUS und offen mit 27 mm innen bleiben erlaubt', async () => {
+    const mitTuer = (desiredSystem: ProjectData['desiredSystem']) => ({
+      ...EINGABE,
+      desiredSystem,
+      doors: [{ ...EINGABE.doors[0], measureA: '30', measureB: '27' }, EINGABE.doors[1]],
+    });
+    resetRateLimits();
+    expect((await absenden(mitTuer('bks'))).antwort.ok).toBe(false);
+    resetRateLimits();
+    expect((await absenden(mitTuer('abus'))).antwort.ok).toBe(true);
+    resetRateLimits();
+    expect((await absenden(mitTuer('offen'))).antwort.ok).toBe(true);
+  });
+
+  it('E-05: ein Entwurf mit BKS und 27 mm innen stürzt nicht ab, sondern nennt den Hinweis und sperrt den Schritt', () => {
+    const entwurf: ProjectData = {
+      ...EINGABE,
+      desiredSystem: 'bks',
+      doors: [{ ...EINGABE.doors[0], measureA: '30', measureB: '27' }, EINGABE.doors[1]],
+    };
+    expect(validateStep(entwurf, 'tueren')).toBe(false);
+    expect(gesperrtHinweis(entwurf, 'tueren')).toBe('Tür 1: Bei BKS liegt 27 mm nur außen. Wählen Sie für innen ein anderes Maß.');
+    expect(() => buildSummary(buildPayloadBase(entwurf), bauformenAusKatalog(defaults.cylinderCatalog()), [], recommend(entwurf))).not.toThrow();
   });
 
   it('REQ-43f: die Gefahrenfunktion bleibt nur beim Doppelzylinder', async () => {

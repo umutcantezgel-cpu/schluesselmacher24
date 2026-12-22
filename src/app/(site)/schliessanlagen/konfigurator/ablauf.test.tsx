@@ -286,7 +286,7 @@ describe('Projektkonfigurator Schließanlage: Bedienung (REQ-43)', () => {
     expect(text()).toContain('Wir prüfen jedes Maß vor dem Angebot.');
   });
 
-  it('REQ-43f: Not- und Gefahrenfunktion je Doppelzylinder, mit Hinweis bei BKS und 27 mm', () => {
+  it('REQ-43f: Not- und Gefahrenfunktion je Doppelzylinder, bei BKS nur 27 mm außen', () => {
     oeffnen('tueren', { ...ZWEI_TUEREN, desiredSystem: 'bks' });
     const [erste, zweite] = zeilen();
     expect(erste.textContent).not.toContain('Gefahrenfunktion');
@@ -295,15 +295,12 @@ describe('Projektkonfigurator Schließanlage: Bedienung (REQ-43)', () => {
     klick(erste.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
     expect(stand().doors.map((door) => door.gefahrenfunktion)).toEqual([true, false]);
     expect(erste.textContent).not.toContain('nur einseitig von außen');
-    fuellen(feld<HTMLSelectElement>('Maß innen', erste), '27');
-    expect(erste.textContent).toContain('Bei 27 mm gibt es diese Funktion bei BKS nur einseitig von außen.');
-    // Die kurze Seite liegt immer außen (REQ-23): 27 mm innen ist meist vertauscht gemessen.
-    const vertauscht = 'Die kurze Seite mit 27 mm liegt dabei immer außen, nicht innen. Bitte prüfen Sie Ihre Maße.';
-    expect(erste.textContent).toContain(vertauscht);
-    fuellen(feld<HTMLSelectElement>('Maß innen', erste), '35');
+    // E-05: BKS bietet 27 mm innen nicht an; die Liste enthält dieses Maß dann nicht.
+    expect(feld<HTMLSelectElement>('Maß innen', erste).querySelector('option[value="27"]')).toBeNull();
     fuellen(feld<HTMLSelectElement>('Maß außen', erste), '27');
     expect(erste.textContent).toContain('nur einseitig von außen');
-    expect(erste.textContent).not.toContain(vertauscht);
+    fuellen(feld<HTMLSelectElement>('Maß innen', erste), '35');
+    expect(erste.textContent).toContain('nur einseitig von außen');
     fuellen(feld<HTMLSelectElement>('Bauform', erste), 'halbzylinder');
     expect(stand().doors[0].gefahrenfunktion).toBe(false);
   });

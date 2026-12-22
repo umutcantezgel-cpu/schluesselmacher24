@@ -3,9 +3,9 @@
   "headline": "Motorschloss, einfach erklärt",
   "unterzeile": "Ein Einsteckschloss mit Motor, das auf ein Signal die Riegel ein- oder ausfährt",
   "slides": [],
-  "caption_instagram": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus.\n\nDas Signal kommt zum Beispiel vom Wandleser, von einem Taster oder von einer Zutrittskontrolle. Für das Motorschloss braucht es Strom im Türblatt.\n\nFehlt dieser Strom, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion.\n\nAn Fluchttüren gibt es Motorschlösser mit Panikfunktion. Sie geben den Weg nach draußen frei und schützen verriegelt trotzdem gegen Einbruch.",
-  "caption_facebook": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus, etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle.\n\nEin Motorschloss braucht Strom im Türblatt. Fehlt dieser, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion.\n\nAn Fluchttüren gibt es Motorschlösser mit Panikfunktion.",
-  "caption_linkedin": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus. Das Signal kommt zum Beispiel vom Wandleser, von einem Taster oder von einer Zutrittskontrolle.\n\nFür das Motorschloss braucht es Strom im Türblatt. Fehlt dieser, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion.\n\nAn Fluchttüren gibt es Motorschlösser mit Panikfunktion. Sie geben den Weg nach draußen frei und schützen verriegelt trotzdem gegen Einbruch.",
+  "caption_instagram": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus.\n\nDas Signal kommt zum Beispiel vom Wandleser, von einem Taster oder von einer Zutrittskontrolle. Für das Motorschloss braucht es Strom im Türblatt.\n\nFehlt dieser Strom, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion. Ein Türöffner gibt nur die Falle frei, ein Motorschloss fährt den Riegel. Ein Wandleser steuert ein anderes Gerät an, etwa einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke.",
+  "caption_facebook": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus, etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle.\n\nEin Motorschloss braucht Strom im Türblatt. Fehlt dieser, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion. Ein Türöffner gibt nur die Falle frei, ein Motorschloss fährt den Riegel. Ein Wandleser steuert ein anderes Gerät an, etwa einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke.",
+  "caption_linkedin": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus. Das Signal kommt zum Beispiel vom Wandleser, von einem Taster oder von einer Zutrittskontrolle.\n\nFür das Motorschloss braucht es Strom im Türblatt. Fehlt dieser, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion. Ein Türöffner gibt nur die Falle frei, ein Motorschloss fährt den Riegel. Ein Wandleser steuert ein anderes Gerät an, etwa einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke.",
   "caption_google": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus, etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle.",
   "story_text": "Motorschloss: Riegel per Signal, Motor im Schloss",
   "hashtags_thema": [
@@ -35,10 +35,6 @@
     {
       "aussage": "Antrieb auf vorhandenen Zylinder, dann Not- und Gefahrenfunktion",
       "zitat": "lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion."
-    },
-    {
-      "aussage": "Panikfunktion an Fluchttüren",
-      "zitat": "An Fluchttüren gibt es Motorschlösser mit Panikfunktion. Sie geben den Weg nach draußen frei und schützen verriegelt trotzdem gegen Einbruch."
     }
   ],
   "motiv": {

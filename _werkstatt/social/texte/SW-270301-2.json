@@ -1,97 +1,102 @@
 {
   "id": "SW-270301-2",
-  "headline": "Panik- und Alarmtaster, kurz erklärt",
-  "unterzeile": "Ein Taster, der im Notfall eine Benachrichtigung auslöst",
+  "headline": "Briefkastenschlüssel: Code zuerst",
+  "unterzeile": "Die Nummer am Schloss bestimmt die Codelinie",
   "slides": [],
-  "caption_instagram": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wer sie erhält, legen wir vorab mit Ihnen fest.\n\nWir richten die Taster ein. Zur Wahl stehen fest montierte oder mobile Taster. Sie werden auf Ihre vorhandene Alarmtechnik abgestimmt.\n\nFür die Benachrichtigung gibt es feste Wege. Der Einsatz ist nur für zulässige Zwecke vorgesehen.",
-  "caption_facebook": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält.\n\nEs gibt fest montierte oder mobile Taster, abgestimmt auf Ihre vorhandene Alarmtechnik. Der Einsatz ist nur für zulässige Zwecke vorgesehen.",
-  "caption_linkedin": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen vorab fest, wer die Benachrichtigung erhält.\n\nEs gibt fest montierte oder mobile Taster. Für die Benachrichtigung gibt es feste Wege, und die Taster werden auf Ihre vorhandene Alarmtechnik abgestimmt.\n\nDer Einsatz ist nur für zulässige Zwecke vorgesehen.",
-  "caption_google": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält. Es gibt fest montierte oder mobile Taster.",
-  "story_text": "Panik- und Alarmtaster: Benachrichtigung im Notfall",
+  "caption_instagram": "Ein Briefkastenschlüssel wird nach Code gefertigt. Die Nummer am Briefkastenschloss bestimmt die Codelinie. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe.\n\nDer Code steht meist vorn am Schloss oder auf dem Schlüsselkopf. Fotografieren Sie die Stelle bei gutem Licht, damit die Prägung lesbar ist. Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos. Wir prüfen zuerst, ob eine Anfertigung möglich ist. Diese Prüfung ist noch keine Zusage.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Sie bestätigen außerdem, dass Sie den Schlüssel nachmachen lassen dürfen.",
+  "caption_facebook": "Ein Briefkastenschlüssel wird nach dem Code gefertigt, den Sie uns nennen. Die Nummer am Briefkastenschloss bestimmt die Codelinie. Bei einem Einzelbriefkasten an der Hauswand hat der Code 3 bis 5 Ziffern.\n\nNachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Sie bestätigen außerdem, dass Sie den Schlüssel nachmachen lassen dürfen.",
+  "caption_linkedin": "Für Hausverwaltungen und Wohnanlagen beginnt die Nachbestellung nach Code mit dem Nachweis. Die Nummer am Briefkastenschloss bestimmt die Codelinie. Einzelbriefkasten und Briefkastenanlage gehören zu verschiedenen Codelinien, deshalb klären wir zuerst die Form.\n\nDer Code steht meist vorn am Schloss oder auf dem Schlüsselkopf. Bei Schließanlagen und geschützten Systemen steht die Nummer dagegen auf der Sicherungskarte oder im Schließplan.\n\nIm Mehrfamilienhaus braucht es einen Nachweis. Das bestätigen Sie bei jeder Bestellung nach Code. Die Prüfung des Berechtigungsnachweises findet vor Beginn der Arbeit statt.\n\nFinden Sie keinen Code, hilft Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Wir prüfen zuerst, ob eine Anfertigung möglich ist. Diese Prüfung ist noch keine Zusage.",
+  "caption_google": "Ein Briefkastenschlüssel wird nach dem Code gefertigt, den Sie uns nennen. Die Nummer am Schloss bestimmt die Codelinie. Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte.",
+  "story_text": "Briefkastenschlüssel: Code und Nachweis klären",
   "hashtags_thema": [
-    "Alarmtaster",
-    "Alarmtechnik",
-    "Sicherheitstechnik"
+    "Briefkastenschlüssel",
+    "Codelinie",
+    "Nachschlüssel"
   ],
-  "alt_text": "KI-generierte Illustration: ein kleiner grauer Taster mit einem großen runden Knopf liegt auf einem hellen Holzregal im Flur, im Hintergrund unscharf eine helle Wand.",
-  "berechtigung_noetig": false,
+  "alt_text": "KI-generierte Illustration: ein alter Stahlschlüssel mit schlichtem Bart liegt von oben gesehen auf einem hellen Holztisch, der Griff zeigt zur Kamera.",
+  "berechtigung_noetig": true,
   "belege": [
     {
-      "aussage": "Benachrichtigung im Notfall",
-      "zitat": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus."
+      "aussage": "Die Nummer bestimmt die Codelinie",
+      "zitat": "Die Nummer am Briefkastenschloss bestimmt die Codelinie."
     },
     {
-      "aussage": "Empfänger vorab festlegen",
-      "zitat": "legen mit Ihnen vorab fest, wer sie erhält."
+      "aussage": "Einzelbriefkasten: Code aus 3 bis 5 Ziffern",
+      "zitat": "Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern."
     },
     {
-      "aussage": "Fest montierte oder mobile Taster",
-      "zitat": "Fest montierte oder mobile Taster"
+      "aussage": "Briefkastenanlage: Buchstabe vor den Ziffern",
+      "zitat": "Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe."
     },
     {
-      "aussage": "Feste Wege für die Benachrichtigung",
-      "zitat": "Feste Wege für die Benachrichtigung"
+      "aussage": "Nachweis im Mehrfamilienhaus",
+      "zitat": "Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte."
     },
     {
-      "aussage": "Nur für zulässige Zwecke",
-      "zitat": "Einsatz nur für zulässige Zwecke"
+      "aussage": "Berechtigung bei jeder Bestellung",
+      "zitat": "Das bestätigen Sie bei jeder Bestellung nach Code."
     },
     {
-      "aussage": "Abgestimmt auf vorhandene Alarmtechnik",
-      "zitat": "Abgestimmt auf Ihre vorhandene Alarmtechnik"
+      "aussage": "Nachmachen lassen dürfen",
+      "zitat": "Sie bestätigen außerdem, dass Sie den Schlüssel nachmachen lassen dürfen."
     },
     {
-      "aussage": "Wir richten die Taster ein",
-      "zitat": "Wir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält."
+      "aussage": "Prüfung vor Beginn der Arbeit",
+      "zitat": "Die Prüfung des Berechtigungsnachweises findet vor Beginn der Arbeit statt."
     },
     {
-      "aussage": "Schmiede hinter SCHLÜSSELMACHER24",
-      "zitat": "Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung."
+      "aussage": "Schlüssel nach Vorlage ohne Nummer",
+      "zitat": "Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage."
+    },
+    {
+      "aussage": "Drei Fotos genügen",
+      "zitat": "Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen."
     }
   ],
   "motiv": {
     "objektklassen": [
-      "elektronik",
-      "gebaeude"
+      "schluessel",
+      "schloss"
     ],
-    "kamera": "halbnah",
-    "camera_angle": "half close view at eye level from slightly above, the transmitter sits in the left half of the frame and the right side stays calm and empty",
-    "subject_main": "a small compact grey push transmitter with one large round button lies on a pale light wooden shelf in a hallway",
+    "kamera": "makro",
+    "camera_angle": "close macro view from slightly above, the key sits in the left half of the frame and the right half stays calm",
+    "subject_main": "a worn steel mailbox key with a plain bit lies on a pale wooden table, its flat bow turned toward the camera",
     "subject_details": [
-      "The transmitter is a small compact housing with rounded edges in matt grey plastic",
-      "A large round button sits on the top side, flush with the housing",
-      "A fine dark seam runs around the housing where its two halves meet",
-      "The shelf is light wood with a fine horizontal grain and a clean front edge",
-      "The matt finish of the housing shows no marks, scratches or prints",
-      "Soft daylight from a window at the left touches the top of the housing",
-      "A plain pale wall stands out of focus behind the shelf"
+      "The bow is a flat steel ring with a smooth worn edge",
+      "The bit is a plain steel blade with a few clean cut teeth",
+      "A fine scratch runs along the shaft from years of use",
+      "The pale wooden table shows a soft grain across the lower part",
+      "Soft late winter daylight from a window at the left touches the bow",
+      "The surface of the bow shows a few small grooves and no readable marks",
+      "No engraving is visible on the bow"
     ],
     "counts": [
-      "exactly one push transmitter",
-      "exactly one shelf"
+      "exactly one key",
+      "exactly one wooden table"
     ],
-    "scene_location": "a plain hallway of a house in late winter, with a pale smooth wall and a light wooden shelf",
+    "scene_location": "a pale wooden table in a plain room in late winter",
     "scene_details": [
-      "Soft late winter daylight comes through a window at the left",
-      "The wall is smooth, pale and free of marks",
-      "The hallway floor is out of focus at the bottom edge"
+      "Soft daylight comes through a window at the left, out of frame",
+      "The table edge runs diagonally across the lower part of the frame",
+      "The wall behind the table is smooth, pale and out of focus"
     ],
     "props_allowed": [
       "a small plain ceramic bowl out of focus"
     ],
     "props_forbidden": [
-      "keys",
+      "other keys",
       "packaging",
       "price tags",
       "paper documents",
       "warning symbols",
-      "labels"
+      "labels",
+      "tools"
     ],
     "haende": false,
     "aussen": false,
-    "intent_en": "a calm and clear view of a small push transmitter in a home hallway, simple and reliable",
-    "story_en": "a compact grey push transmitter with one large round button on a light wooden shelf in a hallway",
-    "focus_point_en": "the large round button on top of the transmitter",
-    "pruefen_de": "Genau ein Taster, genau ein Holzregal, keine Schrift oder Prägung, keine Symbole, keine Hände, rechte Bildhälfte ruhig für Text."
+    "intent_en": "a calm close view of a worn key that needs a code",
+    "story_en": "one worn key on a table, the code decides the copy",
+    "focus_point_en": "the bow of the key",
+    "pruefen_de": "Genau ein Schlüssel auf hellem Holztisch, keine Schrift oder Prägung, keine Menschen, keine weiteren Schlüssel, rechte Bildhälfte ruhig für Text."
   }
 }

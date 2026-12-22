@@ -5,7 +5,7 @@
 
 import { formatNumber } from '../format';
 import { DOPPELZYLINDER, HAUPTSCHLUESSEL, SYSTEM_NAMES, type ProjectData } from './schliessanlage-daten';
-import { gruppenTueren, isFilled } from './schliessanlage-plan';
+import { bksInnen27, gruppenTueren, isFilled } from './schliessanlage-plan';
 
 /* ==========================================================================
    Empfehlung
@@ -90,7 +90,7 @@ export function validateStep(d: ProjectData, stepId: string): boolean {
     case 'erweiterung':
       return d.expansionHorizon !== '';
     case 'tueren':
-      return d.doors.length > 0 && d.doors.every((door) => isFilled(door.label));
+      return d.doors.length > 0 && d.doors.every((door) => isFilled(door.label) && !bksInnen27(d.desiredSystem, door.measureB));
     case 'berechtigungen':
       return d.groups.length > 0 && d.groups.every((group) => isFilled(group.name) && gruppenTueren(d, group.uid).length > 0);
     case 'service':
@@ -111,11 +111,13 @@ export function validateStep(d: ProjectData, stepId: string): boolean {
 /** Ausweg an einer unvollständigen Zeile: entfernen, sobald es mehr als eine gibt (REQ-43g, REQ-43i). */
 const oderEntfernen = (zeilen: number) => (zeilen > 1 ? ' oder entfernen Sie die Zeile' : '');
 
-/** Die erste Tür ohne Bezeichnung, mit Nummer der Zeile und Ausweg. */
+/** Die erste Tür ohne Bezeichnung oder mit 27 mm innen bei BKS, mit Nummer der Zeile und Ausweg. */
 function tuerHinweis(d: ProjectData): string {
   const index = d.doors.findIndex((door) => !isFilled(door.label));
-  if (index < 0) return '';
-  return `Tür ${index + 1} hat noch keine Bezeichnung. Tragen Sie eine ein${oderEntfernen(d.doors.length)}.`;
+  if (index >= 0) return `Tür ${index + 1} hat noch keine Bezeichnung. Tragen Sie eine ein${oderEntfernen(d.doors.length)}.`;
+  const innen = d.doors.findIndex((door) => bksInnen27(d.desiredSystem, door.measureB));
+  if (innen < 0) return '';
+  return `Tür ${innen + 1}: Bei BKS liegt 27 mm nur außen. Wählen Sie für innen ein anderes Maß.`;
 }
 
 /** Der erste Schlüssel ohne Namen oder ohne Tür, mit Nummer der Zeile und Ausweg. */
