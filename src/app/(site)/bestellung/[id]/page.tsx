@@ -23,7 +23,7 @@ import { einsendeKundenStatus, einsendeStand, kundenEinsendeSendung, nummerEintr
 import { istEinsendung, type EinsendePayload } from '@/lib/einsenden/vorgang';
 import { defaults } from '@/lib/data/defaults';
 import { VERPACKUNG_HINWEIS } from '@/lib/versand/varianten';
-import { ART_FUER_KUNDEN, kundenErstattung, kundenSendung } from '@/lib/kundenstatus';
+import { ART_FUER_KUNDEN, kundenErstattung, kundenSendung, zahlungZeigen } from '@/lib/kundenstatus';
 import { zahlungsAnsicht } from '@/lib/zahlung/ansicht';
 import { neuBuchenWeg, type NeuBuchenWeg } from '@/lib/server/autoschluessel-buchung';
 import { Alert } from '@/components/ui/alert';
@@ -331,7 +331,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                 <Badge tone={STATUS_TONE[record.status]}>
                   Status: {stand.label}
                 </Badge>
-                {record.payment && (
+                {record.payment && zahlungZeigen(record.status, record.payment.status) && (
                   <Badge tone={PAYMENT_TONE[record.payment.status]}>
                     Zahlung: {PAYMENT_LABELS[record.payment.status]}
                   </Badge>

@@ -425,7 +425,7 @@ const LAEUFE = [
   { id: 'P-13', titel: 'Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome', geraete: KUNDENGERAETE, lauf: mitH(L.p13) },
   { id: 'P-14', titel: 'Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante', geraete: KUNDENGERAETE, lauf: mitH(L.p14) },
   { id: 'P-15', titel: 'BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse', geraete: KUNDENGERAETE, lauf: mitH(L.p15) },
-  { id: 'P-16', titel: 'ABUS Magtec endet als Anfrage (Preise nicht bestätigt)', geraete: KUNDENGERAETE, lauf: mitH(L.p16) },
+  { id: 'P-16', titel: 'ABUS Magtec: Maße mit Preis über den Warenkorb, verkürzte Maße als Anfrage', geraete: KUNDENGERAETE, lauf: mitH(L.p16) },
   { id: 'P-17', titel: 'Projektanfrage Schließanlage und elektronische Zutrittslösung: alle Angaben im Vorgang', geraete: NUR_DESKTOP, lauf: mitH(L.p17) },
   { id: 'P-18', titel: 'Admin: Preise unter Shop › Zylindersysteme ändern, auf der Seite wiederfinden, zurücksetzen', geraete: NUR_DESKTOP, lauf: mitH(L.p18) },
 ];

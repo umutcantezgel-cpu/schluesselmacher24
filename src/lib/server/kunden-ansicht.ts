@@ -1,6 +1,6 @@
 import { einsendeKundenStatus, kundenEinsendeSendung, type KundenEinsendeSendung } from '@/lib/einsenden/sendung';
 import { istEinsendung } from '@/lib/einsenden/vorgang';
-import { kundenSendung, type KundenSendung } from '@/lib/kundenstatus';
+import { kundenSendung, zahlungZeigen, type KundenSendung } from '@/lib/kundenstatus';
 import { vorgangOrtText } from '@/lib/terminort';
 import type { AppointmentInfo, BusinessRecord, PaymentInfo, RecordKind, RecordStatus, Settings, SummarySection } from '@/lib/types';
 
@@ -49,7 +49,7 @@ export function vorgangFuerKunden(record: BusinessRecord, settings: Pick<Setting
     updatedAt: record.updatedAt,
     appointment: record.appointment,
     ort: record.appointment ? vorgangOrtText(record, settings?.company) : undefined,
-    payment: record.payment
+    payment: record.payment && zahlungZeigen(record.status, record.payment.status)
       ? {
           scope: record.payment.scope,
           amountCents: record.payment.amountCents,

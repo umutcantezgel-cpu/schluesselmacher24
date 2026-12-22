@@ -52,6 +52,13 @@ describe('vorgangFuerKunden', () => {
     expect(ansicht.statusLabel).not.toBe('');
   });
 
+  it('storniert ohne Zahlung: keine Angabe „offen“, mit Zahlung bleibt der Stand sichtbar', () => {
+    const mit = (status: 'offen' | 'bezahlt') =>
+      vorgangFuerKunden({ ...vorgang, status: 'storniert', payment: { ...vorgang.payment!, status } }, defaults.settings()).payment;
+    expect(mit('offen')).toBeUndefined();
+    expect(mit('bezahlt')?.status).toBe('bezahlt');
+  });
+
   it('enthält nichts Internes: Kennung, Kontakt, Dateien, Notizen, Verlauf, Vermittlung, Auszahlung, Zahlungsdienst', () => {
     expect(JSON.stringify(ansicht)).not.toMatch(/geheim|0301234567/i);
   });

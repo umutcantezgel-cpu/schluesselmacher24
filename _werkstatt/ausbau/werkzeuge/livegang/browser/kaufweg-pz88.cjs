@@ -1,6 +1,6 @@
 // Kaufweg BKS PZ88 mit Zusatzschlüsseln (A-129, E-01) bei 390 und 1440 px: 31/40 VS mit 2 Zusatzschlüsseln und eine
-// zweite Position ohne Zusatz, dann Warenkorb und Kassenübersicht. Erwartet nach der Liste vom 11.12.2026: 25,90 € +
-// 2 × 7,90 € = 41,70 €, Warenkorb 67,60 €, Kasse mit „+ 2 Zusatzschlüssel je Stück“. Die Gefahrenfunktion ist immer
+// zweite Position ohne Zusatz, dann Warenkorb und Kassenübersicht. Erwartet nach der Liste vom 11.12.2026 (mit
+// Gefahrenfunktion): 27,90 € + 2 × 7,90 € = 43,70 €, Warenkorb 71,60 €, Kasse mit „+ 2 Zusatzschlüssel je Stück“. Die Gefahrenfunktion ist immer
 // dabei (REQ-23, Text statt Auswahl). Der Hinweis „3 Schlüssel je Zylinder sind im Preis enthalten“ (E-01) wird ausgegeben.
 // Füllt kein Formular aus, schickt nie etwas ab. Aufruf: BASIS=… node kaufweg-pz88.cjs
 const { chromium } = require('playwright');
@@ -15,9 +15,9 @@ const inklusive = (text) => (text.match(/(\d+) Schlüssel je Zylinder sind im Pr
     const fehler = [];
     p.on('console', (m) => m.type() === 'error' && fehler.push(m.text().slice(0, 140)));
     p.on('pageerror', (e) => fehler.push(e.message.slice(0, 140)));
-    await p.goto(BASIS + '/bks-pz-88?groesse=27-27', { waitUntil: 'networkidle' });
-    const text27 = await p.locator('main').innerText();
-    console.log(breite, '27/27', preisJeStueck(text27), '| Gefahrenfunktion immer dabei:', text27.includes('Gefahrenfunktion: beidseitig, immer dabei'));
+    await p.goto(BASIS + '/bks-pz-88?groesse=31-31', { waitUntil: 'networkidle' });
+    const text31 = await p.locator('main').innerText();
+    console.log(breite, '31/31', preisJeStueck(text31), '| Gefahrenfunktion immer dabei:', text31.includes('Gefahrenfunktion: beidseitig, immer dabei'));
     await p.goto(BASIS + '/bks-pz-88?groesse=31-40', { waitUntil: 'networkidle' });
     const feld = p.getByLabel('3. Zusatzschlüssel');
     console.log(breite, 'Optionen', (await feld.locator('option').allInnerTexts()).length, '| E-01 inklusive:', inklusive(await p.locator('main').innerText()));

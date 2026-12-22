@@ -37,7 +37,8 @@ def werk():
     w = [prisma('pz', pz, -20, 20, 'y', mats=dk), loch(DM, NU, 11.2)]
     w += [loch(DM+dx, NU+dz, 3.6) for dx, dz in ((0, 19), (0, -19), (-19, 0), (19, 0))]
     return w
-bool_(ka, werk()); bool_(de, werk())
+stl = walze('stl', 2.75, -5, DM, 'x', (0, 0, PZ+SCHRAUBE_Z), n=48, mats=dk)
+bool_(ka, werk()+[stl]); bool_(de, werk())
 # Sichtfenster im Deckel wie bei Schlössern üblich: Langlöcher über Falle und Riegel
 bool_(de, [lang(14, 34, 44, 5, 3), lang(16, 40, -8, 5, 3), lang(24, 44, 8, 4, 3)])
 glatt(ka, 28); glatt(de, 28); teile += [ka, de]
@@ -69,6 +70,8 @@ fz, rz = (28, 60), (-30, 4)
 w = [quader('of', (-9, 9), (-6.3, 6.3), (fz[0]-.35, fz[1]+.35), dk, .5), quader('or', (-9, 9), (-6.0, 6.0), (rz[0]-.35, rz[1]+.35), dk, .5)]
 for z in (S0+9, S1-9):
     w.append(drehteil('sl', [(-2.5, 0), (-2.5, 5.6), (-1.5, 4.6), (.6, 2.6), (3, 2.6), (3, 0)], 'x', 64, st, (0, 0, z)))
+# Loch für die Stulpschraube auf Höhe der Gewindebohrung im Zylinder
+w.append(drehteil('st', [(-2.5, 0), (-2.5, 5.4), (-1.5, 4.5), (.4, 2.75), (3, 2.75), (3, 0)], 'x', 64, st, (0, 0, PZ+SCHRAUBE_Z)))
 bool_(sp, w); glatt(sp, 28); teile.append(sp)
 gr = quader('hinter', (1.2, 4), (-6.4, 6.4), (rz[0]-3, fz[1]+3), dk); teile.append(gr)
 # Falle mit Schräge, Riegel mit gerundeten Kanten

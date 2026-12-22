@@ -310,7 +310,7 @@ export default async function BksPz88Seite() {
             }
             unterschrift={
               <>
-                Schema, nicht maßstäblich. Nur der passende Schlüssel hebt alle fünf Stifte auf eine Höhe, dann dreht sich
+                Schema, nicht maßstäblich. Nur der passende Schlüssel bringt alle fünf Stifte auf eine Höhe, dann dreht sich
                 der Kern.{' '}
                 <Link href="/gleichschliessende-zylinder#grundprinzip-titel" className="font-semibold text-accent hover:underline">
                   Bauteile und Bewegung der Stifte ansehen

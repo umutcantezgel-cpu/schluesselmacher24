@@ -1648,20 +1648,20 @@ export async function p15({ lauf, browser, geraet, voll, h }) {
       return ja(nur27 || /27 mm/.test(m), `wählbare Außenmaße: ${opts.join(', ') || '–'}`);
     });
   }
-  await lauf.schritt('Doppelzylinder Standard (8890) 30/35, 2 Stück, 4 Schlüssel je Zylinder', 'Werte gesetzt', async () => {
-    const r = await fuellen(page, [{ wahl: /^Doppelzylinder/ }, { wahl: /^Standard/ }, { feld: /^Außenmaß A/, wert: /^31 mm|^30 mm/ }, { feld: /^Innenmaß B/, wert: /^35 mm/ }, { feld: /^Stückzahl/, wert: '2' }, { feld: /^Schlüssel für diesen Zylinder/, wert: '4' }], { standard: false });
+  await lauf.schritt('Doppelzylinder mit beidseitiger Gefahrenfunktion (8893) 31/35, 2 Stück, 1 zusätzlicher Schlüssel', 'Werte gesetzt', async () => {
+    const r = await fuellen(page, [{ wahl: /^Doppelzylinder/ }, { wahl: /^Beidseitige Gefahrenfunktion/ }, { feld: /^Außenmaß A/, wert: /^31 mm/ }, { feld: /^Innenmaß B/, wert: /^35 mm/ }, { feld: /^Stückzahl/, wert: '2' }, { feld: /^Zusätzliche Schlüssel/, wert: '1' }], { standard: false });
     return ja(r.fehler.length === 0, r.fehler.join('; '));
   });
   if (voll) {
-    await lauf.schritt('Fehlerfall: 0 Schlüssel für den Zylinder', 'Wert wird abgelehnt oder auf den Mindestwert korrigiert', async () => {
-      await fuellen(page, [{ feld: /^Schlüssel für diesen Zylinder/, wert: '0' }], { standard: false });
+    await lauf.schritt('Fehlerfall: -1 zusätzliche Schlüssel (3 je Zylinder sind immer enthalten)', 'Wert wird abgelehnt oder auf 0 korrigiert', async () => {
+      await fuellen(page, [{ feld: /^Zusätzliche Schlüssel/, wert: '-1' }], { standard: false });
       await page.keyboard.press('Tab');
       await pause(400);
-      const wert = (await felder(page)).find((f) => /^Schlüssel für diesen Zylinder/.test(f.label))?.wert;
+      const wert = (await felder(page)).find((f) => /^Zusätzliche Schlüssel/.test(f.label))?.wert;
       const gesperrt = !(await weiterKnopf(page).isEnabled().catch(() => false));
-      await fuellen(page, [{ feld: /^Schlüssel für diesen Zylinder/, wert: '4' }], { standard: false });
+      await fuellen(page, [{ feld: /^Zusätzliche Schlüssel/, wert: '1' }], { standard: false });
       await page.keyboard.press('Tab');
-      return ja(wert !== '0' || gesperrt, `Eingabe 0 → ${wert}; ${gesperrt ? '„Weiter“ gesperrt' : '„Weiter“ bedienbar'}`);
+      return ja(Number(wert) >= 0 || gesperrt, `Eingabe -1 → ${wert}; ${gesperrt ? '„Weiter“ gesperrt' : '„Weiter“ bedienbar'}`);
     });
     await h.zurueckProbe(lauf, page);
   }
@@ -1679,24 +1679,24 @@ export async function p15({ lauf, browser, geraet, voll, h }) {
     await k.click();
     return ja(await warteBis(async () => (await korb()) >= 1, 8000));
   });
-  await lauf.schritt('Sperrschließung /bks-pz-88/sperrschliessung: Gruppe mit zwei Zylindern, 5 Schlüssel', 'Werte gesetzt', async () => {
-    await laden(page, '/bks-pz-88/sperrschliessung');
-    await fuellen(page, [{ feld: /^Name der Gruppe/, wert: 'Haus und Garage (Prüfangabe)' }, { feld: /^Schlüssel für diese Gruppe/, wert: '5' }, { wahl: /^Doppelzylinder/ }, { wahl: /^Standard/ }], { standard: true });
-    await page.getByRole('button', { name: /Zylinder zu „/ }).first().click();
+  await lauf.schritt('Gleichschließung /bks-pz-88/gleichschliessend: zwei Zylinder, 2 zusätzliche Schlüssel', 'Werte gesetzt', async () => {
+    await laden(page, '/bks-pz-88/gleichschliessend');
+    await fuellen(page, [{ feld: /^Name der Schließung/, wert: 'Haus und Garage (Prüfangabe)' }, { feld: /^Zusätzliche Schlüssel/, wert: '2' }, { wahl: /^Doppelzylinder/ }, { wahl: /^Beidseitige Gefahrenfunktion/ }], { standard: true });
+    await page.getByRole('button', { name: 'Weiteren Zylinder hinzufügen' }).first().click();
     await pause(600);
     const r = await fuellen(page, [], { standard: true });
     const t = await hauptText(page);
     return ja(/Zylinder 2/.test(t) && r.fehler.length === 0, `${/Zylinder 2/.test(t) ? 'Zylinder 2 angelegt' : 'kein Zylinder 2'}`);
   });
-  let preisSperr = null;
-  await lauf.schritt('Sperrschließung: Übersicht mit Preis', 'Preis in Euro', async () => {
+  let preisGleich = null;
+  await lauf.schritt('Gleichschließung: Übersicht mit Preis', 'Preis in Euro', async () => {
     const t = await weiter(page);
     const text = await hauptText(page);
-    preisSperr = (text.match(/(\d{1,3}(?:\.\d{3})*,\d{2})\s*€/g) ?? []).at(-1);
-    return ja(/Übersicht/.test(t ?? '') && preisSperr, `Preis ${preisSperr}`);
+    preisGleich = (text.match(/(\d{1,3}(?:\.\d{3})*,\d{2})\s*€/g) ?? []).at(-1);
+    return ja(/Übersicht/.test(t ?? '') && preisGleich, `Preis ${preisGleich}`);
   });
-  await lauf.bild(page, 'pz88-sperr-uebersicht', { ganz: true });
-  await lauf.schritt('Sperrschließung in den Warenkorb', 'zwei Positionen im Warenkorb', async () => {
+  await lauf.bild(page, 'pz88-gleich-uebersicht', { ganz: true });
+  await lauf.schritt('Gleichschließung in den Warenkorb', 'zwei Positionen im Warenkorb', async () => {
     const k = await knopf(page, /^In den Warenkorb$/);
     if (!k) return ja(false, 'Knopf fehlt');
     await k.click();
@@ -1707,25 +1707,41 @@ export async function p15({ lauf, browser, geraet, voll, h }) {
   const admin = await adminSeite(lauf, browser);
   if (!admin) return;
   await bestellungImAdmin(lauf, h, admin, k, (pos) => ja(pos.some((p) => /bks-pz88-einzel/.test(p.kennung)) && pos.some((p) => /bks-pz88-sperr/.test(p.kennung)), JSON.stringify(pos.map((p) => [p.kennung, p.menge, p.summeCent])).slice(0, 300)));
-  lauf.hinweise.push(`Preise laut Übersicht: Einzel ${preisEinzel ?? '–'}, Sperr ${preisSperr ?? '–'}; die Rechnung selbst belegen die 432 Prüfwerte der Unit-Tests (B28-PZ88-01).`);
+  lauf.hinweise.push(`Preise laut Übersicht: Einzel ${preisEinzel ?? '–'}, Gleichschließung ${preisGleich ?? '–'}; die Rechnung selbst belegen die 432 Prüfwerte der Unit-Tests (B28-PZ88-01).`);
 }
 
-/* ---------- P-16 ABUS Magtec endet als Anfrage ---------- */
+/* ---------- P-16 ABUS Magtec: Maße mit Preis kaufen (A-121), verkürzte 28-mm-Maße ohne Preis anfragen (REQ-24) ---------- */
 
 export async function p16({ lauf, browser, geraet, voll, h }) {
   const { ctx } = await kontextNeu(browser, geraet);
-  const page = await ctx.newPage();
+  let page = await ctx.newPage();
   await lauf.schritt('/abus-magtec/einzelschliessung', 'Schritt „Zylinder zusammenstellen“, Preise sichtbar', async () => {
     const r = await laden(page, '/abus-magtec/einzelschliessung');
     return ja(r.status() === 200 && /€/.test(await hauptText(page)), `HTTP ${r.status()}`);
   });
   await fuellen(page, [{ wahl: /^Doppelzylinder/ }, { wahl: /^Standard/ }, { feld: /^Stückzahl/, wert: '2' }], { standard: true });
   if (voll) await h.zurueckProbe(lauf, page);
-  await lauf.schritt('Übersicht ohne Warenkorb', 'kein „In den Warenkorb“, Weg „Kostenlos anfragen“', async () => {
+  await lauf.schritt('Maße mit Preis: Übersicht mit Warenkorb', 'Knopf „In den Warenkorb“ und Preis in Euro', async () => {
+    await weiter(page);
+    const t = await hauptText(page);
+    const korb = await knopf(page, /^In den Warenkorb$/);
+    const preis = (t.match(/(\d{1,3}(?:\.\d{3})*,\d{2})\s*€/g) ?? []).at(-1);
+    return ja(korb && preis, `${korb ? 'Warenkorb-Knopf bedienbar' : 'kein bedienbarer Warenkorb-Knopf'}; Preis ${preis ?? '–'}`);
+  });
+  // Eigene Sitzung: Der Konfigurator behält seinen Stand beim Neuladen und stünde sonst wieder in der Übersicht.
+  page = await (await kontextNeu(browser, geraet)).ctx.newPage();
+  await lauf.schritt('Verkürztes Maß 28/32 mit Not- und Gefahrenfunktion', 'Werte gesetzt', async () => {
+    await laden(page, '/abus-magtec/einzelschliessung');
+    await fuellen(page, [{ wahl: /^Doppelzylinder/ }, { wahl: /^Mit Not- und Gefahrenfunktion/ }], { standard: false });
+    const r = await fuellen(page, [{ feld: /^Außenmaß A/, wert: /^28 mm/ }, { feld: /^Innenmaß B/, wert: /^32 mm/ }], { standard: true });
+    const gewaehlt = (await felder(page)).filter((f) => /^(Außenmaß A|Innenmaß B)/.test(f.label)).map((f) => f.wert);
+    return ja(r.fehler.length === 0 && gewaehlt.join('/') === '28/32', `gewählt ${gewaehlt.join('/')}; ${r.fehler.join('; ')}`);
+  });
+  await lauf.schritt('Verkürztes Maß: Übersicht ohne Warenkorb', 'kein „In den Warenkorb“, Weg „Kostenlos anfragen“', async () => {
     await weiter(page);
     const t = await hauptText(page);
     const korb = await knopf(page, /^In den Warenkorb$/, { auchGesperrt: true });
-    return ja(!korb && /anfragen|Anfrage/i.test(t), `${korb ? 'Warenkorb-Knopf vorhanden' : 'kein Warenkorb-Knopf'}; ${(t.match(/Preise[^\n]*bestätigt[^\n]*/i) ?? [''])[0].slice(0, 120)}`);
+    return ja(!korb && /anfragen|Anfrage/i.test(t), `${korb ? 'Warenkorb-Knopf vorhanden' : 'kein Warenkorb-Knopf'}; ${(t.match(/[^\n]*auf Anfrage[^\n]*/i) ?? [''])[0].slice(0, 120)}`);
   });
   await lauf.bild(page, 'magtec-uebersicht', { ganz: true });
   await weiter(page);

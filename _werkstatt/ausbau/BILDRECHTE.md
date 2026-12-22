@@ -206,10 +206,10 @@ Auswahl des Inhabers: offen; geliefertes Bildmaterial ersetzt sie an derselben S
 | Bild-ID | Datei | Katalog | Prüfer | SHA-256 Original |
 |---|---|---|---|---|
 | K50 | `sm24-k50-code-haustuer.webp` | M01 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `993a6d69419ec0f3a20364f37432a42b512896e5930b159d3db4e1a40cbb75c5` |
-| K51 | `sm24-k51-code-briefkasten.webp` | M02 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `d69dfd76f8f8a3b5c8d42431cdf62f478eafe96b8be49c619e1f3cab135dd311` |
-| K52 | `sm24-k52-code-vorhangschloss.webp` | M03 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `73427aa1616013d3ae43ae791cb1019060d07dcd881032ab3ea2f4007afbeb54` |
+| K51 | `sm24-k51-code-briefkasten.webp` | M02 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `750ce39960e6a01c368ecddd5c96490987a56792e1f3f64d31f1b46ae8186a04` |
+| K52 | `sm24-k52-code-vorhangschloss.webp` | M03 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `177243691d38a24a35614d5350309a0f76bfd88787416244aea0bdaa1738d635` |
 | K53 | `sm24-k53-code-spind.webp` | M04 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `8593b180b6ddfa6d595fe6c55915b6147b58760a2f484865bdda2fc2372ce1a2` |
-| K54 | `sm24-k54-panikschloss-einsteckschloss.webp` | P01 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `e96b28f0a37721ce8e7aa9648317527585502ff7a3844610cdc668d2fc40b8c2` |
+| K54 | `sm24-k54-panikschloss-einsteckschloss.webp` | P01 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `16071ae837439b875af0025c3cc2c2a5d4e8c6e731b62ea407aefec58436a0ff` |
 | K55 | `sm24-k55-vorhaengeschloss-halbzylinder.webp` | P02 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `b01a6c639cd46da8e9a1374c382d52dcd73c68e71926f3c159c09c6d248c16fd` |
 | K56 | `sm24-k56-stulpschrauben-neu.webp` | P03 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `03f408b2d6ac6059c06454607333af0931eecf698559944bcb3d81c9ae56faf9` |
 | K57 | `sm24-k57-aufmass-zeichen.webp` | P04 | CODE (Abgabeliste je Bild, danach Sichtprüfung im Hauptlauf) | `03ac66715a0bf8feb153ac745b4534d281807b9c2eb2fe286559c55718d6ede8` |

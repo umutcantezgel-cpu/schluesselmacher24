@@ -15,7 +15,7 @@ import { EINSENDE_STATUS, istEinsendung } from './einsenden/vorgang';
 import { fotoanfrageVerlauf, istFotoanfrage } from './foto-freigabe';
 import { DIENSTLEISTER, verfolgungsLink } from './mail/vorlagen/status';
 import { formatCents } from './format';
-import type { BusinessRecord, RecordKind, RecordStatus } from './types';
+import type { BusinessRecord, PaymentInfo, RecordKind, RecordStatus } from './types';
 import { ERLEDIGTE_STATUS } from './vorgang-status';
 
 export interface KundenStatus {
@@ -34,6 +34,15 @@ type Vorgang = Pick<BusinessRecord, 'kind' | 'area' | 'status'> & {
   /** Freigabe der Foto-Prüfung: Nur mit Preis nennt der Status Preis und Zahlung. */
   approval?: { priceCents?: number };
 };
+
+/**
+ * Zahlungsstand für Kunden zeigen? Kommt kein Auftrag zustande, ist eine nie geleistete Zahlung nicht mehr „offen“:
+ * Die Angabe läse sich wie eine Forderung. Bezahltes und Erstattetes bleibt sichtbar.
+ */
+export function zahlungZeigen(status: RecordStatus, zahlung: PaymentInfo['status']): boolean {
+  const ohneAuftrag = status === 'storniert' || status === 'nicht-moeglich';
+  return !(ohneAuftrag && (zahlung === 'offen' || zahlung === 'fehlgeschlagen'));
+}
 
 /** Name der Vorgangsart für Kunden. */
 export const ART_FUER_KUNDEN: Record<RecordKind, string> = {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ART_FUER_KUNDEN, kundenSendung, kundenStatus, kundenVerlauf } from './kundenstatus';
+import { ART_FUER_KUNDEN, kundenSendung, kundenStatus, kundenVerlauf, zahlungZeigen } from './kundenstatus';
 import type { BusinessRecord, RecordStatus } from './types';
 import { STATUS_REIHENFOLGE as RECORD_STATUSES } from './vorgang-status';
 
@@ -82,6 +82,18 @@ describe('Kundenstatus in einfacher Sprache (E6-OPUS-04)', () => {
     for (const status of RECORD_STATUSES.filter((wert: RecordStatus) => wert !== 'neu')) {
       expect(kundenVerlauf(ARTEN.bestellung, status, false), status).toMatch(/^[^:]+: /);
     }
+  });
+});
+
+describe('Zahlungsstand für Kunden', () => {
+  it('ohne Auftrag erscheint eine nie geleistete Zahlung nicht mehr als offen, Bezahltes und Erstattetes bleibt', () => {
+    for (const status of ['storniert', 'nicht-moeglich'] as const) {
+      expect(zahlungZeigen(status, 'offen')).toBe(false);
+      expect(zahlungZeigen(status, 'fehlgeschlagen')).toBe(false);
+      for (const zahlung of ['bezahlt', 'erstattet', 'teilweise-erstattet'] as const) expect(zahlungZeigen(status, zahlung)).toBe(true);
+    }
+    expect(zahlungZeigen('neu', 'offen')).toBe(true);
+    expect(zahlungZeigen('terminiert', 'fehlgeschlagen')).toBe(true);
   });
 });
 
