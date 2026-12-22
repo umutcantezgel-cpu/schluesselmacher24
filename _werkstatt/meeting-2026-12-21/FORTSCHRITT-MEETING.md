@@ -6,6 +6,43 @@ Inhaber: `OFFEN-FUER-INHABER.md`.
 
 Stand-Werte: `offen` · `in Arbeit` · `erledigt` · `wartet-auf-inhaber` (gebaut, soweit es ohne seine Angabe geht).
 
+## Abschlussbericht (22.12.2026, 04:40)
+
+**Stand:** 56 von 65 Anforderungen erledigt, 9 warten auf den Inhaber (REQ-02, 06, 13, 19, 20, 24, 50, 61, 64) und sind gebaut,
+soweit es ohne seine Angabe geht. Letzter Code-Commit `9ae13ad1`. Nichts auf `main`, kein Eingriff in Vercel, Supabase, Stripe,
+Resend oder DNS, `scripts/schaufenster.json` unverändert.
+
+**Endlauf** (`tore.sh b --db` auf `9ae13ad1`): Der Container startete nach dem elften von dreizehn Schritten neu. Rundgang und
+Onpage sind danach gegen denselben Build nachgeholt.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Typen, ESLint | 0 Fehler, 0 Warnungen |
+| Unit-Tests | 9873 grün, 2 übersprungen (593 Dateien) |
+| Datenbanktests | 260 grün (41 Dateien) |
+| Build, JS-Budget, Kollision | grün; Budget-Grundlinie mit Begründung angehoben |
+| Browserblick 390 und 1440 px | 26 Ansichten ohne Mangel |
+| Rundgang | 222 Seitenansichten, 0 Konsolen-, Hydration- und Ladefehler, größter CLS 0,008 |
+| Onpage | 234 Seiten, 0 rote Befunde |
+
+**Klickprobe** (gebauter Stand mit lokaler Testdatenbank, erfundene Angaben und Attrappen-Bilder, fremde Adressen gesperrt):
+
+- 13 Formularwege je bei 390 und 1440 px bis zur Vorgangsnummer (26 von 26): Autoschlüssel, Gehäuse, Code, Vorlage, Einschicken,
+  Schließanlage, Zutritt, Sicherheitscheck, Beratung, Kontakt, Vor-Ort, Partner, Tür- und Schließtechnik. Vier Schlüsselwege
+  zusätzlich ohne jede Beschreibung.
+- Kauf BKS PZ 88 mit 27/35 einseitig, Stulpschraube und Neuladen dazwischen bis zur Bestellnummer, beide Breiten.
+- Magtec: 28 mm außen nur mit Gefahrenfunktion, innen 32, 37, 42, 47. Zylinder 1→10→1→20, bei 25 öffnet der Dialog.
+- Schließanlage: neun Schritte, Plan-PDF vor dem Absenden, Vorlage-PDF, alte Adresse leitet um.
+- Einwilligung: ohne Zustimmung keine Anfrage an fremde Adressen und keine Cookies. 182 interne Links ohne Fehler.
+- Rückfrage beim Verlassen mit gewählter Datei; Statusseite springt zu Ergebnis und Meldung.
+
+**Unabhängiger Endabgleich** aller 65 Anforderungen gegen den Code: eine Lücke (Kopie des Schließplans an den Kunden) und rund 40
+Detailfunde; „muss“ und „sollte“ sind mit `b63dc950` behoben oder stehen als Frage in `OFFEN-FUER-INHABER.md`.
+
+**Nicht geprüft:** echte Telefone und Mailprogramme (nur Chromium), echte Zahlung und echter Mailversand (laut Auftrag ausgeschlossen).
+
+**Vor dem Übernehmen auf `main`:** Stoppliste in `OFFEN-FUER-INHABER.md`, Abschnitt 0, und die Folgeliste unten.
+
 ## Wellen
 
 | Welle | Inhalt | Stand | Commit | Prüfergebnis |
@@ -18,7 +55,7 @@ Stand-Werte: `offen` · `in Arbeit` · `erledigt` · `wartet-auf-inhaber` (gebau
 | M6 | Hilfe-Box, E-Mails, Login-Konzept, Tracking, Anrede | erledigt | 0be45168 | tsc 0, ESLint 0, Vitest 9711 grün, Datenbanktests der Welle grün, Mails in 43 Mustern gesichtet |
 | M7 | Medien-Plätze | wartet-auf-inhaber | 0be45168 | Plätze und Anleitung fertig, keine ZIP-Lieferung vorhanden |
 | M8 | Wettbewerbs-Check | erledigt | 147f4d4b, 0be45168 | nur lesend; Prinzipien 1 bis 5 mit M6 umgesetzt |
-| M9 | Vollabnahme und Klicktest | offen | | |
+| M9 | Vollabnahme und Klicktest | erledigt | 9ae13ad1 | Endlauf komplett grün, siehe Abschlussbericht |
 
 ## Anforderungen
 
