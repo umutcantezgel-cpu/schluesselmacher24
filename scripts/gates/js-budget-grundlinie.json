@@ -6,20 +6,20 @@
     "/[...unbekannt]": 226436,
     "/_not-found": 138631,
     "/abus-magtec": 230484,
-    "/abus-magtec/einzelschliessung": 312875,
-    "/abus-magtec/sperrschliessung": 313195,
-    "/artikel": 276367,
-    "/artikel/[slug]": 298818,
-    "/artikel/kategorie/[slug]": 276367,
+    "/abus-magtec/einzelschliessung": 315019,
+    "/abus-magtec/sperrschliessung": 315386,
+    "/artikel": 280988,
+    "/artikel/[slug]": 303425,
+    "/artikel/kategorie/[slug]": 280988,
     "/auftrag-bestaetigen/[id]": 227474,
     "/autoschluessel": 230266,
-    "/autoschluessel/anfrage": 303596,
+    "/autoschluessel/anfrage": 305830,
     "/autoschluessel/customizing": 249390,
-    "/autoschluessel/fahrzeug-nicht-gefunden": 306581,
+    "/autoschluessel/fahrzeug-nicht-gefunden": 308193,
     "/autoschluessel/fahrzeugoeffnung": 227359,
     "/autoschluessel/funkschluessel": 227359,
     "/autoschluessel/gehaeuse": 230380,
-    "/autoschluessel/gehaeuse/anfrage": 299643,
+    "/autoschluessel/gehaeuse/anfrage": 301854,
     "/autoschluessel/gehaeuse/teile": 245589,
     "/autoschluessel/kopieren": 227359,
     "/autoschluessel/marken": 242962,
@@ -35,22 +35,22 @@
     "/beratung": 275744,
     "/bestellung/[id]": 229944,
     "/bks-pz-88": 255151,
-    "/bks-pz-88/einzelschliessung": 312871,
-    "/bks-pz-88/gleichschliessend": 313178,
+    "/bks-pz-88/einzelschliessung": 315020,
+    "/bks-pz-88/gleichschliessend": 315369,
     "/branchen": 229240,
     "/branchen/[slug]": 227359,
     "/e-scooter": 230266,
-    "/e-scooter/anfrage": 306581,
+    "/e-scooter/anfrage": 308193,
     "/elektronische-zutrittsloesungen": 230266,
     "/elektronische-zutrittsloesungen/behoerden-und-verwaltung": 227017,
     "/elektronische-zutrittsloesungen/gewerbe-und-betriebe": 227017,
     "/elektronische-zutrittsloesungen/hotels": 227017,
     "/elektronische-zutrittsloesungen/klinik-und-pflege": 227017,
-    "/elektronische-zutrittsloesungen/konfigurator": 324245,
+    "/elektronische-zutrittsloesungen/konfigurator": 326707,
     "/fahrradschluessel": 230266,
-    "/fahrradschluessel/anfrage": 306581,
+    "/fahrradschluessel/anfrage": 308193,
     "/gleichschliessende-zylinder": 230895,
-    "/gleichschliessende-zylinder/konfigurator": 307306,
+    "/gleichschliessende-zylinder/konfigurator": 277994,
     "/informationsportal": 232137,
     "/informationsportal/dokumente": 230266,
     "/informationsportal/lexikon": 230266,
@@ -59,6 +59,10 @@
     "/informationsportal/selbst-gemacht": 230266,
     "/kasse": 253427,
     "/ki-berater": 250662,
+    "/konto": 230515,
+    "/konto/anmelden": 228076,
+    "/konto/loeschen": 228076,
+    "/konto/vorgang/[nummer]": 226753,
     "/kundenservice": 232137,
     "/kundenservice/berechtigungsnachweis": 230266,
     "/kundenservice/bestellung-und-lieferung": 230266,
@@ -69,7 +73,7 @@
     "/kundenservice/widerruf-und-ruecksendung": 230266,
     "/kundenservice/zahlung": 230266,
     "/motorradschluessel": 245280,
-    "/motorradschluessel/anfrage": 306581,
+    "/motorradschluessel/anfrage": 308193,
     "/partner-werden": 281123,
     "/partner-werden/auftraege-erhalten": 226436,
     "/partner-werden/kfz-betriebe": 226436,
@@ -85,21 +89,21 @@
     "/rechtliches/widerruf": 224417,
     "/rechtliches/widerruf/erklaeren": 229316,
     "/roller-und-kleinstfahrzeuge": 230266,
-    "/roller-und-kleinstfahrzeuge/anfrage": 306581,
+    "/roller-und-kleinstfahrzeuge/anfrage": 308193,
     "/schliessanlagen": 236879,
-    "/schliessanlagen/konfigurator": 296195,
+    "/schliessanlagen/konfigurator": 298782,
     "/schluessel-einschicken": 229923,
     "/schluessel-einschicken/anmelden": 294824,
-    "/schluessel-nach-code": 285242,
-    "/schluessel-nach-code/[slug]": 319943,
+    "/schluessel-nach-code": 289633,
+    "/schluessel-nach-code/[slug]": 326380,
     "/schluessel-nach-code/hersteller/[hersteller]": 226436,
     "/schluessel-nach-code/kategorie/[kategorie]": 226436,
     "/schluessel-nach-vorlage": 229923,
     "/schluessel-nach-vorlage/anfrage": 280859,
     "/seniorenmobile": 230266,
-    "/seniorenmobile/anfrage": 306581,
+    "/seniorenmobile/anfrage": 308193,
     "/service-und-termin": 234165,
-    "/service-und-termin/anfrage": 292191,
+    "/service-und-termin/anfrage": 294937,
     "/service-und-termin/kontakt": 275290,
     "/service-und-termin/terminstatus": 232040,
     "/service-und-termin/vor-ort": 278801,
@@ -114,7 +118,7 @@
     "/tuer-und-schliesstechnik/[slug]": 229351,
     "/tutorials": 229240,
     "/tutorials/[slug]": 227359,
-    "/warenkorb": 327506
+    "/warenkorb": 313461
   },
   "begruendungen": [
     {
@@ -678,6 +682,112 @@
           "route": "/rechtliches/widerruf",
           "von": 222875,
           "auf": 224417
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-22",
+      "begruendung": "M-2112b: 20 neue Bilder im Bildverzeichnis (Artikel- und Codeseiten), Pflichtfrage zur Sicherungskarte mit Kartenfotos und Nachweis nachreichen (Anfragen und Konfiguratoren)",
+      "anstiege": [
+        {
+          "route": "/elektronische-zutrittsloesungen/konfigurator",
+          "von": 324245,
+          "auf": 326707
+        },
+        {
+          "route": "/schluessel-nach-code/[slug]",
+          "von": 319943,
+          "auf": 326380
+        },
+        {
+          "route": "/abus-magtec/sperrschliessung",
+          "von": 313195,
+          "auf": 315386
+        },
+        {
+          "route": "/bks-pz-88/gleichschliessend",
+          "von": 313178,
+          "auf": 315369
+        },
+        {
+          "route": "/abus-magtec/einzelschliessung",
+          "von": 312875,
+          "auf": 315019
+        },
+        {
+          "route": "/bks-pz-88/einzelschliessung",
+          "von": 312871,
+          "auf": 315020
+        },
+        {
+          "route": "/autoschluessel/fahrzeug-nicht-gefunden",
+          "von": 306581,
+          "auf": 308193
+        },
+        {
+          "route": "/e-scooter/anfrage",
+          "von": 306581,
+          "auf": 308193
+        },
+        {
+          "route": "/fahrradschluessel/anfrage",
+          "von": 306581,
+          "auf": 308193
+        },
+        {
+          "route": "/motorradschluessel/anfrage",
+          "von": 306581,
+          "auf": 308193
+        },
+        {
+          "route": "/roller-und-kleinstfahrzeuge/anfrage",
+          "von": 306581,
+          "auf": 308193
+        },
+        {
+          "route": "/seniorenmobile/anfrage",
+          "von": 306581,
+          "auf": 308193
+        },
+        {
+          "route": "/autoschluessel/anfrage",
+          "von": 303596,
+          "auf": 305830
+        },
+        {
+          "route": "/artikel/[slug]",
+          "von": 298818,
+          "auf": 303425
+        },
+        {
+          "route": "/autoschluessel/gehaeuse/anfrage",
+          "von": 299643,
+          "auf": 301854
+        },
+        {
+          "route": "/schliessanlagen/konfigurator",
+          "von": 296195,
+          "auf": 298782
+        },
+        {
+          "route": "/service-und-termin/anfrage",
+          "von": 292191,
+          "auf": 294937
+        },
+        {
+          "route": "/schluessel-nach-code",
+          "von": 285242,
+          "auf": 289633
+        },
+        {
+          "route": "/artikel",
+          "von": 276367,
+          "auf": 280988
+        },
+        {
+          "route": "/artikel/kategorie/[slug]",
+          "von": 276367,
+          "auf": 280988
         }
       ]
     }

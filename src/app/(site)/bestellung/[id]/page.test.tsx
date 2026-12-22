@@ -8,6 +8,8 @@ import type { BusinessRecord } from '@/lib/types';
 const geladen = vi.hoisted(() => ({ vorgang: undefined as BusinessRecord | undefined }));
 
 vi.mock('server-only', () => ({}));
+// Das Formular lädt im Browser nach; das statische Rendern im Test wartet nicht darauf.
+vi.mock('./nachweis-formular-spaet', async () => ({ NachweisFormularSpaet: (await import('./nachweis-formular')).NachweisFormular }));
 vi.mock('next/server', async (original) => ({ ...(await original<typeof import('next/server')>()), connection: async () => {} }));
 vi.mock('next/navigation', () => ({
   notFound: () => {

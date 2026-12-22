@@ -2,7 +2,7 @@
 // Rundgang-Tor über alle Seitenarten (A-194 Ü3 „Prüftore“, Paket konsole).
 // Je Routenvorlage aus src/app/(site) eine Vertreterseite, bei 390 und 1440 px: laden, Einwilligungshinweis ablehnen,
 // langsam bis zum Ende scrollen, dann messen: Konsolenfehler und -warnungen, Hydrationsfehler, unbehandelte Seitenfehler,
-// eigene fehlgeschlagene Anfragen (gleicher Ursprung), Statuscode der Seite (Platzhalter exakt 404, einzige Ausnahme
+// eigene fehlgeschlagene Anfragen (gleicher Ursprung), Statuscode der Seite (Platzhalter exakt 404, Ausnahmen nur in
 // ABSICHTLICH_200 mit noindex) und CLS (Summe der größten Sitzung). Abgebrochene eigene Anfragen zählen als Hinweis, nicht
 // als Befund, und werden ausgewiesen.
 // Muster: cw-wt scripts/gates/cls.mjs und konsole.mjs, k-aqua tests/hydration.spec.ts; Schwelle CLS 0,1 aus lighthouse.mjs.
@@ -54,6 +54,10 @@ const ABSICHTLICH_200 = [
   {
     vorlage: '/auftrag-bestaetigen/[id]',
     grund: 'unbekannter Vorgang und falscher oder benutzter Schlüssel sollen gleich aussehen (page.tsx, robots index: false)',
+  },
+  {
+    vorlage: '/konto/vorgang/[nummer]',
+    grund: 'ohne Anmeldung sieht jede Nummer gleich aus: Weiterleitung auf /konto, ohne Datenbank der Hinweis „nicht erreichbar“ (page.tsx, robots index: false)',
   },
 ];
 const CHROMIUM = process.env.SM24_CHROMIUM || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';

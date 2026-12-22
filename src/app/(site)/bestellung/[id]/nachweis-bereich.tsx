@@ -6,7 +6,7 @@ import { karteUnklar, nachweisAnsicht } from '@/lib/nachweis/stand';
 import type { BusinessRecord } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
 
-import { NachweisFormular } from './nachweis-formular';
+import { NachweisFormularSpaet } from './nachweis-formular-spaet';
 
 /** Was fehlt, ausgeschrieben für den Kunden. */
 const FEHLT: Record<NachweisArt, string> = {
@@ -37,7 +37,7 @@ export function NachweisBereich({ record, token }: { record: BusinessRecord; tok
               : 'Uns fehlt noch ein Nachweis von Ihnen. Welcher, steht in unserer E-Mail.'}
       </p>
       {storageStatus().configured ? (
-        <NachweisFormular recordId={record.id} token={token} arten={arten} eingeklappt={erledigt} />
+        <NachweisFormularSpaet recordId={record.id} token={token} arten={arten} eingeklappt={erledigt} />
       ) : (
         !erledigt && (
           <Alert tone="warning" className="mt-4">
