@@ -15,7 +15,7 @@ export function rubriken(): Rubrik[] {
       name: "Autoschlüssel",
       laienname: "Auto",
       erklaerung:
-        "Nachmachen, programmieren oder ersetzen in unserer Werkstatt in Wetzlar, mit Preis oder Preisrahmen vor dem Termin.",
+        "Nachmachen, programmieren oder ersetzen in unserer Werkstatt in Wetzlar, mit verbindlichem Preis vor dem Termin.",
       icon: "autoschluessel",
       ziel: "/autoschluessel",
       ablauf: [
@@ -31,7 +31,7 @@ export function rubriken(): Rubrik[] {
         },
         {
           titel: "Kostenlos anfragen",
-          text: "Sie senden uns Ihre Anfrage kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Wir prüfen Ihre Angaben und Unterlagen. Für viele Fahrzeuge sehen Sie vorab einen Preis zur Orientierung.",
+          text: "Sie senden uns Ihre Anfrage kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Wir prüfen Ihre Angaben und Unterlagen. Den Preis nennen wir Ihnen nach der Prüfung.",
           icon: "pruefung",
         },
         {
@@ -336,7 +336,7 @@ export function rubriken(): Rubrik[] {
       name: "Schlüssel nach Code",
       laienname: "Nach Code",
       erklaerung:
-        "Für Briefkasten, Möbel und mehr: Sie geben den Code ein, bestellen und bezahlen, dann kommt der Schlüssel per Post.",
+        "Für Haustür, Briefkasten, Vorhangschloss, Spind und mehr: Sie geben den Code ein, bestellen und bezahlen, dann kommt der Schlüssel per Post.",
       icon: "schluessel-nach-code",
       ziel: "/schluessel-nach-code",
       ablauf: [
@@ -347,7 +347,7 @@ export function rubriken(): Rubrik[] {
         },
         {
           titel: "Bestellen",
-          text: "Code eingeben, Stückzahl wählen, bezahlen. Bei geschütztem Profil ein Foto der Sicherungskarte hochladen.",
+          text: "Code eingeben, Stückzahl wählen, bezahlen. Bei geschütztem Profil die Sicherungskarte von vorn und von hinten hochladen.",
           icon: "warenkorb",
         },
         {
@@ -416,23 +416,23 @@ export function rubriken(): Rubrik[] {
       laienname: "Schließanlage",
       zusatz: "wer öffnet welche Tür",
       erklaerung:
-        "Für Häuser und Firmen: Jeder Schlüssel öffnet nur die Türen, für die er gedacht ist, und Sie bestellen mit Preis oder fragen ein Angebot an.",
+        "Für Häuser und Firmen: Jeder Schlüssel öffnet nur die Türen, für die er gedacht ist. Sie bekommen ein Angebot zu Ihrem Schließplan.",
       icon: "schliessanlagen",
       ziel: "/schliessanlagen",
       ablauf: [
         {
-          titel: "Türen und Schlüssel planen",
-          text: "Zylinder je Tür und Schlüssel je Person anlegen.",
+          titel: "Schließplan erstellen",
+          text: "Sie tragen Ihre Türen ein und legen fest, wer welche Tür öffnet.",
           icon: "schliessanlagen",
         },
         {
           titel: "Schließplan prüfen",
-          text: "Sie sehen, welcher Schlüssel welche Tür öffnet.",
+          text: "Sie sehen, welcher Schlüssel welche Tür öffnet, auch als PDF.",
           icon: "pruefung",
         },
         {
-          titel: "Bestellen oder Angebot",
-          text: "Mit Preis bestellen oder ein Angebot anfragen.",
+          titel: "Angebot und Bestellung",
+          text: "Sie bekommen ein Angebot. Erst mit Ihrer Bestellung wird es verbindlich.",
           icon: "warenkorb",
         },
         {

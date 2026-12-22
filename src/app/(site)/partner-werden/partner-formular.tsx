@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { submitRecord } from '@/lib/actions/records';
 import {
   GERAETE_ARTEN,
@@ -21,10 +22,12 @@ import {
 import { NUR_FAHRZEUGSCHLUESSEL } from '@/lib/partner/gewinnung';
 import { PARTNER_LEISTUNGEN_LISTE } from '@/lib/partner/leistungen';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
+import { aktionMelden } from '@/lib/statistik';
 import type { SummarySection } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
@@ -173,7 +176,7 @@ export function PartnerFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
       title: 'Betrieb',
       rows: [
         { label: 'Firma', value: data.firma.trim() || '—' },
-        { label: 'Ansprechpartner', value: [data.anrede, data.vorname.trim(), data.nachname.trim()].filter(Boolean).join(' ') || '—' },
+        { label: 'Ansprechpartner', value: nameMitAnrede(data.anrede, data.vorname, data.nachname) || '—' },
         { label: 'E-Mail', value: data.email.trim() || '—' },
         { label: 'Telefon', value: data.telefon.trim() || '—' },
       ],
@@ -273,8 +276,7 @@ export function PartnerFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
 
       clearFlow(FLOW_ID);
       setErfolg({ reference: ergebnis.reference ?? '', notices: ergebnis.notices });
-      // Messung (Strang S4 hört darauf): Partneranmeldung abgesendet.
-      window.dispatchEvent(new CustomEvent('sm24:aktion', { detail: { aktion: 'partneranmeldung' } }));
+      aktionMelden('partneranmeldung');
     } catch {
       setFehler('Die Verbindung wurde unterbrochen. Bitte versuchen Sie es noch einmal.');
     } finally {
@@ -321,15 +323,7 @@ export function PartnerFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
               )}
             </Field>
 
-            <Field label="Anrede">
-              {({ id }) => (
-                <Select id={id} value={data.anrede} onChange={(e) => flow.set('anrede', e.target.value)}>
-                  <option value="">keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} />
             <div aria-hidden className="hidden sm:block" />
 
             <Field label="Vorname (Ansprechpartner)" required>

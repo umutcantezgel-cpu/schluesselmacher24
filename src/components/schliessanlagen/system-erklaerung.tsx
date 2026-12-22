@@ -141,13 +141,20 @@ export function schliesssystemeMit(texte: readonly SchliesssystemText[], fotos?:
 /** Die Systeme mit den Standardtexten (Startwert im Admin, Rückfall ohne Daten). */
 export const LOCK_SYSTEMS: LockSystemEntry[] = schliesssystemeMit(standardtexte().schliesssysteme);
 
+/** Systeme, die /schliessanlagen erklärt (REQ-41); die übrigen Texte bleiben im Admin gepflegt. */
+export const GEZEIGTE_SYSTEME: readonly string[] = ['hs', 'ghs', 'erweiterbar'];
+
+export function gezeigteSysteme(systeme: readonly LockSystemEntry[]): LockSystemEntry[] {
+  return systeme.filter((entry) => GEZEIGTE_SYSTEME.includes(entry.id));
+}
+
 /** Vollständiger Name eines Systems, Abkürzung immer in Klammern dahinter. */
 export function systemName(entry: LockSystemEntry): string {
   return entry.short ? `${entry.label} (${entry.short})` : entry.label;
 }
 
 /**
- * Die vier Schließsysteme als Reiter des interaktiven Plans (B-14): Beschreibung, Merkpunkte,
+ * Die Schließsysteme als Reiter des interaktiven Plans (B-14): Beschreibung, Merkpunkte,
  * Eignung und Info-Symbol kommen aus den Systemeinträgen (`schliesssystemeMit`). Die Erweiterbare
  * Anlage hat keinen Reiter, sie ist eine Planungsentscheidung (siehe `ErweiterbareAnlage`).
  */
@@ -243,7 +250,7 @@ function ErweiterbarUrteil({ text }: { text: string }) {
 }
 
 /**
- * Vergleich der fünf Systeme: ab md Tabelle, darunter eine Leiste mit Anschnitt, je System eine Karte.
+ * Vergleich der gezeigten Systeme: ab md Tabelle, darunter eine Leiste mit Anschnitt, je System eine Karte.
  * Gepflegte Texte brechen um; eine Karte wird bei einem sehr langen Wort breiter, bleibt aber in der Leiste.
  */
 export function SystemVergleich({ systeme }: { systeme: readonly LockSystemEntry[] }) {
@@ -288,8 +295,8 @@ export function SystemVergleich({ systeme }: { systeme: readonly LockSystemEntry
 
       <table className="hidden w-full border-collapse text-left md:table">
         <caption className="sr-only">
-          Die fünf Schließsysteme im Vergleich: wer welche Tür öffnet, typische Einsatzfälle und
-          Erweiterbarkeit.
+          Hauptschlüsselanlage, Generalhauptschlüsselanlage und erweiterbare Anlage im Vergleich: wer
+          welche Tür öffnet, typische Einsatzfälle und Erweiterbarkeit.
         </caption>
         <thead>
           <tr className="border-b border-border-strong">

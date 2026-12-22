@@ -6,8 +6,6 @@ import type { UploadRef, UploadSteckplatz } from '@/lib/types';
 import {
   allgemeineVorlageAnfrage,
   anfrageQuelleUnbekannt,
-  BESCHREIBUNG_MIN,
-  beschreibungGueltig,
   FAHRZEUGSCHEIN_FEHLT,
   FAHRZEUGSCHEIN_NICHT_HOCHGELADEN,
   fahrzeugFall,
@@ -16,7 +14,12 @@ import {
   fehlendeFahrzeugUnterlagen,
   fehlendePflichtunterlagen,
   fehlendeSchluesselfotos,
+  KARTENSEITEN_FEHLEN,
+  kartenseitenPruefen,
   SICHERUNGSKARTE_FEHLT,
+  NACHWEIS_FEHLT,
+  nachweisNachzureichen,
+  terminfreigabeWarnung,
   nachweisPruefen,
   pflichtUploadsPruefen,
   rubrikUnterlagenPruefen,
@@ -70,6 +73,20 @@ describe('Nachweise und Pflichtunterlagen je Rubrik (R13, E3-OPUS-09)', () => {
     expect(nachweisPruefen('keiner', [], true)).toBeNull();
   });
 
+  it('Schlüssel nach Code: die Sicherungskarte zählt nur von beiden Seiten, als zwei verschiedene Dateien (REQ-18)', () => {
+    const rueckseite = { ...karte, storageKey: '15' };
+    expect(kartenseitenPruefen([], true)).toBe(KARTENSEITEN_FEHLEN);
+    expect(kartenseitenPruefen([karte], true)).toBe(KARTENSEITEN_FEHLEN);
+    expect(kartenseitenPruefen([karte, foto], true)).toBe(KARTENSEITEN_FEHLEN);
+    expect(kartenseitenPruefen([karte, karte], true)).toBe(KARTENSEITEN_FEHLEN);
+    expect(kartenseitenPruefen([karte, { category: 'sicherungskarte' }], true)).toBe(KARTENSEITEN_FEHLEN);
+    expect(kartenseitenPruefen([karte, { ...rueckseite, uploadToken: undefined }], true)).toBe(KARTENSEITEN_FEHLEN);
+    expect(kartenseitenPruefen([karte, rueckseite], true)).toBeNull();
+    // Ohne Dateiablage genügt die Angabe beider Dateien.
+    expect(kartenseitenPruefen([{ category: 'sicherungskarte' }], false)).toBe(KARTENSEITEN_FEHLEN);
+    expect(kartenseitenPruefen([{ category: 'sicherungskarte' }, { category: 'sicherungskarte' }], false)).toBeNull();
+  });
+
   it('meldet die erste fehlende Pflichtunterlage in Kundensprache', () => {
     expect(pflichtUploadsPruefen(['schluesselfoto'], [], true)).toBe('Bitte laden Sie ein Foto Ihres Schlüssels hoch.');
     expect(pflichtUploadsPruefen(['schluesselfoto'], [foto], true)).toBeNull();
@@ -93,8 +110,7 @@ describe('Pflichtregel je Fahrzeugklasse (FA-KERN-02)', () => {
   const fotos = [ablage('schluessel-vorderseite', 'schluesselfoto'), ablage('schluessel-rueckseite', 'schluesselfoto'), ablage('schluessel-spitze', 'schluesselfoto')];
   const ersatz = ablage('ersatznachweis', 'dokument');
   const schild = ablage('typenschild', 'dokument');
-  const text = 'Zweitschlüssel gewünscht, bitte Rückmeldung.';
-  const fall = (klasse: AnfrageKlasse, mehr: Partial<FahrzeugFall> = {}): FahrzeugFall => ({ klasse, keinSchluesselMehr: false, beschreibung: text, ...mehr });
+  const fall = (klasse: AnfrageKlasse, mehr: Partial<FahrzeugFall> = {}): FahrzeugFall => ({ klasse, keinSchluesselMehr: false, ...mehr });
 
   it('kennt genau die sieben Klassen mit Bezeichnung und Nachweis', () => {
     expect([...ANFRAGE_KLASSEN]).toEqual(['auto', 'motorrad', 'roller', 'e-scooter', 'seniorenmobil', 'fahrrad', 'nicht-gefunden']);
@@ -161,13 +177,26 @@ describe('Pflichtregel je Fahrzeugklasse (FA-KERN-02)', () => {
     expect(fehlendeSchluesselfotos(ohneKennung, false)).toEqual([]);
   });
 
-  it('verlangt eine kurze Beschreibung mit mindestens 20 Zeichen', () => {
-    expect(BESCHREIBUNG_MIN).toBe(20);
-    expect(beschreibungGueltig('x'.repeat(19))).toBe(false);
-    expect(beschreibungGueltig(`  ${'x'.repeat(20)}  `)).toBe(true);
-    expect(beschreibungGueltig(undefined)).toBe(false);
-    expect(beschreibungGueltig('x'.repeat(2001))).toBe(false);
-    expect(fehlendeFahrzeugUnterlagen(fall('auto', { beschreibung: '' }), [scheinMit, ...fotos], true)).toEqual(['beschreibung']);
+  it('verlangt in keinem Weg eine Beschreibung; Nachweis und Fotos bleiben Pflicht (REQ-09)', () => {
+    const wege: Array<[Record<string, unknown>, string, string, UploadRef['category'] | null]> = [
+      [{ quelle: 'motorrad' }, 'anfrage', 'autoschluessel', 'fahrzeugschein'],
+      [{ quelle: 'gehaeuse' }, 'anfrage', 'autoschluessel', 'fahrzeugschein'],
+      [{ quelle: 'fahrzeug-anfrage', klasse: 'motorrad' }, 'anfrage', 'autoschluessel', 'fahrzeugschein'],
+      [{ quelle: 'fahrzeug-anfrage', klasse: 'nicht-gefunden' }, 'anfrage', 'autoschluessel', 'fahrzeugschein'],
+      [{ quelle: 'autoschluessel-anfrage' }, 'anfrage', 'autoschluessel', 'fahrzeugschein'],
+      [{ anfrageNummer: 'SM24-A-2026-0001' }, 'termin', 'autoschluessel', 'fahrzeugschein'],
+      [{ quelle: 'foto-anfrage' }, 'anfrage', 'schluessel-nach-vorlage', null],
+    ];
+    for (const [payload, kind, area, nachweis] of wege) {
+      for (const text of [undefined, '', '   ', 'x']) {
+        const vorgang = { kind, area, payload: { ...payload, beschreibung: text, note: text }, workingKeys: 1 };
+        const name = `${JSON.stringify(payload)} mit ${JSON.stringify(text)}`;
+        expect(fehlendePflichtunterlagen(vorgang, nachweis ? [scheinMit, ...fotos] : fotos, true), name).toEqual([]);
+        expect(fehlendePflichtunterlagen(vorgang, [], true), name).toEqual([
+          ...(nachweis ? ['fahrzeugschein'] : []), 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze',
+        ]);
+      }
+    }
   });
 
   it('nennt in einer Meldung alles, was fehlt, mit dem Satz zum Schutz', () => {
@@ -222,6 +251,62 @@ describe('Pflichtregel je Fahrzeugklasse (FA-KERN-02)', () => {
     expect(fehlendePflichtunterlagen({ kind: 'anfrage', area: 'autoschluessel', payload: { quelle: 'fahrzeug-anfrage' } }, [], true)).toBe('ungueltig');
   });
 
+  describe('kostenlose Autoschlüssel-Anfrage (REQ-08)', () => {
+    const auto = (payload: Record<string, unknown> = {}) => ({
+      kind: 'anfrage',
+      area: 'autoschluessel',
+      payload: { quelle: 'autoschluessel-anfrage', ...payload },
+      workingKeys: 1,
+    });
+
+    it('geht ohne Fahrzeugschein nur ein, wenn der Kunde ihn ausdrücklich nachreicht', () => {
+      expect(fehlendePflichtunterlagen(auto(), fotos, true)).toEqual(['fahrzeugschein']);
+      expect(fehlendePflichtunterlagen(auto({ unterlagenNachreichen: true }), fotos, true)).toEqual([]);
+      for (const wert of [false, 'true', 1, null]) {
+        expect(fehlendePflichtunterlagen(auto({ unterlagenNachreichen: wert }), fotos, true), String(wert)).toEqual(['fahrzeugschein']);
+      }
+      // Nur der Fahrzeugschein darf nachkommen, die Schlüsselfotos nicht.
+      expect(fehlendePflichtunterlagen(auto({ unterlagenNachreichen: true }), [], true)).toEqual([
+        'schluessel-vorderseite',
+        'schluessel-rueckseite',
+        'schluessel-spitze',
+      ]);
+    });
+
+    it('Termin und jeder andere Fahrzeugweg bleiben streng, auch mit der Angabe (R13)', () => {
+      const mitAngabe = { unterlagenNachreichen: true };
+      expect(
+        fehlendePflichtunterlagen({ kind: 'termin', area: 'autoschluessel', payload: { ...mitAngabe, quelle: 'autoschluessel-anfrage' }, workingKeys: 1 }, fotos, true),
+      ).toEqual(['fahrzeugschein']);
+      for (const payload of [{ quelle: 'motorrad' }, { quelle: 'gehaeuse' }, { quelle: 'fahrzeug-anfrage', klasse: 'auto' }]) {
+        expect(fehlendePflichtunterlagen({ kind: 'anfrage', area: 'autoschluessel', payload: { ...mitAngabe, ...payload } }, fotos, true), payload.quelle).toEqual([
+          'fahrzeugschein',
+        ]);
+      }
+    });
+
+    it('trägt im Backend den Vermerk, bis ein gespeicherter Fahrzeugschein da ist', () => {
+      const vorgang = { ...auto({ unterlagenNachreichen: true }), uploads: fotos };
+      expect(NACHWEIS_FEHLT).toBe('Nachweis fehlt, vor der Fertigung anfordern');
+      expect(nachweisNachzureichen(vorgang)).toBe(true);
+      expect(unterlagenHinweis(vorgang)).toBe('Nachweis fehlt, vor der Fertigung anfordern (Fahrzeugschein).');
+      expect(unterlagenHinweis({ ...vorgang, uploads: [] })).toMatch(/^Nachweis fehlt, .*Pflicht-Steckplatz fehlt: Schlüssel Vorderseite/);
+      // Eine Datei ohne Kennung liegt nicht bei uns.
+      expect(nachweisNachzureichen({ ...vorgang, uploads: [{ category: 'fahrzeugschein' }] })).toBe(true);
+      expect(nachweisNachzureichen({ ...vorgang, uploads: [scheinMit, ...fotos] })).toBe(false);
+      expect(unterlagenHinweis({ ...vorgang, uploads: [scheinMit, ...fotos] })).toBeNull();
+      expect(nachweisNachzureichen({ ...vorgang, kind: 'termin' })).toBe(false);
+      expect(nachweisNachzureichen({ ...auto(), uploads: fotos })).toBe(false);
+    });
+
+    it('warnt vor der Terminfreigabe, solange die Online-Buchung am fehlenden Nachweis scheitern würde', () => {
+      const vorgang = { ...auto({ unterlagenNachreichen: true, workingKeys: 1 }), uploads: fotos };
+      expect(terminfreigabeWarnung(vorgang)).toMatch(/^Am Vorgang fehlt: Fahrzeugschein\. .*lehnt die Online-Buchung/);
+      expect(terminfreigabeWarnung({ ...vorgang, uploads: [scheinMit, ...fotos] })).toBeNull();
+      expect(terminfreigabeWarnung({ ...vorgang, payload: { quelle: 'motorrad' } })).toBeNull();
+    });
+  });
+
   it('nennt im Backend fehlende Pflicht-Steckplätze, auch bei älteren Vorgängen', () => {
     const alt = {
       kind: 'anfrage',
@@ -230,12 +315,12 @@ describe('Pflichtregel je Fahrzeugklasse (FA-KERN-02)', () => {
       uploads: [{ category: 'fahrzeugschein' as const, storageKey: '1' }, { category: 'schluesselfoto' as const, storageKey: '2' }],
     };
     const hinweis = unterlagenHinweis(alt);
-    expect(hinweis).toContain('Pflicht-Steckplatz fehlt: Schlüssel Vorderseite, Schlüssel Rückseite, Schlüssel Spitze und Profil von vorne, Beschreibung des Anliegens.');
+    expect(hinweis).toContain('Pflicht-Steckplatz fehlt: Schlüssel Vorderseite, Schlüssel Rückseite, Schlüssel Spitze und Profil von vorne.');
     expect(hinweis).toContain('vor den Steckplätzen');
     const neu = {
       kind: 'anfrage',
       area: 'autoschluessel',
-      payload: { quelle: 'motorrad', beschreibung: text },
+      payload: { quelle: 'motorrad' },
       uploads: [scheinMit, ...fotos],
     };
     expect(unterlagenHinweis(neu)).toBeNull();

@@ -66,9 +66,8 @@ export default async function SchluesselverlustPage() {
         paragraphs: [
           'Ist ein Autoschlüssel verloren, fertigen wir einen Ersatzschlüssel. Wir fräsen den Bart und '
           + 'machen den Schlüssel dem Fahrzeug bekannt. Das nennt man Anlernen.',
-          'Vor der Terminbestätigung sagen wir Ihnen, was möglich ist und was es kostet. Das ist ein '
-          + 'fester Preis, ein Preisrahmen oder der Hinweis, dass wir Ihre Unterlagen zuerst von Hand '
-          + 'prüfen.',
+          'Wir prüfen Ihre Anfrage und sagen Ihnen, was möglich ist. Den verbindlichen Preis nennen wir '
+          + 'Ihnen nach der Prüfung, bevor Sie einen Termin buchen.',
         ],
       }}
       when={{
@@ -189,7 +188,7 @@ export default async function SchluesselverlustPage() {
         lead:
           'Geben Sie Ihr Fahrzeug an. Die Leistung „Ersatzschlüssel bei Verlust“ ist dabei schon '
           + 'ausgewählt. Funktioniert noch ein Schlüssel, wählen Sie „Zweitschlüssel anfertigen“. '
-          + 'Preis oder Preisrahmen sehen Sie, bevor Sie verbindlich buchen.',
+          + 'Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.',
         primary: { href: ANFRAGE, label: 'Termin anfragen' },
         secondary: { href: '/autoschluessel/marken', label: 'Fahrzeug nachschlagen' },
       }}

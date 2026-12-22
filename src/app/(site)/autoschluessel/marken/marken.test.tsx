@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
+import { gelieferteBildId, platzDerMarke } from '@/bilder/medienstellen';
+import { bildAusRegister } from '@/bilder/register';
 import { GlyphBildFehlt } from '@/components/visual/glyphen/bild-fehlt';
 import type { FahrzeugReihe } from '@/lib/types';
 
@@ -112,6 +114,17 @@ describe('/autoschluessel/marken/[make]: Alle Modellreihen', () => {
   it('zeigt ohne Foto des Inhabers keinen leeren Bildrahmen (E08)', async () => {
     const seite = renderToStaticMarkup(await Marke({ params: Promise.resolve({ make: 'volkswagen' }) }));
     expect(seite).not.toContain(LEERER_RAHMEN);
+  });
+
+  it('zeigt am Platz der Marke das gelieferte Fahrzeug, bis dahin die Schlüsselarten (REQ-02)', async () => {
+    for (const make of ['bmw', 'skoda', 'mercedes-benz']) {
+      const seite = renderToStaticMarkup(await Marke({ params: Promise.resolve({ make }) }));
+      const erwartet = bildAusRegister(gelieferteBildId(platzDerMarke(make)!) ?? 'L01')!;
+      const platz = /<figure[^>]*data-medienplatz="(A\d{2})"[\s\S]*?<\/figure>/.exec(seite);
+      expect(platz?.[1], make).toBe(platzDerMarke(make));
+      expect(platz?.[0]).toContain(`alt="${erwartet.alt}"`);
+      expect(platz?.[0]).toContain('Symbolbild');
+    }
   });
 });
 

@@ -51,6 +51,14 @@ describe('Vorgangsblatt', () => {
     expect(html).toContain('0301234567');
   });
 
+  it('Kunde mit Anrede, „Divers“ nie vor dem Namen (REQ-58)', () => {
+    const mit = (salutation: string) =>
+      vorgangsblattHtml({ vorgang: vorgang({ contact: { ...vorgang({}).contact, salutation } }), firma: einstellungenMitWerkstatt().company, nonce: 'n', jetzt: JETZT });
+    expect(mit('Frau')).toContain('Frau Erika Muster · Muster');
+    expect(mit('Divers')).toContain('Erika Muster · Muster');
+    expect(mit('Divers')).not.toContain('Divers');
+  });
+
   it('Zusammenfassung, Unterlagen und interne Notizen — alles maskiert', () => {
     expect(html).toContain('<h3>Objekt</h3>');
     expect(html).toContain('<th>Türen</th><td>12</td>');
@@ -147,6 +155,32 @@ describe('Produktionsliste', () => {
       hinweise: ['Anmerkung: Bitte zwei Anhänger', 'Lieferhinweis: Beim Nachbarn abgeben', 'Versand: Paket versichert'],
     });
     expect(positionen[1].hinweise[0]).toBe('Anmerkung: Not- und Gefahrenfunktion');
+    // Antwort zur Sicherungskarte (REQ-18): Die Werkstatt sieht sie vor der Fertigung.
+    const [mitKarte] = produktionsPositionen([bestellung({ payload: { items: [{ sicherungskarte: 'unklar' }] } })]);
+    expect(mitKarte.hinweise[0]).toBe('Sicherungskarte: unklar, bitte prüfen');
+    const [ohneAntwort] = produktionsPositionen([bestellung({ payload: { items: [{ sicherungskarte: '' }] } })]);
+    expect(ohneAntwort.hinweise[0]).toBe('Sicherungskarte: nicht beantwortet, bitte prüfen');
+  });
+
+  it('nennt bei Zylindern nach Maß, ob die Maße geprüft sind oder die Prüfzeit läuft (REQ-34)', () => {
+    const hinweise = (massePruefung?: unknown) =>
+      produktionsPositionen([bestellung({ payload: massePruefung === undefined ? {} : { massePruefung } })]).map((p) => p.hinweise.map((h) => h.replace(/\s/g, ' ')));
+    const versand = 'Versand: Paket versichert';
+    expect(hinweise({ entscheidung: 'abwarten', am: '2026-10-20T08:15:00.000Z' })).toEqual([
+      [versand],
+      ['Maße: 48 Stunden Prüfzeit, bestellt am 20.10.2026, 10:15 Uhr', versand],
+    ]);
+    expect(hinweise({ entscheidung: 'sofort', am: '2026-10-20T08:15:00.000Z' })).toEqual([[versand], ['Maße geprüft, sofort bearbeiten', versand]]);
+    // Ältere Bestellungen tragen keine Antwort: kein Hinweis, kein erfundener Stand.
+    expect(hinweise()).toEqual([[versand], [versand]]);
+    expect(hinweise({ entscheidung: 'morgen' })).toEqual([[versand], [versand]]);
+  });
+
+  it('Druckansicht des Vorgangs zeigt dieselbe Zeile zur Prüfung der Maße wie das PDF (REQ-34)', () => {
+    const html = (payload: Record<string, unknown>) => vorgangsblattHtml({ vorgang: bestellung({ payload }), nonce: 'n', jetzt: JETZT });
+    expect(html({ massePruefung: { entscheidung: 'abwarten' } })).toContain('<th>Maße geprüft, sofort bearbeiten</th><td>nein, 48 Stunden Prüfzeit</td>');
+    expect(html({ massePruefung: { entscheidung: 'sofort' } })).toContain('<th>Maße geprüft, sofort bearbeiten</th><td>ja</td>');
+    expect(html({})).not.toContain('Maße geprüft');
   });
 
   it('als Druckseite mit Code, Stückzahl, Kunde und Link in den Vorgang', () => {

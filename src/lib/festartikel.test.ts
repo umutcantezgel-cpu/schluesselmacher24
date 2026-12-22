@@ -7,8 +7,8 @@ import { artikelVerfuegbarkeit } from './varianten';
 /*
  * Festartikel (A-124): Daten aus content/festartikel.json, geprüft beim Laden.
  * BKS PZ88 nach der Shopvorgabe vom 10.12.2026 (Aufbau) und der Preisliste vom 11.12.2026 (Preise,
- * Zusatzschlüssel, Lieferzeit; A-129): 29 Größen, VS/GS, ohne/mit beidseitiger Gefahrenfunktion; bei 27-mm-Maßen
- * nur „Ohne Gefahrenfunktion“ → 104 Varianten.
+ * Zusatzschlüssel, Lieferzeit; A-129). Seit dem Meeting vom 21.12.2026 (REQ-23) nur noch mit beidseitiger
+ * Gefahrenfunktion und ohne 27-mm-Maße: 23 Größen, VS/GS → 46 Varianten, Preise unverändert.
  */
 
 const pz88 = () => FESTARTIKEL.find((a) => a.id === BKS_PZ88_ARTIKEL_ID)!;
@@ -18,13 +18,13 @@ describe('BKS PZ88 als Festartikel', () => {
   it('hat die drei Auswahlfelder in der Reihenfolge der Vorgabe', () => {
     expect(pz88().merkmale!.map((m) => m.name)).toEqual(['Zylindergröße', 'Schließart', 'Gefahrenfunktion']);
     expect(pz88().merkmale![1].werte).toEqual(['Verschiedenschließend', 'Gleichschließend']);
-    expect(pz88().merkmale![2].werte).toEqual(['Ohne Gefahrenfunktion', 'Mit beidseitiger Gefahrenfunktion']);
+    expect(pz88().merkmale![2].werte).toEqual(['Mit beidseitiger Gefahrenfunktion']);
   });
 
-  it('führt 29 Größen von 27/27 bis 50/50 mit richtiger Gesamtlänge', () => {
+  it('führt 23 Größen von 31/31 bis 50/50 mit richtiger Gesamtlänge', () => {
     const groessen = pz88().merkmale![0].werte;
-    expect(groessen).toHaveLength(29);
-    expect(groessen[0]).toBe('27/27 mm (54 mm gesamt)');
+    expect(groessen).toHaveLength(23);
+    expect(groessen[0]).toBe('31/31 mm (62 mm gesamt)');
     expect(groessen.at(-1)).toBe('50/50 mm (100 mm gesamt)');
     for (const g of groessen) {
       const [, a, i, gesamt] = /^(\d+)\/(\d+) mm \((\d+) mm gesamt\)$/.exec(g)!;
@@ -33,55 +33,48 @@ describe('BKS PZ88 als Festartikel', () => {
     }
   });
 
-  it('hat 104 Varianten: 27er nur ohne Gefahrenfunktion, alle übrigen in vier Ausführungen', () => {
+  it('hat 46 Varianten: jede Größe in zwei Schließarten, keine ohne Gefahrenfunktion, keine mit 27 mm (REQ-23)', () => {
     const v = pz88().varianten!;
-    expect(v).toHaveLength(104);
-    for (const g of pz88().merkmale![0].werte) {
-      const zur = v.filter((x) => x.werte[0] === g);
-      const ist27 = g.startsWith('27/');
-      expect(zur).toHaveLength(ist27 ? 2 : 4);
-      if (ist27) expect(zur.every((x) => x.werte[2] === 'Ohne Gefahrenfunktion')).toBe(true);
-    }
+    expect(v).toHaveLength(46);
+    for (const g of pz88().merkmale![0].werte) expect(v.filter((x) => x.werte[0] === g).map((x) => x.werte[1])).toEqual(['Verschiedenschließend', 'Gleichschließend']);
+    expect(v.every((x) => x.werte[2] === 'Mit beidseitiger Gefahrenfunktion')).toBe(true);
+    expect(v.filter((x) => x.id.endsWith('-ohne') || x.id.includes('-27-'))).toEqual([]);
   });
 
   it('nennt Modellnummer, Preis und Kennung je Variante passend zur Ausführung', () => {
     for (const v of pz88().varianten!) {
       expect(v.priceCents).toBeGreaterThan(0);
-      expect(v.artikelnummer).toBe(v.werte[2] === 'Ohne Gefahrenfunktion' ? 'BKS 8800' : 'BKS 8812');
+      expect(v.artikelnummer).toBe('BKS 8812');
       const [a, i] = v.werte[0].split(' ')[0].split('/');
       const s = v.werte[1] === 'Gleichschließend' ? 'gs' : 'vs';
-      const g = v.werte[2] === 'Ohne Gefahrenfunktion' ? 'ohne' : 'ngf';
-      expect(v.id).toBe(`pz88-${a}-${i}-${s}-${g}`);
+      expect(v.id).toBe(`pz88-${a}-${i}-${s}-ngf`);
     }
   });
 
   it('übernimmt Stichproben der Preisliste vom 11.12.2026 genau (Cent)', () => {
     const preis = (id: string) => pz88().varianten!.find((v) => v.id === id)?.priceCents;
-    expect(preis('pz88-27-27-vs-ohne')).toBe(1690);
-    expect(preis('pz88-27-27-gs-ohne')).toBe(2090);
-    expect(preis('pz88-27-50-gs-ohne')).toBe(3090);
+    expect(preis('pz88-31-31-vs-ngf')).toBe(2290);
     expect(preis('pz88-31-31-gs-ngf')).toBe(2690);
-    expect(preis('pz88-31-40-vs-ohne')).toBe(2590);
-    expect(preis('pz88-35-35-gs-ohne')).toBe(2990);
+    expect(preis('pz88-31-40-vs-ngf')).toBe(2790);
+    expect(preis('pz88-35-35-gs-ngf')).toBe(3190);
     expect(preis('pz88-45-60-gs-ngf')).toBe(5690);
     expect(preis('pz88-50-50-vs-ngf')).toBe(4890);
     expect(preis('pz88-27-27-vs-ngf')).toBeUndefined();
+    expect(preis('pz88-31-31-vs-ohne')).toBeUndefined();
   });
 
-  it('folgt dem Aufbau der Liste: GS 4,00 € über VS, mit Gefahrenfunktion 2,00 € über ohne', () => {
+  it('folgt dem Aufbau der Liste: GS 4,00 € über VS', () => {
     const v = pz88().varianten!;
-    const preis = (g: string, s: string, f: string) => v.find((x) => x.werte[0] === g && x.werte[1] === s && x.werte[2] === f)?.priceCents;
-    for (const g of pz88().merkmale![0].werte) {
-      const vs = preis(g, 'Verschiedenschließend', 'Ohne Gefahrenfunktion')!;
-      expect(preis(g, 'Gleichschließend', 'Ohne Gefahrenfunktion')).toBe(vs + 400);
-      if (!g.startsWith('27/')) {
-        expect(preis(g, 'Verschiedenschließend', 'Mit beidseitiger Gefahrenfunktion')).toBe(vs + 200);
-        expect(preis(g, 'Gleichschließend', 'Mit beidseitiger Gefahrenfunktion')).toBe(vs + 600);
-      }
-    }
-    expect(Math.min(...v.map((x) => x.priceCents))).toBe(1690);
+    const preis = (g: string, s: string) => v.find((x) => x.werte[0] === g && x.werte[1] === s)?.priceCents;
+    for (const g of pz88().merkmale![0].werte) expect(preis(g, 'Gleichschließend')).toBe(preis(g, 'Verschiedenschließend')! + 400);
+    expect(Math.min(...v.map((x) => x.priceCents))).toBe(2290);
     expect(Math.max(...v.map((x) => x.priceCents))).toBe(5690);
-    expect(pz88().priceCents).toBe(1690);
+    expect(pz88().priceCents).toBe(2290);
+  });
+
+  it('nennt in der Suchbeschreibung die Zahl der Größen aus den Daten', () => {
+    expect(pz88().seo.description).toContain(`in ${pz88().merkmale![0].werte.length} Größen von 31/31 bis 50/50 mm`);
+    expect(pz88().seo.description.length).toBeLessThanOrEqual(160);
   });
 
   it('führt Zusatzschlüssel (3 inklusive, je 7,90 €) und die Lieferzeit der Liste', () => {
@@ -148,7 +141,8 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
 
   it('führt Artikel von BKS, ABUS und BURG-WÄCHTER ohne Preis und ohne Varianten', () => {
     const herstellerArtikel = anfrage().filter((a) => a.manufacturerId);
-    expect(herstellerArtikel.length).toBeGreaterThanOrEqual(19);
+    // Vier BKS-Panikschlösser stehen seit REQ-52 in einem Artikel (19 → 16).
+    expect(herstellerArtikel.length).toBeGreaterThanOrEqual(16);
     for (const id of hersteller) expect(herstellerArtikel.some((a) => a.manufacturerId === id)).toBe(true);
     for (const a of anfrage()) {
       // Ohne Kennung nur die allgemeinen Artikelarten (M5): Platzhalter statt Hersteller, nie als Marke gezeigt.
@@ -162,7 +156,8 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
 
   it('hält die allgemeinen Artikelarten aus Suchmaschinen, Herstellerartikel bleiben auffindbar (R3)', () => {
     const allgemein = anfrage().filter((a) => !a.manufacturerId);
-    expect(allgemein.length).toBeGreaterThanOrEqual(22);
+    // Notausgangsverschluss und elektrisch gesteuerte Fluchttüranlage sind entfallen (REQ-53, 22 → 20).
+    expect(allgemein.length).toBeGreaterThanOrEqual(20);
     for (const a of allgemein) expect(a.seo.noindex, a.id).toBe(true);
     for (const a of anfrage().filter((x) => x.manufacturerId)) expect(a.seo.noindex, a.id).toBeUndefined();
   });
@@ -196,8 +191,6 @@ const RUNDE_9: Record<string, string> = {
   'obenliegender-tuerschliesser': 'K34',
   bodentuerschliesser: 'K35',
   'paniktuerverschluss-mit-stange': 'K37',
-  notausgangsverschluss: 'K38',
-  'elektrisch-gesteuerte-fluchttueranlage': 'K39',
   wechselgarnitur: 'K40',
   schutzbeschlag: 'K41',
   'elektronischer-tuerbeschlag': 'K42',
@@ -231,7 +224,7 @@ describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
     expect(id('abus-hometec-pro-cfa3100')).toBe('K28');
     expect(id('burg-waechter-secuentry-home-5000-cyl')).toBe('K24');
     // Artikelarten aus M5 mit einem passenden Symbolbild des Registers (Familie K, Kategoriebilder).
-    for (const serie of ['18', '19', '21', '23']) expect(id(`bks-panikschloss-serie-${serie}`), serie).toBe('K10');
+    expect(id('panikschloss-auf-anfrage')).toBe('K10');
     for (const slug of ['drueckergarnitur', 'feuerschutz-drueckergarnitur']) expect(id(slug), slug).toBe('K11');
     expect(id('schutzbeschlag-mit-zylinderabdeckung')).toBe('K12');
     expect(id('einsteckschloss-fuer-profilzylinder')).toBe('K13');

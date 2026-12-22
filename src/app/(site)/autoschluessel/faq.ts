@@ -15,9 +15,8 @@ export const AUTOSCHLUESSEL_FAQ: AccordionItem[] = [
   {
     question: 'Was kostet ein neuer Autoschlüssel?',
     answer:
-      'Das hängt vom Fahrzeug und von der Schlüsselart ab. Nach der Wahl Ihres Fahrzeugs sehen Sie '
-      + 'einen festen Preis oder einen Preisrahmen. Manche Fälle prüfen wir zuerst von Hand. Erst '
-      + 'danach buchen Sie einen Termin.',
+      'Das hängt vom Fahrzeug und von der Schlüsselart ab. Sie fragen kostenlos an. Den '
+      + 'verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.',
   },
   {
     question: 'Warum brauchen Sie Fotos von meinem Schlüssel?',

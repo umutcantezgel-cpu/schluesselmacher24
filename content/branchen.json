@@ -94,7 +94,7 @@
     "ablauf": [
       {
         "titel": "Bedarf erfassen",
-        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Schlüssel und Bereiche ein, gern mit Grundriss oder Skizze."
       },
       {
         "titel": "Schließplan prüfen",
@@ -112,7 +112,7 @@
     "unterlagen": [
       "Liste der Türen mit Lage, etwa Haustür, Keller, Müllraum, Technik und Wohnungen",
       "Zahl der Parteien und der Schlüssel je Partei",
-      "Fotos der eingebauten Zylinder",
+      "Bauform und Maße der eingebauten Zylinder, falls bekannt",
       "Schließplan oder Sicherungskarte, falls es schon eine Anlage gibt"
     ],
     "pruefliste": [
@@ -261,7 +261,7 @@
     "ablauf": [
       {
         "titel": "Bedarf erfassen",
-        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Schlüssel und Bereiche ein, gern mit Grundriss oder Skizze."
       },
       {
         "titel": "Schließplan prüfen",
@@ -280,7 +280,7 @@
       "Grundrisse mit eingezeichneten Türen",
       "Flucht- und Rettungsplan",
       "Liste der Nutzergruppen, etwa Kollegium, Fachbereiche, Verwaltung, Hausmeister, Vereine",
-      "Vorhandener Schließplan und Fotos der eingebauten Zylinder"
+      "Vorhandener Schließplan, Bauform und Maße der eingebauten Zylinder, falls bekannt"
     ],
     "pruefliste": [
       "Türen im Rettungsweg schlagen in Fluchtrichtung auf, außer Unterrichtsräumen",
@@ -419,7 +419,7 @@
     "ablauf": [
       {
         "titel": "Bedarf erfassen",
-        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Schlüssel und Bereiche ein, gern mit Grundriss oder Skizze."
       },
       {
         "titel": "Schließplan prüfen",
@@ -438,7 +438,7 @@
       "Grundriss mit Türen, Außengelände und Toren",
       "Flucht- und Rettungsplan",
       "Gefährdungsbeurteilung zu verschließbaren Türen, falls vorhanden",
-      "Fotos der Eingangstür und der Tore"
+      "Bauform und Maße der eingebauten Zylinder, falls bekannt"
     ],
     "pruefliste": [
       "Kinder können Türen und Tore zur Straße nicht öffnen",
@@ -1086,7 +1086,7 @@
     "ablauf": [
       {
         "titel": "Bedarf erfassen",
-        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Schlüssel und Bereiche ein, gern mit Grundriss oder Skizze."
       },
       {
         "titel": "Schließplan prüfen",
@@ -1104,7 +1104,7 @@
     "unterlagen": [
       "Grundriss mit Verkauf, Lager, Kasse, Personalräumen und Notausgängen",
       "Zahl der Beschäftigten und Schichtleitungen, die schließen",
-      "Fotos der Eingangstür, des Notausgangs und der eingebauten Zylinder",
+      "Bauform und Maße der eingebauten Zylinder, falls bekannt",
       "Vorgaben des Vermieters oder des Einkaufszentrums, falls es welche gibt"
     ],
     "pruefliste": [
@@ -1257,7 +1257,7 @@
     "ablauf": [
       {
         "titel": "Bedarf erfassen",
-        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Schlüssel und Bereiche ein, gern mit Grundriss oder Skizze."
       },
       {
         "titel": "Schließplan prüfen",
@@ -1276,7 +1276,7 @@
       "Grundriss mit Empfang, Behandlungsräumen, Akten, Technik und Lager",
       "Liste der Beschäftigten und Bereiche, die sie brauchen",
       "Schriftlicher Verteilerplan für die Schlüssel der Betäubungsmittelschränke",
-      "Fotos der Eingangstür und der eingebauten Zylinder"
+      "Bauform und Maße der eingebauten Zylinder, falls bekannt"
     ],
     "pruefliste": [
       "Betäubungsmittel gesondert aufbewahrt und gegen unbefugte Entnahme gesichert",

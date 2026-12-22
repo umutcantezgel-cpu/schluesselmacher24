@@ -78,7 +78,9 @@ describe('Motiv ohne Bildart', () => {
     expect(fachIconFuerMotiv('Anwendungsfoto: Sicherung der Außenhaut')).toBe('aussenhautsicherung');
     expect(fachIconFuerMotiv('Anwendungsfoto: Mechanischer Schutz')).toBe('mechanischer-schutz');
     expect(fachIconFuerMotiv('Anwendungsfoto: Kombinierte Sicherheitskonzepte')).toBe('kombinierte-konzepte');
-    expect(fachIconFuerMotiv('Anwendungsfoto: Panik- und Alarmtaster')).toBe('panik-alarmtaster');
+    // Panikschloss und Paniktürverschluss: die Tür, nicht der entfallene Alarmtaster (REQ-53).
+    expect(fachIconFuerMotiv('Produktfoto Panikschloss')).toBe('panik-fluchttuer');
+    expect(fachIconFuerMotiv('Produktfoto Paniktürverschluss mit Druckstange')).toBe('panik-fluchttuer');
   });
 
   it('behält das Foto-Symbol für Beispielfotos und zeichnet keine Haustür für die Fahrertür', () => {

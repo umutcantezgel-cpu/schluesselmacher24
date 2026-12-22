@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import { defaults } from '../data/defaults';
 import {
+  ALLGEMEINE_ANFRAGE_MAX,
+  BESCHREIBUNG_MAX,
   KARTEN_ANTWORTEN,
   KARTEN_LABEL,
+  PFLICHTTEXT_FEHLT,
   SCHLUESSEL_STECKPLAETZE,
   STECKPLATZ_LABEL,
   UPLOAD_STECKPLAETZE,
@@ -12,7 +15,11 @@ import {
   dateiBezeichnung,
   fotoAnfrageVerlangtKarte,
   kartenAntwort,
+  kartenAntwortVeraltet,
+  kartenVermerk,
+  pflichttextFehler,
   steckplatzPasst,
+  textZuLang,
 } from './nachweis';
 
 describe('Berechtigungsnachweis in den Schlüsselwegen (R13, E6-OPUS-01)', () => {
@@ -31,6 +38,21 @@ describe('Berechtigungsnachweis in den Schlüsselwegen (R13, E6-OPUS-01)', () =>
     expect(kartenAntwort('unklar')).toBe('unklar');
     expect(kartenAntwort('JA')).toBe('');
     expect(kartenAntwort(undefined)).toBe('');
+  });
+
+  it('erkennt Körbe aus der Zeit vor dem eigenen Feld: Notiz ohne Antwort (REQ-18)', () => {
+    const note = 'Sicherungskarte: vorhanden, Foto liegt bei';
+    expect(kartenAntwortVeraltet({ note })).toBe(true);
+    expect(kartenAntwortVeraltet({ note, sicherungskarte: 'nein' })).toBe(false);
+    expect(kartenAntwortVeraltet({ note: ' ' })).toBe(false);
+    expect(kartenAntwortVeraltet({})).toBe(false);
+  });
+
+  it('unterscheidet im Vermerk für die Werkstatt „nicht beantwortet“ von „nicht gefragt“ (REQ-18)', () => {
+    expect(kartenVermerk('ja')).toBe(KARTEN_LABEL.ja);
+    expect(kartenVermerk('')).toBe('nicht beantwortet, bitte prüfen');
+    expect(kartenVermerk(undefined)).toBeNull();
+    expect(kartenVermerk('vorhanden')).toBeNull();
   });
 
   it('hat für jede Antwort einen Text im Formular und in der Zusammenfassung, ohne Gedankenstriche', () => {
@@ -68,5 +90,32 @@ describe('Steckplätze der Kundendateien (FA-KERN-02, A-048)', () => {
     expect(dateiBezeichnung({ category: 'schluesselfoto', steckplatz: 'schluessel-rueckseite' }, art)).toBe('Schlüssel Rückseite');
     expect(dateiBezeichnung({ category: 'schluesselfoto', steckplatz: 'sonstiges' }, art)).toBe('Schlüsselfoto (Sonstiges)');
     expect(dateiBezeichnung({ category: 'schluesselfoto' }, art)).toBe('Schlüsselfoto');
+  });
+});
+
+describe('Beschreibung des Anliegens ohne Mindestlänge (REQ-09)', () => {
+  it('freiwilliger Text: leer, ein Zeichen und die Obergrenze gelten, ein Zeichen mehr nennt beide Zahlen', () => {
+    for (const text of [undefined, null, '', '   ', 'x', 'x'.repeat(BESCHREIBUNG_MAX), `  ${'x'.repeat(BESCHREIBUNG_MAX)}  `]) {
+      expect(textZuLang(text), String(text).slice(0, 5)).toBeUndefined();
+    }
+    expect(textZuLang('x'.repeat(2001))).toBe('Bitte kürzen Sie den Text auf höchstens 2000 Zeichen. Es sind 2001.');
+  });
+
+  it.each([
+    ['allgemeine Anfrage', { thema: 'tuer-und-schliesstechnik' }, 'beschreibung', ALLGEMEINE_ANFRAGE_MAX],
+    ['Einsatz vor Ort', { quelle: 'vor-ort' }, 'beschreibung', BESCHREIBUNG_MAX],
+    ['Beratung', { quelle: 'beratung', thema: 'Etwas anderes' }, 'beschreibung', BESCHREIBUNG_MAX],
+    ['Kontakt', { quelle: 'kontakt' }, 'nachricht', BESCHREIBUNG_MAX],
+  ] as const)('%s: Der Text ist das Anliegen, also Pflicht, ein Zeichen genügt', (_, payload, feld, max) => {
+    const fehler = (text?: unknown) => pflichttextFehler({ ...payload, [feld]: text });
+    for (const leer of [undefined, null, '', '  \n ', 7]) expect(fehler(leer)).toBe(PFLICHTTEXT_FEHLT);
+    for (const gueltig of ['x', 'x'.repeat(max)]) expect(fehler(gueltig)).toBeUndefined();
+    expect(fehler('x'.repeat(max + 1))).toContain(`höchstens ${max} Zeichen`);
+  });
+
+  it('lässt Wege mit eigener Prüfung und Unbekanntes in Ruhe', () => {
+    for (const payload of [{}, { quelle: 'einsenden' }, { quelle: 'motorrad' }, { quelle: 'constructor' }, { quelle: ['kontakt'] }]) {
+      expect(pflichttextFehler(payload), JSON.stringify(payload)).toBeUndefined();
+    }
   });
 });

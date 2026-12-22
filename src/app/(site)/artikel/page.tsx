@@ -6,6 +6,7 @@ import { getCollection, getKategorien, getPageContent, getSettings } from '@/lib
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import type { NavLink } from '@/lib/navigation';
+import type { StandardArticle } from '@/lib/types';
 import { ButtonLink } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -13,7 +14,7 @@ import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { KontaktKarte } from '@/components/shop/kontakt-karte';
 
-import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, zuListenArtikel } from './artikel-ansicht';
+import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, istGemischt, listenSatz, zuListenArtikel } from './artikel-ansicht';
 import { ZylinderKaufAbschnitt, ladeKategorieKauf } from '@/components/shop/zylinder-kauf-abschnitt';
 import { HINWEIS_ZYLINDER } from '../shop/kategorie-weg';
 import { ArtikelListe, type ListenArtikel } from './artikel-liste';
@@ -21,6 +22,9 @@ import { ArtikelListe, type ListenArtikel } from './artikel-liste';
 const ROUTE = 'artikel';
 const TITEL = 'Artikel';
 const LEAD = 'Artikel rund um Schlüssel, Schloss und Tür zum direkten Bestellen.';
+/** Bestellbare Artikel neben Artikeln auf Anfrage (REQ-48): Kopf und Suchbeschreibung nennen beide Wege (R1, R9). */
+const LEAD_GEMISCHT =
+  'Artikel rund um Schlüssel, Schloss und Tür. Artikel mit Preis bestellen Sie direkt, alle anderen fragen Sie bei uns an.';
 /**
  * Ohne bestellbaren Artikel verspricht der Kopf keine Bestellung (R4, R9): gar keine Artikel, nur
  * Beispiele oder nur Artikel „auf Anfrage“ oder „nicht lieferbar“ (FA-INHALT-03I, L-17).
@@ -43,8 +47,8 @@ const BESCHREIBUNG_ANFRAGE =
 const BESCHREIBUNG_ZYLINDER = LEAD_ZYLINDER;
 
 /** Beschreibung für Suchmaschinen und Strukturdaten, nach demselben Maßstab wie der Kopf. */
-function beschreibungFuer(direktkauf: boolean, zylinderKauf: boolean, gepflegt: string | undefined): string {
-  if (direktkauf) return gepflegt || BESCHREIBUNG;
+function beschreibungFuer(artikel: StandardArticle[], zylinderKauf: boolean, gepflegt: string | undefined): string {
+  if (artikel.some(istBestellbar)) return gepflegt || (istGemischt(artikel) ? LEAD_GEMISCHT : BESCHREIBUNG);
   return zylinderKauf ? BESCHREIBUNG_ZYLINDER : BESCHREIBUNG_ANFRAGE;
 }
 
@@ -96,10 +100,9 @@ export async function generateMetadata(): Promise<Metadata> {
   // Nur mit mindestens einem echten (indexierbaren) Artikel in Suchmaschinen — Beispielartikel
   // allein ergeben keine eigene Seite (Erg. Leitfaden §4, MENSCHEN M-25). Wie in der Sitemap.
   const indexierbar = !page?.seo.noindex && alle.some(istIndexierbar);
-  const direktkauf = alle.some(istBestellbar);
   return {
     title: page?.seo.title || TITEL,
-    description: beschreibungFuer(direktkauf, zylinder?.zeigt ?? false, page?.seo.description),
+    description: beschreibungFuer(alle, zylinder?.zeigt ?? false, page?.seo.description),
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
     ...(indexierbar ? {} : { robots: { index: false, follow: true } }),
   };
@@ -140,7 +143,7 @@ export default async function ArtikelPage() {
         data={pageGraphSchema({
           path: `/${ROUTE}`,
           name: titel,
-          description: beschreibungFuer(direktkauf, zylinderKauf, page?.seo.description),
+          description: beschreibungFuer(articles, zylinderKauf, page?.seo.description),
           crumbs,
         })}
       />
@@ -148,7 +151,7 @@ export default async function ArtikelPage() {
       <PageHeader
         eyebrow={direktkauf || zylinderKauf ? PROCESS_LABELS.direktkauf.label : 'Auf Anfrage'}
         title={titel}
-        lead={direktkauf ? page?.subline || LEAD : zylinderKauf ? LEAD_ZYLINDER : LEAD_OHNE_ARTIKEL}
+        lead={direktkauf ? page?.subline || (istGemischt(articles) ? LEAD_GEMISCHT : LEAD) : zylinderKauf ? LEAD_ZYLINDER : LEAD_OHNE_ARTIKEL}
         crumbs={crumbs}
         funktion={<KontaktKarte settings={settings} />}
       />
@@ -172,13 +175,7 @@ export default async function ArtikelPage() {
             <SectionHeading
               id="artikel-titel"
               title="Artikel auswählen"
-              lead={
-                direktkauf
-                  ? page?.intro
-                    || 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften, Lieferumfang und '
-                      + 'Staffelpreise und wählen die Stückzahl.'
-                  : 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften und Lieferumfang.'
-              }
+              lead={(direktkauf && page?.intro) || listenSatz(articles)}
             />
             {/* Ohne bestellbaren Artikel sagt der Kopf „fragen Sie an“: der Weg dorthin steht hier (keine Sackgasse). */}
             {!direktkauf && (
@@ -189,7 +186,8 @@ export default async function ArtikelPage() {
               </div>
             )}
             <UnterkategorienListe eintraege={unter} />
-            <PreisHinweis alle className="mt-8" />
+            {/* Nur wo Preise stehen (REQ-48): Eine Liste ganz auf Anfrage nennt keine. */}
+            {direktkauf && <PreisHinweis alle className="mt-8" />}
             <ArtikelListe articles={liste} hinweis={beispielHinweis} className="mt-6" />
           </>
         ) : (

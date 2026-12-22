@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  BERATUNGS_WUENSCHE,
   THEMEN,
   INITIAL,
   beratungZusammenfassung,
@@ -25,6 +26,19 @@ function daten(aenderungen: Partial<BeratungDaten> = {}): BeratungDaten {
   };
 }
 
+describe('Auswahl (REQ-45)', () => {
+  it('führt Schließanlagen als Thema, „Etwas anderes“ bleibt am Ende', () => {
+    expect(THEMEN.slice(-2)).toEqual(['Schließanlagen', 'Etwas anderes']);
+  });
+
+  it('bietet Rückruf, Hauptstelle, vor Ort, Telefon und das kostenpflichtige Gespräch, jeden Weg mit Erklärung', () => {
+    expect(BERATUNGS_WUENSCHE.map((w) => w.wert)).toEqual(['rueckruf', 'werkstatt', 'vor-ort', 'telefon', 'ausfuehrlich']);
+    expect(INITIAL.beratung).toBe('rueckruf');
+    for (const w of BERATUNGS_WUENSCHE) expect(w.text, w.wert).toBeTruthy();
+    expect(BERATUNGS_WUENSCHE.find((w) => w.wert === 'telefon')?.text).toContain('keine ausführliche Planung');
+  });
+});
+
 describe('schrittGueltig · anliegen', () => {
   it('ist gültig mit Thema und Beschreibung', () => {
     expect(schrittGueltig(daten(), 'anliegen')).toBe(true);
@@ -38,13 +52,14 @@ describe('schrittGueltig · anliegen', () => {
     expect(schrittGueltig(daten({ thema: 'Etwas Fremdes' as never }), 'anliegen')).toBe(false);
   });
 
-  it('verlangt mindestens 10 Zeichen in der Beschreibung', () => {
-    expect(schrittGueltig(daten({ beschreibung: 'a'.repeat(9) }), 'anliegen')).toBe(false);
-    expect(schrittGueltig(daten({ beschreibung: 'a'.repeat(10) }), 'anliegen')).toBe(true);
+  it('verlangt eine Beschreibung, ein Zeichen genügt (REQ-09)', () => {
+    expect(schrittGueltig(daten({ beschreibung: '' }), 'anliegen')).toBe(false);
+    expect(schrittGueltig(daten({ beschreibung: 'a' }), 'anliegen')).toBe(true);
   });
 
   it('zählt Leerzeichen am Rand nicht mit', () => {
-    expect(schrittGueltig(daten({ beschreibung: `   ${'a'.repeat(9)}   ` }), 'anliegen')).toBe(false);
+    expect(schrittGueltig(daten({ beschreibung: '      ' }), 'anliegen')).toBe(false);
+    expect(schrittGueltig(daten({ beschreibung: `   ${'a'.repeat(2000)}   ` }), 'anliegen')).toBe(true);
   });
 
   it('erlaubt höchstens 2000 Zeichen in der Beschreibung', () => {
@@ -66,9 +81,10 @@ describe('schrittGueltig · kontakt', () => {
     expect(schrittGueltig(daten({ email: 'erika@example' }), 'kontakt')).toBe(false);
   });
 
-  it('verlangt Vor- und Nachnamen', () => {
+  it('verlangt Vor- und Nachnamen, ein Zeichen genügt (REQ-08)', () => {
     expect(schrittGueltig(daten({ vorname: '' }), 'kontakt')).toBe(false);
-    expect(schrittGueltig(daten({ nachname: ' M ' }), 'kontakt')).toBe(false);
+    expect(schrittGueltig(daten({ nachname: '  ' }), 'kontakt')).toBe(false);
+    expect(schrittGueltig(daten({ vorname: 'X', nachname: ' M ' }), 'kontakt')).toBe(true);
   });
 
   it('verlangt ein Zeitfenster', () => {
@@ -89,7 +105,7 @@ describe('schrittGueltig · absenden', () => {
   });
 
   it('ist ungültig, sobald ein Schritt davor ungültig ist', () => {
-    expect(schrittGueltig(daten({ beschreibung: 'zu kurz' }), 'absenden')).toBe(false);
+    expect(schrittGueltig(daten({ beschreibung: ' ' }), 'absenden')).toBe(false);
     expect(schrittGueltig(daten({ vorname: '' }), 'absenden')).toBe(false);
   });
 });
@@ -111,6 +127,15 @@ describe('beratungZusammenfassung', () => {
     expect(beratungZusammenfassung(daten(), 2)[0].rows.find((r) => r.label === 'Fotos')?.value).toBe('2 Datei(en)');
   });
 
+  it('nennt die gewünschte Beratung, ohne Wahl und bei unbekanntem Wert den Rückruf (REQ-45)', () => {
+    const wunsch = (aenderungen: Partial<BeratungDaten> = {}) =>
+      beratungZusammenfassung(daten(aenderungen))[0].rows.find((r) => r.label === 'Gewünschte Beratung')?.value;
+    expect(wunsch()).toBe('Rückruf zu meinem Anliegen');
+    expect(wunsch({ beratung: 'telefon' })).toBe('Telefonische Beratung zu den Systemen');
+    expect(wunsch({ beratung: 'ausfuehrlich' })).toBe('Ausführliches Beratungsgespräch, kostenpflichtig');
+    expect(wunsch({ beratung: 'gibt-es-nicht' as never })).toBe('Rückruf zu meinem Anliegen');
+  });
+
   it('zeigt Telefon und Zeitfenster und kennt keinen Antwortweg', () => {
     const [, kontakt] = beratungZusammenfassung(daten({ zeitfenster: 'nachmittags' }));
     const zeile = (label: string) => kontakt.rows.find((r) => r.label === label)?.value;
@@ -129,5 +154,10 @@ describe('beratungZusammenfassung', () => {
   it('baut den Namen mit Anrede, ohne doppelte Leerzeichen', () => {
     const [, kontakt] = beratungZusammenfassung(daten({ anrede: 'Frau' }));
     expect(kontakt.rows.find((r) => r.label === 'Name')?.value).toBe('Frau Erika Muster');
+  });
+
+  it('schreibt „Divers“ nicht vor den Namen (REQ-58)', () => {
+    const [, kontakt] = beratungZusammenfassung(daten({ anrede: 'Divers' }));
+    expect(kontakt.rows.find((r) => r.label === 'Name')?.value).toBe('Erika Muster');
   });
 });

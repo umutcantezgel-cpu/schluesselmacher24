@@ -39,7 +39,7 @@ interface LineSpec {
  * nur gegen Kartennachweis (FAQ Schließanlagen; Evaluierung I-44).
  */
 const FOTO_PFLICHT: Record<string, string> = {
-  'ZY-02': 'Pflicht: Bitte laden Sie ein Foto Ihrer Sicherungskarte hoch. Bei Anlagen mit Sicherungskarte bestellt nur, wer die Karte vorlegt.',
+  'ZY-02': 'Pflicht: Bitte laden Sie Ihre Sicherungskarte von vorn und von hinten hoch. Bei Anlagen mit Sicherungskarte bestellt nur, wer die Karte vorlegt.',
 };
 
 const FAMILIES: Array<{ family: string; prefix: string; lines: LineSpec[] }> = [

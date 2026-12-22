@@ -12,6 +12,10 @@ import { cn } from '@/lib/cn';
  * Minus und Plus je 44 × 44 px (lg 48 × 48); das Zahlfeld liest die Menge direkt.
  * Motion-Paket M4: Knöpfe federn beim Drücken; nach Plus/Minus rollt die Zahl wie eine Walze ein
  * (Web Animations, nur bei `html[data-bewegung="an"]`; Tippen bewegt nichts).
+ *
+ * Ausrichtung (REQ-17): Minus und Plus sind gleich breit und stehen gleich weit von der Mitte der Zahl. Unter
+ * 454 px passt der Kaufknopf nicht mehr daneben (Kaufbox: 160 + 12 + 176 px in 348 px); dann füllt die Gruppe
+ * ihre Zeile wie der Knopf darunter und ihre Mitte liegt auf der Mitte der Spalte, statt links zu hängen.
  */
 
 const knopf =
@@ -25,7 +29,7 @@ const knopf =
 // Rahmen des Zahlfelds: trägt Maße, Rand, Hintergrund und Fokusring, damit die Walze darin stillsteht.
 // Die durchsichtige Kontur zeigt den Fokus im Kontrastmodus (forced-colors), der den Ring entfernt.
 const rahmen =
-  'flex h-11 w-14 overflow-hidden rounded-feld border border-input bg-surface lg:h-12 ' +
+  'flex h-11 w-14 overflow-hidden rounded-feld border border-input bg-surface max-[454px]:flex-1 lg:h-12 ' +
   'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background ' +
   'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-transparent';
 
@@ -95,7 +99,7 @@ export function MengenWaehler({
   }
 
   return (
-    <div role="group" aria-label="Mengenwähler" className={cn('inline-flex items-center gap-2', className)}>
+    <div role="group" aria-label="Mengenwähler" className={cn('inline-flex items-center gap-2 max-[454px]:w-full', className)}>
       <button
         type="button"
         aria-label="Menge verringern"
@@ -116,6 +120,9 @@ export function MengenWaehler({
           aria-label={bezeichnung}
           aria-describedby={beschreibtVon}
           value={entwurf ?? String(wert)}
+          // Beim Fokus und bei jedem Klick markiert wie im QuantityInput: Die neue Zahl ersetzt die alte (REQ-27).
+          onFocus={(e) => e.target.select()}
+          onClick={(e) => e.currentTarget.select()}
           onChange={eingabe}
           onBlur={() => setEntwurf(null)}
           className="h-full w-full border-0 bg-transparent text-center text-eingabe font-semibold tabular-nums text-foreground focus-visible:outline-hidden"

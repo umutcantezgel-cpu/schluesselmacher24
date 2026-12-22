@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 
+import { artikelAnfragePfad } from '@/lib/artikel';
 import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 
 import { SchliessungSchema } from './schliessung-schema';
 
@@ -13,12 +15,52 @@ import { SchliessungSchema } from './schliessung-schema';
 
 export interface SystemWeg {
   art: 'einzel' | 'sperr';
-  nummer: string;
+  /** Kleine Zeile über dem Titel, z. B. „Weg 2“; ohne Angabe entfällt sie. */
+  nummer?: string;
   titel: string;
   satz: string;
   beispiel: string;
   knopf: string;
   href: string;
+}
+
+/** Anfrage zu einer vorhandenen Sicherungskarte, ohne Hersteller: Welcher es ist, steht auf der Karte des Kunden. */
+export const SICHERUNGSKARTE_ANFRAGE = artikelAnfragePfad(
+  'Schlüssel zur Sicherungskarte',
+  '/service-und-termin/anfrage?thema=gleichschliessende-zylinder',
+);
+
+/**
+ * Erklärung für Laien vor den Bestellwegen (REQ-22): was eine Sperrschließung ist, wozu die Sicherungskarte dient und
+ * welcher Weg mit und ohne Karte gilt. `zusatz` sagt, ob das System der Seite mit Karte kommt; `anfrage` ist der Weg
+ * für vorhandene Karten, nur auf der Seite eines Systems mit Karte mit dessen Namen vorbelegt.
+ */
+export function SperrschliessungErklaerung({
+  zusatz,
+  anfrage = SICHERUNGSKARTE_ANFRAGE,
+  className,
+}: {
+  zusatz?: string;
+  anfrage?: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn('max-w-[797px] border-l-2 border-accent pl-5', className)}>
+      <h3 className="text-title-sm font-semibold text-foreground">Haben Sie eine Sperrschließung mit Sicherungskarte?</h3>
+      <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+        Bei einer Sperrschließung öffnet ein Schlüssel mehrere Türen, und bei Systemen wie ABUS Magtec gehört eine
+        Sicherungskarte dazu. Mit der Karte weisen Sie bei einer Nachbestellung Ihre Berechtigung nach.
+        {zusatz ? ` ${zusatz}` : ''}
+      </p>
+      <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+        Haben Sie schon eine Karte und brauchen weitere Schlüssel? Dann stellen Sie bitte eine Anfrage. Haben Sie keine
+        Karte, stellen Sie hier neue Zylinder zusammen.
+      </p>
+      <PfeilLink href={anfrage} className="mt-1">
+        Schlüssel zu meiner Sicherungskarte anfragen
+      </PfeilLink>
+    </div>
+  );
 }
 
 export function SystemWege({
@@ -40,8 +82,8 @@ export function SystemWege({
     <ul className={cn('grid gap-4 md:grid-cols-2 md:gap-gutter', className)}>
       {wege.map((weg) => (
         <li key={weg.art} className="flex flex-col rounded-karte border border-border bg-surface p-5">
-          <p className="text-caption font-semibold text-foreground-muted">{weg.nummer}</p>
-          <h3 className="mt-1 text-title-sm font-semibold text-foreground">{weg.titel}</h3>
+          {weg.nummer && <p className="mb-1 text-caption font-semibold text-foreground-muted">{weg.nummer}</p>}
+          <h3 className="text-title-sm font-semibold text-foreground">{weg.titel}</h3>
           <p className="mt-2 text-small leading-relaxed text-foreground-muted">{weg.satz}</p>
           <p className="mt-2 text-small leading-relaxed text-foreground">{weg.beispiel}</p>
           {mitSchema && <SchliessungSchema art={weg.art} gruppenWort={gruppenWort} className="mt-4" />}

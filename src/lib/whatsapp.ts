@@ -1,7 +1,8 @@
 /**
  * WhatsApp-Knopf (A-166, übernommen aus der Schlüssel Schmiede, dort M-25): Link auf die Nachrichtenseite von
  * WhatsApp mit einem Vorschlag passend zur Seite. Der Vorschlag nennt nur das Thema, keine Zusage, keinen Preis und
- * keine persönlichen Angaben; der Kunde kann ihn vor dem Senden ändern.
+ * keine persönlichen Angaben; der Kunde kann ihn vor dem Senden ändern. Dieselbe Regel gilt für einen eigenen Text,
+ * etwa mit Bauform, Maßen und Stückzahl aus einem Konfigurator (`mengenWege`).
  */
 
 const ANREDE = 'Hallo SCHLÜSSELMACHER24, ich habe eine Frage';
@@ -38,9 +39,9 @@ export function whatsappNummer(roh: string | null | undefined): string | null {
   return ziffern.length >= 8 && ziffern.length <= 15 && !ziffern.startsWith('0') ? ziffern : null;
 }
 
-/** Link auf die Nachrichtenseite von WhatsApp; null ohne gültige Nummer. */
-export function whatsappLink(roh: string | null | undefined, pfad: string): string | null {
+/** Link auf die Nachrichtenseite von WhatsApp mit dem Vorschlag zur Seite oder eigenem Text; null ohne gültige Nummer. */
+export function whatsappLink(roh: string | null | undefined, pfad: string, text = whatsappNachricht(pfad)): string | null {
   const nummer = whatsappNummer(roh);
   if (!nummer) return null;
-  return `https://api.whatsapp.com/send?phone=${nummer}&text=${encodeURIComponent(whatsappNachricht(pfad))}`;
+  return `https://api.whatsapp.com/send?phone=${nummer}&text=${encodeURIComponent(text)}`;
 }

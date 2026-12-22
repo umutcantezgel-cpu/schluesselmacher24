@@ -1,14 +1,20 @@
 /* ==========================================================================
    Mailgerüst
    Jede Mail entsteht aus denselben Bausteinen als HTML und als reiner Text.
-   HTML: Tabellen mit Inline-Stilen, 600 px breit, helles Papier, Linien in
-   Stahlblau, Wortmarke als Text — keine externen Bilder, kein Tracking.
+   Oben steht immer derselbe Kopf (REQ-55): Bereich, Art des Vorgangs und die
+   Vorgangsnummer; daraus entsteht auch der Betreff. HTML: Tabellen mit
+   Inline-Stilen, höchstens 600 px breit, Wortmarke als Text, keine externen
+   Bilder, kein Tracking (Bausteine: html-bausteine.ts, Farben: gestaltung.ts).
    Ohne 'server-only' und nur mit relativen Importen (Backend-Hooks).
    ========================================================================== */
 
 import { enthaeltPlatzhalter, istPlatzhalter } from '../platzhalter';
 import { standort } from '../rechtliches/firma';
 import type { CompanyProfile } from '../types';
+import { FARBE, REGELN, SCHRIFT } from './gestaltung';
+import { ABSATZ, TABELLE, bausteinHtml, escapeHtml, kopfHtml, sichereUrl, wortmarke } from './html-bausteine';
+
+export { escapeHtml } from './html-bausteine';
 
 export interface MailInhalt {
   betreff: string;
@@ -19,18 +25,28 @@ export interface MailInhalt {
 export type Baustein =
   | { art: 'absatz'; text: string }
   | { art: 'ueberschrift'; text: string }
-  /** Vorgangsnummer groß in Monoschrift. */
-  | { art: 'nummer'; label: string; nummer: string }
-  /** Angaben als zweispaltige Tabelle. */
+  /** Angaben als zweispaltige Tabelle, am Telefon untereinander. */
   | { art: 'felder'; zeilen: Array<[string, string]> }
   | { art: 'knopf'; href: string; label: string }
   | { art: 'hinweis'; titel?: string; text: string }
   /** Nachricht des Teams, abgesetzt dargestellt. */
   | { art: 'nachricht'; titel: string; text: string };
 
+/** Kopf jeder Mail: woher die Anfrage kommt und welcher Vorgang es ist. */
+export interface Mailkopf {
+  /** Bereich oder Formular, erste Zeile der Mail: „Schlüssel nach Code“. */
+  bereich: string;
+  /** Art des Vorgangs: „Bestellung“, „Anfrage“ … */
+  art: string;
+  /** Vorgangsnummer; fehlt nur, wenn es keine gibt. */
+  nummer?: string;
+}
+
 export interface Mailgeruest {
-  betreff: string;
-  /** Vorschauzeile im Postfach (nicht sichtbar im Text). */
+  kopf: Mailkopf;
+  /** Worum es geht, kurz: „Zahlung erhalten“. Bereich und Nummer ergänzt `betreffAus`. */
+  anlass: string;
+  /** Vorschauzeile im Postfach (nicht sichtbar im Text); ohne Angabe der erste Absatz. */
   vorschau?: string;
   anrede: string;
   bausteine: Baustein[];
@@ -40,36 +56,25 @@ export interface Mailgeruest {
   site: string;
 }
 
-const FARBE = {
-  papier: '#F7F9FC',
-  flaeche: '#FFFFFF',
-  linie: '#123780',
-  /* die „24“ der Wortmarke: Grafikfarbe des Markenblaus, hebt sich von der Schrift ab */
-  marke: '#2e62c9',
-  haarlinie: '#D9E0EA',
-  text: '#192133',
-  leise: '#5B6578',
-  hinweis: '#EBF2FE',
-};
+/* ---------- Betreff ------------------------------------------------------ */
 
-const SCHRIFT = "'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-const MONO = "ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace";
+/** Damit Bereich und Nummer immer ganz im Betreff stehen (Grenze des Versands: 200 Zeichen). */
+const ANLASS_HOECHSTENS = 140;
 
-const ERSATZ: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-
-/** Text für HTML unschädlich machen — für jeden Wert, der in eine Mail kommt. */
-export function escapeHtml(wert: string): string {
-  return wert.replace(/[&<>"']/g, (zeichen) => ERSATZ[zeichen]);
+/** „Schlüssel nach Code: Zahlung erhalten (SM24-B-2026-0007)“; was der Anlass schon nennt, steht nicht doppelt. */
+export function betreffAus(kopf: Mailkopf, anlass: string): string {
+  const voll = anlass.trim();
+  const text = voll.length > ANLASS_HOECHSTENS ? `${voll.slice(0, ANLASS_HOECHSTENS - 1).trimEnd()}…` : voll;
+  const bereich = text.startsWith(kopf.bereich) ? '' : `${kopf.bereich}: `;
+  const nummer = kopf.nummer && !text.includes(kopf.nummer) ? ` (${kopf.nummer})` : '';
+  return `${bereich}${text}${nummer}`;
 }
 
-/** Zeilenumbrüche bleiben sichtbar. */
-function mehrzeilig(text: string): string {
-  return escapeHtml(text).replace(/\r?\n/g, '<br>');
-}
-
-/** Nur http(s)-Links in Knöpfen. */
-function sichereUrl(href: string): string {
-  return /^https?:\/\//i.test(href) ? escapeHtml(href) : '#';
+/** Vorschauzeile: die eigene oder der Anfang des ersten Absatzes. */
+function vorschauVon(geruest: Mailgeruest): string {
+  const erster = geruest.bausteine.find((b) => b.art === 'absatz')?.text ?? '';
+  const text = (geruest.vorschau ?? erster).replace(/\s+/g, ' ').trim();
+  return `${text.charAt(0).toUpperCase()}${text.slice(1, 140)}`;
 }
 
 /* ---------- Anrede ------------------------------------------------------- */
@@ -121,90 +126,39 @@ function firmenzeilen(firma: CompanyProfile | undefined): string[] {
 
 /* ---------- HTML --------------------------------------------------------- */
 
-function bausteinHtml(baustein: Baustein): string {
-  switch (baustein.art) {
-    case 'absatz':
-      return `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:${FARBE.text};">${mehrzeilig(baustein.text)}</p>`;
-    case 'ueberschrift':
-      return `<h2 style="margin:24px 0 12px;font-size:17px;line-height:1.35;font-weight:700;color:${FARBE.text};">${escapeHtml(baustein.text)}</h2>`;
-    case 'nummer':
-      return (
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;border-top:2px solid ${FARBE.linie};border-bottom:1px solid ${FARBE.haarlinie};">`
-        + `<tr><td style="padding:12px 0;">`
-        + `<div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${FARBE.leise};">${escapeHtml(baustein.label)}</div>`
-        + `<div style="margin-top:4px;font-family:${MONO};font-size:22px;font-weight:700;color:${FARBE.text};">${escapeHtml(baustein.nummer)}</div>`
-        + `</td></tr></table>`
-      );
-    case 'felder':
-      return (
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;border-top:1px solid ${FARBE.haarlinie};">`
-        + baustein.zeilen
-          .map(
-            ([label, wert]) =>
-              `<tr><td style="padding:8px 12px 8px 0;border-bottom:1px solid ${FARBE.haarlinie};font-size:14px;color:${FARBE.leise};vertical-align:top;width:40%;">${escapeHtml(label)}</td>`
-              + `<td style="padding:8px 0;border-bottom:1px solid ${FARBE.haarlinie};font-size:14px;color:${FARBE.text};vertical-align:top;">${mehrzeilig(wert)}</td></tr>`,
-          )
-          .join('')
-        + `</table>`
-      );
-    case 'knopf':
-      return (
-        `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 24px;"><tr>`
-        + `<td style="background:${FARBE.linie};border-radius:6px;">`
-        + `<a href="${sichereUrl(baustein.href)}" style="display:inline-block;padding:12px 22px;font-size:15px;font-weight:700;color:#FFFFFF;text-decoration:none;">${escapeHtml(baustein.label)}</a>`
-        + `</td></tr></table>`
-      );
-    case 'hinweis':
-      return (
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;"><tr>`
-        + `<td style="padding:12px 14px;background:${FARBE.hinweis};border-left:3px solid ${FARBE.linie};font-size:14px;line-height:1.55;color:${FARBE.text};">`
-        + (baustein.titel ? `<strong>${escapeHtml(baustein.titel)}</strong><br>` : '')
-        + `${mehrzeilig(baustein.text)}</td></tr></table>`
-      );
-    case 'nachricht':
-      return (
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;"><tr>`
-        + `<td style="padding:12px 14px;border:1px solid ${FARBE.haarlinie};font-size:14px;line-height:1.55;color:${FARBE.text};">`
-        + `<div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${FARBE.leise};margin-bottom:6px;">${escapeHtml(baustein.titel)}</div>`
-        + `${mehrzeilig(baustein.text)}</td></tr></table>`
-      );
-  }
-}
-
 function fussHtml(geruest: Mailgeruest): string {
   const zeilen = firmenzeilen(geruest.firma);
-  const links = [
-    `<a href="${sichereUrl(`${geruest.site}/rechtliches/impressum`)}" style="color:${FARBE.leise};">Impressum</a>`,
-    `<a href="${sichereUrl(`${geruest.site}/rechtliches/datenschutz`)}" style="color:${FARBE.leise};">Datenschutz</a>`,
-  ].join(' · ');
+  const link = (pfad: string, label: string) =>
+    `<a class="leise" href="${sichereUrl(`${geruest.site}${pfad}`)}" style="display:inline-block;padding:10px 16px 10px 0;color:${FARBE.leise};">${label}</a>`;
   return (
-    `<tr><td style="padding:20px 32px 28px;border-top:1px solid ${FARBE.haarlinie};font-size:12px;line-height:1.6;color:${FARBE.leise};">`
-    + (zeilen.length ? `${zeilen.map(escapeHtml).join('<br>')}<br><br>` : '')
-    + links
-    + `</td></tr>`
+    `<tr><td class="rand linie leise" style="padding:20px 20px 14px;border-top:1px solid ${FARBE.haarlinie};font-size:14px;line-height:1.6;color:${FARBE.leise};">`
+    + (zeilen.length ? `${zeilen.map(escapeHtml).join('<br>')}<br>` : '')
+    + link('/rechtliches/impressum', 'Impressum')
+    + link('/rechtliches/datenschutz', 'Datenschutz')
+    + '</td></tr>'
   );
 }
 
-function html(geruest: Mailgeruest): string {
-  const vorschau = geruest.vorschau
-    ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(geruest.vorschau)}</div>`
-    : '';
+function html(geruest: Mailgeruest, betreff: string): string {
   return (
-    `<!doctype html><html lang="de"><head><meta charset="utf-8">`
-    + `<meta name="viewport" content="width=device-width, initial-scale=1">`
-    + `<title>${escapeHtml(geruest.betreff)}</title></head>`
-    + `<body style="margin:0;padding:0;background:${FARBE.papier};">`
-    + vorschau
-    + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${FARBE.papier};"><tr><td align="center" style="padding:24px 12px;">`
-    + `<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${FARBE.flaeche};border-top:4px solid ${FARBE.linie};font-family:${SCHRIFT};color:${FARBE.text};">`
-    + `<tr><td style="padding:24px 32px 8px;font-size:18px;font-weight:700;letter-spacing:0.02em;color:${FARBE.text};">SCHLÜSSELMACHER<span style="color:${FARBE.marke};">24</span></td></tr>`
-    + `<tr><td style="padding:16px 32px 8px;">`
-    + `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:${FARBE.text};">${escapeHtml(geruest.anrede)}</p>`
+    '<!doctype html><html lang="de"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">'
+    + `<title>${escapeHtml(betreff)}</title>${REGELN}</head>`
+    + `<body class="grund" style="margin:0;padding:0;background-color:${FARBE.grund};">`
+    + `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(vorschauVon(geruest))}</div>`
+    + `${TABELLE} width="100%" class="grund" bgcolor="${FARBE.grund}" style="background-color:${FARBE.grund};"><tr><td class="aussen" align="center" style="padding:12px 8px;">`
+    // Outlook am Rechner kennt keine Höchstbreite: dort hält eine feste Tabelle die 600 px.
+    + '<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->'
+    + `${TABELLE} width="100%" class="blatt" bgcolor="${FARBE.blatt}" style="max-width:600px;text-align:left;background-color:${FARBE.blatt};border:1px solid ${FARBE.haarlinie};border-radius:16px;font-family:${SCHRIFT};word-break:break-word;overflow-wrap:anywhere;">`
+    + kopfHtml(geruest.kopf)
+    + '<tr><td class="rand" style="padding:24px 20px 12px;">'
+    + `<p class="text" style="margin:0 0 16px;${ABSATZ}">${escapeHtml(geruest.anrede)}</p>`
     + geruest.bausteine.map(bausteinHtml).join('')
-    + `<p style="margin:8px 0 16px;font-size:15px;line-height:1.6;color:${FARBE.text};">Viele Grüße<br>Ihr Team von SCHLÜSSELMACHER24</p>`
-    + `</td></tr>`
+    + `<p class="text" style="margin:8px 0 16px;${ABSATZ}">Viele Grüße<br>Ihr Team von ${wortmarke('marke', FARBE.marke)}</p>`
+    + '</td></tr>'
     + fussHtml(geruest)
-    + `</table></td></tr></table></body></html>`
+    + '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>'
   );
 }
 
@@ -216,8 +170,6 @@ function bausteinText(baustein: Baustein): string {
       return baustein.text;
     case 'ueberschrift':
       return `${baustein.text}\n${'-'.repeat(Math.min(baustein.text.length, 60))}`;
-    case 'nummer':
-      return `${baustein.label}: ${baustein.nummer}`;
     case 'felder':
       return baustein.zeilen.map(([label, wert]) => `${label}: ${wert}`).join('\n');
     case 'knopf':
@@ -230,8 +182,10 @@ function bausteinText(baustein: Baustein): string {
 }
 
 function text(geruest: Mailgeruest): string {
-  const zeilen = firmenzeilen(geruest.firma);
+  const { bereich, art, nummer } = geruest.kopf;
   return [
+    `${bereich} · ${art}`,
+    ...(nummer ? [`Vorgangsnummer: ${nummer}`] : []),
     'SCHLÜSSELMACHER24',
     '',
     geruest.anrede,
@@ -241,13 +195,14 @@ function text(geruest: Mailgeruest): string {
     'Ihr Team von SCHLÜSSELMACHER24',
     '',
     '--',
-    ...zeilen,
+    ...firmenzeilen(geruest.firma),
     `Impressum: ${geruest.site}/rechtliches/impressum`,
     `Datenschutz: ${geruest.site}/rechtliches/datenschutz`,
   ].join('\n');
 }
 
-/** Baut Betreff, HTML und Text aus denselben Bausteinen. */
+/** Baut Betreff, HTML und Text aus denselben Angaben. */
 export function baueMail(geruest: Mailgeruest): MailInhalt {
-  return { betreff: geruest.betreff, html: html(geruest), text: text(geruest) };
+  const betreff = betreffAus(geruest.kopf, geruest.anlass);
+  return { betreff, html: html(geruest, betreff), text: text(geruest) };
 }

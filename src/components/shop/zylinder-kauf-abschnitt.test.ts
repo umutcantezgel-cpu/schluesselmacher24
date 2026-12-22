@@ -10,7 +10,6 @@ import {
   ARTIKEL_KAUFWEGE,
   GZ_KONFIGURATOR_PFAD,
   KAUFWEGE_JE_KATEGORIE,
-  SCHLIESSPLAN_PFAD,
   kaufkarten,
   ladeKategorieKauf,
   menueKaufwege,
@@ -29,23 +28,21 @@ const magtec = { ...magtecFrei, preiseBestaetigt: false };
 
 describe('kaufkarten', () => {
   it('liefert die gewünschten Wege in der übergebenen Reihenfolge mit Zielen aus den Daten', () => {
-    const karten = kaufkarten(['gz', 'bks-einzel', 'bks-sperr', 'schliessplan'], { bks, katalog });
-    expect(karten.map((k) => k.weg)).toEqual(['gz', 'bks-einzel', 'bks-sperr', 'schliessplan']);
+    const karten = kaufkarten(['gz', 'bks-einzel', 'bks-sperr'], { bks, katalog });
+    expect(karten.map((k) => k.weg)).toEqual(['gz', 'bks-einzel', 'bks-sperr']);
     expect(karten.map((k) => k.href)).toEqual([
       GZ_KONFIGURATOR_PFAD,
       PZ88_POSITION.einzel.konfigurator,
       PZ88_POSITION.sperr.konfigurator,
-      SCHLIESSPLAN_PFAD,
     ]);
     expect(karten[1].titel).toBe(PZ88_POSITION.einzel.label);
     expect(karten[2].text).toBe(PZ88_POSITION.sperr.kurz);
   });
 
-  it('zeigt Ab-Preise nur aus den Daten; der Schließplan hat keinen Betrag', () => {
-    const [einzel, gz, plan] = kaufkarten(['bks-einzel', 'gz', 'schliessplan'], { bks, katalog });
+  it('zeigt Ab-Preise nur aus den Daten', () => {
+    const [einzel, gz] = kaufkarten(['bks-einzel', 'gz'], { bks, katalog });
     expect(einzel.ab).toBe(1990);
     expect(gz.ab).toBe(Math.min(...katalog.forms.filter((f) => f.active && !f.priceUnconfirmed).map((f) => f.basePriceCents)));
-    expect(plan.ab).toBeNull();
   });
 
   it('nimmt mit Gefahrenfunktion den eigenen Ab-Preis, nicht den des Halbzylinders (R9)', () => {
@@ -66,18 +63,10 @@ describe('kaufkarten', () => {
     expect(kaufkarten(['gz-gefahrenfunktion'], { bks, katalog: ohneFunktion })).toEqual([]);
   });
 
-  it('keine Schließplan-Karte, wenn der Katalog Hersteller führt: der Planer macht daraus ein Angebot', () => {
-    const mitHersteller = {
-      ...katalog,
-      manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }],
-    };
-    expect(kaufkarten(['gz', 'schliessplan'], { bks, katalog: mitHersteller }).map((k) => k.weg)).toEqual(['gz']);
-  });
-
   it('lässt BKS ohne freigegebene Preise weg, ebenso den Konfigurator ohne bestellbare Bauform', () => {
     expect(kaufkarten(['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion'], { bks: { ...bks, preiseBestaetigt: false }, katalog })).toEqual([]);
     const ohneForm = { ...katalog, forms: katalog.forms.map((f) => ({ ...f, priceUnconfirmed: true })) };
-    expect(kaufkarten(['gz', 'schliessplan'], { bks, katalog: ohneForm })).toEqual([]);
+    expect(kaufkarten(['gz'], { bks, katalog: ohneForm })).toEqual([]);
   });
 
   it('nennt den Ziehschutz nur, wenn die Option aktiv und bestätigt ist', () => {
@@ -91,16 +80,11 @@ describe('kaufkarten', () => {
     expect(kaufkarten(['gz', 'gz'], { bks, katalog })).toHaveLength(1);
   });
 
-  it('BKS, Konfigurator und Schließplan sind bestellbar; nur der Schließplan nennt die Anfrage-Bedingung statt eines Preises', () => {
+  it('BKS und Konfigurator sind bestellbar, mit Betrag und ohne Hinweis; die Schließanlage hat keine Kaufkarte (REQ-36)', () => {
     const karten = kaufkarten(ARTIKEL_KAUFWEGE, { bks, katalog });
-    expect(karten.map((k) => k.weg)).toEqual(['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion', 'schliessplan']);
-    expect(karten.every((k) => k.bestellbar)).toBe(true);
-    expect(karten.filter((k) => k.weg !== 'schliessplan').every((k) => k.hinweis === undefined)).toBe(true);
-    // A-164 (Kaufweg SS-04): Die Bedingung steht sichtbar in der Kaufzone, der Schließplan hat keinen Betrag.
-    const plan = karten.find((k) => k.weg === 'schliessplan');
-    expect(plan?.ab).toBeNull();
-    expect(plan?.hinweis).toBe('Eine Anlage mit Ebenen wird eine Anfrage.');
-    expect(plan?.text).toBe('Schließt jeder Schlüssel jede Tür, geht der Plan mit Preis in den Warenkorb.');
+    expect(karten.map((k) => k.weg)).toEqual(['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion']);
+    expect(karten.every((k) => k.bestellbar && k.ab !== null && k.hinweis === undefined)).toBe(true);
+    expect(karten.filter((k) => k.href.startsWith('/schliessanlagen'))).toEqual([]);
   });
 });
 
@@ -153,7 +137,7 @@ describe('zeigtKaufabschnitt', () => {
     expect(zeigtKaufabschnitt(['magtec-einzel', 'magtec-gleich'], { zeigen: true, bks, katalog, magtec })).toBe(false);
     expect(zeigtKaufabschnitt(['magtec-einzel'], { zeigen: true, bks, katalog, magtec: magtecFrei })).toBe(true);
     const ohneForm = { ...katalog, forms: katalog.forms.map((f) => ({ ...f, priceUnconfirmed: true })) };
-    expect(zeigtKaufabschnitt(['gz', 'schliessplan'], { zeigen: true, bks, katalog: ohneForm })).toBe(false);
+    expect(zeigtKaufabschnitt(['gz'], { zeigen: true, bks, katalog: ohneForm })).toBe(false);
   });
 });
 
@@ -184,23 +168,16 @@ describe('Zylinder je Artikel-Kategorie (A-120)', () => {
 });
 
 describe('menueKaufwege', () => {
-  it('zeigt BKS PZ 88 und den Schließplan, wenn ihre Karten erscheinen', () => {
-    expect(menueKaufwege({ zeigen: true, bks, katalog })).toEqual({ bks: true, schliessplan: true, magtec: false });
+  it('zeigt BKS PZ 88, wenn seine Karten erscheinen', () => {
+    expect(menueKaufwege({ zeigen: true, bks, katalog })).toEqual({ bks: true, magtec: false });
   });
 
   it('ohne sichtbare Zylinder-Kategorie keine Kaufwege im Menü', () => {
-    expect(menueKaufwege({ zeigen: false, bks, katalog, magtec: magtecFrei })).toEqual({ bks: false, schliessplan: false, magtec: false });
+    expect(menueKaufwege({ zeigen: false, bks, katalog, magtec: magtecFrei })).toEqual({ bks: false, magtec: false });
   });
 
-  it('BKS PZ 88 nur mit freigegebenen Preisen, der Schließplan nur ohne Hersteller und mit bestellbarer Bauform', () => {
-    expect(menueKaufwege({ zeigen: true, bks: { ...bks, preiseBestaetigt: false }, katalog })).toEqual({ bks: false, schliessplan: true, magtec: false });
-    const mitHersteller = {
-      ...katalog,
-      manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }],
-    };
-    expect(menueKaufwege({ zeigen: true, bks, katalog: mitHersteller })).toEqual({ bks: true, schliessplan: false, magtec: false });
-    const ohneForm = { ...katalog, forms: katalog.forms.map((f) => ({ ...f, priceUnconfirmed: true })) };
-    expect(menueKaufwege({ zeigen: true, bks, katalog: ohneForm }).schliessplan).toBe(false);
+  it('BKS PZ 88 nur mit freigegebenen Preisen', () => {
+    expect(menueKaufwege({ zeigen: true, bks: { ...bks, preiseBestaetigt: false }, katalog })).toEqual({ bks: false, magtec: false });
   });
 
   it('ABUS Magtec.1500 nur mit freigegebenen Preisen, nie als „Bald bestellbar“ im Menü (A-121)', () => {

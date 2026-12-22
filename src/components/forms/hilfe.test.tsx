@@ -53,8 +53,9 @@ describe('Hilfeblock in den Formularen (FA-QA-02)', () => {
     expect(renderToStaticMarkup(<TelefonHilfe />)).toBe('');
   });
 
-  it('„Rückruf erbitten“ lädt die Seite neu (<a>), damit die Warnung vor dem Verlassen greift', () => {
+  it('„Rückruf erbitten“ ist ein <a>: Die Warnung vor dem Verlassen greift auch vor dem Start der Skripte', () => {
     const html = renderToStaticMarkup(<HilfeBlock hilfe={HILFE} spaeter mitDateien />);
+    // Danach fragt die Übergangsblende dieselbe Warnung (seiten-uebergang.test.tsx).
     expect(html).toContain(`<a href="${RUECKRUF_HREF}"`);
     const fehler = renderToStaticMarkup(<AbsendeFehler fehler="x" />);
     expect(fehler).toContain(`<a href="${RUECKRUF_HREF}"`);

@@ -5,7 +5,7 @@
  */
 
 import { defaults } from '@/lib/data/defaults';
-import { INITIAL as SCHLIESSANLAGE_INITIAL, type ProjectData } from '@/lib/projektanfrage/schliessanlage';
+import { DOPPELZYLINDER, HAUPTSCHLUESSEL, INITIAL as SCHLIESSANLAGE_INITIAL, type ProjectData } from '@/lib/projektanfrage/schliessanlage';
 import type { ZutrittData } from '@/lib/projektanfrage/zutritt';
 import type { UploadRef } from '@/lib/types';
 
@@ -40,9 +40,6 @@ export const SCHLIESSANLAGE_EINGABE: ProjectData = {
   objectNote: 'Tiefgarage mit Rolltor Testnotiz',
   crossPropertyKeys: 'ja',
   userCount: 17,
-  keyHolders: 19,
-  rolesNote: 'Leitung und Hausmeister Testrolle',
-  differentRights: 'ja',
   hasExisting: 'ja',
   existingManufacturer: 'Testhersteller Alpha',
   existingSystem: 'Anlage T-4711',
@@ -50,30 +47,20 @@ export const SCHLIESSANLAGE_EINGABE: ProjectData = {
   desiredSystem: 'bks',
   expandDoors: true,
   expandUsers: false,
-  expandProperties: true,
   expansionHorizon: 'absehbar',
   expansionNote: 'Dachgeschoss Testausbau',
   doors: [
-    { uid: 't-a', label: 'Haustür Test', type: FORM.id, measureA: '30', measureB: '35', qty: 2, note: 'Panikfunktion Testtür' },
-    { uid: 't-b', label: 'Keller Test', type: '', measureA: '', measureB: '', qty: 1, note: '' },
+    { uid: 't-a', label: 'Haustür Test', type: DOPPELZYLINDER, measureA: '30', measureB: '35', gefahrenfunktion: true, qty: 2, note: 'Brandschutz Testtür' },
+    { uid: 't-b', label: 'Keller Test', type: '', measureA: '', measureB: '', gefahrenfunktion: false, qty: 0, note: '' },
   ],
-  masterKeyWanted: 'unklar',
   groups: [
-    { uid: 'g-a', name: 'Geschäftsführung Test', doors: 'Briefkasten Test', people: 3 },
-    { uid: 'g-b', name: 'Reinigung Test', doors: '', people: 4 },
+    { uid: HAUPTSCHLUESSEL, name: 'Generalschlüssel Test', schluessel: 5 },
+    { uid: 'g-b', name: 'Reinigung Test', schluessel: 8 },
   ],
-  access: { 'g-a': ['t-a', 't-b'], 'g-b': ['t-b'] },
-  hierarchyNote: 'Leitung über allen Testgruppen',
-  keys: [
-    { uid: 's-a', holder: 'Hausmeister Test', count: 5 },
-    { uid: 's-b', holder: 'Mieter Test', count: 8 },
-  ],
-  keyNote: 'Zwei Reserveschlüssel Test',
+  access: { [HAUPTSCHLUESSEL]: ['t-a', 't-b'], 'g-b': ['t-b'] },
   installation: 'ja',
   consultation: 'vor-ort',
   timeframe: 'naechste-monate',
-  einbautermin: 'vor dem Einzug am 1. Juni',
-  budget: 'bis 9.000 Euro Testrahmen',
   serviceNote: 'Bitte vorher Testanruf',
   contact: SCHLIESSANLAGE_KONTAKT,
   consent: true,
@@ -82,7 +69,6 @@ export const SCHLIESSANLAGE_EINGABE: ProjectData = {
 export const SCHLIESSANLAGE_UPLOADS: Array<Omit<UploadRef, 'id' | 'uploadedAt'>> = [
   { fileName: 'karte-test.jpg', sizeBytes: 1000, mimeType: 'image/jpeg', category: 'dokument' },
   { fileName: 'skizze-test.pdf', sizeBytes: 1000, mimeType: 'application/pdf', category: 'grundriss' },
-  { fileName: 'tuer-test.jpg', sizeBytes: 1000, mimeType: 'image/jpeg', category: 'objektfoto' },
 ];
 
 export const ZUTRITT_EINGABE: ZutrittData = {

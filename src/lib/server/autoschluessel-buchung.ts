@@ -2,8 +2,10 @@ import 'server-only';
 
 import { AUFTRAGSWEG_DATEN, faelligZeilen, standortText, type Auftragsweg } from '@/lib/auftragsweg';
 import {
+  ANFRAGE_PREIS_ABSCHNITT,
+  KEIN_ANLIEGEN,
   istAutoschluesselAnfrage,
-  orientierungAbschnitt,
+  orientierungText,
   restZahlartenText,
   terminBuchenPfad,
   terminFreigabeOffen,
@@ -17,7 +19,7 @@ import { anfrageNummerVon, neuBuchenHref } from '@/lib/zahlung/neu-buchen';
 import { verifyAccessToken } from './access-token';
 import type { CarKeyVerifyInput, GepruefteAngaben } from './create-record';
 import { carKeyVerifySchema } from './record-schema';
-import type { SteckplatzAngabe } from './unterlagen-pflicht';
+import { NACHWEIS_FEHLT, type SteckplatzAngabe } from './unterlagen-pflicht';
 
 /* ==========================================================================
    Kostenlose Autoschlüssel-Anfrage und verbindliche Terminbuchung (B28-AUTO-01)
@@ -29,8 +31,20 @@ import type { SteckplatzAngabe } from './unterlagen-pflicht';
 /** Zeilen der Zusammenfassung, die der Server aus den Stammdaten setzt. */
 const GEPRUEFTE_ZEILEN = new Set(['Gewünschte Leistung', 'Marke', 'Modell', 'Terminstandort']);
 
-/** Abschnitte, die nur der Server schreibt: Leistung und Fahrzeug, Preis, Termin, Terminstandort, Anfrage. */
-const SERVER_ABSCHNITT = /^(Leistung und Fahrzeug|Preis|Termin|Anfrage)/i;
+/** Zeile der Zusammenfassung mit dem Anliegen des Kunden (Assistent, Schritt „Kontakt“). */
+const ANLIEGEN_ZEILE = 'Ihr Anliegen';
+
+/** Zeile der Anfrage, ob das Fahrzeug zum Termin mitkommt; den Wert setzt der Server aus Leistung und Modell. */
+const FAHRZEUG_ZEILE = 'Fahrzeug beim Termin';
+
+/** Abschnitte, die nur der Server schreibt: Leistung und Fahrzeug, Nachweis, Preis, Termin, Terminstandort, Anfrage. */
+const SERVER_ABSCHNITT = /^(Leistung und Fahrzeug|Nachweis|Preis|Termin|Anfrage)/i;
+
+/** Abschnitt, wenn der Kunde den Fahrzeugschein nachreicht (REQ-08); er steht auch auf seiner Vorgangsseite. */
+const NACHWEIS_ABSCHNITT: SummarySection = {
+  title: 'Nachweis',
+  rows: [{ label: 'Zulassungsbescheinigung Teil I', value: 'fehlt noch, vor der Fertigung nötig' }],
+};
 
 /**
  * Leistung und Fahrzeug aus den Stammdaten statt aus dem Browser. Der Abschnitt steht vorn:
@@ -64,12 +78,36 @@ function nurKundenAbschnitte(summary: SummarySection[]): SummarySection[] {
   return summary.filter((abschnitt) => !SERVER_ABSCHNITT.test(abschnitt.title.trim()));
 }
 
+/** Was der Server zur Anfrage weiß: ob das Fahrzeug zum Termin nötig ist und ob der Kunde den Nachweis nachreicht. */
+type AnfrageStand = Pick<PriceQuote, 'requiresVehicleOnSite'> & { nachweisFehlt?: boolean };
+
 /**
- * Zusammenfassung der kostenlosen Anfrage: Leistung und Fahrzeug aus den Stammdaten, die Angaben des Kunden
- * und am Ende der Preis aus den Preisregeln, nur als unverbindliche Orientierung.
+ * Zusammenfassung der kostenlosen Anfrage: Leistung und Fahrzeug aus den Stammdaten, die Angaben des Kunden und
+ * am Ende „Preis: Auf Anfrage“ statt eines Betrags (REQ-10). Ein leeres Anliegen steht als „kein Anliegen
+ * angegeben“ da (REQ-09), ein nachzureichender Fahrzeugschein als eigener Abschnitt (REQ-08).
  */
-export function anfrageZusammenfassung(summary: SummarySection[], angaben: GepruefteAngaben, quote: PriceQuote): SummarySection[] {
-  return [...mitGeprueftenAngaben(nurKundenAbschnitte(summary), angaben), orientierungAbschnitt(quote)];
+export function anfrageZusammenfassung(summary: SummarySection[], angaben: GepruefteAngaben, stand: AnfrageStand): SummarySection[] {
+  const kunde = nurKundenAbschnitte(summary).map((abschnitt) => ({
+    ...abschnitt,
+    rows: abschnitt.rows.map((zeile) => {
+      if (zeile.label === FAHRZEUG_ZEILE) return { ...zeile, value: stand.requiresVehicleOnSite ? 'wird benötigt' : 'nicht zwingend nötig' };
+      if (zeile.label === ANLIEGEN_ZEILE && !zeile.value.trim()) return { ...zeile, value: KEIN_ANLIEGEN };
+      return zeile;
+    }),
+  }));
+  return [...mitGeprueftenAngaben(kunde, angaben), ...(stand.nachweisFehlt ? [NACHWEIS_ABSCHNITT] : []), ANFRAGE_PREIS_ABSCHNITT];
+}
+
+/**
+ * Interne Notizen zur neuen Anfrage, nur für das Team: der fehlende Nachweis (REQ-08) und der Preis aus den
+ * Preisregeln, den der Kunde seit REQ-10 nicht mehr sieht.
+ */
+export function anfrageTeamNotizen(quote: PriceQuote, nachweisFehlt: boolean): string[] {
+  const preis = orientierungText(quote);
+  return [
+    ...(nachweisFehlt ? [`${NACHWEIS_FEHLT} (Fahrzeugschein).`] : []),
+    ...(preis ? [`Preis laut Preisregeln, nur intern zur Orientierung: ${preis}.`] : []),
+  ];
 }
 
 /** Prüfangaben, die der Server beim Absenden in die Daten der Anfrage geschrieben hat; `null`, wenn sie fehlen. */

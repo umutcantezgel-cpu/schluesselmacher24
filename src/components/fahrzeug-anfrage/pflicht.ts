@@ -1,6 +1,6 @@
 /*
  * Pflichtunterlagen der gemeinsamen Anfrage aus der einen Pflichtregel (FA-KERN-02B, A-048). Nur auf dem
- * Server genutzt (Seiten): Die Regel bekommt einen leeren Fall ohne Dateien und ohne Beschreibung und
+ * Server genutzt (Seiten): Die Regel bekommt einen leeren Fall ohne Dateien und
  * nennt damit alles, was sie verlangt. So steht die Liste auf Einstiegsseite und im Formular nie von Hand
  * abgeschrieben, und eine Änderung der Regel erscheint überall zugleich.
  */
@@ -12,7 +12,7 @@ import type { PflichtTabelle, SchluesselStand } from './kern';
 
 /** Was die Regel im Fall verlangt, wenn noch nichts vorliegt. */
 export function pflichtListe(klasse: FormularKlasse, roller: RollerNachweis | null, schluessel: SchluesselStand): FehlendeUnterlage[] {
-  return fehlendeFahrzeugUnterlagen({ klasse, roller, keinSchluesselMehr: schluessel === 'keiner', beschreibung: '' }, [], false);
+  return fehlendeFahrzeugUnterlagen({ klasse, roller, keinSchluesselMehr: schluessel === 'keiner' }, [], false);
 }
 
 /** Tabelle für das Formular: je Nachweisweg und Schlüsselstand die Liste der Regel. */
@@ -48,9 +48,6 @@ export function pflichtPunkte(klasse: FormularKlasse, liste: readonly FehlendeUn
         break;
       case 'schluessel-vorderseite':
         punkte.push('Drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne');
-        break;
-      case 'beschreibung':
-        punkte.push('Eine kurze Beschreibung Ihres Anliegens');
         break;
       // Art des Nachweises steht beim Nachweis, Rückseite und Spitze beim ersten Foto.
       case 'ersatznachweis-art':

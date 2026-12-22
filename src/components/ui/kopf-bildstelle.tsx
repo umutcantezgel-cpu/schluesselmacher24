@@ -11,7 +11,7 @@ import { cn } from '@/lib/cn';
  * Ohne Foto genau wie `ImagePlaceholder`: Zeichnung, sonst Fach-Icon.
  *
  * Nur in Serverbausteinen (Seiten) verwenden. `ImagePlaceholder` und `FotoFlaeche` bleiben unverändert, weil
- * Client-Bausteine sie laden (InfoTip, photo-upload-voll.tsx) und jede Zeile dort im Browser landet (A-071).
+ * Client-Bausteine die Fotofläche laden (InfoTip, Upload-Feld) und jede Zeile dort im Browser landet (A-071).
  * Alle anderen Fotos lädt next/image erst, wenn sie in die Nähe des Bildschirms kommen.
  */
 export function KopfBildstelle(props: ImagePlaceholderProps) {

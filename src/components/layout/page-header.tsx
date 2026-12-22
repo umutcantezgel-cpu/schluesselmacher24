@@ -227,11 +227,13 @@ export function PageHeader({
       >
         {mitKrumen && <Breadcrumbs crumbs={crumbs} className="mb-2 lg:mb-4" />}
         {mitSpalte ? (
-          // `sm24-kopf-raster`: Telefon quer stellt das Bild neben den Text (globals.css, A-177).
+          // `sm24-kopf-raster`: Telefon quer stellt das Bild neben den Text (globals.css, A-177). Das Bild steht im HTML
+          // vor dem Text (Reihenfolge am Telefon) und hat daneben eine feste Rasterzelle: Mit `order` saß es, solange der
+          // Text noch nicht eingetroffen war, kurz links und sprang dann nach rechts (CLS 0,136).
           <div className="sm24-kopf-raster grid gap-6 lg:grid-cols-[minmax(0,609px)_minmax(0,503px)] lg:items-center lg:justify-between lg:gap-x-16">
             {mitBild && bild ? (
               bildAuftritt === 'iris' ? (
-                <IrisReveal sofort className="sm24-kopf-bild lg:order-2">
+                <IrisReveal sofort className="sm24-kopf-bild lg:col-start-2 lg:row-start-1">
                   <Bildrahmen
                     bildId={bild.bildId}
                     foto={bild.foto}
@@ -242,7 +244,7 @@ export function PageHeader({
                   />
                 </IrisReveal>
               ) : (
-                <div className="sm24-kopf-bild lg:order-2">
+                <div className="sm24-kopf-bild lg:col-start-2 lg:row-start-1">
                   <Bildrahmen
                     bildId={bild.bildId}
                     foto={bild.foto}

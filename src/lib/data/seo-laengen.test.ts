@@ -183,11 +183,11 @@ const SEITEN_MIT_RUECKFALL = [
   // BKS PZ 88 (B28-PZ88-01): ohne Eintrag in content/seo.json, es gelten die Längenregeln.
   'bks-pz-88',
   'bks-pz-88/einzelschliessung',
-  'bks-pz-88/sperrschliessung',
+  'bks-pz-88/gleichschliessend',
   // ABUS Magtec.1500 (B28-MAGTEC-01): ebenso ohne Eintrag in content/seo.json.
   'abus-magtec',
   'abus-magtec/einzelschliessung',
-  'abus-magtec/gleichschliessend',
+  'abus-magtec/sperrschliessung',
 ];
 
 function rueckfaelleAusQuelltext(route: string) {
@@ -531,7 +531,6 @@ const FESTE_METADATEN = [
   'service-und-termin/anfrage',
   'service-und-termin/terminstatus',
   'beratung',
-  'schliessanlagen/konfigurator/schliessplan',
   'rechtliches/versand-und-zahlung',
   'standorte',
   'ratgeber',

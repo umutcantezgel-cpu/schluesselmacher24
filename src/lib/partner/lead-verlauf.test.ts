@@ -120,6 +120,9 @@ describe('Vorlage „Ihr ausführender Betrieb“ (FA-07-03)', () => {
   it('erkennt den Versand nur an einer gesendeten Nachricht mit dem Betreff der Vorlage', () => {
     const mail = { art: 'nachricht', ergebnis: 'gesendet', betreff: 'Ihr ausführender Betrieb (SM24-T-2026-0042)' };
     expect(betriebMitgeteilt([mail])).toBe(true);
+    // Seit REQ-55 steht im gesendeten Betreff der Bereich davor.
+    expect(betriebMitgeteilt([{ ...mail, betreff: `Autoschlüssel: ${mail.betreff}` }])).toBe(true);
+    expect(betriebMitgeteilt([{ ...mail, betreff: 'Autoschlüssel: Rückfrage (SM24-T-2026-0042)' }])).toBe(false);
     expect(betriebMitgeteilt([{ ...mail, ergebnis: 'fehlgeschlagen' }])).toBe(false);
     expect(betriebMitgeteilt([{ ...mail, art: 'status' }])).toBe(false);
     expect(betriebMitgeteilt([{ ...mail, betreff: 'Rückfrage' }])).toBe(false);

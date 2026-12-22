@@ -8,55 +8,10 @@ import { einsendeKundenStatus, kundenEinsendeSendung } from '@/lib/einsenden/sen
 import { istEinsendung } from '@/lib/einsenden/vorgang';
 import { kundenSendung } from '@/lib/kundenstatus';
 import { addDays, availableSlots, bookableDays, earliestBookableDate, minutenInBerlin } from '@/lib/scheduling';
-import { quoteCarKeyService } from '@/lib/pricing';
 import { vorgangOrtText } from '@/lib/terminort';
 import type { Auftragsweg, Terminstandort } from '@/lib/auftragsweg';
 import { standorteErmitteln } from '@/lib/partner/partnerweg-daten';
-import type { KeyKind, PriceQuote, TimeSlot } from '@/lib/types';
-
-export interface QuoteRequest {
-  makeSlug: string;
-  modelSlug?: string;
-  serviceId: string;
-  keyKind: KeyKind;
-  workingKeys: number;
-}
-
-export interface QuoteResponse {
-  ok: boolean;
-  quote?: PriceQuote;
-  error?: string;
-}
-
-/** Ermittelt Preis, Anzahlung, Terminlänge und Vorlauf für einen Fall. */
-export async function fetchQuote(request: QuoteRequest): Promise<QuoteResponse> {
-  if (!(await allowRequest(LIMITS.preis))) return { ok: false, error: RATE_LIMIT_MESSAGE };
-
-  const [makes, services, rules, settings] = await Promise.all([
-    getCollection('vehicleMakes'),
-    getCollection('carKeyServices'),
-    getCollection('pricingRules'),
-    getSettings(),
-  ]);
-
-  const make = makes.find((m) => m.slug === request.makeSlug);
-  if (!make) return { ok: false, error: 'Fahrzeugmarke nicht gefunden.' };
-
-  const model = request.modelSlug
-    ? make.models.find((m) => m.slug === request.modelSlug) ?? null
-    : null;
-
-  const service = services.find((s) => s.id === request.serviceId && s.active);
-  if (!service) return { ok: false, error: 'Leistung nicht gefunden.' };
-
-  const quote = quoteCarKeyService(
-    { make, model, service, keyKind: request.keyKind, workingKeys: request.workingKeys },
-    rules,
-    settings.booking,
-  );
-
-  return { ok: true, quote };
-}
+import type { TimeSlot } from '@/lib/types';
 
 export interface StandorteResponse {
   /** Standorte, die der Kunde wählen kann; die Werkstatt steht immer zuerst. */
@@ -134,12 +89,12 @@ export async function fetchSlots(
 const STATUS_ADRESSE_GRENZE =
   'Zu dieser E-Mail-Adresse gab es zu viele Abfragen. Bitte versuchen Sie es in einer Stunde erneut.';
 
-/** Stand eines Vorgangs für die Terminstatus-Seite. */
+/** Stand eines Vorgangs für die Terminstatus-Seite; `grenze` heißt: zu viele Abfragen, es wurde nicht gesucht. */
 export async function fetchRecordStatus(reference: string, email: string) {
   // Nummer + E-Mail sind die einzige Hürde vor persönlichen Daten — daher
   // gegen massenhaftes Durchprobieren begrenzt.
   if (!(await allowRequest(LIMITS.status))) {
-    return { ok: false as const, error: RATE_LIMIT_MESSAGE };
+    return { ok: false as const, grenze: true, error: RATE_LIMIT_MESSAGE };
   }
   if (typeof reference !== 'string' || typeof email !== 'string' || reference.length > 40 || email.length > 254) {
     return { ok: false as const, error: 'Bitte prüfen Sie Ihre Eingabe.' };
@@ -147,7 +102,7 @@ export async function fetchRecordStatus(reference: string, email: string) {
   // Vertraulichkeit vor Bequemlichkeit (A-169): Wer die Adresse kennt, kann diese Abfrage für eine Stunde sperren; die
   // Nummern sind fortlaufend, ohne die Grenze ließen sie sich über viele Anschlüsse durchprobieren.
   if (!(await allowRequestJe(LIMITS.statusJeAdresse, email.trim().toLowerCase()))) {
-    return { ok: false as const, error: STATUS_ADRESSE_GRENZE };
+    return { ok: false as const, grenze: true, error: STATUS_ADRESSE_GRENZE };
   }
 
   const found = await getRecordByReference(reference);

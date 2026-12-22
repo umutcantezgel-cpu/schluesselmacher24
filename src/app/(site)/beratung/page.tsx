@@ -10,6 +10,7 @@ import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { getRubrik, getSettings } from '@/lib/data';
 
 import { BeratungFormular } from './beratung-formular';
+import { Beratungswege } from './beratungswege';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
 
@@ -51,6 +52,7 @@ export default async function BeratungPage() {
     { href: '/service-und-termin', label: 'Service und Termin' },
     { href: '/beratung', label: 'Allgemeine Anfrage' },
   ];
+  const settings = await getSettings();
 
   return (
     <>
@@ -70,11 +72,12 @@ export default async function BeratungPage() {
       <RubrikAblaufAbschnitt
         rubrik={await getRubrik('beratung')}
         titel="Vom Anliegen bis zur Lösung"
+        tone="muted"
         aktion={<ButtonLink href="#rueckruf">Rückruf anfragen</ButtonLink>}
       />
 
       {/* Wegweiser zu den Themen mit eigenem Weg */}
-      <Section tone="muted" labelledBy="themen-titel">
+      <Section labelledBy="themen-titel">
         <SectionHeading id="themen-titel" title="Themen mit eigenem Weg" />
         <p className="mt-4 max-w-measure text-small text-foreground-muted">
           Für diese Themen gibt es eine eigene Seite mit einem passenden Weg. Dort finden Sie auch die Anfrage für Ihr Anliegen.
@@ -91,6 +94,18 @@ export default async function BeratungPage() {
         </ul>
       </Section>
 
+      {/* Beratungswege im selben Wortlaut wie im Konfigurator für Schließanlagen (REQ-45) */}
+      <Section tone="muted" labelledBy="wege-titel">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] lg:gap-16">
+          <SectionHeading
+            id="wege-titel"
+            title="So können wir Sie beraten"
+            lead="Welche Beratung Sie wünschen, wählen Sie unten im Formular. Wir rufen Sie an und stimmen alles Weitere mit Ihnen ab."
+          />
+          <Beratungswege company={settings.company} />
+        </div>
+      </Section>
+
       {/* Rückruf-Anfrage in drei Schritten, Antwortweg Telefon */}
       <Section id="rueckruf" labelledBy="rueckruf-titel">
         {/* Kleine Zeichnung neben der Überschrift (DE-04, Runde 5), ab 640 px, auf heller Fläche; der Arbeitskopf
@@ -104,7 +119,7 @@ export default async function BeratungPage() {
           <KleineZeichnung bildId="DE-04" groesse={128} className="ml-auto" />
         </div>
         <div className="mt-8 max-w-3xl">
-          <BeratungFormular hilfe={hilfeAus(await getSettings())} />
+          <BeratungFormular hilfe={hilfeAus(settings)} />
         </div>
       </Section>
 

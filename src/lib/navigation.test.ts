@@ -18,7 +18,6 @@ import {
   NAV_AREAS,
   navigationsGruppen,
   rubrikAbschnitte,
-  SCHLIESSPLAN_HREF,
   shopMenue,
   SHOP_HREF,
   WEITERE_FAHRZEUGE,
@@ -290,7 +289,7 @@ describe('Shop im Menü (A-110)', () => {
   });
 });
 
-/* Kaufwege im Menü (A-119, V-01): BKS PZ 88 und der Schließplan in der Gruppe „Sperrschließungen“, nur wenn das
+/* Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 in der Gruppe „Sperrschließungen“, nur wenn das
  * Layout sie als bestellbar meldet; die Grenze von zwei Spalten mit je vier Verweisen bleibt. */
 describe('Kaufwege im Menü (A-119)', () => {
   const rubriken = defaults.rubriken();
@@ -298,14 +297,12 @@ describe('Kaufwege im Menü (A-119)', () => {
 
   it('kaufSpalte: nur freie Kaufwege, ohne Angabe oder ohne freien Weg keine Spalte', () => {
     expect(kaufSpalte(undefined)).toBeNull();
-    expect(kaufSpalte({ bks: false, schliessplan: false })).toBeNull();
-    expect(kaufSpalte({ bks: true, schliessplan: true })?.links.map((l) => l.href)).toEqual([BKS_PZ88_HREF, SCHLIESSPLAN_HREF]);
-    expect(kaufSpalte({ bks: false, schliessplan: true })?.links.map((l) => l.label)).toEqual(['Schließplan selbst anlegen']);
-    expect(kaufSpalte({ bks: true, schliessplan: false })?.links.map((l) => l.label)).toEqual(['BKS PZ 88']);
+    expect(kaufSpalte({ bks: false })).toBeNull();
+    expect(kaufSpalte({ bks: true })?.links.map((l) => l.label)).toEqual(['BKS PZ 88']);
     // A-121: ABUS Magtec.1500 nach BKS PZ 88, nur wenn gemeldet.
-    expect(kaufSpalte({ bks: true, schliessplan: true, magtec: true })?.links.map((l) => l.href)).toEqual([BKS_PZ88_HREF, ABUS_MAGTEC_HREF, SCHLIESSPLAN_HREF]);
-    expect(kaufSpalte({ bks: false, schliessplan: false, magtec: true })?.links.map((l) => l.label)).toEqual(['ABUS Magtec.1500']);
-    expect(kaufSpalte({ bks: false, schliessplan: false, magtec: false })).toBeNull();
+    expect(kaufSpalte({ bks: true, magtec: true })?.links.map((l) => l.href)).toEqual([BKS_PZ88_HREF, ABUS_MAGTEC_HREF]);
+    expect(kaufSpalte({ bks: false, magtec: true })?.links.map((l) => l.label)).toEqual(['ABUS Magtec.1500']);
+    expect(kaufSpalte({ bks: false, magtec: false })).toBeNull();
   });
 
   it('ohne Angabe bleibt das Menü wie bisher', () => {
@@ -313,20 +310,20 @@ describe('Kaufwege im Menü (A-119)', () => {
     expect(ohne.find((g) => g.key === 'sperrschliessung')!.spalten.map((s) => s.title)).toEqual(['Konfiguration']);
     const alleHrefs = ohne.flatMap((g) => g.spalten.flatMap((s) => s.links.map((l) => l.href)));
     expect(alleHrefs).not.toContain(BKS_PZ88_HREF);
-    expect(alleHrefs).not.toContain(SCHLIESSPLAN_HREF);
+    expect(alleHrefs).not.toContain(ABUS_MAGTEC_HREF);
   });
 
   it('mit beiden Kaufwegen steht die Spalte „Direkt bestellen“ als zweite Spalte der Gruppe „Sperrschließungen“', () => {
-    const gruppe = sperr({ bks: true, schliessplan: true });
+    const gruppe = sperr({ bks: true, magtec: true });
     expect(gruppe.spalten.map((s) => s.title)).toEqual(['Konfiguration', 'Direkt bestellen']);
-    expect(gruppe.spalten[1].links.map((l) => l.label)).toEqual(['BKS PZ 88', 'Schließplan selbst anlegen']);
+    expect(gruppe.spalten[1].links.map((l) => l.label)).toEqual(['BKS PZ 88', 'ABUS Magtec.1500']);
     // Andere Gruppen bekommen keine Kaufwege.
-    const andere = navigationsGruppen(rubriken, { bks: true, schliessplan: true }).filter((g) => g.key !== 'sperrschliessung');
+    const andere = navigationsGruppen(rubriken, { bks: true, magtec: true }).filter((g) => g.key !== 'sperrschliessung');
     expect(andere.flatMap((g) => g.spalten.map((s) => s.title))).not.toContain('Direkt bestellen');
   });
 
   it('hält mit Kaufwegen die Grenze von zwei Spalten mit je vier Verweisen und doppelt keinen Verweis der Gruppe', () => {
-    for (const gruppe of navigationsGruppen(rubriken, { bks: true, schliessplan: true, magtec: true })) {
+    for (const gruppe of navigationsGruppen(rubriken, { bks: true, magtec: true })) {
       expect(gruppe.spalten.length, gruppe.label).toBeLessThanOrEqual(MENUE_GRENZE.spalten);
       for (const spalte of gruppe.spalten) expect(spalte.links.length, gruppe.label).toBeLessThanOrEqual(MENUE_GRENZE.verweiseJeSpalte);
       const hrefs = gruppe.spalten.flatMap((s) => s.links.map((l) => l.href));
@@ -335,12 +332,12 @@ describe('Kaufwege im Menü (A-119)', () => {
   });
 
   it('ändert die Spalten in NAV_AREAS nicht', () => {
-    navigationsGruppen(rubriken, { bks: true, schliessplan: true });
+    navigationsGruppen(rubriken, { bks: true, magtec: true });
     expect(NAV_AREAS.find((a) => a.key === 'gleichschliessende-zylinder')!.columns.map((c) => c.title)).toEqual(['Konfiguration']);
   });
 
   it('schreibt die Texte der Kaufwege ohne Gedankenstriche (G-48)', () => {
-    const texte = kaufSpalte({ bks: true, schliessplan: true, magtec: true })!.links.map((l) => `${l.label} ${l.description ?? ''}`);
+    const texte = kaufSpalte({ bks: true, magtec: true })!.links.map((l) => `${l.label} ${l.description ?? ''}`);
     expect(texte.filter((t) => /[–—]/.test(t))).toEqual([]);
   });
 });

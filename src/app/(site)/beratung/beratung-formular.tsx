@@ -3,12 +3,14 @@
 import { useMemo, useState } from 'react';
 
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Select, TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { OptionCard } from '@/components/forms/option-card';
+import { EmailFeld, TelefonFeld } from '@/components/forms/kontakt-felder';
 import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { SummaryList } from '@/components/layout/summary-list';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
@@ -16,16 +18,18 @@ import { Alert } from '@/components/ui/alert';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
+import { kontaktMeldung } from '@/lib/kontaktangaben';
 import type { ContactDetails, ImageSlot } from '@/lib/types';
 import { SCHRITTE_NACH_ART } from '@/lib/wege/naechste-schritte-listen';
 
 import {
+  BERATUNGS_WUENSCHE,
   BESCHREIBUNG_HOECHSTENS,
-  BESCHREIBUNG_MINDESTENS,
   INITIAL,
   THEMEN,
   ZEITFENSTER_LABEL,
   beratungZusammenfassung,
+  beratungsWunsch,
   istSchritt,
   schrittGueltig,
   type BeratungDaten,
@@ -98,6 +102,7 @@ export function BeratungFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
         payload: {
           quelle: 'beratung',
           thema: data.thema,
+          beratung: beratungsWunsch(data.beratung).wert,
           beschreibung: data.beschreibung.trim(),
           zeitfenster: data.zeitfenster,
         },
@@ -135,8 +140,8 @@ export function BeratungFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
   }
 
   const gesperrt: Record<string, string> = {
-    anliegen: `Bitte wählen Sie ein Thema und beschreiben Sie Ihr Anliegen (${BESCHREIBUNG_MINDESTENS} bis ${BESCHREIBUNG_HOECHSTENS} Zeichen).`,
-    kontakt: 'Bitte füllen Sie Vor- und Nachname, E-Mail und Telefon aus und wählen Sie ein Zeitfenster für den Rückruf.',
+    anliegen: 'Bitte wählen Sie ein Thema und schreiben Sie kurz, worum es geht.',
+    kontakt: kontaktMeldung(data) ?? 'Bitte füllen Sie Vor- und Nachname, E-Mail und Telefon aus und wählen Sie ein Zeitfenster für den Rückruf.',
   };
 
   return (
@@ -176,10 +181,27 @@ export function BeratungFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
             )}
           </Field>
 
+          <Field label="Welche Beratung wünschen Sie?" hint={beratungsWunsch(data.beratung).text}>
+            {({ id, describedBy }) => (
+              <Select
+                id={id}
+                aria-describedby={describedBy}
+                value={beratungsWunsch(data.beratung).wert}
+                onChange={(e) => flow.set('beratung', e.target.value as BeratungDaten['beratung'])}
+              >
+                {BERATUNGS_WUENSCHE.map((wunsch) => (
+                  <option key={wunsch.wert} value={wunsch.wert}>
+                    {wunsch.titel}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+
           <Field
             label="Ihr Anliegen"
             required
-            hint={`Mindestens ${BESCHREIBUNG_MINDESTENS} Zeichen, höchstens ${BESCHREIBUNG_HOECHSTENS}.`}
+            hint={`Ein Wort genügt, höchstens ${BESCHREIBUNG_HOECHSTENS} Zeichen.`}
           >
             {({ id, describedBy, invalid }) => (
               <TextArea
@@ -218,15 +240,7 @@ export function BeratungFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-6">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede (freiwillig)">
-              {({ id }) => (
-                <Select id={id} value={data.anrede} onChange={(e) => flow.set('anrede', e.target.value)}>
-                  <option value="">Keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} />
             <Field label="Vorname" required>
               {({ id, describedBy, invalid }) => (
                 <TextInput
@@ -252,36 +266,10 @@ export function BeratungFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
               )}
             </Field>
             <div className="sm:col-span-2">
-              <Field label="Telefon" required hint="Hierhin rufen wir Sie an. Mindestens sechs Ziffern, mit Vorwahl.">
-                {({ id, describedBy, invalid }) => (
-                  <TextInput
-                    id={id}
-                    type="tel"
-                    inputMode="tel"
-                    aria-describedby={describedBy}
-                    invalid={invalid}
-                    autoComplete="tel"
-                    value={data.telefon}
-                    onChange={(e) => flow.set('telefon', e.target.value)}
-                  />
-                )}
-              </Field>
+              <TelefonFeld hint="Hierhin rufen wir Sie an. Mindestens sechs Ziffern, mit Vorwahl." wert={data.telefon} onAendern={(wert) => flow.set('telefon', wert)} />
             </div>
             <div className="sm:col-span-2">
-              <Field label="E-Mail" required hint="Für die Bestätigung und den Vorgang.">
-                {({ id, describedBy, invalid }) => (
-                  <TextInput
-                    id={id}
-                    type="email"
-                    inputMode="email"
-                    aria-describedby={describedBy}
-                    invalid={invalid}
-                    autoComplete="email"
-                    value={data.email}
-                    onChange={(e) => flow.set('email', e.target.value)}
-                  />
-                )}
-              </Field>
+              <EmailFeld hint="Für die Bestätigung und den Vorgang." wert={data.email} onAendern={(wert) => flow.set('email', wert)} />
             </div>
             <Field label="Postleitzahl (freiwillig)">
               {({ id, describedBy }) => (

@@ -7,8 +7,6 @@ import { defaults } from '@/lib/data/defaults';
 import { formatCents } from '@/lib/format';
 import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
 
-import { SCHLIESSPLAN_PFAD, kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
-
 import { DirektBestellen, type DirektBestellenProps } from './direkt-bestellen';
 
 /* Abschnitt „Direkt bestellen“ der Startseite (A-110, Plan E1-12). Erfundene Testdaten (G4). */
@@ -64,26 +62,27 @@ describe('DirektBestellen (A-110)', () => {
     expect(gesperrt).not.toContain('href="/abus-magtec/einzelschliessung"');
   });
 
-  it('ABUS Magtec führt mit freigegebenen Preisen direkt in die Einzelschließung, gleichschließend steht darunter (A-121)', () => {
+  it('ABUS Magtec führt mit freigegebenen Preisen direkt in die Einzelschließung, die Sperrschließung steht darunter (A-121, REQ-22)', () => {
     const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
     const einzel = html.indexOf('href="/abus-magtec/einzelschliessung"');
     expect(einzel).toBeGreaterThan(-1);
-    expect(html.indexOf('href="/abus-magtec/gleichschliessend"')).toBeGreaterThan(einzel);
+    expect(html.indexOf('href="/abus-magtec/sperrschliessung"')).toBeGreaterThan(einzel);
+    expect(html).toMatch(/href="\/abus-magtec\/sperrschliessung"[^>]*>Sperrschließung</);
   });
 
-  it('BKS PZ88 führt zuerst zur Größenwahl, Einzel- und Sperrschließung stehen darunter (A-124)', () => {
-    const html = renderToStaticMarkup(<DirektBestellen {...props({ bksAb: 1690 })} />);
+  it('BKS PZ88 führt zuerst zur Größenwahl, „Einzeln oder gleichschließend“ steht darunter (A-124, REQ-22)', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ bksAb: 2290 })} />);
     expect(html).toContain('BKS PZ88 Profilzylinder');
     expect(html).toMatch(/href="\/bks-pz-88"[^>]*>Größe wählen</);
-    expect(html).toContain('href="/bks-pz-88#weitere"');
-    expect(html).toContain(`ab ${formatCents(1690)}`);
+    expect(html).toMatch(/href="\/bks-pz-88#weitere"[^>]*>Einzeln oder gleichschließend</);
+    expect(html).toContain(`ab ${formatCents(2290)}`);
     // Ohne Ab-Preis der Seite und ohne Freigabe der Preisliste führt „Zusammenstellen“ zur Seite, ohne Direktweg und Betrag.
     const ohne = renderToStaticMarkup(
       <DirektBestellen {...props({ bks: { ...defaults.bksPz88(), preiseBestaetigt: false }, bksAb: null })} />,
     );
     expect(ohne).not.toContain('Größe wählen');
     expect(ohne).not.toContain('href="/bks-pz-88#weitere"');
-    expect(ohne).not.toContain(`ab ${formatCents(1690)}`);
+    expect(ohne).not.toContain(`ab ${formatCents(2290)}`);
   });
 
   it('der Konfigurator zeigt seinen Ab-Preis mit Pflichtzusatz nur, wenn einer übergeben wird (G9, R9)', () => {
@@ -154,28 +153,28 @@ describe('DirektBestellen (A-110)', () => {
     expect(html).not.toContain('data-bild-id');
   });
 
-  it('zeigt „Schließplan selbst anlegen“ als Karte ohne Betrag nach dem Konfigurator, nur mit Karte und sichtbarer Kategorie (A-119, V-03)', () => {
-    const [karte] = kaufkarten(['schliessplan'], { bks: defaults.bksPz88(), katalog: defaults.cylinderCatalog() });
-    expect(karte).toBeDefined();
-    const html = renderToStaticMarkup(<DirektBestellen {...props({ gzAb: 2900, schliessplan: karte })} />);
-    expect(html).toContain('Schließplan selbst anlegen');
-    expect(html).toContain(`href="${SCHLIESSPLAN_PFAD}"`);
-    expect(html).toContain(karte.handlung);
-    expect(html.indexOf(`href="${SCHLIESSPLAN_PFAD}"`)).toBeGreaterThan(html.indexOf('href="/gleichschliessende-zylinder/konfigurator"'));
-    // Kein Betrag: Der Pflichtzusatz bleibt bei BKS PZ 88, ABUS Magtec und dem Konfigurator.
+  it('führt unter „Direkt bestellen“ nur Wege mit Preis, keinen Weg zu den Schließanlagen (REQ-36)', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ gzAb: 2900 })} />);
+    // Pflichtzusatz bei BKS PZ 88, ABUS Magtec und dem Konfigurator: je Karte einer.
     expect(html.split('Alle Preise inkl.').length - 1).toBe(3);
-    const k08 = bildAusRegister('K08');
-    expect(k08).toBeDefined();
-    expect(html).toContain(`alt="${k08!.alt}"`);
-    // Ohne Karte oder ohne sichtbare Kategorie entfällt sie.
-    expect(renderToStaticMarkup(<DirektBestellen {...props({ gzAb: 2900 })} />)).not.toContain(SCHLIESSPLAN_PFAD);
-    expect(renderToStaticMarkup(<DirektBestellen {...props({ zylinder: false, codeAb: 490, schliessplan: karte })} />)).not.toContain(
-      SCHLIESSPLAN_PFAD,
-    );
+    expect(html.match(/<article/g)).toHaveLength(3);
+    expect(html).not.toContain('href="/schliessanlagen');
   });
 
   it('bringt keine Strukturdaten für Produkte mit', () => {
     const html = renderToStaticMarkup(<DirektBestellen {...props({ codeAb: 490, artikel: [artikel(1)] })} />);
     expect(html).not.toContain('application/ld+json');
+  });
+});
+
+describe('DirektBestellen: Fläche des Abschnitts (REQ-01)', () => {
+  function flaeche(html: string): string[] {
+    const tag = html.match(/<section[^>]*aria-labelledby="direkt-titel"[^>]*>/)?.[0] ?? '';
+    return (tag.match(/class="([^"]*)"/)?.[1] ?? '').split(/\s+/);
+  }
+
+  it('ist standardmäßig hell und wird mit tone="muted" getönt', () => {
+    expect(flaeche(renderToStaticMarkup(<DirektBestellen {...props()} />))).toContain('bg-surface');
+    expect(flaeche(renderToStaticMarkup(<DirektBestellen {...props({ tone: 'muted' })} />))).toContain('bg-surface-muted');
   });
 });

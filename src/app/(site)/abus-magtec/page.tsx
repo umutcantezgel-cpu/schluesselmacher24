@@ -3,10 +3,9 @@ import Link from 'next/link';
 
 import { getAbusMagtec, getBildstellen, getCollection, getPageContent, getSettings } from '@/lib/data';
 import { mitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
-import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { seoAdresse } from '@/lib/seo/kanonisch';
-import { magtecFakten, magtecFragen } from '@/lib/abus-magtec/fragen';
-import { MAGTEC_SONDERANFRAGE } from '@/lib/abus-magtec/kern';
+import { MAGTEC_TITEL, magtecFakten, magtecFragen, nachbestellHinweis } from '@/lib/abus-magtec/fragen';
+import { MAGTEC_POSITION, MAGTEC_SONDERANFRAGE } from '@/lib/abus-magtec/kern';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import {
   PREISE_IN_ABSTIMMUNG,
@@ -26,7 +25,8 @@ import type { SystemZylinder } from '@/lib/zylindersystem/typen';
 import { formatCents, formatMillimeter } from '@/lib/format';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
-import { MagtecPreistabellen } from '@/components/abus-magtec/preistabellen';
+import { MagtecPreistabellen, kurzmassPreise } from '@/components/abus-magtec/preistabellen';
+import { MAGTEC_WEGE } from '@/components/abus-magtec/wege';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
@@ -38,14 +38,19 @@ import { ButtonLink } from '@/components/ui/button';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Medienbild } from '@/components/ui/medienbild';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { SeitenMotiv } from '@/components/ui/motivbild';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { SchnittAnsicht } from '@/components/zylindersystem/schnitt-ansicht';
+import { SperrschliessungErklaerung } from '@/components/zylindersystem/wege';
+import { ModulzylinderAussen, ModulzylinderSchnitt } from '@/components/zylindersystem/zylinder-zeichnungen';
 
 /*
- * Übersicht ABUS Magtec.1500 (Paket B28-MAGTEC-01, Umsetzung P5 nach T2): was Magtec ist (nur Angaben des Briefings),
- * die Abgrenzung zu elektronischen Systemen, die zwei Wege als gleich große Karten, Messhilfe, das Preisraster als
+ * Übersicht ABUS Magtec.1500 (Paket B28-MAGTEC-01, Umsetzung P5 nach T2): was Magtec ist (nur Angaben des Briefings
+ * und des Meetings vom 21.12.2026), die Abgrenzung zu elektronischen Systemen, die zwei Wege als gleich große Karten,
+ * Messhilfe, das Preisraster als
  * lesbare Tabellen und Beispiele. Jede Zahl kommt aus den Daten (`getAbusMagtec`), die Messhilfe aus dem
  * Zylinderkatalog. Solange die Inhaberin die Preise nicht freigegeben hat, steht überall „Preise in Abstimmung,
  * Bestellung bald möglich“, und die Wege enden in einer kostenlosen Anfrage.
@@ -54,24 +59,11 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 const ROUTE = 'abus-magtec';
 const NAME = 'ABUS Magtec.1500';
 
-/** Die zwei Bestellwege mit Wortlaut und Zielen der Bestellwege (bisher `components/abus-magtec/wege.tsx`). */
-const WEGE = [
-  {
-    titel: 'Einzelschließung',
-    satz: 'Jeder Zylinder hat seine eigene Schließung. Die Schlüssel gehören zum jeweiligen Zylinder.',
-    beispiel: 'Beispiel: Die Bürotür öffnet nicht mit dem Kellerschlüssel.',
-    knopf: 'Einzelschließung zusammenstellen',
-    href: '/abus-magtec/einzelschliessung',
-  },
-  {
-    titel: 'Gleichschließende Gruppe',
-    satz:
-      'Mehrere Zylinder einer Gruppe schließen mit demselben Schlüssel. Die Schlüssel gehören zur Gruppe; mehrere getrennte Gruppen sind möglich.',
-    beispiel: 'Beispiel: Haustür, Garage und Nebentür mit einem Schlüssel.',
-    knopf: 'Gleichschließende Gruppe zusammenstellen',
-    href: '/abus-magtec/gleichschliessend',
-  },
-];
+/** Breite der Schnittansicht für die Bilder des Medien-Pakets. */
+const SCHNITT_SIZES = '(min-width: 1024px) 700px, calc(100vw - 56px)';
+
+/** ABUS Bravus (REQ-25): nur sachlich genannt, ohne eigenes Angebot; der Weg ist die Anfrage. */
+const BRAVUS_ANFRAGE = '/service-und-termin/anfrage?thema=gleichschliessende-zylinder&artikel=ABUS%20Bravus';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
@@ -80,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       page?.seo.description
       ?? 'ABUS Magtec.1500: mechanische Profilzylinder mit Magnettechnologie im Schlüssel, als Einzelschließung '
-        + 'oder gleichschließende Gruppe nach Ihren Maßen.',
+        + 'oder Sperrschließung nach Ihren Maßen.',
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
@@ -169,7 +161,7 @@ export default async function AbusMagtecSeite() {
       <JsonLd
         data={pageGraphSchema({
           path: `/${ROUTE}`,
-          name: page?.headline ?? `${NAME}: Einzelschließung oder gleichschließend`,
+          name: page?.headline ?? MAGTEC_TITEL,
           service: { name: `${NAME} Schließzylinder nach Maß`, description: kurztext },
           description: page?.seo.description,
           crumbs,
@@ -181,16 +173,16 @@ export default async function AbusMagtecSeite() {
         art="themenwelt"
         bild={{ foto: kopfFoto }}
         eyebrow={bestaetigt ? PROCESS_LABELS.direktkauf.label : PROCESS_LABELS['gefuehrte-anfrage'].label}
-        title={page?.headline ?? `${NAME}: Einzelschließung oder gleichschließend`}
+        title={page?.headline ?? MAGTEC_TITEL}
         lead={kurztext}
         crumbs={crumbs}
         actions={
           <>
-            <ButtonLink href="/abus-magtec/einzelschliessung" size="lg" pfeil className="w-full sm:w-auto">
+            <ButtonLink href={MAGTEC_POSITION.einzel.konfigurator} size="lg" pfeil className="w-full sm:w-auto">
               Einzelschließung
             </ButtonLink>
-            <PfeilLink href="/abus-magtec/gleichschliessend" variante="sektion">
-              Gleichschließend
+            <PfeilLink href={MAGTEC_POSITION.sperr.konfigurator} variante="sektion">
+              Sperrschließung
             </PfeilLink>
           </>
         }
@@ -218,15 +210,16 @@ export default async function AbusMagtecSeite() {
       <Section id="wege" labelledBy="wege-titel" tight>
         <SectionHeading
           id="wege-titel"
-          title="Einzelschließung oder gleichschließende Gruppe?"
+          title="Einzelschließung oder Sperrschließung?"
           lead={
             bestaetigt
               ? 'Die Frage ist, welche Türen mit demselben Schlüssel schließen sollen. Beide Wege enden mit einer vollständigen Übersicht und erst dann im Warenkorb.'
               : 'Die Frage ist, welche Türen mit demselben Schlüssel schließen sollen. Beide Wege enden mit einer vollständigen Übersicht. Solange die Preise in Abstimmung sind, schicken Sie sie uns als kostenlose Anfrage.'
           }
         />
+        <SperrschliessungErklaerung anfrage={MAGTEC_SONDERANFRAGE} className="mt-8" />
         <ul className="mt-8 grid gap-6 md:grid-cols-2 md:gap-gutter">
-          {WEGE.map((weg) => (
+          {MAGTEC_WEGE.map((weg) => (
             <li key={weg.href} className="flex flex-col rounded-karte border border-border bg-surface p-6 lg:p-8">
               <h3 className="text-title-sm font-semibold text-foreground">{weg.titel}</h3>
               <p className="mt-2 text-small leading-relaxed text-foreground-muted">{weg.satz}</p>
@@ -240,9 +233,12 @@ export default async function AbusMagtecSeite() {
           ))}
         </ul>
         <p className="mt-6 max-w-[797px] text-small leading-relaxed text-foreground-muted">
-          Über diese Wege stellen Sie bis zu {SYSTEM_GRENZEN.einzelZylinder} Zylinder mit eigener Schließung oder bis zu{' '}
-          {SYSTEM_GRENZEN.gruppen} Gruppen mit je bis zu {SYSTEM_GRENZEN.zylinderJeGruppe} Zylindern zusammen. Große
-          objektbezogene Anlagen bleiben auf Anfrage: Dafür gibt es die{' '}
+          Je Zusammenstellung sind bis zu {SYSTEM_GRENZEN.einzelZylinder} Zylinder möglich. Brauchen Sie mehr,{' '}
+          <Link href="/service-und-termin/kontakt" className="font-semibold text-accent hover:underline">
+            schreiben Sie uns kurz
+          </Link>
+          , wir erstellen ein individuelles Angebot. Sollen Schlüssel nur einige Türen öffnen, ist das eine Schließanlage.
+          Dafür gibt es die{' '}
           <Link href="/schliessanlagen" className="font-semibold text-accent hover:underline">
             kostenlose Anfrage für Schließanlagen
           </Link>
@@ -288,6 +284,32 @@ export default async function AbusMagtecSeite() {
           </div>
         </div>
 
+        {/* Modularer Aufbau (REQ-25): Zeichnung ohne Stifte, denn Magtec arbeitet mit Magnettechnologie im Schlüssel. */}
+        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
+          <SchnittAnsicht
+            aussen={
+              <Medienbild id="Z02" sizes={SCHNITT_SIZES} ohneZeile>
+                <ModulzylinderAussen title="Modularer Doppelzylinder von der Seite, in der Mitte der Schließbart." />
+              </Medienbild>
+            }
+            schnitt={
+              <Medienbild id="Z02-X" sizes={SCHNITT_SIZES} ohneZeile>
+                <ModulzylinderSchnitt title="Derselbe Doppelzylinder im Schnitt: Module zu beiden Seiten sitzen auf einem durchgehenden Steg aus Stahl." />
+              </Medienbild>
+            }
+            unterschrift="Schema, nicht maßstäblich."
+            className="lg:col-span-7"
+          />
+          <div className="lg:col-span-5">
+            <h3 className="text-title-sm font-semibold text-foreground">Modular mit Stahlsteg</h3>
+            <p className="mt-2 text-body leading-relaxed text-foreground">{daten.hinweise.stahlsteg}</p>
+            <h3 id="falsch-gemessen" className="mt-6 scroll-mt-28 text-title-sm font-semibold text-foreground">
+              Falsch gemessen?
+            </h3>
+            <p className="mt-2 text-body leading-relaxed text-foreground">{daten.hinweise.umbau}</p>
+          </div>
+        </div>
+
         <h3 className="mt-12 text-title-sm font-semibold text-foreground">Ausführungen und Maße</h3>
         <ul className="mt-4 border-t border-border">
           {daten.ausfuehrungen.map((a) => (
@@ -308,6 +330,11 @@ export default async function AbusMagtecSeite() {
                     {a.festesInnenMm !== undefined && <>, andere Seite fest {formatMillimeter(a.festesInnenMm)}</>}
                   </>
                 )}
+                {kurzmassPreise(daten, a).map(({ masse, preis }) => (
+                  <span key={preis} className="mt-1 block">
+                    Verkürzt <span className="text-foreground">{masse}</span>: {preis}
+                  </span>
+                ))}
               </p>
               <p className="text-small text-foreground-muted md:col-span-3 md:text-right">
                 ab <span className="font-semibold tabular-nums text-foreground">{formatCents(abPreisCents(daten, a))}</span>
@@ -317,22 +344,31 @@ export default async function AbusMagtecSeite() {
         </ul>
         <p className="mt-3 text-small text-foreground-muted">
           {daten.hinweise.sondermasse}{' '}
+          <Link href={MAGTEC_POSITION.einzel.konfigurator} className="font-semibold text-accent hover:underline">
+            Sondermaß im Konfigurator eintragen
+          </Link>{' '}
+          oder{' '}
           <Link href={MAGTEC_SONDERANFRAGE} className="font-semibold text-accent hover:underline">
-            Sondermaß oder andere Ausführung anfragen
+            andere Ausführung anfragen
           </Link>
         </p>
         <PreisHinweis alle className="mt-3" />
+
+        <h3 className="mt-12 text-title-sm font-semibold text-foreground">ABUS Bravus</h3>
+        <p className="mt-2 max-w-[797px] text-body leading-relaxed text-foreground">
+          Auch das System ABUS Bravus ist modular aufgebaut, mit einem Steg aus Stahl im Zylinder. Verkürzte Zylinder gibt es
+          mit 28/32, 28/37, 28/42 und 28/47&nbsp;mm, danach ab 30/30&nbsp;mm in Schritten von 5&nbsp;mm. Die Not- und
+          Gefahrenfunktion gibt es auch bei diesen Maßen. ABUS Bravus bieten wir auf Anfrage an.
+        </p>
+        <PfeilLink href={BRAVUS_ANFRAGE} className="mt-1">
+          ABUS Bravus anfragen
+        </PfeilLink>
       </Section>
 
       <Section id="messen" labelledBy="messen-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
-            {/* Kleine Zeichnung neben dem Messhilfe-Text (DE-06, Runde 5); die Messfigur mit Maß A und B bleibt
-                (A-092-41). Ohne Bild im Register steht nur die Überschrift. */}
-            <div className="flex items-start gap-6">
-              <SectionHeading id="messen-titel" title={katalog.measuringInfo.title} lead={katalog.measuringInfo.body} />
-              <KleineZeichnung bildId="DE-06" groesse={112} className="ml-auto" />
-            </div>
+            <SectionHeading id="messen-titel" title={katalog.measuringInfo.title} lead={katalog.measuringInfo.body} />
             <ol className="mt-4 border-t border-border">
               {SCHRITTE.map((schritt) => (
                 <li key={schritt.title} className="border-b border-border py-5">
@@ -348,7 +384,10 @@ export default async function AbusMagtecSeite() {
             </ul>
             <Alert tone="warning" title="Maße vor dem Absenden prüfen" className="mt-7">
               Die Zylinder werden nach Ihren Angaben gefertigt. Ein zu kurzer Zylinder lässt sich nicht sicher schließen, ein
-              zu langer steht vor.
+              zu langer steht vor.{' '}
+              <a href="#falsch-gemessen" className="font-semibold text-accent hover:underline">
+                Was gilt, wenn Sie falsch gemessen haben
+              </a>
             </Alert>
             <Link
               href="/ratgeber/zylinder-richtig-ausmessen"
@@ -377,23 +416,27 @@ export default async function AbusMagtecSeite() {
           </Alert>
         )}
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-gutter">
-          <dl className="border-t border-border text-small">
-            {[
-              { label: 'Doppelzylinder Standard 30/30 mm', value: formatCents(r.doppelzylinderCents) },
-              { label: 'Aufpreis Not- und Gefahrenfunktion (Doppelzylinder)', value: `+ ${formatCents(r.gefahrenfunktionAufpreisCents)}` },
-              { label: 'Knaufzylinder 30/30 mm', value: formatCents(r.knaufzylinderCents) },
-              { label: 'Halbzylinder 30/10 mm', value: formatCents(r.halbzylinderCents) },
-              { label: 'Je 5 mm Verlängerung und verlängerter Seite', value: `+ ${formatCents(r.verlaengerungJeStufeUndSeiteCents)}` },
-              { label: 'Schlüssel je Zylinder', value: `${r.schluesselInklusive} enthalten` },
-              { label: 'Zusätzlicher Schlüssel bei gemeinsamer Bestellung', value: formatCents(r.schluesselCents) },
-              { label: 'Einzelschlüssel bei späterer berechtigter Nachbestellung (Anfrage)', value: formatCents(daten.nachbestellungSchluesselCents) },
-            ].map((zeile) => (
-              <div key={zeile.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border py-3">
-                <dt className="text-foreground-muted">{zeile.label}</dt>
-                <dd className="whitespace-nowrap font-semibold tabular-nums text-foreground">{zeile.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div>
+            <dl className="border-t border-border text-small">
+              {[
+                { label: 'Doppelzylinder Standard 30/30 mm', value: formatCents(r.doppelzylinderCents) },
+                { label: 'Aufpreis Not- und Gefahrenfunktion (Doppelzylinder)', value: `+ ${formatCents(r.gefahrenfunktionAufpreisCents)}` },
+                { label: 'Knaufzylinder 30/30 mm', value: formatCents(r.knaufzylinderCents) },
+                { label: 'Halbzylinder 30/10 mm', value: formatCents(r.halbzylinderCents) },
+                { label: 'Je 5 mm Verlängerung und verlängerter Seite', value: `+ ${formatCents(r.verlaengerungJeStufeUndSeiteCents)}` },
+                { label: 'Schlüssel je Zylinder', value: `${r.schluesselInklusive} enthalten` },
+                { label: 'Zusätzlicher Schlüssel bei gemeinsamer Bestellung', value: formatCents(r.schluesselCents) },
+                { label: 'Einzelschlüssel bei späterer berechtigter Nachbestellung (Anfrage)', value: formatCents(daten.nachbestellungSchluesselCents) },
+              ].map((zeile) => (
+                <div key={zeile.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border py-3">
+                  <dt className="text-foreground-muted">{zeile.label}</dt>
+                  <dd className="whitespace-nowrap font-semibold tabular-nums text-foreground">{zeile.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {/* Erstauslieferung und Nachbestellung (REQ-28), derselbe Satz wie im Konfigurator am Schlüsselfeld. */}
+            <p className="mt-4 text-small leading-relaxed text-foreground-muted">{nachbestellHinweis(daten)}</p>
+          </div>
 
           <div>
             <h3 className="text-caption font-semibold text-foreground-muted">Preisbeispiele je Zylinder</h3>
@@ -446,6 +489,11 @@ export default async function AbusMagtecSeite() {
             Nachbestellung anfragen
           </Link>
         </Alert>
+        <p className="mt-4 text-small text-foreground-muted">
+          <a href="#preise" className="inline-flex min-h-touch items-center font-semibold text-accent hover:underline">
+            Was ein nachbestellter Schlüssel kostet
+          </a>
+        </p>
       </Section>
 
       <Section tone="muted" tight labelledBy="fragen-titel">

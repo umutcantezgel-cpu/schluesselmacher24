@@ -204,7 +204,7 @@ describe('Freigabe-Mail mit Link zur Terminbuchung', () => {
 
     expect(gesendet).toHaveLength(1);
     const { betreff, text } = gesendet[0];
-    expect(betreff).toBe('Ihre Anfrage SM24-A-2026-0021 ist geprüft: Termin jetzt buchen');
+    expect(betreff).toBe('Autoschlüssel: Anfrage geprüft, Termin jetzt buchen (SM24-A-2026-0021)');
     const link = text.match(/https?:\/\/\S+\/autoschluessel\/termin-buchen\/42\?t=([\w-]+)/);
     expect(link).not.toBeNull();
     for (const teil of [formatCents(34_900), formatCents(4_990), formatCents(29_910), 'bar oder mit Karte', 'Bitte das Fahrzeug mitbringen.', 'Zweitschlüssel anfertigen', 'Volkswagen Golf', '2018']) {

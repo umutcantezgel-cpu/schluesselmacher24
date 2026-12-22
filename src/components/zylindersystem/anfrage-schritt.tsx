@@ -3,12 +3,12 @@
 import Link from 'next/link';
 
 import type { SubmitInput, SubmitResult } from '@/lib/actions/records';
-import { formatCents } from '@/lib/format';
 import type { ContactDetails } from '@/lib/types';
 import { SCHRITTE_NACH_ART } from '@/lib/wege/naechste-schritte-listen';
 import { SYSTEM_ANFRAGE_QUELLE, SYSTEM_NOTIZ_HOECHSTENS } from '@/lib/zylindersystem/anfrage';
-import type { SystemAufstellung } from '@/lib/zylindersystem/kern';
+import { summeText, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemBestellung, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
 import { TextArea, TextInput } from '@/components/forms/controls';
 import type { FormularSchutzHandle } from '@/components/forms/formular-schutz';
@@ -16,23 +16,24 @@ import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 
 /*
- * Kostenlose Anfrage mit der vollständigen Zusammenstellung (Paket B28-MAGTEC-01): Solange die Preise eines
- * Zylindersystems nicht freigegeben sind, endet der Konfigurator hier statt im Warenkorb. Kontakt, Nachricht
- * und Einwilligung wie beim Schließplan-Planer; der Server prüft die Zusammenstellung selbst und baut den
- * Vorgang neu (`systemAnfrageVorgang`). Der Kunde gibt nichts doppelt ein.
+ * Kostenlose Anfrage mit der vollständigen Zusammenstellung (Paket B28-MAGTEC-01): Hier endet der Konfigurator statt
+ * im Warenkorb, solange die Preise eines Zylindersystems nicht freigegeben sind oder ein Zylinder keinen Preis hat
+ * (verkürzt, Sondermaß; REQ-24, REQ-25). Kontakt, Nachricht und Einwilligung wie bei den übrigen Anfragen; der Server
+ * prüft die Zusammenstellung selbst und baut den Vorgang neu (`systemAnfrageVorgang`).
  */
 
-/** Wie der Konfigurator abschließt: Warenkorb (Preise freigegeben) oder kostenlose Anfrage. */
-export type SystemAbschluss =
-  | { art: 'warenkorb'; inDenWarenkorb: (bestellung: SystemBestellung, summeCents: number) => void }
-  | {
-      art: 'anfrage';
-      /** Server-Aktion `submitRecord`; vom Aufrufer gereicht, damit dieser Baustein keine Server-Abhängigkeit lädt. */
-      senden: (eingabe: SubmitInput) => Promise<SubmitResult>;
-      schutz: FormularSchutzHandle;
-    };
+/** Wie der Konfigurator abschließt: in den Warenkorb oder als kostenlose Anfrage (`useSystemAbschluss`). */
+export interface SystemAbschluss {
+  /** Nur für Zusammenstellungen mit Preis; ob sie einen haben, entscheidet der Ablauf aus den Daten. */
+  inDenWarenkorb: (bestellung: SystemBestellung, summeCents: number) => void;
+  /** Server-Aktion `submitRecord`; vom Aufrufer gereicht, damit dieser Baustein keine Server-Abhängigkeit lädt. */
+  senden: (eingabe: SubmitInput) => Promise<SubmitResult>;
+  schutz: FormularSchutzHandle;
+}
 
 export interface SystemAnfrageDaten {
+  /** Freiwillig; fehlt in Zwischenständen von vor dem 22.12.2026. */
+  anrede?: string;
   vorname: string;
   nachname: string;
   firma: string;
@@ -45,6 +46,7 @@ export interface SystemAnfrageDaten {
 }
 
 export const LEERE_ANFRAGE: SystemAnfrageDaten = {
+  anrede: '',
   vorname: '',
   nachname: '',
   firma: '',
@@ -73,6 +75,7 @@ export function anfrageVollstaendig(d: SystemAnfrageDaten | undefined): boolean 
 /** Eingabe für `submitRecord`: Zusammenstellung, Nachricht und Kontakt; Zusammenfassung und Preise bildet der Server. */
 export function anfrageEingabe(daten: ZylinderSystemDaten, bestellung: SystemBestellung, d: SystemAnfrageDaten): Omit<SubmitInput, 'schutz'> {
   const contact: ContactDetails = {
+    ...(d.anrede ? { salutation: d.anrede } : {}),
     firstName: d.vorname.trim(),
     lastName: d.nachname.trim(),
     ...(d.firma.trim() ? { company: d.firma.trim() } : {}),
@@ -110,11 +113,13 @@ export function AnfrageFelder({
     <div className="space-y-5">
       <p className="rounded-karte bg-surface-muted p-5 sm:p-6 text-small leading-relaxed text-foreground-muted">
         Ihre Zusammenstellung: <span className="font-semibold text-foreground">{aufstellung.zylinderAnzahl} Zylinder</span> und{' '}
-        <span className="font-semibold text-foreground">{aufstellung.schluesselGesamt} Schlüssel</span>, laut Preisraster{' '}
-        <span className="whitespace-nowrap font-semibold tabular-nums text-foreground">{formatCents(aufstellung.summeCents)}</span>.
-        {preisHinweis ? ` ${preisHinweis}. Den verbindlichen Preis nennen wir Ihnen im Angebot.` : ''}
+        <span className="font-semibold text-foreground">{aufstellung.schluesselGesamt} Schlüssel</span>,{' '}
+        {aufstellung.summeCents > 0 && 'laut Preisraster '}
+        <span className="font-semibold tabular-nums text-foreground">{summeText(aufstellung)}</span>.
+        {preisHinweis ? ` ${preisHinweis}.` : ''} Den verbindlichen Preis nennen wir Ihnen im Angebot.
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
+        <AnredeFeld wert={wert.anrede ?? ''} onAendern={(anrede) => setze({ anrede })} className="sm:col-span-2 sm:max-w-xs" />
         <Field label="Vorname" required>
           {({ id }) => <TextInput id={id} autoComplete="given-name" value={wert.vorname} onChange={(e) => setze({ vorname: e.target.value })} />}
         </Field>
@@ -140,7 +145,7 @@ export function AnfrageFelder({
         <Field label="Ort (freiwillig)">
           {({ id }) => <TextInput id={id} autoComplete="address-level2" value={wert.ort} onChange={(e) => setze({ ort: e.target.value })} />}
         </Field>
-        <Field label="Nachricht (freiwillig)" className="sm:col-span-2" hint="Zum Beispiel Wunschtermin, Fragen zu Maßen oder ein Sondermaß.">
+        <Field label="Nachricht (freiwillig)" className="sm:col-span-2" hint="Zum Beispiel Wunschtermin oder Fragen zu den Maßen.">
           {({ id, describedBy }) => (
             <TextArea id={id} rows={3} aria-describedby={describedBy} value={wert.notiz} maxLength={SYSTEM_NOTIZ_HOECHSTENS} onChange={(e) => setze({ notiz: e.target.value })} />
           )}

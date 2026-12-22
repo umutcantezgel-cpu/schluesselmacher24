@@ -38,13 +38,14 @@ describe('schrittGueltig · nachricht', () => {
     expect(schrittGueltig(daten({ anliegen: 'Etwas Fremdes' as never }), 'nachricht')).toBe(false);
   });
 
-  it('verlangt mindestens 10 Zeichen', () => {
-    expect(schrittGueltig(daten({ nachricht: 'a'.repeat(9) }), 'nachricht')).toBe(false);
-    expect(schrittGueltig(daten({ nachricht: 'a'.repeat(10) }), 'nachricht')).toBe(true);
+  it('verlangt eine Nachricht, ein Zeichen genügt (REQ-09)', () => {
+    expect(schrittGueltig(daten({ nachricht: '' }), 'nachricht')).toBe(false);
+    expect(schrittGueltig(daten({ nachricht: 'a' }), 'nachricht')).toBe(true);
   });
 
   it('zählt Leerzeichen am Rand nicht mit', () => {
-    expect(schrittGueltig(daten({ nachricht: `   ${'a'.repeat(9)}   ` }), 'nachricht')).toBe(false);
+    expect(schrittGueltig(daten({ nachricht: '      ' }), 'nachricht')).toBe(false);
+    expect(schrittGueltig(daten({ nachricht: `   ${'a'.repeat(2000)}   ` }), 'nachricht')).toBe(true);
   });
 
   it('erlaubt höchstens 2000 Zeichen', () => {
@@ -72,9 +73,10 @@ describe('schrittGueltig · kontakt', () => {
     expect(schrittGueltig(daten({ antwortweg: '' }), 'kontakt')).toBe(false);
   });
 
-  it('verlangt Vor- und Nachnamen', () => {
+  it('verlangt Vor- und Nachnamen, ein Zeichen genügt (REQ-08)', () => {
     expect(schrittGueltig(daten({ vorname: '' }), 'kontakt')).toBe(false);
-    expect(schrittGueltig(daten({ nachname: ' M ' }), 'kontakt')).toBe(false);
+    expect(schrittGueltig(daten({ nachname: '  ' }), 'kontakt')).toBe(false);
+    expect(schrittGueltig(daten({ vorname: 'X', nachname: ' M ' }), 'kontakt')).toBe(true);
   });
 
   it('verlangt eine E-Mail-Adresse im Muster', () => {
@@ -105,7 +107,7 @@ describe('schrittGueltig · absenden', () => {
   });
 
   it('ist ungültig, sobald ein Schritt davor ungültig ist', () => {
-    expect(schrittGueltig(daten({ nachricht: 'zu kurz' }), 'absenden')).toBe(false);
+    expect(schrittGueltig(daten({ nachricht: ' ' }), 'absenden')).toBe(false);
     expect(schrittGueltig(daten({ vorname: '' }), 'absenden')).toBe(false);
   });
 });
@@ -146,5 +148,10 @@ describe('kontaktZusammenfassung', () => {
   it('baut den Namen mit Anrede, ohne doppelte Leerzeichen', () => {
     const kontakt = kontaktZusammenfassung(daten({ anrede: 'Frau' }))[1];
     expect(kontakt.rows.find((r) => r.label === 'Name')?.value).toBe('Frau Erika Muster');
+  });
+
+  it('schreibt „Divers“ nicht vor den Namen (REQ-58)', () => {
+    const kontakt = kontaktZusammenfassung(daten({ anrede: 'Divers' }))[1];
+    expect(kontakt.rows.find((r) => r.label === 'Name')?.value).toBe('Erika Muster');
   });
 });

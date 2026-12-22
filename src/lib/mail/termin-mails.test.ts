@@ -48,7 +48,7 @@ describe('Termin-Erinnerung', () => {
   const mail = kundeErinnerung({ vorgang: termin(), kontext });
 
   it('nennt Datum, Uhrzeit, Dauer, Werkstatt mit Fahrzeug und Telefon', () => {
-    expect(mail.betreff).toBe('Erinnerung an Ihren Termin am 27.10.2026 um 10:00 Uhr (SM24-T-2026-0007)');
+    expect(mail.betreff).toBe('Autoschlüssel: Erinnerung an Ihren Termin am 27.10.2026 um 10:00 Uhr (SM24-T-2026-0007)');
     expect(mail.text).toContain('Guten Tag Erika Muster,');
     expect(mail.text).toContain('Termin: Dienstag, 27. Oktober 2026, 10:00 Uhr');
     expect(mail.text).toContain('Dauer: 1 Std. 30 Min.');
@@ -125,7 +125,7 @@ describe('Rückruf empfohlen (Team)', () => {
   const mail = betriebRueckrufEmpfohlen({ vorgang: termin({ status: 'storniert' }), adminUrl: 'https://schluesselmacher24.de/admin/collections/vorgaenge/42', kontext });
 
   it('nennt Vorgangsnummer, Name, Telefon, Fahrzeug und Leistung', () => {
-    expect(mail.betreff).toBe('Rückruf empfohlen: Anzahlung nicht eingegangen – SM24-T-2026-0007');
+    expect(mail.betreff).toBe('Autoschlüssel: Rückruf empfohlen, Anzahlung nicht eingegangen (SM24-T-2026-0007)');
     expect(mail.text).toContain('Vorgangsnummer: SM24-T-2026-0007');
     expect(mail.text).toContain('Name: Erika Muster');
     expect(mail.text).toContain('Telefon: 0301234567');
@@ -153,7 +153,7 @@ describe('Anzahlung nicht eingegangen, Termin bleibt (Team, E-60)', () => {
   const mail = betriebAnzahlungOffen({ vorgang: termin({ status: 'terminiert' }), adminUrl: 'https://schluesselmacher24.de/admin/collections/vorgaenge/42', kontext });
 
   it('sagt, dass der Termin bleibt und der Kunde keine automatische Mail bekam', () => {
-    expect(mail.betreff).toBe('Anzahlung nicht eingegangen, Termin bleibt: SM24-T-2026-0007');
+    expect(mail.betreff).toBe('Autoschlüssel: Anzahlung nicht eingegangen, Termin bleibt (SM24-T-2026-0007)');
     expect(mail.text).toContain('nicht automatisch storniert');
     expect(mail.text).toContain('keine automatische');
     expect(mail.text).toContain('Telefon: 0301234567');

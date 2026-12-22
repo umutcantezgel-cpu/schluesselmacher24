@@ -98,7 +98,8 @@ describe('schrittGueltig', () => {
 
   it('prüft den Kontakt: Namen, E-Mail, Telefon, Postleitzahl', () => {
     expect(schrittGueltig(GUELTIG, 'kontakt', JAHR)).toBe(true);
-    expect(schrittGueltig({ ...GUELTIG, vorname: 'A' }, 'kontakt', JAHR)).toBe(false);
+    expect(schrittGueltig({ ...GUELTIG, vorname: 'A' }, 'kontakt', JAHR)).toBe(true);
+    expect(schrittGueltig({ ...GUELTIG, vorname: ' ' }, 'kontakt', JAHR)).toBe(false);
     expect(schrittGueltig({ ...GUELTIG, nachname: '' }, 'kontakt', JAHR)).toBe(false);
     expect(schrittGueltig({ ...GUELTIG, email: 'anna@' }, 'kontakt', JAHR)).toBe(false);
     expect(schrittGueltig({ ...GUELTIG, telefon: '12' }, 'kontakt', JAHR)).toBe(false);
@@ -106,11 +107,15 @@ describe('schrittGueltig', () => {
     expect(schrittGueltig({ ...GUELTIG, plz: '', ort: '' }, 'kontakt', JAHR)).toBe(true);
   });
 
-  it('verlangt im Schritt Kontakt eine kurze Beschreibung des Anliegens (FA-KERN-02)', () => {
-    expect(schrittGueltig({ ...GUELTIG, beschreibung: '' }, 'kontakt', JAHR)).toBe(false);
-    expect(schrittGueltig({ ...GUELTIG, beschreibung: 'Zu kurz' }, 'kontakt', JAHR)).toBe(false);
-    expect(schrittGueltig({ ...GUELTIG, beschreibung: ' '.repeat(30) }, 'kontakt', JAHR)).toBe(false);
-    expect(schrittGueltig({ ...GUELTIG, beschreibung: 'x'.repeat(20) }, 'kontakt', JAHR)).toBe(true);
+  it('die Beschreibung ist freiwillig, nur die Obergrenze zählt (REQ-09)', () => {
+    for (const beschreibung of ['', ' '.repeat(30), 'x', 'x'.repeat(2000)]) {
+      expect(schrittGueltig({ ...GUELTIG, beschreibung }, 'kontakt', JAHR), `${beschreibung.length} Zeichen`).toBe(true);
+    }
+    expect(schrittGueltig({ ...GUELTIG, beschreibung: 'x'.repeat(2001) }, 'kontakt', JAHR)).toBe(false);
+    // Leer steht im Vorgang nie als leere Zeile.
+    const zeile = gehaeuseZusammenfassung({ ...GUELTIG, beschreibung: '  ' })[0].rows.find((z) => z.label === 'Ihr Anliegen');
+    expect(zeile?.value).toBe('kein Anliegen angegeben');
+    expect(payloadAus({ ...GUELTIG, beschreibung: '  ' }).beschreibung).toBe('');
   });
 });
 
@@ -122,6 +127,13 @@ describe('gehaeuseZusammenfassung', () => {
     expect(teile[0].rows.find((z) => z.label === 'Tasten am Schlüssel')?.value).toBe('3 oder 4 Tasten');
     expect(teile[1].rows.find((z) => z.label === 'Name')?.value).toBe('Anna Beispiel');
     expect(teile[1].rows.find((z) => z.label === 'Anschrift')?.value).toBe('35576 Wetzlar');
+  });
+
+  it('nennt den Namen mit Anrede, „Divers“ nie davor (REQ-58)', () => {
+    const name = (anrede: string) => gehaeuseZusammenfassung({ ...GUELTIG, anrede })[1].rows.find((z) => z.label === 'Name')?.value;
+    expect(name('Frau')).toBe('Frau Anna Beispiel');
+    expect(name('Divers')).toBe('Anna Beispiel');
+    expect(kontaktAus({ ...GUELTIG, anrede: 'Divers' }).salutation).toBe('Divers');
   });
 
   it('zeigt „Gewünschte Leistung“ direkt vor „Ihr Anliegen“ (FA-SHOP-02C)', () => {

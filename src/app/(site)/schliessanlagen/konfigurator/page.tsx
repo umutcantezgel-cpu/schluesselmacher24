@@ -5,12 +5,16 @@ import { getBildstellen, getCollection, getPageContent, getSettings } from '@/li
 import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
-import { objektartAusAdresse } from '@/lib/projektanfrage/schliessanlage';
+import { bauformenAusKatalog, lieferprofilAus, objektartAusAdresse } from '@/lib/projektanfrage/schliessanlage';
+import { kartenLink } from '@/lib/kartenlink';
+import { sitzZeilen } from '@/lib/rechtliches/firma';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { MusterAnlage } from '@/components/schliessanlagen/muster-anlage';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { GlyphPlus } from '@/components/visual/glyphen/plus';
 import { SeitenMotiv } from '@/components/ui/motivbild';
-import { ProjektKonfigurator, type DoorTypeOption } from './projekt-konfigurator';
+import { ProjektKonfigurator } from './projekt-konfigurator';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
 
@@ -22,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.seo.title ?? 'Schließanlage: Projekt erfassen',
     description:
       page?.seo.description
-      ?? 'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen in zehn Frageblöcken. Am Ende sehen Sie '
+      ?? 'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen Schritt für Schritt. Am Ende sehen Sie '
         + 'eine Zusammenfassung, die wir als Projektbericht übernehmen.',
     ...seoAdresse(page?.seo, { canonical: '/schliessanlagen/konfigurator' }),
   };
@@ -31,12 +35,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SchliessanlagenKonfiguratorPage(props: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const [page, catalog, alleFotos, suche] = await Promise.all([
+  const [page, catalog, alleFotos, settings, suche] = await Promise.all([
     getPageContent(ROUTE),
     getCollection('cylinderCatalog'),
     getBildstellen(),
+    getSettings(),
     props.searchParams,
   ]);
+  const karte = kartenLink(settings.company);
   // Objektart aus dem Link der Branchenseiten (M4); nur bekannte Kennungen.
   const objektart = objektartAusAdresse(suche.objekt);
   // Nur die Fotos der vier Infokästen mit Zeichnung (FA-INHALT-04), nicht alle Bildstellen.
@@ -46,17 +52,6 @@ export default async function SchliessanlagenKonfiguratorPage(props: {
     'schliessanlagen-sicherungskarte',
     'schliessanlagen-konfigurator-hauptschluessel',
   ]);
-
-  // Bauformen kommen aus der Datenschicht — hier ohne Preisangaben.
-  const doorTypes: DoorTypeOption[] = catalog.forms
-    .filter((form) => form.active)
-    .map((form) => ({
-      id: form.id,
-      label: form.label,
-      description: form.description,
-      measureLabels: form.measureLabels,
-      info: form.info,
-    }));
 
   const process = PROCESS_LABELS.projektkonfigurator;
 
@@ -76,19 +71,30 @@ export default async function SchliessanlagenKonfiguratorPage(props: {
         title={page?.headline ?? 'Projektkonfigurator Schließanlage'}
         lead={
           page?.subline
-          ?? 'Zehn Blöcke, mobil bedienbar. Sie können jederzeit unterbrechen — Ihr Zwischenstand '
-            + 'bleibt in diesem Browser erhalten.'
+          ?? 'Schritt für Schritt zum Angebot. Ihr Zwischenstand bleibt in diesem Browser erhalten.'
         }
         crumbs={crumbs}
       />
 
       <Section tight>
+        {/* Zugeklappt, damit das Werkzeug oben bleibt (REQ-38) */}
+        <details className="group mb-8 border-y border-border">
+          <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-3 text-body font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+            Beispiel ansehen: So sieht ein Schließplan aus
+            <GlyphPlus size={20} className="shrink-0 text-accent group-open:rotate-45" />
+          </summary>
+          <div className="pb-6">
+            <MusterAnlage kompakt />
+          </div>
+        </details>
         <ProjektKonfigurator
-          hilfe={hilfeAus(await getSettings())}
-          doorTypes={doorTypes}
+          hilfe={hilfeAus(settings)}
+          doorTypes={bauformenAusKatalog(catalog)}
           measuringInfo={catalog.measuringInfo}
           bildstellen={fotos}
           vorbelegung={objektart ? { objektart } : undefined}
+          anfahrt={karte ? { zeilen: sitzZeilen(settings.company), href: karte } : undefined}
+          lieferprofil={lieferprofilAus(settings.keyProfile)}
         />
       </Section>
 
@@ -98,14 +104,14 @@ export default async function SchliessanlagenKonfiguratorPage(props: {
         <ul className="mt-8 grid border-t border-border md:grid-cols-2">
           {[
             {
-              href: '/schliessanlagen/konfigurator/schliessplan',
-              label: 'Schließplan selbst anlegen',
-              body: 'Türen und Schlüssel anlegen und ankreuzen, wer welche Tür schließt; eine Sperrschließung direkt bestellen.',
+              href: '/schliessanlagen/schliessplan-vorlage.pdf',
+              label: 'Schließplan zum Ausfüllen (PDF)',
+              body: 'Zum Ausdrucken oder Ausfüllen am Bildschirm.',
             },
             {
               href: '/schliessanlagen#systeme',
               label: 'Systeme im Vergleich',
-              body: 'Gleichschließung, Zentralschloss, Hauptschlüssel und Generalhauptschlüssel.',
+              body: 'Hauptschlüsselanlage, Generalhauptschlüsselanlage und erweiterbare Anlage.',
             },
             {
               href: '/gleichschliessende-zylinder',
@@ -132,27 +138,31 @@ export default async function SchliessanlagenKonfiguratorPage(props: {
               label: 'Kontakt',
               body: 'Wenn Sie eine Frage vorab klären möchten.',
             },
-          ].map((link) => (
-            <li key={link.href} className="border-b border-border md:pr-10">
-              <Link
-                href={link.href}
-                className="group flex min-h-touch items-start justify-between gap-6 py-6 focus-visible:rounded-feld focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              >
-                <span className="min-w-0">
-                  <span className="block text-body font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
-                    {link.label}
+          ].map((link) => {
+            // Das PDF ist eine Datei, keine Seite: einfacher Link ohne Vorladen und Seitenwechsel.
+            const Ziel = link.href.endsWith('.pdf') ? 'a' : Link;
+            return (
+              <li key={link.href} className="border-b border-border md:pr-10">
+                <Ziel
+                  href={link.href}
+                  className="group flex min-h-touch items-start justify-between gap-6 py-6 focus-visible:rounded-feld focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-body font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
+                      {link.label}
+                    </span>
+                    <span className="mt-2 block max-w-measure text-small text-foreground-muted">
+                      {link.body}
+                    </span>
                   </span>
-                  <span className="mt-2 block max-w-measure text-small text-foreground-muted">
-                    {link.body}
-                  </span>
-                </span>
-                <GlyphPfeilRechts
-                  size={18}
-                  className="mt-1 shrink-0 text-accent transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1"
-                />
-              </Link>
-            </li>
-          ))}
+                  <GlyphPfeilRechts
+                    size={18}
+                    className="mt-1 shrink-0 text-accent transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1"
+                  />
+                </Ziel>
+              </li>
+            );
+          })}
         </ul>
       </Section>
     </>

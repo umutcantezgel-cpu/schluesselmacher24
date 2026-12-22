@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
+import { formatCents } from '@/lib/format';
 import { ausfuehrungsName, stueckpreisCents } from '@/lib/zylindersystem/kern';
 
 /*
@@ -12,6 +13,21 @@ import { ausfuehrungsName, stueckpreisCents } from '@/lib/zylindersystem/kern';
 
 const BETRAG = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const euro = (cents: number | null) => (cents === null ? '–' : BETRAG.format(cents / 100));
+
+/**
+ * Verkürzte Maße einer Ausführung als Satzteile, je Preis zusammengefasst (REQ-24): „28/32, 28/37, 28/42 und 28/47 mm“
+ * mit „Preis auf Anfrage“, solange kein Preis in den Daten steht. Ohne verkürzte Maße leer.
+ */
+export function kurzmassPreise(daten: AbusMagtecDaten, a: AbusMagtecDaten['ausfuehrungen'][number]): { masse: string; preis: string }[] {
+  const jePreis = new Map<string, string[]>();
+  for (const { aussenMm, innenMm } of a.kurzmasse ?? []) {
+    const cents = stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm, innenMm });
+    const preis = cents === null ? 'Preis auf Anfrage' : formatCents(cents);
+    jePreis.set(preis, [...(jePreis.get(preis) ?? []), `${aussenMm}/${innenMm}`]);
+  }
+  const liste = new Intl.ListFormat('de-DE');
+  return [...jePreis].map(([preis, masse]) => ({ masse: `${liste.format(masse)}\u00a0mm`, preis }));
+}
 
 const KOPF = 'px-3 py-2 text-left text-caption font-semibold text-foreground-muted';
 const ZELLE = 'px-3 py-2 text-right text-small font-semibold tabular-nums text-foreground';
@@ -66,6 +82,11 @@ export function MagtecPreistabellen({ daten }: { daten: AbusMagtecDaten }) {
                 </tbody>
               </table>
             </Rahmen>
+            {kurzmassPreise(daten, a).map(({ masse, preis }) => (
+              <p key={preis} className="mt-3 text-small text-foreground-muted">
+                Verkürzt {masse}: <span className="font-semibold tabular-nums text-foreground">{preis}</span>
+              </p>
+            ))}
           </div>
         );
       })}

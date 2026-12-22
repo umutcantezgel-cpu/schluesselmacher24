@@ -8,12 +8,15 @@
  * ihre Auswahlwerte und Zahlen wie die Kundenmail; Freitext steht im Vorgangsblatt (PDF) und im Backend.
  */
 
+import { KEIN_ANLIEGEN, istAutoschluesselAnfrage } from '../../autoschluessel-anfrage';
 import { KATEGORIE_LABEL } from '../../druckansichten';
 import type { BusinessRecord } from '../../types';
 import { projektMailZeilen } from '../../projektanfrage/mail';
+import { NACHWEIS_FEHLT, nachweisNachzureichen } from '../../server/unterlagen-pflicht';
 import { dateiBezeichnung } from '../../wege/nachweis';
 import { baueMail, type MailInhalt } from '../html';
 import { ART_LABEL, BEREICH_LABEL, terminZeilen, zahlungsZeilen, type VorlagenKontext } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export interface BetriebNeuerVorgangDaten {
   vorgang: BusinessRecord;
@@ -31,13 +34,26 @@ const ANHANG_ABSATZ: Record<'angehaengt' | 'fehlgeschlagen', string> = {
   fehlgeschlagen: 'Das Vorgangsblatt konnte nicht als PDF erzeugt werden. Im Backend können Sie es abrufen. Kontaktdaten, Angaben und Unterlagen stehen dort.',
 };
 
+/** „Neue Bestellung“, „Neuer Termin“ … */
+const NEU: Record<BusinessRecord['kind'], string> = {
+  bestellung: 'Neue Bestellung',
+  termin: 'Neuer Termin',
+  anfrage: 'Neue Anfrage',
+  projekt: 'Neue Projektanfrage',
+  partner: 'Neue Bewerbung',
+};
+
 export function betriebNeuerVorgang({ vorgang, adminUrl, kontext, anhang }: BetriebNeuerVorgangDaten): MailInhalt {
   const name = [vorgang.contact.firstName, vorgang.contact.lastName].filter(Boolean).join(' ');
   if (vorgang.kind === 'partner') return partnerBewerbung(vorgang, name, adminUrl, kontext);
   // Projektangaben ohne die Zeile „Unterlagen“: Die steht schon unter den Eckdaten (unterlagenZeilen).
   const projekt = projektMailZeilen(vorgang)?.filter(([label]) => label !== 'Unterlagen');
+  const kopf = vorgangskopf(vorgang);
+  // Der Kopf nennt das Formular; wo das Backend den Vorgang unter einem anderen Namen führt, steht der dabei.
+  const ablage = BEREICH_LABEL[vorgang.area] ?? vorgang.area;
   return baueMail({
-    betreff: `Neu: ${ART_LABEL[vorgang.kind]} ${vorgang.reference} – ${BEREICH_LABEL[vorgang.area] ?? vorgang.area}`,
+    kopf,
+    anlass: NEU[vorgang.kind],
     vorschau: `${ART_LABEL[vorgang.kind]} von ${name}`,
     anrede: 'Hallo Team,',
     bausteine: [
@@ -45,13 +61,13 @@ export function betriebNeuerVorgang({ vorgang, adminUrl, kontext, anhang }: Betr
       {
         art: 'felder',
         zeilen: [
-          ['Vorgangsnummer', vorgang.reference],
           ['Art', ART_LABEL[vorgang.kind]],
-          ['Bereich', BEREICH_LABEL[vorgang.area] ?? vorgang.area],
+          ...(ablage === kopf.bereich ? [] : [['Ablage im Backend', ablage] as [string, string]]),
           ['Name', name],
           ...terminZeilen(vorgang, kontext.firma),
           ...zahlungsZeilen(vorgang),
           ...unterlagenZeilen(vorgang),
+          ...autoAnfrageZeilen(vorgang),
         ],
       },
       ...(projekt?.length ? [{ art: 'ueberschrift' as const, text: 'Projektangaben' }, { art: 'felder' as const, zeilen: projekt }] : []),
@@ -76,11 +92,25 @@ export function unterlagenZeilen(vorgang: Pick<BusinessRecord, 'uploads'>): Arra
   return [['Unterlagen', [...anzahl].map(([name, n]) => (n > 1 ? `${name} (${n})` : name)).join(', ')]];
 }
 
+/**
+ * Kostenlose Autoschlüssel-Anfrage: der fehlende Nachweis (REQ-08) und ein leeres Anliegen (REQ-09), damit niemand
+ * danach sucht. Den Text eines Anliegens nennt die Mail nicht; er steht im Vorgangsblatt und im Backend.
+ */
+function autoAnfrageZeilen(vorgang: BusinessRecord): Array<[string, string]> {
+  if (!istAutoschluesselAnfrage(vorgang)) return [];
+  const anliegen = vorgang.payload.note;
+  return [
+    ...(nachweisNachzureichen(vorgang) ? [['Fahrzeugschein', NACHWEIS_FEHLT] as [string, string]] : []),
+    ...(typeof anliegen === 'string' && anliegen.trim() ? [] : [['Anliegen', KEIN_ANLIEGEN] as [string, string]]),
+  ];
+}
+
 /** Bewerbung über „Partner werden“ (Erg. Leitfaden §7): Firma statt Bereich, Hinweis auf die Prüfung. */
 function partnerBewerbung(vorgang: BusinessRecord, name: string, adminUrl: string, kontext: VorlagenKontext): MailInhalt {
   const firma = vorgang.contact.company?.trim();
   return baueMail({
-    betreff: `Neu: Partner-Bewerbung ${vorgang.reference}${firma ? ` – ${firma.slice(0, 80)}` : ''}`,
+    kopf: vorgangskopf(vorgang),
+    anlass: `${NEU.partner}${firma ? `, ${firma.slice(0, 80)}` : ''}`,
     vorschau: `Partner-Bewerbung von ${firma || name}`,
     anrede: 'Hallo Team,',
     bausteine: [
@@ -88,7 +118,6 @@ function partnerBewerbung(vorgang: BusinessRecord, name: string, adminUrl: strin
       {
         art: 'felder',
         zeilen: [
-          ['Vorgangsnummer', vorgang.reference],
           ['Art', ART_LABEL.partner],
           ...(firma ? ([['Firma', firma]] as Array<[string, string]>) : []),
           ['Ansprechpartner', name],

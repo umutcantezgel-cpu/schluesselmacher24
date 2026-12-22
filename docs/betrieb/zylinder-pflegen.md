@@ -80,14 +80,14 @@ Setzen Sie ihn, solange ein Preis nicht geprüft ist. Dann:
 
 - lässt sich keine Zusammenstellung mit diesem Eintrag bestellen, auch nicht aus einem älteren Warenkorb; die Kasse nennt dann den Weg über den Konfigurator in die Anfrage;
 - zeigt die Seite `/gleichschliessende-zylinder` bei diesem Eintrag „Preis auf Anfrage“ statt eines Betrags;
-- zeigt der Konfigurator beim Eintrag „Preis auf Anfrage“ und in Summen „auf Anfrage“. Am Ende gibt es keinen Knopf „In den Warenkorb“, sondern den Knopf und den Link **Zusammenstellung als Anfrage schicken**. Beide führen in den Schließplan-Planer, mit Zylindern, Maßen, Schlüsseln, Ziehschutz, Erweiterung, den übrigen Optionen (etwa Sicherungskarte) und dem gewählten Hersteller. Dort schickt der Kunde seine Zylinder als Anfrage und bekommt von uns ein Angebot. Ist die Zusammenstellung zu groß für einen Link, führt er in die allgemeine Anfrage, und der Kunde nennt seine Angaben dort selbst;
+- zeigt der Konfigurator beim Eintrag „Preis auf Anfrage“ und in Summen „auf Anfrage“. Am Ende gibt es keinen Knopf „In den Warenkorb“, sondern den Knopf und den Link **Zusammenstellung als Anfrage schicken**. Beide führen in die allgemeine Anfrage (`/service-und-termin/anfrage`). Die Zusammenstellung geht nicht mit: Der Kunde nennt Bauform, Maße, Anzahl und Optionen dort selbst und bekommt von uns ein Angebot;
 - bleibt der eingetragene Preis unverändert stehen.
 
 Beim Schlüsselpreis greift der Haken nur, wenn der Kunde mehr Schlüssel wählt, als inklusive sind. Sobald der Preis bestätigt ist, Haken entfernen und speichern; danach ist alles wieder bestellbar.
 
 ## 6. Funktionen und Optionen
 
-- **Funktionen** (etwa Not- und Gefahrenfunktion): **Für Bauformen** legt fest, wo sie wählbar sind. Die Standardfunktion ohne Aufpreis bleibt bitte immer angeboten.
+- **Funktionen** (etwa Not- und Gefahrenfunktion): **Für Bauformen** legt fest, wo sie wählbar sind. Die Standardfunktion ohne Aufpreis bleibt bitte immer angeboten. Beim Doppelzylinder mit Gefahrenfunktion gibt es kein Maß von 27 mm: Beidseitig ist sie dort technisch nicht möglich. Das prüfen Konfigurator und Kasse selbst, dafür gibt es keine Einstellung.
 - **Extras**: Zusatzoptionen wie Sicherungskarte, Aufbohr- und Ziehschutz, Erweiterbar reservieren und Schlüsselanhänger. Die Kennungen `gleichschliessung-erweiterbar` und `ziehschutz` sind mit Fragen im Konfigurator verbunden; bitte nicht ändern.
 - **Produktsicherheit**: Angaben, die für alle Zylinder des Katalogs gelten.
 
@@ -95,7 +95,7 @@ Beim Schlüsselpreis greift der Haken nur, wenn der Kunde mehr Schlüssel wählt
 
 1. `/gleichschliessende-zylinder` öffnen: Stimmen die Hersteller im Bereich „Systeme, mit denen wir arbeiten“?
 2. Den Konfigurator durchgehen, mindestens zwei Positionen mit verschiedenen Maßen, und die Summe mit Ihrer Preisliste vergleichen.
-3. Bei gesetztem Haken **Preis nicht bestätigt**: Die Zusammenfassung zeigt „auf Anfrage“ und den Link **Zusammenstellung als Anfrage schicken**; statt „In den Warenkorb“ steht unten der Knopf **Zusammenstellung als Anfrage schicken**. Im Schließplan-Planer stehen danach dieselben Türen, Optionen und der Hersteller.
+3. Bei gesetztem Haken **Preis nicht bestätigt**: Die Zusammenfassung zeigt „auf Anfrage“ und den Link **Zusammenstellung als Anfrage schicken**; statt „In den Warenkorb“ steht unten der Knopf **Zusammenstellung als Anfrage schicken**. Beide führen in die allgemeine Anfrage; der Hinweis daneben bittet den Kunden, Bauform, Maße und Anzahl dort zu nennen.
 
 ## 8. So bedient der Kunde den Konfigurator
 
@@ -114,7 +114,7 @@ Die Herstellerwahl aus dem Stamm ändert den Preis nicht. Soll ein Hersteller ei
 
 ## 9. Preise BKS PZ 88 und ABUS Magtec ändern
 
-Die Seiten `/bks-pz-88` und `/abus-magtec` mit ihren Konfiguratoren (Einzelschließung, Sperrschließung bzw. gleichschließend) rechnen nicht mit dem Zylinderkatalog, sondern mit eigenen Preisregeln. Diese stehen im Admin:
+Die Seiten `/bks-pz-88` und `/abus-magtec` mit ihren Konfiguratoren (BKS PZ 88: Einzelschließung und Gleichschließung ohne Sicherungskarte; ABUS Magtec: Einzelschließung und Sperrschließung mit Sicherungskarte) rechnen nicht mit dem Zylinderkatalog, sondern mit eigenen Preisregeln. Diese stehen im Admin:
 
 **Shop › Zylindersysteme (PZ 88, Magtec)**, Reiter **BKS PZ 88** oder **ABUS Magtec.1500**.
 
@@ -136,14 +136,14 @@ Speichern darf nur der Inhaber; das Team kann die Werte ansehen.
 | **Grundpreis Doppelzylinder**, **Knaufzylinder**, **Halbzylinder** | Preis je Zylinder bei Maßen ohne Zuschlag. |
 | **Aufpreis Gefahrenfunktion** (bei Magtec: **Not- und Gefahrenfunktion**) | Kommt beim Doppelzylinder mit dieser Funktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es keinen Aufpreis dafür. |
 | **Zuschlag je Stufe und Seite** | Ab 35 mm kommt je 5 mm über 30 mm eine Stufe hinzu, je verlängerter Seite. Beim Halbzylinder zählt nur die Schlüsselseite. |
-| **Schlüssel enthalten** | Im Preis enthaltene Schlüssel. BKS PZ 88: je Schließung (bei der Sperrschließung einmal je Gruppe). ABUS Magtec: je bestelltem Zylinder. |
+| **Schlüssel enthalten** | Im Preis enthaltene Schlüssel. BKS PZ 88: je Schließung (bei der Gleichschließung einmal über alle Zylinder). ABUS Magtec: je bestelltem Zylinder. |
 | **Preis je weiterem Schlüssel** | Für jeden Schlüssel über die enthaltenen hinaus. |
 | **Schlüssel mindestens**, **Schlüssel höchstens** | Wählbarer Bereich, mit demselben Bezug wie „Schlüssel enthalten“. |
 | **Preise bestätigt (bestellbar)** (nur Magtec) | Ohne Haken steht auf der Seite „Preise in Abstimmung, Bestellung bald möglich“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist Magtec über Warenkorb und Kasse bestellbar. Im Bestand (`content/abus-magtec.json`) ist der Haken seit dem 09.12.2026 gesetzt (A-121). Eine schon befüllte Datenbank zieht ihn beim nächsten Update einmal nach, aber nur, wenn dort noch der alte Startwert „aus“ steht, alle übrigen Magtec-Werte dem Bestand gleichen und diese Seite seit ihrer Anlage nie gespeichert wurde (A-122). Haben Sie hier schon einmal gespeichert, bleibt Ihr Wert, und Sie setzen den Haken selbst. Sobald Sie diese Seite speichern, ändert kein Update den Haken mehr. Wer ihn entfernt, stellt Magtec wieder auf Anfrage. |
 | **Einzelschlüssel bei Nachbestellung** (nur Magtec) | Steht auf der Seite. Nachbestellungen laufen immer als Anfrage, nach Prüfung der Berechtigung. |
 | **Ausführungen** | Je Ausführung **Angeboten** (ja oder nein), **Außenmaße** und **Innenmaße**. |
 
-So rechnet die Seite einen Zylinder: Grundpreis, beim Doppelzylinder mit Gefahrenfunktion plus Aufpreis, plus Zuschlag je Stufe und Seite. Beispiel BKS PZ 88 im Bestand: Doppelzylinder 45/45 mm = 29,90 € + 3 × 3,00 € (außen) + 3 × 3,00 € (innen) = 47,90 €. Schlüssel über die enthaltenen hinaus kommen dazu.
+So rechnet die Seite einen Zylinder: Grundpreis, beim Doppelzylinder mit Gefahrenfunktion plus Aufpreis, plus Zuschlag je Stufe und Seite. Beispiel BKS PZ 88 im Bestand: Doppelzylinder 45/45 mm mit beidseitiger Gefahrenfunktion = 29,90 € + 5,00 € + 3 × 3,00 € (außen) + 3 × 3,00 € (innen) = 52,90 €. Schlüssel über die enthaltenen hinaus kommen dazu.
 
 ### Maße
 
@@ -151,6 +151,13 @@ So rechnet die Seite einen Zylinder: Grundpreis, beim Doppelzylinder mit Gefahre
 - Ab 35 mm nur im 5-mm-Raster (35, 40, 45 …), damit jeder Preis eindeutig ist. Darunter sind auch andere Maße möglich (BKS PZ 88 hat 27 und 31 mm).
 - Beim Halbzylinder nur **Außenmaße** (die Schlüsselseite); **Innenmaße** bleiben leer. Beim ABUS-Magtec-Halbzylinder ist die zweite Seite fest 10 mm.
 - Beim Knaufzylinder sind die **Innenmaße** die Knaufseite.
+- BKS PZ 88: 27 mm gibt es beim Doppelzylinder nur mit einseitiger Gefahrenfunktion, immer außen. Beidseitige Gefahrenfunktion ist mit 27 mm technisch nicht möglich; das Speichern lehnt einen solchen Eintrag ab.
+- ABUS Magtec: Freie Maße beginnen bei 30 mm. Die verkürzten Zylinder 28/32, 28/37, 28/42 und 28/47 (nur mit Not- und Gefahrenfunktion) sind feste Paare und stehen nicht hier, sondern in `content/abus-magtec.json`. Solange dort kein Preis steht, zeigt der Konfigurator „Preis auf Anfrage“, und die Zusammenstellung geht als kostenlose Anfrage ein. Nennen Sie dem Entwickler den Preis je Paar, sind sie sofort bestellbar.
+- Längere Maße als in der Liste trägt der Kunde als Sondermaß ein (bis 200 mm je Seite); auch das geht nur als Anfrage.
+
+### Stückzahl und Zubehör
+
+Je Zusammenstellung sind höchstens 20 Zylinder möglich; darüber bittet der Konfigurator um eine Nachricht per E-Mail oder WhatsApp. **Stulpschraube** und **Vorhängeschloss** (nur zum Halbzylinder mit 30 mm Schlüsselseite) sind Wünsche ohne Preis: Sie stehen in den Angaben der Bestellung, nicht in der Summe. Nennen Sie dem Kunden den Preis, bevor Sie liefern.
 
 ### Eine Ausführung abschalten
 
@@ -190,4 +197,4 @@ Einige Hinweise und Fragen der Seiten nennen Zahlen im Wortlaut, etwa „drei Sc
 
 ### Was nicht hier steht
 
-Texte und Hinweise der Seiten, Lieferumfang, Servicetypen und Kürzel, Grundmaß und Stufen (30 mm, 5 mm, ab 35 mm) sowie neue Ausführungen stehen in `content/bks-pz88.json` und `content/abus-magtec.json` und ändert der Entwickler. Diese Dateien waren der Startwert der Preise: Beim ersten Start mit Datenbank übernimmt der Seed sie einmal. Danach gilt für Preise, Schlüsselregeln, Ausführungen und Maße das Admin; ein späteres Update überschreibt Ihre Werte nicht. Einzige Ausnahme ist der Haken „Preise bestätigt (bestellbar)“, solange diese Seite nie gespeichert wurde (siehe oben, A-122). Läuft die Seite im Notbetrieb ohne Datenbank (JSON-Modus), gelten die Dateien.
+Texte und Hinweise der Seiten, Lieferumfang, Servicetypen und Kürzel, Grundmaß und Stufen (30 mm, 5 mm, ab 35 mm), verkürzte Maße, Zubehör sowie neue Ausführungen stehen in `content/bks-pz88.json` und `content/abus-magtec.json` und ändert der Entwickler. Diese Dateien waren der Startwert der Preise: Beim ersten Start mit Datenbank übernimmt der Seed sie einmal. Danach gilt für Preise, Schlüsselregeln, Ausführungen und Maße das Admin; ein späteres Update überschreibt Ihre Werte nicht. Ausnahmen: der Haken „Preise bestätigt (bestellbar)“, solange diese Seite nie gespeichert wurde (siehe oben, A-122), und einmalig BKS PZ 88 nach dem Meeting vom 21.12.2026: Steht der **Preis je weiterem Schlüssel** noch auf dem alten Startwert 14,90 €, setzt ihn das nächste Update auf 7,90 €; die Ausführung ohne Gefahrenfunktion (Servicetyp 8890) entfällt. Ein Preis, den Sie danach selbst eintragen, bleibt. Läuft die Seite im Notbetrieb ohne Datenbank (JSON-Modus), gelten die Dateien.

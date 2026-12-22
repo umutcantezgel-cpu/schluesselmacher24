@@ -6,7 +6,7 @@ import { auftragsartFuerVorgang } from '@/lib/partner/leistungen';
 import { zylinderDetails } from '@/lib/cylinder-summary';
 import { priceCylinderOrder } from '@/lib/pricing';
 import { buildReference } from '@/lib/reference';
-import type { BusinessRecord, CylinderOrderDraft, TerminFreigabeInfo, UploadRef } from '@/lib/types';
+import type { BusinessRecord, CartItem, CylinderOrderDraft, TerminFreigabeInfo, UploadRef, UploadSteckplatz } from '@/lib/types';
 
 /* Eingaben aus dem Browser dürfen keine Beträge, Termine oder Bestellungen
  * setzen. Diese Tests rufen die öffentlichen Aktionen so auf, wie es ein
@@ -251,7 +251,7 @@ const zweiFotos = dreiFotos.slice(0, 2);
 /** Ersatznachweis für Kleinstfahrzeuge: kommt als Dokument mit eigenem Steckplatz. */
 const ersatznachweis = { fileName: 'kaufbeleg.pdf', sizeBytes: 90_000, mimeType: 'application/pdf', category: 'dokument' as const, steckplatz: 'ersatznachweis' as const };
 const typenschild = { fileName: 'typenschild.jpg', sizeBytes: 90_000, mimeType: 'image/jpeg', category: 'dokument' as const, steckplatz: 'typenschild' as const };
-/** Kurze Beschreibung des Anliegens (mindestens 20 Zeichen). */
+/** Kurze Beschreibung des Anliegens. */
 const BESCHREIBUNG = 'Zweitschlüssel gewünscht, bitte Rückmeldung.';
 
 beforeEach(() => {
@@ -380,7 +380,7 @@ describe('submitRecord', () => {
 
   it('verlangt bei der Foto-Anfrage mit Sicherungskarte ein Foto der Karte (R13, E6-OPUS-01)', async () => {
     const basis = { kind: 'anfrage' as const, area: 'schluessel-nach-vorlage' as const, process: 'gefuehrte-anfrage' as const, contact, summary: [] };
-    // Die drei Fotos, Stückzahl und Beschreibung verlangt die Pflichtregel (FA-KERN-02); hier geht es um die Karte.
+    // Die drei Fotos und die Stückzahl verlangt die Pflichtregel (FA-KERN-02); hier geht es um die Karte.
     const angaben = { quelle: 'foto-anfrage', stueckzahl: 1, beschreibung: BESCHREIBUNG };
     const karte = { ...schluesselfoto('sonstiges'), fileName: 'karte.jpg', category: 'sicherungskarte' as const, steckplatz: 'sicherungskarte' as const };
     const ohneKarte = await submitRecord({ ...basis, payload: { ...angaben, sicherungskarte: 'ja' }, uploads: dreiFotos });
@@ -404,7 +404,7 @@ describe('submitRecord', () => {
     expect((await submitRecord({ ...basis, payload: { ...angaben, berechtigt: false } })).ok).toBe(false);
     expect((await submitRecord({ ...basis, payload: { ...angaben, berechtigt: true } })).ok).toBe(true);
     // Andere Anfragen kennen die Frage nicht.
-    expect((await submitRecord({ ...basis, payload: { quelle: 'kontakt' } })).ok).toBe(true);
+    expect((await submitRecord({ ...basis, payload: { quelle: 'kontakt', nachricht: 'Rückfrage' } })).ok).toBe(true);
   });
 
   it('verlangt bei Motorrad und Gehäuse die Unterlagen der Rubrik (R13, E6)', async () => {
@@ -671,18 +671,23 @@ describe('submitRecord', () => {
     /** Verbindlicher Gesamtpreis des Teams (erfunden). */
     const GESAMTPREIS = 34_900;
 
+    /** Freie Zeitfenster für Terminlänge und Vorlauf, wie der Server sie aus der Leistung ermittelt. */
+    async function zeitfenster() {
+      const { fetchSlots } = await import('./booking');
+      const { verifyCarKeyBooking } = await import('@/lib/server/create-record');
+      const geprueft = await verifyCarKeyBooking(verify, undefined);
+      if (!geprueft.ok) throw new Error(geprueft.error);
+      return fetchSlots(geprueft.quote.slotMinutes, geprueft.quote.leadTimeDays);
+    }
+
     async function freiesFenster() {
-      const { fetchQuote, fetchSlots } = await import('./booking');
-      const quote = await fetchQuote(verify);
-      const slots = await fetchSlots(quote.quote!.slotMinutes, quote.quote!.leadTimeDays);
+      const slots = await zeitfenster();
       const slot = slots.days[0].slots.find((s) => s.available)!;
       return { date: slot.date, time: slot.time };
     }
 
     async function freieFenster(anzahl: number) {
-      const { fetchQuote, fetchSlots } = await import('./booking');
-      const quote = await fetchQuote(verify);
-      const slots = await fetchSlots(quote.quote!.slotMinutes, quote.quote!.leadTimeDays);
+      const slots = await zeitfenster();
       // Je Tag ein Fenster — so überschneiden sich die Termine nicht.
       return slots.days.slice(0, anzahl).map((tag) => {
         const slot = tag.slots.find((s) => s.available)!;
@@ -727,7 +732,7 @@ describe('submitRecord', () => {
       return terminBuchen({ ...freigeben(anfrage.reference), appointment, consents: buchungsZustimmungen, ...buchung });
     }
 
-    it('legt die Anfrage ohne Termin, Zahlung und Zahlungszustimmungen an, mit Orientierung statt Zusage', async () => {
+    it('legt die Anfrage ohne Termin, Zahlung und Zahlungszustimmungen an, mit „Auf Anfrage“ statt eines Betrags (REQ-10)', async () => {
       const result = await anfragen({
         appointment: { ...(await freiesFenster()), durationMinutes: 60, location: 'werkstatt' },
         payment: { scope: 'anzahlung', amountCents: 1, description: 'Anzahlung' },
@@ -743,8 +748,33 @@ describe('submitRecord', () => {
       expect(anfrage.consents).toMatchObject({ authorization: true });
       expect(anfrage.consents?.terms).toBeUndefined();
       expect(anfrage.payload).toMatchObject({ makeSlug: 'volkswagen', modelSlug: 'golf', keyKind: 'klappschluessel', workingKeys: 1, serviceId: 'zweitschluessel' });
-      const orientierung = anfrage.summary.find((a) => a.title === 'Preis (unverbindliche Orientierung)')!;
-      expect(orientierung.rows.map((z) => z.label)).toEqual(['Preis zur Orientierung', 'Verbindlicher Preis', 'Kosten der Anfrage']);
+      expect(anfrage.summary.at(-1)).toEqual({
+        title: 'Preis',
+        rows: [
+          { label: 'Preis', value: 'Auf Anfrage' },
+          { label: 'Kosten der Anfrage', value: 'keine, die Anfrage ist kostenlos und unverbindlich' },
+        ],
+      });
+      expect(JSON.stringify(anfrage.summary)).not.toContain('€');
+    });
+
+    it('gibt Preis und fehlenden Nachweis nur dem Team als interne Notiz mit (REQ-08, REQ-10)', async () => {
+      expect((await anfragen()).ok).toBe(true);
+      const [mitSchein] = stored;
+      const notizen = mitSchein.internalNotes.map((notiz) => notiz.message);
+      expect(notizen).toHaveLength(1);
+      expect(notizen[0]).toMatch(/^Preis laut Preisregeln, nur intern zur Orientierung: .*€/);
+      expect(mitSchein.summary.some((abschnitt) => abschnitt.title === 'Nachweis')).toBe(false);
+
+      stored.length = 0;
+      expect((await anfragen({ uploads: [...dreiFotos], payload: { unterlagenNachreichen: true } })).ok).toBe(true);
+      const [ohneSchein] = stored;
+      expect(ohneSchein.internalNotes[0].message).toBe('Nachweis fehlt, vor der Fertigung anfordern (Fahrzeugschein).');
+      expect(ohneSchein.summary.find((abschnitt) => abschnitt.title === 'Nachweis')?.rows).toEqual([
+        { label: 'Zulassungsbescheinigung Teil I', value: 'fehlt noch, vor der Fertigung nötig' },
+      ]);
+      // Der Kunde sieht den Betrag nirgends, auch nicht im Verlauf.
+      expect(JSON.stringify([ohneSchein.summary, ohneSchein.timeline])).not.toContain('€');
     });
 
     it('verlangt in der Anfrage die Berechtigung und ein gültiges Baujahr (R13, B28-AUTO-01)', async () => {
@@ -768,7 +798,7 @@ describe('submitRecord', () => {
       });
       expect(result.ok).toBe(true);
       const titel = stored[0].summary.map((a) => a.title);
-      expect(titel).toEqual(['Leistung und Fahrzeug', 'Fahrzeug', 'Preis (unverbindliche Orientierung)']);
+      expect(titel).toEqual(['Leistung und Fahrzeug', 'Fahrzeug', 'Preis']);
     });
 
     it('bucht nur mit gültigem Link einer freigegebenen Anfrage mit Gesamtpreis', async () => {
@@ -1132,10 +1162,26 @@ describe('submitRecord', () => {
       expect(stored).toHaveLength(0);
     });
 
-    it('verlangt in der Anfrage eine kurze Beschreibung des Anliegens (FA-KERN-02)', async () => {
-      const ohne = await buchen(await freiesFenster(), { payload: { note: 'kurz' } });
-      expect(ohne.ok).toBe(false);
-      expect(ohne.error).toContain('Beschreibung');
+    it('nimmt die Anfrage auch mit kurzem oder ohne Anliegen an, bis zur gebuchten Buchung; die Obergrenze bleibt (REQ-09)', async () => {
+      for (const note of ['kurz', '']) {
+        const ergebnis = await buchen(await freiesFenster(), { payload: { note } });
+        expect(ergebnis.ok, ergebnis.error).toBe(true);
+        stored.length = 0;
+      }
+      const zuLang = await anfragen({ payload: { note: 'x'.repeat(2001) } });
+      expect(zuLang.ok).toBe(false);
+      expect(zuLang.error).toBe('Bitte kürzen Sie den Text auf höchstens 2000 Zeichen. Es sind 2001.');
+    });
+
+    it('nimmt die Anfrage ohne Fahrzeugschein nur mit „ich reiche ihn nach“ an; gebucht wird ohne ihn nie (REQ-08, R13)', async () => {
+      const ohneSchein = { uploads: [...dreiFotos] };
+      const streng = await anfragen(ohneSchein);
+      expect(streng.ok).toBe(false);
+      expect(streng.error).toContain('Fahrzeugschein');
+      const nachgereicht = await buchen(await freiesFenster(), { ...ohneSchein, payload: { unterlagenNachreichen: true } });
+      expect(stored.map((r) => r.kind)).toEqual(['anfrage']);
+      expect(nachgereicht.ok).toBe(false);
+      expect(nachgereicht.error).toContain('fehlen noch Unterlagen');
     });
 
     it('lehnt einen vom Browser gefälschten Steckplatz ab (FA-KERN-02)', async () => {
@@ -1205,11 +1251,11 @@ describe('submitRecord', () => {
     });
   });
 
-  it('begrenzt Preis- und Terminabfragen je Adresse', async () => {
-    const { fetchQuote, fetchSlots } = await import('./booking');
-    const anfrage = { makeSlug: 'volkswagen', modelSlug: 'golf', serviceId: 'zweitschluessel', keyKind: 'klappschluessel' as const, workingKeys: 1 };
-    for (let i = 0; i < 60; i += 1) expect((await fetchQuote(anfrage)).ok).toBe(true);
-    expect(await fetchQuote(anfrage)).toMatchObject({ ok: false, error: expect.stringContaining('Zu viele Anfragen') });
+  it('begrenzt Standort- und Terminabfragen je Adresse', async () => {
+    const { fetchTerminstandorte, fetchSlots } = await import('./booking');
+    const anfrage = { postleitzahl: '35576', land: 'Deutschland', leistung: 'zweitschluessel' };
+    for (let i = 0; i < 60; i += 1) expect((await fetchTerminstandorte(anfrage)).error).toBeUndefined();
+    expect((await fetchTerminstandorte(anfrage)).error).toContain('Zu viele Anfragen');
     for (let i = 0; i < 60; i += 1) expect((await fetchSlots(60, 7, 1)).error).toBeUndefined();
     expect((await fetchSlots(60, 7, 1)).error).toContain('Zu viele Anfragen');
   });
@@ -1421,22 +1467,66 @@ describe('submitRecord: Pflichtunterlagen je Weg (FA-KERN-02, A-048)', () => {
     }
   });
 
-  it('verlangt in jedem Weg eine kurze Beschreibung des Anliegens', async () => {
-    for (const [name, weg, unterlagen] of [['motorrad', motorrad, [fahrzeugschein, ...dreiFotos]], ['gehaeuse', gehaeuse, [fahrzeugschein, ...dreiFotos]], ['vorlage', vorlage, dreiFotos], ['auto', fahrzeug('auto'), [fahrzeugschein, ...dreiFotos]]] as const) {
-      const result = await submitRecord({ ...weg, payload: { ...weg.payload, beschreibung: 'zu kurz' }, uploads: [...unterlagen] });
-      expect(result.ok, name).toBe(false);
-      expect(result.error, name).toContain('kurze Beschreibung');
+  it('nimmt in jedem Schlüsselweg ein leeres und ein kurzes Anliegen an; nur die Obergrenze bleibt (REQ-09)', async () => {
+    const mitSchein = [fahrzeugschein, ...dreiFotos];
+    for (const [name, weg, unterlagen] of [
+      ['motorrad', motorrad, mitSchein],
+      ['gehaeuse', gehaeuse, mitSchein],
+      ['vorlage', vorlage, dreiFotos],
+      ['auto', fahrzeug('auto'), mitSchein],
+      ['motorrad-klasse', fahrzeug('motorrad'), mitSchein],
+      ['roller', fahrzeug('roller', { roller: 'zulassung' }), mitSchein],
+      ['e-scooter', fahrzeug('e-scooter', { ersatznachweis: 'kaufbeleg', keinTypenschild: true }), [ersatznachweis, ...dreiFotos]],
+      ['seniorenmobil', fahrzeug('seniorenmobil', { ersatznachweis: 'kaufbeleg', keinTypenschild: true }), [ersatznachweis, ...dreiFotos]],
+      ['fahrrad', fahrzeug('fahrrad', { ersatznachweis: 'kaufbeleg', schlossHersteller: 'Testschloss', schluesselnummer: 'K 1' }), [ersatznachweis, ...dreiFotos]],
+      ['nicht-gefunden', fahrzeug('nicht-gefunden'), mitSchein],
+    ] as const) {
+      resetRateLimits();
+      const senden = (beschreibung: unknown, uploads: readonly object[] = unterlagen) =>
+        submitRecord({ ...weg, payload: { ...weg.payload, beschreibung }, uploads: [...uploads] } as RecordEingabe);
+      for (const text of [undefined, '', '   ', 'x', 'x'.repeat(2000)]) {
+        const result = await senden(text);
+        expect(result.ok, `${name} mit ${text?.length ?? 'keinem'} Zeichen: ${result.error}`).toBe(true);
+      }
+      const anzahl = stored.length;
+      const zuLang = await senden('x'.repeat(2001));
+      expect(zuLang.ok, name).toBe(false);
+      expect(zuLang.error, name).toBe('Bitte kürzen Sie den Text auf höchstens 2000 Zeichen. Es sind 2001.');
+      // Liste oder Objekt statt Text: Das zählt nicht als leer und umgeht die Obergrenze nicht.
+      for (const keinText of [['x'.repeat(2001)], { text: 'x' }, 7]) expect((await senden(keinText)).ok, name).toBe(false);
+      // Ohne Unterlagen kommt auch mit leerem Anliegen nichts durch (R13).
+      expect((await senden('', [])).ok, name).toBe(false);
+      expect(stored, name).toHaveLength(anzahl);
     }
+  });
+
+  it.each([
+    ['allgemeine Anfrage', { thema: 'service-und-termin' }, 'beschreibung', 4000],
+    ['Einsatz vor Ort', { quelle: 'vor-ort', anliegen: 'Etwas anderes', zeitraum: 'flexibel', berechtigt: true }, 'beschreibung', 2000],
+    ['Beratung', { quelle: 'beratung', thema: 'Etwas anderes', beratung: 'rueckruf', zeitfenster: 'egal' }, 'beschreibung', 2000],
+    ['Kontakt', { quelle: 'kontakt', anliegen: 'Etwas anderes', antwortweg: 'email' }, 'nachricht', 2000],
+  ] as const)('%s: Ein Wort genügt, leer und zu lang lehnt der Server ab (REQ-09)', async (_, angaben, feld, max) => {
+    const senden = (text: unknown) => {
+      const zeile = [{ title: 'Anliegen', rows: [{ label: 'Beschreibung', value: String(text ?? '') }] }];
+      return submitRecord({ ...anfrage, area: 'service-und-termin', payload: { ...angaben, [feld]: text }, summary: zeile, uploads: [] });
+    };
+    for (const text of [undefined, '', '   ']) {
+      const leer = await senden(text);
+      expect(leer.ok).toBe(false);
+      expect(leer.error).toBe('Bitte schreiben Sie kurz, worum es geht. Ein Wort genügt.');
+    }
+    expect((await senden('x'.repeat(max + 1))).ok).toBe(false);
     expect(stored).toHaveLength(0);
+    expect((await senden('x')).ok).toBe(true);
+    expect((await senden('x'.repeat(max))).ok).toBe(true);
   });
 
   it('nennt in der Meldung alles, was fehlt, und warum', async () => {
     const result = await submitRecord({ ...motorrad, payload: { quelle: 'motorrad' }, uploads: [] });
     expect(result.error).toBe(
       'Bitte ergänzen Sie noch den Fahrzeugschein (Zulassungsbescheinigung Teil I), das Foto der Vorderseite Ihres Schlüssels, '
-      + 'das Foto der Rückseite Ihres Schlüssels, das Foto der Spitze beziehungsweise des Profils von vorne und eine kurze '
-      + 'Beschreibung Ihres Anliegens (mindestens 20 Zeichen). Die Unterlagen schützen Sie vor Missbrauch: Wir fertigen '
-      + 'Schlüssel nur für Berechtigte.',
+      + 'das Foto der Rückseite Ihres Schlüssels und das Foto der Spitze beziehungsweise des Profils von vorne. '
+      + 'Die Unterlagen schützen Sie vor Missbrauch: Wir fertigen Schlüssel nur für Berechtigte.',
     );
   });
 
@@ -1650,7 +1740,7 @@ describe('submitRecord: gemeinsame Fahrzeugschlüssel-Anfrage aus dem Formular (
 
   it('„Fahrzeug nicht gefunden“ verlangt Fahrzeugschein und drei Fotos', async () => {
     const { pflicht } = ausFormular('nicht-gefunden');
-    expect(pflicht).toEqual(['fahrzeugschein', 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze', 'beschreibung']);
+    expect(pflicht).toEqual(['fahrzeugschein', 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze']);
     const ohneSchein = await submitRecord(ausFormular('nicht-gefunden', (d) => (d.fahrzeugschein = [])).eingabe);
     expect(ohneSchein.error).toContain('Fahrzeugschein');
     const zweiFotos = await submitRecord(ausFormular('nicht-gefunden', (d) => (d.fotos['schluessel-spitze'] = [])).eingabe);
@@ -1721,6 +1811,25 @@ describe('submitRecord: Code anfragen (FA-11-17, A-046)', () => {
     expect((await submitRecord({ ...basis, payload: { thema: 'schluessel-nach-code', beschreibung: 'Ich brauche einen Schlüssel für meinen Briefkasten.' } })).ok).toBe(false);
     expect(stored).toHaveLength(0);
   });
+
+  it('verlangt mit Sicherungskarte beide Seiten und behält die Steckplätze der Fotos (REQ-16, REQ-18, R13)', async () => {
+    const datei = (category: 'schluesselfoto' | 'sicherungskarte', steckplatz: 'schluessel-spitze' | 'sicherungskarte') => ({
+      fileName: `${steckplatz}.jpg`, sizeBytes: 1000, mimeType: 'image/jpeg', category, steckplatz,
+    });
+    const karte = datei('sicherungskarte', 'sicherungskarte');
+    const mitKarte = { ...gueltig, sicherungskarte: 'ja' };
+    for (const uploads of [[], [karte], [karte, datei('schluesselfoto', 'schluessel-spitze')]]) {
+      const ergebnis = await submitRecord({ ...basis, payload: mitKarte, uploads });
+      expect(ergebnis.ok).toBe(false);
+      expect(ergebnis.error).toContain('Vorder- und Rückseite Ihrer Sicherungskarte');
+    }
+    expect(stored).toHaveLength(0);
+    expect((await submitRecord({ ...basis, payload: mitKarte, uploads: [datei('schluesselfoto', 'schluessel-spitze'), karte, karte] })).ok).toBe(true);
+    expect(stored[0].uploads.map((u) => u.steckplatz)).toEqual(['schluessel-spitze', 'sicherungskarte', 'sicherungskarte']);
+    expect(stored[0].summary[0].rows.at(-1)).toEqual({ label: 'Sicherungskarte', value: 'vorhanden, Foto liegt bei' });
+    // Ohne Karte bleibt die Anfrage frei von Pflichtfotos.
+    expect((await submitRecord({ ...basis, payload: { ...gueltig, sicherungskarte: 'nein' } })).ok).toBe(true);
+  });
 });
 
 describe('submitOrder', () => {
@@ -1771,8 +1880,127 @@ describe('submitOrder', () => {
     expect(ohne.ok).toBe(false);
     expect(ohne.error).toContain('Sicherungskarte');
     expect((await bestellung([foto('schluesselfoto')])).ok).toBe(false);
-    expect((await bestellung([foto('sicherungskarte')])).ok).toBe(true);
-    expect(stored[0].uploads.map((u) => u.category)).toEqual(['sicherungskarte']);
+    // Vorder- und Rückseite sind Pflicht (REQ-18): Eine Seite genügt nicht.
+    const eineSeite = await bestellung([foto('sicherungskarte'), foto('schluesselfoto')]);
+    expect(eineSeite.ok).toBe(false);
+    expect(eineSeite.error).toContain('Vorder- und Rückseite Ihrer Sicherungskarte');
+    expect(stored).toHaveLength(0);
+    expect((await bestellung([foto('schluesselfoto'), foto('sicherungskarte'), foto('sicherungskarte')])).ok).toBe(true);
+    expect(stored[0].uploads.map((u) => u.category)).toEqual(['schluesselfoto', 'sicherungskarte', 'sicherungskarte']);
+  });
+
+  it('bestätigt Fotos an der Kasse aus der Ablage und behält ihren Steckplatz am Vorgang (REQ-16, REQ-18, R13)', async () => {
+    const geschuetzt = testLinien().find((l) => l.photoUpload === 'pflicht' && l.active && !l.example)!;
+    const token = 'a'.repeat(43);
+    const foto = (id: string, category: 'schluesselfoto' | 'sicherungskarte', steckplatz: UploadSteckplatz) => ({
+      id: `datei-${id}`, fileName: `${id}.jpg`, sizeBytes: 1000, mimeType: 'image/jpeg', category, steckplatz, storageKey: id, uploadToken: token, uploadedAt: '2026-12-21T10:00:00.000Z',
+    });
+    const bestellung = (photoRefs: ReturnType<typeof foto>[]) =>
+      submitOrder({
+        items: [{ kind: 'code-schluessel', uid: 'k', codeLineId: geschuetzt.id, code: geschuetzt.codeExample, qty: 1, unitPriceCents: 1, photoRefs }],
+        shippingOptionId: shipping.id,
+        contact,
+        acceptedTerms: true,
+        acceptedCustomMade: true,
+        expectedTotalCents: geschuetzt.priceCents + shipping.priceCents,
+      });
+    ablage.an = true;
+    ablage.dateien.set('21', { kategorie: 'schluesselfoto', steckplatz: 'schluessel-vorderseite' });
+    ablage.dateien.set('22', { kategorie: 'sicherungskarte', steckplatz: 'sicherungskarte' });
+    ablage.dateien.set('23', { kategorie: 'sicherungskarte', steckplatz: 'sicherungskarte' });
+    const vorn = foto('22', 'sicherungskarte', 'sicherungskarte');
+    // Erfundene Kennung im richtigen Format: zählt nicht als Kartenseite.
+    const erfunden = await bestellung([vorn, foto('99', 'sicherungskarte', 'sicherungskarte')]);
+    expect(erfunden.ok).toBe(false);
+    expect(erfunden.error).toContain('Vorder- und Rückseite Ihrer Sicherungskarte');
+    // Ein Schlüsselfoto, das der Browser als Karte ausgibt, lehnt der Server ab.
+    const falscheArt = await bestellung([vorn, foto('21', 'sicherungskarte', 'sicherungskarte')]);
+    expect(falscheArt.ok).toBe(false);
+    expect(falscheArt.error).toContain('Zuordnung');
+    expect(stored).toHaveLength(0);
+    const richtig = await bestellung([foto('21', 'schluesselfoto', 'schluessel-vorderseite'), vorn, foto('23', 'sicherungskarte', 'sicherungskarte')]);
+    expect(richtig.ok, richtig.error).toBe(true);
+    expect(stored[0].uploads.map((u) => [u.steckplatz, u.storageKey])).toEqual([
+      ['schluessel-vorderseite', '21'],
+      ['sicherungskarte', '22'],
+      ['sicherungskarte', '23'],
+    ]);
+  });
+
+  describe('Antwort zur Sicherungskarte bei Linien ohne Kartenpflicht (REQ-18, R13)', () => {
+    const line = testLinien().find((l) => l.photoUpload === 'optional' && l.active && !l.example)!;
+    const token = 'a'.repeat(43);
+    const karte = (id: string) => ({
+      id: `datei-${id}`, fileName: `${id}.jpg`, sizeBytes: 1000, mimeType: 'image/jpeg', category: 'sicherungskarte' as const, steckplatz: 'sicherungskarte' as const,
+      storageKey: id, uploadToken: token, uploadedAt: '2026-12-22T10:00:00.000Z',
+    });
+    const bestellen = (position: Partial<Extract<CartItem, { kind: 'code-schluessel' }>>) =>
+      submitOrder({
+        items: [{ kind: 'code-schluessel', uid: 'k', codeLineId: line.id, code: line.codeExample, qty: 1, unitPriceCents: 1, photoRefs: [], ...position }],
+        shippingOptionId: shipping.id,
+        contact,
+        acceptedTerms: true,
+        acceptedCustomMade: true,
+        expectedTotalCents: line.priceCents + shipping.priceCents,
+      });
+    const zeilen = () => stored[0].summary.flatMap((abschnitt) => abschnitt.rows);
+
+    it('„ja“ verlangt beide bestätigten Seiten, wie im Anfrageweg', async () => {
+      ablage.an = true;
+      ablage.dateien.set('41', { kategorie: 'sicherungskarte', steckplatz: 'sicherungskarte' });
+      ablage.dateien.set('42', { kategorie: 'sicherungskarte', steckplatz: 'sicherungskarte' });
+      // Ohne Karte, mit einer Seite und mit einer zweiten, die die Ablage nicht (mehr) kennt.
+      for (const photoRefs of [[], [karte('41')], [karte('41'), karte('99')]]) {
+        const ergebnis = await bestellen({ sicherungskarte: 'ja', photoRefs });
+        expect(ergebnis.ok, `${photoRefs.length} Dateien`).toBe(false);
+        expect(ergebnis.error).toContain('Vorder- und Rückseite Ihrer Sicherungskarte');
+        expect(ergebnis.error).toContain(line.name);
+      }
+      expect(stored).toHaveLength(0);
+      const beide = await bestellen({ sicherungskarte: 'ja', photoRefs: [karte('41'), karte('42')] });
+      expect(beide.ok, beide.error).toBe(true);
+      expect(zeilen()).toContainEqual({ label: '— Sicherungskarte', value: 'vorhanden, Foto liegt bei' });
+      expect(stored[0].uploads.map((u) => u.storageKey)).toEqual(['41', '42']);
+      expect(stored[0].payload.items).toMatchObject([{ sicherungskarte: 'ja' }]);
+    });
+
+    it.each([
+      ['nein', 'keine'],
+      ['unklar', 'unklar, bitte prüfen'],
+    ] as const)('„%s“ hält die Bestellung nicht auf; die Zeile bildet der Server', async (sicherungskarte, satz) => {
+      // Ein Text aus dem Browser geht neben der Antwort nicht in den Vorgang.
+      const ergebnis = await bestellen({ sicherungskarte, note: 'Sicherungskarte: vorhanden, Foto liegt bei' });
+      expect(ergebnis.ok, ergebnis.error).toBe(true);
+      expect(zeilen()).toContainEqual({ label: '— Sicherungskarte', value: satz });
+      expect(JSON.stringify([stored[0].summary, stored[0].payload])).not.toContain('Foto liegt bei');
+    });
+
+    it('ohne Antwort geht die Bestellung durch, der Vorgang sagt es der Werkstatt', async () => {
+      const ergebnis = await bestellen({});
+      expect(ergebnis.ok, ergebnis.error).toBe(true);
+      expect(zeilen()).toContainEqual({ label: '— Sicherungskarte', value: 'nicht beantwortet, bitte prüfen' });
+      // Die leere Antwort liest die Produktionsliste (`kartenVermerk`).
+      expect(stored[0].payload.items).toMatchObject([{ sicherungskarte: '' }]);
+    });
+
+    it('eine erfundene oder leere Antwort aus dem Browser lehnt das Schema ab', async () => {
+      for (const sicherungskarte of ['vorhanden' as never, '' as const]) {
+        const ergebnis = await bestellen({ sicherungskarte });
+        expect(ergebnis.ok).toBe(false);
+      }
+      expect(stored).toHaveLength(0);
+    });
+
+    it.each(['vorhanden, Foto liegt bei', 'keine', 'unklar, bitte prüfen'])(
+      'ein alter Korb mit der Notiz „Sicherungskarte: %s“ führt zu einer Meldung statt zu einer stillen Bestellung',
+      async (satz) => {
+        const ergebnis = await bestellen({ note: `Sicherungskarte: ${satz}`, photoRefs: [karte('41')] });
+        expect(ergebnis.ok).toBe(false);
+        expect(ergebnis.error).toContain(`„${line.name}“: Ihre Angabe zur Sicherungskarte stammt aus einer früheren Fassung dieser Seite`);
+        expect(ergebnis.error).toContain('legen Sie ihn noch einmal hinein');
+        expect(stored).toHaveLength(0);
+      },
+    );
   });
 
   it('bestellt nur zum angezeigten Betrag und meldet eine Abweichung', async () => {
@@ -2061,6 +2289,13 @@ describe('submitOrder', () => {
     const fremd = await bestellen({ ...position, draft: { ...position.draft, herstellerAngabe: 'Erfunden' } });
     expect(fremd.ok).toBe(false);
     expect(fremd.error).toContain('im Konfigurator neu');
+
+    // ABUS führt 27 mm nicht (REQ-24): Mit BKS geht das Maß durch, mit ABUS lehnt die Kasse es ab.
+    const kurz = { ...position.draft, items: [{ ...position.draft.items[0], measureAMm: 27 }] };
+    const abus = await bestellen({ ...position, draft: { ...kurz, herstellerAngabe: 'ABUS' } });
+    expect(abus.ok).toBe(false);
+    expect(abus.error).toContain('Bei ABUS gibt es 27 mm nicht.');
+    expect((await bestellen({ ...position, draft: { ...kurz, herstellerAngabe: 'BKS' } })).error ?? '').not.toContain('27 mm');
     expect(stored).toHaveLength(1);
     useCartStore.getState().clear();
   });

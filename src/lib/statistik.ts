@@ -2,7 +2,8 @@
    Statistik: Google Analytics 4 nur nach Einwilligung
    Ohne Mess-ID (NEXT_PUBLIC_GA_MEASUREMENT_ID) lädt die Seite nichts davon,
    zeigt keine Einwilligungsfrage und nennt den Dienst nicht in der
-   Datenschutzerklärung.
+   Datenschutzerklärung. Schritte und Abbrüche der geführten Abläufe stehen
+   in `src/lib/flow/schritt-messung.ts`.
    ========================================================================== */
 
 /** Mess-ID von Google Analytics 4, nur in der Form „G-…“. Sonst `undefined` — dann bleibt alles aus. */

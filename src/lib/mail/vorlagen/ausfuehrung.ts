@@ -6,7 +6,8 @@
 import { BESTAETIGUNG_BEDEUTUNG, telefonSatz } from '../../partner/kundenbestaetigung';
 import type { BusinessRecord } from '../../types';
 import { anrede, baueMail, type MailInhalt } from '../html';
-import { ANTWORT_HINWEIS, nummerBaustein, type VorlagenKontext } from './gemeinsam';
+import { ANTWORT_HINWEIS, type VorlagenKontext } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export interface AusfuehrungDaten {
   vorgang: BusinessRecord;
@@ -19,12 +20,12 @@ export interface AusfuehrungDaten {
 
 export function ausfuehrungBestaetigenMail({ vorgang, kontext, link, telefon }: AusfuehrungDaten): MailInhalt {
   return baueMail({
-    betreff: `Bitte bestätigen Sie die Ausführung (${vorgang.reference})`,
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Bitte bestätigen Sie die Ausführung',
     vorschau: 'Bitte bestätigen Sie kurz, dass Ihr Auftrag ausgeführt wurde.',
     anrede: anrede(vorgang.contact),
     bausteine: [
       { art: 'absatz', text: 'nach unseren Unterlagen hat der Partnerbetrieb Ihren Auftrag ausgeführt.' },
-      nummerBaustein(vorgang),
       { art: 'absatz', text: BESTAETIGUNG_BEDEUTUNG },
       { art: 'knopf', href: link, label: 'Auftrag wurde ausgeführt: bestätigen' },
       { art: 'absatz', text: 'Der Link gilt nur für Sie und nur einmal. Bitte geben Sie ihn nicht weiter.' },

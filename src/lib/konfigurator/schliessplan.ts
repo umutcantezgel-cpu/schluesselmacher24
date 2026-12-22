@@ -58,48 +58,6 @@ export const EBENE_TEXT: Record<Ebene, string> = {
   'ohne-tuer': 'schließt noch keine Tür',
 };
 
-export function leererPlan(system?: string): Schliessplan {
-  return { version: 1, ...(system ? { system } : {}), tueren: [], schluessel: [], berechtigungen: {} };
-}
-
-function neueId(praefix: string, vorhanden: { id: string }[]): string {
-  let n = vorhanden.length + 1;
-  while (vorhanden.some((x) => x.id === `${praefix}${n}`)) n += 1;
-  return `${praefix}${n}`;
-}
-
-export function tuerHinzufuegen(plan: Schliessplan, tuer: Omit<PlanTuer, 'id'>): Schliessplan {
-  return { ...plan, tueren: [...plan.tueren, { ...tuer, id: neueId('t', plan.tueren) }] };
-}
-
-export function schluesselHinzufuegen(plan: Schliessplan, schluessel: Omit<PlanSchluessel, 'id'>, alleTueren = false): Schliessplan {
-  const id = neueId('s', plan.schluessel);
-  return {
-    ...plan,
-    schluessel: [...plan.schluessel, { ...schluessel, id }],
-    berechtigungen: { ...plan.berechtigungen, [id]: alleTueren ? plan.tueren.map((t) => t.id) : [] },
-  };
-}
-
-export function tuerEntfernen(plan: Schliessplan, tuerId: string): Schliessplan {
-  const berechtigungen = Object.fromEntries(Object.entries(plan.berechtigungen).map(([s, t]) => [s, t.filter((id) => id !== tuerId)]));
-  return { ...plan, tueren: plan.tueren.filter((t) => t.id !== tuerId), berechtigungen };
-}
-
-export function schluesselEntfernen(plan: Schliessplan, schluesselId: string): Schliessplan {
-  const berechtigungen = Object.fromEntries(Object.entries(plan.berechtigungen).filter(([id]) => id !== schluesselId));
-  return { ...plan, schluessel: plan.schluessel.filter((s) => s.id !== schluesselId), berechtigungen };
-}
-
-/** Ein Feld der Matrix setzen oder löschen. */
-export function berechtigen(plan: Schliessplan, schluesselId: string, tuerId: string, schliesst: boolean): Schliessplan {
-  const jetzt = new Set(plan.berechtigungen[schluesselId] ?? []);
-  if (schliesst) jetzt.add(tuerId);
-  else jetzt.delete(tuerId);
-  const reihenfolge = plan.tueren.map((t) => t.id).filter((id) => jetzt.has(id));
-  return { ...plan, berechtigungen: { ...plan.berechtigungen, [schluesselId]: reihenfolge } };
-}
-
 /** Matrix Schlüssel mal Tür (Zeilen in Reihenfolge der Schlüssel, Spalten der Türen). */
 export function matrix(plan: Schliessplan): boolean[][] {
   return plan.schluessel.map((s) => {

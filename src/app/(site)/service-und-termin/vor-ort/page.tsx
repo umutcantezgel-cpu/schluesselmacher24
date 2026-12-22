@@ -45,7 +45,7 @@ const SERVICES = [
     body:
       'Wir tauschen Zylinder, Einsteckschlösser, Beschläge und Türzusatzschlösser an Ihrer '
       + 'eingebauten Tür aus.',
-    needs: ['Zugang zur Tür', 'Maße oder der ausgebaute Zylinder', 'Platz zum Arbeiten an der Tür'],
+    needs: ['Zugang zur Tür', 'Maße, falls vorhanden', 'Platz zum Arbeiten an der Tür'],
     href: '/tuer-und-schliesstechnik',
     cta: 'Zur Tür- und Schließtechnik',
   },

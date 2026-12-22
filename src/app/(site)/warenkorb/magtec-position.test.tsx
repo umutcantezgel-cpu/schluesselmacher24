@@ -73,14 +73,14 @@ describe('Warenkorb mit ABUS Magtec.1500', () => {
   it('mit freigegebenen Preisen: Zusammenstellung mit dem Preis aus den Daten, Weg zur Kasse offen', () => {
     useCartStore.getState().addMagtec(GLEICH, 1);
     rendern(true);
-    expect(text()).toContain('ABUS Magtec.1500 gleichschließend');
-    expect(text()).toContain('2 Zylinder · eine Schließgruppe · 8 Schlüssel');
+    expect(text()).toContain('ABUS Magtec.1500 Sperrschließung');
+    expect(text()).toContain('2 Zylinder · alle mit demselben Schlüssel · 8 Schlüssel');
     expect(text()).toContain('Haus · Haustür');
     expect(text()).toContain('außen 30 mm / innen 30 mm');
-    expect(text()).toContain('8 für die ganze Gruppe: 6 enthalten, 2 zusätzlich');
+    expect(text()).toContain('8 für alle Zylinder: 6 enthalten, 2 zusätzlich');
     expect(text()).toContain(euro(2 * 4990 + 2 * 990));
     expect(text()).not.toContain('Servicetyp');
-    expect(behaelter.querySelector('a[href="/abus-magtec/gleichschliessend"]')).not.toBeNull();
+    expect(behaelter.querySelector('a[href="/abus-magtec/sperrschliessung"]')).not.toBeNull();
     expect(behaelter.querySelector('a[href="/kasse"]')).not.toBeNull();
   });
 
@@ -89,6 +89,18 @@ describe('Warenkorb mit ABUS Magtec.1500', () => {
     rendern(false);
     expect(text()).toContain('Diese Zusammenstellung ist so nicht bestellbar: Die Preise für ABUS Magtec.1500 sind noch in Abstimmung');
     expect(text()).toContain('kostenlose Anfrage');
+    expect(behaelter.querySelector('a[href="/kasse"]')).toBeNull();
+  });
+
+  it('ein verkürzter Zylinder ohne Preis sperrt die Kasse und nennt die Anfrage (REQ-24)', () => {
+    if (GLEICH.weg !== 'sperr') throw new Error('Testkorb');
+    const [gruppe] = GLEICH.gruppen;
+    useCartStore.getState().addMagtec(
+      { weg: 'sperr', gruppen: [{ ...gruppe, zylinder: [{ ...gruppe.zylinder[0], ausfuehrung: 'doppel-ng', aussenMm: 28, innenMm: 32 }] }] },
+      1,
+    );
+    rendern(true);
+    expect(text()).toContain('Für verkürzte Zylinder (28/32) nennen wir den Preis auf Anfrage.');
     expect(behaelter.querySelector('a[href="/kasse"]')).toBeNull();
   });
 

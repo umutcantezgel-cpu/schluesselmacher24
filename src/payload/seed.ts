@@ -29,7 +29,9 @@
  * (FA-INHALT-06): je System und Baustein eine Zeile mit Startwert-Abgleich je
  * Textfeld, siehe `erklaertexteUebernehmen`; und der Schalter „Preise bestätigt
  * (bestellbar)“ der Zylindersysteme, der einem neuen Startwert nur bei nie
- * gespeichertem, unberührtem Block folgt (A-122), siehe `freigabeAbgleichen`.
+ * gespeichertem, unberührtem Block folgt (A-122), siehe `freigabeAbgleichen`,
+ * dazu bei BKS PZ 88 der Zusatzschlüsselpreis und die entfallene Ausführung ohne
+ * Gefahrenfunktion (REQ-23, REQ-26), siehe `pz88Abgleichen`.
  */
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -50,7 +52,7 @@ import {
 } from '../lib/data/systemerklaerungen';
 import { ladeAbusMagtec } from '../lib/abus-magtec/laden';
 import { ladeBksPz88 } from '../lib/bks-pz88/laden';
-import { systemZuPflege, type SystemPflege } from '../lib/zylindersystem/pflege';
+import { pz88Abgleich, systemZuPflege, type SystemPflege } from '../lib/zylindersystem/pflege';
 import { ortsstammUebernehmen, umfangAusUmgebung, type OrtsstammUmfang } from '../lib/orte/uebernahme';
 import { altAufpreis, istVariantenKennung } from '../lib/versand/varianten';
 
@@ -663,6 +665,48 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     await payload.kv.set(standVermerk(slug), stand);
   }
 
+  /**
+   * BKS PZ 88 nach dem Meeting vom 21.12.2026: Der Zusatzschlüssel kostet 7,90 € statt 14,90 € (REQ-26), Doppelzylinder
+   * ohne Gefahrenfunktion entfallen (REQ-23). Mit Datenbank gilt das Global, nicht die JSON-Datei; ohne diesen Abgleich
+   * bliebe der alte Preis stehen, und die entfallene Zeile sperrte jedes Speichern im Admin. Der Preis folgt nur einmal
+   * und nur vom früheren Startwert aus (Vermerk): Setzt der Inhaber danach wieder 14,90 €, bleibt es dabei.
+   *
+   * Läuft nach `freigabeAbgleichen`, weil das Schreiben `updatedAt` ändert. War das Global seit dem Seed ungespeichert,
+   * zieht der Stand mit; hatte es jemand im Admin gespeichert, bleibt es für den Schalter „Preise bestätigt“ gespeichert.
+   */
+  async function pz88Abgleichen() {
+    const slug = 'zylindersysteme';
+    const preisVermerk = einmalVermerk(slug, 'bksPz88.schluesselPreis');
+    const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Daten;
+    const block = doc.bksPz88 as SystemPflege | undefined;
+    if (!blockGefuellt(block)) return;
+    const start = systemZuPflege(ladeBksPz88(await quelle.read('bksPz88')));
+    const preisFolgt = !(await payload.kv.has(preisVermerk));
+    const aenderung = pz88Abgleich(block, start, preisFolgt);
+    if (aenderung) {
+      const stand = (await payload.kv.get<FreigabeStand>(standVermerk(slug))) ?? { systeme: {} };
+      const ungespeichert = seitSeedUngespeichert(doc, stand.geschrieben);
+      try {
+        const ergebnis = (await payload.updateGlobal({
+          slug,
+          data: { bksPz88: aenderung } as never,
+          depth: 0,
+          overrideLock: false,
+          context,
+        })) as unknown as Daten;
+        if (ungespeichert && typeof ergebnis.updatedAt === 'string') {
+          await payload.kv.set(standVermerk(slug), { ...stand, geschrieben: ergebnis.updatedAt });
+        }
+      } catch (fehler) {
+        // Kein Vermerk, damit der nächste Lauf es erneut versucht (etwa wenn das Global im Admin geöffnet war).
+        console.warn(`  ${slug}: BKS PZ 88 nicht abgeglichen – ${fehler instanceof Error ? fehler.message : String(fehler)}`);
+        return;
+      }
+      console.log(`  ${slug}: BKS PZ 88 abgeglichen (${Object.keys(aenderung).join(', ')})`);
+    }
+    if (preisFolgt) await payload.kv.set(preisVermerk, { abgeglichen: true });
+  }
+
   async function seed() {
     console.log('Inhalte übernehmen …');
 
@@ -689,6 +733,8 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     );
     // Schalter „Preise bestätigt (bestellbar)“: neuer Startwert nur bei unberührtem Block (A-121).
     await freigabeAbgleichen();
+    // BKS PZ 88: Zusatzschlüssel 7,90 € und keine Ausführung ohne Gefahrenfunktion (REQ-23, REQ-26).
+    await pz88Abgleichen();
 
     await eintraegeUebernehmen({
       name: 'preisgruppen',
@@ -1014,6 +1060,8 @@ const GLOBAL_ERGAENZUNGEN = {
     'erreichbarkeit.zeilen',
     // A-166: Die Datenbank der Produktion bestand vor dem Feld; ohne Ergänzung bliebe der WhatsApp-Knopf aus.
     'firma.whatsapp',
+    // REQ-42: Der Text zum Eigenprofil fehlt hier mit Absicht, ihn schreibt nur der Inhaber.
+    'schliessanlagen.profil',
   ],
   zylinderkatalog: [] as string[],
   zylindersysteme: [] as string[],
@@ -1032,6 +1080,19 @@ const GLOBAL_ABGLEICH: Partial<Record<keyof typeof GLOBAL_ERGAENZUNGEN, Record<s
   einstellungen: {
     'firma.ustId': ['DE 282140471'],
     'firma.steuernummer': ['03986300160'],
+  },
+  // M-2112: Der Messhinweis nennt den höchsten Überstand am Beschlag. Mit Datenbank liest die Seite den Text von dort.
+  zylinderkatalog: {
+    'messInfo.text': [
+      'Gemessen wird immer von der Mitte der Stulpschraube bis zum äußeren Ende des Zylinders — einmal nach '
+        + 'außen (Maß A) und einmal nach innen (Maß B). Messen Sie den eingebauten Zylinder oder legen Sie den '
+        + 'ausgebauten Zylinder an ein Lineal. Ein zu kurzer Zylinder lässt sich nicht sicher schließen, ein zu '
+        + 'langer steht vor und lässt sich leichter angreifen.',
+      'Gemessen wird immer von der Mitte der Stulpschraube bis zum äußeren Ende des Zylinders, einmal nach '
+        + 'außen (Maß A) und einmal nach innen (Maß B). Messen Sie den eingebauten Zylinder oder legen Sie den '
+        + 'ausgebauten Zylinder an ein Lineal. Ein zu kurzer Zylinder lässt sich nicht sicher schließen, ein zu '
+        + 'langer steht vor und lässt sich leichter angreifen.',
+    ],
   },
 };
 
@@ -1096,7 +1157,7 @@ const NACHWEISE: Record<string, unknown>[] = [
     status: 'bereithalten',
     beschreibung:
       'Grundlage für die Aussage auf der Seite „Tür- und Schließtechnik“: Bearbeitung und '
-      + 'Instandhaltung von Notausgangs- und Paniktürverschlüssen. Bitte Zertifikat oder '
+      + 'Instandhaltung von Panikschlössern und Paniktürverschlüssen. Bitte Zertifikat oder '
       + 'Schulungsnachweis hochladen und den Status auf „Liegt vor“ setzen.',
     oeffentlich: false,
   },

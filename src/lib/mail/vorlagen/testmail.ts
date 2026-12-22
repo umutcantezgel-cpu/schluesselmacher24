@@ -6,7 +6,9 @@ import type { VorlagenKontext } from './gemeinsam';
 
 export function testmail({ kontext, jetzt }: { kontext: VorlagenKontext; jetzt: string }): MailInhalt {
   return baueMail({
-    betreff: 'Testmail von SCHLÜSSELMACHER24',
+    // Gehört zu keinem Vorgang: ohne Vorgangsnummer.
+    kopf: { bereich: 'Testmail', art: 'Backend' },
+    anlass: 'Testmail von SCHLÜSSELMACHER24',
     anrede: 'Guten Tag,',
     bausteine: [
       {

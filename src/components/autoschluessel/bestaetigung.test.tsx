@@ -24,10 +24,12 @@ const beispiel: BestaetigungProps = {
 const html = renderToStaticMarkup(<Bestaetigung {...beispiel} />);
 
 describe('Bestaetigung', () => {
-  it('rendert ohne Fehler und zeigt die Vorgangsnummer als bemaßtes Feld in Mono', () => {
+  it('rendert ohne Fehler und zeigt die Vorgangsnummer groß in Mono, markierbar und kopierbar (REQ-11)', () => {
     expect(html).toContain('SM24-2026-000123');
-    expect(html).toMatch(/<p class="mt-1 break-words font-mono text-headline tabular-nums[^"]*">SM24-2026-000123<\/p>/);
+    expect(html).toMatch(/<p class="mt-1 select-all break-words font-mono text-headline tabular-nums[^"]*">SM24-2026-000123<\/p>/);
     expect(html).toContain('Ihre Vorgangsnummer');
+    expect(html).toMatch(/<button [^>]*>Nummer kopieren<\/button>/);
+    expect(html).toMatch(/<a [^>]*href="\/service-und-termin\/terminstatus"[^>]*>Stand ansehen/);
   });
 
   it('zeigt den Bestätigungshaken CheckDraw mit Titel „Eingegangen“ in 56 px', () => {

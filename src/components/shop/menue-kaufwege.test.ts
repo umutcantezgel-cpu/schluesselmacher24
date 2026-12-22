@@ -38,22 +38,22 @@ beforeEach(() => {
 
 describe('ladeMenueKaufwege', () => {
   it('liefert die Kaufwege aus den Daten', async () => {
-    expect(await ladeMenueKaufwege()).toEqual({ bks: true, schliessplan: true, magtec: true });
+    expect(await ladeMenueKaufwege()).toEqual({ bks: true, magtec: true });
   });
 
   it('ABUS Magtec ohne Freigabe oder ohne lesbare Daten nicht im Menü, die übrigen Wege bleiben (A-121)', async () => {
     zustand.magtecGesperrt = true;
-    expect(await ladeMenueKaufwege()).toEqual({ bks: true, schliessplan: true, magtec: false });
+    expect(await ladeMenueKaufwege()).toEqual({ bks: true, magtec: false });
     zustand.magtecGesperrt = false;
     zustand.magtecFehler = true;
     const stumm = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(await ladeMenueKaufwege()).toEqual({ bks: true, schliessplan: true, magtec: false });
+    expect(await ladeMenueKaufwege()).toEqual({ bks: true, magtec: false });
     stumm.mockRestore();
   });
 
   it('bei verborgener Zylinder-Kategorie keine Kaufwege', async () => {
     zustand.ohneZylinder = true;
-    expect(await ladeMenueKaufwege()).toEqual({ bks: false, schliessplan: false, magtec: false });
+    expect(await ladeMenueKaufwege()).toEqual({ bks: false, magtec: false });
   });
 
   it('ohne erreichbare Daten undefined (Menü wie bisher)', async () => {

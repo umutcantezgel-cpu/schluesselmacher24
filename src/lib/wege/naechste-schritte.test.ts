@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { istFotoanfrage } from '../foto-freigabe';
 import { PLANER_QUELLE } from '../konfigurator/vorgang';
+import { LIEFERZEIT_LANG } from '../projektanfrage/schliessanlage-daten';
 import type { RecordKind } from '../types';
 import {
   SCHRITTE_AUTOSCHLUESSEL_ANFRAGE,
@@ -80,7 +81,6 @@ describe('Gemeinsame Bestätigung in allen Anfrage-Wegen (G-38)', () => {
     'src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx',
     'src/app/(site)/elektronische-zutrittsloesungen/konfigurator/zutritt-konfigurator.tsx',
     'src/app/(site)/partner-werden/partner-formular.tsx',
-    'src/components/konfigurator/schliessplan-planer.tsx',
   ];
 
   it('endet in jedem Weg mit WegBestaetigung und Schritten aus lib/wege/naechste-schritte(-listen)', () => {
@@ -94,10 +94,18 @@ describe('Gemeinsame Bestätigung in allen Anfrage-Wegen (G-38)', () => {
     }
   });
 
+  it('REQ-43n: Schließanlage nennt die Lieferzeit im Wortlaut der gemeinsamen Konstante', () => {
+    const satz = LIEFERZEIT_LANG.split('. ')[0];
+    expect(satz).toBe('Die Lieferzeit liegt in der Regel bei 2 bis 4 Wochen');
+    expect(SCHRITTE_SCHLIESSANLAGE.at(-1)?.text).toContain(satz);
+  });
+
   it('zeigt auf der Statusseite dieselben Schritte', () => {
     const seite = readFileSync('src/app/(site)/bestellung/[id]/page.tsx', 'utf8');
     expect(seite).toContain('naechsteSchritte(record)');
     expect(seite).not.toMatch(/const SCHRITTE\b/);
+    // Vorgangsnummer mit „Nummer kopieren“ wie auf jeder Bestätigung (REQ-11).
+    expect(seite).toContain('<Vorgangsnummer reference={record.reference}');
   });
 });
 
@@ -140,7 +148,6 @@ describe('Listen und Logik getrennt (FA-SEO-03D)', () => {
       'src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx',
       'src/app/(site)/schluessel-nach-vorlage/anfrage/anfrage-formular.tsx',
       'src/app/(site)/elektronische-zutrittsloesungen/konfigurator/zutritt-konfigurator.tsx',
-      'src/components/konfigurator/schliessplan-planer.tsx',
     ];
     for (const datei of NUR_LISTEN) {
       const importe = ziele(datei);

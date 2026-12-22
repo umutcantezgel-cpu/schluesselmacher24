@@ -207,9 +207,25 @@ const nextConfig: NextConfig = {
       { source: '/autoschluessel/marken/koda', destination: '/autoschluessel/marken/skoda', permanent: true },
       { source: '/autoschluessel/marken/koda/:model', destination: '/autoschluessel/marken/skoda/:model', permanent: true },
       { source: '/autoschluessel/marken/renault/m-gane', destination: '/autoschluessel/marken/renault/megane', permanent: true },
+      // Entfallene Positionen (REQ-53): elektrisch gesteuerte Fluchttüranlage, Notausgangsverschluss, Panik- und Alarmtaster.
+      { source: '/sicherheitstechnik/panik-und-alarmtaster', destination: '/sicherheitstechnik', permanent: true },
+      { source: '/artikel/notausgangsverschluss', destination: '/artikel/panikschloss-auf-anfrage', permanent: true },
+      { source: '/artikel/elektrisch-gesteuerte-fluchttueranlage', destination: '/artikel/kategorie/panikschloesser', permanent: true },
+      // Die vier BKS-Panikschlösser stehen in einem Artikel mit Auswahl der Panikfunktion (REQ-52).
+      ...['18', '19', '21', '23'].map((serie) => ({
+        source: `/artikel/bks-panikschloss-serie-${serie}`,
+        destination: '/artikel/panikschloss-auf-anfrage',
+        permanent: true,
+      })),
+      // Der eigene Schließplan-Planer ist entfallen (REQ-36): Es gibt nur noch den Konfigurator für Schließanlagen.
+      { source: '/schliessanlagen/konfigurator/schliessplan', destination: '/schliessanlagen/konfigurator', permanent: true },
+      { source: '/schliessanlagen/konfigurator/schliessplan/pdf', destination: '/schliessanlagen/konfigurator', permanent: true },
       // Kurze Adressen der Rechtstexte, wie Besucher und Prüfdienste sie eintippen. Die Namen
       // sind für eigene Seiten gesperrt (RESERVIERTE_NAMEN), die Texte selbst bleiben unverändert.
       ...KURZE_RECHTSADRESSEN.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Zylinder nach Maß (REQ-22): „Sperrschließung“ heißt nur noch das System mit Sicherungskarte.
+      { source: '/bks-pz-88/sperrschliessung', destination: '/bks-pz-88/gleichschliessend', permanent: true },
+      { source: '/abus-magtec/gleichschliessend', destination: '/abus-magtec/sperrschliessung', permanent: true },
     ];
   },
 };

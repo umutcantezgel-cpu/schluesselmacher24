@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { ANDERER_HERSTELLER } from '@/lib/schluessel-hersteller';
+
 import {
   CODE_ANFRAGE_HOECHSTENS,
   CODE_ANFRAGE_PFAD,
@@ -11,8 +13,10 @@ import {
   mitGeprueftemCode,
   ohneCodeFelder,
   vorbelegungAusAdresse,
+  vorbelegungSchloss,
 } from './code-anfrage';
 
+/** Früheres gemeinsames Feld „Hersteller oder Schloss“; solche Vorgänge bleiben gültig und lesbar. */
 const gueltig = { schloss: 'Briefkastenanlage, Hersteller unbekannt', code: 'B 1042', stueckzahl: 2, berechtigt: true };
 
 describe('Code anfragen (FA-11-17)', () => {
@@ -88,5 +92,73 @@ describe('Code anfragen (FA-11-17)', () => {
 
   it('beschreibt das Thema in der Themenwahl ohne Bestellversprechen', () => {
     expect(CODE_ANFRAGE_THEMENTEXT).not.toMatch(/bestell/i);
+  });
+});
+
+describe('Hersteller und System statt eines gemeinsamen Feldes (REQ-14, REQ-15)', () => {
+  const neu = { hersteller: 'WILKA', herstellerAngabe: '', system: '3600', code: 'B 1042', stueckzahl: 2, berechtigt: true };
+
+  it('prüft Hersteller als Pflicht, System und Name als freiwillig', () => {
+    expect(codeAnfragePruefen(neu)).toEqual({ hersteller: 'WILKA', herstellerAngabe: '', system: '3600', code: 'B 1042', stueckzahl: 2 });
+    expect(codeAnfragePruefen({ ...neu, system: undefined, herstellerAngabe: undefined })).toMatchObject({ system: '', herstellerAngabe: '' });
+    expect(codeAnfragePruefen({ ...neu, hersteller: ANDERER_HERSTELLER })?.hersteller).toBe(ANDERER_HERSTELLER);
+    expect(codeAnfragePruefen({ ...neu, system: ' BKS \n PZ 88 ' })?.system).toBe('BKS PZ 88');
+    for (const falsch of [
+      { hersteller: '' },
+      { hersteller: ' ' },
+      { hersteller: 'x' },
+      { hersteller: null },
+      { hersteller: 'x'.repeat(61) },
+      { hersteller: ANDERER_HERSTELLER, herstellerAngabe: 'x'.repeat(61) },
+      { system: 'x'.repeat(81) },
+      { berechtigt: false },
+    ]) {
+      expect(codeAnfragePruefen({ ...neu, ...falsch }), JSON.stringify(falsch)).toBeNull();
+    }
+  });
+
+  it('das frühere Feld ersetzt den Hersteller nicht, wenn das neue leer mitkommt', () => {
+    expect(codeAnfragePruefen({ ...neu, hersteller: '', schloss: 'Möbelschloss' })).toBeNull();
+  });
+
+  it('übernimmt den freien Namen nur bei „Anderer Hersteller oder unbekannt“', () => {
+    expect(codeAnfragePruefen({ ...neu, herstellerAngabe: 'Muster' })?.herstellerAngabe).toBe('');
+    expect(codeAnfragePruefen({ ...neu, hersteller: ANDERER_HERSTELLER, herstellerAngabe: ' Muster ' })?.herstellerAngabe).toBe('Muster');
+  });
+
+  it('zeigt beide Angaben in der Zusammenfassung getrennt', () => {
+    const zeilen = (angaben: object) => codeAnfrageAbschnitt({ ...neu, ...angaben }).rows.slice(0, 2);
+    expect(zeilen({})).toEqual([
+      { label: 'Hersteller', value: 'WILKA' },
+      { label: 'System', value: '3600' },
+    ]);
+    expect(zeilen({ hersteller: '', system: ' ' }).map((z) => z.value)).toEqual(['—', 'keine Angabe']);
+    expect(zeilen({ hersteller: ANDERER_HERSTELLER })[0].value).toBe(ANDERER_HERSTELLER);
+    expect(zeilen({ hersteller: ANDERER_HERSTELLER, herstellerAngabe: 'Muster' })[0].value).toBe('Anderer Hersteller: Muster');
+    // Der geprüfte Abschnitt des Servers (Vorgang, Mail, PDF) trägt dieselben Zeilen.
+    expect(mitGeprueftemCode([], codeAnfragePruefen(neu)!)[0]).toEqual(codeAnfrageAbschnitt(neu));
+  });
+
+  it('nimmt die Antwort zur Sicherungskarte nur aus der Werteliste und zeigt sie in der Zusammenfassung (REQ-18)', () => {
+    expect(codeAnfragePruefen({ ...neu, sicherungskarte: 'ja' })?.sicherungskarte).toBe('ja');
+    for (const wert of ['', 'vielleicht', true, undefined]) expect(codeAnfragePruefen({ ...neu, sicherungskarte: wert })?.sicherungskarte, String(wert)).toBeUndefined();
+    const abschnitt = codeAnfrageAbschnitt({ ...neu, sicherungskarte: 'unklar' });
+    expect(abschnitt.rows.at(-1)).toEqual({ label: 'Sicherungskarte', value: 'unklar, bitte prüfen' });
+    expect(codeAnfrageAbschnitt({ ...neu, sicherungskarte: '' }).rows.map((z) => z.label)).not.toContain('Sicherungskarte');
+    expect(ohneCodeFelder({ thema: 'autoschluessel', sicherungskarte: 'ja' })).toEqual({ thema: 'autoschluessel' });
+  });
+
+  it('wählt den Hersteller aus der Adresse vor und zeigt alles andere in der Beschreibung', () => {
+    expect(vorbelegungSchloss()).toEqual({ hersteller: '', beschreibung: '' });
+    expect(vorbelegungSchloss('BURG-WÄCHTER')).toEqual({ hersteller: 'BURG-WÄCHTER', beschreibung: '' });
+    expect(vorbelegungSchloss('BKS PZ 88')).toEqual({ hersteller: 'BKS', beschreibung: 'Es geht um: BKS PZ 88.' });
+    expect(vorbelegungSchloss('Schließung mit Sicherungskarte')).toEqual({
+      hersteller: '',
+      beschreibung: 'Es geht um: Schließung mit Sicherungskarte.',
+    });
+  });
+
+  it('lässt Hersteller und System bei anderen Themen weg', () => {
+    expect(ohneCodeFelder({ thema: 'autoschluessel', ...neu })).toEqual({ thema: 'autoschluessel' });
   });
 });

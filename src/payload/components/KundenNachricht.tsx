@@ -106,7 +106,8 @@ export function KundenNachricht() {
         style={feld}
       />
       <div className="field-description" style={{ marginBottom: 'calc(var(--base) / 2)' }}>
-        Anrede, Vorgangsnummer und Firmenangaben setzt die Mail selbst. Antworten des Kunden kommen in Ihr Postfach.
+        Anrede, Bereich, Vorgangsnummer und Firmenangaben setzt die Mail selbst, Bereich und Nummer auch im Betreff.
+        Antworten des Kunden kommen in Ihr Postfach.
       </div>
       <div style={{ display: 'flex', gap: 'calc(var(--base) / 2)', flexWrap: 'wrap' }}>
         <Button buttonStyle="primary" size="small" disabled={laeuft} onClick={senden}>

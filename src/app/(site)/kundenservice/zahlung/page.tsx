@@ -10,6 +10,7 @@ import { agbAuszug } from '@/lib/kundenservice/rechtsauszug';
 import { kundenserviceSeite } from '@/lib/kundenservice/seiten';
 import { WIDERRUF_ERKLAEREN_HREF } from '@/lib/navigation';
 import { ZAHLUNG_OHNE_ONLINE, onlineZahlarten } from '@/lib/rechtliches/zahlarten';
+import { versandpartnerSatz } from '@/lib/versand/versandpartner';
 
 const SEITE = kundenserviceSeite('zahlung');
 
@@ -92,7 +93,7 @@ export default async function ZahlungPage() {
       <p>
         Alle Preise sind Endpreise einschließlich der gesetzlichen Umsatzsteuer von derzeit 19 %. Bei Lieferungen kommen
         Versandkosten hinzu. Sie richten sich nach der gewählten Versandart und stehen im Warenkorb sowie auf der Seite{' '}
-        <Link href="/rechtliches/versand-und-zahlung">Zahlung und Versand</Link>.
+        <Link href="/rechtliches/versand-und-zahlung">Zahlung und Versand</Link>. {versandpartnerSatz(settings.shipping)}
       </p>
 
       <h2>Die Anzahlung bei Terminen für Autoschlüssel</h2>
@@ -122,9 +123,8 @@ export default async function ZahlungPage() {
         <>
           <h2>Wenn der Preis erst nach einer Prüfung feststeht</h2>
           <p>
-            Im Ablauf für Autoschlüssel sehen Sie einen Festpreis, einen Preisrahmen oder den Hinweis, dass der Preis erst
-            nach einer Prüfung feststeht. In den beiden letzten Fällen teilen wir Ihnen den verbindlichen Preis vor Beginn
-            der Arbeiten mit. Liegt er über dem genannten Rahmen, führen wir die Leistung nur mit Ihrer Zustimmung aus.
+            Einen Autoschlüssel fragen Sie zuerst kostenlos an, noch ohne Preis und ohne Zahlung. Den verbindlichen Preis
+            nennen wir Ihnen nach der Prüfung per E-Mail, bevor Sie einen Termin buchen.
           </p>
 
           <RechtsAuszug

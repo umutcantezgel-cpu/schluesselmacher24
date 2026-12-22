@@ -1,18 +1,19 @@
 /*
  * Autoschlüssel-Gehäuse-Anfrage (G-20, E6-BAUMEISTER-02): reine Funktionen ohne React. Marke und Modell sind
  * freie Eingaben; der Fahrzeugwähler (A-119) füllt sie aus Suche oder Liste vor und gibt Kennung der Reihe und
- * Generation dazu. Fahrzeugschein, die drei Schlüsselfotos und die Beschreibung prüft das Formular selbst und der
+ * Generation dazu. Fahrzeugschein und die drei Schlüsselfotos prüft das Formular selbst und der
  * Server nach der Pflichtregel (R13, FA-KERN-02); die Fahrzeugwahl ersetzt keinen Nachweis.
  */
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { fahrzeugPayload, fahrzeugZeilen, leereAngabe, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { LIEFERLAND } from '@/lib/kasse';
-import { beschreibungGueltig, BESCHREIBUNG_MAX, BESCHREIBUNG_MIN } from '@/lib/wege/nachweis';
+import { KEIN_ANLIEGEN } from '@/lib/autoschluessel-anfrage';
+import { kontaktVollstaendig } from '@/lib/kontaktangaben';
+import { textZuLang } from '@/lib/wege/nachweis';
 import type { ContactDetails, SummarySection } from '@/lib/types';
 
 import { LEISTUNG_LABEL, LEISTUNG_TEXT, istLeistungWunsch, type GehaeuseLeistungKennung, type LeistungWunsch } from './leistung';
-
-export { BESCHREIBUNG_MAX, BESCHREIBUNG_MIN };
 
 export type TastenAntwort = '1-2' | '3-4' | 'unklar';
 export type GehaeuseSchritt = 'fahrzeug' | 'tasten' | 'unterlagen' | 'kontakt' | 'absenden';
@@ -30,7 +31,7 @@ export interface GehaeuseDaten {
   /** Generation aus der Liste der Reihe, freiwillig. */
   generation: string;
   tasten: TastenAntwort | '';
-  /** Kurze Beschreibung des Anliegens, Pflicht (FA-KERN-02). */
+  /** Kurze Beschreibung des Anliegens, freiwillig (REQ-09). */
   beschreibung: string;
   anrede: string;
   vorname: string;
@@ -78,8 +79,6 @@ export const TASTEN_TEXT: Record<TastenAntwort, string> = {
   unklar: 'unklar, bitte prüfen',
 };
 
-const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 /** Genau vier Ziffern, zwischen 1990 und dem Jahr nach dem laufenden Jahr. */
 export function baujahrGueltig(text: string, jahr: number = new Date().getFullYear()): boolean {
   const zahl = text.trim();
@@ -90,7 +89,8 @@ export function baujahrGueltig(text: string, jahr: number = new Date().getFullYe
 
 /**
  * Prüft je Schritt die Angaben. Fotos stehen nicht hier: das Formular verlangt sie selbst, der Server
- * prüft sie nach der Pflichtregel (FA-KERN-02). Die kurze Beschreibung gehört zum Schritt Kontakt.
+ * prüft sie nach der Pflichtregel (FA-KERN-02). Die Beschreibung im Schritt Kontakt ist freiwillig; nur ihre
+ * Obergrenze zählt (REQ-09).
  * Beim Absenden muss die gewünschte Leistung beantwortet sein: Ein Zwischenstand von vor FA-SHOP-02C setzt
  * am gespeicherten Schritt fort und hat den ersten Schritt mit der Frage nie gesehen.
  */
@@ -109,11 +109,8 @@ export function schrittGueltig(daten: GehaeuseDaten, schritt: GehaeuseSchritt, j
       return daten.tasten === '1-2' || daten.tasten === '3-4' || daten.tasten === 'unklar';
     case 'kontakt':
       return (
-        beschreibungGueltig(daten.beschreibung)
-        && daten.vorname.trim().length > 1
-        && daten.nachname.trim().length > 1
-        && EMAIL_MUSTER.test(daten.email.trim())
-        && daten.telefon.replace(/\D/g, '').length >= 6
+        !textZuLang(daten.beschreibung)
+        && kontaktVollstaendig(daten)
         && (!daten.plz.trim() || /^\d{5}$/.test(daten.plz.trim()))
       );
     case 'absenden':
@@ -161,7 +158,7 @@ export function gehaeuseZusammenfassung(daten: GehaeuseDaten): SummarySection[] 
         ...fahrzeugZeilen(gehaeuseAngabe(daten), { marke: null, modell: null, baujahr: null }, null),
         { label: 'Tasten am Schlüssel', value: daten.tasten ? TASTEN_TEXT[daten.tasten] : 'noch offen' },
         { label: LEISTUNG_LABEL, value: istLeistungWunsch(daten.leistung) ? LEISTUNG_TEXT[daten.leistung] : 'noch offen' },
-        { label: 'Ihr Anliegen', value: daten.beschreibung.trim() || 'fehlt noch' },
+        { label: 'Ihr Anliegen', value: daten.beschreibung.trim() || KEIN_ANLIEGEN },
       ],
     },
     {
@@ -169,7 +166,7 @@ export function gehaeuseZusammenfassung(daten: GehaeuseDaten): SummarySection[] 
       rows: [
         {
           label: 'Name',
-          value: [daten.anrede.trim(), daten.vorname.trim(), daten.nachname.trim()].filter(Boolean).join(' '),
+          value: nameMitAnrede(daten.anrede, daten.vorname, daten.nachname),
         },
         { label: 'E-Mail', value: daten.email.trim() },
         { label: 'Telefon', value: daten.telefon.trim() },

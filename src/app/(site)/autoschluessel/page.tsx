@@ -234,7 +234,7 @@ const ZUM_NACHLESEN = [
   { href: '/autoschluessel/anfrage', label: 'Termin anfragen', description: 'Kostenlos anfragen, nach der Prüfung Termin buchen' },
   { href: '/autoschluessel/marken', label: 'Marken und Modelle', description: 'Schlüsselarten je Fahrzeug nachschlagen' },
   { href: '/schluessel-nach-vorlage', label: 'Schlüssel nach Vorlage', description: 'Für Schlüssel ohne Fahrzeugbezug' },
-  { href: '/service-und-termin/terminstatus', label: 'Terminstatus', description: 'Stand Ihres Auftrags abrufen' },
+  { href: '/service-und-termin/terminstatus', label: 'Terminstatus', description: 'Stand Ihres Auftrags ansehen' },
 ];
 
 const AUFBAU_TEXTE: Record<number, { text: string; links: { href: string; label: string }[] }> = {
@@ -361,7 +361,7 @@ export default async function AutoschluesselHubPage() {
               So läuft Ihr Auftrag ab
             </h2>
             <p className="mt-3 text-lead text-foreground-muted">
-              {page?.intro ?? 'Wir klären zuerst, was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den Preis oder einen Preisrahmen. Erst danach buchen Sie einen Termin.'}{' '}
+              {page?.intro ?? 'Wir klären zuerst, was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den verbindlichen Preis. Erst danach buchen Sie einen Termin.'}{' '}
               Ihre Eingaben bleiben erhalten, wenn Sie zwischendurch abbrechen.
             </p>
             {rubrik?.status === 'live' && <RubrikAblauf rubrik={rubrik} werte={ablaufWerte} className="mt-6" />}

@@ -13,7 +13,8 @@ import { anschriftEinzeilig, mitbringliste, mitFahrzeug, vorgangOrtText, werksta
 import type { BusinessRecord } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import type { MailAnhang } from '../transport-resend';
-import { ANTWORT_HINWEIS, nummerBaustein, statusLink, terminZeilen, type VorlagenKontext } from './gemeinsam';
+import { ANTWORT_HINWEIS, statusLink, terminZeilen, type VorlagenKontext } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export interface ErinnerungDaten {
   /** Vorgang mit Termin (`appointment` gesetzt). */
@@ -43,7 +44,6 @@ export function kundeErinnerung({ vorgang, kontext }: ErinnerungDaten): MailInha
       art: 'absatz',
       text: `wir erinnern Sie an Ihren Termin bei uns am ${formatDate(termin.date)} um ${termin.time} Uhr.`,
     },
-    nummerBaustein(vorgang),
     {
       art: 'felder',
       zeilen: [...terminZeilen(vorgang, kontext.firma), ...(telefon ? [['Telefon', telefon] as [string, string]] : [])],
@@ -62,12 +62,13 @@ export function kundeErinnerung({ vorgang, kontext }: ErinnerungDaten): MailInha
       text: 'Bitte sagen Sie uns rechtzeitig Bescheid. Rufen Sie an oder antworten Sie auf diese E-Mail.',
     },
     { art: 'absatz', text: 'Im Anhang finden Sie den Termin als Datei für Ihren Kalender.' },
-    { art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' },
+    { art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' },
     ANTWORT_HINWEIS,
   );
 
   return baueMail({
-    betreff: `Erinnerung an Ihren Termin am ${formatDateShort(termin.date)} um ${termin.time} Uhr (${vorgang.reference})`,
+    kopf: vorgangskopf(vorgang),
+    anlass: `Erinnerung an Ihren Termin am ${formatDateShort(termin.date)} um ${termin.time} Uhr`,
     vorschau: `Ihr Termin am ${formatDate(termin.date)} um ${termin.time} Uhr.`,
     anrede: anrede(vorgang.contact),
     bausteine,
@@ -108,7 +109,7 @@ export function terminKalender({ vorgang, kontext }: ErinnerungDaten, jetzt: Dat
     ...(telefon ? [`Telefon: ${telefon}`] : []),
     ...(liste.length ? ['', 'Bitte mitbringen:', ...liste.map((punkt) => `- ${punkt}`)] : []),
     '',
-    `Stand abrufen: ${statusLink(kontext.site)}`,
+    `Stand ansehen: ${statusLink(kontext.site)}`,
   ].join('\n');
 
   return {

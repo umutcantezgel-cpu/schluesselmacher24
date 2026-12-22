@@ -3,6 +3,8 @@ import Link from 'next/link';
 
 import { OptionCard } from '@/components/forms/option-card';
 import { Alert } from '@/components/ui/alert';
+import { ABUS_OHNE_KURZMASS, KURZMASS_MM } from '@/lib/cylinder-rules';
+import { MAGTEC_PFAD } from '@/lib/abus-magtec/kern';
 import { HERSTELLER_ANGABE_SATZ, KEINE_HERSTELLER_VORGABE, type HerstellerSystem } from '@/lib/konfigurator';
 
 /*
@@ -77,31 +79,53 @@ export function HerstellerAngabeWahl({ systeme, wert, onWahl }: HerstellerAngabe
   );
 }
 
+/** ABUS ohne 27 mm (REQ-24): derselbe Satz wie in Warenkorb und Kasse, dazu der Weg zu den verkürzten Maßen. */
+export function AbusKurzmass() {
+  return (
+    <>
+      {ABUS_OHNE_KURZMASS}{' '}
+      <Link href={MAGTEC_PFAD} className="-my-3 inline-block py-3 font-semibold text-accent hover:underline">
+        Zu ABUS Magtec
+      </Link>
+    </>
+  );
+}
+
+/** Herstellerschritt nach dem Wechsel zu ABUS: Positionen mit 27 mm bleiben, wie sie sind; der Kunde wählt das Maß neu. */
+export function AbusKurzmassHinweis({ positionen }: { positionen: number[] }) {
+  if (positionen.length === 0) return null;
+  return (
+    <Alert tone="warning" title={`${KURZMASS_MM} mm gibt es bei ABUS nicht`}>
+      <p>
+        {positionen.length === 1 ? `Position ${positionen[0]} hat` : `Die Positionen ${positionen.join(', ')} haben`} noch{' '}
+        {KURZMASS_MM} mm. Im nächsten Schritt wählen Sie das Maß neu.
+      </p>
+      <p className="mt-2">
+        <AbusKurzmass />
+      </p>
+    </Alert>
+  );
+}
+
 export interface AnfrageWegProps {
   /** Satz der Preissperre, etwa „Der Preis für „Halbzylinder“ ist noch nicht bestätigt.“ */
   sperrText: string | null;
   href: string;
-  /** Geht die Zusammenstellung als Plan mit? Sonst nennt der Kunde seine Angaben selbst. */
-  mitPlan: boolean;
   /** Name des gewählten Herstellers, falls einer gewählt ist. */
   hersteller?: string;
-  /** Zusatzkomponenten des Herstellers gewählt? Sie trägt der Plan nicht. */
+  /** Zusatzkomponenten des Herstellers gewählt? Dann nennt der Kunde auch sie. */
   komponenten?: boolean;
 }
 
 /** Weg in die Anfrage bei unbestätigtem Preis: kein Betrag, kein Bestellknopf, ein ruhiger Satz (FA-SHOP-04B, Punkt 6). */
-export function AnfrageWeg({ sperrText, href, mitPlan, hersteller, komponenten = false }: AnfrageWegProps) {
-  const mit = mitPlan
-    ? `Zylinder, Maße, Schlüssel, Optionen${hersteller ? ' und Hersteller' : ''} gehen mit.`
-    : `Bitte nennen Sie uns in der Anfrage Bauform, Maße und Anzahl je Tür, die Zahl der Schlüssel, Ihre Optionen${
-        hersteller ? ` und den Hersteller ${hersteller}` : ''
-      }.`;
+export function AnfrageWeg({ sperrText, href, hersteller, komponenten = false }: AnfrageWegProps) {
   return (
     <Alert tone="info" title="Diese Zusammenstellung bekommen Sie als Angebot">
       <p>
         {sperrText ? `${sperrText} ` : ''}Schicken Sie uns die Zusammenstellung als Anfrage. Sie bekommen ein Angebot mit Preis.{' '}
-        {mit}
-        {komponenten && mitPlan ? ' Zusatzkomponenten nennen Sie uns dort bitte bei den Hinweisen.' : ''}
+        Bitte nennen Sie uns in der Anfrage Bauform, Maße und Anzahl je Tür, die Zahl der Schlüssel
+        {hersteller ? `, Ihre Optionen und den Hersteller ${hersteller}` : ' und Ihre Optionen'}.
+        {komponenten ? ' Zusatzkomponenten nennen Sie uns dort bitte auch.' : ''}
       </p>
       <p className="mt-3">
         <Link href={href} prefetch={false} className="font-semibold text-accent underline">

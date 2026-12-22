@@ -45,6 +45,7 @@ import {
 import { codelinienTexte, staffelStufen } from '@/lib/codelinie-texte';
 import { VERFUEGBARKEIT_LABEL, istBestellbar, verfuegbarkeitVon } from '@/lib/data/shop';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
+import { versandpartnerSatz } from '@/lib/versand/versandpartner';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 import { VerfuegbarkeitHinweis } from '../verfuegbarkeit-hinweis';
 
@@ -149,9 +150,14 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
     {
       label: 'Versand',
       value: bestellbar && texte.versand.length
-        ? texte.versand
-            .map((o) => `${o.label}: ${o.priceCents > 0 ? formatCents(o.priceCents) : 'ohne Versandkosten'}`)
-            .join(' · ')
+        ? [
+            texte.versand
+              .map((o) => `${o.label}: ${o.priceCents > 0 ? formatCents(o.priceCents) : 'ohne Versandkosten'}`)
+              .join(' · '),
+            versandpartnerSatz(texte.versand),
+          ]
+            .filter(Boolean)
+            .join('. ')
         : undefined,
     },
   ];

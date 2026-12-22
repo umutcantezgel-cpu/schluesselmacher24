@@ -17,7 +17,7 @@ export interface Aufgabe {
 
 export const AUFGABEN: readonly Aufgabe[] = [
   { id: 'autoschluessel', titel: 'Autoschlüssel', satz: 'Nachmachen, anlernen, ersetzen', href: '/autoschluessel', bildId: 'A01' },
-  { id: 'schluessel-nach-code', titel: 'Schlüssel nach Code', satz: 'Möbel, Briefkasten, Spind', href: '/schluessel-nach-code', bildId: 'A02' },
+  { id: 'schluessel-nach-code', titel: 'Schlüssel nach Code', satz: 'Haustür, Briefkasten, Vorhangschloss, Spind', href: '/schluessel-nach-code', bildId: 'A02' },
   { id: 'zylinder-nach-mass', titel: 'Zylinder nach Maß', satz: 'Ein Schlüssel für alle Türen', href: '/gleichschliessende-zylinder', bildId: 'A03' },
   { id: 'schliessanlage', titel: 'Schließanlage', satz: 'Planen und anfragen', href: '/schliessanlagen', bildId: 'A04' },
   { id: 'elektronische-zutrittsloesungen', titel: 'Elektronische Zutrittslösungen', satz: 'Digitale Zylinder und Leser', href: '/elektronische-zutrittsloesungen', bildId: 'A05' },

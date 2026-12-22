@@ -5,8 +5,8 @@
    kostenpflichtige, verbindliche Buchung sind räumlich und technisch getrennt; die Anzahlung von
    49,90 € gehört nur zur Terminbuchung.
    1. Kostenlose Anfrage (/autoschluessel/anfrage): Vorgang der Art „Anfrage“ ohne Termin, ohne Zahlung
-      und ohne Zustimmung zu Zahlungsbedingungen. Ein Preis aus den Preisregeln erscheint nur als
-      unverbindliche Orientierung.
+      und ohne Zustimmung zu Zahlungsbedingungen. Der Kunde sieht keinen Betrag, sondern „Auf Anfrage“
+      (REQ-10): Zu viele Werks- und Frequenzvarianten je Modell machen jeden Preis vor der Prüfung ungenau.
    2. Prüfung durch das Team (Admin, Reiter „Terminbuchung freigeben“): verbindlicher Gesamtpreis und
       Anzahlung eintragen, Status „Freigegeben“. Der Kunde erhält per Mail seinen persönlichen Link.
    3. Verbindliche Terminbuchung über den Link (/autoschluessel/termin-buchen/[id]): Termin, Zustimmungen,
@@ -52,9 +52,6 @@ export function baujahrText(jahr: unknown): string {
 /** Der Satz, der die Erstanfrage von der Buchung trennt. */
 export const ANFRAGE_KOSTENLOS = 'Ihre Anfrage ist kostenlos und unverbindlich.';
 
-/** Zu jedem Preis vor der Prüfung (Briefing: keine Garantie aus einer Liste). */
-export const ORIENTIERUNG_HINWEIS = 'Den verbindlichen Preis nennen wir nach Prüfung.';
-
 /** Was nach dem Absenden geschieht. */
 export const ANFRAGE_WEITER =
   'Wir prüfen Ihre Angaben und Unterlagen und melden uns mit dem verbindlichen Preis und einem persönlichen Link, '
@@ -86,9 +83,27 @@ export function anzahlungBeiBuchungText(depositCents: number): string {
   );
 }
 
-/* ---------- Orientierungspreis ------------------------------------------ */
+/* ---------- Preis vor der Prüfung (REQ-10) ------------------------------- */
 
-/** Preis aus den Preisregeln als Text, ohne Zusage; `null`, wenn es keinen gibt (Prüfung). */
+/** Preisangabe der kostenlosen Anfrage auf Bestätigung, Vorgangsseite und in der Kundenmail. */
+export const PREIS_AUF_ANFRAGE = 'Auf Anfrage';
+
+/** Satz dazu: was statt eines Betrags geschieht. */
+export const PREIS_NACH_PRUEFUNG = 'Wir prüfen Ihre Anfrage einzeln und kontaktieren Sie mit dem Preis.';
+
+/** Abschnitt der Zusammenfassung statt eines Betrags; der Titel gehört dem Server (autoschluessel-buchung.ts). */
+export const ANFRAGE_PREIS_ABSCHNITT: SummarySection = {
+  title: 'Preis',
+  rows: [
+    { label: 'Preis', value: PREIS_AUF_ANFRAGE },
+    { label: 'Kosten der Anfrage', value: 'keine, die Anfrage ist kostenlos und unverbindlich' },
+  ],
+};
+
+/** Steht statt eines leeren Anliegens in Zusammenfassung, Vorgangsblatt und Teammail (REQ-09: freiwillig). */
+export const KEIN_ANLIEGEN = 'kein Anliegen angegeben';
+
+/** Preis aus den Preisregeln als Text, nur für das Team; `null`, wenn es keinen gibt (Prüfung). */
 export function orientierungText(quote: Pick<PriceQuote, 'mode' | 'priceCents' | 'priceFromCents' | 'priceToCents'>): string | null {
   if (quote.mode === 'fest' && typeof quote.priceCents === 'number' && quote.priceCents > 0) return formatCents(quote.priceCents);
   if (quote.mode === 'rahmen' && typeof quote.priceFromCents === 'number' && quote.priceFromCents > 0) {
@@ -97,21 +112,6 @@ export function orientierungText(quote: Pick<PriceQuote, 'mode' | 'priceCents' |
       : `ab ${formatCents(quote.priceFromCents)}`;
   }
   return null;
-}
-
-/** Überschrift des Abschnitts, den der Server aus den Preisregeln an die Anfrage hängt. */
-export const ORIENTIERUNG_TITEL = 'Preis (unverbindliche Orientierung)';
-
-/** Abschnitt der Zusammenfassung: Orientierung, Hinweis zum verbindlichen Preis, Kosten der Anfrage. */
-export function orientierungAbschnitt(quote: Pick<PriceQuote, 'mode' | 'priceCents' | 'priceFromCents' | 'priceToCents'>): SummarySection {
-  return {
-    title: ORIENTIERUNG_TITEL,
-    rows: [
-      { label: 'Preis zur Orientierung', value: orientierungText(quote) ?? 'nennen wir nach Prüfung' },
-      { label: 'Verbindlicher Preis', value: ORIENTIERUNG_HINWEIS },
-      { label: 'Kosten der Anfrage', value: 'keine, die Anfrage ist kostenlos und unverbindlich' },
-    ],
-  };
 }
 
 /* ---------- Terminfreigabe ---------------------------------------------- */

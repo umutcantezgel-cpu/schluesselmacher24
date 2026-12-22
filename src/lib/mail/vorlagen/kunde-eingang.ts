@@ -6,14 +6,16 @@
  * Vertragsbestätigung mit AGB und Widerrufsbelehrung kommt als eigene Vorlage
  * (`vertragsbestaetigung`) nach Zahlung bzw. Vertragsschluss hinzu.
  * Kein Freitext aus dem Formular außer dem streng geprüften Namen. Projektanfragen nennen ihre Auswahlwerte, Zahlen
- * und Anhänge nach Art (B28-OBJEKT-01, `projektMailZeilen`), Freitext nur als „übermittelt“.
+ * und Anhänge nach Art (B28-OBJEKT-01, `projektMailZeilen`), Freitext nur als „übermittelt“. Bei Schließanlagen hängt
+ * der eingetragene Schließplan als PDF an (REQ-37, `pdf/schliessplan-kopie.ts`).
  */
 
 import {
   ANFRAGE_KOSTENLOS,
   ANFRAGE_WEITER,
   ERST_MIT_BUCHUNG,
-  ORIENTIERUNG_TITEL,
+  PREIS_AUF_ANFRAGE,
+  PREIS_NACH_PRUEFUNG,
   anfrageKurz,
   baujahrGueltig,
   baujahrText,
@@ -21,15 +23,20 @@ import {
   restZahlartenText,
 } from '../../autoschluessel-anfrage';
 import { istEinsendung } from '../../einsenden/vorgang';
-import { PROJEKT_ANGABEN_TITEL, PROJEKT_FREITEXT_HINWEIS, projektMailZeilen } from '../../projektanfrage/mail';
+import { nachweisNachzureichen } from '../../server/unterlagen-pflicht';
+import {
+  PROJEKT_ANGABEN_TITEL,
+  PROJEKT_FREITEXT_HINWEIS,
+  PROJEKT_FREITEXT_HINWEIS_MIT_PLAN,
+  SCHLIESSPLAN_ANHANG_HINWEIS,
+  projektMailZeilen,
+} from '../../projektanfrage/mail';
 import { VERPACKUNG_HINWEIS, versandBezeichnung } from '../../versand/varianten';
 import { formatDateTime } from '../../format';
 import type { BusinessRecord } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import {
   ANTWORT_HINWEIS,
-  ART_LABEL,
-  nummerBaustein,
   positionsZeilen,
   terminZeilen,
   terminortAngaben,
@@ -37,6 +44,7 @@ import {
   zahlungsZeilen,
   type VorlagenKontext,
 } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export interface KundeEingangDaten {
   vorgang: BusinessRecord;
@@ -45,14 +53,16 @@ export interface KundeEingangDaten {
   /** Wird online bezahlt (Stripe angebunden)? */
   onlineZahlung: boolean;
   kontext: VorlagenKontext;
+  /** Hängt der Schließplan als PDF an dieser Mail (REQ-37)? Nur dann nennt sie ihn. */
+  schliessplanAngehaengt?: boolean;
 }
 
-const BETREFF: Record<BusinessRecord['kind'], string> = {
-  bestellung: 'Ihre Bestellung {nr} ist eingegangen',
-  termin: 'Ihre Terminbuchung {nr} ist eingegangen',
-  anfrage: 'Ihre Anfrage {nr} ist eingegangen',
-  projekt: 'Ihre Projektanfrage {nr} ist eingegangen',
-  partner: 'Ihre Bewerbung als Partnerbetrieb {nr} ist eingegangen',
+const ANLASS: Record<BusinessRecord['kind'], string> = {
+  bestellung: 'Bestellung eingegangen',
+  termin: 'Terminbuchung eingegangen',
+  anfrage: 'Anfrage eingegangen',
+  projekt: 'Projektanfrage eingegangen',
+  partner: 'Bewerbung eingegangen',
 };
 
 const EINLEITUNG: Record<BusinessRecord['kind'], string> = {
@@ -114,20 +124,30 @@ function zahlungsHinweis(vorgang: BusinessRecord, onlineZahlung: boolean): Baust
  * Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): eingegangen, kostenlos und unverbindlich, ohne Termin und
  * ohne Zahlung. Verbindlich wird es erst mit der Buchung über den Link nach der Prüfung.
  */
-const AUTO_ANFRAGE_EINLEITUNG =
-  `vielen Dank für Ihre Anfrage. ${ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt. `
+const AUTO_ANFRAGE_DANK = 'vielen Dank für Ihre Anfrage. Sie ist bei uns eingegangen.';
+
+const AUTO_ANFRAGE_ABLAUF =
+  `${ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt. `
   + `${ANFRAGE_WEITER} ${ERST_MIT_BUCHUNG}`;
 
-/** Leistung und Fahrzeug der Autoschlüssel-Anfrage, dazu der Preis zur Orientierung, falls es einen gibt. */
+/** Nachzureichender Fahrzeugschein (REQ-08): was fehlt, wie er zu uns kommt und dass ohne ihn nichts gefertigt wird (R13). */
+const NACHREICHEN_HINWEIS: Baustein = {
+  art: 'hinweis',
+  titel: 'Bitte reichen Sie noch nach',
+  text:
+    'Zulassungsbescheinigung Teil I (Fahrzeugschein): als Foto oder PDF, vollständig und lesbar. Antworten Sie dafür auf '
+    + 'diese E-Mail und hängen Sie die Datei an. Ohne diesen Nachweis fertigen wir keinen Schlüssel.',
+};
+
+/** Leistung und Fahrzeug der Autoschlüssel-Anfrage; statt eines Betrags „Auf Anfrage“ (REQ-10). */
 function autoAnfrageZeilen(vorgang: BusinessRecord): Array<[string, string]> {
   const kurz = anfrageKurz(vorgang.summary);
-  const orientierung = vorgang.summary.find((abschnitt) => abschnitt.title === ORIENTIERUNG_TITEL)?.rows ?? [];
   return [
     ...(kurz.leistung ? [['Leistung', kurz.leistung] as [string, string]] : []),
     ...(kurz.fahrzeug ? [['Fahrzeug', kurz.fahrzeug] as [string, string]] : []),
     // Vom Server beim Absenden geprüft (vier Ziffern oder „weiß ich nicht“), nie freier Text.
     ...(baujahrGueltig(vorgang.payload?.year) ? [['Baujahr / Erstzulassung', baujahrText(vorgang.payload?.year)] as [string, string]] : []),
-    ...orientierung.map((zeile): [string, string] => [zeile.label, zeile.value]),
+    ['Preis', `${PREIS_AUF_ANFRAGE}. ${PREIS_NACH_PRUEFUNG}`],
   ];
 }
 
@@ -136,17 +156,16 @@ const EINSENDUNG_EINLEITUNG =
   'vielen Dank für Ihre Anmeldung. Bitte schicken Sie Ihren Schlüssel mit dem Begleitschein an unsere Werkstatt. '
   + 'Die Anschrift steht darauf. Den Begleitschein finden Sie über den Knopf unten.';
 
-export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEingangDaten): MailInhalt {
+export function kundeEingang({ vorgang, token, onlineZahlung, kontext, schliessplanAngehaengt = false }: KundeEingangDaten): MailInhalt {
   const art = vorgang.kind;
   const einsendung = istEinsendung(vorgang);
   const autoAnfrage = istAutoschluesselAnfrage(vorgang);
-  const betreff = einsendung
-    ? `Ihre Einsendung ${vorgang.reference} ist angemeldet`
-    : autoAnfrage
-      ? `Ihre kostenlose Anfrage ${vorgang.reference} ist eingegangen`
-      : BETREFF[art].replace('{nr}', vorgang.reference);
-  const einleitung = einsendung ? EINSENDUNG_EINLEITUNG : autoAnfrage ? AUTO_ANFRAGE_EINLEITUNG : EINLEITUNG[art];
-  const bausteine: Baustein[] = [{ art: 'absatz', text: einleitung }, nummerBaustein(vorgang)];
+  const anlass = einsendung ? 'Einsendung angemeldet' : autoAnfrage ? 'Kostenlose Anfrage eingegangen' : ANLASS[art];
+  const einleitung = einsendung ? EINSENDUNG_EINLEITUNG : autoAnfrage ? AUTO_ANFRAGE_DANK : EINLEITUNG[art];
+  const bausteine: Baustein[] = [{ art: 'absatz', text: einleitung }];
+  if (autoAnfrage) bausteine.push({ art: 'absatz', text: AUTO_ANFRAGE_ABLAUF });
+  if (schliessplanAngehaengt) bausteine.push({ art: 'absatz', text: SCHLIESSPLAN_ANHANG_HINWEIS });
+  if (nachweisNachzureichen(vorgang)) bausteine.push(NACHREICHEN_HINWEIS);
   // Einsendung (A-050, Punkt 5): gewählter Versand und der Verpackungshinweis des Inhabers.
   if (einsendung) {
     bausteine.push({ art: 'absatz', text: `Ihr Versand: ${versandBezeichnung(vorgang.payload?.versand, kontext.sendIn)}. ${VERPACKUNG_HINWEIS}` });
@@ -156,22 +175,18 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
   const leistung = art === 'termin' ? anfrageKurz(vorgang.summary).leistung : undefined;
   const restZahlart = art === 'termin' ? restZahlartenText(vorgang.payload?.restZahlarten as unknown[] | undefined) : null;
   const felder: Array<[string, string]> = [
-    ['Art', ART_LABEL[art]],
     ...(leistung ? [['Leistung', leistung] as [string, string]] : []),
     ...terminZeilen(vorgang, kontext.firma),
     ...(autoAnfrage ? autoAnfrageZeilen(vorgang) : []),
   ];
   if (art === 'bestellung' && vorgang.lines?.length) {
-    bausteine.push({ art: 'felder', zeilen: felder });
     bausteine.push({ art: 'ueberschrift', text: 'Ihre Bestellung' }, { art: 'felder', zeilen: positionsZeilen(vorgang) });
   } else {
     // Terminort und Beträge vor der Zahlung (FA-KERN-03).
     const ort = terminortAngaben(vorgang, kontext.firma);
     if (ort) bausteine.push({ art: 'absatz', text: ort.zeile });
-    bausteine.push({
-      art: 'felder',
-      zeilen: [...felder, ...zahlungsZeilen(vorgang), ...(ort?.felder ?? []), ...(restZahlart ? [['Zahlart des Rests', restZahlart] as [string, string]] : [])],
-    });
+    const zeilen = [...felder, ...zahlungsZeilen(vorgang), ...(ort?.felder ?? []), ...(restZahlart ? [['Zahlart des Rests', restZahlart] as [string, string]] : [])];
+    if (zeilen.length) bausteine.push({ art: 'felder', zeilen });
   }
   // Projektanfrage (B28-OBJEKT-01): alle technischen Wünsche und Anhänge, ohne Freitext.
   const projekt = projektMailZeilen(vorgang);
@@ -179,7 +194,7 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
     bausteine.push(
       { art: 'ueberschrift', text: PROJEKT_ANGABEN_TITEL },
       { art: 'felder', zeilen: projekt },
-      { art: 'absatz', text: PROJEKT_FREITEXT_HINWEIS },
+      { art: 'absatz', text: schliessplanAngehaengt ? PROJEKT_FREITEXT_HINWEIS_MIT_PLAN : PROJEKT_FREITEXT_HINWEIS },
     );
   }
   if (art === 'termin' && vorgang.quote?.mode === 'pruefung') {
@@ -202,8 +217,8 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
   );
 
   return baueMail({
-    betreff,
-    vorschau: einsendung ? `Einsendung ${vorgang.reference}: Bitte mit dem Begleitschein einschicken.` : `${ART_LABEL[art]} ${vorgang.reference} ist bei uns eingegangen.`,
+    kopf: vorgangskopf(vorgang),
+    anlass,
     anrede: anrede(vorgang.contact),
     bausteine,
     firma: kontext.firma,

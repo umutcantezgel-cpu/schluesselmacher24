@@ -1313,6 +1313,7 @@ export function einstellungenZuSeite(doc: Einstellungen): Settings {
       projectDocuments: doc.aufbewahrung.projektunterlagen,
     },
     sendIn: einsendenZuSeite(doc.einsenden),
+    keyProfile: { profil: doc.schliessanlagen?.profil ?? 'werksprofil', eigenprofilText: doc.schliessanlagen?.eigenprofilText ?? '' },
     updatedAt: doc.updatedAt ?? new Date(0).toISOString(),
   };
   const reachability = erreichbarkeitZuSeite(doc.erreichbarkeit);
@@ -1401,6 +1402,7 @@ export function einstellungenZuPayload(s: Settings): EinstellungenDaten {
           varianten: variantenZuPayload(s.sendIn.varianten),
         }
       : undefined,
+    schliessanlagen: s.keyProfile,
     aufbewahrung: {
       fahrzeugschein: s.retentionDays.vehicleRegistration,
       schluesselfotos: s.retentionDays.keyPhotos,

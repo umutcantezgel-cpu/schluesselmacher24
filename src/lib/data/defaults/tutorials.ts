@@ -153,7 +153,7 @@ export function tutorials(): Tutorial[] {
       slug: 'so-funktioniert-schluessel-nach-code',
       title: 'Wie funktioniert Schlüssel nach Code?',
       answer:
-        'Sie bestellen den Schlüssel über die Nummer, die auf Ihrem Schlüssel oder am Schloss steht. Ihren Schlüssel müssen Sie dafür nicht fotografieren. Bei einem geschützten Profil brauchen wir als Nachweis ein Foto Ihrer Sicherungskarte.',
+        'Sie bestellen den Schlüssel über die Nummer, die auf Ihrem Schlüssel oder am Schloss steht. Ihren Schlüssel müssen Sie dafür nicht fotografieren. Bei einem geschützten Profil brauchen wir als Nachweis Ihre Sicherungskarte, von vorn und von hinten fotografiert.',
       topic: 'schluessel-nach-code',
       steps: [
         {
@@ -166,7 +166,7 @@ export function tutorials(): Tutorial[] {
         },
         {
           heading: 'Bestellen',
-          text: 'Code eingeben, Stückzahl wählen, bezahlen. Bei geschütztem Profil laden Sie ein Foto der Sicherungskarte hoch. Sie ist Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen.',
+          text: 'Code eingeben, Stückzahl wählen, bezahlen. Bei geschütztem Profil laden Sie die Sicherungskarte von vorn und von hinten hoch. Sie ist Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen.',
         },
         {
           heading: 'Fertigung',
@@ -379,7 +379,11 @@ export function tutorials(): Tutorial[] {
         },
         {
           heading: 'An später denken',
-          text: 'Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von Anfang an Reserve, lässt sie sich später ergänzen.',
+          text: 'Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Die Schließanlage kann immer nach System bis zu einem gewissen Grad erweitert werden.',
+        },
+        {
+          heading: 'Lieferzeit',
+          text: 'Die Lieferzeit liegt in der Regel bei 2 bis 4 Wochen. Sie hängt von System, Größe der Anlage, Saison und Auslastung ab. Verbindlich nennen wir sie Ihnen mit dem Angebot.',
         },
       ],
       places: ['schliessanlagen'],

@@ -5,7 +5,7 @@ import path from 'node:path';
 
 import { artikelPfad } from '@/lib/artikel';
 import { BKS_PZ88_ARTIKEL_ID } from '@/lib/artikel-seiten';
-import { gefahrenfunktionen, kurzmass, preisSchluessel, preisTabelle, schliessarten, abPreisCents } from '@/lib/bks-pz88/produkt';
+import { PZ88_GEFAHRENFUNKTION, abPreisCents, kurzmass, preisTabelle, schliessarten } from '@/lib/bks-pz88/produkt';
 import { formatCents } from '@/lib/format';
 import { erreichbarkeit, erreichbarkeitSatz } from '@/lib/erreichbarkeit';
 import type { Guide, Rubrik, ServicePage, Settings, StandardArticle, Tutorial, VehicleMake } from '@/lib/types';
@@ -113,7 +113,7 @@ export function pz88Karten(artikel: readonly StandardArticle[]): Karte[] {
       text:
         `Der BKS PZ88 Profilzylinder (Doppelzylinder) ist in ${zeilen.length} Größen von ${kurzmass(zeilen[0]?.groesse ?? '')} bis ` +
         `${kurzmass(zeilen.at(-1)?.groesse ?? '')} mm bestellbar${ab ? `, ab ${euro(ab)} je Stück` : ''}, inklusive Mehrwertsteuer, zuzüglich Versand. ` +
-        'Wählbar sind Verschiedenschließend oder Gleichschließend und ohne oder mit beidseitiger Gefahrenfunktion; bei 27-mm-Maßen nur ohne Gefahrenfunktion.',
+        'Wählbar sind Verschiedenschließend oder Gleichschließend. Die beidseitige Not- und Gefahrenfunktion ist immer dabei.',
       link: '/bks-pz-88',
       stichworte: ['pz88', 'pz 88', 'bks', 'profilzylinder', 'zylinder', 'preis', 'kosten', 'größen'],
     },
@@ -129,7 +129,7 @@ export function pz88Karten(artikel: readonly StandardArticle[]): Karte[] {
       text: [
         `Lieferumfang je BKS PZ88 Profilzylinder: ${pz88.scope}.`,
         zusatz
-          ? `Zusatzschlüssel wählen Sie bei der Bestellung im Feld „4. Zusatzschlüssel“, bis zu ${zusatz.max} je Zylinder, je Zusatzschlüssel ${euro(zusatz.priceCents)} inklusive Mehrwertsteuer. ` +
+          ? `Zusatzschlüssel wählen Sie bei der Bestellung im Feld „3. Zusatzschlüssel“, bis zu ${zusatz.max} je Zylinder, je Zusatzschlüssel ${euro(zusatz.priceCents)} inklusive Mehrwertsteuer. ` +
             'Bei verschiedenschließenden Zylindern gilt die Anzahl für jeden Zylinder separat; bei gleichschließenden Zylindern schließen alle Schlüssel jeden gleichschließend bestellten Zylinder der Bestellung, auch in verschiedenen Größen.'
           : '',
         lieferzeit ? `Lieferzeit: ${lieferzeit}.` : '',
@@ -141,13 +141,9 @@ export function pz88Karten(artikel: readonly StandardArticle[]): Karte[] {
     });
   }
   for (const z of zeilen) {
-    const teile: string[] = [];
-    for (const s of schliessarten(pz88)) {
-      for (const g of gefahrenfunktionen(pz88)) {
-        const p = z.preise[preisSchluessel(s, g)];
-        if (p) teile.push(`${s}, ${g}: ${euro(p)}`);
-      }
-    }
+    const teile = schliessarten(pz88)
+      .filter((s) => z.preise[s])
+      .map((s) => `${s}, ${PZ88_GEFAHRENFUNKTION}: ${euro(z.preise[s])}`);
     const mass = kurzmass(z.groesse);
     karten.push({
       id: `daten/pz88-${mass.replace('/', '-')}`,

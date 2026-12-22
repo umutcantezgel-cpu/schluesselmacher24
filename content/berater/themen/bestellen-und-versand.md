@@ -13,6 +13,9 @@ Im Warenkorb sehen Sie Ihre Positionen im Überblick. Sie können dort die Stüc
 <!-- quelle: src/app/(site)/warenkorb/warenkorb-ansicht.tsx -->
 Ohne gewählte Versandart lässt sich kein Gesamtbetrag nennen. Die Versandarten im Warenkorb passen zu allen Produktklassen Ihrer Positionen. Ohne Auswahl fordert der Warenkorb Sie auf, zuerst eine Versandart zu wählen.
 
+<!-- quelle: src/lib/versand/versandpartner.ts -->
+Ihre Bestellung versenden wir mit DHL, außer Sie holen sie im Fachbetrieb ab.
+
 ## Abholung im Fachbetrieb
 <!-- quelle: src/app/(site)/warenkorb/warenkorb-ansicht.tsx -->
 Wählen Sie die Versandart Abholung, steht der Abholort direkt unter der Auswahl. Ist kein Standort gepflegt, entfällt diese Zeile.

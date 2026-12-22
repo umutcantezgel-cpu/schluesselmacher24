@@ -1,4 +1,5 @@
 import type { ShopKategorie, StandardArticle } from '@/lib/types';
+import { istBestellbar, verfuegbarkeitVon } from '@/lib/data/shop';
 import { formatNumber } from '@/lib/format';
 import type { NavLink } from '@/lib/navigation';
 import { kategorieBildId } from '@/lib/shop/kategorie-bild';
@@ -40,6 +41,19 @@ export function zuListenArtikel(a: StandardArticle): ListenArtikel {
         }
       : {}),
   };
+}
+
+/** Stehen in der Liste bestellbare Artikel neben Artikeln auf Anfrage? Dann nennen die Texte beide Wege (REQ-48, R9). */
+export function istGemischt(artikel: ReadonlyArray<Pick<StandardArticle, 'availability' | 'example'>>): boolean {
+  return artikel.some(istBestellbar) && artikel.some((a) => !a.example && verfuegbarkeitVon(a) === 'auf-anfrage');
+}
+
+/** Satz über den Karten: Staffelpreise und Stückzahl nur, wenn hier nichts auf Anfrage steht. */
+export function listenSatz(artikel: ReadonlyArray<Pick<StandardArticle, 'availability' | 'example'>>): string {
+  if (!artikel.some(istBestellbar)) return 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften und Lieferumfang.';
+  return istGemischt(artikel)
+    ? 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften und Lieferumfang und bestellen ihn direkt oder fragen ihn an.'
+    : 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften, Lieferumfang und Staffelpreise und wählen die Stückzahl.';
 }
 
 /** Beispielhinweis als Zeile mit Glyphe direkt über der Liste (K-006 „Flächen sparsam“), kein Kasten im Kopf. */

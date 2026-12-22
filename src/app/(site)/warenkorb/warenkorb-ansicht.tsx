@@ -8,20 +8,24 @@ import { MomentBild } from '@/components/visual/moment-bild';
 import { useCartStore } from '@/lib/store/cart';
 import { availableShipping, cartTotals, priceCylinderOrder, type CylinderPriceBreakdown, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
+import { korbSperre, zusammenstellungProblem } from '@/lib/korb-sperre';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import { VERFUEGBARKEIT_LABEL, verfuegbarkeitVon } from '@/lib/data/shop';
 import { artikelAnfragePfad } from '@/lib/artikel';
+import { BKS_PZ88_ARTIKEL_ID } from '@/lib/artikel-seiten';
 import { MAGTEC_PFAD } from '@/lib/abus-magtec/kern';
 import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
-import { aufstellungZeilen, bestellungProblem, preisAufstellung, preiseBestaetigt, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
+import { aufstellungZeilen, preisAufstellung, preiseBestaetigt, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import { ABHOLUNG } from '@/lib/versand/versandpartner';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
+import { KARTENANTWORT_VERALTET, KARTEN_LABEL, kartenAntwortVeraltet } from '@/lib/wege/nachweis';
 import {
   standardPositionPruefen,
   standardPreisdaten,
@@ -42,18 +46,21 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardBody } from '@/components/ui/card';
+import { EntfernenKnopf } from '@/components/ui/entfernen-knopf';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
 import { OptionCard } from '@/components/forms/option-card';
 import { QuantityInput } from '@/components/forms/controls';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphLaden } from '@/components/visual/glyphen/laden';
-import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
+import { MengenHinweis, type Sonderanfrage } from '@/components/zylindersystem/mengen-dialog';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
 
 import { CodeProfilBild } from './code-profil-bild';
+import { usePositionEntfernen } from '@/components/warenkorb/position-entfernen';
 import { PositionsBild } from '@/components/warenkorb/positions-bild';
+import { VersandpartnerZeile } from '@/components/warenkorb/versandpartner-zeile';
 import { eigeneBildUrl } from '@/components/shop/in-den-warenkorb';
 import { mitFoto, type Bildstellenfotos, fotoDerStelle } from '@/components/ui/bildstelle';
 
@@ -62,7 +69,7 @@ export interface WarenkorbAnsichtProps {
   codeLines: CodeLine[];
   standardArticles: StandardArticle[];
   catalog: CylinderCatalog;
-  /** Preisliste BKS PZ 88: Positionen der Einzel- und Sperrschließung rechnen damit wie die Kasse. */
+  /** Preisliste BKS PZ 88: Positionen der Einzel- und Gleichschließung rechnen damit wie die Kasse. */
   pz88: BksPz88Daten;
   /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01); ohne Daten ist eine solche Position nicht bestellbar. */
   magtec?: AbusMagtecDaten;
@@ -72,13 +79,18 @@ export interface WarenkorbAnsichtProps {
   bildstellen?: Bildstellenfotos;
   /** Aus `onlineZahlarten()`; `null` ohne Online-Zahlung (dann entfällt die Zeile). */
   zahlarten?: string[] | null;
+  /** E-Mail und WhatsApp für mehr BKS PZ88 als die Höchstmenge (REQ-30), aus den Einstellungen. */
+  sonderanfrage?: Sonderanfrage;
 }
 
 /** Vorschaubild einer Position: höchstens 96 px breit, ab sm sichtbar. */
 const VORSCHAU_GROESSE = '96px';
 
-/** Kennung der Versandart „Abholung im Fachbetrieb“ in den Einstellungen. */
-const ABHOLUNG = 'abholung';
+/** Name der Position: Fokusziel, wenn die Position davor entfernt wird, mit Abstand zum festen Seitenkopf. */
+const POSITION_TITEL = 'scroll-mt-28 text-title-sm font-semibold text-foreground';
+
+/** Fokusziel nach dem Entfernen der letzten Position: die Überschrift des leeren Warenkorbs. */
+const LEER_TITEL = 'warenkorb-leer-titel';
 
 type CodePosition = Extract<CartItem, { kind: 'code-schluessel' }>;
 type ZylinderPosition = Extract<CartItem, { kind: 'zylinder-schliessung' }>;
@@ -87,7 +99,7 @@ type SystemPosition = Extract<CartItem, { kind: 'bks-pz88' | 'abus-magtec' }>;
 
 type Position =
   | { art: 'code'; item: CodePosition; line: CodeLine | null }
-  | { art: 'zylinder'; item: ZylinderPosition; breakdown: CylinderPriceBreakdown }
+  | { art: 'zylinder'; item: ZylinderPosition; breakdown: CylinderPriceBreakdown; problem: string | null }
   | { art: 'system'; item: SystemPosition; profil: SystemProfil; name: string; aufstellung: SystemAufstellung | null; problem: string | null }
   | { art: 'standard'; item: StandardPosition; article: StandardArticle | null };
 
@@ -104,12 +116,12 @@ const SYSTEM_POSITION_BILD: Record<SystemPosition['kind'], string> = {
   'abus-magtec': SYSTEM_BILD['abus-magtec'],
 };
 
-/** Systemseite BKS PZ 88 mit beiden Wegen (Einzel- und Sperrschließung) und ihren Ab-Preisen. */
+/** Systemseite BKS PZ 88 mit beiden Wegen (Einzel- und Gleichschließung) und ihren Ab-Preisen. */
 const BKS_SEITE = '/bks-pz-88';
 
 /**
  * Weiterer Weg im Warenkorb (A-119, V-02): BKS PZ 88 nur mit freigegebenen Preisen, sonst keiner. Ziel ist die
- * Systemseite wie bei Shop-Kachel und Startseite: Dort stehen Einzel- und Sperrschließung nebeneinander.
+ * Systemseite wie bei Shop-Kachel und Startseite: Dort stehen Einzel- und Gleichschließung nebeneinander.
  */
 export function bksWeg(pz88: Pick<BksPz88Daten, 'preiseBestaetigt'>): { href: string; label: string } | null {
   return preiseBestaetigt(pz88) ? { href: BKS_SEITE, label: 'BKS PZ 88' } : null;
@@ -117,7 +129,7 @@ export function bksWeg(pz88: Pick<BksPz88Daten, 'preiseBestaetigt'>): { href: st
 
 /**
  * Weiterer Weg ABUS Magtec.1500 (A-121): wie BKS PZ 88 nur mit freigegebenen Preisen; ohne Daten keiner. Ziel ist die
- * Systemseite mit Einzelschließung und gleichschließender Gruppe.
+ * Systemseite mit Einzelschließung und Sperrschließung.
  */
 export function magtecWeg(magtec?: Pick<AbusMagtecDaten, 'preiseBestaetigt'>): { href: string; label: string } | null {
   return magtec && preiseBestaetigt(magtec) ? { href: MAGTEC_PFAD, label: 'ABUS Magtec.1500' } : null;
@@ -128,8 +140,16 @@ function aufzaehlung(teile: string[], wort: 'und' | 'oder'): string {
   return teile.length < 2 ? (teile[0] ?? '') : `${teile.slice(0, -1).join(', ')} ${wort} ${teile[teile.length - 1]}`;
 }
 
-/** Position eines Zylindersystems ohne Daten (etwa ohne Preisraster): nicht bestellbar. */
-const SYSTEM_FEHLT = 'Die Angaben zu diesem System sind gerade nicht verfügbar.';
+/** Warum eine Zusammenstellung nicht bestellbar ist (Regel der Kasse) und was zu tun ist; ohne Problem nichts. */
+function ZusammenstellungProblem({ problem }: { problem: string | null }) {
+  if (!problem) return null;
+  return (
+    <p className="mt-3 text-small font-semibold text-danger" role="note">
+      Diese Zusammenstellung ist so nicht bestellbar: {problem} Bitte entfernen Sie die Position und stellen Sie sie im
+      Konfigurator neu zusammen.
+    </p>
+  );
+}
 
 /** Versandarten, die zu allen Produktklassen im Warenkorb passen. */
 function passendeVersandarten(items: CartItem[], shipping: ShippingOption[]): ShippingOption[] {
@@ -179,11 +199,36 @@ function staffelHinweis(line: CodeLine): string | null {
   return `Einzelpreis ${formatCents(line.priceCents)} je Stück, ${stufen.join(', ')}.`;
 }
 
-export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, magtec, werkstatt, bildstellen, zahlarten }: WarenkorbAnsichtProps) {
+export function WarenkorbAnsicht(props: WarenkorbAnsichtProps) {
+  // Nach dem Entfernen weiter bei der nächsten Position, sonst bei „Ihr Warenkorb ist leer“ (REQ-47).
+  const { entfernen, ansage } = usePositionEntfernen((naechste) => {
+    const ziel = naechste ? document.getElementById(naechste)?.querySelector('h3') : document.getElementById(LEER_TITEL);
+    ziel?.focus();
+  });
+  return (
+    <>
+      <WarenkorbInhalt {...props} entfernen={entfernen} />
+      {ansage}
+    </>
+  );
+}
+
+function WarenkorbInhalt({
+  shipping,
+  codeLines,
+  standardArticles,
+  catalog,
+  pz88,
+  magtec,
+  werkstatt,
+  bildstellen,
+  zahlarten,
+  sonderanfrage,
+  entfernen,
+}: WarenkorbAnsichtProps & { entfernen: (uid: string, name: string) => void }) {
   const items = useCartStore((state) => state.items);
   const shippingOptionId = useCartStore((state) => state.shippingOptionId);
   const updateQty = useCartStore((state) => state.updateQty);
-  const entfernen = useCartStore((state) => state.remove);
   const setShipping = useCartStore((state) => state.setShipping);
 
   // Der Warenkorb liegt im Browser. Vor dem Hydrieren wird bewusst nichts
@@ -216,12 +261,12 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           };
         }
         if (item.kind === 'bks-pz88' || item.kind === 'abus-magtec') {
-          // Preis wie beim Absenden aus den Daten des Systems; eine nicht mehr bestellbare Position ist gesperrt,
-          // ebenso eine, deren Preise die Inhaberin noch nicht freigegeben hat (ABUS Magtec).
+          // Preis wie beim Absenden aus den Daten des Systems.
           const daten: ZylinderSystemDaten | undefined = item.kind === 'bks-pz88' ? pz88 : magtec;
           const profil = SYSTEM_PROFIL[item.kind];
+          const problem = zusammenstellungProblem(item, { catalog, pz88, magtec });
           if (!daten) {
-            return { art: 'system', item, profil, name: profil.position[item.bestellung.weg].label, aufstellung: null, problem: SYSTEM_FEHLT };
+            return { art: 'system', item, profil, name: profil.position[item.bestellung.weg].label, aufstellung: null, problem };
           }
           const aufstellung = preisAufstellung(daten, item.bestellung);
           return {
@@ -230,7 +275,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
             profil: daten.profil,
             name: daten.name,
             aufstellung,
-            problem: preisSperre(daten) ?? bestellungProblem(daten, item.bestellung),
+            problem,
           };
         }
         const breakdown = priceCylinderOrder(item.draft, catalog);
@@ -238,6 +283,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           art: 'zylinder',
           item: { ...item, unitPriceCents: breakdown.totalCents },
           breakdown,
+          problem: zusammenstellungProblem(item, { catalog, pz88, magtec }),
         };
       }),
     [items, codeLines, standardArticles, catalog, pz88, magtec],
@@ -260,16 +306,11 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
 
   const summen = cartTotals(cart, shipping);
   const gewaehlteVersandart = shipping.find((option) => option.id === shippingOptionId) ?? null;
-  const nichtVerfuegbar = positionen.some(
-    (position) =>
-      (position.art === 'code' && (!position.line || !position.line.active || verfuegbarkeitVon(position.line) !== 'lieferbar'))
-      || (position.art === 'standard'
-        && (!position.article
-          || position.article.example
-          || verfuegbarkeitVon(position.article) !== 'lieferbar'
-          || !standardPositionPruefen(position.article, position.item.variantId, position.item.zusatzschluessel).ok))
-      || (position.art === 'system' && position.problem !== null),
-  );
+  // Dieselbe Prüfung wie in der Kasse.
+  const sperren = items.map((item) => korbSperre(item, { codeLines, standardArticles, catalog, pz88, magtec })).filter((sperre) => sperre !== null);
+  const nichtVerfuegbar = sperren.length > 0;
+  /** Nur Antworten zur Sicherungskarte sind veraltet: Der Schlüssel ist bestellbar, es braucht keine Anfrage. */
+  const nurKartenantwort = sperren.every((sperre) => sperre === 'kartenantwort');
   // Warum „Zur Kasse“ gesperrt ist, steht direkt am Knopf (A-164, Kaufweg WK-1); Wortlaut aus den Hinweisen der Seite.
   const kasseGesperrt = nichtVerfuegbar
     ? 'Bitte entfernen Sie zuerst die Position, die derzeit nicht bestellbar ist.'
@@ -300,7 +341,9 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           {/* Moment „leerer Ring“ (GE099, A-158) */}
           <MomentBild moment="warenkorb-leer" groesse={160} />
           <div className="min-w-0 flex-1">
-            <h2 className="text-title-sm font-semibold text-foreground">Ihr Warenkorb ist leer</h2>
+            <h2 id={LEER_TITEL} tabIndex={-1} className="scroll-mt-28 text-title-sm font-semibold text-foreground">
+              Ihr Warenkorb ist leer
+            </h2>
             <p className="mt-2 text-small text-foreground-muted">
               Hier sammeln Sie, was Sie direkt bestellen möchten.{' '}
               {aufzaehlung(['Gleichschließende Zylinder', ...systemWege.map((weg) => weg.label)], 'und')} stellen Sie
@@ -336,11 +379,17 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           <Alert tone="warning" title="Eine Position ist derzeit nicht bestellbar">
             {/* Kein Verweis auf einen Link an der Position: den gibt es nur bei „auf Anfrage“ (FA-INHALT-03I, L-12, L-18).
                 „Position“ bleibt, weil der Knopf „Position entfernen“ heißt. */}
-            Bitte entfernen Sie die betroffene Position. Brauchen Sie das Produkt trotzdem, schreiben Sie uns über das{' '}
-            <Link href="/service-und-termin/kontakt" prefetch={false} className="font-semibold text-accent hover:underline">
-              Kontaktformular
-            </Link>
-            .
+            {nurKartenantwort ? (
+              'Bitte entfernen Sie den Schlüssel und legen Sie ihn noch einmal in den Warenkorb. Warum das nötig ist, steht direkt an der Position.'
+            ) : (
+              <>
+                Bitte entfernen Sie die betroffene Position. Brauchen Sie das Produkt trotzdem, schreiben Sie uns über das{' '}
+                <Link href="/service-und-termin/kontakt" prefetch={false} className="font-semibold text-accent hover:underline">
+                  Kontaktformular
+                </Link>
+                .
+              </>
+            )}
           </Alert>
         )}
 
@@ -359,7 +408,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                     )}
 
                     <div className="min-w-0 flex-1 sm:col-span-4 sm:col-start-3">
-                      <h3 className="text-title-sm font-semibold text-foreground">
+                      <h3 tabIndex={-1} className={POSITION_TITEL}>
                         {position.line ? (
                           <Link
                             href={`/schluessel-nach-code/${position.line.slug}`}
@@ -397,6 +446,12 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                             </dd>
                           </div>
                         )}
+                        {position.item.sicherungskarte && (
+                          <div className="flex flex-wrap gap-x-2">
+                            <dt className="font-semibold text-foreground-muted">Sicherungskarte:</dt>
+                            <dd className="text-foreground">{KARTEN_LABEL[position.item.sicherungskarte]}</dd>
+                          </div>
+                        )}
                         {position.item.note && (
                           <div className="flex flex-wrap gap-x-2">
                             <dt className="font-semibold text-foreground-muted">Anmerkung:</dt>
@@ -405,6 +460,11 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                         )}
                       </dl>
 
+                      {kartenAntwortVeraltet(position.item) && (
+                        <p className="mt-3 text-small font-semibold text-danger" role="note">
+                          {KARTENANTWORT_VERALTET}
+                        </p>
+                      )}
                       {position.line && !position.line.active && (
                         <p className="mt-3 text-small font-semibold text-danger">
                           Dieser Schlüssel ist derzeit nicht bestellbar. Bitte entfernen Sie die Position.
@@ -466,34 +526,31 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                     </div>
                   </div>
 
-                  <div className="sm:col-span-4 sm:col-start-3">
-                    <Button
-                      variant="ghost"
-                      onClick={() => entfernen(position.item.uid)}
-                      className="px-0 text-small"
-                    >
-                      <GlyphPapierkorb size={16} />
-                      Position entfernen
-                      <span className="sr-only">: {position.line?.name ?? 'Schlüssel nach Code'}</span>
-                    </Button>
+                  <div className="sm:col-span-7 sm:col-start-3">
+                    <EntfernenKnopf
+                      text="Position entfernen"
+                      gegenstand={position.line?.name ?? 'Schlüssel nach Code'}
+                      onClick={() => entfernen(position.item.uid, position.line?.name ?? 'Schlüssel nach Code')}
+                    />
                   </div>
                 </div>
               </li>
             ) : position.art === 'system' ? (
               <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
-                <SystemPositionKarte position={position} bildstellen={bildstellen} onRemove={() => entfernen(position.item.uid)} />
+                <SystemPositionKarte position={position} bildstellen={bildstellen} onRemove={(name) => entfernen(position.item.uid, name)} />
               </li>
             ) : position.art === 'standard' ? (
               <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <StandardPositionKarte
                   position={position}
+                  sonderanfrage={sonderanfrage}
                   onQty={(wert) => {
                     const daten = position.article
                       ? standardPreisdaten(position.article, position.item.variantId, position.item.zusatzschluessel)
                       : null;
                     updateQty(position.item.uid, wert, daten ? unitPriceForCodeLine(daten, wert) : undefined);
                   }}
-                  onRemove={() => entfernen(position.item.uid)}
+                  onRemove={(name) => entfernen(position.item.uid, name)}
                 />
               </li>
             ) : (
@@ -521,7 +578,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
 
                   <div className="min-w-0 sm:col-span-7 sm:col-start-3">
                     <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                      <h3 className="text-title-sm font-semibold text-foreground">
+                      <h3 tabIndex={-1} className={POSITION_TITEL}>
                         Gleichschließende Zylinder
                       </h3>
                       <Badge tone="outline">Zusammenstellung</Badge>
@@ -551,21 +608,19 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                       </p>
                     )}
 
+                    <ZusammenstellungProblem problem={position.problem} />
+
                     <p className="mt-3 text-small text-foreground-muted">
                       Stückzahl 1 für die ganze Zusammenstellung. Zylinder ändern oder ergänzen Sie
                       im Konfigurator.
                     </p>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-                      <Button
-                        variant="ghost"
-                        onClick={() => entfernen(position.item.uid)}
-                        className="px-0"
-                      >
-                        <GlyphPapierkorb size={16} />
-                        Position entfernen
-                        <span className="sr-only">: Gleichschließende Zylinder</span>
-                      </Button>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+                      <EntfernenKnopf
+                        text="Position entfernen"
+                        gegenstand="Gleichschließende Zylinder"
+                        onClick={() => entfernen(position.item.uid, 'Gleichschließende Zylinder')}
+                      />
                       <Link
                         href="/gleichschliessende-zylinder/konfigurator"
                         className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
@@ -724,14 +779,13 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
               {kasseGesperrt && <p className="mt-2 text-small text-foreground-muted">{kasseGesperrt}</p>}
             </div>
 
-            {/* Wer verkauft und womit bezahlt wird, direkt am Kassenknopf wie in der Kasse (A-164, Kaufweg WK-2).
-                Bei Abholung steht die Werkstatt schon unter der Versandart. */}
-            {(werkstatt?.standort && gewaehlteVersandart?.id !== ABHOLUNG) || zahlarten?.length ? (
-              <div className="mt-4 space-y-2">
-                {gewaehlteVersandart?.id !== ABHOLUNG && <WerkstattZeile {...werkstatt} />}
-                <ZahlartenZeile zahlarten={zahlarten ?? null} />
-              </div>
-            ) : null}
+            {/* Wer verkauft, wer versendet (REQ-49) und womit bezahlt wird, direkt am Kassenknopf wie in der Kasse
+                (A-164, Kaufweg WK-2). Bei Abholung steht die Werkstatt schon unter der Versandart. */}
+            <div className="mt-4 space-y-2 empty:hidden">
+              {gewaehlteVersandart?.id !== ABHOLUNG && <WerkstattZeile {...werkstatt} />}
+              <VersandpartnerZeile versandart={gewaehlteVersandart} />
+              <ZahlartenZeile zahlarten={zahlarten ?? null} />
+            </div>
 
             {/* Hinweis als Zeile mit Glyphe, ohne Fläche */}
             <p className="mt-4 flex items-start gap-2 text-small text-foreground-muted">
@@ -778,8 +832,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
 }
 
 /**
- * Position eines Zylindersystems (Pakete B28-PZ88-01, B28-MAGTEC-01): Einzelschließung oder Gruppen mit allen
- * Zylindern, Maßen, Herstellertypen und Schlüsseln. Stückzahl 1 für die ganze Zusammenstellung, wie beim
+ * Position eines Zylindersystems (Pakete B28-PZ88-01, B28-MAGTEC-01): Einzelschließung oder gemeinsame Schließung mit
+ * allen Zylindern, Maßen, Herstellertypen, Schlüsseln und Zubehör. Stückzahl 1 für die ganze Zusammenstellung, wie beim
  * Zylinder-Konfigurator. Bezeichnung und Konfigurator kommen aus dem Profil des Systems.
  */
 function SystemPositionKarte({
@@ -789,11 +843,10 @@ function SystemPositionKarte({
 }: {
   position: Extract<Position, { art: 'system' }>;
   bildstellen?: Bildstellenfotos;
-  onRemove: () => void;
+  onRemove: (name: string) => void;
 }) {
   const { item, profil, name, aufstellung, problem } = position;
   const weg = profil.position[item.bestellung.weg];
-  const gruppen = item.bestellung.weg === 'sperr' ? item.bestellung.gruppen.length : 0;
   return (
     <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
       <div className="hidden sm:col-span-2 sm:block">
@@ -819,7 +872,7 @@ function SystemPositionKarte({
 
       <div className="min-w-0 sm:col-span-7 sm:col-start-3">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <h3 className="text-title-sm font-semibold text-foreground">{weg.label}</h3>
+          <h3 tabIndex={-1} className={POSITION_TITEL}>{weg.label}</h3>
           <Badge tone="outline">Zusammenstellung</Badge>
         </div>
 
@@ -827,11 +880,7 @@ function SystemPositionKarte({
           <>
             <p className="mt-1 text-small text-foreground-muted">
               {aufstellung.zylinderAnzahl} Zylinder ·{' '}
-              {item.bestellung.weg === 'einzel'
-                ? 'jeder mit eigener Schließung'
-                : gruppen === 1
-                  ? 'eine Schließgruppe'
-                  : `${gruppen} getrennte Schließgruppen`}{' '}
+              {item.bestellung.weg === 'einzel' ? 'jeder mit eigener Schließung' : 'alle mit demselben Schlüssel'}{' '}
               · {aufstellung.schluesselGesamt} Schlüssel
             </p>
 
@@ -846,24 +895,15 @@ function SystemPositionKarte({
           </>
         )}
 
-        {problem && (
-          <p className="mt-3 text-small font-semibold text-danger" role="note">
-            Diese Zusammenstellung ist so nicht bestellbar: {problem} Bitte entfernen Sie die Position und stellen Sie
-            sie im Konfigurator neu zusammen.
-          </p>
-        )}
+        <ZusammenstellungProblem problem={problem} />
 
         <p className="mt-3 text-small text-foreground-muted">
           Stückzahl 1 für die ganze Zusammenstellung. Ändern: Position entfernen und im Konfigurator neu
           zusammenstellen.
         </p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-          <Button variant="ghost" onClick={onRemove} className="px-0">
-            <GlyphPapierkorb size={16} />
-            Position entfernen
-            <span className="sr-only">: {weg.label}</span>
-          </Button>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <EntfernenKnopf text="Position entfernen" gegenstand={weg.label} onClick={() => onRemove(weg.label)} />
           <Link
             href={weg.konfigurator}
             className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
@@ -883,12 +923,14 @@ function SystemPositionKarte({
 /** Position eines Standardartikels aus dem Shop. */
 function StandardPositionKarte({
   position,
+  sonderanfrage,
   onQty,
   onRemove,
 }: {
   position: Extract<Position, { art: 'standard' }>;
+  sonderanfrage?: Sonderanfrage;
   onQty: (qty: number) => void;
-  onRemove: () => void;
+  onRemove: (name: string) => void;
 }) {
   const { item, article } = position;
   // Varianten (B28-SHOP-01): gewählte Variante mit Merkmalen, Bild und Höchstmenge; der Server prüft sie erneut.
@@ -900,6 +942,8 @@ function StandardPositionKarte({
   // Gespeichertes Produktfoto der Position (A-110, Plan E1-08): gleich groß wie in der Schublade. Ein eigenes
   // Foto der gewählten Ausführung bleibt bei seinem großen Rahmen.
   const eigenesBild = eigeneBildUrl(item.bildUrl);
+  // BKS PZ88 an der Höchstmenge: derselbe Weg ins Angebot wie auf der Produktseite, statt still zu enden (REQ-30).
+  const amDeckel = daten !== null && item.productId === BKS_PZ88_ARTIKEL_ID && item.qty >= daten.maxQty;
   return (
     <div className="flex flex-col gap-4 sm:grid sm:grid-cols-12 sm:gap-x-4">
       <div className="flex gap-4 sm:contents">
@@ -924,7 +968,7 @@ function StandardPositionKarte({
 
         <div className="min-w-0 flex-1 sm:col-span-4 sm:col-start-3">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-            <h3 className="text-title-sm font-semibold text-foreground">
+            <h3 tabIndex={-1} className={POSITION_TITEL}>
               {article ? (
                 <Link
                   href={`/artikel/${article.slug}`}
@@ -999,12 +1043,23 @@ function StandardPositionKarte({
         </div>
       </div>
 
-      <div className="sm:col-span-4 sm:col-start-3">
-        <Button variant="ghost" onClick={onRemove} className="px-0 text-small">
-          <GlyphPapierkorb size={16} />
-          Position entfernen
-          <span className="sr-only">: {article?.name ?? item.label}</span>
-        </Button>
+      <div className="sm:col-span-7 sm:col-start-3">
+        <div aria-live="polite" className="empty:hidden">
+          {article && amDeckel && (
+            <MengenHinweis
+              name={article.name}
+              hoechstens={daten.maxQty}
+              kontakt={sonderanfrage}
+              auswahl={[`${item.qty} × ${item.label}`]}
+              className="mb-4"
+            />
+          )}
+        </div>
+        <EntfernenKnopf
+          text="Position entfernen"
+          gegenstand={article?.name ?? item.label}
+          onClick={() => onRemove(article?.name ?? item.label)}
+        />
       </div>
     </div>
   );

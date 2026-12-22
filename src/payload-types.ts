@@ -304,9 +304,10 @@ export interface Vorgaenge {
      */
     hinweis?: string | null;
   };
+  terminfreigabeWarnung?: string | null;
   terminfreigabe?: {
     /**
-     * Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis zur Orientierung steht unter „Übersicht“.
+     * Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis laut Preisregeln steht im Reiter „Notizen und Verlauf“ unter „Interne Notizen“; der Kunde sieht ihn nicht.
      */
     gesamtpreisCent?: number | null;
     /**
@@ -495,6 +496,9 @@ export interface Vorgaenge {
     labelDatei?: (number | null) | InterneDateien;
   };
   kontakt: {
+    /**
+     * Freiwillig: Herr, Frau oder Divers. Ältere Vorgänge können freien Text enthalten.
+     */
     anrede?: string | null;
     vorname: string;
     nachname: string;
@@ -3065,6 +3069,7 @@ export interface VorgaengeSelect<T extends boolean = true> {
         sonderfallVersand?: T;
         hinweis?: T;
       };
+  terminfreigabeWarnung?: T;
   terminfreigabe?:
     | T
     | {
@@ -4722,7 +4727,7 @@ export interface Zylindersysteme {
      */
     verlaengerungJeStufeUndSeite: number;
     /**
-     * Im Preis enthaltene Schlüssel je Schließung (bei der Sperrschließung einmal je Gruppe). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
+     * Im Preis enthaltene Schlüssel je Schließung (bei der Gleichschließung einmal über alle Zylinder). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
      */
     schluesselInklusive: number;
     /**
@@ -4730,11 +4735,11 @@ export interface Zylindersysteme {
      */
     schluesselPreis: number;
     /**
-     * Kleinste wählbare Zahl je Schließung (bei der Sperrschließung einmal je Gruppe).
+     * Kleinste wählbare Zahl je Schließung (bei der Gleichschließung einmal über alle Zylinder).
      */
     schluesselMin: number;
     /**
-     * Größte wählbare Zahl je Schließung (bei der Sperrschließung einmal je Gruppe).
+     * Größte wählbare Zahl je Schließung (bei der Gleichschließung einmal über alle Zylinder).
      */
     schluesselMax: number;
     /**
@@ -4796,7 +4801,7 @@ export interface Zylindersysteme {
      */
     verlaengerungJeStufeUndSeite: number;
     /**
-     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
+     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
      */
     schluesselInklusive: number;
     /**
@@ -4804,11 +4809,11 @@ export interface Zylindersysteme {
      */
     schluesselPreis: number;
     /**
-     * Kleinste wählbare Zahl je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     * Kleinste wählbare Zahl je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder).
      */
     schluesselMin: number;
     /**
-     * Größte wählbare Zahl je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     * Größte wählbare Zahl je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder).
      */
     schluesselMax: number;
     /**
@@ -4904,7 +4909,7 @@ export interface Richtwerte {
 export interface Systemerklaerungen {
   id: number;
   /**
-   * Ein Eintrag je System. Die Reihenfolge, die Abkürzungen (Z, HS, GHS) und die Zeichnungen stehen fest auf der Seite. Bitte kein System doppelt anlegen; ein neues System legt der Entwickler an.
+   * Ein Eintrag je System. Die Reihenfolge, die Abkürzungen (Z, HS, GHS) und die Zeichnungen stehen fest auf der Seite. Bitte kein System doppelt anlegen; ein neues System legt der Entwickler an. Gleichschließung und Zentralschlossanlage zeigt die Seite Schließanlagen seit Dezember 2026 nicht mehr.
    */
   schliesssysteme?:
     | {
@@ -5116,7 +5121,7 @@ export interface Einstellungen {
     whatsapp?: string | null;
     ustId?: string | null;
     /**
-     * intern, wird nicht veröffentlicht
+     * erscheint im Impressum
      */
     steuernummer?: string | null;
     registergericht?: string | null;
@@ -5276,6 +5281,16 @@ export interface Einstellungen {
           id?: string | null;
         }[]
       | null;
+  };
+  schliessanlagen?: {
+    /**
+     * Erst auf Eigenprofil stellen, wenn Sie es wirklich liefern. Ohne den Text darunter bleibt die Seite beim Werksprofil.
+     */
+    profil?: ('werksprofil' | 'eigenprofil') | null;
+    /**
+     * Was der Kunde zur Lieferung im Eigenprofil liest, in ein bis zwei ganzen Sätzen. Nur was wirklich gilt. Den Satz zum Ersatz bei Schlüsselverlust ergänzt die Seite selbst.
+     */
+    eigenprofilText?: string | null;
   };
   aufbewahrung: {
     /**
@@ -5817,6 +5832,12 @@ export interface EinstellungenSelect<T extends boolean = true> {
               empfohlenFuer?: T;
               id?: T;
             };
+      };
+  schliessanlagen?:
+    | T
+    | {
+        profil?: T;
+        eigenprofilText?: T;
       };
   aufbewahrung?:
     | T

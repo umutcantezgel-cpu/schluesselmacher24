@@ -87,7 +87,7 @@ describe('Pflichtliste aus der Regel', () => {
     for (const klasse of FORMULAR_KLASSEN) {
       const tabelle = pflichtTabelle(klasse);
       expect(tabelle.zulassung.vorhanden, klasse).toEqual(
-        fehlendeFahrzeugUnterlagen({ klasse, roller: klasse === 'roller' ? 'zulassung' : null, keinSchluesselMehr: false, beschreibung: '' }, [], false),
+        fehlendeFahrzeugUnterlagen({ klasse, roller: klasse === 'roller' ? 'zulassung' : null, keinSchluesselMehr: false }, [], false),
       );
       // Ohne Schlüssel entfallen nur die drei Fotos.
       expect(tabelle.zulassung.keiner.some((e) => e.startsWith('schluessel-')), klasse).toBe(false);
@@ -108,7 +108,6 @@ describe('Pflichtliste aus der Regel', () => {
     expect(pflichtPunkte('motorrad', pflichtListe('motorrad', null, 'vorhanden'))).toEqual([
       'Fahrzeugschein (Zulassungsbescheinigung Teil I)',
       'Drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne',
-      'Eine kurze Beschreibung Ihres Anliegens',
     ]);
     expect(pflichtPunkte('fahrrad', pflichtListe('fahrrad', null, 'vorhanden'))[0]).toBe('Ein Nachweis statt Fahrzeugschein: Kaufbeleg oder Codekarte des Schlosses');
     // Typenschild wie die Regel: Foto, FIN oder die Bestätigung „kein Typenschild“.
@@ -144,9 +143,20 @@ describe('Schritte', () => {
     expect(schrittGueltig('e-scooter', { ...MOTORRAD, transponder: '' }, 'schluessel')).toBe(true);
   });
 
-  it('verlangt Beschreibung und Kontakt', () => {
-    expect(schrittGueltig('motorrad', { ...MOTORRAD, beschreibung: 'zu kurz' }, 'beschreibung')).toBe(false);
+  it.each(FORMULAR_KLASSEN)('%s: Die Beschreibung ist freiwillig, nur die Obergrenze zählt (REQ-09)', (klasse) => {
+    const mit = (beschreibung: string) => ({ ...MOTORRAD, beschreibung });
+    for (const text of ['', '   ', 'x', 'x'.repeat(2000)]) expect(schrittGueltig(klasse, mit(text), 'beschreibung'), `${text.length} Zeichen`).toBe(true);
+    expect(schrittGueltig(klasse, mit('x'.repeat(2001)), 'beschreibung')).toBe(false);
+    // Leer steht im Vorgang nie als leere Zeile.
+    const zeile = zusammenfassung(klasse, mit('  '))[0].rows.find((z) => z.label === 'Ihr Anliegen');
+    expect(zeile?.value).toBe('kein Anliegen angegeben');
+    expect(payloadAus(klasse, mit('  ')).beschreibung).toBe('');
+  });
+
+  it('verlangt den Kontakt', () => {
     expect(schrittGueltig('motorrad', MOTORRAD, 'kontakt')).toBe(true);
+    expect(schrittGueltig('motorrad', { ...MOTORRAD, vorname: 'A', nachname: 'B' }, 'kontakt')).toBe(true);
+    expect(schrittGueltig('motorrad', { ...MOTORRAD, nachname: ' ' }, 'kontakt')).toBe(false);
     expect(schrittGueltig('motorrad', { ...MOTORRAD, email: 'anna' }, 'kontakt')).toBe(false);
     expect(schrittGueltig('motorrad', { ...MOTORRAD, plz: '123' }, 'kontakt')).toBe(false);
   });
@@ -211,7 +221,7 @@ describe('Schritte', () => {
       ['WVWZZZ1JZXO000001', false],
     ] as const) {
       expect(finGueltig(fin), fin).toBe(gueltig);
-      const serverFehlt = fehlendeFahrzeugUnterlagen({ klasse: 'e-scooter', keinSchluesselMehr: true, beschreibung: 'x'.repeat(30), ersatznachweis: 'kaufbeleg', fin }, [], false);
+      const serverFehlt = fehlendeFahrzeugUnterlagen({ klasse: 'e-scooter', keinSchluesselMehr: true, ersatznachweis: 'kaufbeleg', fin }, [], false);
       expect(serverFehlt.includes('typenschild'), fin).toBe(!gueltig);
     }
   });
@@ -252,6 +262,13 @@ describe('Absenden', () => {
     ]);
     const scooter = uploadsAus(pflichtFuer(pflichtTabelle('e-scooter'), { roller: '', schluessel: 'keiner' }), volleDateien(), alsUpload) as Array<{ category: string; steckplatz: string }>;
     expect(scooter.map((u) => `${u.category}:${u.steckplatz}`)).toEqual(['dokument:ersatznachweis', 'dokument:typenschild']);
+  });
+
+  it('nennt den Namen mit Anrede, „Divers“ nie davor (REQ-58)', () => {
+    const name = (anrede: string) => zusammenfassung('motorrad', { ...MOTORRAD, anrede })[1].rows.find((z) => z.label === 'Name')?.value;
+    expect(name('Frau')).toBe('Frau Anna Beispiel');
+    expect(name('Divers')).toBe('Anna Beispiel');
+    expect(kontaktAus({ ...MOTORRAD, anrede: 'Divers' }).salutation).toBe('Divers');
   });
 
   it('fasst Klasse, Fahrzeug und Kontakt zusammen', () => {

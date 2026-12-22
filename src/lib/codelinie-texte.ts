@@ -6,6 +6,7 @@ import { unitPriceForCodeLine } from '@/lib/pricing';
 import { MARKENZUSATZ, TITEL_MAX_ZEICHEN, titelPasst } from '@/lib/titelbreite';
 import {
   VERFUEGBARKEIT_LABEL,
+  anwendungBasis,
   anwendungKurz,
   codelinienFamilie,
   codelinienKennung,
@@ -193,6 +194,16 @@ export function fundstelleAusRatgeber(
   return undefined;
 }
 
+/** Satz zur Fundstelle bei Briefkastenlinien (REQ-20): der Code klebt oft innen im Briefkasten. */
+export const BRIEFKASTEN_FUNDSTELLE = 'Bei Briefkästen klebt der Code oft innen im Briefkasten.';
+
+/** Fundstelle mit dem Briefkasten-Satz ergänzt, wenn die Linie ein Briefkasten ist und der Ratgeber ihn nicht schon nennt. */
+function fundstelleMitBriefkasten(ratgeberSatz: string | undefined, line: Pick<CodeLine, 'application'>): string | undefined {
+  const briefkasten = /briefkasten/i.test(anwendungBasis(line));
+  if (!briefkasten || ratgeberSatz?.includes(BRIEFKASTEN_FUNDSTELLE)) return ratgeberSatz;
+  return [ratgeberSatz, BRIEFKASTEN_FUNDSTELLE].filter(Boolean).join(' ');
+}
+
 /** Hersteller und System als Vergleichswert; ohne System zählt die Anwendungsfamilie. */
 function gruppeVon(line: CodeLine): string {
   const system = gepflegt(line.system);
@@ -318,7 +329,7 @@ export function codelinienTexte(line: CodeLine, kontext: CodelinienKontext): Cod
   const staffel = staffelText(line);
   const versand = versandFuerLinie(line, kontext.versand);
   const versandListe = versandText(versand);
-  const fundstelle = fundstelleAusRatgeber(kontext.ratgeber, line);
+  const fundstelle = fundstelleMitBriefkasten(fundstelleAusRatgeber(kontext.ratgeber, line), line);
   const codeHinweis = hinweisGepflegt ?? (fundstelle || !hinweisRoh ? undefined : ohneFormatRest(hinweisRoh) || undefined);
   const verwandte = verwandteLinien(line, kontext.alle);
   const hinweisFoto = gepflegt(line.photoUploadHint);

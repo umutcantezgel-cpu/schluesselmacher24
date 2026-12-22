@@ -30,8 +30,8 @@ import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schl
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Pz88Wege } from '@/components/bks-pz88/wege';
-import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { MagtecWege } from '@/components/abus-magtec/wege';
+import { SperrschliessungErklaerung } from '@/components/zylindersystem/wege';
 import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -94,8 +94,6 @@ export default async function CylinderOverviewPage() {
   // Ab-Preis an den BKS-Wegen aus der Preisliste (Plan „Direkt kaufen“ 12/2026); ohne Freigabe kein Betrag.
   const [bks, magtec] = await Promise.all([getBksPz88(), getAbusMagtec()]);
   const bksAb = abPreisJeSystem(bks);
-  // Schließplan in der Spalte „Gleichschließung“ (A-119, V-04): nur unter denselben Bedingungen wie seine Kaufkarte.
-  const [plan] = kaufkarten(['schliessplan'], { bks, katalog: catalog });
 
   // Gepflegte Verweise zuerst, ergänzende danach — doppelte Ziele entfallen.
   const relatedLinks = [
@@ -203,9 +201,10 @@ export default async function CylinderOverviewPage() {
       <Section id="bks-pz-88" tone="muted" tight labelledBy="bks-pz-88-titel">
         <SectionHeading
           id="bks-pz-88-titel"
-          title="BKS PZ 88: zwei eigene Bestellwege"
-          lead="Schließzylinder BKS PZ 88 in Messing vernickelt, ohne Sicherungskarte, nach Ihren Maßen: als Einzelschließung mit eigenem Schlüssel je Zylinder oder als Sperrschließung mit einem Schlüssel je Gruppe."
+          title="BKS PZ 88: Einzelschließung / Gleichschließung"
+          lead="Ein oder mehrere Zylinder in Messing vernickelt, ohne Sicherungskarte, nach Ihren Maßen. Sie entscheiden nur eins: Soll jede Tür ihren eigenen Schlüssel haben oder ein Schlüssel für alle Türen passen?"
         />
+        <SperrschliessungErklaerung zusatz="BKS PZ 88 liefern wir ohne Sicherungskarte." className="mt-8" />
         <Pz88Wege
           className="mt-8"
           preis={
@@ -232,7 +231,7 @@ export default async function CylinderOverviewPage() {
           <SectionHeading
             id="abus-magtec-titel"
             title="ABUS Magtec.1500: eigener mechanischer Bereich"
-            lead="Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel, nach Ihren Maßen: als Einzelschließung oder als gleichschließende Gruppe. Keine elektronische Schließanlage."
+            lead="Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel, nach Ihren Maßen: als Einzelschließung oder als Sperrschließung mit Sicherungskarte. Keine elektronische Schließanlage."
           />
           {/* Wie auf /abus-magtec und im Shop: Solange der Inhaber die Preise nicht bestätigt hat, steht es hier (A-120, R9). */}
           {!preiseBestaetigt(magtec) && (
@@ -727,30 +726,16 @@ export default async function CylinderOverviewPage() {
               <li>Direkt im Konfigurator bestellbar</li>
               <li>Erweiterbar nur, wenn die Schließung hinterlegt wird</li>
             </ul>
-            <div className="mt-5 flex flex-wrap gap-x-6">
-              <Link
-                href={`/${ROUTE}/konfigurator`}
-                className="group inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
-              >
-                Zum Konfigurator
-                <GlyphPfeilRechts
-                  size={16}
-                  className="transition-transform duration-quick zeiger:group-hover:translate-x-1"
-                />
-              </Link>
-              {plan && (
-                <Link
-                  href={plan.href}
-                  className="group inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
-                >
-                  {plan.titel}
-                  <GlyphPfeilRechts
-                    size={16}
-                    className="transition-transform duration-quick zeiger:group-hover:translate-x-1"
-                  />
-                </Link>
-              )}
-            </div>
+            <Link
+              href={`/${ROUTE}/konfigurator`}
+              className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
+            >
+              Zum Konfigurator
+              <GlyphPfeilRechts
+                size={16}
+                className="transition-transform duration-quick zeiger:group-hover:translate-x-1"
+              />
+            </Link>
           </div>
 
           <div className="py-8 md:border-l md:border-border md:pl-gutter">

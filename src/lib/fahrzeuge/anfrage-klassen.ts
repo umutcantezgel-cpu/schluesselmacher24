@@ -279,7 +279,7 @@ export const ANFRAGE_FORMULAR: Readonly<Record<FormularKlasse, AnfrageFormularDa
     fahrzeugHinweis: 'Hersteller und Schlüsselnummer stehen oft auf dem Schlüssel, auf dem Schloss oder auf der Codekarte.',
     fahrzeugKurz: 'Schloss',
     hersteller: null,
-    modell: { label: 'Schlossart oder Modell (freiwillig)', hinweis: 'Zum Beispiel Rahmenschloss, Bügelschloss oder Schloss am Akku.', pflicht: false, max: 80 },
+    modell: { label: 'Bauform oder Modell (freiwillig)', hinweis: 'Zum Beispiel Rahmenschloss, Bügelschloss oder Schloss am Akku.', pflicht: false, max: 80 },
     baujahr: null,
     katalog: null,
     chip: false,
@@ -344,7 +344,7 @@ export const KLASSEN_SEITEN: Readonly<Record<Exclude<FormularKlasse, 'motorrad'>
       subline: 'Anfrage mit Fahrzeugschein oder einem anderen Nachweis und drei Fotos Ihres Schlüssels. Wir prüfen Ihre Angaben und melden uns.',
       intro: 'Ob mit Fahrzeugschein oder mit Versicherungskennzeichen: Sie senden uns Ihre Angaben, Fotos und einen Nachweis. Wir prüfen, was möglich ist.',
       title: 'Rollerschlüssel und Mopedschlüssel',
-      description: 'Schlüssel für Roller, Mofa oder Moped anfragen: mit Fahrzeugschein oder Versicherungskennzeichen, drei Fotos des Schlüssels und kurzer Beschreibung.',
+      description: 'Schlüssel für Roller, Mofa oder Moped anfragen: mit Fahrzeugschein oder Versicherungskennzeichen und drei Fotos des Schlüssels.',
     },
     anfrage: {
       route: 'roller-und-kleinstfahrzeuge/anfrage',
@@ -414,10 +414,10 @@ export const KLASSEN_SEITEN: Readonly<Record<Exclude<FormularKlasse, 'motorrad'>
     anfrage: {
       route: 'autoschluessel/fahrzeug-nicht-gefunden',
       headline: 'Fahrzeug nicht gefunden? Anfrage stellen',
-      subline: 'Ihr Fahrzeug ist in unserer Suche nicht dabei? Senden Sie uns Fahrzeugdaten, Fahrzeugschein, drei Fotos des Schlüssels und eine kurze Beschreibung.',
+      subline: 'Ihr Fahrzeug ist in unserer Suche nicht dabei? Senden Sie uns Fahrzeugdaten, Fahrzeugschein und drei Fotos des Schlüssels. Eine kurze Beschreibung ist freiwillig.',
       intro: '',
       title: 'Fahrzeug nicht gefunden: Anfrage',
-      description: 'Ihr Fahrzeug ist nicht in unserer Suche? Senden Sie Marke, Modell, Baujahr, Fahrzeugschein, drei Fotos des Schlüssels und eine kurze Beschreibung.',
+      description: 'Ihr Fahrzeug ist nicht in unserer Suche? Senden Sie Marke, Modell, Baujahr, Fahrzeugschein und drei Fotos des Schlüssels. Wir prüfen es einzeln.',
     },
   },
 };

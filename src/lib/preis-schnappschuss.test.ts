@@ -27,6 +27,10 @@ import snapshot from './__snapshots__/preis-schnappschuss.json';
  * Liste von Fällen auf den Beispieldaten (SM24_BEISPIELE=1, erfundene Werte) und vergleicht das Ergebnis mit
  * der eingecheckten Datei. Die Datei wird nie aktualisiert, um einen roten Test grün zu machen: Ein Unterschied
  * ist ein Haltepunkt.
+ *
+ * Bewusst geändert nach dem Meeting vom 21.12.2026: BKS PZ 88 ohne „doppel-standard“ (REQ-23), Zusatzschlüssel 7,90
+ * statt 14,90 € (REQ-26), Beschreibungen der beiden Gefahrenfunktionen; ABUS Magtec mit den verkürzten Paaren ohne
+ * Preis an „doppel-ng“ (REQ-24). Kein anderer Betrag hat sich geändert.
  */
 
 /** Schlüssel sortiert, damit die JSON-Datei stabil bleibt. */
@@ -95,7 +99,7 @@ function berechne(): Record<string, unknown> {
     }
   }
 
-  // 3. BKS PZ 88: je Ausführung eine Einzel- und eine Sperrschließung am Grundmaß.
+  // 3. BKS PZ 88: je Ausführung eine Einzel- und eine Gleichschließung am Grundmaß.
   const pz88 = ladeBksPz88(rohBks);
   for (const a of pz88.ausfuehrungen) {
     const aussenMm = a.aussenMm[0]!;

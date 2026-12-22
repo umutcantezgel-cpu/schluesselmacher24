@@ -11,6 +11,7 @@ import {
   ANFRAGE_KASTEN,
   ANFRAGE_WEG,
   BESCHREIBUNG_MAX,
+  BRIEFKASTEN_FUNDSTELLE,
   GRUPPE_AUF_ANFRAGE,
   GRUPPE_NICHT_LIEFERBAR,
   TITEL_MAX,
@@ -114,6 +115,22 @@ describe('codelinienTexte', () => {
     expect(fundstelleAusRatgeber(RATGEBER, linie('zy-02'))).toContain('Sicherungskarte');
     expect(fundstelleAusRatgeber(RATGEBER, linie('ts-01'))).toBeUndefined();
     expect(fundstelleAusRatgeber(null, linie('ms-01'))).toBeUndefined();
+  });
+
+  it('Briefkastenlinien: der Satz „Der Code klebt oft innen im Briefkasten“ steht bei der Fundstelle (REQ-20)', () => {
+    const briefkasten = linie('bk-01');
+    expect(texte(briefkasten).fundstelle).toContain(BRIEFKASTEN_FUNDSTELLE);
+    // Der Ratgeber-Satz bleibt davor, der Briefkasten-Satz wird ergänzt, nicht ersetzt.
+    expect(texte(briefkasten).fundstelle).toMatch(/^Bei Möbel-, Spind- und Briefkastenschlössern.*Briefkasten\.$/);
+    expect(texte(linie('ts-01')).fundstelle).toBeUndefined();
+  });
+
+  it('Briefkastenlinie ohne Ratgeber-Satz: nur der Briefkasten-Satz, und er steht nicht doppelt', () => {
+    const briefkasten = { ...linie('bk-01'), application: 'Briefkasten- und Postanlage: Testkasten' };
+    expect(codelinienTexte(briefkasten, { ...kontext, ratgeber: null }).fundstelle).toBe(BRIEFKASTEN_FUNDSTELLE);
+    // Nennt der Ratgeber den Satz schon, steht er nicht ein zweites Mal da.
+    const mitSatz = { body: [{ heading: 'Innen', text: BRIEFKASTEN_FUNDSTELLE }] } as Pick<Guide, 'body'>;
+    expect(codelinienTexte(briefkasten, { ...kontext, ratgeber: mitSatz }).fundstelle).toBe(BRIEFKASTEN_FUNDSTELLE);
   });
 
   it('zeigt Hersteller, Profil und Codeserie nur, wenn sie gepflegt sind', () => {

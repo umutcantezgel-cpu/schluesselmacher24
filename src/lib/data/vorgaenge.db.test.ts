@@ -4,11 +4,11 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 
 import config from '@payload-config';
 import { submitOrder } from '@/lib/actions/orders';
-import { fetchQuote, fetchSlots } from '@/lib/actions/booking';
+import { fetchSlots } from '@/lib/actions/booking';
 import { submitRecord } from '@/lib/actions/records';
 import { terminBuchen } from '@/lib/actions/termin-buchung';
 import { buildReference } from '@/lib/reference';
-import { createRecord, type TrustedRecordInput } from '@/lib/server/create-record';
+import { createRecord, verifyCarKeyBooking, type TrustedRecordInput } from '@/lib/server/create-record';
 import { createAccessToken, verifyAccessToken } from '@/lib/server/access-token';
 import { erkenneDateityp } from '@/lib/server/datei-pruefung';
 import { speichereKundendatei } from '@/lib/server/kundendateien';
@@ -229,9 +229,9 @@ describe('Termine', () => {
   };
 
   async function angebot(): Promise<PriceQuote> {
-    const antwort = await fetchQuote(verify);
-    expect(antwort.ok).toBe(true);
-    return antwort.quote!;
+    const geprueft = await verifyCarKeyBooking(verify, undefined);
+    if (!geprueft.ok) throw new Error(geprueft.error);
+    return geprueft.quote;
   }
 
   async function freiesFenster(quote: PriceQuote) {

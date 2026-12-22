@@ -235,6 +235,18 @@ Bitte nur schreiben, was stimmt und was wir selbst wissen. Keine Preise versprec
 
 Nur Inhaber können die Einstellungen ändern. Bitte nur schreiben, was wirklich gilt.
 
+## 10a. Schließanlagen: Werksprofil oder Eigenprofil
+
+Die Seite sagt Kunden offen, in welchem Schlüsselprofil wir Schließanlagen liefern: im Konfigurator (Schritt 1), in der Zusammenfassung, im Schließplan-PDF und in den Mails zur Anfrage. Voreingestellt ist das Werksprofil des Herstellers.
+
+Erst wenn Sie wirklich im Eigenprofil liefern:
+
+1. Links unter **Verwaltung** auf **Einstellungen** klicken, Reiter **Schließanlagen**.
+2. **Text zum Eigenprofil** schreiben: ein bis zwei ganze Sätze, höchstens 300 Zeichen. Den Satz zum Ersatz bei Schlüsselverlust ergänzt die Seite selbst.
+3. **Schlüsselprofil** auf „Eigenprofil unseres Betriebs“ stellen und speichern.
+
+Ohne Text bleibt die Seite beim Werksprofil. Bereits eingegangene Anfragen behalten das Profil, das beim Absenden galt. Sagen Sie vor dem Umstellen der Entwicklung Bescheid: Der KI-Berater nennt das Werksprofil in einem festen Text, der dann mit geändert werden muss.
+
 ## 11. Termine sperren
 
 Für Urlaub, Messe oder Krankheit:

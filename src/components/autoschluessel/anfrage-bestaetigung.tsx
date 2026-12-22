@@ -1,45 +1,49 @@
 'use client';
 
+import { useId } from 'react';
 import Link from 'next/link';
 
-import { ANFRAGE_KOSTENLOS, ORIENTIERUNG_HINWEIS } from '@/lib/autoschluessel-anfrage';
+import { ANFRAGE_KOSTENLOS, PREIS_AUF_ANFRAGE, PREIS_NACH_PRUEFUNG } from '@/lib/autoschluessel-anfrage';
 import { SCHRITTE_AUTOSCHLUESSEL_ANFRAGE } from '@/lib/wege/naechste-schritte-listen';
 import type { SummarySection } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { SummaryList } from '@/components/layout/summary-list';
 import { CheckDraw } from '@/components/visual/motion/check-draw';
+import { useBestaetigungFokus } from '@/components/weg/bestaetigung-fokus';
+import { Vorgangsnummer } from '@/components/weg/vorgangsnummer';
 
 export interface AnfrageBestaetigungProps {
   reference: string;
   summary: SummarySection[];
   notices: string[];
-  /** Preis aus den Preisregeln als Text, nur zur Orientierung; `null` ohne Preis. */
-  orientierung?: string | null;
 }
 
 /**
  * Abschluss der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01): eingegangen, kostenlos und unverbindlich,
  * kein Termin, keine Zahlung. Wie es weitergeht, sagt dieselbe Liste wie die Vorgangsseite.
  */
-export function AnfrageBestaetigung({ reference, summary, notices, orientierung }: AnfrageBestaetigungProps) {
+export function AnfrageBestaetigung({ reference, summary, notices }: AnfrageBestaetigungProps) {
+  const { rahmen, ueberschrift } = useBestaetigungFokus();
+  const nummerId = useId();
   return (
-    <div className="space-y-6">
+    <div ref={rahmen} className="space-y-6">
       <div>
         <CheckDraw title="Eingegangen" size={56} />
         <p className="mt-4 text-caption font-semibold text-success">Eingegangen</p>
-        <h2 className="mt-2 text-headline text-foreground">Ihre kostenlose Anfrage ist bei uns eingegangen</h2>
+        <h2 ref={ueberschrift} tabIndex={-1} aria-describedby={nummerId} className="mt-2 text-headline text-foreground focus:outline-hidden">
+          Ihre kostenlose Anfrage ist bei uns eingegangen
+        </h2>
         <p className="mt-3 max-w-measure text-body leading-relaxed text-foreground-muted">
           {ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt.
         </p>
 
         <div className="mt-5 rounded-karte bg-surface-muted p-5 sm:p-6">
-          <p className="text-caption font-semibold text-foreground-muted">Ihre Vorgangsnummer</p>
-          <p className="mt-1 break-words font-mono text-headline tabular-nums text-foreground">{reference}</p>
-          <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-            Bitte heben Sie diese Nummer auf. Mit ihr und Ihrer E-Mail-Adresse sehen Sie jederzeit
-            den Stand nach.
-          </p>
+          <Vorgangsnummer reference={reference} nummerId={nummerId}>
+            <ButtonLink href="/service-und-termin/terminstatus" variant="ghost" pfeil>
+              Stand ansehen
+            </ButtonLink>
+          </Vorgangsnummer>
         </div>
       </div>
 
@@ -55,11 +59,9 @@ export function AnfrageBestaetigung({ reference, summary, notices, orientierung 
         </ol>
       </section>
 
-      {orientierung && (
-        <p className="max-w-measure text-small leading-relaxed text-foreground-muted">
-          Preis zur Orientierung: <span className="tabular-nums text-foreground">{orientierung}</span>. {ORIENTIERUNG_HINWEIS}
-        </p>
-      )}
+      <p className="max-w-measure text-small leading-relaxed text-foreground-muted">
+        <span className="font-semibold text-foreground">Preis: {PREIS_AUF_ANFRAGE}.</span> {PREIS_NACH_PRUEFUNG}
+      </p>
 
       {notices.length > 0 && (
         <Alert tone="info" title="Was Sie noch wissen sollten">
@@ -77,10 +79,7 @@ export function AnfrageBestaetigung({ reference, summary, notices, orientierung 
       </div>
 
       <div className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row">
-        <ButtonLink href="/service-und-termin/terminstatus" variant="outline">
-          Stand abrufen
-        </ButtonLink>
-        <ButtonLink href="/autoschluessel" variant="ghost">
+        <ButtonLink href="/autoschluessel" variant="outline">
           Zurück zum Bereich Autoschlüssel
         </ButtonLink>
       </div>

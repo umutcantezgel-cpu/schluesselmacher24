@@ -16,8 +16,13 @@ import type {
 } from '@/lib/types';
 import {
   ERWEITERBAR_OPTION_ID,
+  KURZMASS_MM,
+  KURZMASS_OHNE_GEFAHRENFUNKTION,
+  abusMitKurzmass,
   aktiveHersteller,
   herstellerFuehrtBauform,
+  herstellerName,
+  masseZurFunktion,
   measureOptions,
 } from '@/lib/cylinder-rules';
 import {
@@ -38,8 +43,9 @@ import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import { useCartStore } from '@/lib/store/cart';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AufmassHinweis } from '@/components/forms/aufmass-hinweis';
 import { Field } from '@/components/forms/field';
-import { HilfeBlock } from '@/components/forms/hilfe';
+import { HilfeBlock, TelefonZumMass } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { QuantityInput, Select } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
@@ -47,24 +53,27 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
+import { EntfernenKnopf } from '@/components/ui/entfernen-knopf';
 /* KompaktBild statt ImagePlaceholder compact: gleiche Ausgabe (Foto oder Fach-Icon), aber ohne das Register
    aller Zeichnungs-Generatoren im Bündel des Konfigurators (FA-SEO-03B). */
 import { KompaktBild } from '@/components/ui/bild-flaeche';
 import { InfoTip } from '@/components/ui/info-tip';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
-import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
 import { GlyphPlus } from '@/components/visual/glyphen/plus';
 import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
 import { ZylinderMassLive } from '@/components/visual/interaktiv/zylinder-mass-live';
+import { MengenDialog, MengenHinweis, type MengenAnlass, type Sonderanfrage } from '@/components/zylindersystem/mengen-dialog';
+import { VERSANDPARTNER_SATZ } from '@/lib/versand/versandpartner';
 
 import {
+  ALLGEMEINE_ANFRAGE,
   ANDERE_BAUFORM_ANFRAGE,
   SET_UEBLICH,
   abschlussAktion,
   abschlussKnopf,
-  anfrageZiel,
   ausLink,
+  auswahlZeilen,
   gewaehltesSystem,
   istStartzustand,
   masseRueckfragen,
@@ -74,7 +83,7 @@ import {
   zusammenfassungBereit,
   type Zusammenstellung,
 } from './kern';
-import { AnfrageWeg, HerstellerAngabeWahl } from './teile';
+import { AbusKurzmass, AbusKurzmassHinweis, AnfrageWeg, HerstellerAngabeWahl } from './teile';
 
 const FLOW_ID = 'zylinder-konfigurator';
 
@@ -180,6 +189,14 @@ function availableFunctions(catalog: CylinderCatalog, formId: CylinderFormOption
   return catalog.functions.filter((fn) => fn.active && fn.forms.includes(formId));
 }
 
+/**
+ * Wählbare Maße einer Position: mit Gefahrenfunktion (REQ-23) und bei ABUS (REQ-24) ohne das verkürzte Maß 27 mm, nach
+ * derselben Regel wie in der Kasse. `marke` ist der Name des gewählten Herstellers.
+ */
+function masseDerPosition(catalog: CylinderCatalog, form: CylinderFormOption, functionId: string | undefined, marke?: string): number[] {
+  return masseZurFunktion(form, catalog.functions.find((fn) => fn.id === functionId), marke);
+}
+
 /** Wählbare Bauformen: aktiv und — falls ein Hersteller gewählt ist — von ihm geführt. */
 function availableForms(catalog: CylinderCatalog, hersteller?: CylinderManufacturer): CylinderFormOption[] {
   return catalog.forms.filter((form) => form.active && herstellerFuehrtBauform(hersteller, form.id));
@@ -189,7 +206,7 @@ function herstellerAusState(catalog: CylinderCatalog, manufacturerId: string): C
   return manufacturerId ? aktiveHersteller(catalog).find((h) => h.id === manufacturerId) : undefined;
 }
 
-/* Adresse als äußerer Zustand wie im Schließplan-Planer (E5-OPUS-02): auf dem Server leer, im
+/* Adresse als äußerer Zustand (E5-OPUS-02): auf dem Server leer, im
    Browser die Suche; nach dem Bereinigen meldet ein eigenes Ereignis die neue Adresse. */
 const ADRESSE_EREIGNIS = 'sm24-adresse';
 function abonniereAdresse(melden: () => void) {
@@ -228,11 +245,11 @@ function createItem(
   };
 }
 
-function isItemValid(catalog: CylinderCatalog, item: CylinderLineItem, hersteller?: CylinderManufacturer): boolean {
+function isItemValid(catalog: CylinderCatalog, item: CylinderLineItem, hersteller?: CylinderManufacturer, marke?: string): boolean {
   const form = catalog.forms.find((f) => f.id === item.form && f.active);
   if (!form || !herstellerFuehrtBauform(hersteller, form.id)) return false;
 
-  const values = measureOptions(form);
+  const values = masseDerPosition(catalog, form, item.functionId, marke);
   if (!values.includes(item.measureAMm)) return false;
 
   if (form.measures === 'beide') {
@@ -271,6 +288,7 @@ export function Konfigurator({
   catalog,
   formBilder,
   hilfe,
+  sonderanfrage,
   systeme = KEINE_SYSTEME,
   tutorialHinweise,
 }: {
@@ -278,6 +296,8 @@ export function Konfigurator({
   /** Formbild je Bauform (`forms[].id`), vom Server aus dem Register gelöst (`form-bilder.ts`, A-099). */
   formBilder?: Readonly<Partial<Record<string, MediaImage>>>;
   hilfe?: HilfeKontakt;
+  /** E-Mail und WhatsApp für mehr als die Höchstzahl des Katalogs (REQ-30), aus den Einstellungen. */
+  sonderanfrage?: Sonderanfrage;
   /** Systeme der Stammliste für Sperrschließungen (FA-SHOP-04B); wählbar, solange der Katalog keine Hersteller anbietet. */
   systeme?: HerstellerSystem[];
   /** Fertig gerenderte Tutorial-Hinweise der Seite beim Hilfeblock der Maße (FA-INHALT-01B, A-071). */
@@ -286,6 +306,7 @@ export function Konfigurator({
   const router = useRouter();
   const addCylinderOrder = useCartStore((state) => state.addCylinderOrder);
   const [submitting, setSubmitting] = useState(false);
+  const [anlass, setAnlass] = useState<MengenAnlass | null>(null);
 
   const extras = useMemo(() => catalog.extras.filter((extra) => extra.active), [catalog]);
   const herstellerListe = useMemo(() => aktiveHersteller(catalog), [catalog]);
@@ -308,6 +329,7 @@ export function Konfigurator({
   /** Angaben der Schritte, ohne die Preisprüfung; gemeinsam für Schrittprüfung und Sperrhinweis. */
   function angabenPruefen(data: ConfigState) {
     const hersteller = herstellerAusState(catalog, data.manufacturerId);
+    const marke = herstellerName(zuEntwurf(data, catalog, systeme), catalog);
     const count = cylinderCount(data.items);
     return {
       herstellerOk:
@@ -320,7 +342,7 @@ export function Konfigurator({
         data.items.length > 0
         && count >= 1
         && count <= catalog.maxCylinders
-        && data.items.every((item) => isItemValid(catalog, item, hersteller)),
+        && data.items.every((item) => isItemValid(catalog, item, hersteller, marke)),
       keysOk: data.keyCount >= 1 && data.keyCount <= catalog.maxKeys,
       erweiterungOk: data.expandable !== null,
     };
@@ -350,7 +372,7 @@ export function Konfigurator({
 
   const { data } = flow;
 
-  // Zusammenstellung als Link (KE5) in derselben Form wie im Schließplan-Planer (E5-OPUS-02): Ein
+  // Zusammenstellung als Link (KE5) in der Form des Konfigurator-Kerns (E5-OPUS-02): Ein
   // unveränderter Start wird sofort ersetzt, eine eigene Zusammenstellung erst nach Rückfrage.
   const adresse = useSyncExternalStore(abonniereAdresse, () => window.location.search, () => '');
   const linkRoh = useMemo(() => new URLSearchParams(adresse).get('plan'), [adresse]);
@@ -392,12 +414,14 @@ export function Konfigurator({
   const unbestaetigt = useMemo(() => unbestaetigtePreise(draft, catalog), [draft, catalog]);
   const preisOffen = unbestaetigt.length > 0;
   const summeText = preisOffen ? 'auf Anfrage' : formatCents(breakdown.totalCents);
-  // Weg in die Anfrage: mit Link in den Schließplan-Planer (Zylinder, Optionen, Hersteller), sonst die allgemeine Anfrage.
-  const herstellerName = hersteller?.name ?? system?.name;
-  const anfrage = useMemo(() => anfrageZiel(data, herstellerName), [data, herstellerName]);
   const knopf = abschlussKnopf(preisOffen);
   const count = cylinderCount(data.items);
-  const canAddPosition = count < catalog.maxCylinders && data.items.length < catalog.maxCylinders;
+  // Über der Höchstzahl des Katalogs endet nichts still (REQ-30): Mengenfeld und „Weitere Tür hinzufügen“ öffnen den Dialog.
+  const voll = count >= catalog.maxCylinders;
+  const mengen = { name: 'mit gleicher Schließung', hoechstens: catalog.maxCylinders, kontakt: sonderanfrage, auswahl: auswahlZeilen(draft, catalog) };
+  // Im Dialog zählt die gewünschte Zahl, nicht die, auf der das Feld jetzt steht.
+  const gewuenscht = data.items.map((item) => (item.uid === anlass?.uid ? { ...item, qty: anlass.wunsch ?? item.qty } : item));
+  const marke = herstellerName(draft, catalog);
   const extraKeys = Math.max(0, data.keyCount - catalog.includedKeys);
 
   const blockedHints: Record<string, string> = {
@@ -420,19 +444,22 @@ export function Konfigurator({
     );
   }
 
-  /** Bauform, Maße und Funktion einer Position auf eine neue Bauform umstellen. */
-  /** Neue Bauform: wählbare Maße und eine passende Funktion bleiben stehen (E5-PROBENUTZER-01), sonst Vorbelegung. */
+  /**
+   * Neue Bauform: wählbare Maße und eine passende Funktion bleiben stehen (E5-PROBENUTZER-01), sonst Vorbelegung. 27 mm
+   * bei ABUS bleibt ebenfalls stehen und wird an der Position gemeldet, statt still zu einem anderen Maß zu werden.
+   */
   function mitBauform(item: CylinderLineItem, form: CylinderFormOption): CylinderLineItem {
     const measures = defaultMeasures(form);
-    const werte = measureOptions(form);
-    const behalten = (wert: number | undefined, sonst: number | undefined) => (wert !== undefined && werte.includes(wert) ? wert : sonst);
     const funktionen = availableFunctions(catalog, form.id);
+    const functionId = funktionen.some((fn) => fn.id === item.functionId) ? item.functionId : funktionen[0]?.id;
+    const werte = masseDerPosition(catalog, form, functionId);
+    const behalten = (wert: number | undefined, sonst: number | undefined) => (wert !== undefined && werte.includes(wert) ? wert : sonst);
     return {
       ...item,
       form: form.id,
       measureAMm: behalten(item.measureAMm, measures.measureAMm) ?? measures.measureAMm,
       measureBMm: form.measures === 'beide' ? behalten(item.measureBMm, measures.measureBMm) : undefined,
-      functionId: funktionen.some((fn) => fn.id === item.functionId) ? item.functionId : funktionen[0]?.id,
+      functionId,
     };
   }
 
@@ -466,6 +493,10 @@ export function Konfigurator({
   }
 
   function addPosition() {
+    if (voll) {
+      setAnlass({});
+      return;
+    }
     const item = createItem(catalog, data.items, hersteller);
     if (item) flow.set('items', [...data.items, item]);
   }
@@ -490,8 +521,8 @@ export function Konfigurator({
 
   function handleSubmit() {
     if (!flow.canContinue || submitting) return;
-    // Unbestätigter Preis: kein Warenkorb, sondern die Anfrage mit der ganzen Zusammenstellung.
-    const aktion = abschlussAktion(preisOffen, anfrage.href);
+    // Unbestätigter Preis: kein Warenkorb, sondern der Weg in die Anfrage.
+    const aktion = abschlussAktion(preisOffen, ALLGEMEINE_ANFRAGE);
     if (aktion.art === 'anfrage') {
       router.push(aktion.href);
       return;
@@ -638,10 +669,10 @@ export function Konfigurator({
               Unsicher? Wir beraten Sie
             </Link>
             <Link
-              href="/schliessanlagen/konfigurator/schliessplan"
+              href="/schliessanlagen/konfigurator"
               className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
             >
-              Schließanlage im Schließplan-Planer
+              Schließanlage konfigurieren
             </Link>
           </div>
           <Button variant="outline" size="md" onClick={linkKopieren}>
@@ -675,10 +706,10 @@ export function Konfigurator({
       <div className="space-y-6">
         {linkFehler && (
           <Alert tone="warning" title="Der Link ließ sich nicht öffnen">
-            Er enthält keine Sperrschließung, die sich hier bestellen lässt, oder ist unvollständig. Einen Plan
-            mit unterschiedlichen Schlüsseln öffnen Sie im{' '}
-            <Link href="/schliessanlagen/konfigurator/schliessplan" className="font-semibold text-accent hover:underline">
-              Schließplan-Planer
+            Er enthält keine Sperrschließung, die sich hier bestellen lässt, oder ist unvollständig. Eine Anlage
+            mit unterschiedlichen Schlüsseln planen Sie im{' '}
+            <Link href="/schliessanlagen/konfigurator" className="font-semibold text-accent hover:underline">
+              Konfigurator für Schließanlagen
             </Link>
             .
           </Alert>
@@ -693,8 +724,8 @@ export function Konfigurator({
             </p>
             {linkInhalt.schutzTeilweise && (
               <p className="mt-2">
-                Ziehschutz nur an einigen Türen lässt sich hier nicht bestellen; dafür gibt es im Schließplan-Planer ein
-                Angebot. Übernommen werden die Zylinder ohne Ziehschutz.
+                Ziehschutz nur an einigen Türen lässt sich hier nicht bestellen; dafür fragen Sie bitte ein Angebot
+                an. Übernommen werden die Zylinder ohne Ziehschutz.
               </p>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
@@ -713,6 +744,9 @@ export function Konfigurator({
             </div>
           </Alert>
         )}
+
+        {/* Aufmaß vor Ort (REQ-54): am Anfang, bei den Maßen und vor dem letzten Knopf. */}
+        {flow.isFirst && <AufmassHinweis position="anfang" />}
 
         {/* Laufende Summe — in jedem Schritt sichtbar */}
         <div aria-live="polite">
@@ -761,7 +795,7 @@ export function Konfigurator({
             </p>
           ) : (
             <p className="mt-1 text-small leading-snug text-foreground-muted">
-              Die Versandart wählen Sie im Warenkorb. Bis dahin ändert sich die Summe mit jeder
+              {VERSANDPARTNER_SATZ} Die Versandart wählen Sie im Warenkorb. Bis dahin ändert sich die Summe mit jeder
               Anpassung.
             </p>
           )}
@@ -810,6 +844,13 @@ export function Konfigurator({
           </div>
         )}
 
+        {/* Wechsel zu ABUS mit schon gewählten 27 mm (REQ-24): sagen, nicht still ändern */}
+        {flow.step?.id === 'hersteller' && (
+          <div aria-live="polite" className="empty:hidden">
+            <AbusKurzmassHinweis positionen={data.items.flatMap((item, index) => (abusMitKurzmass(item, marke) ? [index + 1] : []))} />
+          </div>
+        )}
+
         {/* Schritt 1 — Zylinder */}
         {flow.step?.id === 'zylinder' && (
           <div className="space-y-4">
@@ -835,6 +876,7 @@ export function Konfigurator({
                 catalog={catalog}
                 formBilder={formBilder}
                 hersteller={hersteller}
+                marke={marke}
                 item={item}
                 index={index}
                 maxQty={Math.max(1, catalog.maxCylinders - (count - item.qty))}
@@ -842,10 +884,11 @@ export function Konfigurator({
                 onChangeForm={(formId) => changeForm(item.uid, formId)}
                 onUpdate={(patch) => updateItem(item.uid, patch)}
                 onRemove={() => removePosition(item.uid)}
+                onUeberMax={(wunsch, gesetzt) => setAnlass({ uid: item.uid, wunsch, gesetzt })}
               />
             ))}
 
-            <Button variant="outline" size="lg" fullWidth onClick={addPosition} disabled={!canAddPosition}>
+            <Button variant="outline" size="lg" fullWidth onClick={addPosition}>
               <GlyphPlus size={18} />
               Weitere Tür hinzufügen
             </Button>
@@ -859,13 +902,12 @@ export function Konfigurator({
             </p>
 
             <p className="text-small leading-relaxed text-foreground-muted">
-              {canAddPosition
-                ? `Bisher ${count} von ${catalog.maxCylinders} möglichen Zylindern.`
-                : `Die Höchstzahl von ${catalog.maxCylinders} Zylindern je Bestellung ist erreicht. Für größere Vorhaben planen wir eine Schließanlage.`}
+              Bisher {count} von {catalog.maxCylinders} möglichen Zylindern.
             </p>
+            {voll && <MengenHinweis {...mengen} />}
 
             {/* Übliche Sets zwei bis zehn Zylinder (G-28); bestellbar bleibt alles bis zur Höchstzahl (G9) */}
-            {count > SET_UEBLICH.bis && canAddPosition && (
+            {count > SET_UEBLICH.bis && !voll && (
               <Alert tone="info" title={`Mehr als ${SET_UEBLICH.bis} Zylinder`}>
                 Bis {catalog.maxCylinders} Zylinder bestellen Sie hier direkt. Eine größere Schließung prüfen wir gern
                 vorab mit Ihnen:{' '}
@@ -876,25 +918,17 @@ export function Konfigurator({
               </Alert>
             )}
 
-            {/* Maß unbekannt: kein Ende des Wegs (FA-QA-02), sondern Anleitung, Telefon oder Anfrage mit Foto. */}
-            <HilfeBlock
-              hilfe={hilfe}
-              stelle="masse"
-              titel="Maß unbekannt oder unsicher?"
-              satz={
-                <>
-                  Die Anleitung{' '}
-                  <Link href="/gleichschliessende-zylinder#messen" className="font-semibold text-accent underline">
-                    Zylinder richtig ausmessen
-                  </Link>{' '}
-                  zeigt, wo Sie messen. Oder rufen Sie uns an. Sie können uns auch eine{' '}
-                  <Link href="/service-und-termin/anfrage" className="font-semibold text-accent underline">
-                    Anfrage mit Foto Ihres Zylinders
-                  </Link>{' '}
-                  schicken.
-                </>
-              }
-            />
+            {/* Maß unbekannt: kein Ende des Wegs (FA-QA-02), sondern Aufmaß vor Ort oder Anfrage mit Foto; die
+                Anleitung zum Messen steht oben im Schritt. */}
+            <AufmassHinweis position="mitte" />
+            <TelefonZumMass hilfe={hilfe} />
+            <p className="text-small leading-relaxed text-foreground-muted">
+              Sie können uns auch eine{' '}
+              <Link href="/service-und-termin/anfrage" className="font-semibold text-accent underline">
+                Anfrage mit Foto Ihres Zylinders
+              </Link>{' '}
+              schicken.
+            </p>
             {tutorialHinweise?.messen}
             {tutorialHinweise?.funktion}
 
@@ -1126,9 +1160,8 @@ export function Konfigurator({
             {preisOffen && (
               <AnfrageWeg
                 sperrText={preisSperreText(unbestaetigt)}
-                href={anfrage.href}
-                mitPlan={anfrage.mitPlan}
-                hersteller={herstellerName}
+                href={ALLGEMEINE_ANFRAGE}
+                hersteller={hersteller?.name ?? system?.name}
                 komponenten={(draft.components?.length ?? 0) > 0}
               />
             )}
@@ -1171,6 +1204,8 @@ export function Konfigurator({
 
             <SummaryList sections={summary} variante="schriftfeld" hervorheben="Gesamt" />
 
+            <AufmassHinweis position="ende" />
+
             <div className="flex flex-wrap gap-3">
               <Button variant="outline" size="md" onClick={() => flow.goTo('zylinder')}>
                 Maße noch einmal prüfen
@@ -1184,6 +1219,8 @@ export function Konfigurator({
           </div>
         )}
       </div>
+      {/* Außerhalb des Zeilenabstands, der den mittig stehenden Dialog sonst verschöbe. */}
+      <MengenDialog anlass={anlass} beiSchliessen={() => setAnlass(null)} {...mengen} auswahl={auswahlZeilen({ ...draft, items: gewuenscht }, catalog)} />
     </FlowShell>
   );
 }
@@ -1195,6 +1232,8 @@ interface PositionCardProps {
   formBilder?: Readonly<Partial<Record<string, MediaImage>>>;
   /** Gewählter Hersteller: begrenzt die Bauformen und trägt seinen Aufpreis bei. */
   hersteller?: CylinderManufacturer;
+  /** Name des gewählten Herstellers, auch bei einer Angabe ohne Preiswirkung: ABUS führt 27 mm nicht. */
+  marke?: string;
   item: CylinderLineItem;
   index: number;
   maxQty: number;
@@ -1202,12 +1241,15 @@ interface PositionCardProps {
   onChangeForm: (formId: string) => void;
   onUpdate: (patch: Partial<CylinderLineItem>) => void;
   onRemove: () => void;
+  /** Wunsch über der Höchstzahl und die Zahl, auf der das Feld jetzt steht. */
+  onUeberMax: (wunsch: number, gesetzt: number) => void;
 }
 
 function PositionCard({
   catalog,
   formBilder,
   hersteller,
+  marke,
   item,
   index,
   maxQty,
@@ -1215,14 +1257,30 @@ function PositionCard({
   onChangeForm,
   onUpdate,
   onRemove,
+  onUeberMax,
 }: PositionCardProps) {
+  // Maß, das mit der Wahl der Gefahrenfunktion von 27 mm weggerückt ist: gesagt, nicht still geändert.
+  const [gerueckt, setGerueckt] = useState<number | null>(null);
   const form = catalog.forms.find((f) => f.id === item.form && f.active);
   const forms = availableForms(catalog, hersteller);
   const functions = catalog.functions.filter((fn) => fn.active);
 
   if (!form) return null;
 
-  const values = measureOptions(form);
+  const values = masseDerPosition(catalog, form, item.functionId, marke);
+  const ohneKurzmass = values.length < measureOptions(form).length;
+  const beiAbus = masseZurFunktion(form, undefined, marke).length < measureOptions(form).length;
+  const bereich = `${formatMillimeter(values[0] ?? form.minMm)} bis ${formatMillimeter(form.maxMm)}`;
+
+  /** Funktion wählen; ein Maß, das es mit ihr nicht gibt, rückt auf das nächste wählbare. */
+  const waehleFunktion = (functionId: string) => {
+    const werte = masseDerPosition(catalog, form, functionId, marke);
+    const passend = (mm: number) => (werte.includes(mm) ? mm : nearestOption(werte, mm));
+    const measureAMm = passend(item.measureAMm);
+    const measureBMm = item.measureBMm === undefined ? undefined : passend(item.measureBMm);
+    setGerueckt(measureAMm !== item.measureAMm ? measureAMm : measureBMm !== item.measureBMm ? (measureBMm ?? null) : null);
+    onUpdate({ functionId, measureAMm, ...(measureBMm === undefined ? {} : { measureBMm }) });
+  };
   const measureFigure = catalog.measuringInfo.figure ?? catalog.measuringFigure;
   const positionTotal = positionTotalCents(catalog, item, hersteller?.id ?? '');
   const positionPreisOffen = Boolean(hersteller?.priceUnconfirmed) || unbestaetigteInPosition(item, catalog).length > 0;
@@ -1238,13 +1296,7 @@ function PositionCard({
           <h3 className="text-body font-semibold text-foreground">Position {index + 1}</h3>
           <Badge tone="accent">{form.label}</Badge>
         </div>
-        {canRemove && (
-          <Button variant="ghost" size="md" onClick={onRemove}>
-            <GlyphPapierkorb size={16} />
-            Entfernen
-            <span className="sr-only"> — Position {index + 1}</span>
-          </Button>
-        )}
+        {canRemove && <EntfernenKnopf kompakt gegenstand={`Position ${index + 1}`} onClick={onRemove} />}
       </CardHeader>
 
       <CardBody className="space-y-6">
@@ -1296,7 +1348,7 @@ function PositionCard({
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
               <Field
                 label={form.measureLabels.a}
-                hint={`${formatMillimeter(form.minMm)} bis ${formatMillimeter(form.maxMm)}`}
+                hint={bereich}
                 required
               >
                 {({ id, describedBy }) => (
@@ -1306,7 +1358,10 @@ function PositionCard({
                     invalid={!hasA}
                     className="font-mono font-semibold tabular-nums text-foreground"
                     value={hasA ? item.measureAMm : ''}
-                    onChange={(event) => onUpdate({ measureAMm: Number(event.target.value) })}
+                    onChange={(event) => {
+                      setGerueckt(null);
+                      onUpdate({ measureAMm: Number(event.target.value) });
+                    }}
                   >
                     {!hasA && <option value="">Bitte wählen</option>}
                     {values.map((mm) => (
@@ -1321,7 +1376,7 @@ function PositionCard({
               {form.measures === 'beide' && (
                 <Field
                   label={form.measureLabels.b ?? 'Maß B (innen)'}
-                  hint={`${formatMillimeter(form.minMm)} bis ${formatMillimeter(form.maxMm)}`}
+                  hint={bereich}
                   required
                 >
                   {({ id, describedBy }) => (
@@ -1331,7 +1386,10 @@ function PositionCard({
                       invalid={!hasB}
                       className="font-mono font-semibold tabular-nums text-foreground"
                       value={hasB ? item.measureBMm : ''}
-                      onChange={(event) => onUpdate({ measureBMm: Number(event.target.value) })}
+                      onChange={(event) => {
+                        setGerueckt(null);
+                        onUpdate({ measureBMm: Number(event.target.value) });
+                      }}
                     >
                       {!hasB && <option value="">Bitte wählen</option>}
                       {values.map((mm) => (
@@ -1343,6 +1401,15 @@ function PositionCard({
                   )}
                 </Field>
               )}
+              <div role="status" className="text-small leading-relaxed text-foreground-muted empty:hidden sm:col-span-2 lg:col-span-1">
+                {beiAbus ? <AbusKurzmass /> : ohneKurzmass && KURZMASS_OHNE_GEFAHRENFUNKTION}
+                {abusMitKurzmass(item, marke) && (
+                  <span className="block font-semibold text-foreground">Gewählt waren {formatMillimeter(KURZMASS_MM)}. Bitte wählen Sie das Maß neu.</span>
+                )}
+                {ohneKurzmass && gerueckt !== null && (
+                  <span className="block font-semibold text-foreground">Wir haben das Maß auf {formatMillimeter(gerueckt)} geändert.</span>
+                )}
+              </div>
             </div>
 
             {/* Foto vor Zeichnung (K-008): ohne Messfoto folgt die Maßzeichnung live den Maßen (B-17).
@@ -1392,7 +1459,7 @@ function PositionCard({
                     checked={fn.id === item.functionId}
                     disabled={!allowed}
                     onSelect={(value) => {
-                      if (allowed) onUpdate({ functionId: value });
+                      if (allowed) waehleFunktion(value);
                     }}
                     title={fn.label}
                     description={fn.description}
@@ -1429,6 +1496,7 @@ function PositionCard({
                   min={1}
                   max={maxQty}
                   onChange={(value) => onUpdate({ qty: value })}
+                  onUeberMax={(wunsch) => onUeberMax(wunsch, maxQty)}
                 />
               </div>
             )}

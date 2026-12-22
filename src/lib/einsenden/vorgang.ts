@@ -12,6 +12,7 @@
  */
 
 // Nur relative Importe: Mails und Datenabbildung laden dieses Modul auch in Backend-Hooks.
+import { nameMitAnrede } from '../anrede';
 import { angabeAusNutzlast, fahrzeugNutzlastPruefen, fahrzeugZeilen, type FahrzeugNutzlast } from '../fahrzeuge/angabe';
 import { istFotoanfrage } from '../foto-freigabe';
 import type { BusinessRecord, ContactDetails, EinsendeVariante, RecordStatus, SummarySection, UploadRef } from '../types';
@@ -125,7 +126,7 @@ export function einsendeZusammenfassung(p: EinsendePayload, contact: ContactDeta
     {
       title: 'Kontakt und Rücksendung',
       rows: [
-        { label: 'Name', value: [contact.salutation, contact.firstName, contact.lastName].filter(Boolean).join(' ') },
+        { label: 'Name', value: nameMitAnrede(contact.salutation, contact.firstName, contact.lastName) },
         ...(contact.company ? [{ label: 'Firma', value: contact.company }] : []),
         { label: 'E-Mail', value: contact.email },
         { label: 'Telefon', value: contact.phone },

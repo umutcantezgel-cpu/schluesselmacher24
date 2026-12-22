@@ -73,13 +73,24 @@ describe('FlowShell', () => {
     expect(html.indexOf('data-test="inhalt"')).toBeLessThan(html.indexOf('data-test="seite"'));
   });
 
-  it('zeigt die laufende Summe mobil in der Leiste und ab Tablet im Band; Weiter dann nicht in voller Breite', () => {
-    const html = rahmen({ summe: { label: 'Laufende Summe', wert: '39,00 €' } });
+  it('zeigt die laufende Summe mobil neben „Weiter“ und ab Tablet im Band; Weiter dann nicht in voller Breite', () => {
+    const html = rahmen({ summe: { label: 'Laufende Summe', wert: '39,00 €' } }, 0);
     expect(html.match(/39,00 €/g)).toHaveLength(2);
     expect(html).toContain('hidden shrink-0 items-baseline gap-2 md:flex');
     expect(html).toContain('mr-auto flex min-w-0 flex-col md:hidden');
     expect(html).not.toMatch(/<button[^>]*class="[^"]*\bw-full\b/);
     expect(rahmen()).not.toContain('39,00 €');
+  });
+
+  it('gibt der Summe neben „Zurück“ eine eigene Zeile über den Knöpfen, damit am Telefon kein Knopf auf dem Betrag liegt', () => {
+    for (const schritt of [1, 2]) {
+      const html = rahmen({ summe: { label: 'Laufende Summe', wert: '1.998,00 €' }, submitLabel: 'In den Warenkorb' }, schritt);
+      expect(html.match(/1\.998,00 €/g)).toHaveLength(2);
+      expect(html).toContain('mb-2 flex items-baseline justify-between gap-3 md:hidden');
+      expect(html).not.toContain('mr-auto flex min-w-0 flex-col md:hidden');
+      expect(html.lastIndexOf('1.998,00 €')).toBeLessThan(html.indexOf('>Zurück<'));
+      expect(html).toMatch(/<button[^>]*class="[^"]*\bw-full\b[^"]*md:w-auto/);
+    }
   });
 
   it('kennzeichnet die Schrittüberschrift als Ziel des Scrollens nach „Weiter“ (I-08)', () => {
@@ -112,6 +123,15 @@ describe('FlowShell', () => {
     expect(fortschrittText({ steps, stepIndex: 2, stepCount: 3, step: steps[2] })).toBe('Schritt 2 von 2: Fotos');
   });
 
+  it('REQ-43g: „Weiter“ ist der Standard, ein Listenschritt darf ihn benennen', () => {
+    expect(rahmen()).toMatch(/>Weiter<svg/);
+    const html = rahmen({ weiterLabel: 'Fertig, weiter' });
+    expect(html).toMatch(/>Fertig, weiter<svg/);
+    expect(html).not.toMatch(/>Weiter</);
+    // Im letzten Schritt gilt weiter die Beschriftung zum Absenden.
+    expect(rahmen({ weiterLabel: 'Fertig, weiter' }, 2)).not.toContain('Fertig, weiter');
+  });
+
   it('der gesperrte Knopf nennt den Hinweis des Formulars und ist mit ihm verknüpft', () => {
     const html = rahmen({ blockedHint: 'Bitte tragen Sie die Marke ein.' }, 1, { canContinue: false });
     const id = html.match(/<p id="([^"]+)" data-gesperrt-hinweis="true"[^>]*>Bitte tragen Sie die Marke ein\.<\/p>/)?.[1];
@@ -131,7 +151,7 @@ describe('FlowShell', () => {
     expect(mit).toContain('Ausgewählte Dateien und Fotos sind dabei nicht gespeichert');
     expect(mit).not.toContain('min-h-touch-sm');
     const ohne = rahmen({}, 1, { restored: true });
-    expect(ohne).toContain('Ihr Zwischenstand von zuletzt wurde geladen.');
+    expect(ohne).toContain('Zuletzt gespeicherter Stand wiederhergestellt.');
     expect(ohne).not.toContain('Ausgewählte Dateien');
   });
 

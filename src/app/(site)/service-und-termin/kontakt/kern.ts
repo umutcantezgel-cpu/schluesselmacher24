@@ -6,7 +6,9 @@
  * zeiten gibt es hier nicht (R4, R9). Reine Funktionen ohne React.
  */
 
+import { nameMitAnrede } from '@/lib/anrede';
 import type { SummarySection } from '@/lib/types';
+import { kontaktVollstaendig } from '@/lib/kontaktangaben';
 
 export const ANLIEGEN = [
   'Frage zu einem laufenden Auftrag',
@@ -20,12 +22,9 @@ export type Antwortweg = 'email' | 'telefon';
 export type Zeitfenster = 'vormittags' | 'nachmittags' | 'egal';
 export type KontaktSchritt = 'nachricht' | 'kontakt' | 'absenden';
 
-export const NACHRICHT_MINDESTENS = 10;
+/** Pflicht ohne Mindestlänge: Ein Wort genügt (REQ-09). */
 export const NACHRICHT_HOECHSTENS = 2000;
 export const VORGANGSNUMMER_HOECHSTENS = 40;
-export const TELEFON_MINDESTENS_ZIFFERN = 6;
-
-export const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export interface KontaktDaten {
   anliegen: Anliegen | '';
@@ -70,7 +69,7 @@ const laenge = (wert: string) => wert.trim().length;
 function nachrichtGueltig(daten: KontaktDaten): boolean {
   return (
     (ANLIEGEN as readonly string[]).includes(daten.anliegen)
-    && laenge(daten.nachricht) >= NACHRICHT_MINDESTENS
+    && laenge(daten.nachricht) > 0
     && laenge(daten.nachricht) <= NACHRICHT_HOECHSTENS
     && laenge(daten.vorgangsnummer) <= VORGANGSNUMMER_HOECHSTENS
   );
@@ -81,9 +80,7 @@ function nachrichtGueltig(daten: KontaktDaten): boolean {
  * die Antwort per E-Mail kommen soll. Das Zeitfenster gilt nur beim Antwortweg Telefon.
  */
 function kontaktGueltig(daten: KontaktDaten): boolean {
-  if (laenge(daten.vorname) < 2 || laenge(daten.nachname) < 2) return false;
-  if (!EMAIL_MUSTER.test(daten.email.trim())) return false;
-  if (daten.telefon.replace(/\D/g, '').length < TELEFON_MINDESTENS_ZIFFERN) return false;
+  if (!kontaktVollstaendig(daten)) return false;
   if (daten.antwortweg === 'email') return true;
   if (daten.antwortweg === 'telefon') {
     return daten.zeitfenster === 'vormittags' || daten.zeitfenster === 'nachmittags' || daten.zeitfenster === 'egal';
@@ -101,7 +98,7 @@ export function schrittGueltig(daten: KontaktDaten, schritt: KontaktSchritt): bo
 /** Zusammenfassung für den Vorgang: Abschnitte „Nachricht“ und „Kontakt“. */
 export function kontaktZusammenfassung(daten: KontaktDaten, anzahlFotos = 0): SummarySection[] {
   const telefonWeg = daten.antwortweg === 'telefon';
-  const name = [daten.anrede, daten.vorname, daten.nachname].map((teil) => teil.trim()).filter(Boolean).join(' ');
+  const name = nameMitAnrede(daten.anrede, daten.vorname, daten.nachname);
 
   return [
     {

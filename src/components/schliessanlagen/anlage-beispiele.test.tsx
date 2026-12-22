@@ -34,8 +34,12 @@ describe('Schließanlagen: Beispiele und Preisweg (B28-OBJEKT-01)', () => {
     expect(t).toContain('Größere Liegenschaft');
     expect(t).toContain('Mehrere Gebäude mit getrennten Zutrittsrechten.');
     expect(t).toContain('persönlichen Ansprechpartner');
-    expect(t).toContain('Schema: Zentralschlossanlage (Z)');
-    expect(t).toContain('Schema: Hauptschlüsselanlage (HS)');
+    expect(t.split('Schema: Hauptschlüsselanlage (HS)')).toHaveLength(3);
+    expect(t).not.toContain('Zentralschlossanlage');
+    expect(t).toContain('Haustür und Keller öffnet jeder Wohnungsschlüssel zusätzlich.');
+    // Das Schema zeigt nur die Wohnungstüren, der Text nennt auch Haustür und Keller: Bildzeile und Titel sagen es.
+    expect(t).toContain('Schema: Hauptschlüsselanlage (HS), gezeichnet sind nur die vier Wohnungstüren');
+    expect(html).toContain('unter einem Hauptschlüssel, ohne Haustür und Keller');
     expect(t).toContain('Schema: Generalhauptschlüsselanlage (GHS)');
   });
 

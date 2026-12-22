@@ -10,6 +10,7 @@ import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { systemBestellungSchema } from '@/lib/zylindersystem/bestellung-schema';
 import {
+  anfrageNoetig,
   aufstellungZeilen,
   bereinigteBestellung,
   bestellDetails,
@@ -27,17 +28,25 @@ import { herstellerAngabeProblem, systemeFuerSperrschliessung } from '@/lib/konf
 import { formatCents } from '@/lib/format';
 import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/formular-schutz';
 import { storageStatus } from '@/lib/integrations';
-import { LIEFERLAND, bestellBereich, istSonderanfertigung } from '@/lib/kasse';
+import { LIEFERLAND, MASSE_PRUEFUNG, bestellBereich, istMassbestellung, istSonderanfertigung, type MassePruefung } from '@/lib/kasse';
 import { availableShipping, cartTotals, priceCylinderOrder, unitPriceForCodeLine } from '@/lib/pricing';
 import { RECHTSTEXTE_FASSUNG } from '@/lib/rechtliches/texte';
 import { createRecord } from '@/lib/server/create-record';
 import { KUNDENDATEI_ID_MUSTER, UPLOAD_TOKEN_MUSTER } from '@/lib/server/datei-pruefung';
 import { botVerdachtMelden, formularSchutzPruefen, scheinNummer } from '@/lib/server/formular-schutz';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
-import { nachweisPruefen } from '@/lib/server/unterlagen-pflicht';
+import { unterlagenAusAblage } from '@/lib/server/unterlagen-ablage';
+import { kartenseitenPruefen } from '@/lib/server/unterlagen-pflicht';
 import { contactSchema } from '@/lib/server/record-schema';
 import type { Cart, CartItem, ContactDetails, OrderLine, OrderTotals, RecordConsents, SummarySection, Verfuegbarkeit } from '@/lib/types';
-import { codeVerlangtKarte } from '@/lib/wege/nachweis';
+import {
+  KARTENANTWORT_VERALTET,
+  UPLOAD_STECKPLAETZE,
+  codeVerlangtKarte,
+  kartenAntwortVeraltet,
+  kartenVermerk,
+  steckplatzPasst,
+} from '@/lib/wege/nachweis';
 
 export interface CheckoutInput {
   items: CartItem[];
@@ -49,6 +58,8 @@ export interface CheckoutInput {
   acceptedTerms: boolean;
   /** Nur Pflicht, wenn der Warenkorb Anfertigungen nach Kundenangaben enthält. */
   acceptedCustomMade: boolean;
+  /** Freiwillig bei Zylindern nach Maß (REQ-34): „sofort“ mit gesetztem Häkchen; ohne Angabe gilt „abwarten“. */
+  massePruefung?: MassePruefung;
   /**
    * Der Gesamtbetrag, den der Kunde beim Absenden gesehen hat. Weicht der
    * serverseitig berechnete Betrag ab, wird nicht bestellt (§ 312j BGB).
@@ -80,7 +91,9 @@ const uploadRefSchema = z.object({
   storageKey: z.string().regex(KUNDENDATEI_ID_MUSTER).optional(),
   uploadToken: z.string().regex(UPLOAD_TOKEN_MUSTER).optional(),
   uploadedAt: z.string().max(40),
-});
+  // Ansicht des Schlüssels oder Sicherungskarte (REQ-16); mit Dateiablage gilt nur, was beim Hochladen gespeichert wurde.
+  steckplatz: z.enum(UPLOAD_STECKPLAETZE).optional(),
+}).refine((ref) => steckplatzPasst(ref.category, ref.steckplatz), 'Steckplatz und Art der Datei passen nicht zusammen.');
 
 /**
  * BKS PZ 88 (Paket B28-PZ88-01) und ABUS Magtec (B28-MAGTEC-01): nur die Form (gemeinsames Schema der
@@ -100,6 +113,8 @@ const cartItemSchema = z.discriminatedUnion('kind', [
     qty: z.number().int().min(1).max(999),
     unitPriceCents: z.number().int().min(0),
     photoRefs: z.array(uploadRefSchema).max(6),
+    sicherungskarte: z.enum(['ja', 'nein', 'unklar']).optional(),
+    // Nur noch zum Lesen früherer Körbe (`kartenAntwortVeraltet`); in den Vorgang geht der Text nicht.
     note: z.string().max(1000).optional(),
   }),
   z.object({
@@ -178,6 +193,7 @@ const checkoutSchema = z.object({
   acceptedTerms: z.literal(true),
   // Ob die Bestätigung nötig ist, ergibt sich erst aus den geprüften Positionen.
   acceptedCustomMade: z.boolean(),
+  massePruefung: z.enum(MASSE_PRUEFUNG).optional(),
   expectedTotalCents: z.number().int().min(0),
 });
 
@@ -257,14 +273,15 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
   /**
    * Position eines Zylindersystems (BKS PZ 88, ABUS Magtec): Ausführung, Maße, Schlüssel und Grenzen aus den
    * Daten prüfen und den Preis neu berechnen; der Betrag aus dem Browser zählt nicht. Sind die Preise des
-   * Systems nicht freigegeben, ist die Position nicht bestellbar (Weg: kostenlose Anfrage im Konfigurator).
+   * Systems nicht freigegeben oder hat ein Zylinder nur einen „Preis auf Anfrage“ (verkürzt, Sondermaß), ist die
+   * Position nicht bestellbar (Weg: kostenlose Anfrage im Konfigurator).
    */
   function systemPosition(daten: ZylinderSystemDaten, item: Extract<CartItem, { kind: 'bks-pz88' | 'abus-magtec' }>): string | null {
     const weg = daten.profil.position[item.bestellung.weg];
     const sperre = preisSperre(daten);
     if (sperre) return `${weg.label}: ${sperre}`;
     const bestellung = bereinigteBestellung(item.bestellung);
-    const problem = bestellungProblem(daten, bestellung);
+    const problem = bestellungProblem(daten, bestellung) ?? anfrageNoetig(daten, bestellung);
     if (problem) return `${weg.label}: ${problem}`;
     const aufstellung = preisAufstellung(daten, bestellung);
     verified.push({ ...item, bestellung, unitPriceCents: aufstellung.summeCents });
@@ -311,17 +328,27 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       if (item.qty > line.maxQty) {
         return fail(`Von „${line.name}“ sind höchstens ${line.maxQty} Stück je Bestellung möglich.`);
       }
-      // Berechtigungsnachweis (R13, E-102): Das Pflichtfoto einer Codelinie ist die Sicherungskarte.
-      if (codeVerlangtKarte(line)) {
-        const fehlt = nachweisPruefen('sicherungskarte', item.photoRefs, storageStatus().configured);
-        if (fehlt) return fail(fehlt);
+      if (kartenAntwortVeraltet(item)) return fail(`„${line.name}“: ${KARTENANTWORT_VERALTET}`);
+      // Fotos wie bei den Anfragen aus der Ablage bestätigen; was sich nicht bestätigen lässt, zählt nicht als hochgeladen.
+      const fotos = await unterlagenAusAblage(item.photoRefs);
+      if (!fotos.ok) return fail(fotos.error);
+      // Berechtigungsnachweis (R13, E-102): Das Pflichtfoto einer Codelinie ist die Sicherungskarte, beidseitig. Dieselben
+      // zwei Seiten verlangt die Antwort „ja“ bei allen anderen Linien, wie in der Code-Anfrage (REQ-18).
+      if (codeVerlangtKarte(line) || item.sicherungskarte === 'ja') {
+        const fehlt = kartenseitenPruefen(fotos.uploads, storageStatus().configured);
+        if (fehlt) return fail(`${fehlt} Legen Sie „${line.name}“ dafür noch einmal mit beiden Fotos in den Warenkorb.`);
       }
+      // Die Frage zur Karte hält die Bestellung nicht auf. Fehlt die Antwort, steht das für die Werkstatt im Vorgang (REQ-18).
+      const sicherungskarte = item.sicherungskarte ?? (line.photoUpload === 'optional' ? '' : undefined);
       const unit = unitPriceForCodeLine(line, item.qty);
-      verified.push({ ...item, unitPriceCents: unit });
+      verified.push({ ...item, sicherungskarte, note: undefined, photoRefs: fotos.uploads, unitPriceCents: unit });
       rows.push({
         label: line.name,
         value: `Code ${item.code} · ${item.qty} Stück · ${formatCents(unit * item.qty)}`,
       });
+      // Antwort zur Sicherungskarte (REQ-18), damit die Werkstatt sie vor der Fertigung sieht; der Satz kommt vom Server.
+      const vermerk = kartenVermerk(sicherungskarte);
+      if (vermerk) rows.push({ label: '— Sicherungskarte', value: vermerk });
       positions.push({
         kind: 'code-schluessel',
         productId: line.id,
@@ -416,6 +443,9 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
     return fail('Bitte bestätigen Sie den Hinweis zur Anfertigung nach Ihren Angaben, um die Bestellung abzuschließen.');
   }
 
+  // Prüfung der Maße (REQ-34): Ob sie zur Bestellung gehört, entscheidet der Server aus den geprüften Positionen.
+  const massePruefung = verified.some(istMassbestellung) ? (data.massePruefung ?? 'abwarten') : null;
+
   // Versandart muss existieren und zu allen Artikeln passen.
   const shipping = availableShipping(verified, settings.shipping).find(
     (option) => option.id === data.shippingOptionId,
@@ -463,6 +493,16 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
         },
       ],
     },
+    ...(massePruefung
+      ? [
+          {
+            title: 'Maße',
+            rows: [
+              { label: 'Prüfung der Maße', value: massePruefung === 'sofort' ? 'Sofort bearbeiten, Maße geprüft' : '48 Stunden Prüfzeit gewünscht' },
+            ],
+          },
+        ]
+      : []),
   ];
 
   const consents: RecordConsents = {
@@ -488,6 +528,7 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       shippingOptionId: shipping.id,
       shippingLabel: shipping.label,
       deliveryNote: data.deliveryNote,
+      ...(massePruefung ? { massePruefung: { entscheidung: massePruefung, am: consents.at } } : {}),
       totals,
     },
     summary,
@@ -499,6 +540,7 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
             sizeBytes: ref.sizeBytes,
             mimeType: ref.mimeType,
             category: ref.category,
+            steckplatz: ref.steckplatz,
             storageKey: ref.storageKey,
             uploadToken: ref.uploadToken,
           }))

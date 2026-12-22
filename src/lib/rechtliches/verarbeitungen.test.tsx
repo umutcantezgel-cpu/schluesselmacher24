@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { DatenschutzInhalt } from '@/app/(site)/rechtliches/datenschutz/datenschutz-inhalt';
+import { AKTIONEN } from '@/lib/statistik';
 
 import { echteEinstellungen, platzhalterEinstellungen } from './test-hilfen';
 import { DIENSTLEISTER, VERARBEITUNGEN_FASSUNG, dienstleister, verarbeitungen } from './verarbeitungen';
@@ -101,6 +102,14 @@ describe('Google Analytics in der Datenschutzerklärung', () => {
     expect(eintrag.rechtsgrundlage).toContain('§ 25 Abs. 1 TDDDG');
     expect(eintrag.rechtsgrundlage).toContain('Cookie-Einstellungen widerrufen');
     expect(eintrag.drittland).toContain('Data Privacy Framework');
+  });
+
+  it('nennt jedes Ereignis, das der Code meldet: alle Aktionen, dazu Schritte und Abbrüche (REQ-57)', () => {
+    const eintrag = verarbeitungen(settings, { statistik: true }).find((e) => e.id === 'statistik')!;
+    const ereignisse = eintrag.daten.find((zeile) => zeile.startsWith('Ereignisse:'))!;
+    for (const aktion of AKTIONEN) expect(ereignisse.toLowerCase()).toContain(aktion);
+    expect(ereignisse).toContain('angezeigte Schritte und Abbrüche in Formularen und Konfiguratoren');
+    expect(eintrag.zweck).toContain('angezeigte Schritte in Formularen und Konfiguratoren sowie abgeschlossene und abgebrochene Abläufe');
   });
 
   it('ändert die Erklärung ohne Mess-ID nicht und nennt Google mit Mess-ID', () => {

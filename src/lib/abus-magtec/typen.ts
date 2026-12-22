@@ -20,6 +20,10 @@ export interface MagtecHinweise extends SystemHinweise {
   sondermasse: string;
   gruppe: string;
   nachbestellung: string;
+  /** Modularer Aufbau mit Stahlsteg: Ziehschutz im Zylinder selbst (REQ-25). */
+  stahlsteg: string;
+  /** Umbau nach falschem Messen (REQ-25); steht auch im Profil als `umbauHinweis`. */
+  umbau: string;
 }
 
 /** Alles, was das Briefing zu ABUS Magtec.1500 festlegt, samt Profil. */

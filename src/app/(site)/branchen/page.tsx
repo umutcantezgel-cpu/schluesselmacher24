@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { BRANCHEN_CRUMB } from '@/components/branchen/branche-seite';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { Grossprojekte } from '@/components/schliessanlagen/grossprojekte';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { WerkstattRaetsel } from '@/components/werkstatt/werkstatt-raetsel';
@@ -62,6 +63,7 @@ export default function BranchenUebersicht() {
           ))}
         </ul>
         <p className="mt-6 max-w-measure text-small leading-relaxed text-foreground-muted">{RECHTS_HINWEIS}</p>
+        <Grossprojekte className="mt-10" />
       </Section>
     </>
   );

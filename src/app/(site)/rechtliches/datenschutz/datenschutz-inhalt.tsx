@@ -31,6 +31,24 @@ function Pruefhinweis({ children }: { children: ReactNode }) {
 }
 
 /**
+ * Schritte und Abbrüche geführter Abläufe (`src/lib/flow/schritt-messung.ts`, REQ-57).
+ * Entwurf, vor dem Livegang anwaltlich prüfen (R10).
+ */
+function SchritteUndAbbrueche() {
+  return (
+    <p id="statistik-ablaeufe">
+      Zu den Ereignissen gehört auch, welche Schritte unserer Formulare und Konfiguratoren angezeigt werden und in
+      welchem Schritt ein begonnener Ablauf ohne Absenden verlassen wird. Zusätzlich zu den oben genannten Daten
+      übertragen wir dafür nur den Namen des Ablaufs, den Namen und die Nummer des Schritts und die Anzahl der
+      Schritte, und nur, solange Ihre Einwilligung vorliegt. Ihre Eingaben, Ihre Dateien und Vorgangsnummern
+      übertragen wir dabei nicht. Schritte, die Sie vor Ihrer Einwilligung gesehen haben, melden wir nicht nach.
+      Adressen übertragen wir immer ohne die Angaben hinter dem Fragezeichen. Auf den persönlichen Seiten zu Ihrem
+      Vorgang messen wir nicht.
+    </p>
+  );
+}
+
+/**
  * Datenschutzerklärung. Die Übersicht der Verarbeitungen, die Dienstleister
  * und die Drittlandangaben kommen ausschließlich aus
  * `src/lib/rechtliches/verarbeitungen.ts`.
@@ -119,6 +137,7 @@ export function DatenschutzInhalt({
             <dt>Speicherdauer</dt>
             <dd>{eintrag.speicherdauer}</dd>
           </dl>
+          {eintrag.id === 'statistik' && <SchritteUndAbbrueche />}
           {pruefhinweise && eintrag.pruefhinweis && <Pruefhinweis>{eintrag.pruefhinweis}</Pruefhinweis>}
         </section>
       ))}

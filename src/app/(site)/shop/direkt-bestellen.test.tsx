@@ -6,7 +6,7 @@ import { defaults } from '@/lib/data/defaults';
 import { formatCents } from '@/lib/format';
 import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
 
-import { GZ_KONFIGURATOR_PFAD, SCHLIESSPLAN_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
+import { GZ_KONFIGURATOR_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 
 import { HINWEIS_ZYLINDER, TEILELISTE_PFAD, abPreisJeSystem } from './kategorie-weg';
@@ -21,8 +21,6 @@ const daten = vi.hoisted(() => ({
   codes: [] as unknown[],
   // Verbirgt die Konfigurator-Kategorie „Gleichschließende Zylinder“ (wie die Inhaberin es im Shop kann).
   ohneZylinder: false,
-  // Ein erfundener Hersteller im Zylinderkatalog: Der Schließplan wird dann ein Angebot (A-119).
-  mitHersteller: false,
   // Seit A-121 sind die Magtec-Preise in den Daten freigegeben; der gesperrte Zustand nur im Test.
   magtecGesperrt: false,
 }));
@@ -47,12 +45,7 @@ vi.mock('@/lib/data', async () => {
       name === 'standardArticles'
         ? daten.artikel
         : name === 'cylinderCatalog'
-          ? {
-              ...d.cylinderCatalog(),
-              ...(daten.mitHersteller
-                ? { manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }] }
-                : {}),
-            }
+          ? d.cylinderCatalog()
           : [],
     getRubrik: async (id: string) => d.rubriken().find((r) => r.id === id) ?? null,
     getSettings: async () => d.settings(),
@@ -96,7 +89,6 @@ beforeEach(() => {
   daten.artikel = [];
   daten.codes = [];
   daten.ohneZylinder = false;
-  daten.mitHersteller = false;
   daten.magtecGesperrt = false;
 });
 
@@ -148,26 +140,9 @@ describe('Shop „Direkt bestellen“ (A-110)', () => {
     expect(direkt).toContain('Diese Kategorien wählen Sie direkt im Shop aus.');
   });
 
-  it('der Schließplan steht ohne Betrag direkt hinter dem Zylinder-Konfigurator (A-119, L-05)', async () => {
+  it('Schließanlagen stehen nicht unter „Direkt bestellen“: Dort gibt es ein Angebot, keinen Warenkorb (REQ-36)', async () => {
     const html = renderToStaticMarkup(await Seite());
-    const direkt = abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"');
-    const kachel = abschnitt(direkt, 'id="schliessplan"', '</li>');
-    expect(kachel).toContain(`href="${SCHLIESSPLAN_PFAD}"`);
-    expect(kachel).toContain('Schließplan selbst anlegen');
-    expect(kachel).toContain('Symbolbild');
-    // Kein Betrag und kein Pflichtzusatz: Der Preis entsteht erst im Plan (R9).
-    expect(kachel).not.toMatch(/\d,\d{2}/);
-    expect(kachel).not.toContain('Alle Preise inkl.');
-    const ziele = [...direkt.matchAll(/<li[^>]*>[\s\S]*?href="([^"]+)"/g)].map((m) => m[1]);
-    expect(ziele.indexOf(SCHLIESSPLAN_PFAD)).toBe(ziele.indexOf('/gleichschliessende-zylinder/konfigurator') + 1);
-  });
-
-  it('ohne Kaufkarte kein Schließplan: mit Herstellern im Katalog oder ohne sichtbare Konfigurator-Kategorie (A-119)', async () => {
-    daten.mitHersteller = true;
-    expect(renderToStaticMarkup(await Seite())).not.toContain(`href="${SCHLIESSPLAN_PFAD}"`);
-    daten.mitHersteller = false;
-    daten.ohneZylinder = true;
-    expect(renderToStaticMarkup(await Seite())).not.toContain(`href="${SCHLIESSPLAN_PFAD}"`);
+    expect(abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"')).not.toContain('href="/schliessanlagen');
   });
 
   it('die Liste der Gehäuse und Ersatzteile steht mit bestellbaren Teilen bei den Kaufwegen (Gegenprüfung P9)', async () => {
@@ -304,8 +279,7 @@ describe('Shop: Zylinder sofort bestellbar (A-120)', () => {
     const preise = [...band.replace(/\s+/g, ' ').matchAll(/ab (\d+,\d{2}) €/g)].map((m) => m[1]);
     expect(preise).toEqual(['19,90', '19,90', '34,90', '29,00', '51,00']);
     expect(band.split('Alle Preise inkl.').length - 1).toBe(preise.length);
-    // Schließplan und ABUS Magtec haben ihre Kachel in „Direkt bestellen“: nicht noch einmal im Band.
-    expect(band).not.toContain(SCHLIESSPLAN_PFAD);
+    // ABUS Magtec hat seine Kachel in „Direkt bestellen“: nicht noch einmal im Band.
     expect(band).not.toContain('ABUS');
     expect(band).not.toContain('Bald bestellbar');
     // Das Band steht nach den Kacheln und vor der Anfrage.

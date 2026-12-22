@@ -243,7 +243,16 @@ export interface Settings {
   legalTexts?: LegalTexts;
   /** Einsenden von Schlüsseln (G-24, A-010). Fehlt in älteren Ständen; dann gelten die Standardwerte. */
   sendIn?: EinsendeEinstellungen;
+  /** Schlüsselprofil der Schließanlagen (REQ-42). Fehlt in älteren Ständen; dann gilt das Werksprofil. */
+  keyProfile?: SchluesselprofilEinstellung;
   updatedAt: string;
+}
+
+/** Schlüsselprofil, in dem der Betrieb Schließanlagen liefert (REQ-42); ausgewertet in `lieferprofilAus`. */
+export interface SchluesselprofilEinstellung {
+  profil: 'werksprofil' | 'eigenprofil';
+  /** Was der Kunde zur Lieferung im Eigenprofil liest; leer bleibt die Seite beim Werksprofil. */
+  eigenprofilText: string;
 }
 
 /**
@@ -894,6 +903,13 @@ export type CartItem =
       qty: number;
       unitPriceCents: number;
       photoRefs: UploadRef[];
+      /**
+       * Antwort auf die Frage nach der Sicherungskarte (REQ-18, R13), nur bei Linien, die keine Karte verlangen. Bei
+       * „ja“ verlangt der Server beide Kartenseiten; den Satz dazu bildet er selbst (`kartenVermerk`). Leer steht nur in
+       * Bestellungen: Die Linie fragt nach der Karte, der Kunde hat nicht geantwortet.
+       */
+      sicherungskarte?: '' | 'ja' | 'nein' | 'unklar';
+      /** Nur in Körben aus der Zeit vor `sicherungskarte`: die Antwort als freier Text (`kartenAntwortVeraltet`). */
       note?: string;
     }
   | {
@@ -906,7 +922,7 @@ export type CartItem =
     }
   | {
       /**
-       * BKS PZ 88 (Paket B28-PZ88-01): Einzel- oder Sperrschließung aus den eigenen Konfiguratoren. Der
+       * BKS PZ 88 (Paket B28-PZ88-01): Einzel- oder Gleichschließung aus den eigenen Konfiguratoren. Der
        * Server prüft und berechnet alles neu; festgeschrieben wird sie als `zylinder-schliessung`.
        */
       kind: 'bks-pz88';
@@ -918,7 +934,7 @@ export type CartItem =
     }
   | {
       /**
-       * ABUS Magtec.1500 (Paket B28-MAGTEC-01): Einzelschließung oder gleichschließende Gruppen. Bestellbar erst,
+       * ABUS Magtec.1500 (Paket B28-MAGTEC-01): Einzel- oder Sperrschließung (REQ-22). Bestellbar erst,
        * wenn die Inhaberin die Preise freigibt (`preiseBestaetigt` in den Daten); der Server prüft und berechnet
        * alles neu und schreibt sie wie BKS PZ 88 als `zylinder-schliessung` fest.
        */

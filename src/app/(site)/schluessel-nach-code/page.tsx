@@ -28,6 +28,8 @@ import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
 import { CodeAnfrageKnopf } from './code-anfrage-knopf';
+import { CodeFundstelleAbschnitt } from './code-fundstelle-abschnitt';
+import { CodeSchloesser } from './code-schloesser';
 import { anfrageAblauf } from './ablauf';
 
 const ROUTE = 'schluessel-nach-code';
@@ -79,8 +81,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.seo.title ?? 'Schlüssel nach Code bestellen',
     description:
       page?.seo.description
-      ?? 'Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir den '
-        + 'passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
+      ?? 'Für Haustür, Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, bestellen. '
+        + 'Ihr Originalschlüssel bleibt bei Ihnen.',
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
@@ -128,10 +130,10 @@ export default async function SchluesselNachCodePage() {
         title={page?.headline ?? 'Schlüssel nach Code'}
         lead={
           ohneProdukte
-            ? 'Sie nennen uns den Code Ihres Schlosses, wir prüfen ihn und melden uns. Ihr Originalschlüssel bleibt bei Ihnen.'
+            ? 'Für Haustür (Profilzylinder, der Schließzylinder im Türschloss), Briefkasten, Vorhangschloss oder Spind: Nennen Sie uns den Code Ihres Schlosses. Wir prüfen ihn und melden uns. Ihr Originalschlüssel bleibt bei Ihnen.'
             : direktkauf
-              ? (page?.subline ?? 'Code eingeben, Stückzahl wählen, bestellen.')
-              : GRUPPE_AUF_ANFRAGE
+              ? (page?.subline ?? 'Für Haustür (Profilzylinder), Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, bestellen.')
+              : `Schlüssel für Haustür (Profilzylinder), Briefkasten, Vorhangschloss oder Spind. ${GRUPPE_AUF_ANFRAGE}`
         }
         crumbs={[{ href: '/schluessel-nach-code', label: 'Schlüssel nach Code' }]}
         bereich="schluessel-nach-code"
@@ -178,31 +180,36 @@ export default async function SchluesselNachCodePage() {
       {ohneProdukte ? (
         /* Leerzustand (A-046): Ohne Codeprodukte prüfen wir den Code auf Anfrage. Die Seite sagt nur, was heute gilt (L-15, L-16). */
         <Section id="codelinien" tight labelledBy="trefferliste-titel">
-          <SectionHeading
-            id="trefferliste-titel"
-            title="Code anfragen"
-            lead={
-              page?.intro
-              ?? 'Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code fertigen wir den passenden Schlüssel.'
-            }
-          />
-          <div role="note" className="mt-8 flex max-w-measure items-start gap-3 border-t border-border pt-6">
-            <GlyphInfo size={18} className="mt-1 shrink-0 text-foreground-muted" />
-            <div className="min-w-0">
-              <p className="text-body font-semibold text-foreground">Direkt bestellen können Sie hier derzeit nicht.</p>
-              <p className="mt-2 text-body text-foreground-muted">
-                Wir prüfen Ihren Code auf Anfrage. Nennen Sie uns den Hersteller oder das Schloss,
-                den Code genau wie aufgedruckt und die Stückzahl. Ein Foto von Schlüssel oder Schloss hilft
-                uns, ist aber freiwillig. Außerdem bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen.
-                So schützen wir Ihr Schloss vor Unbefugten. Wir melden uns mit einem Angebot oder einer Rückfrage.
-              </p>
-              <div className="mt-6">
-                <CodeAnfrageKnopf pfeil>
-                  Code anfragen
-                </CodeAnfrageKnopf>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
+            <div className="min-w-0 lg:col-span-7">
+              <SectionHeading
+                id="trefferliste-titel"
+                title="Code anfragen"
+                lead={
+                  page?.intro
+                  ?? 'Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code fertigen wir den passenden Schlüssel.'
+                }
+              />
+              <div role="note" className="mt-8 flex max-w-measure items-start gap-3 border-t border-border pt-6">
+                <GlyphInfo size={18} className="mt-1 shrink-0 text-foreground-muted" />
+                <div className="min-w-0">
+                  <p className="text-body font-semibold text-foreground">Direkt bestellen können Sie hier derzeit nicht.</p>
+                  <p className="mt-2 text-body text-foreground-muted">
+                    Wir prüfen Ihren Code auf Anfrage. Nennen Sie uns den Hersteller,
+                    den Code genau wie aufgedruckt und die Stückzahl. Drei Fotos Ihres Schlüssels helfen
+                    uns, sind aber freiwillig. Außerdem bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen.
+                    So schützen wir Ihr Schloss vor Unbefugten. Wir melden uns mit einem Angebot oder einer Rückfrage.
+                  </p>
+                  <div className="mt-6">
+                    <CodeAnfrageKnopf pfeil>
+                      Code anfragen
+                    </CodeAnfrageKnopf>
+                  </div>
+                </div>
+                <KleineZeichnung bildId="DE-05" groesse={120} className="ml-auto" />
               </div>
             </div>
-            <KleineZeichnung bildId="DE-05" groesse={120} className="ml-auto" />
+            <CodeSchloesser className="lg:col-span-5" />
           </div>
         </Section>
       ) : (
@@ -230,14 +237,19 @@ export default async function SchluesselNachCodePage() {
             Code anfragen
           </Link>
         </p>
+        <CodeSchloesser nebeneinander className="mt-10" />
       </Section>
         </>
       )}
+
+      {/* Fundstelle des Codes mit dem Hinweis zu Briefkästen (REQ-20, REQ-21); die Flächen danach wechseln (K-006) */}
+      <CodeFundstelleAbschnitt tone="muted" />
 
       {/* Ablauf aus den Rubrikdaten (G-10, G-11); ohne Direktkauf die Schritte der Anfrage (FA-INHALT-03I).
           Als Fräs-Szene: je Schritt eine Zeichnung, der Nachweis beim Auftrag (R13). */}
       <FraesAblaufAbschnitt
         rubrik={ablaufRubrik}
+        tone="default"
         nachweis={rubrik ? nachweisInWorten(rubrik) : undefined}
         titel={direktkauf ? 'Vom Code zum fertigen Schlüssel' : 'Vom Code zur Anfrage'}
         lead={
@@ -258,8 +270,8 @@ export default async function SchluesselNachCodePage() {
         }
       />
 
-      {/* Ton wechselt zum Ablauf darüber (K-006); die Fundstelle steht im Kopf */}
-      <Section tight labelledBy="weiter-titel">
+      {/* Ton wechselt zum Ablauf darüber (K-006) */}
+      <Section tone="muted" tight labelledBy="weiter-titel">
         <SectionHeading
           id="weiter-titel"
           title="Passende Bereiche und Erklärungen"
@@ -277,7 +289,7 @@ export default async function SchluesselNachCodePage() {
       </Section>
 
       {/* Begriffe, die die Seite selbst nennt, mit dem Satz aus dem Lexikon (A-164) */}
-      <LeistungsWissen wissen={seitenWissen('/schluessel-nach-code')} tone="muted" />
+      <LeistungsWissen wissen={seitenWissen('/schluessel-nach-code')} tone="default" />
     </>
   );
 }

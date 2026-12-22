@@ -7,7 +7,7 @@ import { formatCents } from '@/lib/format';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
-import { GZ_KONFIGURATOR_PFAD, SCHLIESSPLAN_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
+import { GZ_KONFIGURATOR_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
 import { abPreisJeSystem } from '../shop/kategorie-weg';
 
 /* Artikelübersicht (FA-INHALT-03I, L-17): Direktkauf in Kopfzeile, Unterzeile und Abschnitt nur mit
@@ -84,6 +84,7 @@ async function seite(): Promise<string> {
 }
 
 const DIREKT = 'Artikel rund um Schlüssel, Schloss und Tür zum direkten Bestellen.';
+const GEMISCHT = 'Artikel rund um Schlüssel, Schloss und Tür. Artikel mit Preis bestellen Sie direkt, alle anderen fragen Sie bei uns an.';
 const ANFRAGE = 'Artikel rund um Schlüssel, Schloss und Tür. Zurzeit fragen Sie Artikel bei uns an.';
 const ZYLINDER = 'Artikel rund um Schlüssel, Schloss und Tür. Zylinder nach Maß bestellen Sie direkt, weiteres Zubehör fragen Sie bei uns an.';
 
@@ -107,6 +108,20 @@ describe('Artikelübersicht', () => {
     expect(html).toContain('Direkt kaufen');
     expect(html).toContain(DIREKT);
     expect(html).toContain('wählen die Stückzahl');
+  });
+
+  it('bestellbare Artikel neben Artikeln auf Anfrage: Kopf, Abschnitt und Suchbeschreibung nennen beide Wege (REQ-48)', async () => {
+    const { generateMetadata } = await import('./page');
+    zustand.artikel = [artikel('a'), artikel('b', { availability: 'auf-anfrage' })];
+    const html = await seite();
+    expect(html).toContain(GEMISCHT);
+    expect(html).toContain('bestellen ihn direkt oder fragen ihn an.');
+    expect(html).not.toContain(DIREKT);
+    expect(html).not.toContain('Staffelpreise');
+    expect((await generateMetadata()).description).toBe(GEMISCHT);
+    // Ein Beispiel auf Anfrage zählt nicht als Artikel.
+    zustand.artikel = [artikel('a'), artikel('b', { availability: 'auf-anfrage', example: true })];
+    expect(await seite()).toContain(DIREKT);
   });
 
   it('nur Beispiele, nur „auf Anfrage“ oder „nicht lieferbar“, ohne bestellbare Zylinder: Kopf „Auf Anfrage“, ohne Stückzahl', async () => {
@@ -212,7 +227,6 @@ describe('Artikelübersicht', () => {
       'BKS PZ 88 mit Gefahrenfunktion',
       'Gleichschließende Zylinder',
       'Gleichschließende Zylinder mit Gefahrenfunktion',
-      'Schließplan selbst anlegen',
       MAGTEC_POSITION.einzel.label,
       MAGTEC_POSITION.sperr.label,
     ]) {
@@ -222,7 +236,6 @@ describe('Artikelübersicht', () => {
       PZ88_POSITION.einzel.konfigurator,
       PZ88_POSITION.sperr.konfigurator,
       GZ_KONFIGURATOR_PFAD,
-      SCHLIESSPLAN_PFAD,
       MAGTEC_POSITION.einzel.konfigurator,
       MAGTEC_POSITION.sperr.konfigurator,
     ]) {

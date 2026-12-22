@@ -1,16 +1,17 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useMemo, useState } from 'react';
 
 import { SchluesselFotoFelder } from '@/components/autoschluessel/schluessel-fotos';
 import { FahrzeugWaehler } from '@/components/fahrzeug-auswahl/fahrzeug-waehler';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
-import { AbsendeFehler } from '@/components/forms/hilfe';
+import { AbsendeFehler, RUECKRUF_HREF } from '@/components/forms/hilfe';
 import { OptionCard } from '@/components/forms/option-card';
+import { EmailFeld, TelefonFeld } from '@/components/forms/kontakt-felder';
 import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten } from '@/components/forms/photo-upload';
 import { HINWEIS_UPLOAD_GESCHEITERT, aktuelleFelder, aktuellerStand, mitUploadHinweis } from '@/components/forms/upload-stand';
 import { SummaryList } from '@/components/layout/summary-list';
@@ -24,14 +25,15 @@ import { ANFRAGE_FORMULAR, ANFRAGE_KLASSEN_DATEN, ERSATZNACHWEISE, FAHRZEUG_ANFR
 import { angabeOhneReihe, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { clearFlow } from '@/lib/flow/use-flow';
 import { telefonLink } from '@/lib/telefon';
+import { kontaktMeldung } from '@/lib/kontaktangaben';
 import type { Erreichbarkeit } from '@/lib/types';
 import { naechsteSchritte } from '@/lib/wege/naechste-schritte';
+import { textZuLang } from '@/lib/wege/nachweis';
 
 import {
   BEISPIEL_ERSATZNACHWEIS,
   BEISPIEL_FAHRZEUGSCHEIN,
   BEISPIEL_TYPENSCHILD,
-  BESCHREIBUNG_MIN,
   MAX_SCHLOSS_HERSTELLER,
   MAX_SCHLUESSELNUMMER,
   ROLLER_OPTIONEN,
@@ -97,9 +99,10 @@ function TelefonMitErreichbarkeit({ telefon, erreichbarkeit }: { telefon?: strin
 function RueckrufZeile() {
   return (
     <>
-      <Link href="/beratung#rueckruf" className="font-semibold text-accent underline">
+      {/* Als <a>, damit die Rückfrage vor dem Verlassen immer greift (RUECKRUF_HREF). */}
+      <a href={RUECKRUF_HREF} className="font-semibold text-accent underline">
         Rückruf erbitten
-      </Link>
+      </a>
       : Wir rufen Sie an und klären Ihre Fragen.
     </>
   );
@@ -268,8 +271,8 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
     schluessel: formular.chip ? 'Bitte sagen Sie uns, ob noch ein Schlüssel da ist und ob er einen Chip hat.' : 'Bitte sagen Sie uns, ob noch ein Schlüssel da ist.',
     // Ein gescheiterter Upload zählt nicht als Datei; der Hinweis sagt dann, warum (FA-QA-01-UPLOAD).
     unterlagen: mitUploadHinweis(fehltSatz(fehlt), uploadGescheitert),
-    beschreibung: `Bitte beschreiben Sie Ihr Anliegen kurz, mit mindestens ${BESCHREIBUNG_MIN} Zeichen.`,
-    kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Die Postleitzahl hat fünf Ziffern, wenn Sie sie angeben.',
+    beschreibung: textZuLang(data.beschreibung) ?? '',
+    kontakt: kontaktMeldung(data) ?? 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Die Postleitzahl hat fünf Ziffern, wenn Sie sie angeben.',
     absenden: offen
       ? `Im Schritt „${schrittName(offen)}“ fehlt noch etwas. ${offen === 'unterlagen' && uploadGescheitert ? HINWEIS_UPLOAD_GESCHEITERT : 'Nach einem Neuladen der Seite wählen Sie die Dateien bitte erneut aus.'}`
       : '',
@@ -584,9 +587,9 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
       {flow.step?.id === 'beschreibung' && (
         <div className="max-w-3xl space-y-5">
           <Field
-            label="Kurze Beschreibung Ihres Anliegens"
-            required
-            hint={`Ein Satz genügt, zum Beispiel: ${formular.beschreibungBeispiel} Mindestens ${BESCHREIBUNG_MIN} Zeichen.`}
+            label="Kurze Beschreibung (freiwillig)"
+            hint={`Zum Beispiel: ${formular.beschreibungBeispiel}`}
+            error={textZuLang(data.beschreibung)}
           >
             {({ id, describedBy, invalid }) => (
               <TextArea id={id} aria-describedby={describedBy} invalid={invalid} rows={4} value={data.beschreibung} onChange={(e) => flow.set('beschreibung', e.target.value)} />
@@ -599,13 +602,7 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <Field label="Anrede (freiwillig)">
-                {({ id, describedBy }) => (
-                  <TextInput id={id} aria-describedby={describedBy} autoComplete="honorific-prefix" value={data.anrede} onChange={(e) => flow.set('anrede', e.target.value)} />
-                )}
-              </Field>
-            </div>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} className="sm:col-span-2 sm:max-w-xs" />
             <Field label="Vorname" required>
               {({ id, describedBy, invalid }) => (
                 <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="given-name" value={data.vorname} onChange={(e) => flow.set('vorname', e.target.value)} />
@@ -616,16 +613,8 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
                 <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="family-name" value={data.nachname} onChange={(e) => flow.set('nachname', e.target.value)} />
               )}
             </Field>
-            <Field label="E-Mail" required hint="Hierhin schicken wir die Rückmeldung zu Ihrer Anfrage.">
-              {({ id, describedBy, invalid }) => (
-                <TextInput id={id} type="email" inputMode="email" aria-describedby={describedBy} invalid={invalid} autoComplete="email" value={data.email} onChange={(e) => flow.set('email', e.target.value)} />
-              )}
-            </Field>
-            <Field label="Telefon" required>
-              {({ id, describedBy, invalid }) => (
-                <TextInput id={id} type="tel" inputMode="tel" aria-describedby={describedBy} invalid={invalid} autoComplete="tel" value={data.telefon} onChange={(e) => flow.set('telefon', e.target.value)} />
-              )}
-            </Field>
+            <EmailFeld hint="Hierhin schicken wir die Rückmeldung zu Ihrer Anfrage." wert={data.email} onAendern={(wert) => flow.set('email', wert)} />
+            <TelefonFeld wert={data.telefon} onAendern={(wert) => flow.set('telefon', wert)} />
           </div>
           <div className="grid gap-5 border-t border-border pt-5 sm:grid-cols-6">
             <div className="sm:col-span-2">

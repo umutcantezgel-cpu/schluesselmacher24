@@ -26,3 +26,24 @@ export function einstellungenMitWerkstatt(): Settings {
 export function platzhalterEinstellungen(): Settings {
   return defaults.settings();
 }
+
+/** REQ-57: die zwei Stellen der Verarbeitungsliste, die Schritte und Abbrüche jetzt nennen (Entwurf, R10): vorher, jetzt. */
+const STATISTIK_STELLEN: ReadonlyArray<readonly [string, string]> = [
+  [
+    'Herkunft der Besuche und abgeschlossene Abläufe wie',
+    'Herkunft der Besuche, angezeigte Schritte in Formularen und Konfiguratoren sowie abgeschlossene und abgebrochene Abläufe wie',
+  ],
+  [
+    'Partneranmeldung, Projektanfrage',
+    'Partneranmeldung und Projektanfrage, bei manchen dieser Ereignisse mit dem Bereich (etwa Autoschlüssel oder '
+      + 'Schließanlagen), sowie angezeigte Schritte und Abbrüche in Formularen und Konfiguratoren',
+  ],
+];
+
+/** Vorab erfasster Stand mit genau diesen zwei Änderungen; alles andere vergleichen die Tests weiter Zeichen für Zeichen. */
+export function mitSchrittenUndAbbruechen(erfasst: string): string {
+  return STATISTIK_STELLEN.reduce((text, [vorher, jetzt]) => {
+    if (text.split(vorher).length !== 2) throw new Error(`Nicht genau einmal im erfassten Stand: ${vorher}`);
+    return text.replace(vorher, jetzt);
+  }, erfasst);
+}

@@ -25,7 +25,6 @@ import type { ShopKategorie, StandardArticle } from '@/lib/types';
 import { PageHeader } from '@/components/layout/page-header';
 import {
   ZylinderKaufAbschnitt,
-  kaufkarten,
   zeigtKategorieKauf,
   type Kaufdaten,
   type Zylinderkaufweg,
@@ -57,8 +56,8 @@ const CRUMBS = [{ href: '/shop', label: 'Shop' }];
 const BAND_MAX = 8;
 
 /**
- * Zylinder als einzelne Produkte im Band „Sofort bestellbar“ (A-120). Ohne Schließplan und ABUS Magtec: Beide haben
- * in „Direkt bestellen“ schon ihre Kachel, der Schließplan ohne Betrag, Magtec mit „Preise in Abstimmung“.
+ * Zylinder als einzelne Produkte im Band „Sofort bestellbar“ (A-120). Ohne ABUS Magtec: Es hat in „Direkt bestellen“
+ * schon seine Kachel, ohne freigegebene Preise mit „Preise in Abstimmung“.
  */
 const SHOP_KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion'];
 
@@ -67,11 +66,6 @@ function zahlText(kategorie: Pick<ShopKategorie, 'art'>, zahl: number): string |
   if (zahl <= 0) return undefined;
   if (kategorie.art === 'codeprodukte') return zahl === 1 ? '1 Produkt' : `${formatNumber(zahl)} Produkte`;
   return `${formatNumber(zahl)} Artikel`;
-}
-
-/** Konfigurator-Kategorie der gleichschließenden Zylinder (wie `zeigtZylinderSysteme`). */
-function istZylinderKonfigurator(kategorie: Pick<ShopKategorie, 'art' | 'ziel'>): boolean {
-  return kategorie.art === 'konfigurator' && kategorie.ziel.startsWith('/gleichschliessende-zylinder');
 }
 
 /**
@@ -156,18 +150,10 @@ export default async function ShopSeite() {
   const sofort = sofortLieferbare(artikelListe);
   const band = sofort.slice(0, BAND_MAX);
   const systeme = zeigtZylinder ? systemEinstiege(bks, magtec, artikel) : [];
-  // Schließplan (A-119, L-05): unter denselben Bedingungen wie seine Kaufkarte und wie die Systeme, ohne Betrag, weil
-  // der Preis erst im Plan entsteht. Er steht direkt hinter der Kachel des Zylinder-Konfigurators.
-  const [plan] = zeigtZylinder ? kaufkarten(['schliessplan'], { bks, katalog: zylinderKatalog }) : [];
-  const planNach = plan ? kaufwege.findIndex((w) => istZylinderKonfigurator(w.kategorie)) : -1;
-  const mitPlan = planNach >= 0 ? 1 : 0;
-  /** Position im Raster für die Bento-Welle: Hinter dem Konfigurator rückt alles um die Schließplan-Kachel weiter. */
-  const rasterIndex = (index: number) => index + (mitPlan && index > planNach ? 1 : 0);
 
-  // Kacheln „Direkt bestellen“: Kategorien mit Kaufweg in der Reihenfolge der Daten (hinter dem Konfigurator der
-  // Schließplan), danach BKS PZ 88 und ABUS Magtec.
+  // Kacheln „Direkt bestellen“: Kategorien mit Kaufweg in der Reihenfolge der Daten, danach BKS PZ 88 und ABUS Magtec.
   const kacheln = [
-    ...kaufwege.flatMap(({ kategorie, zahl, weg }, index) => [
+    ...kaufwege.map(({ kategorie, zahl, weg }, index) => (
       <li key={kategorie.id} id={kategorie.slug} className="min-w-0 scroll-mt-28">
         <KategorieKachel
           titel={kategorie.name}
@@ -177,7 +163,7 @@ export default async function ShopSeite() {
           hinweis={zahlText(kategorie, zahl)}
           ueberschrift="h3"
           className="min-w-0"
-          index={rasterIndex(index)}
+          index={index}
           zusatz={
             kategorie.art === 'konfigurator' && kategorie.ziel.startsWith('/gleichschliessende-zylinder') && gzAb !== null ? (
               <>
@@ -189,25 +175,8 @@ export default async function ShopSeite() {
             ) : undefined
           }
         />
-      </li>,
-      ...(plan && index === planNach
-        ? [
-            <li key={plan.weg} id="schliessplan" className="min-w-0 scroll-mt-28">
-              <KategorieKachel
-                titel={plan.titel}
-                href={plan.href}
-                bildId={plan.bildId}
-                kaufweg
-                ueberschrift="h3"
-                className="min-w-0"
-                index={index + 1}
-                hinweis={plan.text}
-                zusatz={plan.hinweis ? <p className="text-small font-semibold text-foreground">{plan.hinweis}</p> : undefined}
-              />
-            </li>,
-          ]
-        : []),
-    ]),
+      </li>
+    )),
     ...systeme.map((system, i) => (
       <li key={system.id} className="min-w-0">
         <KategorieKachel
@@ -217,7 +186,7 @@ export default async function ShopSeite() {
           kaufweg
           ueberschrift="h3"
           className="min-w-0"
-          index={kaufwege.length + mitPlan + i}
+          index={kaufwege.length + i}
           zusatz={
             <>
               {system.ab !== null ? (

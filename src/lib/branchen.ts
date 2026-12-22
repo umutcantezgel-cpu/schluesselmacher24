@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import roh from '../../content/branchen.json';
-import { schliessanlageAnfrageHref } from './projektanfrage/schliessanlage';
+import { schliessanlageAnfrageHref } from './projektanfrage/schliessanlage-daten';
 import { zutrittAnfrageHref } from './projektanfrage/zutritt';
 
 /*

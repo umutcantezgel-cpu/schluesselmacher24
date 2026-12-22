@@ -77,7 +77,8 @@ vi.mock('@/lib/partner/partnerweg-daten', async () => {
 
 const { submitRecord: submit } = await import('./records');
 const { terminBuchen } = await import('./termin-buchung');
-const { fetchQuote, fetchSlots, fetchTerminstandorte } = await import('./booking');
+const { fetchSlots, fetchTerminstandorte } = await import('./booking');
+const { verifyCarKeyBooking } = await import('@/lib/server/create-record');
 const { resetRateLimits } = await import('@/lib/server/rate-limit');
 const { startSignieren } = await import('@/lib/server/formular-schutz');
 const { createAccessToken } = await import('@/lib/server/access-token');
@@ -111,8 +112,9 @@ const unterlagen = [fahrzeugschein, foto('schluessel-vorderseite'), foto('schlue
 const verify = { kind: 'autoschluessel' as const, makeSlug: 'volkswagen', modelSlug: 'golf', serviceId: 'zweitschluessel', keyKind: 'klappschluessel' as const, workingKeys: 1 };
 
 async function freiesFenster() {
-  const quote = await fetchQuote(verify);
-  const slots = await fetchSlots(quote.quote!.slotMinutes, quote.quote!.leadTimeDays);
+  const geprueft = await verifyCarKeyBooking(verify, undefined);
+  if (!geprueft.ok) throw new Error(geprueft.error);
+  const slots = await fetchSlots(geprueft.quote.slotMinutes, geprueft.quote.leadTimeDays);
   const slot = slots.days[0].slots.find((s) => s.available)!;
   return { date: slot.date, time: slot.time };
 }
@@ -248,9 +250,8 @@ describe('Auftragsweg bei der Buchung (FA-KERN-03)', () => {
     expect(v.consents?.terms).toBeUndefined();
     expect(v.consents?.deposit).toBeUndefined();
     expect(v.consents?.earlyStart).toBeUndefined();
-    // Der Preis aus den Preisregeln steht nur als unverbindliche Orientierung in der Zusammenfassung.
-    const orientierung = v.summary.find((a) => a.title === 'Preis (unverbindliche Orientierung)');
-    expect(orientierung?.rows).toContainEqual({ label: 'Verbindlicher Preis', value: 'Den verbindlichen Preis nennen wir nach Prüfung.' });
+    // Statt eines Betrags steht „Auf Anfrage“ in der Zusammenfassung (REQ-10).
+    expect(v.summary.at(-1)?.rows).toContainEqual({ label: 'Preis', value: 'Auf Anfrage' });
   });
 
   it('ein Termin direkt aus dem Browser wird nicht angelegt, auch mit Prüfangaben, Unterlagen und Zustimmungen', async () => {

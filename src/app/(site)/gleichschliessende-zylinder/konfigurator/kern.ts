@@ -1,22 +1,20 @@
 /*
  * Brücke zwischen dem Konfigurator für gleichschließende Zylinder (Bestand) und dem Konfigurator-Kern
  * (E5-OPUS-02, G-28, KE5): Positionen mit Stückzahl werden zu Türen eines Schließplans, in dem jeder
- * Schlüssel jede Tür schließt. Damit gelten dieselbe Linkform wie im Schließplan-Planer und dieselbe
- * Maßprüfung; Preis, Prüfung der Bestellung und Warenkorb bleiben beim Bestand (G9).
+ * Schlüssel jede Tür schließt. Damit gelten die Linkform und die Maßprüfung des Kerns; Preis, Prüfung der
+ * Bestellung und Warenkorb bleiben beim Bestand (G9).
  *
  * Abbildung wie im Kern (planZuEntwurf): Ziehschutz an allen Türen ist die Option „ziehschutz“,
  * vorgemerkte Schlüssel sind die Antwort „später erweiterbar“. Hersteller und Komponenten trägt der
- * eigene Link nicht; sie wählt, wer den Link öffnet. Der Weg in die Anfrage (FA-SHOP-04B) trägt dagegen
- * alles: den Hersteller als System des Plans und die übrigen Optionen als Wünsche.
+ * Link nicht; sie wählt, wer den Link öffnet.
  */
 
-import { ERWEITERBAR_OPTION_ID, aktiveHersteller, measureOptions, wirksameZusatzIds } from '@/lib/cylinder-rules';
+import { aktiveHersteller, herstellerName, masseZurFunktion, wirksameZusatzIds } from '@/lib/cylinder-rules';
+import { formatMillimeter } from '@/lib/format';
 import {
   KEINE_HERSTELLER_VORGABE,
   SCHUTZ_OPTION_ID,
   istGleichschliessung,
-  kodiere,
-  passtInLink,
   pruefeMasse,
   schutzUmfang,
   type HerstellerSystem,
@@ -24,6 +22,7 @@ import {
   type Schliessplan,
 } from '@/lib/konfigurator';
 import type { CylinderCatalog, CylinderComponentChoice, CylinderLineItem, CylinderOrderDraft } from '@/lib/types';
+import { mengenZeilen } from '@/lib/zylindersystem/mengen-nachricht';
 
 /** Übliche Größe einer Sperrschließung (G-28); bestellbar bleibt alles bis `maxCylinders` des Katalogs. */
 export const SET_UEBLICH = { von: 2, bis: 10 } as const;
@@ -49,7 +48,7 @@ export interface LinkInhalt {
   keyCount: number;
   extraIds: string[];
   expandable: boolean | null;
-  /** Schutz nur an einigen Türen gibt es hier nicht; der Planer macht daraus ein Angebot. */
+  /** Schutz nur an einigen Türen gibt es hier nicht; dafür fragt der Kunde ein Angebot an. */
   schutzTeilweise: boolean;
 }
 
@@ -57,7 +56,7 @@ export interface LinkInhalt {
 export function positionenZuPlan(
   items: CylinderLineItem[],
   keyCount: number,
-  { extraIds = [], expandable = null, system }: { extraIds?: string[]; expandable?: boolean | null; system?: string } = {},
+  { extraIds = [], expandable = null }: { extraIds?: string[]; expandable?: boolean | null } = {},
 ): Schliessplan {
   const schutz = extraIds.includes(SCHUTZ_OPTION_ID);
   const einzeln = items.flatMap((item) => Array.from({ length: Math.max(0, item.qty) }, () => item));
@@ -72,7 +71,6 @@ export function positionenZuPlan(
   }));
   return {
     version: 1,
-    ...(system?.trim() ? { system: system.trim().slice(0, 40) } : {}),
     tueren,
     schluessel: [{ id: 's1', bezeichnung: 'Schlüssel', anzahl: keyCount, ...(expandable ? { reserve: 1 } : {}) }],
     berechtigungen: { s1: tueren.map((t) => t.id) },
@@ -83,7 +81,8 @@ export function positionenZuPlan(
 function tuerPasst(t: PlanTuer, katalog: CylinderCatalog): boolean {
   const form = katalog.forms.find((f) => f.id === t.form && f.active);
   if (!form) return false;
-  const werte = measureOptions(form);
+  // Mit Gefahrenfunktion ohne 27 mm, wie in der Oberfläche und in der Kasse (REQ-23).
+  const werte = masseZurFunktion(form, katalog.functions.find((fn) => fn.id === t.funktionId));
   if (!werte.includes(t.a)) return false;
   if (form.measures === 'beide' ? t.b === undefined || !werte.includes(t.b) : t.b !== undefined) return false;
   return !t.funktionId || katalog.functions.some((fn) => fn.id === t.funktionId && fn.active && fn.forms.includes(form.id));
@@ -92,7 +91,7 @@ function tuerPasst(t: PlanTuer, katalog: CylinderCatalog): boolean {
 /**
  * Plan aus einem Link zurück in Positionen: gleiche Türen werden wieder eine Position mit Stückzahl.
  * Nur Gleichschließungen, die der Bestand so bestellen kann (Bauform, Maße, Funktion, Höchstzahlen
- * des Katalogs); alles andere ergibt null. Ein Plan mit Ebenen gehört in den Schließplan-Planer.
+ * des Katalogs); alles andere ergibt null. Eine Anlage mit Ebenen gehört in den Konfigurator für Schließanlagen.
  */
 export function planZuPositionen(plan: Schliessplan, katalog: CylinderCatalog): LinkInhalt | null {
   if (!istGleichschliessung(plan) || plan.tueren.length > katalog.maxCylinders) return null;
@@ -194,25 +193,29 @@ export function zuEntwurf(z: Zusammenstellung, katalog: CylinderCatalog, systeme
   return entwurf;
 }
 
-/**
- * Weg in die Anfrage, wenn ein Preis nicht bestätigt ist (FA-SHOP-04B, Punkt 9): in den Schließplan-Planer
- * mit Zylindern, Maßen, Schlüsseln, Ziehschutz, Erweiterung, dem Hersteller als System und den übrigen
- * Optionen als Wünsche. Passt das nicht in einen Link, die allgemeine Anfrage zum Thema.
- */
-export function anfrageZiel(
-  z: Zusammenstellung,
-  hersteller?: string,
-): { href: string; mitPlan: boolean } {
-  const plan = positionenZuPlan(z.items, z.keyCount, { extraIds: z.extraIds, expandable: z.expandable, system: hersteller });
-  if (!passtInLink(plan)) return { href: ALLGEMEINE_ANFRAGE, mitPlan: false };
-  const wuensche = z.extraIds.filter((id) => id !== SCHUTZ_OPTION_ID && id !== ERWEITERBAR_OPTION_ID);
-  return {
-    href: `/schliessanlagen/konfigurator/schliessplan?plan=${kodiere(plan)}${wuensche.length ? `&wuensche=${encodeURIComponent(wuensche.join(','))}` : ''}`,
-    mitPlan: true,
-  };
+/** Auswahl für die Nachricht nach dem Dialog „Mehr als 30 Stück?“ (REQ-30), aufgebaut wie bei den Zylindersystemen. */
+export function auswahlZeilen(entwurf: CylinderOrderDraft, katalog: CylinderCatalog): string[] {
+  const hersteller = herstellerName(entwurf, katalog);
+  return [
+    ...(hersteller ? [`Hersteller: ${hersteller}`] : []),
+    ...mengenZeilen(
+      entwurf.items.map((item) => {
+        const form = katalog.forms.find((f) => f.id === item.form)?.label ?? item.form;
+        const funktion = katalog.functions.find((fn) => fn.id === item.functionId)?.label;
+        const masse =
+          item.measureBMm === undefined
+            ? `Schlüsselseite ${formatMillimeter(item.measureAMm)}`
+            : `außen ${formatMillimeter(item.measureAMm)}, innen ${formatMillimeter(item.measureBMm)}`;
+        return [[form, funktion, masse].filter(Boolean).join(', '), item.qty];
+      }),
+    ),
+  ];
 }
 
-/** Anfrage zum Thema des Konfigurators, wenn kein Link möglich ist: alle Auswege landen im selben Fachbereich. */
+/**
+ * Weg in die Anfrage, wenn ein Preis nicht bestätigt ist (FA-SHOP-04B, Punkt 9): Anfrage zum Thema des
+ * Konfigurators. Zylinder, Maße und Optionen nennt der Kunde dort selbst (`AnfrageWeg`).
+ */
 export const ALLGEMEINE_ANFRAGE = '/service-und-termin/anfrage?thema=gleichschliessende-zylinder';
 
 /** Ausweg für eine Bauform, die der Katalog nicht führt (FA-15-03): Anfrage mit vorbelegtem Thema. */

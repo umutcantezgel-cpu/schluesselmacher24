@@ -49,8 +49,8 @@ const TITEL: Record<Zustand, string> = {
   abgebrochen: 'Abgebrochener Schlüssel im Zylinder',
 };
 
-/* Gehäuse und Kern (Maße in viewBox-Einheiten). */
-const GEHAEUSE = { x: 150, y: 40, b: 280, h: 176, radius: 8 };
+/* Gehäuse und Kern (Maße in viewBox-Einheiten). Die Außenansicht (`zylindersystem/zylinder-zeichnungen.tsx`) deckt sich mit Gehäuse, Halm und Reide. */
+export const GEHAEUSE = { x: 150, y: 40, b: 280, h: 176, radius: 8 };
 const KERN_OBEN = 118;
 const KERN_UNTEN = 204;
 /** Trennlinie ragt je 14 Einheiten über das Gehäuse hinaus. */
@@ -68,11 +68,11 @@ const STIFT_BODEN = 200;
 const VERSATZ_DX = 13;
 
 /* Schlüssel: Reide links, Halm im Kern. */
-const HALM_OBEN = 150;
-const HALM_UNTEN = 198;
+export const HALM_OBEN = 150;
+export const HALM_UNTEN = 198;
 const HALM_ENDE = 412;
 const SPITZE = { x: 424, y: 174 };
-const REIDE = { x: 36, y: 135, b: 90, h: 72, radius: 14 };
+export const REIDE = { x: 36, y: 135, b: 90, h: 72, radius: 14 };
 /** Beim abgebrochenen Schlüssel ist die Reide um diesen Betrag nach links abgesetzt. */
 const REIDE_ABSETZUNG = 30;
 const BRUCH_X = 272;
@@ -194,6 +194,8 @@ function kernstift(b: Bohrungsdaten) {
  * - `code`: bis 4 Ziffern (Text oder Zahl), erscheinen auf der Reide; alles andere entfällt
  * - `szene`: `scroll` (nur bei `passt`) fährt den Schlüssel ein und richtet die Stifte am
  *   Scrollen aus (B-25); die Endlage ist dasselbe Bild. Sonst ohne Wirkung.
+ * - `trennlinie`: `false` lässt die gestrichelte Linie mit ihrer Beschriftung weg (REQ-33); die Oberkante des
+ *   Kerns steht dann als durchgezogene Kontur. Jeder andere Wert zeigt sie.
  *
  * Die Fugen liegen bei `passt` auf der Trennlinie. Bei `passt-nicht` trägt der Schlüssel
  * andere Tiefen, und die Fugen wandern. Bei `abgebrochen` trägt nur der Halm bis zur
@@ -210,6 +212,7 @@ export function StiftzuhaltungGrafik({ params, title, className }: VisualProps) 
   const szeneAktiv =
     zustand === 'passt' && typeof szeneWunsch === 'string' && szeneWunsch.trim().toLowerCase() === 'scroll';
 
+  const mitTrennlinie = wert(p, 'trennlinie') !== false;
   const beschriftung = szeneAktiv ? BESCHRIFTUNG.szene : BESCHRIFTUNG.standard;
 
   /* Tiefen, die im Schlüssel stecken: bei `passt-nicht` deterministisch verschoben. */
@@ -322,11 +325,11 @@ export function StiftzuhaltungGrafik({ params, title, className }: VisualProps) 
         width={GEHAEUSE.b}
         height={KERN_UNTEN - KERN_OBEN}
       />
-      {/* Kernkontur ohne Oberkante: die gestrichelte Trennlinie ersetzt sie */}
+      {/* Kernkontur: mit Trennlinie ohne Oberkante, die gestrichelte Linie ersetzt sie */}
       <path
         className="stroke-foreground"
         strokeWidth={KONTUR}
-        d={`M${GEHAEUSE.x} ${KERN_OBEN}V${KERN_UNTEN}H${GEHAEUSE.x + GEHAEUSE.b}V${KERN_OBEN}`}
+        d={`M${GEHAEUSE.x} ${KERN_OBEN}V${KERN_UNTEN}H${GEHAEUSE.x + GEHAEUSE.b}V${KERN_OBEN}${mitTrennlinie ? '' : 'Z'}`}
       />
       {bohrungen.map((b) => (
         <rect
@@ -388,7 +391,7 @@ export function StiftzuhaltungGrafik({ params, title, className }: VisualProps) 
       )}
 
       {/* Trennlinie: gestrichelt, zeichnet sich in Strichen nacheinander */}
-      {trennStriche.map((s, k) => (
+      {mitTrennlinie && trennStriche.map((s, k) => (
         <path
           key={`trenn-${s.von}`}
           className="sm24-draw stroke-area-strong"
@@ -398,17 +401,19 @@ export function StiftzuhaltungGrafik({ params, title, className }: VisualProps) 
           d={`M${s.von} ${KERN_OBEN}H${s.bis}`}
         />
       ))}
-      <text
-        className="fill-foreground-muted font-mono"
-        fontSize={beschriftung.schrift}
-        textAnchor="end"
-        x={TRENNLINIE_TEXT.x}
-        y={KERN_OBEN - TRENNLINIE_TEXT.abstand}
-      >
-        Trennlinie
-      </text>
+      {mitTrennlinie && (
+        <text
+          className="fill-foreground-muted font-mono"
+          fontSize={beschriftung.schrift}
+          textAnchor="end"
+          x={TRENNLINIE_TEXT.x}
+          y={KERN_OBEN - TRENNLINIE_TEXT.abstand}
+        >
+          Trennlinie
+        </text>
+      )}
       {/* Motion-Paket M3 (DE-MOTION-02): Passt der Schlüssel, blitzt die Trennlinie einmal auf. */}
-      {bohrungen.every((b) => b.richtig) ? (
+      {mitTrennlinie && bohrungen.every((b) => b.richtig) ? (
         <path
           className="sm24-trenn-blitz stroke-accent"
           fill="none"

@@ -525,41 +525,6 @@
     }
   },
   {
-    "id": "sicherheit-panik-und-alarmtaster",
-    "slug": "panik-und-alarmtaster",
-    "area": "sicherheitstechnik",
-    "title": "Panik- und Alarmtaster",
-    "summary": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält.",
-    "bullets": [
-      "Fest montierte oder mobile Taster",
-      "Feste Wege für die Benachrichtigung",
-      "Einsatz nur für zulässige Zwecke",
-      "Abgestimmt auf Ihre vorhandene Alarmtechnik"
-    ],
-    "image": {
-      "motif": "Anwendungsfoto: Panik- und Alarmtaster",
-      "ratio": "4/3"
-    },
-    "process": "gefuehrte-anfrage",
-    "ctaHref": "/sicherheitstechnik/sicherheitscheck",
-    "ctaLabel": "Sicherheitscheck starten",
-    "active": true,
-    "seo": {
-      "title": "Panik- und Alarmtaster",
-      "description": "Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen fest, wer sie erhält.",
-      "internalLinks": [
-        {
-          "href": "/sicherheitstechnik",
-          "label": "Alle Bereiche der Sicherheitstechnik"
-        },
-        {
-          "href": "/elektronische-zutrittsloesungen",
-          "label": "Elektronische Zutrittslösungen"
-        }
-      ]
-    }
-  },
-  {
     "id": "sicherheit-kombinierte-konzepte",
     "slug": "kombinierte-konzepte",
     "area": "sicherheitstechnik",

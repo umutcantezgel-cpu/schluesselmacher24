@@ -22,7 +22,7 @@ describe('Block „Fahrzeug nicht gefunden?“', () => {
     expect(html).toContain(BLOCK);
     expect(html).toContain('Fahrzeug nicht gefunden?');
     expect(html).toContain('href="/autoschluessel/fahrzeug-nicht-gefunden"');
-    expect(html).toContain('Fahrzeugschein, drei Fotos Ihres Schlüssels und eine kurze Beschreibung');
+    expect(html).toContain('Fahrzeugschein, drei Fotos Ihres Schlüssels und, wenn Sie möchten, eine kurze Beschreibung');
     expect(html).toContain('href="tel:+4964411234');
     expect(html).toContain('24 Stunden erreichbar.');
     expect(html).not.toContain('service-und-termin');

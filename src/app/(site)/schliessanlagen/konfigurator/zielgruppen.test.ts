@@ -8,7 +8,7 @@ import {
   recommend,
   validateStep,
   type ProjectData,
-} from './projekt-konfigurator';
+} from '@/lib/projektanfrage/schliessanlage';
 
 /** FA-16-06 und FA-16-09: Zielgruppen des Schließanlagen-Konfigurators. */
 describe('Zielgruppen im Schließanlagen-Konfigurator', () => {
@@ -37,7 +37,7 @@ describe('Zielgruppen im Schließanlagen-Konfigurator', () => {
 
   it('nennt die Zielgruppe und ihre Angaben in der Zusammenfassung', () => {
     const d: ProjectData = { ...INITIAL, customerType: 'mehrere-liegenschaften', properties: 4, crossPropertyKeys: 'ja' };
-    const zusammenfassung = buildSummary(d, [], [], [], recommend(d));
+    const zusammenfassung = buildSummary(d, [], [], recommend(d));
     const kunde = zusammenfassung.find((s) => s.title === '1. Kundentyp');
     const zeilen = Object.fromEntries((kunde?.rows ?? []).map((r) => [r.label, r.value]));
     expect(zeilen['Art des Auftraggebers']).toBe('Mehrere Liegenschaften');
@@ -58,7 +58,7 @@ describe('Zielgruppen im Schließanlagen-Konfigurator', () => {
 
   it('zeigt ältere Vorgänge mit unternehmen als Gewerbe', () => {
     const d: ProjectData = { ...INITIAL, customerType: 'unternehmen' };
-    const kunde = buildSummary(d, [], [], [], recommend(d)).find((s) => s.title === '1. Kundentyp');
+    const kunde = buildSummary(d, [], [], recommend(d)).find((s) => s.title === '1. Kundentyp');
     expect(kunde?.rows[0]).toEqual({ label: 'Art des Auftraggebers', value: 'Gewerbe' });
     expect(kunde?.rows.some((r) => r.label === 'Übergreifende Schlüssel')).toBe(false);
   });

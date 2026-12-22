@@ -2,12 +2,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { CylinderCatalog } from '@/lib/types';
-
 /*
- * Warenkorbseite (A-119): „Passend dazu“ führt den Schließplan, wenn er eine Kaufkarte ergibt (L-05), und im
- * Schaufenster steht vor dem Weg zur Kasse der Hinweis im Wortlaut der Ablehnung (V-10). Daten aus den Vorgaben,
- * Abweichungen erfunden (G4).
+ * Warenkorbseite (A-119): „Passend dazu“ führt zuerst die Wege in den Warenkorb, und im Schaufenster steht vor dem
+ * Weg zur Kasse der Hinweis im Wortlaut der Ablehnung (V-10). Daten aus den Vorgaben, Abweichungen erfunden (G4).
  */
 
 vi.mock('next/navigation', () => ({
@@ -16,7 +13,7 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand = vi.hoisted(() => ({ annehmen: true, katalog: null as CylinderCatalog | null }));
+const zustand = vi.hoisted(() => ({ annehmen: true }));
 
 vi.mock('@/lib/umgebung', async (original) => ({
   ...(await original<typeof import('@/lib/umgebung')>()),
@@ -28,17 +25,17 @@ vi.mock('@/lib/data', async () => {
   return {
     getSettings: async () => defaults.settings(),
     getCodeLines: async () => [],
-    getCollection: async (name: string) => (name === 'cylinderCatalog' ? zustand.katalog : []),
+    getCollection: async (name: string) => (name === 'cylinderCatalog' ? defaults.cylinderCatalog() : []),
     getBksPz88: async () => defaults.bksPz88(),
     getAbusMagtec: async () => defaults.abusMagtec(),
     getBildstellen: async () => ({}),
   };
 });
 
-const { defaults } = await import('@/lib/data/defaults');
 const { OHNE_SPEICHER } = await import('@/lib/server/ohne-speicher');
-const { SCHLIESSPLAN_PFAD } = await import('@/components/shop/zylinder-kauf-abschnitt');
+const { PZ88_POSITION } = await import('@/lib/bks-pz88/kern');
 const { OHNE_ANNAHME_TITEL } = await import('@/components/shop/ohne-annahme-hinweis');
+const { CODE_ANFRAGE_PFAD } = await import('@/lib/wege/code-anfrage');
 const { default: Seite } = await import('./page');
 
 /** Ziele der Liste „Passend dazu“ in ihrer Reihenfolge. */
@@ -50,30 +47,18 @@ function passendDazu(html: string): string[] {
 
 beforeEach(() => {
   zustand.annehmen = true;
-  zustand.katalog = defaults.cylinderCatalog();
 });
 
-describe('/warenkorb: Schließplan als weiterer Weg (A-119, L-05)', () => {
-  it('steht direkt nach dem Zylinder-Konfigurator, wenn er eine Kaufkarte ergibt', async () => {
+describe('/warenkorb: „Passend dazu“ (REQ-36)', () => {
+  it('nennt die Zylinderwege, danach Schlüssel nach Code; Schließanlagen haben keinen Warenkorb', async () => {
     const ziele = passendDazu(renderToStaticMarkup(await Seite()));
-    const gz = ziele.indexOf('/gleichschliessende-zylinder/konfigurator');
-    expect(gz).toBeGreaterThan(-1);
-    expect(ziele[gz + 1]).toBe(SCHLIESSPLAN_PFAD);
-    expect(renderToStaticMarkup(await Seite())).toContain('Schließplan selbst anlegen');
-  });
-
-  it('entfällt, wenn der Katalog Hersteller führt (dann macht der Planer ein Angebot)', async () => {
-    zustand.katalog = {
-      ...defaults.cylinderCatalog(),
-      manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }],
-    };
-    expect(passendDazu(renderToStaticMarkup(await Seite()))).not.toContain(SCHLIESSPLAN_PFAD);
-  });
-
-  it('entfällt ohne bestellbare Bauform', async () => {
-    const katalog = defaults.cylinderCatalog();
-    zustand.katalog = { ...katalog, forms: katalog.forms.map((f) => ({ ...f, priceUnconfirmed: true })) };
-    expect(passendDazu(renderToStaticMarkup(await Seite()))).not.toContain(SCHLIESSPLAN_PFAD);
+    expect(ziele.slice(0, 4)).toEqual([
+      PZ88_POSITION.einzel.konfigurator,
+      PZ88_POSITION.sperr.konfigurator,
+      '/gleichschliessende-zylinder/konfigurator',
+      CODE_ANFRAGE_PFAD,
+    ]);
+    expect(ziele.filter((ziel) => ziel.startsWith('/schliessanlagen'))).toEqual([]);
   });
 });
 

@@ -50,7 +50,7 @@ export function systemerklaerungen(): Erklaertexte {
         opensWhat:
           'Jeder Schlüssel öffnet die eigene Tür und alle gemeinsamen Türen. Einen Hauptschlüssel gibt es nicht.',
         typicalFor: 'Mehrfamilienhaus, Wohnanlage, Bürogemeinschaft',
-        expandable: 'Ja, wenn der Schließplan Reserven für weitere Parteien vorsieht.',
+        expandable: 'Ja, nach System bis zu einem gewissen Grad. Reserven im Schließplan helfen dabei.',
         info: {
           title: 'Zentralschlossanlage (Z)',
           body:
@@ -78,7 +78,7 @@ export function systemerklaerungen(): Erklaertexte {
         opensWhat:
           'Jeder Nutzerschlüssel öffnet nur seine Türen. Der Hauptschlüssel öffnet alle Türen der Anlage.',
         typicalFor: 'Betrieb, Praxis, Schule, Verwaltung',
-        expandable: 'Ja, wenn im Schließplan Reserven für weitere Türen und Nutzer eingeplant sind.',
+        expandable: 'Ja, nach System bis zu einem gewissen Grad. Reserven im Schließplan helfen dabei.',
         info: {
           title: 'Hauptschlüsselanlage (HS)',
           body:
@@ -125,9 +125,8 @@ export function systemerklaerungen(): Erklaertexte {
         label: 'Erweiterbare Anlage',
         explanation:
           'Das ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Im '
-          + 'Schließplan bleiben Plätze frei für Türen und Nutzer, die es heute noch nicht gibt. Das '
-          + 'geht bei jedem der vier Systeme. Ohne diese Reserve muss eine Anlage später unter '
-          + 'Umständen neu aufgebaut werden.',
+          + 'Schließplan bleiben Plätze frei für Türen und Nutzer, die es heute noch nicht gibt. Die '
+          + 'Schließanlage kann immer nach System bis zu einem gewissen Grad erweitert werden.',
         suitableFor:
           'Alle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen.',
         opensWhat: 'Wie im gewählten System, dazu Reserven für später.',
@@ -136,14 +135,14 @@ export function systemerklaerungen(): Erklaertexte {
         info: {
           title: 'Erweiterbare Anlage',
           body:
-            'Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später '
-            + 'noch dazukommen können. Sagen Sie uns dafür, was Sie in den nächsten Jahren vorhaben. '
+            'Beim Anlegen des Schließplans planen wir Plätze für Türen und Schließungen ein, die später '
+            + 'dazukommen sollen. Sagen Sie uns dafür, was Sie in den nächsten Jahren vorhaben. '
             + 'Das gilt auch, wenn noch nichts entschieden ist.',
         },
         bullets: [
           'Freie Plätze im Schließplan',
           'Spätere Türen ohne Neuaufbau',
-          'Muss zu Beginn festgelegt werden',
+          'Am besten schon bei der Planung mitdenken',
         ],
       },
     ],

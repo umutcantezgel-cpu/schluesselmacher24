@@ -22,19 +22,22 @@ import { ladeAbusMagtec } from './laden';
 const daten = { ...ladeAbusMagtec(roh), preiseBestaetigt: true };
 const JETZT = new Date('2026-11-28T10:00:00.000Z');
 
-/** Größte Zusammenstellung: 10 Gruppen mit je drei verschiedenen Zylindern. */
+/** Größte Zusammenstellung: 20 Zylinder in 20 Zeilen, dazu ein Vorhängeschloss am passenden Halbzylinder. */
 const GROSS: SystemBestellung = {
   weg: 'sperr',
-  gruppen: Array.from({ length: 10 }, (_, g) => ({
-    uid: `g${g}`,
-    name: `Gebäude ${g + 1}`,
-    schluessel: 120,
-    zylinder: [
-      { uid: `g${g}-a`, ausfuehrung: 'doppel-ng', aussenMm: 70, innenMm: 65, tuer: `Eingang ${g + 1}`, menge: 10 },
-      { uid: `g${g}-b`, ausfuehrung: 'knauf', aussenMm: 30, innenMm: 70, menge: 10 },
-      { uid: `g${g}-c`, ausfuehrung: 'halb', aussenMm: 55, menge: 10 },
-    ],
-  })),
+  gruppen: [
+    {
+      uid: 'g1',
+      name: 'Verwaltungsgebäude Nord',
+      schluessel: 120,
+      zylinder: Array.from({ length: 20 }, (_, i) => ({
+        uid: `z${i}`,
+        ...(i === 19 ? { ausfuehrung: 'halb', aussenMm: 30, vorhaengeschloss: true } : { ausfuehrung: 'doppel-ng', aussenMm: 70, innenMm: 65 }),
+        tuer: `Eingang ${i + 1}`,
+        menge: 1,
+      })),
+    },
+  ],
 };
 
 function vorgang(teil: Partial<BusinessRecord>): BusinessRecord {
@@ -83,15 +86,18 @@ describe('ABUS Magtec.1500 in Druckansicht und PDF', () => {
     const html = vorgangsblattHtml({ vorgang: v, firma: echteEinstellungen().company, nonce: 'n', jetzt: JETZT });
     for (const z of zeilen) expect(html).toContain(escapeHtml(z));
     const [p] = produktionsPositionen([v]);
-    expect(p).toMatchObject({ artikel: 'ABUS Magtec.1500 gleichschließend', angaben: zeile.details });
+    expect(p).toMatchObject({ artikel: 'ABUS Magtec.1500 Sperrschließung', angaben: zeile.details });
   });
 
   it('PDF: alle Angaben Zeile für Zeile in einem eigenen Abschnitt', () => {
-    expect(zeilen.filter((z) => z.includes('· Schlüssel der Gruppe:'))).toHaveLength(10);
+    expect(zeilen.filter((z) => z.includes('· Schlüssel:'))).toHaveLength(1);
+    expect(zeilen).toContain(
+      'Verwaltungsgebäude Nord · Eingang 20 · Vorhängeschloss: 1 × passend zum Halbzylinder mit 30 mm Schlüsselseite · unverbindlicher Wunsch, Preis auf Anfrage, nicht in der Summe',
+    );
     const blatt = vorgangsblattInhalt({ vorgang: v, firma: echteEinstellungen().company, jetzt: JETZT });
     const positionen = blatt.abschnitte.find((a) => a.titel === 'Positionen');
     expect(positionen?.tabelle?.zeilen[0][2]).toBe('Vollständig unter „Angaben zu Position 1“');
-    const angaben = blatt.abschnitte.find((a) => a.titel === 'Angaben zu Position 1: ABUS Magtec.1500 gleichschließend');
+    const angaben = blatt.abschnitte.find((a) => a.titel === 'Angaben zu Position 1: ABUS Magtec.1500 Sperrschließung');
     expect(angaben?.zeilen?.map((z) => (z.name ? `${z.name}: ${z.wert}` : z.wert))).toEqual(zeilen);
   });
 
@@ -103,9 +109,10 @@ describe('ABUS Magtec.1500 in Druckansicht und PDF', () => {
       summary: anfrageZusammenfassung({ ...daten, preiseBestaetigt: false }, GROSS, 'Bitte Angebot bis Freitag'),
     });
     const html = vorgangsblattHtml({ vorgang: anfrage, firma: echteEinstellungen().company, nonce: 'n', jetzt: JETZT });
-    expect(html).toContain('Schließgruppe: Gebäude 10');
-    expect(html).toContain('Eingang 1');
-    expect(html).toContain(escapeHtml('10 × Doppelzylinder, Mit Not- und Gefahrenfunktion · außen 70 mm / innen 65 mm'));
+    expect(html).toContain('Verwaltungsgebäude Nord');
+    expect(html).toContain('Eingang 19');
+    expect(html).toContain('Eingang 20 · Vorhängeschloss');
+    expect(html).toContain(escapeHtml('1 × Doppelzylinder, Mit Not- und Gefahrenfunktion · außen 70 mm / innen 65 mm'));
     expect(html).toContain('Preise in Abstimmung');
     expect(html).toContain('Bitte Angebot bis Freitag');
   });

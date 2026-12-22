@@ -1,5 +1,18 @@
 import { formatCents, formatMillimeter } from '@/lib/format';
 
+import { SYSTEM_GRENZEN } from './grenzen';
+import {
+  aufzaehlung,
+  ausfuehrungVon,
+  hatInnenmass,
+  istAngeboten,
+  istAufAnfrage,
+  istSondermass,
+  kurzmassVon,
+  massProblem,
+  passendeMasse,
+} from './masse';
+import { schluesselProblem, schluesselRechnung, type SystemSchluessel } from './schluessel';
 import type {
   SystemAusfuehrung,
   SystemBauform,
@@ -8,9 +21,36 @@ import type {
   SystemGruppe,
   SystemRegeln,
   SystemWeg,
+  SystemZeile,
   SystemZylinder,
   ZylinderSystemDaten,
 } from './typen';
+import { ohneUnpassendes, zubehoerCents, zubehoerProblem, zubehoerZeilen } from './zubehoer';
+
+export { SYSTEM_GRENZEN } from './grenzen';
+export {
+  aussenMasse,
+  ausfuehrungVon,
+  hatInnenmass,
+  innenMasseZu,
+  istAngeboten,
+  istSondermass,
+  kurzmassVon,
+  laengstesMass,
+  masseBereich,
+} from './masse';
+export {
+  mitZusatz,
+  schluesselNachZylinderwechsel,
+  schluesselProblem,
+  schluesselRahmen,
+  schluesselRechnung,
+  startSchluessel,
+  zusatzSchluessel,
+} from './schluessel';
+export type { SystemSchluessel } from './schluessel';
+export type { SystemZeile } from './typen';
+export { STULPSCHRAUBE_MM, vorhaengeschlossPasst, zubehoerProblem } from './zubehoer';
 
 /* ==========================================================================
    Zylindersysteme nach Maß: gemeinsamer Fachkern (Pakete B28-PZ88-01, B28-MAGTEC-01)
@@ -23,29 +63,15 @@ import type {
    Stückpreis = Grundpreis + Zuschlag je Stufe und Seite × (Stufen(außen) + Stufen(innen)).
    Grundpreis: Doppelzylinder, mit Gefahrenfunktion zuzüglich Aufpreis; Knaufzylinder (Gefahrenfunktion
    ohne eigenen Aufpreis); Halbzylinder (nur ein wählbares Maß).
+   Verkürzte Paare ohne eigenen Preis und Sondermaße haben keinen Stückpreis: Sie gehen nur als Anfrage.
    Schlüssel: je Schließung frei wählbar, einige enthalten, jeder weitere einzeln. Einzelschließung:
-   jeder Zylinder ist eine eigene Schließung. Gruppe: eine Schließung; die enthaltenen Schlüssel und
-   die Grenzen gelten je Schließung (PZ 88) oder je Zylinder der Gruppe (Magtec, `schluesselJe`).
+   jeder Zylinder ist eine eigene Schließung. Gleich- oder Sperrschließung (`sperr`): genau eine Schließung;
+   die enthaltenen Schlüssel und die Grenzen gelten je Schließung (PZ 88) oder je Zylinder (Magtec,
+   `schluesselJe`). Welche Maße es gibt, steht in `masse.ts`, die Schlüsselregel in `schluessel.ts`, das
+   Zubehör in `zubehoer.ts`.
    ========================================================================== */
 
-/**
- * Grenzen eines Bestellwegs. Keine Preise, sondern Schutz vor Unsinn (der Inhaberin als Rückfrage
- * gemeldet): Darüber führt der Weg in die kostenlose Anfrage für Schließanlagen.
- */
-export const SYSTEM_GRENZEN = {
-  /** Einzelschließung: Zylinder je Warenkorbposition (Stückzahlen zusammen). */
-  einzelZylinder: 30,
-  /** Gruppen: Schließgruppen je Warenkorbposition. */
-  gruppen: 10,
-  /** Gruppen: Zylinder je Schließgruppe (Stückzahlen zusammen). */
-  zylinderJeGruppe: 30,
-  /** Länge einer Türbezeichnung in Zeichen. */
-  tuerZeichen: 60,
-  /** Länge eines Gruppennamens in Zeichen. */
-  gruppenZeichen: 40,
-} as const;
-
-/** Kostenlose Anfrage für größere Vorhaben (über den Grenzen). */
+/** Bereich für Schließanlagen: Schlüssel, die nur einige Türen öffnen. */
 export const SCHLIESSANLAGEN_ANFRAGE = '/schliessanlagen';
 
 export const BAUFORMEN: readonly SystemBauform[] = ['doppelzylinder', 'knaufzylinder', 'halbzylinder'];
@@ -70,10 +96,6 @@ export function preisSperre(daten: Pick<ZylinderSystemDaten, 'name' | 'preiseBes
 
 /* ---------- Ausführungen und Maße ---------------------------------------- */
 
-export function ausfuehrungVon<A extends SystemAusfuehrung>(daten: { ausfuehrungen: A[] }, id: string): A | undefined {
-  return daten.ausfuehrungen.find((a) => a.id === id);
-}
-
 /** Ausführungen einer Bauform in der Reihenfolge der Daten. */
 export function ausfuehrungenDerBauform<A extends SystemAusfuehrung>(daten: { ausfuehrungen: A[] }, bauform: SystemBauform): A[] {
   return daten.ausfuehrungen.filter((a) => a.bauform === bauform);
@@ -82,11 +104,6 @@ export function ausfuehrungenDerBauform<A extends SystemAusfuehrung>(daten: { au
 /** Bauformen, für die es mindestens eine Ausführung gibt. */
 export function angeboteneBauformen(daten: { ausfuehrungen: SystemAusfuehrung[] }): SystemBauform[] {
   return BAUFORMEN.filter((b) => daten.ausfuehrungen.some((a) => a.bauform === b));
-}
-
-/** Hat die Ausführung ein wählbares Innenmaß? Der Halbzylinder hat nur ein Maß (Schlüsselseite). */
-export function hatInnenmass(a: SystemAusfuehrung): boolean {
-  return a.innenMm !== undefined;
 }
 
 /** „Doppelzylinder, Einseitige Gefahrenfunktion außen“. */
@@ -108,22 +125,12 @@ export function massBezeichnung(a: SystemAusfuehrung, seite: 'aussen' | 'innen')
  * „30 mm (Schlüsselseite) / innen 10 mm fest“.
  */
 export function masseText(a: SystemAusfuehrung | undefined, aussenMm: number, innenMm?: number): string {
+  const text = (mm: number | undefined) => (mm ? formatMillimeter(mm) : 'fehlt');
   if (a && !hatInnenmass(a)) {
-    const schluesselseite = `${formatMillimeter(aussenMm)} (Schlüsselseite)`;
+    const schluesselseite = `${text(aussenMm)} (Schlüsselseite)`;
     return a.festesInnenMm === undefined ? schluesselseite : `${schluesselseite} / innen ${formatMillimeter(a.festesInnenMm)} fest`;
   }
-  const innen = innenMm === undefined ? 'fehlt' : formatMillimeter(innenMm);
-  return a?.bauform === 'knaufzylinder'
-    ? `außen ${formatMillimeter(aussenMm)} / innen ${innen} (Knaufseite)`
-    : `außen ${formatMillimeter(aussenMm)} / innen ${innen}`;
-}
-
-/** „27 mm“ oder „31 bis 80 mm“: wählbarer Bereich einer Liste. */
-export function masseBereich(werte: number[]): string {
-  if (werte.length === 0) return '–';
-  const min = Math.min(...werte);
-  const max = Math.max(...werte);
-  return min === max ? formatMillimeter(min) : `${min} bis ${formatMillimeter(max)}`;
+  return `außen ${text(aussenMm)} / innen ${text(innenMm)}${a?.bauform === 'knaufzylinder' ? ' (Knaufseite)' : ''}`;
 }
 
 /**
@@ -139,12 +146,6 @@ export function kennungMitPraefix(praefix: string, a: SystemAusfuehrung, aussenM
 /** Kennung einer Variante mit dem Präfix des Systems. */
 export function variantenKennung(daten: Pick<ZylinderSystemDaten, 'profil'>, a: SystemAusfuehrung, aussenMm: number, innenMm?: number): string {
   return kennungMitPraefix(daten.profil.kennungPraefix, a, aussenMm, innenMm);
-}
-
-/** Wird die Kombination aus Ausführung und Maßen angeboten? */
-export function istAngeboten(a: SystemAusfuehrung, aussenMm: number, innenMm?: number): boolean {
-  if (!a.aussenMm.includes(aussenMm)) return false;
-  return a.innenMm ? innenMm !== undefined && a.innenMm.includes(innenMm) : innenMm === undefined;
 }
 
 /* ---------- Preis ---------------------------------------------------------- */
@@ -166,13 +167,18 @@ export function grundpreisCents(a: SystemAusfuehrung, regeln: SystemRegeln): num
   }
 }
 
-/** Stückpreis einer angebotenen Kombination; `null`, wenn es sie nicht gibt (dann nicht bestellbar). */
+/**
+ * Stückpreis einer Kombination; `null` ohne Preis: Es gibt sie nicht, oder sie geht nur als Anfrage (verkürzt ohne
+ * eigenen Preis, Sondermaß). Ein verkürztes Paar bekommt nie den Preis des Rasters (G9).
+ */
 export function stueckpreisCents(
   daten: Pick<ZylinderSystemDaten, 'ausfuehrungen' | 'regeln'>,
   z: Pick<SystemZylinder, 'ausfuehrung' | 'aussenMm' | 'innenMm'>,
 ): number | null {
   const a = ausfuehrungVon(daten, z.ausfuehrung);
   if (!a || !istAngeboten(a, z.aussenMm, z.innenMm)) return null;
+  const kurz = kurzmassVon(a, z.aussenMm, z.innenMm);
+  if (kurz) return kurz.preisCents ?? null;
   const r = daten.regeln;
   // Eine feste zweite Seite (Halbzylinder) hat keine Stufen: verlängert wird nur die Schlüsselseite.
   const summeStufen = stufen(z.aussenMm, r) + (z.innenMm === undefined ? 0 : stufen(z.innenMm, r));
@@ -184,43 +190,6 @@ export function abPreisCents(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen' | 
   const aussenMm = Math.min(...a.aussenMm);
   const innenMm = a.innenMm ? Math.min(...a.innenMm) : undefined;
   return stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm, innenMm }) ?? grundpreisCents(a, daten.regeln);
-}
-
-/* ---------- Schlüsselregel ------------------------------------------------ */
-
-/** Bezugsgröße der Schlüsselzahlen einer Schließung: 1 je Schließung, sonst die Zylinder der Schließung. */
-function schluesselFaktor(regeln: SystemRegeln, zylinderJeSchliessung: number): number {
-  if (regeln.schluesselJe !== 'zylinder') return 1;
-  return Number.isFinite(zylinderJeSchliessung) && zylinderJeSchliessung > 1 ? Math.floor(zylinderJeSchliessung) : 1;
-}
-
-/** Enthaltene Schlüssel und erlaubter Bereich einer Schließung mit so vielen Zylindern. */
-export function schluesselRahmen(regeln: SystemRegeln, zylinderJeSchliessung = 1): { inklusive: number; min: number; max: number } {
-  const f = schluesselFaktor(regeln, zylinderJeSchliessung);
-  return { inklusive: regeln.schluesselInklusive * f, min: regeln.schluesselMin * f, max: regeln.schluesselMax * f };
-}
-
-/** Problem einer Schlüsselzahl oder `null`. */
-export function schluesselProblem(anzahl: number, regeln: SystemRegeln, zylinderJeSchliessung = 1): string | null {
-  const { min, max } = schluesselRahmen(regeln, zylinderJeSchliessung);
-  return Number.isInteger(anzahl) && anzahl >= min && anzahl <= max ? null : `Bitte wählen Sie zwischen ${min} und ${max} Schlüssel.`;
-}
-
-/** Schlüssel, mit denen eine neue Schließung beginnt: die enthaltenen. */
-export function startSchluessel(regeln: SystemRegeln, zylinderJeSchliessung = 1): number {
-  const { inklusive, min, max } = schluesselRahmen(regeln, zylinderJeSchliessung);
-  return Math.min(max, Math.max(min, inklusive));
-}
-
-/**
- * Schlüssel einer Gruppe, nachdem sich ihre Zylinderzahl geändert hat: Die zusätzlichen Schlüssel bleiben,
- * die enthaltenen folgen der Regel. Gilt die Regel je Schließung (PZ 88), bleibt die Zahl unverändert.
- */
-export function schluesselNachZylinderwechsel(regeln: SystemRegeln, schluessel: number, vorher: number, nachher: number): number {
-  const alt = schluesselRahmen(regeln, vorher);
-  const neu = schluesselRahmen(regeln, nachher);
-  if (alt.inklusive === neu.inklusive && alt.min === neu.min && alt.max === neu.max) return schluessel;
-  return Math.min(neu.max, Math.max(neu.min, schluessel + neu.inklusive - alt.inklusive));
 }
 
 /* ---------- Bezeichnungen ------------------------------------------------- */
@@ -236,39 +205,29 @@ export function zylinderInGruppe(z: Pick<SystemZylinder, 'tuer'>, index: number)
   return z.tuer?.trim() || `Zylinder ${index + 1}`;
 }
 
-/** Name einer Schließgruppe; ohne Namen „Schließgruppe n“. */
+/** Name der Schließung, ohne Namen „Ihre Schließung“. Weitere gibt es nur in alten, gesperrten Warenkörben. */
 export function gruppenTitel(g: Pick<SystemGruppe, 'name'>, index: number): string {
-  return g.name.trim() || `Schließgruppe ${index + 1}`;
+  return g.name.trim() || (index === 0 ? 'Ihre Schließung' : `Schließung ${index + 1}`);
 }
 
 /* ---------- Prüfung -------------------------------------------------------- */
 
-const GRENZE_ANFRAGE = 'Für größere Vorhaben stellen Sie bitte eine kostenlose Anfrage für Schließanlagen.';
+/** Über der Stückzahl: Weg ins persönliche Angebot (REQ-30, dieselbe Meldung in Browser und Server). */
+function zuVieleZylinder(hoechstens: number): string {
+  return `Höchstens ${hoechstens} Zylinder je Zusammenstellung möglich. Für mehr als ${hoechstens} Zylinder schreiben Sie uns bitte per E-Mail oder WhatsApp. Wir erstellen ein individuelles Angebot.`;
+}
 
-/** Problem eines einzelnen Zylinders (Ausführung, Maße, Stückzahl, Tür) oder `null`. */
-export function zylinderProblem(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen'>, z: SystemZylinder): string | null {
+/** Problem eines einzelnen Zylinders (Ausführung, Maße, Stückzahl, Tür, Zubehör) oder `null`. */
+export function zylinderProblem(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'zubehoer'>, z: SystemZylinder): string | null {
   const a = ausfuehrungVon(daten, z.ausfuehrung);
   if (!a) return `Diese Ausführung gibt es bei ${daten.name} nicht. Bitte wählen Sie Bauform und Funktion neu.`;
-  const name = ausfuehrungsName(a);
-  if (!a.aussenMm.includes(z.aussenMm)) {
-    const mass = hatInnenmass(a) ? 'Das Außenmaß' : 'Das Maß';
-    return `${mass} ${formatMillimeter(z.aussenMm)} gibt es bei „${name}“ nicht. Möglich: ${masseBereich(a.aussenMm)}.`;
-  }
-  if (a.innenMm) {
-    if (z.innenMm === undefined) return `Bei „${name}“ fehlt das Innenmaß.`;
-    if (!a.innenMm.includes(z.innenMm)) {
-      return `Das Innenmaß ${formatMillimeter(z.innenMm)} gibt es bei „${name}“ nicht. Möglich: ${masseBereich(a.innenMm)}.`;
-    }
-  } else if (z.innenMm !== undefined) {
-    return a.festesInnenMm === undefined
-      ? 'Ein Halbzylinder hat nur ein Maß, die Länge der Schlüsselseite. Ein Innenmaß gibt es dort nicht.'
-      : `Beim Halbzylinder wählen Sie nur die Länge der Schlüsselseite; die andere Seite hat fest ${formatMillimeter(a.festesInnenMm)}.`;
-  }
+  const mass = massProblem(a, ausfuehrungsName(a), z.aussenMm, z.innenMm);
+  if (mass) return mass;
   if (!Number.isInteger(z.menge) || z.menge < 1) return 'Die Stückzahl muss eine ganze Zahl ab 1 sein.';
   if ((z.tuer ?? '').trim().length > SYSTEM_GRENZEN.tuerZeichen) {
     return `Die Türbezeichnung ist zu lang (höchstens ${SYSTEM_GRENZEN.tuerZeichen} Zeichen).`;
   }
-  return null;
+  return zubehoerProblem(daten, z);
 }
 
 /** Zylinder einer Liste, Stückzahlen zusammen. */
@@ -277,12 +236,12 @@ export function zylinderAnzahl(zylinder: Array<Pick<SystemZylinder, 'menge'>>): 
 }
 
 /**
- * Alle Probleme einer Bestellung in verständlichen Sätzen; leer heißt bestellbar. Nur angebotene
+ * Alle Probleme einer Zusammenstellung in verständlichen Sätzen; leer heißt vollständig. Nur angebotene
  * Ausführungen und Maße, Stückzahlen ab 1, Schlüssel im erlaubten Bereich und die Grenzen des Wegs.
- * Ob die Preise freigegeben sind, prüft `preiseBestaetigt` getrennt: Auch eine Anfrage braucht eine
- * vollständige Zusammenstellung.
+ * Ob die Preise freigegeben sind (`preiseBestaetigt`) und ob ein Zylinder nur auf Anfrage geht
+ * (`anfrageNoetig`), ist getrennt geprüft: Auch eine Anfrage braucht eine vollständige Zusammenstellung.
  */
-export function bestellungsProbleme(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'regeln'>, b: SystemBestellung): string[] {
+export function bestellungsProbleme(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'regeln' | 'zubehoer'>, b: SystemBestellung): string[] {
   const probleme: string[] = [];
   const r = daten.regeln;
   if (b.weg === 'einzel') {
@@ -295,14 +254,14 @@ export function bestellungsProbleme(daten: Pick<ZylinderSystemDaten, 'name' | 'a
       if (schluessel) probleme.push(`${titel}: ${schluessel}`);
     });
     if (zylinderAnzahl(b.zylinder) > SYSTEM_GRENZEN.einzelZylinder) {
-      probleme.push(`Über diesen Weg sind höchstens ${SYSTEM_GRENZEN.einzelZylinder} Zylinder je Bestellung möglich. ${GRENZE_ANFRAGE}`);
+      probleme.push(zuVieleZylinder(SYSTEM_GRENZEN.einzelZylinder));
     }
     return probleme;
   }
 
-  if (b.gruppen.length === 0) probleme.push('Bitte legen Sie mindestens eine Schließgruppe an.');
+  if (b.gruppen.length === 0) probleme.push('Bitte legen Sie mindestens einen Zylinder an.');
   if (b.gruppen.length > SYSTEM_GRENZEN.gruppen) {
-    probleme.push(`Über diesen Weg sind höchstens ${SYSTEM_GRENZEN.gruppen} Schließgruppen je Bestellung möglich. ${GRENZE_ANFRAGE}`);
+    probleme.push('Eine Zusammenstellung hat immer genau eine Schließung. Bitte legen Sie Türen mit einem anderen Schlüssel als eigene Position in den Warenkorb.');
   }
   b.gruppen.forEach((g, gi) => {
     const titel = gruppenTitel(g, gi);
@@ -317,27 +276,53 @@ export function bestellungsProbleme(daten: Pick<ZylinderSystemDaten, 'name' | 'a
       if (zylinder) probleme.push(`${titel}, ${zylinderInGruppe(z, zi)}: ${zylinder}`);
     });
     if (zylinderAnzahl(g.zylinder) > SYSTEM_GRENZEN.zylinderJeGruppe) {
-      probleme.push(`${titel}: Höchstens ${SYSTEM_GRENZEN.zylinderJeGruppe} Zylinder je Schließgruppe. ${GRENZE_ANFRAGE}`);
+      probleme.push(`${titel}: ${zuVieleZylinder(SYSTEM_GRENZEN.zylinderJeGruppe)}`);
     }
   });
   return probleme;
 }
 
-/** Erstes Problem einer Bestellung oder `null` (bestellbar). */
-export function bestellungProblem(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'regeln'>, b: SystemBestellung): string | null {
+/** Erstes Problem einer Zusammenstellung oder `null` (vollständig). */
+export function bestellungProblem(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'regeln' | 'zubehoer'>, b: SystemBestellung): string | null {
   return bestellungsProbleme(daten, b)[0] ?? null;
 }
 
-/** Bestellung mit getrimmten Texten (Tür, Gruppenname); leere Türbezeichnungen entfallen. */
+/**
+ * Meldung, wenn eine vollständige Zusammenstellung nur als kostenlose Anfrage geht, weil ein Zylinder keinen Preis
+ * hat (verkürzt wie 28/32 oder Sondermaß, REQ-24 und REQ-25); sonst `null`. Warenkorb, Kasse und Server lehnen
+ * solche Positionen mit diesem Satz ab, der Konfigurator endet dafür in der Anfrage.
+ */
+export function anfrageNoetig(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen'>, b: SystemBestellung): string | null {
+  const kurz = new Set<string>();
+  const sonder = new Set<string>();
+  for (const z of b.weg === 'einzel' ? b.zylinder : b.gruppen.flatMap((g) => g.zylinder)) {
+    const a = ausfuehrungVon(daten, z.ausfuehrung);
+    if (!a || !istAufAnfrage(a, z.aussenMm, z.innenMm)) continue;
+    const mass = z.innenMm === undefined ? formatMillimeter(z.aussenMm) : `${z.aussenMm}/${z.innenMm}`;
+    (istSondermass(a, z.aussenMm, z.innenMm) ? sonder : kurz).add(mass);
+  }
+  const arten = [
+    ...(kurz.size ? [`verkürzte Zylinder (${[...kurz].join(', ')})`] : []),
+    ...(sonder.size ? [`Sondermaße (${[...sonder].join(', ')})`] : []),
+  ];
+  return arten.length
+    ? `Für ${aufzaehlung(arten)} nennen wir den Preis auf Anfrage. Bitte schicken Sie Ihre Zusammenstellung im Konfigurator als kostenlose Anfrage.`
+    : null;
+}
+
+/** Text in einer Zeile: In Bestelldetails, PDF und Mail trennt der Zeilenumbruch die Angaben voneinander. */
+const einzeilig = (text: string): string => text.replace(/\s+/g, ' ').trim();
+
+/** Bestellung mit einzeiligen Texten ohne Randleerzeichen (Tür, Name der Schließung); leere Türbezeichnungen entfallen. */
 export function bereinigteBestellung(b: SystemBestellung): SystemBestellung {
   const zylinder = <T extends SystemZylinder>(z: T): T => {
-    const { tuer, ...rest } = z;
-    const text = tuer?.trim();
-    return (text ? { ...rest, tuer: text } : rest) as T;
+    const { tuer, vorhaengeschloss, ...rest } = z;
+    const text = einzeilig(tuer ?? '');
+    return { ...rest, ...(text ? { tuer: text } : {}), ...(vorhaengeschloss ? { vorhaengeschloss } : {}) } as T;
   };
   return b.weg === 'einzel'
     ? { weg: 'einzel', zylinder: b.zylinder.map(zylinder) }
-    : { weg: 'sperr', gruppen: b.gruppen.map((g) => ({ ...g, name: g.name.trim(), zylinder: g.zylinder.map(zylinder) })) };
+    : { weg: 'sperr', gruppen: b.gruppen.map((g) => ({ ...g, name: einzeilig(g.name), zylinder: g.zylinder.map(zylinder) })) };
 }
 
 /* ---------- Preisaufstellung ---------------------------------------------- */
@@ -348,32 +333,26 @@ export interface SystemPosten {
   /** Tür oder „Zylinder n“. */
   name: string;
   ausfuehrung?: SystemAusfuehrung;
-  /** Variantenkennung; leer, wenn die Kombination nicht angeboten wird. */
+  /** Variantenkennung; leer, wenn es die Kombination nicht gibt. */
   kennung: string;
   aussenMm: number;
   innenMm?: number;
   menge: number;
-  /** Stückpreis; 0, wenn die Kombination nicht angeboten wird. */
+  /** Stückpreis; 0 ohne Preis (nicht angeboten oder nur auf Anfrage). */
   stueckCents: number;
+  /** Preis der Zylinder dieses Postens, ohne Zubehör. */
   summeCents: number;
+  /** Gibt es die Kombination, mit Preis oder auf Anfrage? */
   angeboten: boolean;
+  /** Nur mit „Preis auf Anfrage“: verkürzter Zylinder ohne eigenen Preis oder Sondermaß. */
+  preisAufAnfrage?: true;
+  /** Zubehör zu diesem Posten in lesbaren Zeilen (Stulpschraube, Vorhängeschloss); fehlt ohne Zubehör. */
+  zubehoer?: SystemZeile[];
+  /** Preis des Zubehörs für alle Stück; fehlt, solange die Daten keinen Preis nennen. */
+  zubehoerCents?: number;
 }
 
-/** Schlüssel einer Schließung (Einzel: je Zylinder, mal Stückzahl; Gruppe: einmal je Gruppe). */
-export interface SystemSchluessel {
-  /** Gewählte Schlüssel je Schließung. */
-  jeSchliessung: number;
-  /** Anzahl der Schließungen: Einzel = Stückzahl des Zylinders, Gruppe = 1. */
-  schliessungen: number;
-  gesamt: number;
-  enthalten: number;
-  zusaetzlich: number;
-  /** Preis je zusätzlichem Schlüssel. */
-  stueckCents: number;
-  zusaetzlichCents: number;
-}
-
-/** Ein Block der Aufstellung: in der Einzelschließung ein Zylinder, sonst eine Gruppe. */
+/** Ein Block der Aufstellung: in der Einzelschließung ein Zylinder, sonst die Schließung. */
 export interface SystemBlock {
   uid: string;
   titel: string;
@@ -382,6 +361,8 @@ export interface SystemBlock {
   zylinderAnzahl: number;
   zylinderCents: number;
   summeCents: number;
+  /** Zylinder mit Preis auf Anfrage; fehlt, wenn alle einen Preis haben. */
+  preisOffen?: number;
 }
 
 export interface SystemAufstellung {
@@ -393,50 +374,42 @@ export interface SystemAufstellung {
   schluesselZusaetzlich: number;
   zylinderCents: number;
   schluesselCents: number;
-  /** Bruttosumme inkl. 19 % USt., ohne Versand. */
+  /** Bruttosumme inkl. 19 % USt., ohne Versand und ohne Zylinder mit Preis auf Anfrage. */
   summeCents: number;
+  /** Zylinder mit Preis auf Anfrage; fehlt, wenn alle einen Preis haben. Sie sind in keiner Summe enthalten. */
+  preisOffen?: number;
   /** Bezeichnung vor dem Herstellertyp in den Zeilen (etwa „BKS-Servicetyp“); fehlt ohne Herstellertypen. */
   typBezeichnung?: string;
-}
-
-/** Schlüssel einer oder mehrerer gleicher Schließungen mit je so vielen Zylindern. */
-export function schluesselRechnung(jeSchliessung: number, schliessungen: number, regeln: SystemRegeln, zylinderJeSchliessung = 1): SystemSchluessel {
-  const je = Number.isFinite(jeSchliessung) ? Math.max(0, Math.floor(jeSchliessung)) : 0;
-  const n = Number.isFinite(schliessungen) ? Math.max(0, Math.floor(schliessungen)) : 0;
-  const { inklusive } = schluesselRahmen(regeln, zylinderJeSchliessung);
-  const enthalten = Math.min(je, inklusive) * n;
-  const zusaetzlich = Math.max(0, je - inklusive) * n;
-  return {
-    jeSchliessung: je,
-    schliessungen: n,
-    gesamt: je * n,
-    enthalten,
-    zusaetzlich,
-    stueckCents: regeln.schluesselCents,
-    zusaetzlichCents: zusaetzlich * regeln.schluesselCents,
-  };
 }
 
 function posten(daten: ZylinderSystemDaten, z: SystemZylinder, name: string): SystemPosten {
   const ausfuehrung = ausfuehrungVon(daten, z.ausfuehrung);
   const stueck = stueckpreisCents(daten, z);
   const menge = Number.isFinite(z.menge) ? Math.max(0, Math.floor(z.menge)) : 0;
+  const aufAnfrage = ausfuehrung !== undefined && istAufAnfrage(ausfuehrung, z.aussenMm, z.innenMm);
+  const angeboten = stueck !== null || aufAnfrage;
+  const zubehoer = zubehoerZeilen(daten, z);
+  const zusatzCents = zubehoerCents(daten, z) * menge;
   return {
     uid: z.uid,
     name,
     ausfuehrung,
-    kennung: ausfuehrung && stueck !== null ? variantenKennung(daten, ausfuehrung, z.aussenMm, z.innenMm) : '',
+    kennung: ausfuehrung && angeboten ? variantenKennung(daten, ausfuehrung, z.aussenMm, z.innenMm) : '',
     aussenMm: z.aussenMm,
     innenMm: z.innenMm,
     menge,
     stueckCents: stueck ?? 0,
     summeCents: (stueck ?? 0) * menge,
-    angeboten: stueck !== null,
+    angeboten,
+    ...(aufAnfrage ? { preisAufAnfrage: true as const } : {}),
+    ...(zubehoer.length ? { zubehoer } : {}),
+    ...(zusatzCents ? { zubehoerCents: zusatzCents } : {}),
   };
 }
 
 function block(uid: string, titel: string, liste: SystemPosten[], schluessel: SystemSchluessel): SystemBlock {
-  const zylinderCents = liste.reduce((summe, p) => summe + p.summeCents, 0);
+  const zylinderCents = liste.reduce((summe, p) => summe + p.summeCents + (p.zubehoerCents ?? 0), 0);
+  const preisOffen = liste.reduce((summe, p) => summe + (p.preisAufAnfrage ? p.menge : 0), 0);
   return {
     uid,
     titel,
@@ -445,13 +418,15 @@ function block(uid: string, titel: string, liste: SystemPosten[], schluessel: Sy
     zylinderAnzahl: liste.reduce((summe, p) => summe + p.menge, 0),
     zylinderCents,
     summeCents: zylinderCents + schluessel.zusaetzlichCents,
+    ...(preisOffen ? { preisOffen } : {}),
   };
 }
 
 /**
  * Preisaufstellung einer Bestellung, wie Konfigurator, Warenkorb, Kasse und Server sie zeigen.
- * Nicht angebotene Kombinationen zählen mit 0 und sind als `angeboten: false` markiert; bestellbar
- * ist nur, was `bestellungsProbleme` ohne Befund lässt.
+ * Nicht angebotene Kombinationen zählen mit 0 und sind als `angeboten: false` markiert, Zylinder mit Preis
+ * auf Anfrage zählen mit 0 und stehen in `preisOffen`; bestellbar ist nur, was `bestellungsProbleme` und
+ * `anfrageNoetig` ohne Befund lassen.
  */
 export function preisAufstellung(daten: ZylinderSystemDaten, b: SystemBestellung): SystemAufstellung {
   const r = daten.regeln;
@@ -463,7 +438,7 @@ export function preisAufstellung(daten: ZylinderSystemDaten, b: SystemBestellung
           return block(z.uid, titel, [posten(daten, z, titel)], schluesselRechnung(z.schluessel, z.menge, r));
         })
       : b.gruppen.map((g, gi) => {
-          // Eine Schließung je Gruppe: Schlüssel einmal über alle Zylinder der Gruppe.
+          // Eine Schließung: Schlüssel einmal über alle Zylinder.
           const liste = g.zylinder.map((z, zi) => posten(daten, z, zylinderInGruppe(z, zi)));
           const zylinder = liste.reduce((summe, p) => summe + p.menge, 0);
           return block(g.uid, gruppenTitel(g, gi), liste, schluesselRechnung(g.schluessel, 1, r, zylinder));
@@ -471,6 +446,7 @@ export function preisAufstellung(daten: ZylinderSystemDaten, b: SystemBestellung
   const summe = (feld: (x: SystemBlock) => number) => bloecke.reduce((s, x) => s + feld(x), 0);
   const zylinderCents = summe((x) => x.zylinderCents);
   const schluesselCents = summe((x) => x.schluessel.zusaetzlichCents);
+  const preisOffen = summe((x) => x.preisOffen ?? 0);
   return {
     weg: b.weg,
     bloecke,
@@ -481,28 +457,35 @@ export function preisAufstellung(daten: ZylinderSystemDaten, b: SystemBestellung
     zylinderCents,
     schluesselCents,
     summeCents: zylinderCents + schluesselCents,
+    ...(preisOffen ? { preisOffen } : {}),
     ...(daten.profil.typBezeichnung ? { typBezeichnung: daten.profil.typBezeichnung } : {}),
   };
 }
 
 /* ---------- Lesbare Zeilen ------------------------------------------------- */
 
-export interface SystemZeile {
-  label: string;
-  value: string;
-}
-
 /**
- * „2 × Doppelzylinder, Standard · BKS-Servicetyp 8890 · außen 31 mm / innen 35 mm · je 32,90 €“; ohne
- * Herstellertyp entfällt die zweite Angabe.
+ * „2 × Doppelzylinder, Beidseitige Gefahrenfunktion · BKS-Servicetyp 8893 · außen 31 mm / innen 35 mm · je 37,90 €“;
+ * ohne Herstellertyp entfällt die zweite Angabe, ohne Preis steht „Preis auf Anfrage“.
  */
 export function postenText(p: SystemPosten, typBezeichnung?: string): string {
   const name = p.ausfuehrung ? ausfuehrungsName(p.ausfuehrung) : 'unbekannte Ausführung';
   const teile = [`${p.menge} × ${name}`];
   if (p.ausfuehrung?.servicetyp !== undefined && typBezeichnung) teile.push(`${typBezeichnung} ${p.ausfuehrung.servicetyp}`);
   teile.push(masseText(p.ausfuehrung, p.aussenMm, p.innenMm));
-  teile.push(p.angeboten ? `je ${formatCents(p.stueckCents)}` : 'nicht bestellbar');
+  if (p.preisAufAnfrage) {
+    const sonder = p.ausfuehrung && istSondermass(p.ausfuehrung, p.aussenMm, p.innenMm);
+    teile.push(sonder ? 'Sondermaß, Preis auf Anfrage' : 'Preis auf Anfrage');
+  } else {
+    teile.push(p.angeboten ? `je ${formatCents(p.stueckCents)}` : 'nicht bestellbar');
+  }
   return teile.join(' · ');
+}
+
+/** Summe zum Anzeigen: Betrag, „Preis auf Anfrage“ oder beides, damit kein Betrag vollständiger wirkt, als er ist. */
+export function summeText(x: Pick<SystemAufstellung, 'summeCents' | 'preisOffen'>): string {
+  if (!x.preisOffen) return formatCents(x.summeCents);
+  return x.summeCents === 0 ? 'Preis auf Anfrage' : `${formatCents(x.summeCents)} ohne ${x.preisOffen} Zylinder mit Preis auf Anfrage`;
 }
 
 /** Schlüssel eines Blocks in einem Satz, je nach Weg. */
@@ -514,23 +497,22 @@ export function schluesselText(weg: SystemWeg, s: SystemSchluessel): string {
       ? `${je}, zusammen ${s.gesamt}: ${s.enthalten} enthalten, ${zusatz}`
       : `${je}: ${s.enthalten} enthalten, ${zusatz}`;
   }
-  return `${s.gesamt} für die ganze Gruppe: ${s.enthalten} enthalten, ${zusatz}`;
+  return `${s.gesamt} für alle Zylinder: ${s.enthalten} enthalten, ${zusatz}`;
 }
 
 /**
- * Die Aufstellung in Zeilen: je Zylinder Ausführung mit Herstellertyp, Maße, Menge und Stückpreis, je
- * Schließung die Schlüssel, am Ende die Schlüssel gesamt. Für Warenkorb, Kasse, Anfrage und Bestelldetails.
+ * Die Aufstellung in Zeilen: je Zylinder Ausführung mit Herstellertyp, Maße, Menge und Stückpreis, darunter sein
+ * Zubehör, je Schließung die Schlüssel, am Ende die Schlüssel gesamt. Für Warenkorb, Kasse, Anfrage und Bestelldetails.
  */
 export function aufstellungZeilen(a: SystemAufstellung): SystemZeile[] {
   const zeilen: SystemZeile[] = [];
   for (const b of a.bloecke) {
     for (const p of b.posten) {
-      zeilen.push({ label: a.weg === 'einzel' ? b.titel : `${b.titel} · ${p.name}`, value: postenText(p, a.typBezeichnung) });
+      const label = a.weg === 'einzel' ? b.titel : `${b.titel} · ${p.name}`;
+      zeilen.push({ label, value: postenText(p, a.typBezeichnung) });
+      for (const z of p.zubehoer ?? []) zeilen.push({ label: `${label} · ${z.label}`, value: z.value });
     }
-    zeilen.push({
-      label: a.weg === 'einzel' ? `${b.titel} · Schlüssel` : `${b.titel} · Schlüssel der Gruppe`,
-      value: schluesselText(a.weg, b.schluessel),
-    });
+    zeilen.push({ label: `${b.titel} · Schlüssel`, value: schluesselText(a.weg, b.schluessel) });
   }
   zeilen.push({
     label: 'Schlüssel gesamt',
@@ -545,7 +527,7 @@ export function bestellDetails(daten: ZylinderSystemDaten, b: SystemBestellung):
   const kopf =
     b.weg === 'einzel'
       ? 'Einzelschließung: Jeder Zylinder hat seine eigene Schließung, die Schlüssel gehören zum jeweiligen Zylinder.'
-      : `${daten.profil.gruppenWeg}: ${b.gruppen.length === 1 ? 'eine Schließgruppe' : `${b.gruppen.length} getrennte Schließgruppen`}; alle Zylinder einer Gruppe schließen mit denselben Schlüsseln.`;
+      : `${daten.profil.gruppenWeg}: Alle Zylinder schließen mit denselben Schlüsseln.`;
   return [
     kopf,
     `${daten.name}, ${daten.profil.ausfuehrung}. Preisstand ${daten.preisstand}.`,
@@ -556,16 +538,6 @@ export function bestellDetails(daten: ZylinderSystemDaten, b: SystemBestellung):
 
 /* ---------- Bausteine für die Konfiguratoren ------------------------------ */
 
-/** Nächster Wert einer Liste zu einem Ziel (bei Gleichstand der kleinere). */
-export function naechstesMass(werte: number[], ziel: number): number {
-  return werte.reduce((best, wert) => (Math.abs(wert - ziel) < Math.abs(best - ziel) ? wert : best), werte[0] ?? ziel);
-}
-
-/** Vorbelegung eines Maßes: der Wert nahe am Bezugsmaß der Preisliste. */
-function vorbelegung(werte: number[], regeln: SystemRegeln): number {
-  return naechstesMass(werte, regeln.grundMm);
-}
-
 /** Fortlaufende, vorhersagbare Kennung (gleich auf Server und im Browser). */
 export function neueUid(praefix: string, vorhanden: string[]): string {
   let n = 1;
@@ -573,34 +545,39 @@ export function neueUid(praefix: string, vorhanden: string[]): string {
   return `${praefix}-${n}`;
 }
 
-/**
- * Zylinder auf eine Ausführung umstellen. Wählbare Maße bleiben stehen, sonst gilt das nächste
- * wählbare Maß; beim Halbzylinder entfällt das Innenmaß.
- */
-export function mitAusfuehrung<T extends SystemZylinder>(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen' | 'regeln'>, z: T, id: string): T {
-  const a = ausfuehrungVon(daten, id);
-  if (!a) return z;
-  const aussenMm = a.aussenMm.includes(z.aussenMm) ? z.aussenMm : naechstesMass(a.aussenMm, z.aussenMm || daten.regeln.grundMm);
-  const innenMm = a.innenMm
-    ? z.innenMm !== undefined && a.innenMm.includes(z.innenMm)
-      ? z.innenMm
-      : naechstesMass(a.innenMm, z.innenMm ?? aussenMm)
-    : undefined;
-  const { innenMm: _alt, ...rest } = z;
-  void _alt;
-  return { ...rest, ausfuehrung: a.id, aussenMm, ...(innenMm === undefined ? {} : { innenMm }) } as T;
+/** Zylinder mit Maßen und Zubehör, die zu seiner Ausführung passen (Regeln in `passendeMasse`). */
+function angepasst<T extends SystemZylinder>(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'zubehoer'>, a: SystemAusfuehrung, z: T): T {
+  const rest = { ...z };
+  delete rest.innenMm;
+  return ohneUnpassendes(daten, { ...rest, ausfuehrung: a.id, ...passendeMasse(a, z.aussenMm, z.innenMm) });
 }
 
-/** Neuer Zylinder: erster Doppelzylinder der Daten (sonst die erste Ausführung), Maße nahe am Bezugsmaß. */
-export function neuerZylinder(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen' | 'regeln'>, uid: string): SystemZylinder {
+/**
+ * Zylinder auf eine Ausführung umstellen. Gewählte Maße bleiben stehen, sonst gilt das nächste wählbare Maß; statt
+ * eines festen Maßes der alten Ausführung wählt der Kunde neu. Beim Halbzylinder entfällt das Innenmaß. Ein
+ * Vorhängeschloss, das nicht mehr passt, fällt weg.
+ */
+export function mitAusfuehrung<T extends SystemZylinder>(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'zubehoer'>, z: T, id: string): T {
+  const a = ausfuehrungVon(daten, id);
+  if (!a) return z;
+  // Ein festes Außenmaß (27 mm einseitig) hat niemand gewählt: Beim Wechsel in eine andere Ausführung ist es wieder leer.
+  const fest = id !== z.ausfuehrung && ausfuehrungVon(daten, z.ausfuehrung)?.aussenMm.length === 1;
+  return angepasst(daten, a, fest ? { ...z, aussenMm: 0 } : z);
+}
+
+/**
+ * Außenmaß ändern: Das Innenmaß folgt, wenn es zum neuen Außenmaß nicht wählbar ist (28 mm außen hat nur feste
+ * Partner), und ein Vorhängeschloss, das nicht mehr passt, fällt weg.
+ */
+export function mitAussenmass<T extends SystemZylinder>(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'zubehoer'>, z: T, aussenMm: number): T {
+  return mitAusfuehrung(daten, { ...z, aussenMm }, z.ausfuehrung);
+}
+
+/**
+ * Neuer Zylinder: erster Doppelzylinder der Daten (sonst die erste Ausführung), ohne Maße. Vorbelegt ließe sich ein
+ * nie gemessener Zylinder bestellen (Wettbewerbs-Check, Prinzip 1).
+ */
+export function neuerZylinder(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen'>, uid: string): SystemZylinder {
   const a = ausfuehrungenDerBauform(daten, 'doppelzylinder')[0] ?? daten.ausfuehrungen[0];
-  const aussenMm = vorbelegung(a.aussenMm, daten.regeln);
-  return {
-    uid,
-    ausfuehrung: a.id,
-    aussenMm,
-    ...(a.innenMm ? { innenMm: vorbelegung(a.innenMm, daten.regeln) } : {}),
-    tuer: '',
-    menge: 1,
-  };
+  return { uid, ausfuehrung: a.id, ...passendeMasse(a, 0), tuer: '', menge: 1 };
 }

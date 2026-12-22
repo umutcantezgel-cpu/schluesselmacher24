@@ -54,18 +54,6 @@ export function planZuEntwurf(plan: Schliessplan, extraIds: string[] = []): Cyli
   };
 }
 
-/**
- * Zusatzwünsche aus dem Link des Konfigurators (`?wuensche=`, FA-SHOP-04B): nur angebotene Optionen des
- * Katalogs, ohne Doppel, ohne Schutz und Vormerkung (die folgen dem Plan selbst).
- */
-export function wuenscheAusLink(roh: string | null | undefined, katalog: Pick<CylinderCatalog, 'extras'>): string[] {
-  if (!roh) return [];
-  const erlaubt = new Set(
-    katalog.extras.filter((e) => e.active && e.id !== SCHUTZ_OPTION_ID && e.id !== ERWEITERBAR_OPTION_ID).map((e) => e.id),
-  );
-  return [...new Set(roh.split(',').slice(0, 20).map((id) => id.trim()).filter((id) => erlaubt.has(id)))];
-}
-
 export type PlanPreis =
   | { art: 'preis'; aufstellung: CylinderPriceBreakdown; entwurf: CylinderOrderDraft }
   | { art: 'angebot'; grund: string }

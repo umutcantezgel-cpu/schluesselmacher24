@@ -84,7 +84,9 @@ let wurzel: Root | null = null;
 beforeEach(() => {
   window.localStorage.clear();
   useCartStore.getState().clear();
-  // Fester Testkorb: eine Zusammenstellung BKS PZ 88 (Sperrschließung) mit festem Preis.
+  // Fester Testkorb: eine Zusammenstellung BKS PZ 88 (Gleichschließung) mit festem Preis. Seit dem Meeting vom
+  // 21.12.2026 mit Gefahrenfunktion (REQ-23, 34,90 € je Zylinder) und Zusatzschlüssel zu 7,90 € (REQ-26); darum ist
+  // „/warenkorb“ in der Datei bewusst geändert: 2 × 34,90 + 2 × 7,90 = 85,60 €.
   useCartStore.getState().addPz88(
     {
       weg: 'sperr',
@@ -93,11 +95,11 @@ beforeEach(() => {
           uid: 'g1',
           name: 'Haus',
           schluessel: 5,
-          zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-standard', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }],
+          zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }],
         },
       ],
     },
-    2 * 2990 + 2 * 1490,
+    2 * 3490 + 2 * 790,
   );
   behaelter = document.createElement('div');
   document.body.appendChild(behaelter);

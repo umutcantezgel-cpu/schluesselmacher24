@@ -26,7 +26,7 @@ export type Pz88Regeln = SystemRegeln;
 
 /** Eine angebotene Ausführung (BKS-Servicebaureihe) mit ihren wählbaren Maßen. */
 export interface Pz88Ausfuehrung extends SystemAusfuehrung {
-  /** BKS-Servicetyp, z. B. 8890. */
+  /** BKS-Servicetyp, z. B. 8893. */
   servicetyp: number;
 }
 
@@ -43,13 +43,15 @@ export interface Pz88Hinweise {
 /** Alles, was die Preisliste zu BKS PZ 88 festlegt, samt Profil (Wortlaut, Kennungen). */
 export interface BksPz88Daten extends ZylinderSystemDaten {
   technischeGrundlage: string;
+  /** Verkürztes Außenmaß (27 mm): Damit ist eine beidseitige Gefahrenfunktion technisch nicht möglich (REQ-23). */
+  kurzmassMm: number;
   ausfuehrungen: Pz88Ausfuehrung[];
   hinweise: Pz88Hinweise;
 }
 
 /* ---------- Bestellung ---------------------------------------------------- */
 
-/** Bestellweg: jeder Zylinder mit eigener Schließung oder Gruppen mit gemeinsamem Schlüssel. */
+/** Bestellweg: jeder Zylinder mit eigener Schließung oder alle Zylinder mit demselben Schlüssel. */
 export type Pz88Weg = SystemWeg;
 
 /** Ein Zylinder (mit Stückzahl) in einer Bestellung. */
@@ -58,7 +60,7 @@ export type Pz88Zylinder = SystemZylinder;
 /** Zylinder der Einzelschließung: Schlüssel gehören zum Zylinder. */
 export type Pz88EinzelZylinder = SystemEinzelZylinder;
 
-/** Schließgruppe der Sperrschließung: alle Zylinder schließen mit denselben Schlüsseln. */
+/** Die Schließung der Gleichschließung: alle Zylinder schließen mit denselben Schlüsseln. */
 export type Pz88Gruppe = SystemGruppe;
 
 export type Pz88Bestellung = SystemBestellung;

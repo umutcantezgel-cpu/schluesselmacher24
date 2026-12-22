@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { defaults } from '@/lib/data/defaults';
 import type { Verfuegbarkeit } from '@/lib/types';
+import { FESTARTIKEL } from '@/lib/festartikel';
 import { abPreisCents } from '@/lib/zylindersystem/kern';
 
-import { TEILELISTE_PFAD, abPreisJeSystem, abPreisKatalog, istKaufweg, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
+import { TEILELISTE_PFAD, abPreisJeSystem, abPreisKatalog, istKaufweg, pz88SeitenAb, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
 
 /* Kaufweg, Ab-Preis und Band „Sofort lieferbar“ (A-110, Plan E1-11, E1-12). Erfundene Testdaten (G4). */
 
@@ -64,6 +65,21 @@ describe('abPreisJeSystem (A-110)', () => {
     expect(abPreisJeSystem(daten, gf)).toBe(erwartet);
     expect(abPreisJeSystem(daten, gf)).toBeGreaterThanOrEqual(abPreisJeSystem(daten)!);
     expect(abPreisJeSystem(daten, () => false)).toBeNull();
+  });
+});
+
+describe('pz88SeitenAb (A-124, REQ-23)', () => {
+  const bks = defaults.bksPz88();
+
+  it('nennt wie der Kopf der Seite den Ab-Preis des Artikels, nicht den günstigeren Halbzylinder', () => {
+    expect(pz88SeitenAb(bks, FESTARTIKEL)).toBe(2290);
+    expect(abPreisJeSystem(bks)).toBeLessThan(2290);
+  });
+
+  it('fällt ohne lieferbaren Artikel auf die Preisliste zurück, ohne Freigabe auf keinen Betrag', () => {
+    const aufAnfrage = FESTARTIKEL.map((a) => ({ ...a, availability: 'auf-anfrage' as const }));
+    for (const artikel of [[], aufAnfrage]) expect(pz88SeitenAb(bks, artikel)).toBe(abPreisJeSystem(bks));
+    expect(pz88SeitenAb({ ...bks, preiseBestaetigt: false }, [])).toBeNull();
   });
 });
 

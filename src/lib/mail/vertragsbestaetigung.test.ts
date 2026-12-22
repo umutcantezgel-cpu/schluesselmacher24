@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
+import { defaults } from '@/lib/data/defaults';
 import { abschnitteAlsText, musterWiderrufsformular, widerrufsbelehrung } from '@/lib/rechtliches/texte';
 import { eigentextAlsText } from '@/lib/rechtliches/eigentext-text';
 import { echteEinstellungen } from '@/lib/rechtliches/test-hilfen';
 import type { BusinessRecord, RichTextDocument } from '@/lib/types';
+import { bestellDetails } from '@/lib/zylindersystem/kern';
 
 import { BESTAETIGENDE_STATUS, vertragsbestaetigungOffen } from './vertrag';
 import { vertragsbestaetigung } from './vorlagen';
@@ -64,7 +66,7 @@ const ohneLeerraum = (text: string) => text.replace(/\s+/g, ' ');
 describe('Vertragsbestätigung', () => {
   it('Bestellung: Anbieter, Positionen ohne Code, Zustimmungen, Ausschluss und Belehrung für Waren', () => {
     const mail = vertragsbestaetigung({ vorgang: bestellung(), kontext, settings, zahlarten: null });
-    expect(mail.betreff).toBe('Vertragsbestätigung – SM24-B-2026-0007');
+    expect(mail.betreff).toBe('Schlüssel nach Code: Vertragsbestätigung (SM24-B-2026-0007)');
     const text = mail.text;
 
     // Anbieterkennung, aber nie die Steuernummer.
@@ -134,6 +136,84 @@ describe('Vertragsbestätigung', () => {
     });
     expect(mail.html).not.toContain('<script>');
     expect(mail.html).toContain('&lt;script&gt;');
+  });
+});
+
+/* Zylinder nach Maß (REQ-34): Zusammenstellung mit Maßen und die Bitte, sie zu prüfen. */
+describe('Vertragsbestätigung: Maße prüfen', () => {
+  const daten = defaults.bksPz88();
+  const details = bestellDetails(daten, {
+    weg: 'sperr',
+    gruppen: [
+      {
+        uid: 'g',
+        name: 'Musterhaus',
+        schluessel: 4,
+        zylinder: [
+          { uid: 'z', ausfuehrung: 'doppel-gf-einseitig', aussenMm: 27, innenMm: 40, menge: 2, tuer: 'Haustür', stulpschraube: { laengeMm: 60 } },
+        ],
+      },
+    ],
+  });
+  const zylinder = {
+    kind: 'zylinder-schliessung' as const,
+    productId: 'bks-pz88-sperr',
+    label: 'BKS PZ 88 gleichschließend',
+    details,
+    qty: 1,
+    unitPriceCents: 7000,
+    totalCents: 7000,
+    vatPercent: 19,
+  };
+  const mail = (teil: Partial<BusinessRecord>) => vertragsbestaetigung({ vorgang: bestellung(teil), kontext, settings, zahlarten: null });
+  const mitZylinder = (entscheidung?: string) =>
+    mail({
+      lines: [...bestellung().lines!, zylinder],
+      payload: entscheidung ? { massePruefung: { entscheidung, am: '2026-12-22T10:00:00.000Z' } } : {},
+    });
+
+  it('listet alle Maße und das Zubehör und bittet ohne Häkchen um die Prüfung in 48 Stunden', () => {
+    const { text, html } = mitZylinder('abwarten');
+    const zeilen = text.replace(/\u00a0/g, ' ');
+    expect(zeilen).toContain('Ihre Zusammenstellung\n');
+    expect(zeilen).toContain('Haustür');
+    expect(zeilen).toContain('außen 27 mm / innen 40 mm');
+    expect(zeilen).toMatch(/Stulpschraube: .*60 mm/);
+    expect(zeilen).toContain('Zylinder gesamt: 2 Stück');
+    expect(zeilen).toMatch(/Ausführung: BKS PZ 88, .*Preisstand/);
+    expect(zeilen).toContain('Bitte prüfen Sie Ihre Maße innerhalb von 48 Stunden.');
+    expect(zeilen).toContain('Ihre gesetzlichen Rechte, etwa bei Mängeln, bleiben davon unberührt.');
+    expect(html).toContain('Bitte prüfen Sie Ihre Maße innerhalb von 48 Stunden.');
+    // Die Zusammenstellung steht nach dem Vertragsinhalt; der Code der anderen Position bleibt draußen (Sicherheit).
+    expect(zeilen.indexOf('Ihre Zusammenstellung')).toBeGreaterThan(zeilen.indexOf('Vertragsinhalt'));
+    expect(zeilen).not.toContain('4711');
+  });
+
+  it('mit Häkchen steht statt der Bitte die sofortige Bearbeitung', () => {
+    const { text } = mitZylinder('sofort');
+    expect(text).toContain('Sie haben bestätigt, dass Ihre Maße geprüft sind. Wir bearbeiten Ihre Bestellung sofort.');
+    expect(text).not.toContain('48 Stunden');
+  });
+
+  it('ohne gespeicherte Antwort oder mit unbekanntem Wert nur die Maße, keine Frist', () => {
+    for (const entscheidung of [undefined, 'spaeter']) {
+      const { text } = mitZylinder(entscheidung);
+      expect(text).toContain('Ihre Zusammenstellung');
+      expect(text).not.toContain('48 Stunden');
+      expect(text).not.toContain('sofort.');
+    }
+  });
+
+  it('ohne Zylinder nach Maß entfällt der Abschnitt, auch bei Lagerware', () => {
+    const { text } = mail({ payload: { massePruefung: { entscheidung: 'abwarten' } } });
+    expect(text).not.toContain('Ihre Zusammenstellung');
+    expect(text).not.toContain('48 Stunden');
+  });
+
+  it('macht Türnamen im HTML unschädlich', () => {
+    const { html } = mail({ lines: [{ ...zylinder, details: 'Tür <b>1</b>: außen 31 mm' }], payload: {} });
+    expect(html).not.toContain('<b>1</b>');
+    expect(html).toContain('Tür &lt;b&gt;1&lt;/b&gt;');
   });
 });
 

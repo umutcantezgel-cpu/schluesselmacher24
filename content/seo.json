@@ -34,7 +34,7 @@
     "route": "autoschluessel",
     "headline": "Autoschlüssel",
     "subline": "Wir machen Autoschlüssel nach, programmieren und reparieren sie. Sie kommen mit festem Termin in unsere Werkstatt in Wetzlar, gern auch von weiter her.",
-    "intro": "Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den Preis oder einen Preisrahmen. Erst danach buchen Sie einen Termin.",
+    "intro": "Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den verbindlichen Preis. Erst danach buchen Sie einen Termin.",
     "sections": [],
     "faq": [],
     "seo": {
@@ -235,8 +235,8 @@
       "description": "Wir öffnen Ihr Fahrzeug zerstörungsfrei, wenn Sie ausgesperrt sind. Vor Ort weisen Sie bitte nach, dass Sie über das Fahrzeug verfügen dürfen.",
       "internalLinks": [
         {
-          "href": "/autoschluessel/anfrage?leistung=fahrzeugoeffnung",
-          "label": "Termin anfragen"
+          "href": "/service-und-termin/kontakt",
+          "label": "Fahrzeugöffnung anfragen"
         },
         {
           "href": "/autoschluessel/nachmachen",
@@ -311,13 +311,13 @@
   {
     "route": "schluessel-nach-code",
     "headline": "Schlüssel nach Code",
-    "subline": "Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.",
+    "subline": "Für Haustür (Profilzylinder), Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.",
     "intro": "Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Schlüssel nach Code bestellen",
-      "description": "Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.",
+      "description": "Für Haustür, Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.",
       "internalLinks": [
         {
           "href": "/schluessel-nach-vorlage",
@@ -365,13 +365,13 @@
   {
     "route": "schliessanlagen",
     "headline": "Mechanische Schließanlagen",
-    "subline": "Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage.",
+    "subline": "Wir planen Ihre Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur Generalhauptschlüsselanlage.",
     "intro": "Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Arten in einfacher Sprache. Ihre Anlage planen wir so, dass sie später erweitert werden kann.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Mechanische Schließanlagen planen",
-      "description": "Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.",
+      "description": "Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.",
       "internalLinks": [
         {
           "href": "/schliessanlagen/konfigurator",
@@ -514,7 +514,7 @@
         },
         {
           "href": "/service-und-termin/terminstatus",
-          "label": "Terminstatus abrufen"
+          "label": "Stand Ihres Auftrags ansehen"
         }
       ],
       "socialImage": {
@@ -581,13 +581,13 @@
   {
     "route": "schliessanlagen/konfigurator",
     "headline": "Schließanlage: Projekt erfassen",
-    "subline": "Zehn Frageblöcke, aus denen ein belastbares Angebot entsteht.",
+    "subline": "Schritt für Schritt zum Angebot. Ihr Zwischenstand bleibt in diesem Browser erhalten.",
     "intro": "Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen. Am Ende sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen. Ihre Eingaben werden im Browser zwischengespeichert.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Schließanlage: Projekt erfassen",
-      "description": "Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen in zehn Frageblöcken. Am Ende sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen.",
+      "description": "Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen Schritt für Schritt. Am Ende sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
@@ -798,7 +798,7 @@
     "faq": [],
     "seo": {
       "title": "Rollerschlüssel und Mopedschlüssel",
-      "description": "Schlüssel für Roller, Mofa oder Moped anfragen: mit Fahrzeugschein oder Versicherungskennzeichen, drei Fotos des Schlüssels und kurzer Beschreibung.",
+      "description": "Schlüssel für Roller, Mofa oder Moped anfragen: mit Fahrzeugschein oder Versicherungskennzeichen und drei Fotos des Schlüssels.",
       "internalLinks": [
         {
           "href": "/autoschluessel",
@@ -976,13 +976,13 @@
   {
     "route": "autoschluessel/fahrzeug-nicht-gefunden",
     "headline": "Fahrzeug nicht gefunden? Anfrage stellen",
-    "subline": "Ihr Fahrzeug ist in unserer Suche nicht dabei? Senden Sie uns Fahrzeugdaten, Fahrzeugschein, drei Fotos des Schlüssels und eine kurze Beschreibung.",
+    "subline": "Ihr Fahrzeug ist in unserer Suche nicht dabei? Senden Sie uns Fahrzeugdaten, Fahrzeugschein und drei Fotos des Schlüssels. Eine kurze Beschreibung ist freiwillig.",
     "intro": "",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Fahrzeug nicht gefunden: Anfrage",
-      "description": "Ihr Fahrzeug ist nicht in unserer Suche? Senden Sie Marke, Modell, Baujahr, Fahrzeugschein, drei Fotos des Schlüssels und eine kurze Beschreibung.",
+      "description": "Ihr Fahrzeug ist nicht in unserer Suche? Senden Sie Marke, Modell, Baujahr, Fahrzeugschein und drei Fotos des Schlüssels. Wir prüfen es einzeln.",
       "internalLinks": [
         {
           "href": "/autoschluessel",

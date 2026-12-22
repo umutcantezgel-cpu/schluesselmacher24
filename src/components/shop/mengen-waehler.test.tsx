@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
+import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -67,6 +67,20 @@ describe('MengenWaehler (Markup)', () => {
     expect(feld).not.toContain('bg-surface');
   });
 
+  it('steht symmetrisch: gleich breite Knöpfe um das Zahlfeld, am Telefon über die ganze Zeile (REQ-17)', () => {
+    const html = renderToStaticMarkup(<MengenWaehler wert={7} beiAenderung={() => {}} />);
+    const [minus, plus] = (html.match(/<button[^>]*>/g) ?? []).map(klassen);
+    expect(minus).toEqual(plus);
+    // Reihenfolge Minus, Zahlfeld, Plus; der Abstand kommt für beide Seiten aus derselben Lücke.
+    expect(html.search(/verringern/)).toBeLessThan(html.indexOf('<input'));
+    expect(html.indexOf('<input')).toBeLessThan(html.search(/erhöhen/));
+    // Unter 454 px füllt die Gruppe ihre Zeile, und nur das Zahlfeld wächst: Mitte der Zahl = Mitte der Spalte.
+    const gruppe = klassen(html);
+    expect(gruppe).toEqual(expect.arrayContaining(['items-center', 'gap-2', 'max-[454px]:w-full']));
+    expect(klassen(html.match(/<span[^>]*>/)?.[0] ?? '')).toContain('max-[454px]:flex-1');
+    for (const k of minus) expect(k).not.toMatch(/^(?:max-\[454px\]:)?(?:flex-1|grow|w-full)$/);
+  });
+
   it('zeigt den Tastaturfokus am Rahmen: als Ring und als Kontur für den Kontrastmodus', () => {
     const html = renderToStaticMarkup(<MengenWaehler wert={7} beiAenderung={() => {}} />);
     const rahmen = klassen(html.match(/<span[^>]*>/)?.[0] ?? '');
@@ -118,6 +132,36 @@ describe('MengenWaehler (Bedienung)', () => {
     expect(aenderung).toHaveBeenLastCalledWith(10);
     act(() => tippen(feld, '0'));
     expect(aenderung).toHaveBeenLastCalledWith(1);
+  });
+
+  it('markiert die Zahl beim Fokus und bei jedem Klick: 1 anklicken, 10 tippen ergibt 10, nicht 110 (REQ-27)', () => {
+    function Probe() {
+      const [menge, setMenge] = useState(1);
+      return <MengenWaehler wert={menge} max={20} beiAenderung={setMenge} />;
+    }
+    act(() => root.render(<Probe />));
+    const feld = container.querySelector<HTMLInputElement>('input[aria-label="Menge"]')!;
+    // Wie der Browser: Ein Zeichen ersetzt die Markierung, danach steht die Schreibmarke dahinter.
+    const taste = (zeichen: string) => {
+      const von = feld.selectionStart ?? feld.value.length;
+      const bis = feld.selectionEnd ?? feld.value.length;
+      act(() => tippen(feld, feld.value.slice(0, von) + zeichen + feld.value.slice(bis)));
+      feld.setSelectionRange(von + 1, von + 1);
+    };
+    const klicken = () =>
+      act(() => {
+        feld.setSelectionRange(feld.value.length, feld.value.length);
+        feld.focus();
+        feld.click();
+      });
+    klicken();
+    taste('1');
+    taste('0');
+    expect(feld.value).toBe('10');
+    // Zweiter Klick in das schon aktive Feld: Auch dann ersetzt die neue Zahl die alte.
+    klicken();
+    taste('2');
+    expect(feld.value).toBe('2');
   });
 
   it('lässt keine Buchstaben in das Zahlfeld und ruft bei leerem Feld nichts auf', () => {

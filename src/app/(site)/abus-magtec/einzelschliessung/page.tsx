@@ -5,6 +5,7 @@ import { getAbusMagtec, getCollection, getPageContent, getSettings } from '@/lib
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import { PROCESS_LABELS } from '@/lib/navigation';
+import { kontakt } from '@/lib/rechtliches/firma';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const WEITERFUEHREND = [
   { href: '/abus-magtec#messen', label: 'Zylinder richtig ausmessen' },
   { href: '/abus-magtec#preise', label: 'So setzt sich der Preis zusammen' },
-  { href: '/abus-magtec/gleichschliessend', label: 'Mehrere Türen mit einem Schlüssel: gleichschließende Gruppe' },
+  { href: '/abus-magtec/sperrschliessung', label: 'Mehrere Türen mit einem Schlüssel: Sperrschließung' },
   { href: '/schliessanlagen', label: 'Größeres Vorhaben? Zu den Schließanlagen' },
   { href: '/service-und-termin/kontakt', label: 'Frage zur Zusammenstellung stellen' },
 ];
@@ -66,7 +67,12 @@ export default async function MagtecEinzelSeite() {
       />
 
       <Section tight>
-        <MagtecEinzelKonfigurator daten={daten} messhilfe={katalog.measuringInfo} hilfe={hilfeAus(settings)} />
+        <MagtecEinzelKonfigurator
+          daten={daten}
+          messhilfe={katalog.measuringInfo}
+          hilfe={hilfeAus(settings)}
+          sonderanfrage={{ email: kontakt(settings.company).email, whatsapp: settings.company.whatsapp }}
+        />
       </Section>
 
       {/* Zusatzabstand, damit die feste Ablauf-Navigation nichts verdeckt. */}

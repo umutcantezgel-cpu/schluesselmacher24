@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import type { InfoHint, SummarySection, UploadRef } from '@/lib/types';
@@ -10,6 +11,7 @@ import { aktionMelden } from '@/lib/statistik';
 import { Alert } from '@/components/ui/alert';
 import { InfoTip } from '@/components/ui/info-tip';
 import { hinweisMitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
@@ -212,14 +214,6 @@ const HINT_APP: InfoHint = {
     + 'Ohne beides bleibt die Anlage vor Ort bedienbar, aber nicht aus der Ferne.',
 };
 
-const HINT_BUDGET: InfoHint = {
-  title: 'Wozu die Angabe dient',
-  body:
-    'Die Angabe ist freiwillig und wird nicht als Preis verstanden. Sie hilft uns, den Vorschlag '
-    + 'passend zu dimensionieren und sinnvolle Ausbaustufen vorzuschlagen. Den Preis nennen wir '
-    + 'erst nach der Prüfung.',
-};
-
 const HINT_ON_SITE: InfoHint = {
   title: 'Warum ein Vor-Ort-Termin hilft',
   body:
@@ -274,9 +268,9 @@ const STEPS: FlowStep[] = [
   },
   {
     id: 'rahmen',
-    short: 'Rahmen',
-    title: 'Budgetrahmen und Vor-Ort-Termin',
-    hint: 'Beides ist optional und dient nur der Einordnung.',
+    short: 'Termin',
+    title: 'Termin vor Ort',
+    hint: 'Sagen Sie uns, ob wir uns Ihr Objekt ansehen sollen.',
   },
   {
     id: 'kontakt',
@@ -308,7 +302,6 @@ type CheckData = {
   wifi: string;
   appControl: string;
   logging: string;
-  budget: string;
   onSite: string;
   timeWish: string;
   salutation: string;
@@ -339,7 +332,6 @@ const INITIAL: CheckData = {
   wifi: '',
   appControl: '',
   logging: '',
-  budget: '',
   onSite: '',
   timeWish: '',
   salutation: '',
@@ -534,9 +526,8 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
         ],
       },
       {
-        title: 'Rahmen',
+        title: 'Termin vor Ort',
         rows: [
-          { label: 'Budgetrahmen', value: data.budget.trim() || 'Keine Angabe' },
           { label: 'Vor-Ort-Termin', value: labelOf(ON_SITE_OPTIONS, data.onSite) },
           { label: 'Zeitliche Vorstellung', value: data.timeWish.trim() || 'Keine Angabe' },
         ],
@@ -546,7 +537,7 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
         rows: [
           {
             label: 'Name',
-            value: [data.salutation, data.firstName, data.lastName].filter(Boolean).join(' ').trim(),
+            value: nameMitAnrede(data.salutation, data.firstName, data.lastName),
           },
           { label: 'Firma', value: data.company.trim() || 'Keine Angabe' },
           { label: 'E-Mail', value: data.email.trim() },
@@ -991,25 +982,9 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
         </div>
       )}
 
-      {/* 8 Budget und Vor-Ort-Termin */}
+      {/* 8 Termin vor Ort */}
       {flow.step?.id === 'rahmen' && (
         <div className="space-y-5">
-          <Field
-            label="Budgetrahmen"
-            hint="Freiwillige Angabe in eigenen Worten, zum Beispiel eine Größenordnung oder eine Obergrenze."
-            info={HINT_BUDGET}
-          >
-            {({ id, describedBy }) => (
-              <TextInput
-                id={id}
-                aria-describedby={describedBy}
-                value={data.budget}
-                onChange={(event) => flow.set('budget', event.target.value)}
-                placeholder="Optional"
-              />
-            )}
-          </Field>
-
           <fieldset>
             <legend className="mb-3 flex items-center gap-2 text-small font-semibold text-foreground">
               Vor-Ort-Termin anfragen? (Pflichtangabe)
@@ -1050,20 +1025,7 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
       {flow.step?.id === 'kontakt' && (
         <div className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede">
-              {({ id, describedBy }) => (
-                <Select
-                  id={id}
-                  aria-describedby={describedBy}
-                  value={data.salutation}
-                  onChange={(event) => flow.set('salutation', event.target.value)}
-                >
-                  <option value="">Ohne Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={data.salutation} onAendern={(wert) => flow.set('salutation', wert)} />
 
             <Field label="Firma" hint="Nur bei gewerblichen Objekten nötig.">
               {({ id, describedBy }) => (
@@ -1238,7 +1200,7 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
 
           <Alert tone="info" title="Was danach passiert">
             Wir prüfen Ihre Angaben und melden uns mit einer Einschätzung und den nächsten
-            Schritten. Sie erhalten eine Vorgangsnummer, über die Sie den Stand abrufen können. Ein
+            Schritten. Sie erhalten eine Vorgangsnummer, mit der Sie den Stand ansehen können. Ein
             Preis wird erst nach der Prüfung genannt.
           </Alert>
         </div>

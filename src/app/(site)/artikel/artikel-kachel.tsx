@@ -1,6 +1,7 @@
 import { artikelAnfragePfad, artikelPfad, preisAb, preisAbText } from '@/lib/artikel';
 import { gepflegt } from '@/lib/codelinie';
 import { formatCents, formatNumber } from '@/lib/format';
+import { PANIKSCHLOSS_SLUG } from '@/lib/shop/panikfunktionen';
 import type { StandardArticle } from '@/lib/types';
 import { artikelVerfuegbarkeit } from '@/lib/varianten';
 import { ButtonLink } from '@/components/ui/button';
@@ -46,11 +47,19 @@ function staffelZeile(preis: ReturnType<typeof preisAb>): string | null {
 /**
  * Handlung der Kaufkarte (A-110, Plan E1-02), allein aus den Daten: Schnellkauf mit einem Stück für lieferbare
  * Artikel ohne Ausführungswahl (Beispiele mit gesperrtem Knopf und Grund), „Ausführung wählen“ bei Varianten,
- * „Anfragen“ bei Artikeln auf Anfrage. Fahrzeugteile führen zur Artikelseite, bis die Nachweisfrage geklärt ist
+ * „Anfragen“ bei Artikeln auf Anfrage, „Panikfunktion wählen“ beim Panikschloss: Die Wahl steht auf seiner Seite und
+ * geht von dort mit in die Anfrage (REQ-52). Fahrzeugteile führen zur Artikelseite, bis die Nachweisfrage geklärt ist
  * (R13); nicht Lieferbares zeigt nur die Verfügbarkeit.
  */
 function kartenHandlung(article: ListenArtikel, verfuegbarkeit: ReturnType<typeof artikelVerfuegbarkeit>, bildUrl?: string) {
   const zurSeite = artikelPfad(article.slug);
+  if (verfuegbarkeit === 'auf-anfrage' && article.slug === PANIKSCHLOSS_SLUG) {
+    return (
+      <ButtonLink href={zurSeite} variant="outline" size="lg" fullWidth aria-label={`Panikfunktion wählen: ${article.name}`}>
+        Panikfunktion wählen
+      </ButtonLink>
+    );
+  }
   if (verfuegbarkeit === 'auf-anfrage') {
     return (
       <ButtonLink href={artikelAnfragePfad(article.name)} variant="outline" size="lg" fullWidth prefetch={false}>

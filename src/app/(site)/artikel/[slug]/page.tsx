@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { EIGENE_ARTIKELSEITEN } from '@/lib/artikel-seiten';
 import { artikelWissen } from '@/lib/shop/artikel-wissen';
 import { HERSTELLERANGABEN_STAND, herstellerangaben } from '@/lib/shop/herstellerangaben';
+import { PANIKSCHLOSS_SLUG } from '@/lib/shop/panikfunktionen';
 import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 
 import {
@@ -49,6 +50,7 @@ import { VerfuegbarkeitHinweis } from '../../schluessel-nach-code/verfuegbarkeit
 import { GEHAEUSE_ANFRAGE_PFAD, TEILE_PFAD } from '../../autoschluessel/gehaeuse/teile/ansicht';
 
 import { artikelVerfuegbarkeit, hatVarianten, startVariante, variantenOhneBild, varianteVerfuegbarkeit } from '@/lib/varianten';
+import { versandpartnerSatz } from '@/lib/versand/versandpartner';
 import { typenZusammen } from '@/lib/wortfugen';
 
 import { WeiterLinks } from '../artikel-ansicht';
@@ -56,6 +58,7 @@ import { WeiterLinks } from '../artikel-ansicht';
 import { ArtikelGalerie, FOTO_RAHMEN, HAUPTBILD_SIZES, type GalerieFoto } from './artikel-galerie';
 import { ArtikelKauf } from './artikel-kauf';
 import { ArtikelWahl } from './artikel-wahl';
+import { PanikfunktionWahl } from './panikfunktion-wahl';
 
 interface ArtikelSeiteProps {
   /** In Next.js 16 sind Routenparameter ein Promise. */
@@ -323,6 +326,8 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                       </>
                     }
                   />
+                ) : eigene === 'auf-anfrage' && article.slug === PANIKSCHLOSS_SLUG ? (
+                  <PanikfunktionWahl artikel={article.name} uebersicht={uebersicht} />
                 ) : (
                   <VerfuegbarkeitHinweis
                     verfuegbarkeit={eigene}
@@ -392,8 +397,9 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
             <section aria-labelledby="versand-titel">
               <SectionHeading id="versand-titel" title="Versand" className="mb-4" />
               <p className="prose-sm24">
+                {/* DHL steht unabhängig davon, was die Beschreibungen der Versandarten sagen (REQ-49). */}
                 {bestellbar
-                  ? 'Die Versandart wählen Sie im Warenkorb.'
+                  ? [versandpartnerSatz(versandarten), 'Die Versandart wählen Sie im Warenkorb.'].filter(Boolean).join(' ')
                   : verfuegbarkeit === 'auf-anfrage'
                     ? 'Diesen Artikel legen Sie nicht in den Warenkorb. Sie fragen ihn bei uns an.'
                     : 'Diesen Artikel können Sie zurzeit nicht bestellen. Ist er lieferbar, wählen Sie die Versandart im Warenkorb.'}
@@ -451,7 +457,7 @@ function VariantenTabelle({ article }: { article: StandardArticle }) {
   const varianten = article.varianten ?? [];
   const mitNummer = varianten.some((v) => v.artikelnummer);
   return (
-    <div className="table-scroll mt-6">
+    <div className="table-scroll mt-6" tabIndex={0} role="region" aria-label={`Varianten von ${article.name}, seitlich rollbar`}>
       <table className="w-full border-collapse text-small">
         <caption className="sr-only">Varianten von {article.name} mit Preis je Stück und Verfügbarkeit.</caption>
         <thead>

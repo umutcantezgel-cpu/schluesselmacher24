@@ -148,18 +148,18 @@ export const NAV_AREAS: NavArea[] = [
     key: 'schliessanlagen',
     label: 'Schließanlagen',
     href: '/schliessanlagen',
-    summary: 'Von der Gleichschließung bis zur Generalhauptschlüsselanlage.',
+    summary: 'Von der Hauptschlüsselanlage bis zur Generalhauptschlüsselanlage.',
     process: 'projektkonfigurator',
     highlight: {
       href: '/schliessanlagen/konfigurator',
       label: 'Schließanlage konfigurieren',
-      description: 'Strukturierte Planung in zehn Blöcken',
+      description: 'Schritt für Schritt zum Angebot',
     },
     columns: [
       {
         title: 'Systeme',
         links: [
-          { href: '/schliessanlagen#systeme', label: 'Systeme im Vergleich', description: 'Gleichschließung, Z, HS, GHS' },
+          { href: '/schliessanlagen#systeme', label: 'Systeme im Vergleich', description: 'HS, GHS und erweiterbare Anlage' },
           { href: '/schliessanlagen/konfigurator', label: 'Projektkonfigurator', description: 'Für Haus, Betrieb und Verwaltung' },
           { href: '/ratgeber/welche-schliessanlage-passt', label: 'Welche Anlage passt?', description: 'Entscheidungshilfe' },
           { href: '/schliessanlagen#nachbestellen', label: 'Schlüssel nachbestellen', description: 'Mit Sicherungskarte' },
@@ -244,7 +244,6 @@ export const NAV_AREAS: NavArea[] = [
         title: 'Weiteres',
         links: [
           { href: '/sicherheitstechnik/smarte-funktionen', label: 'Smart-Home-Sicherheitsfunktionen' },
-          { href: '/sicherheitstechnik/panik-und-alarmtaster', label: 'Panik- und Alarmtaster' },
           { href: '/sicherheitstechnik/kombinierte-konzepte', label: 'Kombinierte Konzepte' },
           { href: '/ratgeber/einbruchschutz-wo-anfangen', label: 'Wo sinnvoll anfangen?' },
         ],
@@ -414,37 +413,32 @@ const GRUPPEN_AUFBAU: ReadonlyArray<{
 ];
 
 /* ==========================================================================
-   Kaufwege im Menü (A-119, V-01): BKS PZ 88 und der Schließplan stehen in der Gruppe „Sperrschließungen“
+   Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 stehen in der Gruppe „Sperrschließungen“
    nur, wenn sie gerade als Kaufkarte erscheinen. Die Bedingungen prüft `menueKaufwege()` im Kaufabschnitt
    (src/components/shop/zylinder-kauf-abschnitt.tsx); das Layout reicht das Ergebnis hierher. Ohne Angabe
    bleibt das Menü wie bisher (kein Versprechen ohne Kaufkarte, R4).
    ========================================================================== */
 
-/** Welche Kaufwege das Menü zeigen darf; beide aus denselben Bedingungen wie ihre Kaufkarten. */
+/** Welche Kaufwege das Menü zeigen darf; jeder aus denselben Bedingungen wie seine Kaufkarte. */
 export interface MenueKaufwege {
   /** BKS PZ 88 mit freigegebenen Preisen bei sichtbarer Zylinder-Kategorie. */
   bks: boolean;
-  /** Schließplan mit Preis in den Warenkorb (bestellbare Bauform, keine Hersteller im Katalog). */
-  schliessplan: boolean;
   /** ABUS Magtec.1500 mit freigegebenen Preisen (A-121); fehlt die Angabe, steht es nicht im Menü. */
   magtec?: boolean;
 }
 
-/** Systemseite ABUS Magtec.1500 mit Einzelschließung und gleichschließender Gruppe. */
+/** Systemseite ABUS Magtec.1500 mit Einzelschließung und Sperrschließung (mit Sicherungskarte, REQ-22). */
 export const ABUS_MAGTEC_HREF = '/abus-magtec';
 
-/** Systemseite BKS PZ 88 mit Einzel- und Sperrschließung. */
+/** Systemseite BKS PZ 88 mit Einzel- und Gleichschließung (ohne Sicherungskarte, REQ-22). */
 export const BKS_PZ88_HREF = '/bks-pz-88';
-/** Planer „Schließplan selbst anlegen“; der Kaufabschnitt übernimmt die Adresse als `SCHLIESSPLAN_PFAD`. */
-export const SCHLIESSPLAN_HREF = '/schliessanlagen/konfigurator/schliessplan';
 
 /** Spalte „Direkt bestellen“ der Gruppe „Sperrschließungen“; ohne freien Kaufweg keine Spalte. */
 export function kaufSpalte(kauf: MenueKaufwege | undefined): NavColumn | null {
   if (!kauf) return null;
   const links: NavLink[] = [
-    ...(kauf.bks ? [{ href: BKS_PZ88_HREF, label: 'BKS PZ 88', description: 'Einzel- oder Sperrschließung' }] : []),
-    ...(kauf.magtec ? [{ href: ABUS_MAGTEC_HREF, label: 'ABUS Magtec.1500', description: 'Einzeln oder gleichschließend' }] : []),
-    ...(kauf.schliessplan ? [{ href: SCHLIESSPLAN_HREF, label: 'Schließplan selbst anlegen', description: 'Türen und Schlüssel anlegen' }] : []),
+    ...(kauf.bks ? [{ href: BKS_PZ88_HREF, label: 'BKS PZ 88', description: 'Einzeln oder gleichschließend' }] : []),
+    ...(kauf.magtec ? [{ href: ABUS_MAGTEC_HREF, label: 'ABUS Magtec.1500', description: 'Einzeln oder als Sperrschließung' }] : []),
   ];
   return links.length > 0 ? { title: 'Direkt bestellen', links } : null;
 }

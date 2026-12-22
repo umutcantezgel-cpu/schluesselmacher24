@@ -34,7 +34,7 @@ const SPERR: Bestellung = {
       uid: 'g1',
       name: 'Haus',
       schluessel: 5,
-      zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-standard', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }],
+      zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }],
     },
   ],
 };
@@ -78,12 +78,12 @@ describe('Warenkorb mit BKS PZ 88', () => {
   it('zeigt die Zusammenstellung mit dem Preis aus der Preisliste, nicht aus dem Browser', () => {
     useCartStore.getState().addPz88(SPERR, 1);
     rendern();
-    expect(text()).toContain('BKS PZ 88 Sperrschließung');
-    expect(text()).toContain('2 Zylinder · eine Schließgruppe · 5 Schlüssel');
+    expect(text()).toContain('BKS PZ 88 gleichschließend');
+    expect(text()).toContain('2 Zylinder · alle mit demselben Schlüssel · 5 Schlüssel');
     expect(text()).toContain('Haus · Haustür');
-    expect(text()).toContain('BKS-Servicetyp 8890');
+    expect(text()).toContain('BKS-Servicetyp 8893');
     expect(text()).toContain('außen 31 mm / innen 31 mm');
-    expect(text()).toContain(euro(2 * 2990 + 2 * 1490));
+    expect(text()).toContain(euro(2 * 3490 + 2 * 790));
     expect(behaelter.querySelector('a[href="/kasse"]')).not.toBeNull();
   });
 
@@ -99,5 +99,27 @@ describe('Warenkorb mit BKS PZ 88', () => {
     expect(text()).toContain('Diese Zusammenstellung ist so nicht bestellbar');
     expect(text()).toContain('Eine Position ist derzeit nicht bestellbar');
     expect(behaelter.querySelector('a[href="/kasse"]')).toBeNull();
+  });
+
+  it('sperrt alte Warenkörbe ohne Gefahrenfunktion und mit zwei Schließgruppen (REQ-23, REQ-29)', () => {
+    const [gruppe] = SPERR.weg === 'sperr' ? SPERR.gruppen : [];
+    useCartStore.getState().addPz88({ weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 31, innenMm: 31, menge: 1, schluessel: 3 }] }, 2990);
+    useCartStore.getState().addPz88({ weg: 'sperr', gruppen: [gruppe, { ...gruppe, uid: 'g2' }] }, 1);
+    rendern();
+    expect(text()).toContain('Diese Ausführung gibt es bei BKS PZ 88 nicht.');
+    expect(text()).toContain('Eine Zusammenstellung hat immer genau eine Schließung.');
+    expect(behaelter.querySelector('a[href="/kasse"]')).toBeNull();
+  });
+
+  it('zeigt die Stulpschraube als unverbindlichen Wunsch außerhalb der Summe (REQ-31)', () => {
+    if (SPERR.weg !== 'sperr') throw new Error('Testkorb');
+    const [gruppe] = SPERR.gruppen;
+    const mit: Bestellung = { weg: 'sperr', gruppen: [{ ...gruppe, zylinder: gruppe.zylinder.map((z) => ({ ...z, stulpschraube: { laengeMm: 55 } })) }] };
+    useCartStore.getState().addPz88(mit, 1);
+    rendern();
+    expect(text()).toContain('Haus · Haustür · Stulpschraube');
+    expect(text()).toContain('Länge wie die alte Schraube, 55 mm · unverbindlicher Wunsch');
+    expect(text()).toContain(euro(2 * 3490 + 2 * 790));
+    expect(behaelter.querySelector('a[href="/kasse"]')).not.toBeNull();
   });
 });

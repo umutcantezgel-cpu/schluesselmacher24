@@ -169,6 +169,13 @@ describe('Kundenservice: Häufige Fragen', () => {
     expect(erreichbar?.antwort.join(' ')).toContain(erreichbarkeitSatz(erreichbarkeit(settings)));
   });
 
+  it('nennt DHL als Versandpartner bei Lieferungen, nicht bei reiner Abholung (REQ-49)', () => {
+    const antwort = (shipping: Settings['shipping']) =>
+      alleFragen(kundenserviceFragen({ ...settings, shipping }, { zahlarten: null })).find((frage) => frage.id === 'versandarten')?.antwort.join(' ');
+    expect(antwort(settings.shipping)).toContain('Wir versenden Ihre Bestellung mit DHL.');
+    expect(antwort(settings.shipping.filter((option) => option.id === 'abholung'))).not.toContain('DHL');
+  });
+
   it('lässt Antworten aus den eingebauten AGB weg, wenn eine eigene Fassung gilt', () => {
     const ohneAgb = alleFragen(kundenserviceFragen(mitEigenerFassung('terms'), { zahlarten: [] })).map((frage) => frage.id);
     for (const kennung of ['shop-bestellen', 'vertrag', 'anfrage-verbindlich', 'liefergebiet', 'abholung', 'lieferzeit', 'code-falsch', 'widerrufsrecht', 'mangel']) {

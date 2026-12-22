@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { getBildstellen, getCollection, getFahrzeugkatalog, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
+import { platzDerMarke } from '@/bilder/medienstellen';
 import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
@@ -25,6 +26,7 @@ import { kontakt } from '@/lib/rechtliches/firma';
 import { ButtonLink } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { Medienbild } from '@/components/ui/medienbild';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import {
   KeyKindBadges,
@@ -90,8 +92,10 @@ export default async function MakePage(props: PageProps) {
   // Alle Modellreihen der Marke aus dem Katalog (FZ-12): gepflegte zuerst, mit Bestand, Generationen und Ziel.
   // Keine Seite je Reihe (R2, R3), keine Preise für Katalogreihen (R9).
   const modellreihen = modellreihenDerMarke(katalog, make);
-  // Foto nur vom Inhaber (E08): Ohne Foto bleibt der Bildrahmen weg, statt einen leeren Platzhalter zu zeigen (R7, R12).
+  // Foto des Inhabers (E08), sonst der Platz der Marke im Medien-Paket (REQ-02): Fahrzeug ohne Markenzeichen (R12), bis
+  // zur Lieferung die Schlüsselarten. Eine Marke ohne Foto und ohne Platz bleibt ohne Bild, nie ein leerer Rahmen.
   const markenFoto = make.image ? fotoDerStelle(make.image) : undefined;
+  const markenPlatz = platzDerMarke(make.slug);
   // Fachbegriffe zu allen Schlüsselarten der Marke (M6-T09), dieselben Sätze wie im Lexikon.
   const wissen = fahrzeugWissen(keyKindsOfMake(make), make.models.some((m) => m.requiresVehicleOnSite));
   const [toneEinordnung, toneModelle, toneReihen, toneWissen, toneWeiter] = wechselndeFlaechen(
@@ -104,7 +108,7 @@ export default async function MakePage(props: PageProps) {
   const models = [...make.models].sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const kinds = keyKindsOfMake(make);
   const onSiteCount = models.filter((m) => m.requiresVehicleOnSite).length;
-  // Preise je Modell wie im Termin-Assistenten; Vorlauf über alle Modelle und Leistungen. Die Anzahlung gehört zur
+  // Preise je Modell aus den Preisregeln; Vorlauf über alle Modelle und Leistungen. Die Anzahlung gehört zur
   // verbindlichen Buchung nach der Freigabe: deren Vorschlag aus den Einstellungen, nie aus den Preisregeln (B28-AUTO-01B).
   const preiseJeModell = new Map(
     models.map((model) => [model.id, leistungsPreise(make, model, { services, rules, booking: settings.booking })]),
@@ -149,7 +153,7 @@ export default async function MakePage(props: PageProps) {
         art="erzaehl"
         eyebrow="Fahrzeugmarke"
         title={`Autoschlüssel für ${markeImTitel}`}
-        lead={`Für ${aufzaehlung(models.map((m) => m.name))} sehen Sie Baujahre, Schlüsselarten und Preise. Es sind dieselben Preise wie bei der Terminanfrage.`}
+        lead={`Für ${aufzaehlung(models.map((m) => m.name))} sehen Sie Baujahre, Schlüsselarten und Preise. Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.`}
         crumbs={crumbs}
         actions={
           <ButtonLink href={`/autoschluessel/anfrage?marke=${make.slug}`} pfeil>
@@ -220,10 +224,14 @@ export default async function MakePage(props: PageProps) {
             </div>
           </div>
 
-          {markenFoto && (
+          {markenFoto ? (
             <div className="lg:col-span-5">
               <Bildrahmen foto={markenFoto} ratio="4/3" sizes="(min-width: 1024px) 503px, 100vw" />
             </div>
+          ) : (
+            markenPlatz && (
+              <Medienbild id={markenPlatz} statt="L01" sizes="(min-width: 1024px) 503px, calc(100vw - 56px)" className="lg:col-span-5" />
+            )
           )}
         </div>
       </Section>
@@ -368,7 +376,7 @@ export default async function MakePage(props: PageProps) {
           telefon={kontakt(settings.company).telefon}
           erreichbarkeit={erreichbarkeit(settings)}
           href={anfrageHref({ marke: make.name })}
-          satz={`Die Liste zeigt nicht jede Baureihe und Ausstattung. Ist Ihr ${make.name} nicht dabei, senden Sie uns trotzdem eine Anfrage. Wir brauchen Fahrzeugdaten, Fahrzeugschein, drei Fotos Ihres Schlüssels und eine kurze Beschreibung. Sind alle Schlüssel verloren, entfallen die Fotos.`}
+          satz={`Die Liste zeigt nicht jede Baureihe und Ausstattung. Ist Ihr ${make.name} nicht dabei, senden Sie uns trotzdem eine Anfrage. Wir brauchen Fahrzeugdaten, Fahrzeugschein und drei Fotos Ihres Schlüssels, eine kurze Beschreibung ist freiwillig. Sind alle Schlüssel verloren, entfallen die Fotos.`}
           // Auf grauer Fläche wäre der graue Kasten unsichtbar und sein Innenabstand sähe wie ein verrutschter Rand aus.
           className={cn('mt-6', toneModelle === 'muted' && 'bg-surface')}
         />
@@ -395,7 +403,7 @@ export default async function MakePage(props: PageProps) {
             <SectionHeading
               id="make-weiter"
               title="Der nächste Schritt"
-              lead={`Wählen Sie Ihr ${make.name}-Modell und laden Sie Fahrzeugschein und Schlüsselfotos hoch. Sind alle Schlüssel verloren, entfallen die Fotos. Den Preis oder Preisrahmen sehen Sie vor der Buchung.`}
+              lead={`Wählen Sie Ihr ${make.name}-Modell und laden Sie Fahrzeugschein und Schlüsselfotos hoch. Sind alle Schlüssel verloren, entfallen die Fotos. Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.`}
             />
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={`/autoschluessel/anfrage?marke=${make.slug}`} size="lg" pfeil>

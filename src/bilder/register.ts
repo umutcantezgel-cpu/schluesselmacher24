@@ -78,8 +78,6 @@ import bildK33 from './kategorien/sm24-k33-bandseitensicherung.webp';
 import bildK34 from './kategorien/sm24-k34-tuerschliesser-oben.webp';
 import bildK35 from './kategorien/sm24-k35-bodentuerschliesser.webp';
 import bildK37 from './kategorien/sm24-k37-panikstange.webp';
-import bildK38 from './kategorien/sm24-k38-notausgang-stossplatte.webp';
-import bildK39 from './kategorien/sm24-k39-fluchttueranlage.webp';
 import bildK40 from './kategorien/sm24-k40-wechselgarnitur.webp';
 import bildK41 from './kategorien/sm24-k41-schutzbeschlag.webp';
 import bildK42 from './kategorien/sm24-k42-elektronischer-beschlag.webp';
@@ -132,7 +130,6 @@ import bildL41 from './leistungen/sm24-l41-sicherheit-alarm.webp';
 import bildL42 from './leistungen/sm24-l42-sicherheit-aussenhaut.webp';
 import bildL43 from './leistungen/sm24-l43-sicherheit-mechanisch.webp';
 import bildL44 from './leistungen/sm24-l44-sicherheit-smart.webp';
-import bildL45 from './leistungen/sm24-l45-sicherheit-paniktaster.webp';
 import bildL46 from './leistungen/sm24-l46-sicherheit-konzept.webp';
 import bildL47 from './leistungen/sm24-l47-kopf-motorrad.webp';
 import bildL48 from './leistungen/sm24-l48-kopf-roller.webp';
@@ -907,24 +904,6 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Innenseite einer grauen Stahltür mit waagerechter Panikstange',
     symbolbild: true,
   },
-  K38: {
-    id: 'K38',
-    datei: bildK38,
-    pfad: 'src/bilder/kategorien/sm24-k38-notausgang-stossplatte.webp',
-    breite: 1200,
-    hoehe: 900,
-    alt: 'Innenseite einer Tür mit Stoßplatte für den Notausgang',
-    symbolbild: true,
-  },
-  K39: {
-    id: 'K39',
-    datei: bildK39,
-    pfad: 'src/bilder/kategorien/sm24-k39-fluchttueranlage.webp',
-    breite: 1200,
-    hoehe: 900,
-    alt: 'Fluchttür mit grünem Auslöseelement an der Wand daneben',
-    symbolbild: true,
-  },
   K40: {
     id: 'K40',
     datei: bildK40,
@@ -1391,15 +1370,6 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Smartphone mit einer Sicherheitsanwendung auf einer Konsole im Eingangsbereich',
-    symbolbild: false,
-  },
-  L45: {
-    id: 'L45',
-    datei: bildL45,
-    pfad: 'src/bilder/leistungen/sm24-l45-sicherheit-paniktaster.webp',
-    breite: 1920,
-    hoehe: 1440,
-    alt: 'Paniktaster mit rotem Druckknopf an einer hellen Wand',
     symbolbild: false,
   },
   L46: {

@@ -11,12 +11,14 @@ import { aktionMelden } from '@/lib/statistik';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AnredeFeld } from '@/components/forms/anrede';
+import { AufmassHinweis } from '@/components/forms/aufmass-hinweis';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
-import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
+import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
 import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { SummaryList } from '@/components/layout/summary-list';
@@ -385,6 +387,7 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
       {/* 1 Objekt */}
       {schritt === 'objekt' && (
         <div className="space-y-6">
+          <AufmassHinweis position="anfang" />
           <Auswahl
             frage="Art des Objekts"
             sichtbar={false}
@@ -780,6 +783,7 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
             multiple
             maxFiles={6}
           />
+          <AufmassHinweis position="mitte" />
         </div>
       )}
 
@@ -913,20 +917,7 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
             </p>
 
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
-              <Field label="Anrede">
-                {({ id, describedBy }) => (
-                  <Select
-                    id={id}
-                    aria-describedby={describedBy}
-                    value={data.anrede}
-                    onChange={(event) => set('anrede', event.target.value)}
-                  >
-                    <option value="">Keine Angabe</option>
-                    <option value="Frau">Frau</option>
-                    <option value="Herr">Herr</option>
-                  </Select>
-                )}
-              </Field>
+              <AnredeFeld wert={data.anrede} onAendern={(wert) => set('anrede', wert)} />
 
               <Field label="Firma" hint="Nur bei gewerblichen Vorhaben nötig.">
                 {({ id, describedBy }) => (
@@ -1076,6 +1067,8 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
               )}
             </Field>
           </section>
+
+          <AufmassHinweis position="ende" />
 
           <Alert tone="legal" title="Zu Ihren Angaben">
             <p>

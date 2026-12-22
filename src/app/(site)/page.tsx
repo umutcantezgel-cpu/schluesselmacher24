@@ -16,6 +16,8 @@ import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { AUFGABEN } from '@/lib/start/aufgaben';
 import { START_KATEGORIEN } from '@/lib/start/kategorien';
+import { gelieferteBildId } from '@/bilder/medienstellen';
+import { bildAusRegister } from '@/bilder/register';
 import { ratgeberBild } from '@/lib/ratgeber-bilder';
 import { HUB_FRAGE } from '@/components/hub/intent-hub';
 import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
@@ -27,7 +29,6 @@ import { BandDunkel } from '@/components/layout/band-dunkel';
 import { LADEBEWEGUNG, StartHero } from '@/components/start/start-hero';
 import { EingangVorhang } from '@/components/start/eingang-vorhang';
 import { DirektBestellen } from '@/components/start/direkt-bestellen';
-import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { Bildkarte } from '@/components/ui/bildkarte';
@@ -81,7 +82,7 @@ const TRUST_POINTS = [
     body: 'Vor der Terminbestätigung sagen wir Ihnen, was machbar ist und was es kostet.',
   },
   {
-    title: 'Stand selbst abrufen',
+    title: 'Stand selbst ansehen',
     body: 'Jeder Auftrag bekommt eine Vorgangsnummer. Mit ihr und Ihrer E-Mail-Adresse sehen Sie den Stand selbst nach.',
   },
   {
@@ -90,9 +91,12 @@ const TRUST_POINTS = [
   },
 ];
 
+/** F01 ist noch nicht geliefert: bis dahin das Auto aus dem Medien-Paket (A01) oder der Funkschlüssel K16, nie ein leerer Rahmen. */
+const AUTO_BILD = bildAusRegister('F01') ? 'F01' : (gelieferteBildId('A01') ?? 'K16');
+
 /** Fahrzeugklassen in der Reihenfolge der Bilder F01 bis F06 (Dokument 12, Abschnitt 3.3). */
 const FAHRZEUGKLASSEN = [
-  ['autoschluessel', 'F01'],
+  ['autoschluessel', AUTO_BILD],
   ['motorradschluessel', 'F02'],
   ['roller-und-kleinstfahrzeuge', 'F03'],
   ['e-scooter', 'F04'],
@@ -218,22 +222,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Direkt bestellen nach den Aufgaben-Kacheln (A-110, Plan E1-12): Kaufwege und Standardartikel aus den Daten */}
-      <DirektBestellen
-        anzahlKategorien={anzahlKategorien}
-        zylinder={zeigtZylinderSysteme(hauptKategorien)}
-        lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin direkt bestellen'}
-        bks={bks}
-        bksAb={pz88SeitenAb(bks, artikel)}
-        abus={abus}
-        fotos={fotos}
-        codeAb={codeAb}
-        artikel={sofortArtikel}
-        gzAb={abPreisKatalog(zylinderKatalog)}
-        schliessplan={kaufkarten(['schliessplan'], { bks, katalog: zylinderKatalog })[0]}
-      />
-
-      {/* Kategorieraster: zwölf Wege, Bilder der Familie K (Dokument 08, Abschnitt 6) */}
+      {/* Kategorieraster: zwölf Wege, Bilder der Familie K (Dokument 08, Abschnitt 6); steht vor „Direkt bestellen“ (REQ-01) */}
       <Section labelledBy="kategorien-titel" link={shopLink}>
         <SectionHeading
           id="kategorien-titel"
@@ -249,6 +238,21 @@ export default async function HomePage() {
           ))}
         </ul>
       </Section>
+
+      {/* Direkt bestellen nach „Leistungen und Produkte“ (A-110, Plan E1-12; REQ-01): Kaufwege und Standardartikel aus den Daten. Getönt, damit die Flächen wechseln. */}
+      <DirektBestellen
+        tone="muted"
+        anzahlKategorien={anzahlKategorien}
+        zylinder={zeigtZylinderSysteme(hauptKategorien)}
+        lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin direkt bestellen'}
+        bks={bks}
+        bksAb={pz88SeitenAb(bks, artikel)}
+        abus={abus}
+        fotos={fotos}
+        codeAb={codeAb}
+        artikel={sofortArtikel}
+        gzAb={abPreisKatalog(zylinderKatalog)}
+      />
 
       {/* Autoschlüssel und Fahrzeugklassen mit Ablauf, Eckdaten und Nachweis (Dokument 08, Abschnitt 7) */}
       <Section labelledBy="autoschluessel-titel" link={{ href: '/autoschluessel', label: 'Alle Leistungen' }}>
@@ -353,7 +357,7 @@ export default async function HomePage() {
             kicker="Autoschlüssel"
             titel="Autoschlüssel anfragen"
             href="/autoschluessel/anfrage"
-            text="Kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Für viele Fahrzeuge sehen Sie vorab einen Preis zur Orientierung."
+            text="Kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Den Preis nennen wir Ihnen nach der Prüfung."
             aktion="Fahrzeug wählen"
           />
           {/* C05: Themenzeile und Text aus dem Bestand, je nachdem, ob Codeprodukte im Shop stehen (Dokument 08, Abschnitt 8) */}
@@ -434,6 +438,10 @@ export default async function HomePage() {
             <p className="mt-3 max-w-measure text-lead text-foreground-muted">
               Für Schließanlagen, elektronische Zutrittslösungen und Sicherheitstechnik fragen wir Ihren Bedarf Schritt für
               Schritt ab. Am Ende steht eine Zusammenfassung. Daraus erstellen wir Ihr Angebot.
+            </p>
+            {/* Aussage des Inhabers aus dem Meeting vom 21.12.2026 (REQ-46); nur Text, keine Strukturdaten. */}
+            <p className="mt-3 max-w-measure text-body text-foreground-muted">
+              Große Projekte planen wir auf Wunsch gemeinsam mit den Werken von BKS und ABUS.
             </p>
             <ul className="mt-6 space-y-3">
               {[

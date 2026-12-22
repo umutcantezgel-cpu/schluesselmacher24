@@ -31,6 +31,15 @@ const ZOOM: Record<Uebergang, number> = {
   kasse: 1.35,
 };
 
+/**
+ * Fragt die Seite vor dem Verlassen nach, weil etwas verloren ginge (`useVerlassenWarnung`: gewählte Dateien, nicht
+ * gespeicherter Zwischenstand)? Gefragt wird derselbe Hörer, den der Browser beim Neuladen fragt; eine eigene Meldung
+ * neben ihm könnte davon abweichen.
+ */
+export function fragtVorVerlassen(): boolean {
+  return !window.dispatchEvent(new Event('beforeunload', { cancelable: true }));
+}
+
 interface Blende {
   typ: Uebergang;
   titel: string | null;
@@ -44,6 +53,9 @@ interface Blende {
  * zeichnet sich, dann erst startet `router.push`. Sobald der neue Pfad steht und die Zeichnung fertig ist, öffnet
  * sie sich wieder. Übernimmt ein eigener Handler den Klick (Warenkorb-Schublade, Seitenzahlen), bleibt alles, wie
  * er es will. Nur bei Bewegung „an“; Zurück und Vor, neue Tabs und `router.push` aus dem Code bleiben ohne Blende.
+ *
+ * Gingen beim Verlassen gewählte Dateien verloren, lädt der Klick das Ziel neu, in jeder Bewegungsart: Nur dann stellt
+ * der Browser seine Rückfrage, ein Wechsel innerhalb der App (`router.push`, `<Link>`) verwürfe die Dateien still.
  */
 export function UebergangsBlende() {
   const router = useRouter();
@@ -73,9 +85,11 @@ export function UebergangsBlende() {
     };
 
     const klick = (event: MouseEvent) => {
-      if (zustand.aktiv || html.dataset.bewegung !== 'an') return;
+      if (zustand.aktiv) return;
       const ziel = zielAusKlick(event, window.location);
       if (!ziel) return;
+      const mitRueckfrage = fragtVorVerlassen();
+      if (!mitRueckfrage && html.dataset.bewegung !== 'an') return;
       event.preventDefault();
       // Wehrt danach ein eigener Handler das Ereignis ab, gehört der Klick ihm (etwa die Warenkorb-Schublade).
       let uebernommen = false;
@@ -85,7 +99,9 @@ export function UebergangsBlende() {
         abwehren.call(event);
       };
       window.setTimeout(() => {
-        if (!uebernommen) starten(ziel);
+        if (uebernommen) return;
+        if (mitRueckfrage) window.location.assign(ziel);
+        else starten(ziel);
       }, 0);
     };
 

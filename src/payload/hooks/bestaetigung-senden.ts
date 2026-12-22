@@ -4,6 +4,7 @@ import { vorgangZuSeite } from '../../lib/data/payload-mapping';
 import { formatDateTime } from '../../lib/format';
 import { antwortAdresse, idempotenzSchluessel, sendeVorlage, vorlagenKontext } from '../../lib/mail/versand';
 import { kundeEingang } from '../../lib/mail/vorlagen/kunde-eingang';
+import { schliessplanKopie } from '../../lib/pdf/schliessplan-kopie';
 import { mailKonfiguration } from '../../lib/umgebung';
 import type { Vorgaenge } from '../../payload-types';
 import { hatRolle } from '../access/rollen';
@@ -56,6 +57,8 @@ export async function bestaetigungSendenHandler(req: PayloadRequest): Promise<Re
 
   const vorgang = vorgangZuSeite(doc);
   const einstellungen = await einstellungenLaden(req);
+  // Wie beim ersten Versand: Der Schließplan aus dem Konfigurator hängt als PDF an (REQ-37).
+  const schliessplan = await schliessplanKopie(vorgang);
   const eintrag = await sendeVorlage({
     art: 'eingang-kunde',
     an: vorgang.contact.email,
@@ -64,10 +67,12 @@ export async function bestaetigungSendenHandler(req: PayloadRequest): Promise<Re
       token,
       onlineZahlung: Boolean(zahlung?.checkoutSitzung && zahlung.status === 'offen'),
       kontext: vorlagenKontext(einstellungen),
+      schliessplanAngehaengt: Boolean(schliessplan),
     }),
     antwortAn: antwortAdresse(einstellungen?.company),
     // Neuer Schlüssel je Klick — sonst verwirft Resend die zweite Mail.
     idempotenzSchluessel: idempotenzSchluessel(vorgang.reference, 'eingang-kunde', String(Date.now())),
+    ...(schliessplan ? { anhaenge: [schliessplan] } : {}),
   });
   const gesendet = eintrag.result === 'gesendet';
   const at = new Date().toISOString();

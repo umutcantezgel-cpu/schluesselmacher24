@@ -11,14 +11,7 @@ import {
   type AnfrageKlasse,
   type RollerNachweis,
 } from '../fahrzeuge/anfrage-klassen';
-import {
-  BESCHREIBUNG_MAX,
-  BESCHREIBUNG_MIN,
-  FOTO_ANFRAGE_QUELLE,
-  SCHLUESSEL_STECKPLAETZE,
-  beschreibungGueltig,
-  steckplatzPasst,
-} from '../wege/nachweis';
+import { FOTO_ANFRAGE_QUELLE, SCHLUESSEL_STECKPLAETZE, steckplatzPasst } from '../wege/nachweis';
 
 /* ==========================================================================
    Pflichtunterlagen beim Autoschlüssel-Termin (Leitfaden Kap. 05, Schritt 9)
@@ -92,6 +85,21 @@ export function nachweisPruefen(nachweis: RubrikNachweis, uploads: readonly Uplo
   return null;
 }
 
+export const KARTENSEITEN_FEHLEN =
+  'Bitte laden Sie Vorder- und Rückseite Ihrer Sicherungskarte hoch. Ohne Karte fertigen wir Schlüssel mit geschütztem Profil nicht an.';
+
+/**
+ * Schlüssel nach Code mit Sicherungskarte (REQ-18, R13): Beide Seiten sind Pflicht, also zwei verschiedene Dateien der
+ * Karte. Welche Seite eine Datei zeigt, sieht erst die Werkstatt; das Formular führt je Seite einen eigenen Platz.
+ */
+export function kartenseitenPruefen(uploads: readonly UploadAngabe[], ablageEingerichtet: boolean): string | null {
+  const karten = uploads.filter((upload) => upload.category === 'sicherungskarte');
+  const seiten = ablageEingerichtet
+    ? new Set(karten.filter((upload) => upload.uploadToken).flatMap((upload) => upload.storageKey ?? [])).size
+    : karten.length;
+  return seiten >= 2 ? null : KARTENSEITEN_FEHLEN;
+}
+
 /** Pflicht-Uploads einer Rubrik — erste fehlende Unterlage als Meldung, sonst `null`. */
 export function pflichtUploadsPruefen(pflicht: readonly UploadRef['category'][], uploads: readonly UploadAngabe[], ablageEingerichtet: boolean): string | null {
   const fehlt = pflicht.find((kategorie) => !hochgeladen(uploads, kategorie, ablageEingerichtet));
@@ -120,14 +128,13 @@ export function rubrikUnterlagenPruefen(
      Schlüsselnummer des Schlosses. Nie für Auto oder Motorrad (R13).
    - Schlüssel vorhanden (auch defekt): alle drei Schlüsselfotos. Nur wer ausdrücklich bestätigt,
      keinen Schlüssel mehr zu haben, braucht keine Fotos.
-   - Kurze Beschreibung des Anliegens: Pflicht, mindestens BESCHREIBUNG_MIN Zeichen.
+   - Die Beschreibung des Anliegens ist in jedem dieser Wege freiwillig (REQ-09) und keine Unterlage; die
+     Obergrenze prüft records.ts (textZuLang in wege/nachweis.ts).
+   - Die kostenlose Autoschlüssel-Anfrage geht auch ohne Fahrzeugschein ein, wenn der Kunde ihn nachreicht
+     (REQ-08). Der Vorgang trägt dann `NACHWEIS_FEHLT`; Termin, Fertigung und Kauf verlangen ihn weiter (R13).
    Mit eingerichteter Dateiablage zählt nur eine hochgeladene Datei (Kennung und Einmal-Schlüssel);
    Steckplatz und Kategorie setzt der Server dann aus der gespeicherten Kundendatei.
    ========================================================================== */
-
-// Die Grenzen der Beschreibung liegen in wege/nachweis.ts (ohne Server-Bezug), damit die Formulare im
-// Browser sie laden, ohne dieses Modul unter lib/server zu bündeln. Hier nur weitergereicht.
-export { BESCHREIBUNG_MAX, BESCHREIBUNG_MIN, beschreibungGueltig };
 
 export type SteckplatzAngabe = Pick<UploadRef, 'category' | 'steckplatz' | 'storageKey' | 'uploadToken'>;
 
@@ -139,8 +146,7 @@ export type FehlendeUnterlage =
   | 'schloss-angaben'
   | 'schluessel-vorderseite'
   | 'schluessel-rueckseite'
-  | 'schluessel-spitze'
-  | 'beschreibung';
+  | 'schluessel-spitze';
 
 export const FEHLT_TEXT: Record<FehlendeUnterlage, string> = {
   fahrzeugschein: 'den Fahrzeugschein (Zulassungsbescheinigung Teil I)',
@@ -151,7 +157,6 @@ export const FEHLT_TEXT: Record<FehlendeUnterlage, string> = {
   'schluessel-vorderseite': 'das Foto der Vorderseite Ihres Schlüssels',
   'schluessel-rueckseite': 'das Foto der Rückseite Ihres Schlüssels',
   'schluessel-spitze': 'das Foto der Spitze beziehungsweise des Profils von vorne',
-  beschreibung: `eine kurze Beschreibung Ihres Anliegens (mindestens ${BESCHREIBUNG_MIN} Zeichen)`,
 };
 
 /** Ruhiger Satz zur Meldung: Unterlagen schützen den Kunden. */
@@ -187,7 +192,8 @@ export interface FahrzeugFall {
   roller?: RollerNachweis | null;
   /** Ausdrücklich bestätigt: „Ich habe keinen Schlüssel mehr“. Ein defekter Schlüssel zählt als vorhanden. */
   keinSchluesselMehr: boolean;
-  beschreibung: unknown;
+  /** Der Kunde reicht die Zulassungsbescheinigung nach (REQ-08); nur in der kostenlosen Autoschlüssel-Anfrage. */
+  zulassungNachreichen?: boolean;
   /** Art des Ersatznachweises (ERSATZNACHWEIS_ARTEN). */
   ersatznachweis?: unknown;
   /** Fahrzeug-Identifizierungsnummer als Angabe statt des Typenschild-Fotos. */
@@ -210,13 +216,13 @@ function text(wert: unknown, max: number): string | null {
   return t.length >= 1 && t.length <= max ? t : null;
 }
 
-/** Was im Fall fehlt — erst der Nachweis, dann die Schlüsselfotos, dann die Beschreibung. */
+/** Was im Fall fehlt — erst der Nachweis, dann die Schlüsselfotos. */
 export function fehlendeFahrzeugUnterlagen(fall: FahrzeugFall, uploads: readonly SteckplatzAngabe[], ablageEingerichtet: boolean): FehlendeUnterlage[] {
   const fehlt: FehlendeUnterlage[] = [];
   const klasse = ANFRAGE_KLASSEN_DATEN[fall.klasse];
   if (verlangtZulassung(fall.klasse, fall.roller)) {
     // Ein Ersatznachweis ersetzt den Fahrzeugschein hier nie (R13).
-    if (!steckplatzBelegt(uploads, 'fahrzeugschein', ablageEingerichtet)) fehlt.push('fahrzeugschein');
+    if (!fall.zulassungNachreichen && !steckplatzBelegt(uploads, 'fahrzeugschein', ablageEingerichtet)) fehlt.push('fahrzeugschein');
   } else {
     if (!steckplatzBelegt(uploads, 'ersatznachweis', ablageEingerichtet)) fehlt.push('ersatznachweis');
     const art = klasse.ersatznachweise.find((erlaubt) => erlaubt === fall.ersatznachweis);
@@ -228,7 +234,6 @@ export function fehlendeFahrzeugUnterlagen(fall: FahrzeugFall, uploads: readonly
     if (klasse.schloss && (!text(fall.schlossHersteller, 60) || !text(fall.schluesselnummer, 40))) fehlt.push('schloss-angaben');
   }
   if (!fall.keinSchluesselMehr) fehlt.push(...fehlendeSchluesselfotos(uploads, ablageEingerichtet));
-  if (!beschreibungGueltig(fall.beschreibung)) fehlt.push('beschreibung');
   return fehlt;
 }
 
@@ -237,17 +242,13 @@ export function fahrzeugUnterlagenPruefen(fall: FahrzeugFall, uploads: readonly 
   return unterlagenMeldung(fehlendeFahrzeugUnterlagen(fall, uploads, ablageEingerichtet));
 }
 
-/** Schlüssel nach Vorlage (Anfrage mit Fotos): drei Schlüsselfotos und eine kurze Beschreibung. */
-export function fehlendeVorlageUnterlagen(beschreibung: unknown, uploads: readonly SteckplatzAngabe[], ablageEingerichtet: boolean): FehlendeUnterlage[] {
-  return [...fehlendeSchluesselfotos(uploads, ablageEingerichtet), ...(beschreibungGueltig(beschreibung) ? [] : (['beschreibung'] as const))];
-}
-
 /* ---------- Welcher Weg, welcher Fall ------------------------------------ */
 
 /**
  * Wege mit Pflichtunterlagen. `fahrzeug-anfrage` ist die gemeinsame Anfrage aus FA-KERN-02B,
  * `autoschluessel-anfrage` die kostenlose Anfrage des Autoschlüssel-Assistenten (B28-AUTO-01): Sie
- * verlangt dieselben Unterlagen wie bisher der Termin, damit die spätere Buchung nichts lockert (R13).
+ * verlangt dieselben Unterlagen wie der Termin, außer der Kunde reicht den Fahrzeugschein ausdrücklich nach
+ * (REQ-08). Die spätere Buchung prüft ohne diese Ausnahme und lockert nichts (R13).
  */
 export type UnterlagenWeg = 'termin' | 'autoschluessel-anfrage' | 'motorrad' | 'gehaeuse' | 'vorlage' | 'fahrzeug-anfrage';
 
@@ -312,12 +313,17 @@ export function fahrzeugFall(weg: Exclude<UnterlagenWeg, 'vorlage'>, payload: Re
   const bestaetigt = payload.keinSchluesselMehr === true;
   switch (weg) {
     case 'termin':
+      return { klasse: 'auto', keinSchluesselMehr: bestaetigt && workingKeys === 0 };
     case 'autoschluessel-anfrage':
-      return { klasse: 'auto', keinSchluesselMehr: bestaetigt && workingKeys === 0, beschreibung: payload.note };
+      return {
+        klasse: 'auto',
+        keinSchluesselMehr: bestaetigt && workingKeys === 0,
+        zulassungNachreichen: payload[UNTERLAGEN_NACHREICHEN] === true,
+      };
     case 'motorrad':
-      return { klasse: 'motorrad', keinSchluesselMehr: bestaetigt, beschreibung: payload.beschreibung };
+      return { klasse: 'motorrad', keinSchluesselMehr: bestaetigt };
     case 'gehaeuse':
-      return { klasse: 'auto', keinSchluesselMehr: false, beschreibung: payload.beschreibung };
+      return { klasse: 'auto', keinSchluesselMehr: false };
     case 'fahrzeug-anfrage': {
       if (!istAnfrageKlasse(payload.klasse)) return null;
       const roller = payload.roller === 'zulassung' || payload.roller === 'versicherungskennzeichen' ? payload.roller : null;
@@ -325,7 +331,6 @@ export function fahrzeugFall(weg: Exclude<UnterlagenWeg, 'vorlage'>, payload: Re
         klasse: payload.klasse,
         roller,
         keinSchluesselMehr: bestaetigt,
-        beschreibung: payload.beschreibung,
         ersatznachweis: payload.ersatznachweis,
         fin: payload.fin,
         keinTypenschild: payload.keinTypenschild,
@@ -347,9 +352,33 @@ export function fehlendePflichtunterlagen(
 ): FehlendeUnterlage[] | 'ungueltig' | null {
   const weg = unterlagenWeg(vorgang);
   if (!weg) return null;
-  if (weg === 'vorlage') return fehlendeVorlageUnterlagen(vorgang.payload.beschreibung, uploads, ablageEingerichtet);
+  // Schlüssel nach Vorlage (Anfrage mit Fotos): die drei Schlüsselfotos.
+  if (weg === 'vorlage') return fehlendeSchluesselfotos(uploads, ablageEingerichtet);
   const fall = fahrzeugFall(weg, vorgang.payload, vorgang.workingKeys);
   return fall ? fehlendeFahrzeugUnterlagen(fall, uploads, ablageEingerichtet) : 'ungueltig';
+}
+
+/* ---------- Nachweis wird nachgereicht (REQ-08) --------------------------- */
+
+/** Feld in den Daten der kostenlosen Autoschlüssel-Anfrage: „Ich reiche die Zulassungsbescheinigung nach“. */
+export const UNTERLAGEN_NACHREICHEN = 'unterlagenNachreichen';
+
+/** Vermerk für das Team im Backend und in der Teammail. */
+export const NACHWEIS_FEHLT = 'Nachweis fehlt, vor der Fertigung anfordern';
+
+/**
+ * Reicht der Kunde die Zulassungsbescheinigung noch nach? Nur in der kostenlosen Autoschlüssel-Anfrage mit
+ * ausdrücklicher Angabe, und nur, solange kein gespeicherter Fahrzeugschein (mit Kennung) am Vorgang hängt.
+ */
+export function nachweisNachzureichen(vorgang: {
+  kind: string;
+  area: string;
+  payload: Record<string, unknown> | null | undefined;
+  uploads: readonly Pick<UploadRef, 'category' | 'steckplatz' | 'storageKey'>[] | null | undefined;
+}): boolean {
+  const payload = vorgang.payload ?? {};
+  if (payload[UNTERLAGEN_NACHREICHEN] !== true || unterlagenWeg({ ...vorgang, payload }) !== 'autoschluessel-anfrage') return false;
+  return !steckplatzBelegt((vorgang.uploads ?? []).filter((upload) => Boolean(upload.storageKey)), 'fahrzeugschein', false);
 }
 
 /** Kurzbezeichnung für den Hinweis im Backend und in der Mail an das Team. */
@@ -362,12 +391,41 @@ export const FEHLT_KURZ: Record<FehlendeUnterlage, string> = {
   'schluessel-vorderseite': 'Schlüssel Vorderseite',
   'schluessel-rueckseite': 'Schlüssel Rückseite',
   'schluessel-spitze': 'Schlüssel Spitze und Profil von vorne',
-  beschreibung: 'Beschreibung des Anliegens',
 };
 
+/** Gespeicherte Unterlagen eines Vorgangs für die Pflichtregel: Im Backend zählen nur Dateien mit Kennung. */
+function mitKennung(uploads: readonly Pick<UploadRef, 'category' | 'steckplatz' | 'storageKey'>[] | null | undefined): SteckplatzAngabe[] {
+  return (uploads ?? []).filter((upload) => Boolean(upload.storageKey)).map((upload) => ({ ...upload, uploadToken: 'gespeichert' }));
+}
+
+const funktionierendeSchluessel = (payload: Record<string, unknown>) => (typeof payload.workingKeys === 'number' ? payload.workingKeys : null);
+
 /**
- * Hinweis für das Team an einem gespeicherten Vorgang: welche Pflicht-Steckplätze fehlen. Ältere
- * Vorgänge (vor den Steckplätzen) kennen keine Ansicht der Schlüsselfotos; das steht dann dabei.
+ * Warnung im Backend vor der Terminfreigabe einer kostenlosen Autoschlüssel-Anfrage (REQ-08): Die Buchung über den
+ * persönlichen Link kennt kein Nachreichen und lehnt ab, solange am Vorgang Unterlagen fehlen (termin-buchung.ts, R13).
+ * `null`, wenn nichts fehlt oder der Vorgang keine solche Anfrage ist.
+ */
+export function terminfreigabeWarnung(vorgang: {
+  kind: string;
+  area: string;
+  payload: Record<string, unknown>;
+  uploads: readonly Pick<UploadRef, 'category' | 'steckplatz' | 'storageKey'>[];
+}): string | null {
+  const { area, payload } = vorgang;
+  if (unterlagenWeg(vorgang) !== 'autoschluessel-anfrage') return null;
+  const fehlt = fehlendePflichtunterlagen({ kind: 'termin', area, payload, workingKeys: funktionierendeSchluessel(payload) }, mitKennung(vorgang.uploads), true);
+  if (!Array.isArray(fehlt) || fehlt.length === 0) return null;
+  return (
+    `Am Vorgang fehlt: ${fehlt.map((art) => FEHLT_KURZ[art]).join(', ')}. Solange das so ist, lehnt die Online-Buchung über den `
+    + 'persönlichen Link ab. Ist der Nachweis per E-Mail gekommen, vereinbaren Sie den Termin bitte telefonisch und tragen Sie '
+    + 'ihn als Telefontermin ein.'
+  );
+}
+
+/**
+ * Hinweis für das Team an einem gespeicherten Vorgang: welche Pflicht-Steckplätze fehlen und ob der Kunde
+ * den Fahrzeugschein nachreicht. Ältere Vorgänge (vor den Steckplätzen) kennen keine Ansicht der
+ * Schlüsselfotos; das steht dann dabei.
  * Gezählt werden nur gespeicherte Dateien (mit Kennung).
  */
 export function unterlagenHinweis(vorgang: {
@@ -377,15 +435,16 @@ export function unterlagenHinweis(vorgang: {
   uploads: readonly Pick<UploadRef, 'category' | 'steckplatz' | 'storageKey'>[] | null | undefined;
 }): string | null {
   const payload = vorgang.payload ?? {};
-  const uploads = (vorgang.uploads ?? []).filter((upload) => Boolean(upload.storageKey)).map((upload) => ({ ...upload, uploadToken: 'gespeichert' }));
-  const workingKeys = typeof payload.workingKeys === 'number' ? payload.workingKeys : null;
-  const fehlt = fehlendePflichtunterlagen({ kind: vorgang.kind, area: vorgang.area, payload, workingKeys }, uploads, true);
+  const uploads = mitKennung(vorgang.uploads);
+  const fehlt = fehlendePflichtunterlagen({ kind: vorgang.kind, area: vorgang.area, payload, workingKeys: funktionierendeSchluessel(payload) }, uploads, true);
   if (fehlt === null) return null;
   if (fehlt === 'ungueltig') return 'Unbekannte Fahrzeugklasse: Unterlagen bitte von Hand prüfen.';
-  if (fehlt.length === 0) return null;
+  const nachweis = nachweisNachzureichen(vorgang) ? `${NACHWEIS_FEHLT} (Fahrzeugschein).` : null;
+  if (fehlt.length === 0) return nachweis;
   const ohneSteckplatz = uploads.some((upload) => upload.category === 'schluesselfoto' && !upload.steckplatz);
   return (
-    `Pflicht-Steckplatz fehlt: ${fehlt.map((art) => FEHLT_KURZ[art]).join(', ')}.`
+    (nachweis ? `${nachweis} ` : '')
+    + `Pflicht-Steckplatz fehlt: ${fehlt.map((art) => FEHLT_KURZ[art]).join(', ')}.`
     + (ohneSteckplatz ? ' Schlüsselfotos aus der Zeit vor den Steckplätzen sind keiner Ansicht zugeordnet.' : '')
   );
 }

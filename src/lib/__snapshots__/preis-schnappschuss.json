@@ -10,11 +10,6 @@
             "uid": "m1",
             "name": "Zylinder 1",
             "ausfuehrung": {
-              "id": "doppel-ng",
-              "bauform": "doppelzylinder",
-              "funktion": "not-und-gefahrenfunktion",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Mit Not- und Gefahrenfunktion",
               "aussenMm": [
                 30,
                 35,
@@ -26,6 +21,12 @@
                 65,
                 70
               ],
+              "bauform": "doppelzylinder",
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Kostet beim Doppelzylinder einen Aufpreis.",
+              "funktion": "not-und-gefahrenfunktion",
+              "funktionLabel": "Mit Not- und Gefahrenfunktion",
+              "gefahrenfunktionAufpreis": true,
+              "id": "doppel-ng",
               "innenMm": [
                 30,
                 35,
@@ -37,9 +38,26 @@
                 65,
                 70
               ],
-              "gefahrenfunktionAufpreis": true,
               "kuerzel": "DZNG",
-              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Kostet beim Doppelzylinder einen Aufpreis."
+              "kurzmasse": [
+                {
+                  "aussenMm": 28,
+                  "innenMm": 32
+                },
+                {
+                  "aussenMm": 28,
+                  "innenMm": 37
+                },
+                {
+                  "aussenMm": 28,
+                  "innenMm": 42
+                },
+                {
+                  "aussenMm": 28,
+                  "innenMm": 47
+                }
+              ],
+              "label": "Doppelzylinder"
             },
             "kennung": "MAGTEC-DZNG-70-70",
             "aussenMm": 70,
@@ -297,12 +315,6 @@
             "uid": "e1",
             "name": "Zylinder 1",
             "ausfuehrung": {
-              "id": "doppel-gf-beidseitig",
-              "servicetyp": 8893,
-              "bauform": "doppelzylinder",
-              "funktion": "gf-beidseitig",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Beidseitige Gefahrenfunktion",
               "aussenMm": [
                 31,
                 35,
@@ -316,6 +328,12 @@
                 75,
                 80
               ],
+              "bauform": "doppelzylinder",
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite.",
+              "funktion": "gf-beidseitig",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
+              "gefahrenfunktionAufpreis": true,
+              "id": "doppel-gf-beidseitig",
               "innenMm": [
                 31,
                 35,
@@ -329,7 +347,8 @@
                 75,
                 80
               ],
-              "gefahrenfunktionAufpreis": true
+              "label": "Doppelzylinder",
+              "servicetyp": 8893
             },
             "kennung": "PZ88-8893-31-31",
             "aussenMm": 31,
@@ -346,7 +365,7 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 1490,
+          "stueckCents": 790,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 1,
@@ -375,12 +394,6 @@
             "uid": "z1",
             "name": "Zylinder 1",
             "ausfuehrung": {
-              "id": "doppel-gf-beidseitig",
-              "servicetyp": 8893,
-              "bauform": "doppelzylinder",
-              "funktion": "gf-beidseitig",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Beidseitige Gefahrenfunktion",
               "aussenMm": [
                 31,
                 35,
@@ -394,6 +407,12 @@
                 75,
                 80
               ],
+              "bauform": "doppelzylinder",
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite.",
+              "funktion": "gf-beidseitig",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
+              "gefahrenfunktionAufpreis": true,
+              "id": "doppel-gf-beidseitig",
               "innenMm": [
                 31,
                 35,
@@ -407,7 +426,8 @@
                 75,
                 80
               ],
-              "gefahrenfunktionAufpreis": true
+              "label": "Doppelzylinder",
+              "servicetyp": 8893
             },
             "kennung": "PZ88-8893-31-31",
             "aussenMm": 31,
@@ -421,12 +441,6 @@
             "uid": "z2",
             "name": "Zylinder 2",
             "ausfuehrung": {
-              "id": "doppel-gf-beidseitig",
-              "servicetyp": 8893,
-              "bauform": "doppelzylinder",
-              "funktion": "gf-beidseitig",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Beidseitige Gefahrenfunktion",
               "aussenMm": [
                 31,
                 35,
@@ -440,6 +454,12 @@
                 75,
                 80
               ],
+              "bauform": "doppelzylinder",
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite.",
+              "funktion": "gf-beidseitig",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
+              "gefahrenfunktionAufpreis": true,
+              "id": "doppel-gf-beidseitig",
               "innenMm": [
                 31,
                 35,
@@ -453,7 +473,8 @@
                 75,
                 80
               ],
-              "gefahrenfunktionAufpreis": true
+              "label": "Doppelzylinder",
+              "servicetyp": 8893
             },
             "kennung": "PZ88-8893-31-31",
             "aussenMm": 31,
@@ -470,7 +491,7 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 1490,
+          "stueckCents": 790,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 2,
@@ -500,15 +521,15 @@
             "uid": "e1",
             "name": "Zylinder 1",
             "ausfuehrung": {
-              "id": "doppel-gf-einseitig",
-              "servicetyp": 8892,
-              "bauform": "doppelzylinder",
-              "funktion": "gf-einseitig-aussen",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Einseitige Gefahrenfunktion außen",
               "aussenMm": [
                 27
               ],
+              "bauform": "doppelzylinder",
+              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich.",
+              "funktion": "gf-einseitig-aussen",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
+              "gefahrenfunktionAufpreis": true,
+              "id": "doppel-gf-einseitig",
               "innenMm": [
                 31,
                 35,
@@ -522,7 +543,8 @@
                 75,
                 80
               ],
-              "gefahrenfunktionAufpreis": true
+              "label": "Doppelzylinder",
+              "servicetyp": 8892
             },
             "kennung": "PZ88-8892-27-31",
             "aussenMm": 27,
@@ -539,7 +561,7 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 1490,
+          "stueckCents": 790,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 1,
@@ -568,15 +590,15 @@
             "uid": "z1",
             "name": "Zylinder 1",
             "ausfuehrung": {
-              "id": "doppel-gf-einseitig",
-              "servicetyp": 8892,
-              "bauform": "doppelzylinder",
-              "funktion": "gf-einseitig-aussen",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Einseitige Gefahrenfunktion außen",
               "aussenMm": [
                 27
               ],
+              "bauform": "doppelzylinder",
+              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich.",
+              "funktion": "gf-einseitig-aussen",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
+              "gefahrenfunktionAufpreis": true,
+              "id": "doppel-gf-einseitig",
               "innenMm": [
                 31,
                 35,
@@ -590,7 +612,8 @@
                 75,
                 80
               ],
-              "gefahrenfunktionAufpreis": true
+              "label": "Doppelzylinder",
+              "servicetyp": 8892
             },
             "kennung": "PZ88-8892-27-31",
             "aussenMm": 27,
@@ -604,15 +627,15 @@
             "uid": "z2",
             "name": "Zylinder 2",
             "ausfuehrung": {
-              "id": "doppel-gf-einseitig",
-              "servicetyp": 8892,
-              "bauform": "doppelzylinder",
-              "funktion": "gf-einseitig-aussen",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Einseitige Gefahrenfunktion außen",
               "aussenMm": [
                 27
               ],
+              "bauform": "doppelzylinder",
+              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich.",
+              "funktion": "gf-einseitig-aussen",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
+              "gefahrenfunktionAufpreis": true,
+              "id": "doppel-gf-einseitig",
               "innenMm": [
                 31,
                 35,
@@ -626,7 +649,8 @@
                 75,
                 80
               ],
-              "gefahrenfunktionAufpreis": true
+              "label": "Doppelzylinder",
+              "servicetyp": 8892
             },
             "kennung": "PZ88-8892-27-31",
             "aussenMm": 27,
@@ -643,7 +667,7 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 1490,
+          "stueckCents": 790,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 2,
@@ -662,215 +686,6 @@
   },
   "bks-pz88/doppel-gf-einseitig/sperr/problem": null,
   "bks-pz88/doppel-gf-einseitig/stueckpreis": 3490,
-  "bks-pz88/doppel-standard/einzel/aufstellung": {
-    "weg": "einzel",
-    "bloecke": [
-      {
-        "uid": "e1",
-        "titel": "Zylinder 1",
-        "posten": [
-          {
-            "uid": "e1",
-            "name": "Zylinder 1",
-            "ausfuehrung": {
-              "id": "doppel-standard",
-              "servicetyp": 8890,
-              "bauform": "doppelzylinder",
-              "funktion": "standard",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Standard",
-              "aussenMm": [
-                27,
-                31,
-                35,
-                40,
-                45,
-                50,
-                55,
-                60,
-                65,
-                70,
-                75,
-                80
-              ],
-              "innenMm": [
-                27,
-                31,
-                35,
-                40,
-                45,
-                50,
-                55,
-                60,
-                65,
-                70,
-                75,
-                80
-              ],
-              "gefahrenfunktionAufpreis": false
-            },
-            "kennung": "PZ88-8890-27-27",
-            "aussenMm": 27,
-            "innenMm": 27,
-            "menge": 1,
-            "stueckCents": 2990,
-            "summeCents": 2990,
-            "angeboten": true
-          }
-        ],
-        "schluessel": {
-          "jeSchliessung": 3,
-          "schliessungen": 1,
-          "gesamt": 3,
-          "enthalten": 3,
-          "zusaetzlich": 0,
-          "stueckCents": 1490,
-          "zusaetzlichCents": 0
-        },
-        "zylinderAnzahl": 1,
-        "zylinderCents": 2990,
-        "summeCents": 2990
-      }
-    ],
-    "zylinderAnzahl": 1,
-    "schluesselGesamt": 3,
-    "schluesselEnthalten": 3,
-    "schluesselZusaetzlich": 0,
-    "zylinderCents": 2990,
-    "schluesselCents": 0,
-    "summeCents": 2990,
-    "typBezeichnung": "BKS-Servicetyp"
-  },
-  "bks-pz88/doppel-standard/einzel/problem": null,
-  "bks-pz88/doppel-standard/sperr/aufstellung": {
-    "weg": "sperr",
-    "bloecke": [
-      {
-        "uid": "g1",
-        "titel": "Haus",
-        "posten": [
-          {
-            "uid": "z1",
-            "name": "Zylinder 1",
-            "ausfuehrung": {
-              "id": "doppel-standard",
-              "servicetyp": 8890,
-              "bauform": "doppelzylinder",
-              "funktion": "standard",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Standard",
-              "aussenMm": [
-                27,
-                31,
-                35,
-                40,
-                45,
-                50,
-                55,
-                60,
-                65,
-                70,
-                75,
-                80
-              ],
-              "innenMm": [
-                27,
-                31,
-                35,
-                40,
-                45,
-                50,
-                55,
-                60,
-                65,
-                70,
-                75,
-                80
-              ],
-              "gefahrenfunktionAufpreis": false
-            },
-            "kennung": "PZ88-8890-27-27",
-            "aussenMm": 27,
-            "innenMm": 27,
-            "menge": 1,
-            "stueckCents": 2990,
-            "summeCents": 2990,
-            "angeboten": true
-          },
-          {
-            "uid": "z2",
-            "name": "Zylinder 2",
-            "ausfuehrung": {
-              "id": "doppel-standard",
-              "servicetyp": 8890,
-              "bauform": "doppelzylinder",
-              "funktion": "standard",
-              "label": "Doppelzylinder",
-              "funktionLabel": "Standard",
-              "aussenMm": [
-                27,
-                31,
-                35,
-                40,
-                45,
-                50,
-                55,
-                60,
-                65,
-                70,
-                75,
-                80
-              ],
-              "innenMm": [
-                27,
-                31,
-                35,
-                40,
-                45,
-                50,
-                55,
-                60,
-                65,
-                70,
-                75,
-                80
-              ],
-              "gefahrenfunktionAufpreis": false
-            },
-            "kennung": "PZ88-8890-27-27",
-            "aussenMm": 27,
-            "innenMm": 27,
-            "menge": 1,
-            "stueckCents": 2990,
-            "summeCents": 2990,
-            "angeboten": true
-          }
-        ],
-        "schluessel": {
-          "jeSchliessung": 3,
-          "schliessungen": 1,
-          "gesamt": 3,
-          "enthalten": 3,
-          "zusaetzlich": 0,
-          "stueckCents": 1490,
-          "zusaetzlichCents": 0
-        },
-        "zylinderAnzahl": 2,
-        "zylinderCents": 5980,
-        "summeCents": 5980
-      }
-    ],
-    "zylinderAnzahl": 2,
-    "schluesselGesamt": 3,
-    "schluesselEnthalten": 3,
-    "schluesselZusaetzlich": 0,
-    "zylinderCents": 5980,
-    "schluesselCents": 0,
-    "summeCents": 5980,
-    "typBezeichnung": "BKS-Servicetyp"
-  },
-  "bks-pz88/doppel-standard/sperr/problem": null,
-  "bks-pz88/doppel-standard/stueckpreis": 2990,
   "bks-pz88/halb/einzel/aufstellung": {
     "weg": "einzel",
     "bloecke": [
@@ -917,7 +732,7 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 1490,
+          "stueckCents": 790,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 1,
@@ -1013,7 +828,7 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 1490,
+          "stueckCents": 790,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 2,
@@ -1093,7 +908,7 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 1490,
+          "stueckCents": 790,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 1,
@@ -1219,7 +1034,7 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 1490,
+          "stueckCents": 790,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 2,

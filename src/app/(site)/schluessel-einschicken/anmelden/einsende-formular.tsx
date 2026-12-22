@@ -4,12 +4,14 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { FahrzeugWaehler } from '@/components/fahrzeug-auswahl/fahrzeug-waehler';
 import { FlowShell } from '@/components/flow/flow-shell';
-import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
+import { AnredeFeld } from '@/components/forms/anrede';
+import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { OptionCard } from '@/components/forms/option-card';
+import { EmailFeld, TelefonFeld } from '@/components/forms/kontakt-felder';
 import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import {
   HINWEIS_UPLOAD_GESCHEITERT,
@@ -37,6 +39,7 @@ import {
 import { angabeVorhanden, fahrzeugPayload, leereAngabe, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import { LIEFERLAND } from '@/lib/kasse';
+import { kontaktMeldung, kontaktVollstaendig } from '@/lib/kontaktangaben';
 import type { ContactDetails, EinsendeEinstellungen, EinsendeVarianteKennung, ImageSlot } from '@/lib/types';
 import { einsendeAngebot, varianteWaehlbar } from '@/lib/versand/angebot';
 import {
@@ -53,7 +56,6 @@ import { KARTEN_ANTWORTEN, kartenAntwort, type KartenAntwort } from '@/lib/wege/
 import { VarianteBeschreibung, kostenSatz } from '../versand-variante';
 
 const FLOW_ID = 'schluessel-einschicken';
-const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const STEPS: FlowStep[] = [
   { id: 'schluessel', title: 'Was schicken Sie ein?', hint: 'Wie viele Schlüssel Sie einschicken und wie viele Kopien Sie brauchen.', short: 'Schlüssel' },
@@ -212,10 +214,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
           return varianteWaehlbar(angebotZu(einstellungen, d), d.versand, d.sonderfallBestaetigt);
         case 'kontakt':
           return (
-            d.vorname.trim().length > 1
-            && d.nachname.trim().length > 1
-            && EMAIL_MUSTER.test(d.email.trim())
-            && d.telefon.replace(/\D/g, '').length >= 6
+            kontaktVollstaendig(d)
             && d.strasse.trim().length > 2
             && /^\d{5}$/.test(d.plz.trim())
             && d.ort.trim().length > 1
@@ -358,7 +357,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
     versand: gewaehlt?.nurSonderfall && !data.sonderfallBestaetigt
       ? 'Bitte bestätigen Sie den Hinweis zum Sonderfall oder wählen Sie eine andere Versandart.'
       : 'Bitte wählen Sie, wie Sie den Schlüssel schicken.',
-    kontakt: 'Bitte füllen Sie Name, E-Mail, Telefon und die vollständige Rücksendeanschrift aus.',
+    kontakt: kontaktMeldung(data) ?? 'Bitte füllen Sie Name, E-Mail, Telefon und die vollständige Rücksendeanschrift aus.',
     absenden: `Es fehlt das Foto ${scheinFehlt ? 'Ihres Fahrzeugscheins' : 'Ihrer Sicherungskarte'}. ${uploadFehlgeschlagen ? HINWEIS_UPLOAD_GESCHEITERT : 'Das passiert, wenn die Seite neu geladen wurde.'} Bitte gehen Sie zum Schritt Nachweis zurück.`,
   };
 
@@ -612,15 +611,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede (freiwillig)">
-              {({ id, describedBy }) => (
-                <Select id={id} aria-describedby={describedBy} value={data.anrede} onChange={(e) => flow.set('anrede', e.target.value)}>
-                  <option value="">Keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} />
             <Field label="Firma (freiwillig)">
               {({ id, describedBy }) => (
                 <TextInput id={id} aria-describedby={describedBy} autoComplete="organization" value={data.firma} onChange={(e) => flow.set('firma', e.target.value)} />
@@ -636,16 +627,8 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
                 <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="family-name" value={data.nachname} onChange={(e) => flow.set('nachname', e.target.value)} />
               )}
             </Field>
-            <Field label="E-Mail" required hint="Hierhin schicken wir den Link zu Ihrem Vorgang.">
-              {({ id, describedBy, invalid }) => (
-                <TextInput id={id} type="email" inputMode="email" aria-describedby={describedBy} invalid={invalid} autoComplete="email" value={data.email} onChange={(e) => flow.set('email', e.target.value)} />
-              )}
-            </Field>
-            <Field label="Telefon" required>
-              {({ id, describedBy, invalid }) => (
-                <TextInput id={id} type="tel" inputMode="tel" aria-describedby={describedBy} invalid={invalid} autoComplete="tel" value={data.telefon} onChange={(e) => flow.set('telefon', e.target.value)} />
-              )}
-            </Field>
+            <EmailFeld hint="Hierhin schicken wir den Link zu Ihrem Vorgang." wert={data.email} onAendern={(wert) => flow.set('email', wert)} />
+            <TelefonFeld wert={data.telefon} onAendern={(wert) => flow.set('telefon', wert)} />
           </div>
           <div className="grid gap-5 border-t border-border pt-5 sm:grid-cols-6">
             <div className="sm:col-span-6">

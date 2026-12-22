@@ -36,7 +36,7 @@ import {
   stuecke,
 } from './wissen';
 import { SEITEN_MIT_EINLEITUNG } from './seiten';
-import { magtecFakten } from '@/lib/abus-magtec/fragen';
+import { MAGTEC_TITEL, magtecFakten } from '@/lib/abus-magtec/fragen';
 
 /* Berater (A-141): Stufe 3 aus allen Inhalten der Seite. Geprüft wird mit den echten Inhalten aus der
  * Datenschicht ohne Datenbank, also mit dem, was die Route /ki-berater/wissen ausliefert. */
@@ -105,7 +105,8 @@ describe('Wissen aller Seiten im Gedächtnis (A-141)', () => {
       expect(ids.has(`daten/branche-${b.slug}`), b.slug).toBe(true);
       b.fragen.forEach((_, i) => expect(ids.has(`daten/branche-${b.slug}-frage-${i + 1}`), b.slug).toBe(true));
     }
-    expect(lexikon().length).toBe(126);
+    // Zwei Einträge der Fluchttür-Elektrik sind entfallen (REQ-53, 126 → 124).
+    expect(lexikon().length).toBe(124);
     expect(normen().length).toBe(18);
   });
 
@@ -187,6 +188,13 @@ describe('Wissen aller Seiten im Gedächtnis (A-141)', () => {
       expect(zuSeite.length, seite.route).toBeGreaterThan(0);
       for (const text of seite.texte) expect(zuSeite.map((k) => k.text).join(' ').replace(/\s+/g, ' '), seite.route).toContain(text.replace(/\s+/g, ' ').trim().slice(0, 40));
     }
+  });
+
+  it('ABUS Magtec heißt im Gedächtnis wie auf der Seite und im Vorschaubild (REQ-22, R1)', async () => {
+    expect(seiten.find((s) => s.route === 'abus-magtec')?.titel).toBe(MAGTEC_TITEL);
+    expect(MAGTEC_TITEL).toBe('ABUS Magtec.1500: Einzelschließung oder Sperrschließung');
+    const { alt } = await import('@/app/(site)/abus-magtec/opengraph-image');
+    expect(alt).toBe(`SCHLÜSSELMACHER24 · ${MAGTEC_TITEL}`);
   });
 
   it('ABUS Magtec: Eckdaten mit dem Preis der Seite, gefunden über die Preisfrage', async () => {

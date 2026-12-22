@@ -2,7 +2,7 @@
 
 import { AUFTRAGSWEG_DATEN, type Terminstandort } from '@/lib/auftragsweg';
 import { baujahrGueltig, istAutoschluesselAnfrage } from '@/lib/autoschluessel-anfrage';
-import { getAbusMagtec, getCollection, getRecordByReference, getRubrik, getSettings, vorgangAendern } from '@/lib/data';
+import { getAbusMagtec, getBksPz88, getCollection, getRecordByReference, getRubrik, getSettings, vorgangAendern } from '@/lib/data';
 import { MAGTEC_GRUPPEN_SCHLUESSEL_MAX } from '@/lib/abus-magtec/kern';
 import { SYSTEM_ANFRAGE_QUELLE, systemAnfrageVorgang } from '@/lib/zylindersystem/anfrage';
 import { folgeterminErlaubt, vorherAusAdresse } from '@/lib/zahlung/neu-buchen';
@@ -13,27 +13,30 @@ import { variantenAus } from '@/lib/versand/varianten';
 import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/formular-schutz';
 import { storageStatus } from '@/lib/integrations';
 import { PLANER_QUELLE, SCHNAPPSCHUSS_FELD, planerVorgang } from '@/lib/konfigurator/vorgang';
-import { SCHLIESSANLAGE_QUELLE, schliessanlageVorgang } from '@/lib/projektanfrage/schliessanlage';
+import { SCHLIESSANLAGE_QUELLE, bauformenAusKatalog, lieferprofilAus, schliessanlageVorgang } from '@/lib/projektanfrage/schliessanlage';
 import { ZUTRITT_QUELLE, zutrittVorgang } from '@/lib/projektanfrage/zutritt';
 import { bewerbungPruefen, bewerbungZusammenfassung, type PartnerBewerbung } from '@/lib/partner/bewerbungsformular';
 import { RECHTSTEXTE_FASSUNG } from '@/lib/rechtliches/texte';
-import { anfrageZusammenfassung } from '@/lib/server/autoschluessel-buchung';
+import { anfrageTeamNotizen, anfrageZusammenfassung } from '@/lib/server/autoschluessel-buchung';
 import { createRecord, verifyCarKeyBooking } from '@/lib/server/create-record';
 import { botVerdachtMelden, formularSchutzPruefen, scheinNummer } from '@/lib/server/formular-schutz';
 import { publicRecordSchema, type TerminZustimmungen } from '@/lib/server/record-schema';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
+import { unterlagenAusAblage } from '@/lib/server/unterlagen-ablage';
 import {
   allgemeineVorlageAnfrage,
   anfrageQuelleUnbekannt,
   fahrzeugFall,
   fehlendePflichtunterlagen,
+  kartenseitenPruefen,
+  nachweisNachzureichen,
   nachweisPruefen,
   rubrikUnterlagenPruefen,
   unterlagenMeldung,
   unterlagenWeg,
   type UnterlagenWeg,
 } from '@/lib/server/unterlagen-pflicht';
-import { QUELLE_RUBRIK, fotoAnfrageVerlangtKarte, vorOrtOhneBerechtigung } from '@/lib/wege/nachweis';
+import { QUELLE_RUBRIK, fotoAnfrageVerlangtKarte, pflichttextFehler, textZuLang, vorOrtOhneBerechtigung } from '@/lib/wege/nachweis';
 import { FAHRZEUG_ANFRAGE_QUELLE, type AnfrageKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import { CODE_ANFRAGE_QUELLE, codeAnfragePruefen, mitGeprueftemCode } from '@/lib/wege/code-anfrage';
@@ -131,55 +134,11 @@ const BEGLEITSCHEIN_SPAETER =
   'Den Begleitschein konnten wir gerade nicht erzeugen. Sie finden ihn auf Ihrer Vorgangsseite; '
   + 'den Link dorthin schicken wir Ihnen per E-Mail. Bitte schicken Sie Ihren Schlüssel erst mit dem Begleitschein ein.';
 
-const STECKPLATZ_GEFAELSCHT =
-  'Die Zuordnung Ihrer Fotos und Unterlagen stimmt nicht. Bitte laden Sie sie in den einzelnen Feldern erneut hoch.';
-
-const UNTERLAGEN_NICHT_PRUEFBAR =
-  'Ihre Unterlagen konnten gerade nicht geprüft werden. Bitte versuchen Sie es in einigen Minuten erneut.';
-
 const TASTEN_FEHLT = 'Bitte geben Sie an, wie viele Tasten der Schlüssel hat.';
 const STUECKZAHL_UNGUELTIG = 'Bitte geben Sie eine Stückzahl von 1 bis 20 an.';
 const TASTEN_ANTWORTEN = new Set(['1-2', '3-4', 'unklar']);
 
 type UploadEingabe = SubmitInput['uploads'][number];
-
-/**
- * Steckplatz und Kategorie aus der gespeicherten Kundendatei (FA-KERN-02, A-048): nie aus dem Browser.
- * Mit Dateiablage liest der Server jede Datei mit Kennung und Einmal-Schlüssel nach. Passt die Angabe des
- * Browsers nicht zum gespeicherten Steckplatz oder nennt er dieselbe Datei zweimal, lehnt er ab. Eine
- * Datei, die sich nicht bestätigen lässt, zählt nicht als hochgeladen. Ohne Ablage bleibt die Angabe des
- * Browsers, geprüft nur auf Steckplatz und Kategorie (record-schema.ts).
- */
-async function unterlagenAusAblage(uploads: UploadEingabe[]): Promise<{ ok: true; uploads: UploadEingabe[] } | { ok: false; error: string }> {
-  if (!storageStatus().configured) return { ok: true, uploads };
-  const verweise = uploads.flatMap((upload, index) =>
-    upload.storageKey && upload.uploadToken ? [{ index, id: upload.storageKey, uploadToken: upload.uploadToken }] : [],
-  );
-  if (verweise.length === 0) return { ok: true, uploads };
-  if (new Set(verweise.map((v) => v.id)).size !== verweise.length) return { ok: false, error: STECKPLATZ_GEFAELSCHT };
-  let geprueft: Awaited<ReturnType<typeof import('@/lib/server/kundendateien').kundendateienPruefen>>;
-  try {
-    const { kundendateienPruefen } = await import('@/lib/server/kundendateien');
-    geprueft = await kundendateienPruefen({ uploads: verweise.map(({ id, uploadToken }) => ({ id, uploadToken })) });
-  } catch (fehler) {
-    console.error('[vorgang] Unterlagen nicht prüfbar', fehler);
-    return { ok: false, error: UNTERLAGEN_NICHT_PRUEFBAR };
-  }
-  const neu = uploads.map((upload) => ({ ...upload }));
-  for (const [stelle, verweis] of verweise.entries()) {
-    const datei = geprueft[stelle];
-    const upload = neu[verweis.index];
-    if (!datei) {
-      delete upload.storageKey;
-      delete upload.uploadToken;
-      continue;
-    }
-    if (datei.kategorie !== upload.category || (datei.steckplatz ?? undefined) !== (upload.steckplatz ?? undefined)) {
-      return { ok: false, error: STECKPLATZ_GEFAELSCHT };
-    }
-  }
-  return { ok: true, uploads: neu };
-}
 
 /** Pflichtunterlagen nach der einen Regel (unterlagen-pflicht.ts): Meldung, die sagt, was fehlt, oder `null`. */
 function pflichtMeldung(
@@ -259,11 +218,13 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
 
   // Wege mit Pflichtunterlagen (FA-KERN-02): Steckplätze aus der Ablage bestätigen, bevor geprüft wird.
   // Die Einsendung hat keinen eigenen Unterlagen-Weg, verlangt aber Nachweise (Fahrzeugschein,
-  // Sicherungskarte; R13): Auch dort zählt mit Dateiablage nur eine Datei, die der Server nachlesen kann.
+  // Sicherungskarte; R13): Auch dort zählt mit Dateiablage nur eine Datei, die der Server nachlesen kann. Ebenso
+  // die Code-Anfrage mit Sicherungskarte und Schlüsselfotos (REQ-16, REQ-18).
   const weg: UnterlagenWeg | null = unterlagenWeg(data);
   const einsendeEingabe = data.kind === 'anfrage' && data.payload.quelle === EINSENDE_QUELLE;
+  const codeAnfrage = data.kind === 'anfrage' && data.area === 'schluessel-nach-code';
   let uploads = data.uploads;
-  if (weg || einsendeEingabe) {
+  if (weg || einsendeEingabe || codeAnfrage) {
     const bestaetigt = await unterlagenAusAblage(uploads);
     if (!bestaetigt.ok) {
       return { ok: false, notices: [], error: bestaetigt.error };
@@ -292,12 +253,13 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
   let consents: RecordConsents | undefined;
   let summary = data.summary;
   let anfrageAngaben: Record<string, unknown> | undefined;
+  let teamNotizen: string[] = [];
 
   // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): kein Termin, keine Zahlung, keine Zustimmung zu
-  // Zahlungsbedingungen. Fahrzeug und Leistung prüft der Server gegen die Stammdaten; ein Preis aus den
-  // Preisregeln steht nur als unverbindliche Orientierung in der Zusammenfassung. Die Pflichtunterlagen
-  // (Fahrzeugschein, drei Schlüsselfotos außer bei bestätigtem Totalverlust, Beschreibung) prüft die Regel
-  // weiter unten wie bisher beim Termin (R13).
+  // Zahlungsbedingungen. Fahrzeug und Leistung prüft der Server gegen die Stammdaten. In der Zusammenfassung
+  // steht „Preis: Auf Anfrage“ (REQ-10); den Preis aus den Preisregeln bekommt nur das Team als interne Notiz.
+  // Die Pflichtunterlagen (Fahrzeugschein, außer der Kunde reicht ihn nach, und drei Schlüsselfotos außer bei
+  // bestätigtem Totalverlust) prüft die Regel weiter unten (R13).
   if (autoAnfrage) {
     if (!data.verify) {
       return { ok: false, notices: [], error: INVALID_INPUT };
@@ -313,7 +275,9 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     if (!verified.ok) {
       return { ok: false, notices: [], error: verified.error };
     }
-    summary = anfrageZusammenfassung(data.summary, verified.angaben, verified.quote);
+    const nachweisFehlt = nachweisNachzureichen({ ...data, uploads });
+    summary = anfrageZusammenfassung(data.summary, verified.angaben, { ...verified.quote, nachweisFehlt });
+    teamNotizen = anfrageTeamNotizen(verified.quote, nachweisFehlt);
     // Die Angaben, aus denen die spätere Buchung Terminlänge und Vorlauf ableitet, aus der geprüften Eingabe.
     anfrageAngaben = {
       makeSlug: data.verify.makeSlug,
@@ -349,6 +313,7 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     payload = { ...payload };
     delete payload[AUFTRAGSWEG_DATEN];
   }
+  // Schließplan-Planer (entfallen, REQ-36): nur noch für Browserfenster, die vor dem 22.12.2026 offen waren.
   if (data.kind === 'projekt' && payload.quelle === PLANER_QUELLE) {
     const vorgang = planerVorgang(payload, await getCollection('cylinderCatalog'));
     if (!vorgang.ok) {
@@ -373,9 +338,11 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     }
     let vorgang: { ok: true; payload: Record<string, unknown>; summary: SummarySection[] } | { ok: false };
     if (data.area === 'schliessanlagen' && payload.quelle === SCHLIESSANLAGE_QUELLE) {
-      const katalog = await getCollection('cylinderCatalog');
-      const doorTypes = katalog.forms.filter((form) => form.active).map((form) => ({ id: form.id, label: form.label }));
-      vorgang = schliessanlageVorgang(payload, { contact: data.contact, doorTypes, uploads });
+      // Bauformen mit denselben Maßlisten wie im Konfigurator: 30/32 lehnt auch der Server ab (REQ-43e).
+      const doorTypes = bauformenAusKatalog(await getCollection('cylinderCatalog'));
+      // Das Schlüsselprofil gilt, wie es beim Absenden in den Einstellungen steht, nie aus dem Browser (REQ-42).
+      const lieferprofil = lieferprofilAus((await getSettings()).keyProfile);
+      vorgang = schliessanlageVorgang(payload, { contact: data.contact, doorTypes, uploads, lieferprofil });
     } else if (data.area === 'elektronische-zutrittsloesungen' && payload.quelle === ZUTRITT_QUELLE) {
       vorgang = zutrittVorgang(payload, { contact: data.contact, uploads });
     } else {
@@ -388,14 +355,17 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     summary = vorgang.summary;
   }
 
-  // Anfrage aus dem Konfigurator eines Zylindersystems (B28-MAGTEC-01): Solange die Preise nicht freigegeben
-  // sind, endet ABUS Magtec in einer kostenlosen Anfrage. Der Server prüft die Zusammenstellung mit dem
-  // Fachkern und baut Daten und Zusammenfassung selbst; die Zusammenfassung aus dem Browser fällt weg.
+  // Anfrage aus dem Konfigurator eines Zylindersystems (B28-MAGTEC-01, REQ-24, REQ-25): Verkürzte Zylinder und
+  // Sondermaße gibt es nur auf Anfrage, ebenso ein System ohne freigegebene Preise. Der Server prüft die
+  // Zusammenstellung mit den Daten des genannten Systems und baut Daten und Zusammenfassung selbst.
   if (payload.quelle === SYSTEM_ANFRAGE_QUELLE) {
-    if (data.kind !== 'anfrage' || data.area !== 'gleichschliessende-zylinder' || payload.system !== 'abus-magtec') {
+    const magtec = payload.system === 'abus-magtec';
+    if (data.kind !== 'anfrage' || data.area !== 'gleichschliessende-zylinder' || (!magtec && payload.system !== 'bks-pz88')) {
       return { ok: false, notices: [], error: INVALID_INPUT };
     }
-    const vorgang = systemAnfrageVorgang(payload, await getAbusMagtec(), MAGTEC_GRUPPEN_SCHLUESSEL_MAX);
+    const vorgang = magtec
+      ? systemAnfrageVorgang(payload, await getAbusMagtec(), MAGTEC_GRUPPEN_SCHLUESSEL_MAX)
+      : systemAnfrageVorgang(payload, await getBksPz88());
     if (!vorgang.ok) {
       return { ok: false, notices: [], error: vorgang.fehler ?? INVALID_INPUT };
     }
@@ -435,6 +405,18 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     if (typeof stueck !== 'number' || !Number.isInteger(stueck) || stueck < 1 || stueck > 20) {
       return { ok: false, notices: [], error: STUECKZAHL_UNGUELTIG };
     }
+  }
+
+  // Anliegen (REQ-09): in den Schlüsselwegen freiwillig; wo der Text selbst das Anliegen ist, genügt ein Wort.
+  // Eine Liste oder ein Objekt statt Text käme an der Obergrenze vorbei; das schickt kein Formular.
+  if (weg && [payload.beschreibung, payload.note].some((text) => text != null && typeof text !== 'string')) {
+    return { ok: false, notices: [], error: INVALID_INPUT };
+  }
+  const textFehler = weg
+    ? textZuLang(payload.beschreibung) ?? textZuLang(payload.note)
+    : data.kind === 'anfrage' && !codeAnfrage ? pflichttextFehler(payload) : undefined;
+  if (textFehler) {
+    return { ok: false, notices: [], error: textFehler };
   }
 
   // Pflichtunterlagen der Anfrage-Wege (FA-KERN-02): Motorrad, Gehäuse, Foto-Anfrage, gemeinsame Fahrzeug-Anfrage und
@@ -508,12 +490,17 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     }
   }
 
-  // Code-Anfrage (FA-11-17, A-046): Hersteller oder Schloss, Code, Stückzahl und Berechtigung (R13) sind Pflicht.
-  // Die geprüften Werte ersetzen die aus dem Browser, im Vorgang und im Abschnitt „Code“ der Zusammenfassung.
-  if (data.kind === 'anfrage' && data.area === 'schluessel-nach-code') {
+  // Code-Anfrage (FA-11-17, A-046): Hersteller, Code, Stückzahl und Berechtigung (R13) sind Pflicht. Wer eine
+  // Sicherungskarte angibt, lädt beide Seiten hoch, wie bei der Bestellung (REQ-18). Die geprüften Werte ersetzen
+  // die aus dem Browser, im Vorgang und im Abschnitt „Code“ der Zusammenfassung.
+  if (codeAnfrage) {
     const angaben = codeAnfragePruefen(payload);
     if (!angaben) {
       return { ok: false, notices: [], error: INVALID_INPUT };
+    }
+    const fehlt = angaben.sicherungskarte === 'ja' ? kartenseitenPruefen(uploads, storageStatus().configured) : null;
+    if (fehlt) {
+      return { ok: false, notices: [], error: fehlt };
     }
     payload = { ...payload, ...angaben, quelle: CODE_ANFRAGE_QUELLE, berechtigt: true };
     summary = mitGeprueftemCode(summary, angaben);
@@ -535,6 +522,19 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     uploads,
     consents,
   });
+
+  // Nur für das Team (REQ-08, REQ-10): der fehlende Nachweis und der Preis aus den Preisregeln, den der Kunde nicht
+  // sieht. Ein Zusatz: Scheitert das Speichern, bleibt die Anfrage angenommen.
+  if (teamNotizen.length > 0 && result.ok && result.recordId) {
+    const jetzt = new Date().toISOString();
+    try {
+      await vorgangAendern(result.recordId, (v) => ({
+        internalNotes: [...v.internalNotes, ...teamNotizen.map((message) => ({ at: jetzt, actor: 'system' as const, message }))],
+      }));
+    } catch (fehler) {
+      console.error('[anfrage] Interne Notizen nicht gespeichert', fehler);
+    }
+  }
 
   if (vorherigerTermin && result.ok && result.reference && result.recordId) {
     const jetzt = new Date().toISOString();

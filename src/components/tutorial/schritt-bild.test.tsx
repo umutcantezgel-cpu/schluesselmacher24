@@ -108,11 +108,14 @@ describe('Bildfläche der Tutorial-Schritte', () => {
   });
 
   it('die Rechnung findet den Befund der Abnahme: 3/2-Kasten und schmale Spalte reichen nicht', () => {
-    const ghs = zeichnungen(startbestand).find((f) => f.name === 'hs-und-ghs, Schritt 2')!;
+    // Zeichnung mit fünf Ebenen wie bei der Messung; das Tutorial selbst zeigt seit REQ-41 eine Ebene weniger.
+    const ref = { generator: 'schliessplan', params: { system: 'generalhaupt', gruppen: 1, tueren: 4 } };
+    const breit = renderToStaticMarkup(renderVisual(ref, ''));
+    const schmal = renderToStaticMarkup(renderVisual(schmaleFassung(ref)!, ''));
     // Telefon, alter Kasten 3/2: Die Höhe begrenzt (gemessen 13,31 px).
-    expect(kleinsteSchrift(ghs.schmal, 320, '3/2')!).toBeLessThan(MINDEST_PX);
-    expect(kleinsteSchrift(ghs.schmal, 320, '3/2')!).toBeCloseTo(13.31, 1);
+    expect(kleinsteSchrift(schmal, 320, '3/2')!).toBeLessThan(MINDEST_PX);
+    expect(kleinsteSchrift(schmal, 320, '3/2')!).toBeCloseTo(13.31, 1);
     // Spalte neben dem Text bei 1024 px Fensterbreite (gemessen 10,95 px).
-    expect(kleinsteSchrift(ghs.breit, 246, '3/2')!).toBeCloseTo(10.95, 1);
+    expect(kleinsteSchrift(breit, 246, '3/2')!).toBeCloseTo(10.95, 1);
   });
 });

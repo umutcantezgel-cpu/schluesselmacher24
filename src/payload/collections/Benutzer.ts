@@ -1,7 +1,16 @@
-import type { CollectionConfig } from 'payload';
+import type { Access, CollectionConfig } from 'payload';
 
 import { ROLLEN, feldNurInhaber, hatRolle, istInhaber } from '../access/rollen';
 import { anmeldungBegrenzen, erstregistrierungSperren, passwortRegel } from '../hooks/benutzer-schutz';
+
+/**
+ * Lesen und Ändern: Inhaber alle Zugänge, sonst nur den eigenen. Gilt nur für Konten dieser Sammlung: Die Nummern zählt
+ * die Datenbank je Sammlung ab 1, Konto 3 einer anderen Anmeldung träfe sonst den Zugang 3 des Teams (REQ-56).
+ */
+const inhaberOderEigenes: Access = ({ req: { user } }) => {
+  if (user?.collection !== 'benutzer') return false;
+  return hatRolle(user, 'inhaber') || { id: { equals: user.id } };
+};
 
 /**
  * Zugänge zum Backend. Es gibt bewusst keine offene Registrierung: Den ersten
@@ -35,14 +44,8 @@ export const Benutzer: CollectionConfig = {
     create: istInhaber,
     delete: istInhaber,
     unlock: istInhaber,
-    read: ({ req: { user } }) => {
-      if (hatRolle(user, 'inhaber')) return true;
-      return user ? { id: { equals: user.id } } : false;
-    },
-    update: ({ req: { user } }) => {
-      if (hatRolle(user, 'inhaber')) return true;
-      return user ? { id: { equals: user.id } } : false;
-    },
+    read: inhaberOderEigenes,
+    update: inhaberOderEigenes,
   },
   fields: [
     { name: 'name', type: 'text', label: 'Name' },

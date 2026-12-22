@@ -16,6 +16,7 @@ import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 import { Konfigurator } from './konfigurator';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
+import { kontakt } from '@/lib/rechtliches/firma';
 import { formBilder } from './form-bilder';
 
 const ROUTE = 'gleichschliessende-zylinder/konfigurator';
@@ -43,10 +44,11 @@ const RELATED_LINKS = [
 ];
 
 export default async function CylinderConfiguratorPage() {
-  const [page, catalog, hersteller, tutorialsSchritt] = await Promise.all([
+  const [page, catalog, hersteller, settings, tutorialsSchritt] = await Promise.all([
     getPageContent(ROUTE),
     getCollection('cylinderCatalog'),
     getHersteller(),
+    getSettings(),
     // Maße und Funktion wählt man im selben Schritt: ein Block mit einer Überschrift, jedes Tutorial nur einmal.
     tutorialVerweiseFuer('gleichschliessende-zylinder-messen', 'gleichschliessende-zylinder-funktion'),
   ]);
@@ -76,7 +78,8 @@ export default async function CylinderConfiguratorPage() {
 
       <Section tight>
         <Konfigurator
-          hilfe={hilfeAus(await getSettings())}
+          hilfe={hilfeAus(settings)}
+          sonderanfrage={{ email: kontakt(settings.company).email, whatsapp: settings.company.whatsapp }}
           catalog={catalog}
           formBilder={formBilder()}
           systeme={systeme}

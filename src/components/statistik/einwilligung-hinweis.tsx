@@ -13,7 +13,9 @@ import { Button } from '@/components/ui/button';
  * und nur solange keine Auswahl gespeichert ist. Beide Wege sind gleich gewichtet; ändern lässt
  * sich die Auswahl jederzeit auf der Seite Cookie-Einstellungen. Gestaltung (A-172): helle Karte mit Rand und
  * Schatten über jedem Hintergrund, Auftritt über `.sm24-reveal` (nur bei `data-bewegung="an"`), bei wenig Höhe
- * scrollt die Karte selbst, damit beide Knöpfe immer erreichbar bleiben.
+ * scrollt die Karte selbst, damit beide Knöpfe immer erreichbar bleiben. Der Halbsatz zu Formularschritten und
+ * Abbrüchen (REQ-57) ist ein Entwurf, vor dem Livegang anwaltlich prüfen (R10); dasselbe sagen die Cookie-Einstellungen
+ * und `src/lib/rechtliches/verarbeitungen.ts`.
  */
 export function EinwilligungHinweis() {
   const hydriert = useHydrated();
@@ -38,9 +40,9 @@ export function EinwilligungHinweis() {
         Statistik erlauben?
       </h2>
       <p className="mt-1.5 text-small leading-relaxed text-foreground-muted">
-        Mit Ihrer Einwilligung messen wir mit Google Analytics, wie die Seite genutzt wird. Dabei
-        können Daten in die USA übertragen werden. Ohne Einwilligung bleibt die Statistik aus.
-        Mehr in der <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">Datenschutzerklärung</Link>{' '}
+        Mit Ihrer Einwilligung messen wir mit Google Analytics, wie Sie die Seite nutzen, welche Formularschritte Sie
+        sehen und wo Sie abbrechen. Dabei können Daten in die USA übertragen werden. Ohne Einwilligung bleibt die
+        Statistik aus. Mehr in der <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">Datenschutzerklärung</Link>{' '}
         und unter{' '}
         <Link href="/rechtliches/cookie-einstellungen" className="font-semibold text-accent hover:underline">
           Cookie-Einstellungen

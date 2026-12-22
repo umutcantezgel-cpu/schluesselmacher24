@@ -12,17 +12,19 @@
    Reine Funktionen, nur relative Importe (Endpunkte im Backend).
    ========================================================================== */
 
+import { nameMitAnrede } from './anrede';
 import { auftragswegZeilen } from './auftragsweg';
 import { freigabeZeilen } from './autoschluessel-anfrage';
 import { formatCents, formatDate, formatDateTime, formatDuration } from './format';
 import { fahrzeugklasseText } from './fahrzeuge/anfrage-klassen';
+import { istMassbestellung, massePruefungVon, massePruefungZeile } from './kasse';
 import { escapeHtml } from './mail/html';
 import { ART_LABEL, BEREICH_LABEL, UMFANG_LABEL, ZAHLUNG_LABEL } from './mail/vorlagen/gemeinsam';
 import { vermittlungZeilen } from './partner/vermittlung';
 import { vorgangOrtText } from './terminort';
 import type { BusinessRecord, CompanyProfile, OrderLine, UploadRef } from './types';
 import { STATUS_LABEL } from './vorgang-status';
-import { dateiBezeichnung } from './wege/nachweis';
+import { dateiBezeichnung, kartenVermerk } from './wege/nachweis';
 import { systemZurPosition } from './zylindersystem/positionen';
 
 export const KATEGORIE_LABEL: Record<UploadRef['category'], string> = {
@@ -114,7 +116,7 @@ function tabelle(zeilen: Array<[string, string]>): string {
 
 function name(vorgang: BusinessRecord): string {
   const k = vorgang.contact;
-  return [k.salutation, k.firstName, k.lastName].filter(Boolean).join(' ');
+  return nameMitAnrede(k.salutation, k.firstName, k.lastName);
 }
 
 function anschrift(vorgang: BusinessRecord): string {
@@ -182,8 +184,12 @@ export function vorgangsblattHtml({ vorgang, firma, nonce, jetzt = new Date() }:
     teile.push(
       '<section><h2>Positionen</h2><table><thead><tr><th class="zahl">Menge</th><th>Artikel</th><th>Angaben</th>'
         + '<th class="zahl">Einzelpreis</th><th class="zahl">Summe</th></tr></thead>'
-        + `<tbody>${zeilen}${summen}</tbody></table></section>`,
+        + `<tbody>${zeilen}${summen}</tbody></table>`,
     );
+    // Prüfung der Maße aus der Kasse (REQ-34), dieselbe Zeile wie im PDF.
+    const masse = massePruefungZeile(vorgang.payload);
+    if (masse) teile.push(tabelle([[masse.name, t(masse.wert)]]));
+    teile.push('</section>');
   }
 
   // Bei Bestellungen ersetzen die Positionen die Zusammenfassung (wie auf der Vorgangsseite).
@@ -316,10 +322,23 @@ function text(wert: unknown): string | undefined {
   return typeof wert === 'string' && wert.trim() ? wert.trim() : undefined;
 }
 
+/** Hinweis zu Zylindern nach Maß (REQ-34): Hat der Kunde die Maße geprüft, oder läuft seine Prüfzeit ab der Bestellung? */
+function masseHinweis(vorgang: BusinessRecord): string | undefined {
+  switch (massePruefungVon(vorgang.payload)) {
+    case 'sofort':
+      return 'Maße geprüft, sofort bearbeiten';
+    case 'abwarten':
+      return `Maße: 48 Stunden Prüfzeit, bestellt am ${formatDateTime(vorgang.createdAt)} Uhr`;
+    default:
+      return undefined;
+  }
+}
+
 /**
  * Offene Code- und Zylinderpositionen, älteste Zahlung zuerst. Hinweise: die
- * Anmerkung zum Artikel (Warenkorb, gleiche Reihenfolge wie die Positionen),
- * der Lieferhinweis und die Versandart.
+ * Prüfung der Maße (nur Zylinder nach Maß), die Antwort zur Sicherungskarte und die
+ * Anmerkung zum Artikel (Warenkorb, gleiche Reihenfolge wie die Positionen), der
+ * Lieferhinweis und die Versandart.
  */
 export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsposition[] {
   const positionen: Produktionsposition[] = [];
@@ -327,9 +346,11 @@ export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsp
     const artikel = Array.isArray(vorgang.payload?.items) ? (vorgang.payload.items as Array<Record<string, unknown>>) : [];
     const lieferhinweis = text(vorgang.payload?.deliveryNote);
     const versand = vorgang.totals?.shippingLabel;
+    const masse = masseHinweis(vorgang);
     (vorgang.lines ?? []).forEach((line, index) => {
       if (!FERTIGUNG.includes(line.kind)) return;
       const notiz = text(artikel[index]?.note);
+      const karte = kartenVermerk(artikel[index]?.sicherungskarte);
       positionen.push({
         vorgangId: vorgang.id,
         nummer: vorgang.reference,
@@ -341,6 +362,8 @@ export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsp
         angaben: line.details,
         stueck: line.qty,
         hinweise: [
+          ...(masse && istMassbestellung(line) ? [masse] : []),
+          ...(karte ? [`Sicherungskarte: ${karte}`] : []),
           ...(notiz ? [`Anmerkung: ${notiz}`] : []),
           ...(lieferhinweis ? [`Lieferhinweis: ${lieferhinweis}`] : []),
           ...(versand ? [`Versand: ${versand}`] : []),

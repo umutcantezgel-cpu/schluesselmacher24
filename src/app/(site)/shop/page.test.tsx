@@ -44,8 +44,11 @@ describe('Shopübersicht /shop (B28-SHOP-01)', () => {
     const html = renderToStaticMarkup(await Seite());
     expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
     expect(html).toContain('href="/bks-pz-88/einzelschliessung"');
-    expect(html).toContain('href="/bks-pz-88/sperrschliessung"');
-    expect(html).toContain('BKS PZ 88 Sperrschließung');
+    expect(html).toContain('href="/bks-pz-88/gleichschliessend"');
+    expect(html).toContain('BKS PZ 88 gleichschließend');
+    // „Sperrschließung“ heißt nur das System mit Sicherungskarte (REQ-22).
+    expect(html).not.toContain('BKS PZ 88 Sperrschließung');
+    expect(html).toContain('ABUS Magtec.1500 Sperrschließung');
   });
 
   it('die neue Hauptkategorie ohne Artikel: kein leeres Regal, sondern Hinweis und Anfrage; Unterkategorien erscheinen nicht', async () => {

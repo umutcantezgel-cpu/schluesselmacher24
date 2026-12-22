@@ -27,6 +27,7 @@ vi.mock('next/headers', () => ({
 
 vi.mock('@/lib/data', async () => {
   const { ladeAbusMagtec: laden } = await import('@/lib/abus-magtec/laden');
+  const { ladeBksPz88: ladePz88 } = await import('@/lib/bks-pz88/laden');
   class TerminVergebenFehler extends Error {}
   class ZuVieleOffeneTermineFehler extends Error {}
   return {
@@ -34,6 +35,7 @@ vi.mock('@/lib/data', async () => {
     ZuVieleOffeneTermineFehler,
     getSettings: async () => json.read('settings'),
     getCollection: async (name: Parameters<typeof json.read>[0]) => json.read(name),
+    getBksPz88: async () => ladePz88(await json.read('bksPz88')),
     getAbusMagtec: async () => ({ ...laden(await json.read('abusMagtec')), preiseBestaetigt: schalter.bestaetigt }),
     getAppointments: async () => [],
     getRubrik: async () => null,
@@ -83,17 +85,19 @@ const contact = {
   country: 'Deutschland',
 };
 
-/** „Haus“: zwei Doppelzylinder 30/30 (6 Schlüssel enthalten) und 2 zusätzliche; „Garage“: ein Halbzylinder 40/10. */
+/** „Haus“: zwei Doppelzylinder 30/30 und ein Halbzylinder 40/10 (9 Schlüssel enthalten), dazu 2 zusätzliche. */
 const HAUS: SystemGruppe = {
   uid: 'gruppe-1',
   name: 'Haus',
-  schluessel: 8,
-  zylinder: [{ uid: 'zylinder-1', ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 30, tuer: 'Haustür', menge: 2 }],
+  schluessel: 11,
+  zylinder: [
+    { uid: 'zylinder-1', ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 30, tuer: 'Haustür', menge: 2 },
+    { uid: 'zylinder-2', ausfuehrung: 'halb', aussenMm: 40, tuer: 'Garage', menge: 1 },
+  ],
 };
-const GLEICH: SystemBestellung = {
-  weg: 'sperr',
-  gruppen: [HAUS, { uid: 'gruppe-2', name: 'Garage', schluessel: 3, zylinder: [{ uid: 'zylinder-2', ausfuehrung: 'halb', aussenMm: 40, menge: 1 }] }],
-};
+const GLEICH: SystemBestellung = { weg: 'sperr', gruppen: [HAUS] };
+/** Verkürzter Doppelzylinder mit Not- und Gefahrenfunktion (REQ-24): Preis auf Anfrage. */
+const KURZ: SystemBestellung = { weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-ng', aussenMm: 28, innenMm: 32, tuer: 'Haustür', menge: 1, schluessel: 3 }] };
 
 const position = (bestellung: SystemBestellung, unitPriceCents = 1): CartItem => ({ kind: 'abus-magtec', uid: 'mt-1', bestellung, unitPriceCents, qty: 1 });
 
@@ -134,7 +138,7 @@ describe('Preise in Abstimmung (preiseBestaetigt: false)', () => {
     const summe = preisAufstellung(daten, GLEICH).summeCents;
     const ergebnis = await bestellen([position(GLEICH, summe)], summe + versand.priceCents);
     expect(ergebnis.ok).toBe(false);
-    expect(ergebnis.error).toContain('ABUS Magtec.1500 gleichschließend: Die Preise für ABUS Magtec.1500 sind noch in Abstimmung');
+    expect(ergebnis.error).toContain('ABUS Magtec.1500 Sperrschließung: Die Preise für ABUS Magtec.1500 sind noch in Abstimmung');
     expect(stored).toHaveLength(0);
   });
 
@@ -146,25 +150,29 @@ describe('Preise in Abstimmung (preiseBestaetigt: false)', () => {
     expect(vorgang).toMatchObject({ kind: 'anfrage', area: 'gleichschliessende-zylinder', process: 'gefuehrte-anfrage' });
     expect(vorgang.payment).toBeUndefined();
     expect(vorgang.lines ?? []).toHaveLength(0);
-    // 2 × 49,90 + 2 × 9,90 (Haus) + 47,90 (Garage, 3 Schlüssel enthalten)
+    // 2 × 49,90 + 47,90 + 2 zusätzliche Schlüssel zu 9,90
     expect(vorgang.payload).toMatchObject({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'abus-magtec', productId: 'abus-magtec-gleich', preiseBestaetigt: false, richtwertCents: 2 * 4990 + 2 * 990 + 4790 });
     expect(String(vorgang.payload.details)).toContain('Haus · Haustür: 2 × Doppelzylinder, Standard · außen 30 mm / innen 30 mm');
-    expect(String(vorgang.payload.details)).toContain('Garage · Zylinder 1: 1 × Halbzylinder, Standard · 40 mm (Schlüsselseite) / innen 10 mm fest');
+    expect(String(vorgang.payload.details)).toContain('Haus · Garage: 1 × Halbzylinder, Standard · 40 mm (Schlüsselseite) / innen 10 mm fest');
     // Die Zusammenfassung baut der Server; die aus dem Browser fällt weg.
-    expect(vorgang.summary.map((s) => s.title)).toEqual(['Zusammenstellung', 'Schließgruppe: Haus', 'Schließgruppe: Garage', 'Preis', 'Lieferumfang', 'Nachricht']);
+    expect(vorgang.summary.map((s) => s.title)).toEqual(['Zusammenstellung', 'Haus', 'Preis', 'Lieferumfang', 'Nachricht']);
     expect(JSON.stringify(vorgang.summary)).not.toContain('Aus dem Browser');
     expect(JSON.stringify(vorgang.summary)).toContain('Preise in Abstimmung');
   });
 
   it('lehnt eine ungültige Zusammenstellung, einen fremden Bereich, ein fremdes System und fehlende Einwilligung ab', async () => {
-    const falsch: SystemBestellung = { weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 75, innenMm: 30, menge: 1, schluessel: 3 }] };
+    const falsch: SystemBestellung = { weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 27, innenMm: 30, menge: 1, schluessel: 3 }] };
     const ungueltig = await anfragen({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'abus-magtec', bestellung: falsch, consent: true });
     expect(ungueltig.ok).toBe(false);
-    expect(ungueltig.error).toContain('Das Außenmaß 75 mm');
+    expect(ungueltig.error).toContain('Das Außenmaß 27 mm');
     const bereich = await anfragen({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'abus-magtec', bestellung: GLEICH, consent: true }, { area: 'schliessanlagen' });
     expect(bereich.ok).toBe(false);
-    const system = await anfragen({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'bks-pz88', bestellung: GLEICH, consent: true });
+    const system = await anfragen({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'unbekannt', bestellung: GLEICH, consent: true });
     expect(system.ok).toBe(false);
+    // Magtec-Maße gibt es bei BKS PZ 88 nicht: Der Server prüft mit den Daten des genannten Systems.
+    const verwechselt = await anfragen({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'bks-pz88', bestellung: GLEICH, consent: true });
+    expect(verwechselt.ok).toBe(false);
+    expect(verwechselt.error).toContain('BKS PZ 88');
     const ohne = await anfragen({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'abus-magtec', bestellung: GLEICH });
     expect(ohne.ok).toBe(false);
     expect(ohne.error).toContain('Verarbeitung');
@@ -190,13 +198,13 @@ describe('Preise freigegeben (preiseBestaetigt: true): derselbe Kassenweg wie BK
     expect(vorgang.lines![0]).toMatchObject({
       kind: 'zylinder-schliessung',
       productId: 'abus-magtec-gleich',
-      label: 'ABUS Magtec.1500 gleichschließend',
+      label: 'ABUS Magtec.1500 Sperrschließung',
       qty: 1,
       unitPriceCents: summe,
       totalCents: summe,
     });
-    expect(vorgang.lines![0].details).toContain('Gleichschließend: 2 getrennte Schließgruppen');
-    expect(vorgang.lines![0].details).toContain('Haus · Schlüssel der Gruppe: 8 für die ganze Gruppe: 6 enthalten, 2 zusätzlich');
+    expect(vorgang.lines![0].details).toContain('Sperrschließung: Alle Zylinder schließen mit denselben Schlüsseln.');
+    expect(vorgang.lines![0].details).toContain('Haus · Schlüssel: 11 für alle Zylinder: 9 enthalten, 2 zusätzlich');
     expect(vorgang.totals?.totalCents).toBe(summe + versand.priceCents);
   });
 
@@ -209,10 +217,33 @@ describe('Preise freigegeben (preiseBestaetigt: true): derselbe Kassenweg wie BK
     expect(stored[0].lines![0]).toMatchObject({ productId: 'abus-magtec-einzel', label: 'ABUS Magtec.1500 Einzelschließung', totalCents: summe });
   });
 
-  it('lehnt Sondermaße, zu wenige Schlüssel und Freilauf ab', async () => {
+  it('verkürzte Zylinder ohne Preis: Bestellung abgelehnt, Anfrage angenommen (REQ-24)', async () => {
+    const bestellung = await bestellen([position(KURZ, 0)], versand.priceCents);
+    expect(bestellung.ok).toBe(false);
+    expect(bestellung.error).toContain('ABUS Magtec.1500 Einzelschließung: Für verkürzte Zylinder (28/32) nennen wir den Preis auf Anfrage.');
+    expect(stored).toHaveLength(0);
+
+    const anfrage = await anfragen({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'abus-magtec', bestellung: KURZ, consent: true });
+    expect(anfrage.ok).toBe(true);
+    expect(stored[0].payload).toMatchObject({ preisAufAnfrage: 1, richtwertCents: 0, preiseBestaetigt: true });
+    expect(JSON.stringify(stored[0].summary)).toContain('Preis auf Anfrage');
+  });
+
+  it('Sondermaß BKS PZ 88: Die Anfrage nimmt die eingegebenen Maße an (REQ-25)', async () => {
+    const sonder: SystemBestellung = { weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 85, innenMm: 90, menge: 1, schluessel: 3 }] };
+    const anfrage = await anfragen({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'bks-pz88', bestellung: sonder, consent: true });
+    expect(anfrage.error).toBeUndefined();
+    expect(stored[0].payload).toMatchObject({ system: 'bks-pz88', productId: 'bks-pz88-einzel', preisAufAnfrage: 1 });
+    expect(String(stored[0].payload.details)).toContain('außen 85 mm / innen 90 mm · Sondermaß, Preis auf Anfrage');
+  });
+
+  it('lehnt Maße neben dem Raster, Sondermaße, zu wenige Schlüssel und Freilauf ab', async () => {
     const faelle: Array<[SystemBestellung, string]> = [
-      [{ weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 80, innenMm: 30, menge: 1, schluessel: 3 }] }, 'Das Außenmaß 80 mm'],
-      [{ weg: 'sperr', gruppen: [{ ...HAUS, schluessel: 5 }] }, 'zwischen 6 und 100 Schlüssel'],
+      [{ weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 27, innenMm: 30, menge: 1, schluessel: 3 }] }, 'Das Außenmaß 27 mm'],
+      [{ weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-ng', aussenMm: 30, innenMm: 32, menge: 1, schluessel: 3 }] }, 'Das Innenmaß 32 mm'],
+      [{ weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 80, innenMm: 30, menge: 1, schluessel: 3 }] }, 'Für Sondermaße (80/30)'],
+      [{ weg: 'sperr', gruppen: [{ ...HAUS, schluessel: 8 }] }, 'zwischen 9 und 150 Schlüssel'],
+      [{ weg: 'sperr', gruppen: [HAUS, { ...HAUS, uid: 'gruppe-2' }] }, 'immer genau eine Schließung'],
       [{ weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-freilauf', aussenMm: 30, innenMm: 30, menge: 1, schluessel: 3 }] }, 'gibt es bei ABUS Magtec.1500 nicht'],
     ];
     for (const [bestellung, meldung] of faelle) {

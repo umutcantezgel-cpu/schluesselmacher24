@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type KeyboardEvent } from 'react';
+import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 import { CodeFundstelleGrafik } from '@/components/visual/generators/code-fundstelle';
 import { cn } from '@/lib/cn';
@@ -21,6 +21,8 @@ const FLAECHE = 'rounded-lg bg-area-soft/40 p-4 sm:p-6 lg:max-w-lg';
 export interface CodeFundstelleInteraktivProps {
   /** Kurzer Hinweis je Ort unter der Zeichnung (aus den Inhalten der Seite). */
   texte?: Partial<Record<Fundort, string>>;
+  /** Fertiges Foto statt der Zeichnung eines Orts, vom Server gereicht (REQ-64). */
+  fotos?: Partial<Record<Fundort, ReactNode>>;
   className?: string;
 }
 
@@ -30,7 +32,7 @@ export interface CodeFundstelleInteraktivProps {
  * kurzen Überblendung. Nach dem ersten Wechsel spielen die Einstiegsbewegungen
  * der Zeichnung nicht erneut (`sm24-ruhig`).
  */
-export function CodeFundstelleInteraktiv({ texte, className }: CodeFundstelleInteraktivProps) {
+export function CodeFundstelleInteraktiv({ texte, fotos, className }: CodeFundstelleInteraktivProps) {
   const id = useId();
   const [index, setIndex] = useState(0);
   const [gewechselt, setGewechselt] = useState(false);
@@ -89,7 +91,7 @@ export function CodeFundstelleInteraktiv({ texte, className }: CodeFundstelleInt
         className={cn(FLAECHE, 'relative overflow-hidden', gewechselt && 'sm24-ruhig')}
       >
         <div key={aktiv.ort} className={cn(gewechselt && 'animate-schleier-ein')}>
-          <CodeFundstelleGrafik params={{ ort: aktiv.ort }} title="" />
+          {fotos?.[aktiv.ort] || <CodeFundstelleGrafik params={{ ort: aktiv.ort }} title="" />}
         </div>
         {/* Motion-Paket M3: Scannerlinie fährt nach dem Wechsel einmal über die Fundstelle. */}
         {gewechselt ? (

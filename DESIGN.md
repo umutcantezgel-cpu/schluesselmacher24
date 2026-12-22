@@ -71,6 +71,9 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   „· Symbolbild“, Alt-Text und ImageObject aus derselben Quelle. `breit` bis 32 rem unter dem Text, `seitlich`
   14 rem neben einem Lexikon- oder Normeintrag (am Telefon darunter), `kachel` in der Motivreihe mit drei Spalten, ab vier
   Motiven vier. Ein Motiv steht hinter Formular, Werkzeug und Kaufweg, nie davor; je Seite ohne Anker höchstens zwei.
+- Plätze des Medien-Pakets (`src/bilder/medienstellen.ts`, `ui/medienbild.tsx`): Bis zur Lieferung zeigt ein Platz das
+  vorhandene Bild oder die Zeichnung im selben Seitenverhältnis, danach das neue Bild mit der Zeile „Symbolbild“; ohne
+  beides entfällt er. Nie ein leerer Rahmen, nie das Wort „Platzhalter“.
 
 ## Bewegung
 - Dauern 120/200/300/400/600/900 ms; Kurven standard `cubic-bezier(0.2,0,0,1)`, enter `(0.16,1,0.3,1)`,
@@ -96,7 +99,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Kalenderblatt, Wissen schlägt als Buchdeckel zu und auf, Kaufen steigt kurz auf und sinkt zurück, die Startseite
   und Ziele ohne eigenen Typ zeigen Schlüssel und Wortmarke. Neue Rubriken bekommen Typ, Zeichnung und Titel;
   Nebenseiten (Recht, Bestellung, Partner) nehmen den Typ ihres Handwerks. Übernimmt ein eigener Klick-Handler den
-  Link (Warenkorb-Schublade), bleibt die Blende weg. Leisten einzelner Seiten gehören zur Seite. Zurück und Vor
+  Link (Warenkorb-Schublade), bleibt die Blende weg. Gingen gewählte Dateien verloren, lädt jeder Link das Ziel neu,
+  auch aus dem KI-Berater: Nur dann fragt der Browser nach. Leisten einzelner Seiten gehören zur Seite. Zurück und Vor
   springen ohne Blende sofort an die alte Stelle (A-177); „ruhig“ wechselt sofort.
 - **Vor dem ersten Bild entscheiden (A-177):** Was vom Scrollstand oder von der Seite abhängt (Kopf, Schwebeknöpfe,
   Vorhang), steht beim Laden per Startskript (im Kopf oder direkt vor dem Element) und beim Seitenwechsel per
@@ -183,13 +187,20 @@ Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt;
 ## Komponenten
 - Knopf (`ui/button.tsx`): primary (Orange, einer je Gruppe), secondary, outline, ghost, danger; 40/44/48 px;
   Druck `scale 0.98`; Laden mit Spinner und gesperrtem Knopf; Fokusring immer sichtbar.
+- Entfernen-Knopf (`ui/entfernen-knopf.tsx`): Kontur mit Papierkorb und Text, 48 px hoch, am Telefon volle Breite,
+  `kompakt` 44 px; beim Zeigen rot. Nie nur ein Symbol. Der zugängliche Name nennt, was entfernt wird.
+- Aufmaß-Hinweis (`forms/aufmass-hinweis.tsx`): Sprechblase aus 2-px-Linie in Markenblau auf Weiß mit Spitze unten links,
+  im Lauf der Seite, nie schwebend, ohne Figur; Knopf als Kontur. Nur in Konfiguratoren an drei Stellen (Anfang, Maße,
+  Ende), in einem Schritt nie zwei gleiche Titel. An den Maßen steht darunter eine Zeile mit der Telefonnummer.
 - Karte (`ui/card.tsx`): default, muted, ink, outline; interaktive Karten heben sich durch Linie und Fläche, ohne
   Leuchten.
 - Produktkarte (`shop/produkt-karte.tsx`): ohne Foto und Registerbild am Telefon kein Bildfeld (einspaltige Liste; in der Wischleiste bleibt es für bündige Titel);
   ab 768 px hält der ruhige Platzhalter die Karten im Raster bündig. Freisteller stehen ganz im Quadrat; Szenenfotos
   (`SZENENFOTOS` im Bildrahmen, Rand nicht weiß, per Test nachgemessen) füllen es ohne weiße Bänder.
 - Abschnitt (`layout/section.tsx`): wechselnde Flächen (`wechselndeFlaechen`), nie zwei gleiche nebeneinander.
-- Formulare: Beschriftung über dem Feld, Fehler unter dem Feld mit Text und Symbol, Pflicht ausgeschrieben.
+- Formulare: Beschriftung über dem Feld, Fehler unter dem Feld mit Text und Symbol, Pflicht ausgeschrieben. E-Mail und
+  Telefon (`forms/kontakt-felder.tsx`) melden eine ungültige Angabe beim Verlassen des Felds; der gesperrte Knopf nennt
+  sie, sobald sonst nichts fehlt.
 - Zustände: Hover, Fokus, Aktiv, Gesperrt, Laden, Leer und Fehler sind für jede Komponente gestaltet
   (`ui/leerzustand.tsx`, `ui/alert.tsx`).
 - Berechtigungsnachweis (R13) steht in jedem Schlüsselweg sichtbar in derselben Form (`nachweisInWorten`).

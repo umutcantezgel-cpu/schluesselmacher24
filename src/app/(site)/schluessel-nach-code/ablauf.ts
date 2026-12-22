@@ -15,7 +15,7 @@ export function anfrageAblauf(rubrik: Rubrik): RubrikSchritt[] {
     finden,
     {
       titel: 'Code anfragen',
-      text: 'Sie nennen uns Hersteller oder Schloss, den Code und die Stückzahl. Sie bestätigen, dass Sie den Schlüssel nachmachen lassen dürfen.',
+      text: 'Sie nennen uns den Hersteller, den Code und die Stückzahl, dazu das System, wenn Sie es kennen. Sie bestätigen, dass Sie den Schlüssel nachmachen lassen dürfen.',
       icon: 'dokument',
     },
     {

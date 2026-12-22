@@ -14,10 +14,11 @@ export const EINWILLIGUNG_SCHLUESSEL = 'sm24-cookie-einwilligung';
 const GEAENDERT = 'sm24:einwilligung';
 
 /**
- * Fassung der Abfrage (A-168). Kommt ein neuer Zweck hinzu, steigt sie, und jede ältere Auswahl gilt als nicht
- * getroffen: der Hinweis fragt erneut. Gespeicherte Auswahlen ohne Fassung stammen aus Fassung 1.
+ * Fassung der Abfrage (A-168). Kommt ein neuer Zweck oder eine neue Art von Messdaten hinzu, steigt sie, und jede
+ * ältere Auswahl gilt als nicht getroffen: der Hinweis fragt erneut. Fassung 2 (REQ-57): Zur Statistik gehören
+ * jetzt auch Schritte und Abbrüche in Formularen und Konfiguratoren; dafür gilt keine ältere Zustimmung.
  */
-export const EINWILLIGUNG_FASSUNG = 1;
+export const EINWILLIGUNG_FASSUNG = 2;
 /** Nach zwölf Monaten fragt der Hinweis erneut (A-168); bis dahin gilt die Auswahl, auch eine Ablehnung. */
 export const EINWILLIGUNG_GUELTIG_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -36,7 +37,7 @@ export function einwilligungLesen(raw: string | null, jetzt: number = Date.now()
   if (!raw) return null;
   try {
     const wert = JSON.parse(raw) as Partial<Einwilligung> & { fassung?: unknown };
-    if ((wert.fassung ?? 1) !== EINWILLIGUNG_FASSUNG) return null;
+    if (wert.fassung !== EINWILLIGUNG_FASSUNG) return null;
     const zeit = typeof wert.updatedAt === 'string' ? Date.parse(wert.updatedAt) : Number.NaN;
     if (!Number.isFinite(zeit) || jetzt - zeit > EINWILLIGUNG_GUELTIG_MS) return null;
     return {

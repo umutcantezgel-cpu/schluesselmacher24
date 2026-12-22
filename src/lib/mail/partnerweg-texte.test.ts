@@ -78,7 +78,7 @@ describe('Zahlungsmails im Partnerweg', () => {
   it('nennt dem Team die Zahlung des Gesamtbetrags statt der Anzahlung', () => {
     const vorgang = partnertermin({ payment: { scope: 'gesamt', amountCents: 31_900, status: 'fehlgeschlagen' } });
     const offen = betriebAnzahlungOffen({ vorgang, kontext, adminUrl: `${SITE}/admin` });
-    expect(offen.betreff).toBe('Zahlung nicht eingegangen, Auftrag bleibt: SM24-T-2026-0042');
+    expect(offen.betreff).toBe('Autoschlüssel: Zahlung nicht eingegangen, Auftrag bleibt (SM24-T-2026-0042)');
     expect(ohneLeerraum(offen.text)).not.toContain('Anzahlung');
     const rueckruf = betriebRueckrufEmpfohlen({ vorgang, kontext, adminUrl: `${SITE}/admin` });
     expect(ohneLeerraum(rueckruf.text)).not.toMatch(/Anzahlung|Zeitfenster/);

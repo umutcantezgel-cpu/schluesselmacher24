@@ -91,6 +91,15 @@ describe('Einsendung prüfen (G-24, E6-OPUS-02)', () => {
     expect(geprueft.summary[1].rows.at(-1)).toEqual({ label: 'Rücksendung an', value: 'Prüfweg 1, 35576 Wetzlar' });
   });
 
+  it('nennt den Namen mit Anrede, „Divers“ nie davor (REQ-58)', () => {
+    const name = (salutation: string) => {
+      const geprueft = einsendeVorgang(ROH, { ...KONTAKT, salutation });
+      return geprueft.ok ? geprueft.summary[1].rows[0].value : null;
+    };
+    expect(name('Frau')).toBe('Frau Erika Muster');
+    expect(name('Divers')).toBe('Erika Muster');
+  });
+
   it('lehnt fremde Quellen, Grenzwerte und unvollständige Rücksendeanschriften ab', () => {
     expect(einsendeVorgang({ ...ROH, quelle: 'planer' }, KONTAKT).ok).toBe(false);
     expect(einsendeVorgang({ ...ROH, originale: 11 }, KONTAKT).ok).toBe(false);
@@ -294,7 +303,7 @@ describe('Einsendung in Mails, Verlauf und Datenabbildung (Gegenprüfung E6-OPUS
 
   it('spricht in Freigabe, Absage und Rückfrage vom eingeschickten Schlüssel, nicht von Fotos', () => {
     const frei = statusMail({ vorgang: einsendung({ status: 'freigegeben' }), status: 'freigegeben', kontext, einsendeAnschrift: ['Werkstatt'] });
-    expect(frei.betreff).toContain('Ihre Einsendung ist freigegeben');
+    expect(frei.betreff).toContain('Einsendung freigegeben');
     expect(frei.text).toContain('liegt bei uns und kommt mit den Kopien zurück');
     expect(frei.text).not.toMatch(/nach Ihren Fotos|Fotos geprüft|Anleitung unten|Zettel mit Ihrer Vorgangsnummer/);
 
@@ -310,7 +319,7 @@ describe('Einsendung in Mails, Verlauf und Datenabbildung (Gegenprüfung E6-OPUS
 
   it('kündigt in der Eingangsmail den Begleitschein an', () => {
     const mail = kundeEingang({ vorgang: vorgang(), token: 'link-schluessel', onlineZahlung: false, kontext });
-    expect(mail.betreff).toBe('Ihre Einsendung SM24-A-2026-0007 ist angemeldet');
+    expect(mail.betreff).toBe('Schlüssel einschicken: Einsendung angemeldet (SM24-A-2026-0007)');
     expect(mail.text).toContain('Begleitschein');
     expect(mail.text).toContain('Ihr Versand: Einschreiben Einwurf.');
     expect(mail.text).toContain('nicht lose in einen einfachen Papierumschlag');

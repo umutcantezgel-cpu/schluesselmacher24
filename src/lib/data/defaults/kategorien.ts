@@ -229,7 +229,7 @@ export function kategorien(): ShopKategorie[] {
       id: 'elektronische-zutrittsloesungen',
       slug: 'elektronische-zutrittsloesungen',
       name: 'Elektronische Zutrittslösungen',
-      beschreibung: 'Einzelne Teile elektronischer Schließsysteme zum direkten Bestellen. Ein ganzes Projekt planen wir mit Ihnen auf Anfrage.',
+      beschreibung: 'Einzelne Teile elektronischer Schließsysteme, etwa von ABUS und BURG-WÄCHTER. Preis und Lieferzeit nennen wir Ihnen auf Anfrage; ein ganzes Projekt planen wir mit Ihnen.',
       reihenfolge: 90,
       art: 'artikel',
       ziel: '/artikel',

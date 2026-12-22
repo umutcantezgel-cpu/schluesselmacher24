@@ -5,6 +5,7 @@ import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 
 import { einwilligungLesen, useEinwilligungRoh } from '@/lib/einwilligung';
+import { ABLAUF_EREIGNIS, ablaufLesen } from '@/lib/flow/schritt-messung';
 import { AKTION_EREIGNIS, istAktion, type AktionDetail } from '@/lib/statistik';
 
 type Gtag = (...args: unknown[]) => void;
@@ -64,7 +65,8 @@ function ohneQuery(adresse: string): string {
 /**
  * Google Analytics 4 mit Consent Mode v2: Standard „verweigert“; gtag.js wird erst nach der
  * Einwilligung in „Statistik“ geladen. Ein Widerruf setzt die Einwilligung zurück, stoppt die
- * Messung und löscht die Cookies. Gemeldete Aktionen (`sm24:aktion`) gehen als Ereignisse an GA4.
+ * Messung und löscht die Cookies. Gemeldete Aktionen (`sm24:aktion`) sowie Schritte und Abbrüche der
+ * Abläufe (`sm24:ablauf`, REQ-57) gehen als Ereignisse an GA4.
  * IP-Adressen kürzt GA4 von sich aus.
  */
 export function GoogleAnalytics({ messId }: { messId: string }) {
@@ -119,8 +121,21 @@ export function GoogleAnalytics({ messId }: { messId: string }) {
       if (!istAktion(detail?.aktion)) return;
       gtag('event', detail.aktion, detail.bereich ? { bereich: detail.bereich } : {});
     }
+    function beiAblauf(event: Event) {
+      if (istPrivaterPfad(window.location.pathname)) return;
+      const detail = ablaufLesen((event as CustomEvent).detail);
+      if (!detail) return;
+      const { ereignis, ...parameter } = detail;
+      gtag('event', ereignis, parameter);
+      // Bestätigt dem Ablauf, dass gemessen wurde; ohne Bestätigung meldet er keinen Abbruch.
+      event.preventDefault();
+    }
     window.addEventListener(AKTION_EREIGNIS, beiAktion);
-    return () => window.removeEventListener(AKTION_EREIGNIS, beiAktion);
+    window.addEventListener(ABLAUF_EREIGNIS, beiAblauf);
+    return () => {
+      window.removeEventListener(AKTION_EREIGNIS, beiAktion);
+      window.removeEventListener(ABLAUF_EREIGNIS, beiAblauf);
+    };
   }, [erlaubt]);
 
   if (!erlaubt) return null;

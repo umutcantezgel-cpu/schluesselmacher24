@@ -44,7 +44,7 @@ export function pages(): PageContent[] {
         + 'in unsere Werkstatt in Wetzlar, gern auch von weiter her.',
       intro:
         'Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, '
-        + 'was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den Preis oder einen Preisrahmen. Erst '
+        + 'was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den verbindlichen Preis. Erst '
         + 'danach buchen Sie einen Termin.',
       title: 'Autoschlüssel-Werkstatt in Wetzlar',
       description:
@@ -167,7 +167,7 @@ export function pages(): PageContent[] {
         'Wir öffnen Ihr Fahrzeug zerstörungsfrei, wenn Sie ausgesperrt sind. Vor Ort weisen Sie '
         + 'bitte nach, dass Sie über das Fahrzeug verfügen dürfen.',
       links: [
-        ['/autoschluessel/anfrage?leistung=fahrzeugoeffnung', 'Termin anfragen'],
+        ['/service-und-termin/kontakt', 'Fahrzeugöffnung anfragen'],
         ['/autoschluessel/nachmachen', 'Ersatzschlüssel anfertigen'],
       ],
     },
@@ -193,14 +193,16 @@ export function pages(): PageContent[] {
     {
       route: 'schluessel-nach-code',
       headline: 'Schlüssel nach Code',
-      subline: 'Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.',
+      subline:
+        'Für Haustür (Profilzylinder), Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl '
+        + 'wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.',
       intro:
         'Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code '
         + 'fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
       title: 'Schlüssel nach Code bestellen',
       description:
-        'Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir '
-        + 'den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
+        'Für Haustür, Briefkasten, Vorhangschloss oder Spind: Code eingeben, Stückzahl wählen, '
+        + 'bestellen. Ihr Originalschlüssel bleibt bei Ihnen.',
       links: [
         ['/schluessel-nach-vorlage', 'Kein Code? Schlüssel nach Vorlage'],
         ['/gleichschliessende-zylinder', 'Mehrere Türen mit einem Schlüssel'],
@@ -227,14 +229,14 @@ export function pages(): PageContent[] {
       route: 'schliessanlagen',
       headline: 'Mechanische Schließanlagen',
       subline:
-        'Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur '
+        'Wir planen Ihre Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur '
         + 'Generalhauptschlüsselanlage.',
       intro:
         'Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Arten in '
         + 'einfacher Sprache. Ihre Anlage planen wir so, dass sie später erweitert werden kann.',
       title: 'Mechanische Schließanlagen planen',
       description:
-        'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur '
+        'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur '
         + 'Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.',
       links: [
         ['/schliessanlagen/konfigurator', 'Projekt erfassen'],
@@ -325,7 +327,7 @@ export function pages(): PageContent[] {
         + 'unverbindlich. Nach der Prüfung buchen Sie Ihren Termin mit Anzahlung.',
       links: [
         ['/autoschluessel', 'Alle Autoschlüssel-Leistungen'],
-        ['/service-und-termin/terminstatus', 'Terminstatus abrufen'],
+        ['/service-und-termin/terminstatus', 'Stand Ihres Auftrags ansehen'],
       ],
     },
     {
@@ -364,14 +366,14 @@ export function pages(): PageContent[] {
     {
       route: 'schliessanlagen/konfigurator',
       headline: 'Schließanlage: Projekt erfassen',
-      subline: 'Zehn Frageblöcke, aus denen ein belastbares Angebot entsteht.',
+      subline: 'Schritt für Schritt zum Angebot. Ihr Zwischenstand bleibt in diesem Browser erhalten.',
       intro:
         'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen. Am Ende sehen Sie eine '
         + 'Zusammenfassung, die wir als Projektbericht übernehmen. Ihre Eingaben werden im '
         + 'Browser zwischengespeichert.',
       title: 'Schließanlage: Projekt erfassen',
       description:
-        'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen in zehn Frageblöcken. Am Ende '
+        'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen Schritt für Schritt. Am Ende '
         + 'sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen.',
       links: [
         ['/schliessanlagen', 'Systeme im Vergleich'],
@@ -705,8 +707,9 @@ export function guides(): Guide[] {
         ],
         [
           'An später denken',
-          'Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von '
-            + 'Anfang an Reserve, lässt sie sich später ergänzen. Sie müssen dann nicht alles tauschen.',
+          'Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Die Schließanlage kann '
+            + 'immer nach System bis zu einem gewissen Grad erweitert werden. Reserven im Schließplan '
+            + 'machen das leichter.',
         ],
       ],
       next: ['/schliessanlagen/konfigurator', 'Projekt erfassen'],

@@ -1,10 +1,12 @@
 /*
  * Schließplan als PDF (E5-OPUS-03, G-27, G-37): Abschnitte aus dem Schnappschuss für das
- * Vorgangsblatt und ein eigenes Blatt zum Herunterladen im Planer. Reine Daten wie vorgangsblatt.ts;
- * gesetzt wird mit erzeugePdf.
+ * Vorgangsblatt und ein eigenes Blatt zum Herunterladen im Konfigurator (REQ-37). Reine Daten wie
+ * vorgangsblatt.ts; gesetzt wird mit erzeugePdf.
  */
 
 import type { SchliessplanSchnappschuss } from '../konfigurator/vorgang';
+import type { Lieferprofil } from '../projektanfrage/schliessanlage-daten';
+import { lieferZeilen, stueckText } from '../projektanfrage/schliessanlage-zusammenfassung';
 import type { Blatt, BlattAbschnitt, BlattZeile } from './blatt';
 
 /** Türen je Matrixtabelle; mehr Spalten passen auf A4 hoch nicht lesbar nebeneinander. */
@@ -14,7 +16,7 @@ export const MATRIX_SPALTE_HOECHSTENS = 0.08;
 
 export const SCHLIESSPLAN_DATEINAME = 'Schliessplan.pdf';
 
-export const SCHLIESSPLAN_FUSS = 'Schließplan aus dem Planer auf schluesselmacher24.de. Dieses Blatt ist keine Bestellung.';
+export const SCHLIESSPLAN_FUSS = 'Schließplan aus dem Konfigurator auf schluesselmacher24.de. Dieses Blatt ist keine Bestellung.';
 
 function schliesstText(tueren: number[], alle: number): string {
   if (!tueren.length) return 'noch keine Tür';
@@ -29,8 +31,12 @@ function summen(s: SchliessplanSchnappschuss) {
   };
 }
 
-/** Türen, Schlüssel, Matrix (in Blöcken zu höchstens zwölf Türen) und die Eckdaten des Plans. */
-export function schliessplanAbschnitte(s: SchliessplanSchnappschuss, { mitAngaben = true }: { mitAngaben?: boolean } = {}): BlattAbschnitt[] {
+/**
+ * Türen, Schlüssel, Matrix (in Blöcken zu höchstens zwölf Türen) und die Eckdaten des Plans. Vorgänge des früheren
+ * Planers führen bestellte und vorgemerkte Schlüssel getrennt. Der Konfigurator (`eineAnzahl`) kennt nur eine Anzahl,
+ * 0 heißt dort vorgemerkt (REQ-43b); die Eckdaten stehen auf seinem Blatt schon im Kopf.
+ */
+export function schliessplanAbschnitte(s: SchliessplanSchnappschuss, { eineAnzahl = false }: { eineAnzahl?: boolean } = {}): BlattAbschnitt[] {
   const abschnitte: BlattAbschnitt[] = [
     {
       titel: 'Schließplan: Türen',
@@ -44,14 +50,13 @@ export function schliessplanAbschnitte(s: SchliessplanSchnappschuss, { mitAngabe
     {
       titel: 'Schließplan: Schlüssel',
       tabelle: {
-        kopf: ['Nr.', 'Schlüssel', 'Jetzt', 'Vorgemerkt', 'Schließt'],
-        breiten: [0.07, 0.31, 0.1, 0.14, 0.38],
-        rechts: [0, 2, 3],
+        kopf: ['Nr.', 'Schlüssel', ...(eineAnzahl ? ['Anzahl'] : ['Jetzt', 'Vorgemerkt']), 'Schließt'],
+        breiten: [0.07, 0.31, ...(eineAnzahl ? [0.24] : [0.1, 0.14]), 0.38],
+        rechts: eineAnzahl ? [0] : [0, 2, 3],
         zeilen: s.schluessel.map((k) => [
           String(k.nr),
           k.kennzeichnung ? `${k.bezeichnung} (${k.kennzeichnung})` : k.bezeichnung,
-          String(k.anzahl),
-          String(k.reserve),
+          ...(eineAnzahl ? [stueckText(k.anzahl)] : [String(k.anzahl), String(k.reserve)]),
           schliesstText(k.tueren, s.tueren.length),
         ]),
       },
@@ -74,7 +79,7 @@ export function schliessplanAbschnitte(s: SchliessplanSchnappschuss, { mitAngabe
     });
   }
 
-  if (mitAngaben) {
+  if (!eineAnzahl) {
     const { jetzt, vorgemerkt } = summen(s);
     const zeilen: BlattZeile[] = [
       // `system` trägt seit FA-SHOP-04B den Hersteller, den der Kunde im Konfigurator gewählt hat.
@@ -91,19 +96,31 @@ export function schliessplanAbschnitte(s: SchliessplanSchnappschuss, { mitAngabe
   return abschnitte;
 }
 
-/** Eigenes Blatt zum Herunterladen: Eckdaten im Kopf, danach Türen, Schlüssel und Matrix. */
-export function schliessplanBlatt(s: SchliessplanSchnappschuss, { nummer = 'Entwurf', jetzt = new Date() }: { nummer?: string; jetzt?: Date } = {}): Blatt {
-  const { jetzt: anzahl, vorgemerkt } = summen(s);
+/** Marke und Angaben zur Lieferung für den Kopf des Blatts: gleich beim Herunterladen und in der Kopie zur Eingangsmail. */
+export function schliessplanLieferung(s: Pick<SchliessplanSchnappschuss, 'system'>, lieferprofil: Lieferprofil): BlattZeile[] {
+  return [
+    { name: 'Marke', wert: s.system ?? 'Keine Angabe' },
+    ...lieferZeilen(lieferprofil).map((zeile) => ({ name: zeile.label, wert: zeile.value })),
+  ];
+}
+
+/** Eigenes Blatt zum Herunterladen: Eckdaten und Angaben zur Lieferung im Kopf, danach Türen, Schlüssel und Matrix. */
+export function schliessplanBlatt(
+  s: SchliessplanSchnappschuss,
+  { nummer = 'Entwurf', jetzt = new Date(), lieferung = [] }: { nummer?: string; jetzt?: Date; lieferung?: BlattZeile[] } = {},
+): Blatt {
   return {
     titel: 'Schließplan',
+    betreff: 'Schließplan',
     nummer,
     stand: jetzt,
     kopf: [
       { name: 'Türen', wert: String(s.tueren.length) },
-      { name: 'Schlüssel', wert: vorgemerkt ? `${anzahl} jetzt, ${vorgemerkt} vorgemerkt` : `${anzahl} jetzt` },
+      { name: 'Schlüssel', wert: stueckText(summen(s).jetzt) },
       { name: 'Preis', wert: s.preis.text },
+      ...lieferung,
     ],
-    abschnitte: schliessplanAbschnitte(s, { mitAngaben: false }),
+    abschnitte: schliessplanAbschnitte(s, { eineAnzahl: true }),
     fuss: SCHLIESSPLAN_FUSS,
   };
 }

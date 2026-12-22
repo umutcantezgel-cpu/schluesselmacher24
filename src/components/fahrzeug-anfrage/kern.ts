@@ -16,15 +16,17 @@ import {
   type FormularKlasse,
   type RollerNachweis,
 } from '@/lib/fahrzeuge/anfrage-klassen';
+import { nameMitAnrede } from '@/lib/anrede';
 import { hatNutzbareDatei, uploadGescheitert, type DateiStand } from '@/components/forms/upload-stand';
 import { fahrzeuglisteZeile, fahrzeugPayload, reiheAusAdresse, reiheImKatalog, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { LIEFERLAND } from '@/lib/kasse';
-import { beschreibungGueltig, BESCHREIBUNG_MAX, BESCHREIBUNG_MIN, SCHLUESSEL_STECKPLAETZE } from '@/lib/wege/nachweis';
+import { KEIN_ANLIEGEN } from '@/lib/autoschluessel-anfrage';
+import { kontaktVollstaendig } from '@/lib/kontaktangaben';
+import { SCHLUESSEL_STECKPLAETZE, textZuLang } from '@/lib/wege/nachweis';
 import type { ContactDetails, FahrzeugKlasse, ImageSlot, SummarySection, UploadRef } from '@/lib/types';
 // Nur der Typ: Zur Laufzeit lädt das Formular nichts aus lib/server.
 import type { FehlendeUnterlage } from '@/lib/server/unterlagen-pflicht';
 
-export { BESCHREIBUNG_MAX, BESCHREIBUNG_MIN };
 export type { FehlendeUnterlage };
 
 export type TransponderAntwort = 'ja' | 'nein' | 'unklar';
@@ -63,6 +65,7 @@ export interface FahrzeugAnfrageDaten {
   fin: string;
   /** Ausdrücklich bestätigt: Das Fahrzeug hat kein Typenschild. */
   keinTypenschild: boolean;
+  /** Anliegen, freiwillig (REQ-09). */
   beschreibung: string;
   anrede: string;
   vorname: string;
@@ -158,7 +161,7 @@ export function leereUnterlagen<D extends DateiAngabe>(): UnterlagenDateien<D> {
   };
 }
 
-/** Einträge der Liste, die zum Schritt Unterlagen gehören; Beschreibung und Schloss haben eigene Schritte. */
+/** Einträge der Liste, die zum Schritt Unterlagen gehören; die Angaben zum Schloss stehen im ersten Schritt. */
 const IM_UNTERLAGENSCHRITT: ReadonlySet<FehlendeUnterlage> = new Set<FehlendeUnterlage>([
   'fahrzeugschein',
   'ersatznachweis',
@@ -191,8 +194,6 @@ export function eintragErfuellt(
     case 'schluessel-rueckseite':
     case 'schluessel-spitze':
       return hatNutzbareDatei(dateien.fotos[eintrag]);
-    case 'beschreibung':
-      return beschreibungGueltig(daten.beschreibung);
   }
 }
 
@@ -243,7 +244,6 @@ export const FEHLT_IM_FORMULAR: Record<FehlendeUnterlage, string> = {
   'schluessel-vorderseite': 'das Foto der Vorderseite Ihres Schlüssels',
   'schluessel-rueckseite': 'das Foto der Rückseite Ihres Schlüssels',
   'schluessel-spitze': 'das Foto der Spitze beziehungsweise des Profils von vorne',
-  beschreibung: `eine kurze Beschreibung (mindestens ${BESCHREIBUNG_MIN} Zeichen)`,
 };
 
 /** „a“, „a und b“, „a, b und c“. */
@@ -270,8 +270,6 @@ export function fahrzeugSperrSatz(eintragen: readonly string[], fahrzeugschein: 
 }
 
 /* ---------- Schritte ----------------------------------------------------- */
-
-const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Genau vier Ziffern, zwischen 1950 und dem Jahr nach dem laufenden Jahr. */
 export function baujahrGueltig(text: string, jahr: number = new Date().getFullYear()): boolean {
@@ -317,13 +315,10 @@ export function schrittGueltig(
     case 'schluessel':
       return daten.schluessel !== '' && (!formular.chip || daten.transponder !== '');
     case 'beschreibung':
-      return beschreibungGueltig(daten.beschreibung);
+      return !textZuLang(daten.beschreibung);
     case 'kontakt':
       return (
-        daten.vorname.trim().length > 1
-        && daten.nachname.trim().length > 1
-        && EMAIL_MUSTER.test(daten.email.trim())
-        && daten.telefon.replace(/\D/g, '').length >= 6
+        kontaktVollstaendig(daten)
         && (!daten.plz.trim() || /^\d{5}$/.test(daten.plz.trim()))
       );
     default:
@@ -480,14 +475,14 @@ export function zusammenfassung(klasse: FormularKlasse, daten: FahrzeugAnfrageDa
     label: 'Schlüssel',
     value: daten.schluessel === 'keiner' ? 'kein Schlüssel mehr vorhanden' : daten.schluessel === 'vorhanden' ? 'vorhanden, drei Fotos' : 'noch offen',
   });
-  zeilen.push({ label: 'Ihr Anliegen', value: daten.beschreibung.trim() || 'fehlt noch' });
+  zeilen.push({ label: 'Ihr Anliegen', value: daten.beschreibung.trim() || KEIN_ANLIEGEN });
 
   return [
     { title: klassenDaten.bezeichnung, rows: zeilen },
     {
       title: 'Kontakt',
       rows: [
-        { label: 'Name', value: [daten.anrede.trim(), daten.vorname.trim(), daten.nachname.trim()].filter(Boolean).join(' ') },
+        { label: 'Name', value: nameMitAnrede(daten.anrede, daten.vorname, daten.nachname) },
         { label: 'E-Mail', value: daten.email.trim() },
         { label: 'Telefon', value: daten.telefon.trim() },
         { label: 'Anschrift', value: anschrift || 'keine Angabe' },

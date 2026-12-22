@@ -47,7 +47,6 @@ const LEGAL_RELEVANT = [
   'videoueberwachung',
   'alarmtechnik',
   'smarte-funktionen',
-  'panik-und-alarmtaster',
   'kombinierte-konzepte',
 ];
 
@@ -58,7 +57,6 @@ const KOPFBILD: Record<string, string> = {
   aussenhautsicherung: 'L42',
   'mechanischer-schutz': 'L43',
   'smarte-funktionen': 'L44',
-  'panik-und-alarmtaster': 'L45',
   'kombinierte-konzepte': 'L46',
 };
 

@@ -22,10 +22,25 @@ import { aktiverAuszahlungswegText } from '../../lib/zahlung/auszahlung';
 import { ERSTATTUNGS_WEGE, STORNO_ENTSCHEIDUNGEN, zahlungsstandText } from '../../lib/zahlung/erstattung';
 import { AUFTRAGSARTEN, feldNurTeam } from './Partnerbetriebe';
 import { fahrzeugklasseText } from '../../lib/fahrzeuge/anfrage-klassen';
-import { unterlagenHinweis } from '../../lib/server/unterlagen-pflicht';
+import { terminfreigabeWarnung, unterlagenHinweis } from '../../lib/server/unterlagen-pflicht';
 import type { UploadRef } from '../../lib/types';
 import { dateiBezeichnung } from '../../lib/wege/nachweis';
 import { SENDUNGSNUMMER_MAX, bereinigeSendungsnummer, teamSendungAenderung } from '../../lib/einsenden/sendung';
+
+/** Der Vorgang aus dem Backend in der Form, die die Pflichtregel liest (unterlagen-pflicht.ts). */
+function fuerPflichtregel(daten: Record<string, unknown>) {
+  return {
+    kind: String(daten.art ?? ''),
+    area: String(daten.bereich ?? ''),
+    payload: (daten.daten as Record<string, unknown> | null | undefined) ?? {},
+    uploads: Array.isArray(daten.uploads) ? (daten.uploads as UploadRef[]) : [],
+  };
+}
+
+/** Warnung über der Terminfreigabe, solange die Buchung an fehlenden Unterlagen scheitern würde (REQ-08, R13). */
+function freigabeWarnungImAdmin(daten: Record<string, unknown> | null | undefined): string | null {
+  return daten ? terminfreigabeWarnung(fuerPflichtregel(daten)) : null;
+}
 
 /**
  * Übersicht der Unterlagen im Vorgang (FA-KERN-02): je Datei der Steckplatz, dazu der Hinweis, wenn ein
@@ -33,16 +48,11 @@ import { SENDUNGSNUMMER_MAX, bereinigeSendungsnummer, teamSendungAenderung } fro
  */
 export function steckplatzUebersicht(daten: Record<string, unknown> | null | undefined): string | null {
   if (!daten) return null;
-  const uploads = Array.isArray(daten.uploads) ? (daten.uploads as UploadRef[]) : [];
-  const zeilen = uploads.map(
+  const vorgang = fuerPflichtregel(daten);
+  const zeilen = vorgang.uploads.map(
     (datei) => `${dateiBezeichnung(datei, KATEGORIE_LABEL)}: ${datei.fileName}${datei.storageKey ? '' : ' (nicht gespeichert)'}`,
   );
-  const hinweis = unterlagenHinweis({
-    kind: String(daten.art ?? ''),
-    area: String(daten.bereich ?? ''),
-    payload: (daten.daten as Record<string, unknown> | null | undefined) ?? {},
-    uploads,
-  });
+  const hinweis = unterlagenHinweis(vorgang);
   if (hinweis) zeilen.push(`Hinweis: ${hinweis}`);
   return zeilen.length ? zeilen.join('\n') : null;
 }
@@ -567,6 +577,16 @@ export const Vorgaenge: CollectionConfig = {
             + 'unter „Hinweis an den Kunden“. Die Buchung legt einen eigenen Termin-Vorgang an; seine Nummer steht unten.',
           fields: [
             {
+              // Fehlende Unterlagen vor der Freigabe (REQ-08): Der Link führte sonst in eine Buchung, die der Server ablehnt.
+              // Nur Anzeige, nicht gespeichert (virtuell, keine Migration).
+              name: 'terminfreigabeWarnung',
+              type: 'textarea',
+              label: 'Vor der Freigabe klären',
+              virtual: true,
+              admin: { readOnly: true, condition: (data) => freigabeWarnungImAdmin(data) !== null },
+              hooks: { afterRead: [({ siblingData }) => freigabeWarnungImAdmin(siblingData)] },
+            },
+            {
               name: 'terminfreigabe',
               type: 'group',
               label: 'Terminbuchung freigeben',
@@ -582,7 +602,7 @@ export const Vorgaenge: CollectionConfig = {
                       admin: {
                         width: '34%',
                         step: 1,
-                        description: 'Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis zur Orientierung steht unter „Übersicht“.',
+                        description: 'Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis laut Preisregeln steht im Reiter „Notizen und Verlauf“ unter „Interne Notizen“; der Kunde sieht ihn nicht.',
                       },
                     },
                     {
@@ -1097,7 +1117,7 @@ export const Vorgaenge: CollectionConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'anrede', type: 'text', label: 'Anrede', admin: { width: '20%' } },
+                    { name: 'anrede', type: 'text', label: 'Anrede', admin: { width: '20%', description: 'Freiwillig: Herr, Frau oder Divers. Ältere Vorgänge können freien Text enthalten.' } },
                     { name: 'vorname', type: 'text', label: 'Vorname', required: true, admin: { width: '40%' } },
                     { name: 'nachname', type: 'text', label: 'Nachname', required: true, admin: { width: '40%' } },
                   ],

@@ -38,18 +38,23 @@ describe('Konfigurator: Herstellerwahl ohne Herstellerpreise (FA-SHOP-04B)', () 
 describe('Konfigurator: Weg in die Anfrage bei unbestätigtem Preis (FA-SHOP-04B, Punkt 6)', () => {
   it('nennt keinen Betrag und keinen Warenkorb, sondern den Weg in die Anfrage', () => {
     const html = renderToStaticMarkup(
-      <AnfrageWeg sperrText="Der Preis für „Halbzylinder“ ist noch nicht bestätigt." href="/schliessanlagen/konfigurator/schliessplan?plan=1.x" mitPlan hersteller="BKS" />,
+      <AnfrageWeg sperrText="Der Preis für „Halbzylinder“ ist noch nicht bestätigt." href={ALLGEMEINE_ANFRAGE} hersteller="BKS" />,
     );
+    expect(html).toContain('Der Preis für „Halbzylinder“ ist noch nicht bestätigt.');
     expect(html).toContain('Zusammenstellung als Anfrage schicken');
-    expect(html).toContain('href="/schliessanlagen/konfigurator/schliessplan?plan=1.x"');
-    expect(html).toContain('Zylinder, Maße, Schlüssel, Optionen und Hersteller gehen mit.');
+    expect(html).toContain('href="/service-und-termin/anfrage?thema=gleichschliessende-zylinder"');
     expect(html).not.toMatch(/€|EUR|Warenkorb/);
     expect(html).not.toContain('noch einmal');
   });
 
-  it('ohne Link nennt er, was der Kunde selbst angeben soll', () => {
-    const html = renderToStaticMarkup(<AnfrageWeg sperrText={null} href={ALLGEMEINE_ANFRAGE} mitPlan={false} hersteller="ABUS" />);
-    expect(html).toContain('und den Hersteller ABUS.');
-    expect(html).toContain('href="/service-und-termin/anfrage?thema=gleichschliessende-zylinder"');
+  it('nennt, was der Kunde selbst angeben soll, mit Hersteller und Zusatzkomponenten nur bei Wahl', () => {
+    const mit = renderToStaticMarkup(<AnfrageWeg sperrText={null} href={ALLGEMEINE_ANFRAGE} hersteller="ABUS" komponenten />);
+    expect(mit).toContain('Bauform, Maße und Anzahl je Tür, die Zahl der Schlüssel, Ihre Optionen und den Hersteller ABUS.');
+    expect(mit).toContain('Zusatzkomponenten nennen Sie uns dort bitte auch.');
+    const ohneWahl = renderToStaticMarkup(<AnfrageWeg sperrText={null} href={ALLGEMEINE_ANFRAGE} />);
+    expect(ohneWahl).toContain('die Zahl der Schlüssel und Ihre Optionen.');
+    expect(ohneWahl).not.toContain('Zusatzkomponenten');
+    // Nichts geht mehr von allein mit (REQ-36: der Planer mit seinem Link ist entfallen).
+    expect(mit + ohneWahl).not.toContain('gehen mit');
   });
 });

@@ -67,7 +67,8 @@ const schliesssysteme: ArrayField = {
     isSortable: false,
     description:
       'Ein Eintrag je System. Die Reihenfolge, die Abkürzungen (Z, HS, GHS) und die Zeichnungen stehen fest auf der Seite. '
-      + 'Bitte kein System doppelt anlegen; ein neues System legt der Entwickler an.',
+      + 'Bitte kein System doppelt anlegen; ein neues System legt der Entwickler an. '
+      + 'Gleichschließung und Zentralschlossanlage zeigt die Seite Schließanlagen seit Dezember 2026 nicht mehr.',
   },
   validate: nurEinmal('Jedes System', SYSTEM_NAMEN),
   fields: [

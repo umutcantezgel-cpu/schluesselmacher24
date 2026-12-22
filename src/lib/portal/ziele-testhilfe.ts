@@ -27,6 +27,7 @@ const leistungen = new Set(
     .filter((s) => s.active !== false)
     .map((s) => `${s.area}/${s.slug}`),
 );
+const festartikel = new Set(lies<{ artikel: Array<{ slug: string }> }>('festartikel.json').artikel.map((a) => a.slug));
 const branchen = new Set(lies<Array<{ slug: string }>>('branchen.json').map((b) => b.slug));
 
 /** Alle Seitenvorlagen ohne dynamischen Teil. */
@@ -49,6 +50,7 @@ export function zielVorhanden(href: string): boolean {
     if (bereich === 'ratgeber') return ratgeber.has(slug);
     if (bereich === 'tutorials') return anleitungen.has(slug);
     if (bereich === 'branchen') return branchen.has(slug);
+    if (bereich === 'artikel') return festartikel.has(slug);
     if (bereich === 'tuer-und-schliesstechnik' || bereich === 'sicherheitstechnik') {
       if (leistungen.has(`${bereich}/${slug}`)) return true;
     }

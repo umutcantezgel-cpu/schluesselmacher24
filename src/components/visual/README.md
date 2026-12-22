@@ -70,7 +70,7 @@ export function IconFahrzeugschluessel(props: IconProps) {
   `currentColor`, kein `<text>`, `id`, Verlauf, Maske, Filter, Muster, `url()`, keine Hex-, `rgb()`- oder
   `hsl()`-Werte. Pfadbefehle nur `M L H V A Z`; Punkte und Kreise liegen im Bereich 3–45.
 
-Alle 39 Glyphen-Dateien (Stand Quelltext):
+Glyphen-Dateien (Auswahl, vollständig im Ordner `glyphen/`):
 
 | Datei | Komponente | Datei | Komponente | Datei | Komponente |
 |---|---|---|---|---|---|
@@ -80,8 +80,8 @@ Alle 39 Glyphen-Dateien (Stand Quelltext):
 | `filter` | `GlyphFilter` | `minus` | `GlyphMinus` | `suche` | `GlyphSuche` |
 | `gebaeude` | `GlyphGebaeude` | `nachricht` | `GlyphNachricht` | `telefon` | `GlyphTelefon` |
 | `haken-kreis` | `GlyphHakenKreis` | `ort` | `GlyphOrt` | `uhr` | `GlyphUhr` |
-| `haken` | `GlyphHaken` | `papierkorb` | `GlyphPapierkorb` | `verbot` | `GlyphVerbot` |
-| `hilfe` | `GlyphHilfe` | `personen` | `GlyphPersonen` | `waage` | `GlyphWaage` |
+| `haken` | `GlyphHaken` | `paket` | `GlyphPaket` | `verbot` | `GlyphVerbot` |
+| `hilfe` | `GlyphHilfe` | `papierkorb` | `GlyphPapierkorb` | `waage` | `GlyphWaage` |
 | `info` | `GlyphInfo` | `pfeil-links` | `GlyphPfeilLinks` | `warenkorb` | `GlyphWarenkorb` |
 | `kalender` | `GlyphKalender` | `pfeil-rechts` | `GlyphPfeilRechts` | `warnung` | `GlyphWarnung` |
 | `kamera` | `GlyphKamera` | `plus` | `GlyphPlus` | `winkel-rechts` | `GlyphWinkelRechts` |
@@ -246,7 +246,8 @@ Tür von innen mit fünf nummerierten Schutzpunkten, von oben nach unten: 1 Zusa
 ### `stiftzuhaltung` — Schnitt durch einen Schließzylinder (viewBox 0 0 480 270)
 
 Schnitt durch einen Schließzylinder mit fünf Stiftpaaren und eingestecktem Schlüssel. Einsatz nach D-012:
-Seiten 404 und Fehler sowie die Kür-Szene auf `/gleichschliessende-zylinder` (Abschnitt 01, mit `szene: 'scroll'`).
+Seiten 404 und Fehler, die Kür-Szene auf `/gleichschliessende-zylinder` (Abschnitt 01, mit `szene: 'scroll'`) und die
+Schnittansicht auf `/bks-pz-88` (mit `trennlinie: false`, REQ-33).
 
 | Parameter | Werte | Standard |
 |---|---|---|
@@ -254,6 +255,7 @@ Seiten 404 und Fehler sowie die Kür-Szene auf `/gleichschliessende-zylinder` (A
 | `einschnitte` | 5 Ziffern 0–9 als Liste oder Text (`'37264'`); die Stifte sind auf diese Tiefen ausgelegt; ohne gültige Angabe | `[3, 6, 2, 7, 4]` |
 | `code` | bis 4 Ziffern (Text oder Zahl), erscheinen auf der Reide; sonst entfällt die Angabe | – |
 | `szene` | `scroll`: nur bei `passt` – Schlüssel fährt beim Scrollen ein, die Stifte richten sich aus (B-25, Klassen `sm24-szene` und `sm24-scrub-*`, Variablen als reine Zahlen); ohne Unterstützung oder bei reduzierter Bewegung die Endlage. Ein Rahmen mit `overflow: hidden` darum schneidet in unterstützenden Browsern mit `clip` (sonst hielte er die Zeitleiste an). | – |
+| `trennlinie` | `false`: ohne gestrichelte Linie und ohne ihre Beschriftung, die Oberkante des Kerns ist durchgezogen | mit Trennlinie |
 
 - Bei `passt` liegen alle Fugen auf der Trennlinie.
 - Bei `passt-nicht` trägt der Schlüssel andere Tiefen; die falschen Fugen werden mit Pfeil und roter Linie

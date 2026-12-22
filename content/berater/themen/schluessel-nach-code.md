@@ -15,11 +15,11 @@ Bei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vo
 
 ## Die Anfrage
 <!-- quelle: src/app/(site)/schluessel-nach-code/page.tsx -->
-Sie nennen uns Hersteller oder Schloss, den Code und die Stückzahl. Sie bestätigen, dass Sie den Schlüssel nachmachen lassen dürfen. Wir prüfen Ihren Code und melden uns mit einem Angebot oder einer Rückfrage.
+Sie nennen uns den Hersteller, den Code genau wie aufgedruckt und die Stückzahl. Sie bestätigen, dass Sie den Schlüssel nachmachen lassen dürfen. Wir prüfen Ihren Code und melden uns mit einem Angebot oder einer Rückfrage.
 
 ## Berechtigung bei geschützten Profilen
 <!-- quelle: src/app/(site)/service-und-termin/anfrage/anfrage-formular.tsx -->
-Die Bestätigung der Berechtigung ist Pflicht. Sie gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte.
+Die Bestätigung der Berechtigung ist Pflicht. Sie gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Haben Sie eine, laden Sie in der Anfrage Vorder- und Rückseite hoch.
 
 ## Weitere Schlüssel mit Sicherungskarte
 <!-- quelle: src/components/schliessung/nachbestellen.tsx -->

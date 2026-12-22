@@ -72,7 +72,7 @@ function Hinweisseite({ id, titel, text, nummer }: { id: string; titel: string; 
         </Alert>
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/service-und-termin/terminstatus" variant="outline">
-            Stand abrufen
+            Stand ansehen
           </ButtonLink>
           <ButtonLink href="/service-und-termin/kontakt" variant="ghost">
             Kontakt aufnehmen

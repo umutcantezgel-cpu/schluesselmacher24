@@ -2,7 +2,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import codeLinesJson from '../../../../content/code-lines.json';
-import type { CodeLine, Verfuegbarkeit } from '@/lib/types';
+import seiten from '../../../../content/seo.json';
+import { pages } from '@/lib/data/defaults/content';
+import type { CodeLine, PageContent, Verfuegbarkeit } from '@/lib/types';
 
 /* Übersicht „Schlüssel nach Code“ (FA-INHALT-03I, L-14 bis L-16, L-21, L-22): Der Kopf beschreibt den
  * Direktkauf nur, wenn mindestens ein Produkt lieferbar ist; der Leerzustand sagt nur, was heute gilt.
@@ -14,13 +16,13 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { lines: CodeLine[] } = { lines: [] };
+const zustand: { lines: CodeLine[]; page: PageContent | null } = { lines: [], page: null };
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
   return {
     getRubrik: async (id: string) => defaults.rubriken().find((r) => r.id === id) ?? null,
-    getPageContent: async () => null,
+    getPageContent: async () => zustand.page,
     getCodeLines: async () => zustand.lines,
     getSettings: async () => defaults.settings(),
     getGuide: async () => null,
@@ -44,6 +46,36 @@ async function seite(): Promise<string> {
 describe('Übersicht Schlüssel nach Code', () => {
   beforeEach(() => {
     zustand.lines = [];
+    zustand.page = null;
+  });
+
+  it('nennt Haustür, Briefkasten, Vorhangschloss und Spind in der Unterzeile mit und ohne Codeprodukte, in der Suchbeschreibung mit lieferbaren (REQ-12)', async () => {
+    const gepflegt = (seiten as unknown as PageContent[]).find((s) => s.route === 'schluessel-nach-code')!;
+    const vorgabe = pages().find((s) => s.route === 'schluessel-nach-code')!;
+    for (const page of [gepflegt, vorgabe, null]) {
+      zustand.page = page;
+      for (const staende of [[], ['lieferbar'], ['auf-anfrage']] as Verfuegbarkeit[][]) {
+        zustand.lines = mit(...staende);
+        const fall = `${page ? 'gepflegt' : 'Rückfall'} · ${staende.join() || 'ohne Produkte'}`;
+        const kopf = (await seite()).split('</h1>')[1].slice(0, 700);
+        const beschreibung = String((await generateMetadata()).description);
+        expect(kopf, fall).toContain('Haustür (Profilzylinder');
+        for (const schloss of ['Haustür', 'Briefkasten', 'Vorhangschloss', 'Spind']) {
+          expect(kopf, fall).toContain(schloss);
+          // Ohne lieferbares Produkt nennt die Suchbeschreibung kein Sortiment (beispiele-oeffentlich.test.ts).
+          expect(beschreibung.includes(schloss), `${fall} · ${schloss}`).toBe(staende.includes('lieferbar'));
+        }
+        expect(kopf + beschreibung, fall).not.toContain('Möbel');
+        expect([...beschreibung].length, fall).toBeGreaterThanOrEqual(120);
+        expect([...beschreibung].length, fall).toBeLessThanOrEqual(160);
+      }
+    }
+  });
+
+  it('bittet ohne Produkte um drei freiwillige Fotos wie die Code-Anfrage selbst (REQ-16)', async () => {
+    const html = await seite();
+    expect(html).toContain('Drei Fotos Ihres Schlüssels helfen uns, sind aber freiwillig.');
+    expect(html).not.toContain('Ein Foto von Schlüssel oder Schloss');
   });
 
   it('mit einem lieferbaren Produkt: Direktkauf im Kopf', async () => {
@@ -76,6 +108,18 @@ describe('Übersicht Schlüssel nach Code', () => {
       expect(html, staende.join()).toContain('Heute beginnt alles mit Ihrer Anfrage.');
       // Berechtigungsnachweis auch im Anfrageweg (R13).
       expect(html, staende.join()).toContain('Sie bestätigen, dass Sie den Schlüssel nachmachen lassen dürfen.');
+    }
+  });
+
+  it('zeigt mit und ohne Produkte die vier Schlösser als Bild, nie einen leeren Rahmen (REQ-19)', async () => {
+    for (const staende of [[], ['lieferbar']] as Verfuegbarkeit[][]) {
+      zustand.lines = mit(...staende);
+      const html = await seite();
+      const reihe = html.slice(html.indexOf('Typische Schlösser mit Code'), html.indexOf('Symbolbilder'));
+      expect([...reihe.matchAll(/data-medienplatz="(M\d{2})"/g)].map((m) => m[1]), staende.join()).toEqual(['M01', 'M02', 'M03', 'M04']);
+      expect(reihe.match(/<img [^>]*alt="[^"]+"/g), staende.join()).toHaveLength(4);
+      for (const name of ['Haustür', 'Briefkasten', 'Vorhangschloss', 'Spind']) expect(reihe).toContain(`>${name}</p>`);
+      expect(html.split('Typische Schlösser mit Code')).toHaveLength(2);
     }
   });
 
@@ -126,6 +170,19 @@ describe('Übersicht Schlüssel nach Code', () => {
     // Ab-Preis nur aus lieferbaren Produkten (R9): 12,90 € statt 9,00 €; Zweitwerk ganz ohne Betrag.
     expect(html).toMatch(/ab 12,90\s€/);
     expect(html).not.toMatch(/ab 9,00\s€|ab 7,00\s€/);
+  });
+
+  it('zeigt die Fundstelle mit Zeichnung, Briefkasten-Satz und rotem Haftungshinweis, mit und ohne Produkte (REQ-20, REQ-21)', async () => {
+    for (const lines of [[], mit('lieferbar')]) {
+      zustand.lines = lines;
+      const html = await seite();
+      expect(html).toContain('Wo steht der Code?');
+      expect(html).toContain('aria-label="Wo steht die Schlüsselnummer?"');
+      expect(html.split('Bei Briefkästen klebt der Code oft innen im Briefkasten.')).toHaveLength(2);
+      const hinweis = html.slice(html.indexOf('id="briefkasten-hinweis"'));
+      expect(hinweis.slice(0, 400)).toMatch(/bg-danger-soft[^"]*text-danger/);
+      expect(hinweis).toContain('Wir haften nicht, wenn der Code auf dem Aufkleber im Briefkasten nicht passt.');
+    }
   });
 
   it('ohne Produkte: keine Herstellerkacheln (A-046)', async () => {

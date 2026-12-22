@@ -199,23 +199,21 @@ export default async function FahrzeugoeffnungPage() {
         {
           question: 'Wie erreiche ich Sie für eine Öffnung?',
           answer:
-            'Über den Knopf „Termin anfragen“ weiter unten oder über unsere Kontaktseite. Dort finden '
-            + 'Sie unsere Erreichbarkeit.',
+            'Am Telefon oder über das Formular auf unserer Kontaktseite. Dort finden Sie auch unsere '
+            + 'Erreichbarkeit.',
         },
       ]}
       next={{
         title: 'Der nächste Schritt',
         lead:
-          'Im nächsten Schritt geben Sie Ihr Fahrzeug an. Die Fahrzeugöffnung ist dabei schon '
-          + 'ausgewählt. Sie laden ein Foto Ihres Fahrzeugscheins hoch und, wenn noch einer da ist, '
-          + 'Fotos Ihres Schlüssels. Den Nachweis prüfen wir zusätzlich vor Ort. Preis oder '
-          + 'Preisrahmen sehen Sie, bevor Sie verbindlich buchen. Sind Sie gerade ausgesperrt und '
-          + 'haben Fahrzeugschein oder Schlüssel nicht zur Hand, nutzen Sie bitte unseren Kontakt.',
-        // In den Termin-Assistenten mit vorgewählter Leistung (FA-05-09); dort sind Fahrzeug, Foto des
-        // Fahrzeugscheins und Schlüsselfotos Pflicht (unterlagen-pruefung.ts). Wer akut ausgesperrt ist, geht
-        // über den Kontakt, bis der Inhaber eine eigene Regel für die Öffnung entscheidet (OFFENE FRAGE 1).
-        primary: { href: '/autoschluessel/anfrage?leistung=fahrzeugoeffnung', label: 'Termin anfragen' },
-        secondary: { href: '/service-und-termin/kontakt', label: 'Ausgesperrt? Kontakt und Erreichbarkeit' },
+          'Rufen Sie uns an oder schreiben Sie uns über das Formular auf unserer Kontaktseite. Nennen '
+          + 'Sie Marke, Modell und Baujahr, den Standort des Fahrzeugs und Ihre Telefonnummer. Den Preis '
+          + 'nennen wir Ihnen, bevor Sie uns beauftragen. Ihren Ausweis und den Fahrzeugschein prüfen wir '
+          + 'vor Ort, bevor wir mit der Öffnung beginnen.',
+        // Die Öffnung läuft über den Kontakt (REQ-04): Der Assistent fragt nur neue Schlüssel an, und die Anfrage
+        // „Einsatz vor Ort“ kennt kein Anliegen für Fahrzeuge.
+        primary: { href: '/service-und-termin/kontakt', label: 'Fahrzeugöffnung anfragen' },
+        secondary: { href: '/autoschluessel/anfrage?leistung=ersatz-bei-verlust', label: 'Schlüssel verloren? Ersatz anfragen' },
       }}
       related={[
         { href: '/autoschluessel/nachmachen', label: 'Ersatzschlüssel anfertigen', description: 'Der Schritt nach der Öffnung' },

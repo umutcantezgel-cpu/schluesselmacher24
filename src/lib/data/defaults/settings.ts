@@ -71,7 +71,7 @@ export function settings(): Settings {
       {
         id: 'brief-verfolgt',
         label: 'Versand verfolgbar',
-        description: 'Versand mit Sendungsverfolgung. Geeignet für einzelne Schlüssel.',
+        description: 'Versand mit DHL und Sendungsverfolgung. Geeignet für einzelne Schlüssel.',
         priceCents: 495,
         tracked: true,
         insured: false,
@@ -80,7 +80,7 @@ export function settings(): Settings {
       {
         id: 'paket-versichert',
         label: 'Paket versichert',
-        description: 'Versicherter Paketversand mit Sendungsverfolgung.',
+        description: 'Versicherter Paketversand mit DHL und Sendungsverfolgung.',
         priceCents: 795,
         tracked: true,
         insured: true,
@@ -113,6 +113,8 @@ export function settings(): Settings {
       // Varianten des Inhabers (A-050); die Felder darüber gelten nur noch für ältere Vorgänge.
       varianten: STANDARD_VARIANTEN.map((v) => ({ ...v, einlieferung: [...v.einlieferung], empfohlenFuer: [...v.empfohlenFuer] })),
     },
+    // Schließanlagen kommen im Werksprofil des Herstellers (REQ-42); das Eigenprofil schaltet der Inhaber im Backend.
+    keyProfile: { profil: 'werksprofil', eigenprofilText: '' },
     updatedAt: '2026-09-15T00:00:00.000Z',
   };
 }

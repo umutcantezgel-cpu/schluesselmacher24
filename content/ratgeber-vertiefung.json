@@ -64,7 +64,7 @@
     },
     {
       "heading": "Der Schließplan als Grundlage",
-      "text": "Der Schließplan ist die Übersicht der Anlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Der Plan wird vor der Fertigung abgestimmt und ist danach die Grundlage für jede Erweiterung. Bleiben dort Plätze frei, lassen sich später Türen und Nutzer ergänzen. Ohne diese Reserve muss eine Anlage unter Umständen neu aufgebaut werden.",
+      "text": "Der Schließplan ist die Übersicht der Anlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Der Plan wird vor der Fertigung abgestimmt und ist danach die Grundlage für jede Erweiterung. Die Schließanlage kann immer nach System bis zu einem gewissen Grad erweitert werden. Bleiben im Plan Plätze frei, lassen sich Türen und Nutzer leichter ergänzen.",
       "quelle": [
         "content/lexikon.json#schliessplan",
         "content/systemerklaerungen.json#schliesssysteme"
@@ -90,10 +90,18 @@
     },
     {
       "heading": "So läuft die Bestellung bei uns",
-      "text": "Im Konfigurator legen Sie die Zylinder je Tür und die Schlüssel je Person an. Danach sehen Sie im Schließplan, welcher Schlüssel welche Tür öffnet. Sie bestellen mit Preis oder fragen ein Angebot an. Die Werkstatt prüft den Plan und fertigt die Anlage. Zur Anlage gehört eine Sicherungskarte. Mit ihr bestellen Sie später Nachschlüssel und weitere Zylinder.",
+      "text": "Im Konfigurator legen Sie die Zylinder je Tür und die Schlüssel je Gruppe an. Danach sehen Sie im Schließplan, welcher Schlüssel welche Tür öffnet. Sie bekommen ein Angebot und bestellen danach. Die Werkstatt prüft den Plan und fertigt die Anlage. Zur Anlage gehört eine Sicherungskarte. Mit ihr bestellen Sie später Nachschlüssel und weitere Zylinder.",
       "quelle": [
         "content/rubriken.json#schliessanlage",
         "content/lexikon.json#schliessanlage"
+      ]
+    },
+    {
+      "heading": "Mit dieser Lieferzeit können Sie rechnen",
+      "text": "Die Lieferzeit liegt in der Regel bei 2 bis 4 Wochen. Sie hängt von System, Größe der Anlage, Saison und Auslastung ab. Verbindlich nennen wir sie Ihnen mit dem Angebot. Erst wenn Sie den Schließplan freigegeben haben, wird die Anlage gefertigt.",
+      "quelle": [
+        "src/lib/projektanfrage/schliessanlage-daten.ts",
+        "src/lib/wege/naechste-schritte-listen.ts"
       ]
     }
   ],
@@ -123,7 +131,7 @@
     },
     {
       "heading": "Ihre Berechtigung bei der Bestellung",
-      "text": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen. Sie geben den Code ein, wählen die Stückzahl und bezahlen. Bei geschützten Profilen laden Sie zusätzlich ein Foto der Sicherungskarte hoch. Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen.",
+      "text": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen. Sie geben den Code ein, wählen die Stückzahl und bezahlen. Bei geschützten Profilen laden Sie zusätzlich die Sicherungskarte von vorn und von hinten hoch. Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen.",
       "quelle": [
         "content/lexikon.json#schluesselcode",
         "content/rubriken.json#schluessel-nach-code"
@@ -252,10 +260,11 @@
     },
     {
       "heading": "Gleich mit Not- und Gefahrenfunktion",
-      "text": "Bei der üblichen Ausführung lässt sich ein Doppelzylinder von außen nicht aufschließen, solange innen ein Schlüssel steckt. Mit Not- und Gefahrenfunktion geht das. Sinnvoll ist sie an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Nicht jede Funktion gibt es für jede Bauform. Bei einigen Zylindern im Shop wählen Sie sie als Ausführung, etwa beim BKS PZ 88.",
+      "text": "Bei der üblichen Ausführung lässt sich ein Doppelzylinder von außen nicht aufschließen, solange innen ein Schlüssel steckt. Mit Not- und Gefahrenfunktion geht das. Sinnvoll ist sie an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Nicht jede Funktion gibt es für jede Bauform. Bei einigen Zylindern im Shop wählen Sie sie als Ausführung, etwa bei ABUS Magtec. Beim Doppelzylinder BKS PZ 88 ist sie immer dabei.",
       "quelle": [
         "content/lexikon.json#not-und-gefahrenfunktion",
         "content/lexikon.json#doppelzylinder",
+        "content/abus-magtec.json",
         "content/bks-pz88.json"
       ]
     },

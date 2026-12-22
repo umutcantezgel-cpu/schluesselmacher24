@@ -43,7 +43,6 @@ const KACHELBILD: Record<string, string> = {
   aussenhautsicherung: 'L42',
   'mechanischer-schutz': 'L43',
   'smarte-funktionen': 'L44',
-  'panik-und-alarmtaster': 'L45',
   'kombinierte-konzepte': 'L46',
 };
 
@@ -98,8 +97,8 @@ const PRINCIPLE = [
     body:
       'Signalgeber und Benachrichtigungen erreichen die Person, die reagieren kann. '
       + 'Wer benachrichtigt wird, legen Sie mit uns vorab fest.',
-    href: `/${ROUTE}/panik-und-alarmtaster`,
-    linkLabel: 'Zu Panik- und Alarmtastern',
+    href: `/${ROUTE}/kombinierte-konzepte`,
+    linkLabel: 'Zu kombinierten Konzepten',
   },
 ];
 

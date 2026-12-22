@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBildstellen, getCodeLines, getPageContent, getRubrik, getSettings, getSystemerklaerungen } from '@/lib/data';
+import { MEDIENSTELLEN } from '@/bilder/medienstellen';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
+import { Medienbild } from '@/components/ui/medienbild';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -11,7 +14,7 @@ import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import type { InfoHint } from '@/lib/types';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
-import { MotivReihe, SeitenMotiv } from '@/components/ui/motivbild';
+import { SeitenMotiv } from '@/components/ui/motivbild';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { InfoTip } from '@/components/ui/info-tip';
@@ -19,16 +22,22 @@ import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { PageHeader } from '@/components/layout/page-header';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
+import { LIEFERZEIT_LANG } from '@/lib/projektanfrage/schliessanlage-daten';
+import { SCHLIESSPLAN_VORLAGE_PFAD } from '@/lib/pdf/schliessplan-vorlage';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { ZylinderKaufAbschnitt, ladeKaufdaten, zeigtKaufabschnitt, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import {
   ErweiterbareAnlage,
   SystemVergleich,
+  gezeigteSysteme,
   schliesssystemeMit,
   systemReiter,
 } from '@/components/schliessanlagen/system-erklaerung';
 import { AnlageBeispiele } from '@/components/schliessanlagen/anlage-beispiele';
+import { Grossprojekte } from '@/components/schliessanlagen/grossprojekte';
+import { MUSTER_TEXT, MUSTER_TITEL, MusterAnlage } from '@/components/schliessanlagen/muster-anlage';
+import { SchluesselHierarchie } from '@/components/schliessanlagen/schluessel-hierarchie';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { SchliessplanInteraktiv } from '@/components/visual/interaktiv/schliessplan-interaktiv';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -43,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.seo.title ?? 'Mechanische Schließanlagen planen',
     description:
       page?.seo.description
-      ?? 'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur '
+      ?? 'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur '
         + 'Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.',
     ...seoAdresse(page?.seo, { canonical: '/schliessanlagen' }),
   };
@@ -75,10 +84,11 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
       title: 'Schließplan',
       body:
         'Der Schließplan ist eine Tabelle. In den Zeilen stehen die Türen, in den Spalten die '
-        + 'Schlüssel. Ein Kreuz heißt, dass dieser Schlüssel diese Tür öffnet. Wir stimmen den Plan '
-        + 'vor der Fertigung mit Ihnen ab. Danach ist er die Grundlage der Anlage.',
+        + 'Schlüssel. Ein Kreuz oder ein Punkt heißt, dass dieser Schlüssel diese Tür öffnet. Wir stimmen den '
+        + 'Plan vor der Fertigung mit Ihnen ab. Danach ist er die Grundlage der Anlage.',
       figure: {
         stelle: 'schliessanlagen-schliessplan',
+        bildId: MEDIENSTELLEN.Z05.bildId,
         motif: 'Schemazeichnung Schließplan: Raster aus Türen, Schlüsseln und Kreuzen',
         ratio: '16/9',
       },
@@ -86,7 +96,9 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
   },
   {
     term: 'Sicherungskarte',
-    summary: 'Ein Nachweis, meist eine Karte. Nur damit lassen sich Schlüssel für eine bestehende Anlage nachbestellen.',
+    summary:
+      'Ein Nachweis, meist eine Karte. Nur damit lassen sich Schlüssel für eine bestehende Anlage nachbestellen. '
+      + 'Die Sicherungskarte ist ohne Aufpreis dabei.',
     hint: {
       title: 'Sicherungskarte',
       body:
@@ -123,9 +135,8 @@ const AUDIENCES: { title: string; body: string; href: string; linkLabel: string 
   {
     title: 'Hausverwaltung',
     body:
-      'Mehrere Parteien teilen sich Türen wie Hauseingang und Keller, und Mieter wechseln. Bei '
-      + 'einer Zentralschlossanlage (Z) öffnet jeder Schlüssel die eigene Wohnung und die '
-      + 'gemeinsamen Türen.',
+      'Mehrere Parteien teilen sich Türen wie Hauseingang und Keller, und Mieter wechseln. Jeder '
+      + 'Schlüssel öffnet die eigene Wohnung und die gemeinsamen Türen.',
     href: '/schliessanlagen/konfigurator',
     linkLabel: 'Schließanlage konfigurieren',
   },
@@ -148,19 +159,19 @@ const AUDIENCES: { title: string; body: string; href: string; linkLabel: string 
   },
 ];
 
-/** Weiterführende Seiten: Stückliste mit Haarlinien, die ganze Zeile ist der Link. */
 /**
  * Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026). Dazu die gleichschließende Gruppe von ABUS
  * Magtec.1500 (A-120): ohne Freigabe der Preise nur unter „Bald bestellbar“ und ohne Betrag, mit Freigabe von selbst
  * eine Kaufkarte. Die Einzelschließung passt nicht zu einer Anlage mit einem Schlüssel für mehrere Türen.
  */
-const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-sperr', 'gz', 'schliessplan', 'magtec-gleich'];
+const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-sperr', 'gz', 'magtec-gleich'];
 
+/** Weiterführende Seiten: Stückliste mit Haarlinien, die ganze Zeile ist der Link. */
 const WEITERFUEHREND = [
   {
     href: '/schliessanlagen/konfigurator',
     label: 'Projektkonfigurator',
-    body: 'Zehn Frageblöcke zu Objekt, Nutzern, Türen und Berechtigungen.',
+    body: 'Fragen zu Objekt, Nutzern, Türen und Berechtigungen, Schritt für Schritt.',
   },
   {
     href: '/gleichschliessende-zylinder',
@@ -208,7 +219,8 @@ export default async function SchliessanlagenPage() {
   const [toneKauf, toneNachbestellen, toneFragen, toneWeiter] = wechselndeFlaechen([zeigtKauf, true, true, true], 'muted');
   // Erklärtexte der Systeme aus dem Admin (FA-INHALT-06); leere Felder zeigen den Standardtext.
   // Eigene Fotos statt der Zeichnungen aus dem Global „Bildstellen“ (FA-INHALT-04).
-  const systeme = schliesssystemeMit(erklaertexte.schliesssysteme, fotos);
+  // Gleichschließung und Zentralschlossanlage pflegt der Admin weiter, die Seite zeigt sie nicht mehr (REQ-41).
+  const systeme = gezeigteSysteme(schliesssystemeMit(erklaertexte.schliesssysteme, fotos));
   // Gegenrichtung der Verweisliste (FA-SEO-01C): Ratgeber und veröffentlichte Ortsseiten, die hierher verweisen.
   const weiterfuehrend: Array<{ href: string; label: string; body?: string }> = [
     ...WEITERFUEHREND,
@@ -219,7 +231,7 @@ export default async function SchliessanlagenPage() {
 
   // Sichtbarer Kurztext im Seitenkopf, zugleich Beschreibung der Leistung in den Strukturdaten (FA-25-10).
   const kurztext =
-    page?.subline ?? 'Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage.';
+    page?.subline ?? 'Wir planen Ihre Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur Generalhauptschlüsselanlage.';
 
   // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle füllt den dunklen Kopf (vor dem Bild der Hero-Familie).
   const kopfFoto = mitFoto({ stelle: 'schliessanlagen-kopf', motif: 'Schließanlage: Schlüssel und Zylinder eines Objekts', ratio: '16/9' }, fotos).bild;
@@ -255,13 +267,22 @@ export default async function SchliessanlagenPage() {
             </ButtonLink>
             {/* Ziel des Kopfknopfs erst nach der Fräsbahn vorladen (D-044) */}
             <SpaetVorladen ziele={['/schliessanlagen/konfigurator']} />
-            {/* Schließplan-Planer (E5-OPUS-01): Türen, Schlüssel und Matrix selbst anlegen */}
-            <PfeilLink href="/schliessanlagen/konfigurator/schliessplan" variante="sektion">
-              Schließplan selbst anlegen
-            </PfeilLink>
+            {/* Leerer Schließplan (REQ-37). Einfacher Link: Eine Datei soll Next weder vorladen noch als Seite öffnen. */}
+            <a
+              href={SCHLIESSPLAN_VORLAGE_PFAD}
+              className="inline-flex min-h-touch items-center text-lead font-medium text-foreground underline decoration-1 underline-offset-[3px] hover:decoration-2"
+            >
+              Schließplan zum Ausfüllen (PDF)
+            </a>
           </>
         }
       />
+
+      {/* Muster-Schließanlage vor allem anderen (REQ-38): Wer den Plan einmal gesehen hat, versteht den Rest */}
+      <Section id="beispiel" labelledBy="beispiel-titel" tone="muted" tight>
+        <SectionHeading id="beispiel-titel" title={MUSTER_TITEL} lead={MUSTER_TEXT} />
+        <MusterAnlage />
+      </Section>
 
       {/* Einstieg: Text und Ablauf links, Begriffe als Haarlinienliste rechts */}
       <Section tight labelledBy="einstieg-titel">
@@ -314,41 +335,70 @@ export default async function SchliessanlagenPage() {
               </>
             )}
 
+            <dl className="mt-8">
+              <dt className="text-caption font-semibold text-foreground-muted">Lieferzeit</dt>
+              <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">{LIEFERZEIT_LANG}</dd>
+            </dl>
+
             <SeitenMotiv seite="/schliessanlagen" className="mt-10" />
           </div>
 
-          <dl className="border-t border-border lg:col-span-5">
-            {GLOSSARY.map((item) => (
-              <div key={item.term} className="border-b border-border py-5">
-                <dt className="flex items-start justify-between gap-3">
-                  <span className="text-title-sm font-semibold text-foreground">{item.term}</span>
-                  <InfoTip hint={hinweisMitFoto(item.hint, fotos)} />
-                </dt>
-                <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">
-                  {item.summary}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="lg:col-span-5">
+            <dl className="border-t border-border">
+              {GLOSSARY.map((item) => (
+                <div key={item.term} className="border-b border-border py-5">
+                  <dt className="flex items-start justify-between gap-3">
+                    <span className="text-title-sm font-semibold text-foreground">{item.term}</span>
+                    <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(item.hint, fotos))} />
+                  </dt>
+                  <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">
+                    {item.summary}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {/* Rohling (REQ-39, Medien-Paket Z03) */}
+            <Medienbild
+              id="Z03"
+              statt="K02"
+              sizes="(min-width: 1024px) 503px, calc(100vw - 56px)"
+              unterschrift="Vom Rohling zum Schlüssel: Welche Einschnitte er bekommt, steht erst mit dem Schließplan fest"
+              className="mt-8"
+            />
+          </div>
         </div>
       </Section>
 
-      {/* Die fünf Systeme einmal erzählt: der interaktive Plan mit den Texten als Reiterinhalt */}
+      {/* Die Systeme einmal erzählt: der interaktive Plan mit den Texten als Reiterinhalt (REQ-41: HS und GHS) */}
       <Section id="systeme" labelledBy="systeme-titel" tone="muted">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
-          <SectionHeading
-            id="systeme-titel"
-            className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
-            title="Die fünf Systeme in einfacher Sprache"
-            lead="Vorwissen brauchen Sie nicht. Zuerst steht immer der volle Name, die übliche Abkürzung folgt in Klammern."
-          />
+          {/* Am Telefon löst sich die linke Spalte auf: Dort folgt der bedienbare Plan gleich auf den Satz, die Zeichnung danach. */}
+          <div className="contents lg:sticky lg:top-28 lg:col-span-5 lg:block lg:self-start">
+            <SectionHeading
+              id="systeme-titel"
+              className="mb-0 lg:mb-8"
+              title="Schließanlagen in einfacher Sprache"
+              lead="Zwei Arten reichen für die meisten Objekte. Wählen Sie unter dem Plan einen Schlüssel oder eine Tür, dann sehen Sie, was zusammengehört."
+            />
+            {/* Rang der Schlüssel als Zeichnung (REQ-39), statt der früheren Fotoreihe; nach der Lieferung das Foto Z04 darunter */}
+            <SchluesselHierarchie className="order-last max-w-lg" />
+            <Medienbild
+              id="Z04"
+              sizes="(min-width: 1024px) 480px, calc(100vw - 56px)"
+              unterschrift="Oben der Generalhauptschlüssel (GHS), darunter zwei Hauptgruppenschlüssel (HGS), unten vier Einzelschlüssel"
+              className="order-last max-w-lg lg:mt-8"
+            />
+          </div>
           <div className="lg:col-span-7">
-            <SchliessplanInteraktiv anfang="gleichschliessung" tueren={4} gruppen={2} details={systemReiter(systeme)} />
+            <SchliessplanInteraktiv
+              systeme={['haupt', 'generalhaupt']}
+              anfang="haupt"
+              tueren={4}
+              gruppen={2}
+              details={systemReiter(systeme)}
+            />
           </div>
         </div>
-
-        {/* Die Systeme im Bild (A-186): je ein Symbolbild mit Unterschrift, auf dem Server gesetzt */}
-        <MotivReihe seite="/schliessanlagen" anker={systeme.map((system) => system.id)} className="mt-16" />
 
         <div className="mt-16">
           <ErweiterbareAnlage systeme={systeme} />
@@ -406,6 +456,9 @@ export default async function SchliessanlagenPage() {
 
         {/* Drei Beispiele als Schema (B28-OBJEKT-01, Briefing S. 7) */}
         <AnlageBeispiele className="mt-16" />
+
+        {/* Großprojekte mit den Werken (REQ-46) */}
+        <Grossprojekte mitBranchen className="mt-16" />
       </Section>
 
       {/* Kleine Vorhaben */}
@@ -452,8 +505,8 @@ export default async function SchliessanlagenPage() {
         </div>
       </Section>
 
-      {/* Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026): Sperrschließung, Konfigurator und der
-          Schließplan, der eine Gleichschließung mit Preis in den Warenkorb legt. Anlagen mit Ebenen bleiben Anfrage (R9). */}
+      {/* Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026): Sperrschließung und Konfigurator für
+          gleichschließende Zylinder. Anlagen mit Ebenen bleiben Anfrage (R9). */}
       <ZylinderKaufAbschnitt
         daten={kaufDaten}
         id="kaufen"

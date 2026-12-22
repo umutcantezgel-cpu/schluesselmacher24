@@ -240,16 +240,7 @@
     "thema": "flucht-und-brandschutz",
     "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest. Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.",
     "fuerSie": "Mit einer solchen Anlage bleibt eine Fluchttür im Alltag elektrisch verriegelt, und das Auslöseelement gibt sie im Notfall frei. Für rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
-    "beiUns": [
-      {
-        "href": "/tuer-und-schliesstechnik",
-        "label": "Tür- und Schließtechnik"
-      },
-      {
-        "href": "/elektronische-zutrittsloesungen",
-        "label": "Elektronische Zutrittslösungen"
-      }
-    ],
+    "beiUns": [],
     "quelle": {
       "herausgeber": "DIN Media",
       "href": "https://www.dinmedia.de/en/standard/din-en-13637/240016275",

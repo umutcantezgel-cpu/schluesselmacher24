@@ -11,7 +11,7 @@ Der Konfigurator führt in Schritten durch die Zusammenstellung: Hersteller wäh
 
 ## Gemeinsame Schlüssel
 <!-- quelle: src/app/(site)/gleichschliessende-zylinder/konfigurator/konfigurator.tsx -->
-Jeder gemeinsame Schlüssel sperrt alle Zylinder dieser Bestellung. Ein Teil der Schlüssel ist im Grundpreis enthalten, weitere Schlüssel werden zusätzlich berechnet. Ein Hinweis hhebt hervor, dass alle Schlüssel gleichwertig sind. Die Zahl der gemeinsamen Schlüssel legen Sie in einem eigenen Schritt fest.
+Jeder gemeinsame Schlüssel sperrt alle Zylinder dieser Bestellung. Ein Teil der Schlüssel ist im Grundpreis enthalten, weitere Schlüssel werden zusätzlich berechnet. Ein Hinweis hebt hervor, dass alle Schlüssel gleichwertig sind. Die Zahl der gemeinsamen Schlüssel legen Sie in einem eigenen Schritt fest.
 
 ## Prüfen vor dem Warenkorb
 <!-- quelle: src/app/(site)/gleichschliessende-zylinder/konfigurator/konfigurator.tsx -->

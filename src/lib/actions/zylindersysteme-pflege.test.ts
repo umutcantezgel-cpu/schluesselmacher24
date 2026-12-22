@@ -86,9 +86,9 @@ const contact = {
 /** „Haus“ mit zwei Doppelzylindern 31/31 und 5 Schlüsseln. */
 const SPERR: SystemBestellung = {
   weg: 'sperr',
-  gruppen: [{ uid: 'g1', name: 'Haus', schluessel: 5, zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-standard', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }] }],
+  gruppen: [{ uid: 'g1', name: 'Haus', schluessel: 5, zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }] }],
 };
-/** Magtec gleichschließend: zwei Doppelzylinder 30/30, 6 Schlüssel enthalten. */
+/** Magtec Sperrschließung: zwei Doppelzylinder 30/30, 6 Schlüssel enthalten. */
 const GLEICH: SystemBestellung = {
   weg: 'sperr',
   gruppen: [{ uid: 'g1', name: 'Haus', schluessel: 6, zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 30, menge: 2 }] }],
@@ -123,15 +123,16 @@ beforeEach(() => {
 describe('Kasse nach einer Änderung im Global Zylindersysteme', () => {
   it('BKS PZ 88: neue Bestellungen rechnen mit dem neuen Preis, der alte Vorgang bleibt unverändert', async () => {
     const vorher = preisAufstellung(bksPz88AusGlobal(stand.doc), SPERR).summeCents;
-    expect(vorher).toBe(2 * 2990 + 2 * 1490);
+    // 2 × (29,90 + 5,00 Gefahrenfunktion) + 2 zusätzliche Schlüssel zu 7,90.
+    expect(vorher).toBe(2 * 3490 + 2 * 790);
     const erste = await bestellen(pz88(SPERR), vorher + versand.priceCents);
     expect(erste.ok).toBe(true);
     const alterVorgang = JSON.parse(JSON.stringify(stored[0])) as BusinessRecord;
 
     // Die Inhaberin hebt den Grundpreis des Doppelzylinders und den Schlüsselpreis an.
-    aendern('bksPz88', { doppelzylinder: 31.9, schluesselPreis: 15.9 });
+    aendern('bksPz88', { doppelzylinder: 31.9, schluesselPreis: 8.9 });
     const nachher = preisAufstellung(bksPz88AusGlobal(stand.doc), SPERR).summeCents;
-    expect(nachher).toBe(2 * 3190 + 2 * 1590);
+    expect(nachher).toBe(2 * 3690 + 2 * 890);
 
     // Ein Warenkorb mit dem alten Betrag führt zu keiner Bestellung; die Kasse nennt den neuen Betrag.
     const alt = await bestellen(pz88(SPERR), vorher + versand.priceCents);
@@ -151,7 +152,7 @@ describe('Kasse nach einer Änderung im Global Zylindersysteme', () => {
 
   it('eine abgeschaltete Ausführung ist nicht mehr bestellbar', async () => {
     aendern('bksPz88', {
-      ausfuehrungen: (stand.doc.bksPz88 as SystemPflege).ausfuehrungen!.map((z) => (z.kennung === 'doppel-standard' ? { ...z, angeboten: false } : z)),
+      ausfuehrungen: (stand.doc.bksPz88 as SystemPflege).ausfuehrungen!.map((z) => (z.kennung === 'doppel-gf-beidseitig' ? { ...z, angeboten: false } : z)),
     });
     const ergebnis = await bestellen(pz88(SPERR), 10_000);
     expect(ergebnis.ok).toBe(false);

@@ -88,6 +88,14 @@ describe('vorgangsblattInhalt', () => {
     expect(zahlung?.zeilen?.find((z) => z.name === 'Zahlungsbeleg')?.wert).toBe('Stripe pi_TEST123');
   });
 
+  it('nennt den Kunden mit Anrede, „Divers“ nie vor dem Namen (REQ-58)', () => {
+    const name = (salutation: string) =>
+      vorgangsblattInhalt({ vorgang: vorgang({ contact: { ...vorgang().contact, salutation } }), firma: echteEinstellungen().company, jetzt: JETZT })
+        .abschnitte.find((a) => a.titel === 'Kunde')?.zeilen?.find((z) => z.name === 'Name')?.wert;
+    expect(name('Frau')).toBe('Frau Erika Łódź-Škoda');
+    expect(name('Divers')).toBe('Erika Łódź-Škoda');
+  });
+
   it('nennt die Fahrzeugklasse der gemeinsamen Anfrage im Kopf, sonst nicht (FA-KERN-02B)', () => {
     const anfrage = vorgang({ kind: 'anfrage', area: 'autoschluessel', payload: { quelle: 'fahrzeug-anfrage', klasse: 'roller', roller: 'versicherungskennzeichen' } });
     const kopf = vorgangsblattInhalt({ vorgang: anfrage, firma: echteEinstellungen().company, jetzt: JETZT }).kopf;
@@ -227,6 +235,17 @@ describe('vorgangsblattInhalt: Preis, Bestätigungen, Lieferung und ehrliche Vor
     const titel = titelListe(blatt.abschnitte);
     expect(titel.indexOf('Bestätigungen des Kunden')).toBeLessThan(titel.indexOf('Lieferung und Versand'));
     expect(titel.indexOf('Lieferung und Versand')).toBeLessThan(titel.indexOf('Unterlagen'));
+  });
+
+  it('zeigt die Antwort zur Prüfung der Maße, nur wenn sie gespeichert ist (REQ-34)', () => {
+    const zeilen = (payload: Record<string, unknown>) =>
+      vorgangsblattInhalt({ vorgang: vorgang({ kind: 'bestellung', payload }), jetzt: JETZT }).abschnitte.find((a) => a.titel === 'Bestätigungen des Kunden')?.zeilen;
+    expect(zeilen({ massePruefung: { entscheidung: 'sofort', am: '2026-12-21T10:00:00.000Z' } })).toEqual([{ name: 'Maße geprüft, sofort bearbeiten', wert: 'ja' }]);
+    expect(zeilen({ massePruefung: { entscheidung: 'abwarten', am: '2026-12-21T10:00:00.000Z' } })).toEqual([
+      { name: 'Maße geprüft, sofort bearbeiten', wert: 'nein, 48 Stunden Prüfzeit' },
+    ]);
+    expect(zeilen({})).toBeUndefined();
+    expect(zeilen({ massePruefung: 'sofort' })).toBeUndefined();
   });
 
   it('zeigt die Datenschutz-Bestätigung der Partner-Bewerbung und lässt leere Lieferhinweise weg', () => {

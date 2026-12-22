@@ -3,8 +3,9 @@
  * Rubriken-Modell (`nachweis`) und in unterlagen-pflicht.ts; hier steht, wann ein Weg sie verlangt:
  *
  * - Schlüssel nach Code: Ein Pflichtfoto der Codelinie ist der Nachweis der Rubrik, die
- *   Sicherungskarte eines geschützten Profils (heute ZY-02). Codelinien mit freiwilligem Foto
- *   bleiben, wie sie sind; die Kasse prüft das Pflichtfoto jetzt auch auf dem Server.
+ *   Sicherungskarte eines geschützten Profils (heute ZY-02), von vorn und von hinten (REQ-18). Andere
+ *   Codelinien und die Code-Anfrage fragen nach der Karte; die Antwort „ja“ verlangt dieselben zwei Seiten.
+ *   Kasse und Anfrage prüfen sie auch auf dem Server (`kartenseitenPruefen`).
  * - Schlüssel nach Vorlage (Anfrage mit Fotos): Gehört der Schlüssel zu einer Anlage mit Sicherungskarte („ja“), ist ein
  *   Foto der Karte Pflicht. „Nein“ und „weiß ich nicht“ halten die Anfrage nicht auf; die Werkstatt
  *   prüft vor der Fertigung (die Antwort steht im Vorgang).
@@ -64,6 +65,29 @@ export function kartenAntwort(wert: unknown): KartenAntwort {
 }
 
 /**
+ * Zeile zur Sicherungskarte für die Werkstatt, in der Bestellung und in der Produktionsliste (REQ-18, R13). Die Kasse
+ * speichert `''`, wenn die Linie nach der Karte fragt und die Antwort fehlt. Ohne Feld wurde nicht gefragt: `null`.
+ */
+export function kartenVermerk(wert: unknown): string | null {
+  if (wert === '') return 'nicht beantwortet, bitte prüfen';
+  const antwort = kartenAntwort(wert);
+  return antwort ? KARTEN_LABEL[antwort] : null;
+}
+
+/** Meldung zu einer Codeposition mit veralteter Antwort, gleich im Warenkorb und an der Kasse. */
+export const KARTENANTWORT_VERALTET =
+  'Ihre Angabe zur Sicherungskarte stammt aus einer früheren Fassung dieser Seite und lässt sich nicht mehr prüfen. '
+  + 'Bitte entfernen Sie den Schlüssel aus dem Warenkorb und legen Sie ihn noch einmal hinein.';
+
+/**
+ * Körbe aus der Zeit vor dem Feld `sicherungskarte` tragen die Antwort als freien Text in `note`. Sie bleiben lesbar,
+ * bestellt wird aber erst nach einer neuen, prüfbaren Antwort (REQ-18, R13).
+ */
+export function kartenAntwortVeraltet(position: { note?: string; sicherungskarte?: KartenAntwort }): boolean {
+  return Boolean(position.note?.trim()) && !position.sicherungskarte;
+}
+
+/**
  * Anfragen aus Rubrik-Wegen ohne eigene Vorgangsart (E6): Die Quelle im payload bestimmt die Rubrik,
  * deren Nachweis und Pflicht-Uploads der Server verlangt (R13). Die Regeln selbst stehen in den
  * Rubrikdaten (G-11); hier steht nur, welcher Weg zu welcher Rubrik gehört.
@@ -120,19 +144,38 @@ export const STECKPLATZ_KATEGORIEN: Record<UploadSteckplatz, readonly UploadRef[
   sonstiges: 'alle',
 };
 
-/* ---------- Beschreibung des Anliegens (FA-KERN-02, A-048) ----------------
-   Reine Regel ohne Server-Bezug: Die Formulare im Browser laden sie von hier, nicht aus
-   lib/server/unterlagen-pflicht.ts (das sie weiterreicht), damit ein späterer 'server-only'-Schutz
-   unter lib/server den Build der Formulare nicht bricht. */
+/* ---------- Beschreibung des Anliegens (FA-KERN-02, A-048; REQ-09) ---------
+   Kein Weg hat eine Mindestlänge. In den Schlüsselwegen ist das Anliegen freiwillig; wo der Text selbst das
+   Anliegen ist (allgemeine Anfrage, Einsatz vor Ort, Beratung, Kontakt), bleibt er Pflicht, ein Wort genügt.
+   Reine Regeln ohne Server-Bezug: Formulare im Browser und records.ts prüfen mit denselben Funktionen. */
 
-/** Grenze des Bestands für Pflichttexte (Anfrage-Formular, Feld Beschreibung). */
-export const BESCHREIBUNG_MIN = 20;
 export const BESCHREIBUNG_MAX = 2000;
+/** Obergrenze im Formular „Allgemeine Anfrage“: die Länge einer Zeile der Zusammenfassung (record-schema.ts). */
+export const ALLGEMEINE_ANFRAGE_MAX = 4000;
 
-export function beschreibungGueltig(text: unknown): boolean {
-  if (typeof text !== 'string') return false;
-  const laenge = text.trim().length;
-  return laenge >= BESCHREIBUNG_MIN && laenge <= BESCHREIBUNG_MAX;
+/** Meldung, wenn ein Text zu lang ist, sonst `undefined`. Leer und kurz gelten immer. */
+export function textZuLang(text: unknown, max: number = BESCHREIBUNG_MAX): string | undefined {
+  const laenge = typeof text === 'string' ? text.trim().length : 0;
+  return laenge > max ? `Bitte kürzen Sie den Text auf höchstens ${max} Zeichen. Es sind ${laenge}.` : undefined;
+}
+
+/** Feld mit dem Pflichttext je Quelle; die allgemeine Anfrage hat ein Thema statt einer Quelle. */
+const PFLICHTTEXT_FELD: ReadonlyMap<unknown, string> = new Map([
+  [VOR_ORT_QUELLE, 'beschreibung'],
+  ['beratung', 'beschreibung'],
+  ['kontakt', 'nachricht'],
+]);
+
+export const PFLICHTTEXT_FEHLT = 'Bitte schreiben Sie kurz, worum es geht. Ein Wort genügt.';
+
+/** Anfragen, deren Text selbst das Anliegen ist: Meldung, wenn er fehlt oder zu lang ist, sonst `undefined`. */
+export function pflichttextFehler(payload: Record<string, unknown>): string | undefined {
+  const allgemein = payload.quelle === undefined && 'thema' in payload;
+  const feld = allgemein ? 'beschreibung' : PFLICHTTEXT_FELD.get(payload.quelle);
+  if (!feld) return undefined;
+  const text = payload[feld];
+  if (typeof text !== 'string' || !text.trim()) return PFLICHTTEXT_FEHLT;
+  return textZuLang(text, allgemein ? ALLGEMEINE_ANFRAGE_MAX : BESCHREIBUNG_MAX);
 }
 
 /** Passt der Steckplatz zur Kategorie? Ohne Steckplatz (ältere Formulare) immer ja. */

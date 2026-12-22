@@ -12,6 +12,7 @@ import { agbAuszug } from '@/lib/kundenservice/rechtsauszug';
 import { kundenservicePfad, kundenserviceSeite } from '@/lib/kundenservice/seiten';
 import { standort } from '@/lib/rechtliches/firma';
 import { variantenAus } from '@/lib/versand/varianten';
+import { versandpartnerSatz } from '@/lib/versand/versandpartner';
 
 const SEITE = kundenserviceSeite('bestellung-und-lieferung');
 
@@ -99,8 +100,8 @@ export default async function BestellungUndLieferungPage() {
 
       <h2>Versandarten und Kosten</h2>
       <p>
-        Die Versandart wählen Sie im Warenkorb. Zur Wahl stehen nur Versandarten, die zu allen Artikeln im Warenkorb
-        passen.
+        {versandpartnerSatz(settings.shipping)} Die Versandart wählen Sie im Warenkorb. Zur Wahl stehen nur
+        Versandarten, die zu allen Artikeln im Warenkorb passen.
       </p>
       <ul>
         {settings.shipping.map((option) => (

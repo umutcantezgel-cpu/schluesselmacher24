@@ -3,19 +3,23 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { scrollVerhalten } from '@/lib/bewegung';
 import { LIEFERLAND } from '@/lib/kasse';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
+import { aktionMelden } from '@/lib/statistik';
 import type { ImageSlot, InfoHint, SummarySection, UploadSteckplatz } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
-import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
+import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
+import { EmailFeld, TelefonFeld } from '@/components/forms/kontakt-felder';
 import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import {
   HINWEIS_UPLOAD_GESCHEITERT,
@@ -30,14 +34,15 @@ import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
+import { KEIN_ANLIEGEN } from '@/lib/autoschluessel-anfrage';
+import { kontaktMeldung, kontaktVollstaendig } from '@/lib/kontaktangaben';
 import { SCHRITTE_FOTOANFRAGE } from '@/lib/wege/naechste-schritte-listen';
 import {
-  BESCHREIBUNG_MIN,
   FOTO_ANFRAGE_QUELLE,
   KARTEN_ANTWORTEN,
   KARTEN_LABEL,
-  beschreibungGueltig,
   kartenAntwort,
+  textZuLang,
   type KartenAntwort,
 } from '@/lib/wege/nachweis';
 
@@ -104,7 +109,7 @@ interface AnfrageData {
   /** Berechtigungsnachweis (R13): Gibt es eine Sicherungskarte? */
   sicherungskarte: KartenAntwort;
   stueckzahl: number;
-  /** Kurze Beschreibung des Anliegens, Pflicht (FA-12-03, FA-KERN-02). Der Name bleibt für gespeicherte Zwischenstände. */
+  /** Kurze Beschreibung des Anliegens, freiwillig (REQ-09). Der Name bleibt für gespeicherte Zwischenstände. */
   anmerkung: string;
   anrede: string;
   vorname: string;
@@ -234,8 +239,6 @@ const AUFNAHME_HINWEISE = [
   'Schlüssel formatfüllend aufnehmen, Rand nur knapp mitnehmen.',
 ];
 
-const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 export interface AnfrageFormularProps {
   /** Aufbewahrungsfrist für Schlüsselfotos in Tagen — aus den Einstellungen. */
   photoRetentionDays: number;
@@ -273,13 +276,10 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
         case 'nummern':
           return (data.keineBeschriftung || data.nummern.trim().length > 0) && kartenAntwort(data.sicherungskarte) !== '';
         case 'stueckzahl':
-          return data.stueckzahl >= 1 && data.stueckzahl <= MAX_STUECK && beschreibungGueltig(data.anmerkung);
+          return data.stueckzahl >= 1 && data.stueckzahl <= MAX_STUECK && !textZuLang(data.anmerkung);
         case 'kontakt':
           return (
-            data.vorname.trim().length > 1
-            && data.nachname.trim().length > 1
-            && EMAIL_MUSTER.test(data.email.trim())
-            && data.telefon.replace(/\D/g, '').length >= 6
+            kontaktVollstaendig(data)
             // Lieferung nur innerhalb Deutschlands: eine angegebene Postleitzahl ist fünfstellig.
             && (!data.plz.trim() || /^\d{5}$/.test(data.plz.trim()))
           );
@@ -345,7 +345,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
             value: data.keineBeschriftung ? 'keine erkennbar' : data.nummern.trim(),
           },
           { label: 'Gewünschte Stückzahl', value: `${data.stueckzahl}` },
-          { label: 'Ihr Anliegen', value: data.anmerkung.trim() || 'fehlt noch' },
+          { label: 'Ihr Anliegen', value: data.anmerkung.trim() || KEIN_ANLIEGEN },
         ],
       },
       {
@@ -353,9 +353,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
         rows: [
           {
             label: 'Name',
-            value: [data.anrede, data.vorname.trim(), data.nachname.trim()]
-              .filter(Boolean)
-              .join(' '),
+            value: nameMitAnrede(data.anrede, data.vorname, data.nachname),
           },
           { label: 'Firma', value: data.firma.trim() || 'keine Angabe' },
           { label: 'E-Mail', value: data.email.trim() },
@@ -439,8 +437,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
       if (antwort.ok) {
         setResult(antwort);
         clearFlow(FLOW_ID);
-        // Messung (Strang S4 hört darauf): Fotoanfrage abgesendet.
-        window.dispatchEvent(new CustomEvent('sm24:aktion', { detail: { aktion: 'fotoanfrage' } }));
+        aktionMelden('fotoanfrage');
         if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: scrollVerhalten() });
       } else {
         setFehler(antwort.error ?? 'Die Anfrage konnte nicht gespeichert werden.');
@@ -464,7 +461,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
           + 'Ein Vertrag ist damit noch nicht geschlossen, und die Prüfung ist noch keine Fertigungszusage.'
         }
         reference={result.reference ?? ''}
-        nummerHinweis="Bitte notieren Sie diese Nummer. Sie brauchen sie für jede Rückfrage und für den Abruf des Bearbeitungsstands."
+        nummerHinweis="Bitte notieren Sie diese Nummer. Mit ihr und Ihrer E-Mail-Adresse sehen Sie den Stand Ihrer Anfrage. Bitte nennen Sie sie bei Rückfragen."
         notices={result.notices}
         schritte={SCHRITTE_FOTOANFRAGE}
         summary={summary}
@@ -496,8 +493,8 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
     nummern: karteFehlt
       ? mitUploadHinweis('Bitte laden Sie ein Foto Ihrer Sicherungskarte hoch.', uploadGescheitert(fotoKarte))
       : 'Bitte übertragen Sie die Beschriftung oder wählen Sie „Auf dem Schlüssel ist nichts erkennbar“. Beantworten Sie außerdem die Frage nach der Sicherungskarte.',
-    stueckzahl: `Bitte wählen Sie eine Stückzahl von 1 bis ${MAX_STUECK} und beschreiben Sie Ihr Anliegen kurz (mindestens ${BESCHREIBUNG_MIN} Zeichen).`,
-    kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Wenn Sie eine Postleitzahl angeben, muss sie fünfstellig sein.',
+    stueckzahl: textZuLang(data.anmerkung) ?? `Bitte wählen Sie eine Stückzahl von 1 bis ${MAX_STUECK}.`,
+    kontakt: kontaktMeldung(data) ?? 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Wenn Sie eine Postleitzahl angeben, muss sie fünfstellig sein.',
     absenden: dreiFotos && karteFehlt
       ? `Es fehlt das Foto Ihrer Sicherungskarte. ${grundKarte} Bitte gehen Sie zum Schritt Nummern zurück.`
       : `Es fehlen Fotos. ${grundFotos} Bitte gehen Sie zu den Fotoschritten zurück.`,
@@ -723,9 +720,9 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
 
           <div className="border-t border-border pt-6">
             <Field
-              label="Kurze Beschreibung Ihres Anliegens"
-              required
-              hint={`Ein Satz genügt, zum Beispiel wofür der Schlüssel gebraucht wird oder ob das Schloss schwergängig ist. Mindestens ${BESCHREIBUNG_MIN} Zeichen.`}
+              label="Kurze Beschreibung (freiwillig)"
+              hint="Zum Beispiel, wofür der Schlüssel gebraucht wird oder ob das Schloss schwergängig ist."
+              error={textZuLang(flow.data.anmerkung)}
             >
               {({ id, describedBy, invalid }) => (
                 <TextArea
@@ -745,20 +742,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede (freiwillig)">
-              {({ id, describedBy }) => (
-                <Select
-                  id={id}
-                  aria-describedby={describedBy}
-                  value={flow.data.anrede}
-                  onChange={(e) => flow.set('anrede', e.target.value)}
-                >
-                  <option value="">Keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={flow.data.anrede} onAendern={(wert) => flow.set('anrede', wert)} />
 
             <Field label="Firma (freiwillig)">
               {({ id, describedBy }) => (
@@ -798,44 +782,9 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
               )}
             </Field>
 
-            <Field
-              label="E-Mail"
-              required
-              hint="An diese Adresse senden wir Machbarkeit und Preis."
-              error={
-                flow.data.email.length > 0 && !EMAIL_MUSTER.test(flow.data.email.trim())
-                  ? 'Bitte prüfen Sie die Schreibweise der E-Mail-Adresse.'
-                  : undefined
-              }
-            >
-              {({ id, describedBy, invalid }) => (
-                <TextInput
-                  id={id}
-                  type="email"
-                  inputMode="email"
-                  aria-describedby={describedBy}
-                  invalid={invalid}
-                  autoComplete="email"
-                  value={flow.data.email}
-                  onChange={(e) => flow.set('email', e.target.value)}
-                />
-              )}
-            </Field>
+            <EmailFeld hint="An diese Adresse senden wir Machbarkeit und Preis." wert={flow.data.email} onAendern={(wert) => flow.set('email', wert)} />
 
-            <Field label="Telefon" required hint="Für Rückfragen zum Schlüssel.">
-              {({ id, describedBy, invalid }) => (
-                <TextInput
-                  id={id}
-                  type="tel"
-                  inputMode="tel"
-                  aria-describedby={describedBy}
-                  invalid={invalid}
-                  autoComplete="tel"
-                  value={flow.data.telefon}
-                  onChange={(e) => flow.set('telefon', e.target.value)}
-                />
-              )}
-            </Field>
+            <TelefonFeld hint="Für Rückfragen zum Schlüssel." wert={flow.data.telefon} onAendern={(wert) => flow.set('telefon', wert)} />
           </div>
 
           <div className="flex items-center gap-2 text-small text-foreground-muted">

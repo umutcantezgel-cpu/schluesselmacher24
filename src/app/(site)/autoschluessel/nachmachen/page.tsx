@@ -62,9 +62,8 @@ export default async function NachmachenPage() {
           + 'Erst wenn beides stimmt, öffnet der Schlüssel das Fahrzeug und startet den Motor.',
           'Wir fräsen den Bart und machen den Schlüssel dem Fahrzeug bekannt. Das nennt man '
           + 'Anlernen.',
-          'Vor der Terminbestätigung sagen wir Ihnen, was möglich ist und was es kostet. Das ist ein '
-          + 'fester Preis, ein Preisrahmen oder der Hinweis, dass wir Ihre Unterlagen zuerst von Hand '
-          + 'prüfen.',
+          'Wir prüfen Ihre Anfrage und sagen Ihnen, was möglich ist. Den verbindlichen Preis nennen wir '
+          + 'Ihnen nach der Prüfung, bevor Sie einen Termin buchen.',
         ],
       }}
       when={{
@@ -199,8 +198,8 @@ export default async function NachmachenPage() {
       next={{
         title: 'Der nächste Schritt',
         lead:
-          'Wählen Sie Ihr Fahrzeug aus und laden Sie die Fotos hoch. Preis oder Preisrahmen sehen '
-          + 'Sie, bevor Sie verbindlich buchen.',
+          'Wählen Sie Ihr Fahrzeug aus und laden Sie die Fotos hoch. Den verbindlichen Preis '
+          + 'nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen.',
         primary: { href: '/autoschluessel/anfrage', label: 'Termin anfragen' },
         secondary: { href: '/autoschluessel/marken', label: 'Fahrzeug nachschlagen' },
       }}

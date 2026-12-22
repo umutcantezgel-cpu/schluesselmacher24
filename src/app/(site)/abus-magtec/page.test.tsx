@@ -41,7 +41,7 @@ const { formatCents } = await import('@/lib/format');
 const { PREISE_IN_ABSTIMMUNG } = await import('@/lib/zylindersystem/kern');
 const { default: Uebersicht, generateMetadata } = await import('./page');
 const { default: Einzel, generateMetadata: einzelMetadaten } = await import('./einzelschliessung/page');
-const { default: Gleich, generateMetadata: gleichMetadaten } = await import('./gleichschliessend/page');
+const { default: Sperr, generateMetadata: sperrMetadaten } = await import('./sperrschliessung/page');
 
 /** Text ohne Tags, Leerraum vereinheitlicht (auch geschützte Leerzeichen der Beträge). */
 async function text(seite: () => Promise<React.ReactElement>): Promise<string> {
@@ -72,6 +72,75 @@ describe('Übersicht /abus-magtec', () => {
     expect(await html(Uebersicht)).toContain('href="/elektronische-zutrittsloesungen"');
     // Keine erfundenen Angaben: keine Zertifikate, Klassen oder Typnummern.
     expect(t).not.toMatch(/SKG|DIN EN|Klasse|Servicetyp/);
+  });
+
+  it('nennt den modularen Aufbau mit Stahlsteg und den Umbau, mit Schnittansicht ohne Stifte (REQ-25, REQ-33)', async () => {
+    const h = await html(Uebersicht);
+    const t = await text(Uebersicht);
+    expect(t).toContain('Modular mit Stahlsteg');
+    expect(t).toContain('Falls falsch gemessen wurde, senden Sie den Zylinder zurück, wir passen ihn an und schicken ihn neu raus.');
+    expect(h).toContain('data-schnittansicht');
+    expect(h).toContain('Module zu beiden Seiten sitzen auf einem durchgehenden Steg aus Stahl.');
+    // Magtec arbeitet mit Magnettechnologie im Schlüssel: kein Stiftschnitt als Darstellung von Magtec.
+    expect(h).not.toMatch(/Trennlinie|Fünf Stifte/);
+    expect(h).not.toContain('data-zeichnung="DE-06"');
+  });
+
+  it('zeigt die verkürzten Maße mit „Preis auf Anfrage“ in Liste und Preistabelle, 27/30 nirgends (REQ-24)', async () => {
+    const t = await text(Uebersicht);
+    expect(t.split('Verkürzt 28/32, 28/37, 28/42 und 28/47 mm : Preis auf Anfrage').length - 1).toBe(1);
+    expect(t.split('Verkürzt 28/32, 28/37, 28/42 und 28/47 mm: Preis auf Anfrage').length - 1).toBe(1);
+    expect(t).not.toContain('27/30');
+  });
+
+  it('nennt für verkürzte Maße den Preis, sobald er in den Daten steht', async () => {
+    const daten = defaults.abusMagtec();
+    zustand.daten = {
+      ...daten,
+      ausfuehrungen: daten.ausfuehrungen.map((a) => ({
+        ...a,
+        ...(a.kurzmasse ? { kurzmasse: a.kurzmasse.map((k, i) => (i < 2 ? { ...k, preisCents: 12_345 } : k)) } : {}),
+      })),
+    };
+    const t = await text(Uebersicht);
+    expect(t).toContain(`Verkürzt 28/32 und 28/37 mm: ${euro(12_345)}`);
+    expect(t).toContain('Verkürzt 28/42 und 28/47 mm: Preis auf Anfrage');
+  });
+
+  it('nennt ABUS Bravus sachlich, ohne Preis, mit Weg in die Anfrage (REQ-24, REQ-25)', async () => {
+    const h = await html(Uebersicht);
+    const start = h.indexOf('>ABUS Bravus</h3>');
+    expect(start).toBeGreaterThan(-1);
+    const abschnitt = h.slice(start, h.indexOf('</section>', start));
+    expect(abschnitt).toContain('Die Not- und Gefahrenfunktion gibt es auch bei diesen Maßen.');
+    expect(abschnitt).toContain('ABUS Bravus bieten wir auf Anfrage an.');
+    expect(abschnitt).toContain('/service-und-termin/anfrage?thema=gleichschliessende-zylinder&amp;artikel=ABUS%20Bravus');
+    expect(abschnitt).not.toMatch(/\d,\d{2}/);
+  });
+
+  it('unterscheidet Erstauslieferung und Nachbestellung auf der Seite und in beiden Konfiguratoren (REQ-28)', async () => {
+    const daten = defaults.abusMagtec();
+    zustand.daten = daten;
+    for (const seite of [Uebersicht, Einzel, Sperr]) {
+      const t = await text(seite);
+      expect(t).toContain(`Erstauslieferung: aktuell ${euro(990)} je Schlüssel, wenn Sie ihn gleich mitbestellen.`);
+      expect(t).toContain('Bei Nachbestellungen (ab dem 6. Monat) gelten höhere Preise.');
+      expect(t).toContain(`Zurzeit kostet ein nachbestellter Einzelschlüssel ${euro(2990)}.`);
+    }
+  });
+
+  it('erklärt die Sperrschließung mit Sicherungskarte vor den Wegen und nennt die Grenze von 20 Zylindern (REQ-22, REQ-30)', async () => {
+    const h = await html(Uebersicht);
+    const erklaerung = h.indexOf('Haben Sie eine Sperrschließung mit Sicherungskarte?');
+    expect(erklaerung).toBeGreaterThan(h.indexOf('id="wege"'));
+    expect(erklaerung).toBeLessThan(h.indexOf('Sperrschließung zusammenstellen'));
+    const t = await text(Uebersicht);
+    expect(t).toContain('Je Zusammenstellung sind bis zu 20 Zylinder möglich.');
+    expect(h).not.toMatch(/gleichschließenden? Gruppe|Gruppen mit je/);
+    // Unterschrift des Motivbilds und ImageObject.caption in den Strukturdaten.
+    expect(h.split('In einer Sperrschließung schließen auch unterschiedlich lange Zylinder mit demselben Schlüssel').length - 1).toBe(2);
+    // Nur hier ist die Anfrage zur Karte mit „ABUS Magtec.1500“ vorbelegt.
+    expect(h.slice(erklaerung, h.indexOf('Sperrschließung zusammenstellen'))).toContain('artikel=ABUS%20Magtec.1500');
   });
 
   it('zeigt das Preisraster als lesbare Tabellen mit allen Werten des Briefings', async () => {
@@ -120,9 +189,10 @@ describe('Übersicht /abus-magtec', () => {
   it('zwei gleich große Wegkarten, Messhilfe, Fragen in den Strukturdaten und eine eigene canonical', async () => {
     const h = await html(Uebersicht);
     expect(h).toContain('href="/abus-magtec/einzelschliessung"');
-    expect(h).toContain('href="/abus-magtec/gleichschliessend"');
+    expect(h).toContain('href="/abus-magtec/sperrschliessung"');
     expect(h).toMatch(/<h3[^>]*>Einzelschließung<\/h3>/);
-    expect(h).toMatch(/<h3[^>]*>Gleichschließende Gruppe<\/h3>/);
+    expect(h).toMatch(/<h3[^>]*>Sperrschließung<\/h3>/);
+    expect((await generateMetadata()).description).toContain('als Einzelschließung oder Sperrschließung');
     expect(h).toContain('id="messen"');
     expect(h).toContain('"@type":"FAQPage"');
     expect((await generateMetadata()).alternates?.canonical).toBe('/abus-magtec');
@@ -138,31 +208,33 @@ describe('Wege', () => {
     }
     expect(t).toContain('Mit Not- und Gefahrenfunktion');
     expect(t).toContain('Möglich: 30 bis 70 mm');
-    expect(t).toContain(`3 sind enthalten, jeder weitere kostet ${euro(990)}. Möglich sind 3 bis 50.`);
+    expect(t).toContain('bereits 3 Schlüssel inklusive');
+    expect(t).toContain(`0 ist möglich. Jeder weitere Schlüssel kostet ${euro(990)}`);
     expect(t).toContain(euro(4990));
-    expect(t).toContain('Kennung MAGTEC-DZ-30-30');
+    // Kein Maß ist vorbelegt, also gibt es noch keine Kennung und die Summe steht als „ab“ (REQ-62).
+    expect(t).toContain(`ab ${euro(4990)}`);
+    expect(t).not.toContain('Kennung MAGTEC');
     expect(t).toContain(PREISE_IN_ABSTIMMUNG);
     expect(t).not.toMatch(/Servicetyp/);
     expect((await einzelMetadaten()).alternates?.canonical).toBe('/abus-magtec/einzelschliessung');
   });
 
-  it('gleichschließend: Gruppe mit Name, Schlüssel je Zylinder der Gruppe, Live-Preis', async () => {
+  it('Sperrschließung: eine Schließung für alle Zylinder, drei Schlüssel je Zylinder, Live-Preis (REQ-22, REQ-29)', async () => {
     zustand.daten = { ...defaults.abusMagtec(), preiseBestaetigt: false };
-    const t = await text(Gleich);
-    expect(t).toContain('Schließgruppe 1');
-    expect(t).toContain('Name der Gruppe (freiwillig)');
-    expect(t).toContain('Schlüssel für diese Gruppe');
-    expect(t).toContain('3 sind enthalten (3 je Zylinder)');
-    expect(t).toContain('Weitere Schließgruppe anlegen');
-    expect(t).toContain('Summe der Gruppe');
+    const t = await text(Sperr);
+    expect(t).toContain('Alle Zylinder hier schließen mit demselben Schlüssel.');
+    expect(t).toContain('Name der Schließung (freiwillig)');
+    expect(t).toContain('bereits 3 Schlüssel inklusive');
+    expect(t).toContain('Weiteren Zylinder hinzufügen');
+    expect(t).not.toContain('Schließgruppe');
     expect(t).toContain(euro(4990));
     expect(t).toContain(PREISE_IN_ABSTIMMUNG);
-    expect((await gleichMetadaten()).alternates?.canonical).toBe('/abus-magtec/gleichschliessend');
+    expect((await sperrMetadaten()).alternates?.canonical).toBe('/abus-magtec/sperrschliessung');
   });
 
   it('mit freigegebenen Preisen (Daten seit A-121) wie BKS PZ 88: Versand im Warenkorb, kein Hinweis auf die Abstimmung', async () => {
     expect(zustand.daten?.preiseBestaetigt).toBe(true);
-    for (const seite of [Einzel, Gleich]) {
+    for (const seite of [Einzel, Sperr]) {
       const t = await text(seite);
       expect(t).toContain('Die Versandart wählen Sie im Warenkorb.');
       expect(t).not.toContain(PREISE_IN_ABSTIMMUNG);

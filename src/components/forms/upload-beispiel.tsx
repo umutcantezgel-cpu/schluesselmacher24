@@ -1,4 +1,4 @@
-import { createElement, type ComponentType } from 'react';
+import { createElement } from 'react';
 
 import { FachIconFlaeche, FotoFlaeche, ratios } from '@/components/ui/bild-flaeche';
 import { CodeFundstelleGrafik } from '@/components/visual/generators/code-fundstelle';
@@ -24,8 +24,7 @@ import { visualFuerMotiv } from '@/lib/visual/motiv';
  * derselben Rangfolge und mit denselben Klassen); der Test vergleicht das Markup beider Wege. Keiner der
  * fünf Generatoren hat eine schmale Fassung (`schmaleFassung`), deshalb entfällt sie hier.
  *
- * Ein Formular, dessen Beispiel aus gepflegten Inhalten kommt (Schlüsseltyp der Codelinie), nutzt
- * `photo-upload-voll.tsx` mit `ImagePlaceholder`, damit dort jede Zeichnung möglich bleibt.
+ * Braucht ein Formular eine andere Zeichnung, kommt ihr Generator in `UPLOAD_ZEICHNUNGEN` dazu.
  */
 
 /** Generatoren, die an Upload-Feldern vorkommen (Name wie im Register). */
@@ -37,9 +36,6 @@ export const UPLOAD_ZEICHNUNGEN: Readonly<Record<string, VisualComponent>> = {
   'tuer-schutz': TuerSchutzGrafik,
 };
 
-/** Wie die Beispielfläche am Upload-Feld gezeichnet wird. */
-export type BeispielFlaeche = ComponentType<{ slot: ImageSlot }>;
-
 /** Wie `ImagePlaceholder` mit Standardwerten, aber nur mit den Generatoren aus `UPLOAD_ZEICHNUNGEN`. */
 export function UploadBeispiel({ slot }: { slot: ImageSlot }) {
   if (slot.bild?.url) return <FotoFlaeche slot={slot} sizes="(min-width: 1024px) 50vw, 100vw" />;
@@ -49,9 +45,9 @@ export function UploadBeispiel({ slot }: { slot: ImageSlot }) {
     ? UPLOAD_ZEICHNUNGEN[ref.generator]
     : null;
   if (process.env.NODE_ENV !== 'production' && ref && !zeichnung) {
-    // ImagePlaceholder zeichnete diesen Generator; hier steht das Fach-Icon. Solche Beispiele gehören zu photo-upload-voll.
+    // ImagePlaceholder zeichnete diesen Generator; hier steht das Fach-Icon.
     console.warn(
-      `UploadBeispiel: Generator "${String(ref.generator)}" für „${slot.motif}“ fehlt in UPLOAD_ZEICHNUNGEN; es erscheint das Fach-Icon statt der Zeichnung. photo-upload-voll nutzen oder die Auswahl ergänzen.`,
+      `UploadBeispiel: Generator "${String(ref.generator)}" für „${slot.motif}“ fehlt in UPLOAD_ZEICHNUNGEN; es erscheint das Fach-Icon statt der Zeichnung. Die Auswahl ergänzen.`,
     );
   }
   if (ref && zeichnung) {

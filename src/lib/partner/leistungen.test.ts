@@ -157,6 +157,10 @@ describe('Bewerbung: Serverprüfung aller Pflichtfelder (FA-08-09 bis FA-08-15)'
     const text = JSON.stringify(bewerbungZusammenfassung(ergebnis.bewerbung, KONTAKT));
     expect(text).toContain('Programmiergerät: Testhersteller T1');
     expect(text).toContain('Teststraße 1');
+    // Anrede vor dem Namen, „Divers“ nie (REQ-58).
+    const ansprechpartner = (salutation: string) => bewerbungZusammenfassung(ergebnis.bewerbung, { ...KONTAKT, salutation })[0].rows[1].value;
+    expect(ansprechpartner('Frau')).toBe(`Frau ${KONTAKT.firstName} ${KONTAKT.lastName}`);
+    expect(ansprechpartner('Divers')).toBe(`${KONTAKT.firstName} ${KONTAKT.lastName}`);
   });
 
   it('lehnt eine Bewerbung mit Türöffnung als Leistung ab', () => {

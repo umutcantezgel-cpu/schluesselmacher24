@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { NUR_HALB_OHNE_INNEN, ausfuehrungFelder, ladeSystem, nurHalbOhneInnen, regelnSchema } from '@/lib/zylindersystem/laden';
+import { NUR_HALB_OHNE_INNEN, ausfuehrungFelder, ladeSystem, mmSchema, nurHalbOhneInnen, regelnSchema, zubehoerSchema } from '@/lib/zylindersystem/laden';
 
 import { PZ88_PROFIL } from './profil';
 import type { BksPz88Daten } from './typen';
@@ -18,7 +18,7 @@ import type { BksPz88Daten } from './typen';
 // Reihenfolge der Felder wie in der Datei (Servicetyp gleich nach der Kennung).
 const { id, ...weitereFelder } = ausfuehrungFelder;
 const ausfuehrungSchema = z
-  .object({ id, servicetyp: z.number().int().positive(), ...weitereFelder })
+  .object({ id, servicetyp: z.number().int().positive(), ...weitereFelder, beschreibung: z.string().min(1).optional() })
   .refine(nurHalbOhneInnen, NUR_HALB_OHNE_INNEN);
 
 const datenSchema = z.object({
@@ -28,6 +28,8 @@ const datenSchema = z.object({
   lieferumfang: z.string().min(1),
   technischeGrundlage: z.string().min(1),
   preisstand: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  kurzmassMm: mmSchema,
+  zubehoer: zubehoerSchema.optional(),
   regeln: regelnSchema,
   ausfuehrungen: z.array(ausfuehrungSchema).min(1),
   hinweise: z.object({
@@ -41,9 +43,29 @@ const datenSchema = z.object({
 });
 
 /**
+ * Sicherheitsregel (REQ-23, Vorgabe des Inhabers vom 21.12.2026): Beidseitige Gefahrenfunktion gibt es nur über dem
+ * Kurzmaß, einseitige nur mit dem Kurzmaß außen. Sie steht im Laden, damit auch ein Eintrag im Admin sie nicht
+ * aufheben kann; Oberfläche, Warenkorb und Server rechnen nur mit geladenen Daten.
+ */
+function gefahrenfunktionPruefen({ kurzmassMm, ausfuehrungen }: Pick<BksPz88Daten, 'kurzmassMm' | 'ausfuehrungen'>): void {
+  for (const a of ausfuehrungen) {
+    const beidseitigZuKurz = a.funktion === 'gf-beidseitig' && [...a.aussenMm, ...(a.innenMm ?? [])].some((mm) => mm <= kurzmassMm);
+    const einseitigFalsch = a.funktion === 'gf-einseitig-aussen' && a.aussenMm.some((mm) => mm !== kurzmassMm);
+    if (beidseitigZuKurz || einseitigFalsch) {
+      throw new Error(
+        `Beidseitige Gefahrenfunktion ist mit ${kurzmassMm} mm technisch nicht möglich. Bitte ${kurzmassMm} mm nur bei `
+          + `„Einseitige Gefahrenfunktion außen“ führen, dort außen als einziges Maß.`,
+      );
+    }
+  }
+}
+
+/**
  * Prüft und typisiert die Daten zu BKS PZ 88. Wirft bei unvollständigen oder widersprüchlichen Daten;
  * unbekannte Zusatzfelder (etwa `_quelle`) fallen weg.
  */
 export function ladeBksPz88(roh: unknown): BksPz88Daten {
-  return ladeSystem(roh, datenSchema, 'BKS PZ 88', PZ88_PROFIL);
+  const daten = ladeSystem(roh, datenSchema, 'BKS PZ 88', PZ88_PROFIL);
+  gefahrenfunktionPruefen(daten);
+  return daten;
 }

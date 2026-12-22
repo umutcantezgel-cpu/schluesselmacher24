@@ -4,7 +4,7 @@ import { AUTOSCHLUESSEL_FAQ } from '@/app/(site)/autoschluessel/faq';
 import { GLEICHSCHLIESSUNG_FAQ } from '@/app/(site)/gleichschliessende-zylinder/faq';
 import { SCHLIESSANLAGEN_FAQ } from '@/app/(site)/schliessanlagen/faq';
 import { SERVICE_FAQ } from '@/app/(site)/service-und-termin/faq';
-import { magtecFakten, magtecFragen } from '@/lib/abus-magtec/fragen';
+import { MAGTEC_TITEL, magtecFakten, magtecFragen } from '@/lib/abus-magtec/fragen';
 import { getAbusMagtec, getPageContent } from '@/lib/data';
 import { enthaeltPlatzhalter, istPlatzhalter } from '@/lib/platzhalter';
 
@@ -59,7 +59,7 @@ export async function seiteneinleitungen(): Promise<SeitenEinleitung[]> {
     getPageContent(MAGTEC.route),
     getAbusMagtec(),
   ]);
-  const magtecTitel = magtecSeite?.headline ?? `${MAGTEC.titel}: Einzelschließung oder gleichschließend`;
+  const magtecTitel = magtecSeite?.headline ?? MAGTEC_TITEL;
   return [
     ...seiten.filter((seite): seite is SeitenEinleitung => seite !== null),
     {

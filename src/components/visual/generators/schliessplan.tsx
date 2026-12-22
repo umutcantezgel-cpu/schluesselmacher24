@@ -179,28 +179,28 @@ function verteilen(menge: number, teile: number): number[] {
   return Array.from({ length: teile }, (_, i) => basis + (i < rest ? 1 : 0));
 }
 
+/**
+ * Generalhauptschlüsselanlage: Jeder Schlüssel über den Einzelschlüsseln öffnet mindestens zwei Türen (REQ-41), sonst
+ * wäre er ein Einzelschlüssel. Reichen die Türen, trennt eine zweite Ebene (GS) jede Hauptgruppe in zwei Gruppen; bei
+ * wenigen Türen hängen die Einzelschlüssel direkt am Hauptgruppenschlüssel. Die Reserve hängt an der letzten Gruppe.
+ */
 function generalhaupt(gruppen: number, tueren: number, reserve: number): Baum {
-  const hauptgruppen = Math.min(gruppen, tueren);
-  const jeHauptgruppe = tueren >= 2 * hauptgruppen ? 2 : 1;
-  const tuerenJeGruppe = verteilen(tueren, hauptgruppen * jeHauptgruppe);
-  let gruppe = 0;
+  const hauptgruppen = Math.max(1, Math.min(gruppen, Math.floor(tueren / 2)));
+  const jeHauptgruppe = tueren >= 4 * hauptgruppen ? 2 : 1;
   let ersteNr = 1;
-  const hgs = Array.from({ length: hauptgruppen }, (_, h) => {
-    const gs = Array.from({ length: jeHauptgruppe }, (_, j) => {
-      const anzahl = tuerenJeGruppe[gruppe] ?? 0;
-      gruppe += 1;
-      const esse = einzel(anzahl, ersteNr);
-      ersteNr += anzahl;
-      return schluessel(`g${h + 1}.${j + 1}`, 'GS', esse, `GS ${h + 1}.${j + 1}`);
-    }).filter((g) => g.kinder.length > 0);
-    return schluessel(`g${h + 1}`, 'HGS', gs, `HGS ${h + 1}`);
+  const letzte = hauptgruppen * jeHauptgruppe - 1;
+  const bloecke = verteilen(tueren, letzte + 1).map((anzahl, i) => {
+    const esse = einzel(anzahl, ersteNr);
+    ersteNr += anzahl;
+    return i === letzte ? [...esse, ...freieBaume(reserve)] : esse;
   });
-  if (reserve > 0) {
-    /* Reserve hängt an die letzte Gruppe. */
-    const letzteHauptgruppe = hgs[hgs.length - 1];
-    const letzteGruppe = letzteHauptgruppe.kinder[letzteHauptgruppe.kinder.length - 1];
-    letzteGruppe.kinder.push(...freieBaume(reserve));
-  }
+  const hgs = Array.from({ length: hauptgruppen }, (_, h) => {
+    const kinder =
+      jeHauptgruppe === 1
+        ? bloecke[h]
+        : [0, 1].map((j) => schluessel(`g${h + 1}.${j + 1}`, 'GS', bloecke[2 * h + j], `GS ${h + 1}.${j + 1}`));
+    return schluessel(`g${h + 1}`, 'HGS', kinder, `HGS ${h + 1}`);
+  });
   return schluessel('wurzel', 'GHS', hgs);
 }
 
@@ -724,7 +724,7 @@ function FreierTuer({ k, stand, f, versatz = 0 }: KnotenProps & { versatz?: numb
  *
  * params:
  * - `system`: `gleichschliessung` | `zentral` | `haupt` (Standard) | `generalhaupt`
- * - `gruppen`: 1–4 Hauptgruppen (HGS) unter dem GHS, Standard 2 — nur bei `generalhaupt`
+ * - `gruppen`: 1–4 Hauptgruppen (HGS) unter dem GHS, Standard 2 — nur bei `generalhaupt`, höchstens eine je zwei Türen
  * - `tueren`: 2–8 Türen (bei `zentral`: Wohnungstüren), Standard 4
  * - `reserve`: 0–2 freie Plätze (ES mit Tür, gestrichelt, nicht wählbar), Standard 0 —
  *   nur bei `haupt` und `generalhaupt`; bei `generalhaupt` an der letzten Gruppe
@@ -738,7 +738,7 @@ function FreierTuer({ k, stand, f, versatz = 0 }: KnotenProps & { versatz?: numb
  *   die sie öffnen (bei `z1`/`z2` alle ES), und die Kanten dazwischen. `markiert` hat Vorrang.
  *
  * Die Kennungen sind stabil: `wurzel` (GHS, HS, unbeschrifteter Schlüssel), `g1`…`g4`
- * (HGS, von links), `g1.1` … (GS), `e1`…`e8` (ES, von links), `t1`…`t8` (Türen),
+ * (HGS, von links), `g1.1` … (GS, ab vier Türen je Hauptgruppe), `e1`…`e8` (ES, von links), `t1`…`t8` (Türen),
  * `z1`, `z2` (Zentraltüren), `r1`, `r2` und `rt1`, `rt2` (Reserve, nicht wählbar).
  */
 export function SchliessplanGrafik({ params, title, className }: VisualProps) {

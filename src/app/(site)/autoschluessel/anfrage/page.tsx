@@ -19,7 +19,7 @@ import type { VehicleMake } from '@/lib/types';
 import { Assistent } from './assistent';
 import { vorherAusAdresse } from '@/lib/zahlung/neu-buchen';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
-import { leistungAusAdresse } from './leistung-vorwahl';
+import { andererWeg, leistungAusAdresse } from './leistung-vorwahl';
 
 const ROUTE = 'autoschluessel/anfrage';
 
@@ -79,7 +79,7 @@ const RELATED_LINKS = [
   },
   {
     href: '/service-und-termin/terminstatus',
-    label: 'Terminstatus abrufen',
+    label: 'Stand Ihres Auftrags ansehen',
     description: 'Stand eines bestehenden Vorgangs mit Nummer und E-Mail-Adresse.',
   },
   {
@@ -117,7 +117,8 @@ export default async function AutoschluesselAnfragePage(props: {
   const workingKeys =
     WORKING_KEYS_OPTIONS.find((option) => String(option.value) === wantedWorkingKeys)?.value ?? null;
 
-  // ?leistung= aus einer Leistungsseite (Fahrzeugöffnung, Schlüsselverlust): nur eine aktive gepflegte Leistung.
+  // ?leistung= aus einer Leistungsseite (Schlüsselverlust): nur eine aktive gepflegte Leistung des Assistenten. Alte
+  // Links zu Gehäuse und Fahrzeugöffnung zeigen stattdessen den Weg zur richtigen Seite (REQ-04).
   const aktiveLeistungen = services.filter((entry) => entry.active);
   const serviceId = leistungAusAdresse(first(searchParams.leistung), aktiveLeistungen);
 
@@ -162,6 +163,7 @@ export default async function AutoschluesselAnfragePage(props: {
             serviceId,
             ...(fahrzeug ? { fahrzeug } : {}),
           }}
+          andererWeg={andererWeg(first(searchParams.leistung))}
           werkstatt={werkstattAngaben(settings.company)}
           erreichbarkeit={erreichbarkeit(settings)}
           eigenbereich={settings.booking.ownArea}

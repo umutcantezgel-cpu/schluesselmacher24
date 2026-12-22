@@ -10,6 +10,8 @@ export interface BlattZeile {
   mono?: boolean;
   /** Wert hervorgehoben (fett). */
   betont?: boolean;
+  /** Ausfüllbares Textfeld statt eines Werts; Name des Formularfelds, etwa „E-Mail“ (REQ-37). */
+  feld?: string;
 }
 
 export interface BlattTabelle {
@@ -19,6 +21,13 @@ export interface BlattTabelle {
   /** Spalten mit rechtsbündigen Zahlen (Index). */
   rechts?: number[];
   zeilen: string[][];
+  /**
+   * Ausfüllbare Spalten: Textfeld, Ankreuzfeld oder fester Text (`null`). Das Feld heißt nach Zeile und Spalte,
+   * etwa „Tür 1, Bauform“: Kopf und Inhalt der ersten Spalte, dann der Kopf der eigenen (REQ-37).
+   */
+  felder?: Array<'text' | 'kreuz' | null>;
+  /** Mindesthöhe einer Zeile in Punkt, damit Platz zum Schreiben bleibt. */
+  zeilenHoehe?: number;
   /** Zeilen unter der Tabelle, etwa Versand und Gesamt. */
   summen?: BlattZeile[];
 }

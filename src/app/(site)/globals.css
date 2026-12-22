@@ -2095,7 +2095,7 @@ html[data-bewegung='an'] .sm24-whatsapp {
   }
 
   .sm24-kopf-raster > .sm24-kopf-bild {
-    order: 2;
+    grid-area: 1 / 2;
   }
 }
 

@@ -14,13 +14,13 @@ Jeder Zylinder besitzt seine eigene Schließung. Die Schlüssel eines Zylinders 
 Mehrere gemeinsam bestellte Zylinder lassen sich mit demselben Schlüssel öffnen und schließen, auch in verschiedenen Größen. Bei einer späteren Nachbestellung stimmt der Betrieb die passende Schließung vorab mit Ihnen ab.
 
 ## Ohne Gefahrenfunktion
-<!-- quelle: src/components/bks-pz88/pz88-kauf.tsx -->
-Ein innen steckender Schlüssel kann das Aufschließen von außen verhindern. Steckt auf der gegenüberliegenden Seite ein Schlüssel, kann der Zylinder je nach Stellung blockiert sein.
+<!-- quelle: content/abus-magtec.json, src/app/(site)/bks-pz-88/page.tsx -->
+Steckt innen ein Schlüssel, lässt sich ein Zylinder ohne Not- und Gefahrenfunktion von außen nicht aufschließen. Den BKS PZ88 gibt es deshalb nur mit dieser Funktion.
 
 ## Mit beidseitiger Gefahrenfunktion
-<!-- quelle: src/app/(site)/bks-pz-88/page.tsx -->
+<!-- quelle: src/app/(site)/bks-pz-88/page.tsx, src/components/bks-pz88/pz88-kauf.tsx -->
 Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt. Der Zylinder lässt sich mit einem passenden Schlüssel auch dann betätigen, wenn auf der anderen Seite ein Schlüssel steckt.
 
 ## Größen mit 27 mm
 <!-- quelle: src/app/(site)/bks-pz-88/page.tsx -->
-Bei allen angebotenen Größen mit 27 mm Seitenlänge ist nur die Ausführung ohne Gefahrenfunktion auswählbar. BKS bietet einige 27er Maße mit einseitiger Funktion an; diese sind hier nicht enthalten.
+Bei 27 mm Außenseite ist die beidseitige Gefahrenfunktion technisch nicht möglich. Dafür gibt es den BKS-Servicezylinder mit einseitiger Gefahrenfunktion außen; Sie stellen ihn unter „Einzelschließung“ nach Maß zusammen.

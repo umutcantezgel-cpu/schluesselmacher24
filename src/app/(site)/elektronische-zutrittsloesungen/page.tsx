@@ -12,7 +12,7 @@ import {
   type ZutrittsbausteinText,
 } from '@/lib/data/systemerklaerungen';
 import { sortiereArtikel } from '@/lib/artikel';
-import { ZUTRITT_KATEGORIE, kategorieAbschnitt } from '@/lib/data/shop';
+import { ZUTRITT_KATEGORIE, istBestellbar, kategorieAbschnitt } from '@/lib/data/shop';
 import { zutrittAnfrageHref } from '@/lib/projektanfrage/zutritt';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 
@@ -184,7 +184,7 @@ const FALLBACK_FAQ = [
     answer:
       'In der Regel nicht. Ein digitaler Zylinder ersetzt meist den vorhandenen Zylinder, ein '
       + 'elektronischer Beschlag den vorhandenen Beschlag. Ob das bei Ihrer Tür geht, hängt von '
-      + 'Maßen, Schlossart und Einbau ab. Das klären wir vor dem Angebot.',
+      + 'Maßen, Türstärke und Einbau ab. Das klären wir vor dem Angebot.',
   },
   {
     question: 'Was passiert, wenn eine Karte oder ein Transponder verloren geht?',
@@ -282,6 +282,8 @@ export default async function ElektronischeZutrittsloesungenPage() {
   const [kategorien, alleArtikel, fotos, settings] = await Promise.all([getKategorien(), getCollection('standardArticles'), getBildstellen(), getSettings()]);
   const produkte = kategorieAbschnitt(kategorien, sortiereArtikel(alleArtikel), ZUTRITT_KATEGORIE);
   const sichtbareProdukte = produkte?.artikel.slice(0, PRODUKTE_MAX) ?? [];
+  // Preise und Direktkauf nur versprechen, wenn ein Produkt der Kategorie bestellbar ist (REQ-48, R9).
+  const mitPreis = produkte?.artikel.some(istBestellbar) ?? false;
   // Gegenrichtung der Verweisliste (FA-SEO-01C): Ratgeber und veröffentlichte Ortsseiten, die hierher verweisen.
   const passendeBereiche: Array<{ href: string; label: string; description?: string }> = [
     ...RELATED_LINKS,
@@ -414,13 +416,17 @@ export default async function ElektronischeZutrittsloesungenPage() {
       {/* Hersteller früh auf der Seite (FA-INHALT-02): BKS, ABUS und BURG-WÄCHTER beim elektronischen Zutritt */}
       <HerstellerBereich hersteller={hersteller} bereich="zutritt" tone="sunken" />
 
-      {/* Produkte mit Preisen (B28-SHOP-01): nur mit veröffentlichten Artikeln der Kategorie */}
+      {/* Produkte (B28-SHOP-01): nur mit veröffentlichten Artikeln der Kategorie, ohne bestätigten Preis auf Anfrage */}
       {produkte && (
         <Section id="produkte" labelledBy="produkte-titel">
           <SectionHeading
             id="produkte-titel"
-            title="Produkte mit Preisen"
-            lead="Einzelne Teile mit Preis bestellen Sie direkt im Shop. Ein ganzes Projekt planen wir mit Ihnen. Dafür gibt es keinen Gesamtpreis vorab, sondern ein Angebot nach Ihrer Anfrage."
+            title={mitPreis ? 'Produkte mit Preisen' : 'Produkte auf Anfrage'}
+            lead={
+              mitPreis
+                ? 'Einzelne Teile mit Preis bestellen Sie direkt im Shop. Ein ganzes Projekt planen wir mit Ihnen. Dafür gibt es keinen Gesamtpreis vorab, sondern ein Angebot nach Ihrer Anfrage.'
+                : 'Einzelne Teile, etwa von ABUS und BURG-WÄCHTER, fragen Sie direkt bei uns an. Preis und Lieferzeit nennen wir Ihnen auf Anfrage. Ein ganzes Projekt planen wir mit Ihnen im Konfigurator.'
+            }
           />
           {/* Produktkarten wie in den Artikellisten (Dokument 10, Abschnitt 4.2). */}
           <ul className="mt-8 grid grid-cols-1 gap-kachel md:grid-cols-2 md:gap-6 xl:grid-cols-4">
@@ -436,7 +442,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
                 ? `Alle ${produkte.artikel.length} Artikel ansehen`
                 : `Zur Kategorie ${produkte.kategorie.name}`}
             </ButtonLink>
-            <PreisHinweis />
+            {mitPreis && <PreisHinweis />}
           </div>
         </Section>
       )}

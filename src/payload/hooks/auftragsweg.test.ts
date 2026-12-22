@@ -194,7 +194,7 @@ describe('Partner-Anfrage ohne Festpreis: Freigabe mit Zahlungslink über den Ge
     const gespeichert = anfrage({ status: 'freigegeben', zahlung: { umfang: 'gesamt', betragCent: 31_900, status: 'offen' }, restzahlung: { gesamtpreisCent: 31_900, restCent: 0 } });
     await vorgangNachAenderung({ doc: gespeichert, operation: 'update', req: r } as never);
     expect(mails).toHaveLength(1);
-    expect(mails[0].betreff).toBe('Ihr Auftrag SM24-T-2026-0042 ist freigegeben');
+    expect(mails[0].betreff).toBe('Autoschlüssel: Auftrag freigegeben (SM24-T-2026-0042)');
     expect(mails[0].text).toMatch(/\/bestellung\/42\?t=[\w-]+/);
     expect(mails[0].text).toContain('Partnerbetrieb in Ihrer Region');
     expect(mails[0].text.replace(/ /g, ' ')).toContain(formatCents(31_900).replace(/ /g, ' '));

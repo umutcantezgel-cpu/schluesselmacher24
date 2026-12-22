@@ -9,11 +9,11 @@ import { getVisual, schmaleFassung } from '@/components/visual/registry';
 import type { ImageSlot, UploadSteckplatz, VisualRef } from '@/lib/types';
 import { visualFuerMotiv, visualFuerSteckplatz } from '@/lib/visual/motiv';
 
+import { ZYLINDER_PHOTO_SLOTS } from '@/components/autoschluessel/foto-plaetze-zylinder';
 import { KEY_PHOTO_SLOTS, REGISTRATION_EXAMPLE } from '@/components/autoschluessel/optionen';
 import { BEISPIEL_ERSATZNACHWEIS, BEISPIEL_FAHRZEUGSCHEIN, BEISPIEL_TYPENSCHILD } from '@/components/fahrzeug-anfrage/kern';
 
 import { PhotoUpload, beispielFuerFeld } from './photo-upload';
-import { PhotoUploadAlleZeichnungen } from './photo-upload-voll';
 import { UPLOAD_ZEICHNUNGEN, UploadBeispiel } from './upload-beispiel';
 
 /* FA-SEO-03D: Das Upload-Feld zeichnet sein Beispiel ohne das Register aller Generatoren. Die Tests halten
@@ -38,8 +38,6 @@ const STECKPLAETZE: UploadSteckplatz[] = [
 ];
 
 const UPLOAD_FELD = resolve('src/components/forms/photo-upload');
-/** Die Fassung mit allen Zeichnungen: Ihre Beispiele zeichnet `ImagePlaceholder`, sie braucht keine Prüfung. */
-const VOLLE_FASSUNG = 'src/components/forms/photo-upload-voll.tsx';
 
 /** Ob `ziel`, aus `datei` importiert, das Upload-Feld ist (Alias oder relativer Pfad). */
 function istUploadFeld(datei: string, ziel: string): boolean {
@@ -47,11 +45,11 @@ function istUploadFeld(datei: string, ziel: string): boolean {
   return ziel.startsWith('.') && resolve(dirname(datei), ziel) === UPLOAD_FELD;
 }
 
-/** Dateien, die `PhotoUpload` aus dem Upload-Feld importieren, über den Alias oder relativ (ohne Tests und ohne die Fassung mit allen Zeichnungen). */
+/** Dateien, die `PhotoUpload` aus dem Upload-Feld importieren, über den Alias oder relativ (ohne Tests). */
 function aufrufer(): string[] {
   return execSync("grep -rl \"photo-upload'\" src --include=*.tsx --include=*.ts", { encoding: 'utf8' })
     .split('\n')
-    .filter((d) => d && !/\.test\.tsx?$/.test(d) && d !== VOLLE_FASSUNG)
+    .filter((d) => d && !/\.test\.tsx?$/.test(d))
     .filter((d) =>
       [...lies(d).matchAll(/import\s*\{([^}]*)\}\s*from\s*'([^']+)'/g)].some(
         (m) => /\bPhotoUpload\b/.test(m[1]) && istUploadFeld(d, m[2]),
@@ -63,7 +61,7 @@ function aufrufer(): string[] {
  * Dateien, die `example={example}` weiterreichen dürfen, mit der Hülle, die es tut. Die Hülle ist nicht
  * exportiert und wird nur in derselben Datei aufgerufen, jeder Aufruf mit eigenem `example=`; so prüft
  * `beispieleVon` die Werte dort. Jede andere Weitergabe scheitert: Ein Beispiel, das von außen kommt,
- * gehört zu `photo-upload-voll` oder in diese Liste samt Prüfung seiner Aufrufer.
+ * gehört in diese Liste samt Prüfung seiner Aufrufer.
  */
 const WEITERGABE: Record<string, string> = {
   'src/app/(site)/schluessel-nach-vorlage/anfrage/anfrage-formular.tsx': 'FotoSchritt',
@@ -73,7 +71,7 @@ const WEITERGABE: Record<string, string> = {
 function pruefeWeitergabe(datei: string, text: string): void {
   const huelle = WEITERGABE[datei];
   if (!huelle) {
-    throw new Error(`${datei}: example={example} reicht ein Beispiel von außen weiter – photo-upload-voll nutzen oder die Hülle in WEITERGABE samt Aufrufern prüfen`);
+    throw new Error(`${datei}: example={example} reicht ein Beispiel von außen weiter – die Hülle in WEITERGABE samt Aufrufern prüfen`);
   }
   const definition = new RegExp(`^(export\\s+(?:default\\s+)?)?function ${huelle}\\(\\{[^]*?\\bexample: ImageSlot;`, 'm').exec(text);
   if (!definition) throw new Error(`${datei}: Hülle ${huelle} mit example: ImageSlot nicht gefunden`);
@@ -99,13 +97,13 @@ const GELIEFERT: Record<string, ImageSlot[]> = {
   BEISPIEL_ERSATZNACHWEIS: [BEISPIEL_ERSATZNACHWEIS],
   BEISPIEL_TYPENSCHILD: [BEISPIEL_TYPENSCHILD],
   REGISTRATION_EXAMPLE: [REGISTRATION_EXAMPLE],
-  'slot.example': KEY_PHOTO_SLOTS.map((s) => s.example),
+  'slot.example': [...KEY_PHOTO_SLOTS, ...ZYLINDER_PHOTO_SLOTS].map((s) => s.example),
 };
 
 /** Eine Bildstelle als Objektliteral im Quelltext: Motiv und ausdrückliche Zeichnung. */
 function slotAusLiteral(literal: string, wo: string): ImageSlot {
   const motif = /motif:\s*'((?:[^'\\]|\\.)*)'/.exec(literal);
-  if (!motif) throw new Error(`${wo}: Beispiel ohne festes Motiv (Vorlage oder Variable) – solche Formulare nutzen photo-upload-voll`);
+  if (!motif) throw new Error(`${wo}: Beispiel ohne festes Motiv (Vorlage oder Variable) – die Zeichnung ist so nicht prüfbar`);
   const generator = /generator:\s*'([^']+)'/.exec(literal);
   return {
     motif: motif[1],
@@ -161,18 +159,19 @@ describe('Beispiel am Upload-Feld ohne Register (FA-SEO-03D)', () => {
     expect(liste.length).toBeGreaterThanOrEqual(14);
     expect(liste).toContain('src/app/(site)/service-und-termin/kontakt/kontakt-formular.tsx');
     expect(liste).toContain('src/app/(site)/autoschluessel/anfrage/assistent.tsx');
-    // Die Codelinie setzt ihr Motiv aus gepflegten Inhalten zusammen und nutzt deshalb die Fassung mit allen Zeichnungen.
-    expect(liste).not.toContain('src/app/(site)/schluessel-nach-code/[slug]/bestell-formular.tsx');
+    // Bestellung nach Code: Die Felder liegen in den gemeinsamen Bausteinen für Schlüsselfotos und Sicherungskarte.
+    expect(liste).toContain('src/components/autoschluessel/schluessel-fotos.tsx');
+    expect(liste).toContain('src/components/forms/karten-nachweis.tsx');
   });
 
   it('zählt relative Importe des Upload-Felds mit und lässt Weitergaben nur in WEITERGABE zu', () => {
     expect(istUploadFeld('src/components/forms/x.tsx', './photo-upload')).toBe(true);
     expect(istUploadFeld('src/components/autoschluessel/x.tsx', '../forms/photo-upload')).toBe(true);
     expect(istUploadFeld('src/app/x.tsx', './photo-upload')).toBe(false);
-    expect(istUploadFeld('src/components/forms/x.tsx', './photo-upload-voll')).toBe(false);
+    expect(istUploadFeld('src/components/forms/x.tsx', './upload-beispiel')).toBe(false);
     // Eine Hülle in einer anderen Datei scheitert, statt still übersprungen zu werden.
     const huelle = 'export function Feld({ example }: { example: ImageSlot; }) { return <PhotoUpload example={example} />; }';
-    expect(() => pruefeWeitergabe('src/components/neu/feld.tsx', huelle)).toThrow(/photo-upload-voll/);
+    expect(() => pruefeWeitergabe('src/components/neu/feld.tsx', huelle)).toThrow(/WEITERGABE/);
     // In der erlaubten Datei darf die Hülle weder exportiert noch ohne eigenes Beispiel aufgerufen werden.
     const datei = Object.keys(WEITERGABE)[0];
     expect(() => pruefeWeitergabe(datei, 'export function FotoSchritt({\n}: {\n  example: ImageSlot;\n}) {}')).toThrow(/exportiert/);
@@ -239,7 +238,7 @@ describe('Beispiel am Upload-Feld ohne Register (FA-SEO-03D)', () => {
     expect(verglichen).toBeGreaterThan(500);
   });
 
-  it('Generator außerhalb der Auswahl: Fach-Icon (Abweichung von ImagePlaceholder, nur über photo-upload-voll zulässig)', () => {
+  it('Generator außerhalb der Auswahl: Fach-Icon (Abweichung von ImagePlaceholder, mit Meldung)', () => {
     const slot: ImageSlot = { motif: 'Beispielfoto: Zylinder messen', ratio: '4/3' };
     expect(visualFuerMotiv(slot.motif)?.generator).toBe('zylinder-mass');
     const warnung = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -259,28 +258,16 @@ describe('Beispiel am Upload-Feld ohne Register (FA-SEO-03D)', () => {
     }
   });
 
-  it('PhotoUploadAlleZeichnungen ergibt mit ImagePlaceholder dasselbe Feld wie PhotoUpload', () => {
-    const props = {
-      id: 'foto-test',
-      label: 'Foto des Schlüssels',
-      description: 'Ein Foto hilft uns beim Abgleich.',
-      files: [],
-      onChange: () => {},
-    };
+  it('PhotoUpload zeigt im Feld genau die Fläche, die ImagePlaceholder zeichnet', () => {
     for (const example of [
       { motif: 'Beispielfoto: Möbelschlüssel flach liegend, Beschriftung und Profil lesbar', ratio: '4/3' as const },
       { motif: 'Beispielfoto: Vorhängeschlossschlüssel flach liegend, Beschriftung und Profil lesbar', ratio: '4/3' as const },
     ]) {
-      expect(renderToStaticMarkup(<PhotoUploadAlleZeichnungen {...props} example={example} />)).toBe(
-        renderToStaticMarkup(<PhotoUpload {...props} example={example} />),
+      const feld = renderToStaticMarkup(
+        <PhotoUpload id="foto-test" label="Foto des Schlüssels" description="Ein Foto hilft uns beim Abgleich." files={[]} onChange={() => {}} example={example} />,
       );
+      expect(feld).toContain(renderToStaticMarkup(<ImagePlaceholder slot={example} />));
     }
-    // Mit einer Zeichnung außerhalb der Auswahl zeichnet nur die volle Fassung sie.
-    const zylinder = { motif: 'Beispielfoto: Zylinderschlüssel flach liegend, Beschriftung und Profil lesbar', ratio: '4/3' as const };
-    expect(visualFuerMotiv(zylinder.motif)?.generator).toBe('zylinder-mass');
-    expect(renderToStaticMarkup(<PhotoUploadAlleZeichnungen {...props} example={zylinder} />)).toContain(
-      renderToStaticMarkup(<ImagePlaceholder slot={zylinder} />),
-    );
   });
 
   it('das Upload-Feld zieht das Register nicht wieder herein', () => {

@@ -172,15 +172,20 @@ export function verarbeitungen(
     ? [
         {
           id: 'statistik',
+          // Schritte und Abbrüche (REQ-57): Entwurf, vor dem Livegang anwaltlich prüfen (R10). Die Einzelheiten nennt
+          // der Absatz `SchritteUndAbbrueche` in datenschutz-inhalt.tsx.
           titel: 'Reichweitenmessung mit Google Analytics (nur mit Einwilligung)',
           zweck:
-            'Auswertung, wie die Website genutzt wird – aufgerufene Seiten, Herkunft der Besuche und abgeschlossene '
-            + 'Abläufe wie Bestellungen, Foto-, Termin- und Projektanfragen –, um Angebot und Bedienung zu verbessern.',
+            'Auswertung, wie die Website genutzt wird – aufgerufene Seiten, Herkunft der Besuche, angezeigte Schritte in '
+            + 'Formularen und Konfiguratoren sowie abgeschlossene und abgebrochene Abläufe wie Bestellungen, Foto-, '
+            + 'Termin- und Projektanfragen –, um Angebot und Bedienung zu verbessern.',
           daten: [
             'IP-Adresse – Google Analytics 4 nutzt sie nur zur Bestimmung des ungefähren Standorts und speichert sie nicht',
             'Geräte- und Browserangaben, ungefährer Standort (Land, Region)',
             'aufgerufene Seiten, verweisende Seite und Zeitpunkt',
-            'Ereignisse: Bestellung, Fotoanfrage, Terminanfrage, Partneranmeldung, Projektanfrage',
+            'Ereignisse: Bestellung, Fotoanfrage, Terminanfrage, Partneranmeldung und Projektanfrage, bei manchen dieser '
+              + 'Ereignisse mit dem Bereich (etwa Autoschlüssel oder Schließanlagen), sowie angezeigte Schritte und '
+              + 'Abbrüche in Formularen und Konfiguratoren',
             'zufällige Kennung in Cookies (_ga, _ga_…)',
           ],
           rechtsgrundlage:

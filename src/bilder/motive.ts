@@ -181,8 +181,7 @@ export const MOTIVE: readonly MotivEintrag[] = [
     hoehe: 1200,
     alt: 'Zwei Hände halten einen Stahlring mit vier messingfarbenen Schlüsseln über einem hellen Tisch vor einer weißen Tür.',
     unterschrift: 'Gleichschließung: Alle Zylinder haben dieselbe Schließung, jeder Schlüssel öffnet jede Tür der Anlage.',
-    seite: '/schliessanlagen',
-    anker: 'gleichschliessung',
+    seite: '/ratgeber/gleichschliessend-haus-und-garage',
   },
   {
     id: 'profilzylinder-pflegen-rosette-schluessel',
@@ -249,7 +248,7 @@ export const MOTIVE: readonly MotivEintrag[] = [
     hoehe: 1200,
     alt: 'Vier messingfarbene Schlüssel an einem Ring neben drei Profilzylindern aus Messing auf kariertem Papier auf Holz.',
     unterschrift: 'Schlüssel und Zylinder auf Karopapier: Im Schließplan steht, welcher Schlüssel welche Tür schließt.',
-    seite: '/schliessanlagen/konfigurator/schliessplan',
+    seite: '/schliessanlagen',
   },
   {
     id: 'klappschluessel-kopie-ohne-tasten',
@@ -328,8 +327,7 @@ export const MOTIVE: readonly MotivEintrag[] = [
     hoehe: 1200,
     alt: 'Drei silberne Schlüssel mit ovalem, rundem und eckigem Bügel und verschiedenen Einschnitten auf grauem Tuch auf Holz.',
     unterschrift: 'Zentralschlossanlage: Mehrere verschiedene Schlüssel öffnen dieselben gemeinsamen Türen.',
-    seite: '/schliessanlagen',
-    anker: 'z',
+    seite: '/ratgeber/welche-schliessanlage-passt',
   },
   {
     id: 'gleichschliessend-zylinder-unterschiedliche-laengen',
@@ -546,8 +544,8 @@ export const MOTIVE: readonly MotivEintrag[] = [
     hoehe: 1200,
     alt: 'Drei Messingschlüssel in abgestuften Größen liegen hintereinander auf hellem Holz, vorn rechts ein silberner Schlüsselring.',
     unterschrift: 'Jeder Bereich hat einen eigenen Hauptschlüssel, ganz oben öffnet der Generalhauptschlüssel alles.',
-    seite: '/schliessanlagen',
-    anker: 'ghs',
+    seite: '/informationsportal/lexikon',
+    anker: 'hauptschluessel',
   },
   {
     id: 'schluessel-ohne-ring-einschicken',
@@ -771,7 +769,7 @@ export const MOTIVE: readonly MotivEintrag[] = [
     breite: 1600,
     hoehe: 1200,
     alt: 'Drei silberne Profilzylinder unterschiedlicher Länge liegen untereinander auf dunklem Schiefer, darunter ein Schlüssel.',
-    unterschrift: 'In einer gleichschließenden Gruppe schließen auch unterschiedlich lange Zylinder mit demselben Schlüssel.',
+    unterschrift: 'In einer Sperrschließung schließen auch unterschiedlich lange Zylinder mit demselben Schlüssel.',
     seite: '/abus-magtec',
   },
   {
@@ -1137,7 +1135,8 @@ export const MOTIVE: readonly MotivEintrag[] = [
     hoehe: 1200,
     alt: 'Drei silbrige Schlüssel mit gleichem Profil und unterschiedlichen Einschnitten liegen untereinander auf dunklem Leder.',
     unterschrift: 'Gleiches Profil, verschiedene Einschnitte: Im Schließplan steht, welcher Schlüssel welche Tür öffnet.',
-    seite: '/schliessanlagen',
+    seite: '/informationsportal/lexikon',
+    anker: 'schliessanlage',
   },
   {
     id: 'autoschluessel-klappschluessel-zwei-haende',

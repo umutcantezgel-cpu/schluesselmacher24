@@ -105,7 +105,7 @@ export async function generateStaticParams() {
   );
 }
 
-/** Modell samt Preisen wie im Assistenten und den Texten der Seite. */
+/** Modell samt Preisen aus den Preisregeln und den Texten der Seite. */
 async function laden(makeSlug: string, modelSlug: string) {
   const [found, settings, services, rules, cities] = await Promise.all([
     getVehicleModel(makeSlug, modelSlug),
@@ -380,12 +380,12 @@ export default async function ModelPage(props: PageProps) {
         </div>
       </Section>
 
-      {/* Leistungen mit Preis: dieselbe Berechnung wie im Termin-Assistenten (quoteCarKeyService) */}
+      {/* Leistungen mit Preis aus den Preisregeln (quoteCarKeyService); verbindlich wird er erst nach der Prüfung (REQ-10) */}
       <Section id="preise" labelledBy="preise-titel">
         <SectionHeading
           id="preise-titel"
           title={`Leistungen für ${fahrzeugImTitel}`}
-          lead="Die Preise gelten, wenn Sie noch einen funktionierenden Schlüssel haben. Wo es ohne Schlüssel anders ist, steht das dabei. Es sind dieselben Preise wie bei der Terminanfrage."
+          lead="Die Preise gelten, wenn Sie noch einen funktionierenden Schlüssel haben. Wo es ohne Schlüssel anders ist, steht das dabei. Den verbindlichen Preis nennen wir Ihnen nach der Prüfung, bevor Sie einen Termin buchen."
         />
         {preise.length > 0 ? (
           <ul className="mt-8 border-t border-border">

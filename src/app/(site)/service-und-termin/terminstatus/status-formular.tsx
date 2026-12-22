@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import { fetchRecordStatus } from '@/lib/actions/booking';
 import { formatCents, formatDate, formatDateTime, formatDuration } from '@/lib/format';
 import type { AppointmentInfo, PaymentInfo, RecordStatus, SummarySection } from '@/lib/types';
+import { scrollVerhalten } from '@/lib/bewegung';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -62,8 +63,22 @@ export function TerminStatusFormular() {
   const [nummer, setNummer] = useState('');
   const [email, setEmail] = useState('');
   const [laeuft, setLaeuft] = useState(false);
-  const [fehler, setFehler] = useState<string | null>(null);
+  const [fehler, setFehler] = useState<{ text: string; grenze: boolean } | null>(null);
   const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);
+  const ergebnisRef = useRef<HTMLDivElement>(null);
+  const fehlerRef = useRef<HTMLDivElement>(null);
+
+  // Am Telefon liegt das Ergebnis unter dem sichtbaren Bereich: hinspringen und den Fokus mitnehmen.
+  useEffect(() => {
+    if (!ergebnis) return;
+    ergebnisRef.current?.focus({ preventScroll: true });
+    ergebnisRef.current?.scrollIntoView({ block: 'start', behavior: scrollVerhalten() });
+  }, [ergebnis]);
+
+  // Die Meldung liest das Vorleseprogramm selbst vor (role="alert"); der Fokus bleibt am Formular, nur das Bild rollt mit.
+  useEffect(() => {
+    if (fehler) fehlerRef.current?.scrollIntoView({ block: 'center', behavior: scrollVerhalten() });
+  }, [fehler]);
 
   async function suchen(event: React.FormEvent) {
     event.preventDefault();
@@ -75,7 +90,7 @@ export function TerminStatusFormular() {
     setLaeuft(false);
 
     if (!antwort.ok) {
-      setFehler(antwort.error);
+      setFehler({ text: antwort.error, grenze: 'grenze' in antwort });
       return;
     }
 
@@ -90,7 +105,7 @@ export function TerminStatusFormular() {
           <Field
             label="Vorgangsnummer"
             required
-            hint="Steht in Ihrer Bestätigung, zum Beispiel SM24-T-2026-0001."
+            hint="Die Nummer steht auf der Bestätigungsseite und in Ihrer Bestätigungsmail."
           >
             {({ id, describedBy }) => (
               <TextInput
@@ -122,22 +137,31 @@ export function TerminStatusFormular() {
 
         <Button type="submit" className="mt-5" loading={laeuft}>
           <GlyphSuche size={16} />
-          Stand abrufen
+          Stand ansehen
         </Button>
       </form>
 
       {fehler && (
-        <Alert tone="warning" title="Nichts gefunden" className="mt-6" role="alert">
-          {fehler} Wenn Sie die Nummer nicht mehr haben, helfen wir Ihnen über die{' '}
-          <Link href="/service-und-termin/kontakt" className="font-semibold underline">
-            Kontaktseite
-          </Link>
-          {' '}weiter.
-        </Alert>
+        <div ref={fehlerRef}>
+          {/* An der Abfragegrenze wurde nicht gesucht: „Nichts gefunden“ klänge, als gäbe es den Vorgang nicht. */}
+          <Alert tone="warning" title={fehler.grenze ? 'Bitte später noch einmal versuchen' : 'Nichts gefunden'} className="mt-6" role="alert">
+            {fehler.text} {fehler.grenze ? 'Wenn es eilt' : 'Wenn Sie die Nummer nicht mehr haben'}, helfen wir Ihnen über die{' '}
+            <Link href="/service-und-termin/kontakt" className="font-semibold underline">
+              Kontaktseite
+            </Link>
+            {' '}weiter.
+          </Alert>
+        </div>
       )}
 
       {ergebnis && (
-        <div className="mt-8 space-y-6">
+        <div
+          ref={ergebnisRef}
+          tabIndex={-1}
+          role="group"
+          aria-label={`Stand Ihres Auftrags ${ergebnis.reference}`}
+          className="mt-8 scroll-mt-24 space-y-6 outline-none"
+        >
           <div>
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
               <div>

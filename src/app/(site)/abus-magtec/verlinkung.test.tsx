@@ -57,12 +57,12 @@ describe('Verlinkung ABUS Magtec.1500', () => {
     expect(magtec).toBeGreaterThan(pz88);
     expect(magtec).toBeLessThan(html.indexOf('Mehrere Zylinder, ein Schlüssel'));
     expect(html).toContain('href="/abus-magtec/einzelschliessung"');
-    expect(html).toContain('href="/abus-magtec/gleichschliessend"');
+    expect(html).toContain('href="/abus-magtec/sperrschliessung"');
     expect(html).toContain('href="/abus-magtec"');
     expect(html).toContain('Keine elektronische Schließanlage.');
     // Der bestehende Konfigurator und die Wege für BKS PZ 88 bleiben.
     expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
-    expect(html).toContain('href="/bks-pz-88/sperrschliessung"');
+    expect(html).toContain('href="/bks-pz-88/gleichschliessend"');
   });
 
   it('Shop: eigene Einstiege in der Kategorie der gleichschließenden Zylinder', async () => {
@@ -70,15 +70,17 @@ describe('Verlinkung ABUS Magtec.1500', () => {
     const html = renderToStaticMarkup(await Shop()).replaceAll(WEICHER_TRENNSTRICH, '');
     const start = html.indexOf('Gleichschließende Zylinder und Sperrschließungen');
     expect(start).toBeGreaterThan(-1);
-    const zeile = html.slice(start, html.indexOf('</li></ul>', html.indexOf('href="/abus-magtec/gleichschliessend"')));
-    for (const href of ['/bks-pz-88/einzelschliessung', '/bks-pz-88/sperrschliessung', '/abus-magtec/einzelschliessung', '/abus-magtec/gleichschliessend']) {
+    const zeile = html.slice(start, html.indexOf('</li></ul>', html.indexOf('href="/abus-magtec/sperrschliessung"')));
+    for (const href of ['/bks-pz-88/einzelschliessung', '/bks-pz-88/gleichschliessend', '/abus-magtec/einzelschliessung', '/abus-magtec/sperrschliessung']) {
       expect(zeile).toContain(`href="${href}"`);
     }
-    expect(zeile).toContain('ABUS Magtec.1500 gleichschließend');
+    expect(zeile).toContain('ABUS Magtec.1500 Sperrschließung');
   });
 
   it('Sitemap: Übersicht und beide Wege', async () => {
     const pfade = (await sitemap()).map((e) => new URL(e.url).pathname);
-    for (const pfad of ['/abus-magtec', '/abus-magtec/einzelschliessung', '/abus-magtec/gleichschliessend']) expect(pfade).toContain(pfad);
+    for (const pfad of ['/abus-magtec', '/abus-magtec/einzelschliessung', '/abus-magtec/sperrschliessung']) expect(pfade).toContain(pfad);
+    // Die alten Adressen leiten weiter und stehen nicht mehr in der Sitemap (REQ-22).
+    for (const alt of ['/abus-magtec/gleichschliessend', '/bks-pz-88/sperrschliessung']) expect(pfade).not.toContain(alt);
   });
 });
