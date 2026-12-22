@@ -62,7 +62,7 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, sonderanfra
 
   return (
     <SystemAblauf daten={daten} flow={flow} bestellung={bestellung} ansicht={ansicht} abschluss={abschluss} hilfe={hilfe}>
-      {({ bloecke }) => (
+      {({ bloecke }, luecke) => (
         <div className="space-y-6">
           <ZylinderListe
             daten={daten}
@@ -70,7 +70,9 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, sonderanfra
             zylinder={gruppe.zylinder}
             hoechstens={SYSTEM_GRENZEN.zylinderJeGruppe}
             messhilfe={messhilfe}
+            hilfe={hilfe}
             sonderanfrage={sonderanfrage}
+            luecke={luecke}
             vervollstaendigen={(z) => z}
             betrag={(index) => postenBetrag(bloecke[0].posten[index])}
             onChange={setzeZylinder}
@@ -85,6 +87,7 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, sonderanfra
               hinweis={daten.profil.schluesselHinweis}
               onChange={(schluessel) => setze({ schluessel })}
             />
+            {daten.profil.karteHinweis && <p className="text-small leading-relaxed text-foreground-muted">{daten.profil.karteHinweis}</p>}
             <Field label="Name der Schließung (freiwillig)" hint="Zum Beispiel „Haus“ oder „Gartenhaus“.">
               {({ id, describedBy }) => (
                 <TextInput

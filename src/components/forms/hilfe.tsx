@@ -21,6 +21,7 @@ export const HILFE_BLOCK = 'hilfe';
 /**
  * Ziel „Rückruf erbitten“. Bewusst als `<a>` gesetzt, nicht als `next/link`: Ein Wechsel innerhalb der
  * App löst weder `beforeunload` noch `popstate` aus, und gewählte Dateien gingen ohne Rückfrage verloren.
+ * `data-volle-navigation` nimmt den Verweis aus der Übergangsblende, die sonst ebenso innerhalb der App wechselt.
  */
 export const RUECKRUF_HREF = '/beratung#rueckruf';
 
@@ -30,24 +31,38 @@ export const RUECKRUF_HREF = '/beratung#rueckruf';
  */
 const ZIEL_IM_SATZ = '-my-3 inline-block py-3';
 
+/** Telefonnummer im Satz, als Verweis, sobald sie sich wählen lässt. */
+function Nummer({ telefon }: { telefon: string }) {
+  const href = telefonLink(telefon);
+  return href ? (
+    <a href={href} className={cn(ZIEL_IM_SATZ, 'whitespace-nowrap font-semibold tabular-nums text-accent underline')}>
+      {telefon}
+    </a>
+  ) : (
+    <span className="whitespace-nowrap tabular-nums">{telefon}</span>
+  );
+}
+
 /** Telefonnummer als Verweis, darunter die Erreichbarkeit; ohne Nummer nichts. */
 export function TelefonHilfe({ telefon, erreichbarkeit, className }: HilfeKontakt & { className?: string }) {
   if (!telefon) return null;
-  const href = telefonLink(telefon);
   return (
     <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-8', className)}>
       <p className="text-small text-foreground-muted">
-        Rufen Sie uns an:{' '}
-        {href ? (
-          <a href={href} className={cn(ZIEL_IM_SATZ, 'whitespace-nowrap font-semibold tabular-nums text-accent underline')}>
-            {telefon}
-          </a>
-        ) : (
-          <span className="whitespace-nowrap tabular-nums">{telefon}</span>
-        )}
+        Rufen Sie uns an: <Nummer telefon={telefon} />
       </p>
       {erreichbarkeit && <ErreichbarkeitAnzeige angabe={erreichbarkeit} />}
     </div>
+  );
+}
+
+/** Eine Zeile an den Maßen unter dem Aufmaß-Hinweis (REQ-54, FA-QA-02), kein zweiter Kasten; ohne Nummer nichts. */
+export function TelefonZumMass({ hilfe }: { hilfe?: HilfeKontakt }) {
+  if (!hilfe?.telefon) return null;
+  return (
+    <p className="text-small text-foreground-muted">
+      Fragen zum Maß? Rufen Sie uns an: <Nummer telefon={hilfe.telefon} />.
+    </p>
   );
 }
 
@@ -98,7 +113,7 @@ export function HilfeBlock({
           {rueckruf && (
             <li>
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- bewusst volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF, verlassen-warnung.ts) */}
-              <a href={RUECKRUF_HREF} className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
+              <a href={RUECKRUF_HREF} data-volle-navigation="" className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
                 Rückruf erbitten
               </a>
               : Wir rufen Sie an und klären Ihre Fragen.
@@ -125,7 +140,6 @@ export function AbsendeFehler({
   titel?: string;
   className?: string;
 }) {
-  const href = telefonLink(hilfe?.telefon);
   return (
     <Alert tone="warning" title={titel} className={className} role="alert">
       <p>{fehler}</p>
@@ -133,21 +147,13 @@ export function AbsendeFehler({
         Ihre Angaben bleiben erhalten. Versuchen Sie es noch einmal
         {hilfe?.telefon ? (
           <>
-            {' '}oder rufen Sie uns an:{' '}
-            {href ? (
-              <a href={href} className={cn(ZIEL_IM_SATZ, 'whitespace-nowrap font-semibold tabular-nums text-accent underline')}>
-                {hilfe.telefon}
-              </a>
-            ) : (
-              <span className="whitespace-nowrap tabular-nums">{hilfe.telefon}</span>
-            )}
-            .
+            {' '}oder rufen Sie uns an: <Nummer telefon={hilfe.telefon} />.
           </>
         ) : (
           <>
             {' '}oder{' '}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- bewusst volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF, verlassen-warnung.ts) */}
-            <a href={RUECKRUF_HREF} className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
+            <a href={RUECKRUF_HREF} data-volle-navigation="" className={cn(ZIEL_IM_SATZ, 'font-semibold text-accent underline')}>
               erbitten Sie einen Rückruf
             </a>
             .

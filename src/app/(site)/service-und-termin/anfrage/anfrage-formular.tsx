@@ -3,11 +3,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import { submitRecord } from '@/lib/actions/records';
 import type { AreaKey, SummarySection } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { BriefkastenHinweis } from '@/components/recht/briefkasten-hinweis';
@@ -20,7 +22,7 @@ import { LEERE_KARTENFOTOS, fehlendeKartenseiten, type KartenFotos } from '@/com
 import { OptionCard } from '@/components/forms/option-card';
 import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { aktuelleFelder, mitUploadHinweis, uploadGescheitert } from '@/components/forms/upload-stand';
-import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
+import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
 import { SummaryList } from '@/components/layout/summary-list';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { naechsteSchritte, type NaechsterSchritt } from '@/lib/wege/naechste-schritte';
@@ -277,7 +279,7 @@ export function AllgemeineAnfrage({
       rows: [
         {
           label: 'Name',
-          value: [data.anrede, data.vorname, data.nachname].filter(Boolean).join(' ') || '—',
+          value: nameMitAnrede(data.anrede, data.vorname, data.nachname) || '—',
         },
         { label: 'Firma', value: data.firma || 'keine Angabe' },
         { label: 'E-Mail', value: data.email || '—' },
@@ -668,15 +670,7 @@ export function AllgemeineAnfrage({
 
         {flow.step?.id === 'kontakt' && (
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede">
-              {({ id }) => (
-                <Select id={id} value={data.anrede} onChange={(e) => flow.set('anrede', e.target.value)}>
-                  <option value="">keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} />
 
             <Field label="Firma" hint="Nur bei gewerblichen Anfragen.">
               {({ id, describedBy }) => (

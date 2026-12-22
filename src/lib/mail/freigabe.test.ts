@@ -70,7 +70,7 @@ describe('Freigabe-Mail', () => {
       zahlungsLink: LINK,
       einsendeAnschrift: ANSCHRIFT,
     });
-    expect(mail.betreff).toBe('Ihre Anfrage ist freigegeben (SM24-A-2026-0011)');
+    expect(mail.betreff).toBe('Schlüssel nach Vorlage: Anfrage freigegeben (SM24-A-2026-0011)');
     expect(mailArtZumStatus('freigegeben')).toBe('freigabe');
     for (const inhalt of [mail.text, mail.html]) {
       expect(inhalt).toContain('Anfertigung möglich');
@@ -120,7 +120,7 @@ describe('Freigabe-Mail', () => {
       status: 'nicht-moeglich',
       kontext,
     });
-    expect(mail.betreff).toBe('Ergebnis Ihrer Anfrage (SM24-A-2026-0011)');
+    expect(mail.betreff).toBe('Schlüssel nach Vorlage: Ergebnis Ihrer Anfrage (SM24-A-2026-0011)');
     expect(mail.text).toContain('Leider können wir ihn nicht nach Ihrer Vorlage anfertigen.');
     expect(mail.text).toContain('Begründung');
     expect(mail.text).toContain('Das Profil ist geschützt.');
@@ -136,7 +136,7 @@ describe('Freigabe-Mail', () => {
       nachricht: 'Bitte senden Sie ein schärferes Foto der Spitze.',
       kontext,
     });
-    expect(mail.betreff).toBe('Rückfrage zu Ihrer Anfrage (SM24-A-2026-0011)');
+    expect(mail.betreff).toBe('Schlüssel nach Vorlage: Rückfrage zu Ihrer Anfrage (SM24-A-2026-0011)');
     expect(mail.text).toContain('Unsere Rückfrage');
     expect(mail.text).toContain('Bitte senden Sie ein schärferes Foto der Spitze.');
     expect(mail.text).toContain('erst ein, wenn wir Sie ausdrücklich darum bitten');
@@ -145,7 +145,7 @@ describe('Freigabe-Mail', () => {
   it('lässt andere Vorgänge bei der bisherigen Statusmail', () => {
     const anfrage = fotoanfrage({ area: 'schliessanlagen', approval: undefined, payment: undefined });
     expect(statusMail({ vorgang: anfrage, status: 'wartet-auf-kunde', kontext }).betreff).toBe(
-      'Wir brauchen noch etwas von Ihnen (SM24-A-2026-0011)',
+      'Schließanlagen: Wir brauchen noch etwas von Ihnen (SM24-A-2026-0011)',
     );
   });
 });
@@ -174,7 +174,7 @@ describe('Zahlung einer freigegebenen Fotoanfrage', () => {
     expect(mail.text).toContain('Damit ist Ihr Auftrag erteilt');
     expect(mail.text).toContain('Bitte jetzt den Originalschlüssel einsenden');
     const team = betriebBezahlt({ vorgang: bezahlt, kontext, adminUrl: `${SITE}/admin/collections/vorgaenge/51` });
-    expect(team.betreff).toBe('Bezahlt: Schlüssel nach Vorlage SM24-A-2026-0011');
+    expect(team.betreff).toBe('Schlüssel nach Vorlage: Anfrage bezahlt (SM24-A-2026-0011)');
     expect(team.text).toContain('„In Fertigung“');
     expect(team.text).toContain('Originalschlüssel muss noch eingesendet werden');
   });
@@ -194,7 +194,7 @@ describe('Zahlung einer freigegebenen Fotoanfrage', () => {
     ).toBe(false);
 
     const mail = vertragsbestaetigung({ vorgang: bezahlt, kontext, settings, zahlarten: ['Kreditkarte'] });
-    expect(mail.betreff).toBe('Vertragsbestätigung – SM24-A-2026-0011');
+    expect(mail.betreff).toBe('Schlüssel nach Vorlage: Vertragsbestätigung (SM24-A-2026-0011)');
     expect(mail.text).toContain('unser Angebot aus der Freigabe angenommen');
     expect(mail.text).toContain('Schlüssel nach Vorlage — Anfertigung nach Ihrer Vorlage');
     expect(mail.text).toContain('Preis laut Freigabe');
@@ -218,7 +218,7 @@ describe('Partner werden', () => {
       payment: undefined,
     });
     const mail = betriebNeuerVorgang({ vorgang: bewerbung, adminUrl: `${SITE}/admin/collections/vorgaenge/51`, kontext: { site: SITE } });
-    expect(mail.betreff).toBe('Neu: Partner-Bewerbung SM24-N-2026-0001 – Schlüsseldienst Nord GmbH');
+    expect(mail.betreff).toBe('Partner werden: Neue Bewerbung, Schlüsseldienst Nord GmbH (SM24-N-2026-0001)');
     expect(mail.text).toContain('Ansprechpartner');
     expect(mail.text).toContain('Gewerbe, fachliche Eignung');
     expect(mail.text).not.toContain('Service und Termin');

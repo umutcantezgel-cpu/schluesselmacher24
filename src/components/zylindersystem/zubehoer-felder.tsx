@@ -1,9 +1,12 @@
 'use client';
 
 import { useId, type ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
+import { FORMULARBILDER } from '@/bilder/formularbilder';
 import { formatCents, formatMillimeter } from '@/lib/format';
+import type { MediaImage } from '@/lib/types';
 import { STULPSCHRAUBE_MM, ausfuehrungVon, vorhaengeschlossPasst } from '@/lib/zylindersystem/kern';
 import type { SystemWeg, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { OptionCard } from '@/components/forms/option-card';
@@ -31,6 +34,12 @@ function preisSatz(preisCents: number | undefined, ohne: string): string {
   return preisCents === undefined
     ? `Den Preis nennen wir Ihnen, bevor wir liefern. Er ist in der Summe nicht enthalten. Ohne Ihre Zustimmung liefern wir ohne ${ohne}.`
     : `Je Zylinder ${formatCents(preisCents)}, in der Summe enthalten.`;
+}
+
+/** Bild des Zubehörs aus dem Medien-Paket (P02, P03); bis zur Lieferung entfällt der Platz. */
+function Zubehoerbild({ bild }: { bild?: MediaImage }) {
+  if (!bild) return null;
+  return <Image src={bild.url} alt={bild.alt} width={160} height={120} className="mb-2 aspect-4/3 w-40 rounded-bild bg-surface object-contain" />;
 }
 
 /** Ein Zusatz zum Ankreuzen; Erklärung und Hinweise sind mit dem Kästchen verknüpft. */
@@ -81,6 +90,7 @@ function Stulpschraube<T extends SystemZylinder>({ daten, zylinder, onChange }: 
   if (angebot.imLieferumfang) {
     return (
       <div className="space-y-3">
+        <Zubehoerbild bild={FORMULARBILDER.P03} />
         <p className="text-small leading-relaxed text-foreground-muted">
           <span className="block font-semibold text-foreground">Stulpschraube: Eine passende Schraube liegt bei.</span>
           {SCHRAUBE_ERKLAERUNG}
@@ -101,6 +111,7 @@ function Stulpschraube<T extends SystemZylinder>({ daten, zylinder, onChange }: 
   return (
     <div className="space-y-3">
       <Kaestchen titel="Neue Stulpschraube mitbestellen" checked={wahl !== undefined} onChange={(an) => setze(an ? { laengeMm: null } : undefined)}>
+        <Zubehoerbild bild={FORMULARBILDER.P03} />
         <p>{SCHRAUBE_ERKLAERUNG}</p>
         {wahl && <p className="mt-1 text-foreground">{preisSatz(angebot.preisCents, 'Schraube')}</p>}
       </Kaestchen>
@@ -167,6 +178,7 @@ function Vorhaengeschloss<T extends SystemZylinder>({ daten, zylinder, weg, onCh
       disabled={!passt}
       onChange={(vorhaengeschloss) => onChange({ ...zylinder, vorhaengeschloss })}
     >
+      <Zubehoerbild bild={FORMULARBILDER.P02} />
       {passt ? (
         <p>
           Ein Vorhängeschloss, in das Sie den Halbzylinder einsetzen. Es schließt dann mit{' '}

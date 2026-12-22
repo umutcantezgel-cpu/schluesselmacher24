@@ -104,6 +104,16 @@ describe('QuantityInput', () => {
     }
   });
 
+  it('legt den Fokusring nach innen, weil der Rahmen Überstehendes abschneidet', () => {
+    const html = renderToStaticMarkup(<QuantityInput value={2} onChange={() => {}} label="Schlüssel" />);
+    expect(klassen(html)).toContain('overflow-hidden');
+    const teile = html.match(/<(?:button|input)[^>]*>/g) ?? [];
+    expect(teile).toHaveLength(3);
+    for (const teil of teile) {
+      for (const klasse of ['focus-visible:ring-inset', 'focus-visible:ring-offset-0', 'focus-visible:-outline-offset-2']) expect(klassen(teil)).toContain(klasse);
+    }
+  });
+
   it.each([
     ['1.5', 1],
     ['2.99', 2],

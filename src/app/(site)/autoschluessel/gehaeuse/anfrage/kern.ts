@@ -5,6 +5,7 @@
  * Server nach der Pflichtregel (R13, FA-KERN-02); die Fahrzeugwahl ersetzt keinen Nachweis.
  */
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { fahrzeugPayload, fahrzeugZeilen, leereAngabe, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { LIEFERLAND } from '@/lib/kasse';
 import { beschreibungGueltig, BESCHREIBUNG_MAX, BESCHREIBUNG_MIN } from '@/lib/wege/nachweis';
@@ -169,7 +170,7 @@ export function gehaeuseZusammenfassung(daten: GehaeuseDaten): SummarySection[] 
       rows: [
         {
           label: 'Name',
-          value: [daten.anrede.trim(), daten.vorname.trim(), daten.nachname.trim()].filter(Boolean).join(' '),
+          value: nameMitAnrede(daten.anrede, daten.vorname, daten.nachname),
         },
         { label: 'E-Mail', value: daten.email.trim() },
         { label: 'Telefon', value: daten.telefon.trim() },

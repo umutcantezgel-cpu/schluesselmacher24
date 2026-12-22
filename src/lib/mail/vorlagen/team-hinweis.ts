@@ -11,6 +11,7 @@
 import type { BusinessRecord } from '../../types';
 import { baueMail, type MailInhalt } from '../html';
 import { BEREICH_LABEL, terminZeilen, type VorlagenKontext } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 /** Erster Wert zu einer Angabe in der Zusammenfassung. */
 function angabe(vorgang: BusinessRecord, ...labels: string[]): string | undefined {
@@ -58,7 +59,8 @@ export function betriebRueckrufEmpfohlen({ vorgang, adminUrl, kontext }: Rueckru
   const fahrzeug = fahrzeugText(vorgang);
   const gesamt = gesamtbetrag(vorgang);
   return baueMail({
-    betreff: `Rückruf empfohlen: ${gesamt ? 'Zahlung' : 'Anzahlung'} nicht eingegangen – ${vorgang.reference}`,
+    kopf: vorgangskopf(vorgang),
+    anlass: `Rückruf empfohlen, ${gesamt ? 'Zahlung' : 'Anzahlung'} nicht eingegangen`,
     vorschau: `${name} hat die ${gesamt ? 'Zahlung' : 'Anzahlung'} nicht abgeschlossen.`,
     anrede: 'Hallo Team,',
     bausteine: [
@@ -75,7 +77,6 @@ export function betriebRueckrufEmpfohlen({ vorgang, adminUrl, kontext }: Rueckru
       {
         art: 'felder',
         zeilen: [
-          ['Vorgangsnummer', vorgang.reference],
           ['Name', name],
           ['Telefon', vorgang.contact.phone],
           ...(fahrzeug ? [['Fahrzeug', fahrzeug] as [string, string]] : []),
@@ -101,7 +102,8 @@ export function betriebAnzahlungOffen({ vorgang, adminUrl, kontext }: RueckrufDa
   const gesamt = gesamtbetrag(vorgang);
   const was = gesamt ? 'Zahlung des Gesamtbetrags' : 'Anzahlung';
   return baueMail({
-    betreff: `${gesamt ? 'Zahlung' : 'Anzahlung'} nicht eingegangen, ${gesamt ? 'Auftrag' : 'Termin'} bleibt: ${vorgang.reference}`,
+    kopf: vorgangskopf(vorgang),
+    anlass: `${gesamt ? 'Zahlung' : 'Anzahlung'} nicht eingegangen, ${gesamt ? 'Auftrag' : 'Termin'} bleibt`,
     vorschau: `${name}: Die ${was} ist nicht eingegangen. ${gesamt ? 'Der Auftrag' : 'Der Termin'} wurde nicht storniert.`,
     anrede: 'Hallo Team,',
     bausteine: [
@@ -116,7 +118,6 @@ export function betriebAnzahlungOffen({ vorgang, adminUrl, kontext }: RueckrufDa
       {
         art: 'felder',
         zeilen: [
-          ['Vorgangsnummer', vorgang.reference],
           ['Name', name],
           ['Telefon', vorgang.contact.phone],
           ...(fahrzeug ? [['Fahrzeug', fahrzeug] as [string, string]] : []),

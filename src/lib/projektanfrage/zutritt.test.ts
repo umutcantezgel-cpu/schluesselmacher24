@@ -295,6 +295,15 @@ describe('Projektanfrage Zutritt: Prüfung auf dem Server (B28-OBJEKT-01)', () =
     expect(vorgang.payload).not.toHaveProperty('betragCents');
   });
 
+  it('speichert „Divers“ als Angabe, schreibt es aber nie vor den Namen (REQ-58)', async () => {
+    const { antwort, vorgang } = await absenden({ ...EINGABE, anrede: 'Divers' });
+    expect(antwort.ok).toBe(true);
+    expect(vorgang.contact.salutation).toBe('Divers');
+    const pdf = blattText(vorgangsblattInhalt({ vorgang, firma: defaults.settings().company, jetzt: JETZT }));
+    expect(pdf).toContain('Name: Max Mustermann');
+    expect(pdf).not.toContain('Divers');
+  });
+
   it('verwirft Angaben zu Fragen, die nicht mehr gestellt werden', async () => {
     const { antwort, vorgang } = await absenden({ ...EINGABE, objekt: 'hotel', standorte: 'ein-objekt', integration: 'nein', erweiterung: 'keine' });
     expect(antwort.ok).toBe(true);

@@ -133,6 +133,8 @@ export interface SystemProfil {
   umbauHinweis?: string;
   /** Hinweis am Feld für zusätzliche Schlüssel, etwa zum Preis einer späteren Nachbestellung (REQ-28). */
   schluesselHinweis?: string;
+  /** Satz neben der Schlüsselzahl eines Wegs mit gemeinsamem Schlüssel: für wen die Sicherungskarte gilt; fehlt ohne Karte. */
+  karteHinweis?: string;
   /** Art der Position in Druckansicht und PDF, z. B. „Schließzylinder BKS PZ 88 nach Maß“. */
   positionArt: string;
   position: Record<SystemWeg, SystemPosition>;
@@ -166,9 +168,9 @@ export interface SystemZylinder {
   uid: string;
   /** Kennung der Ausführung aus den Daten, z. B. „doppel-standard“. */
   ausfuehrung: string;
-  /** Außenmaß in mm; beim Halbzylinder das eine Maß (Schlüsselseite). */
+  /** Außenmaß in mm; beim Halbzylinder das eine Maß (Schlüsselseite). 0 heißt noch nicht gewählt, so nie bestellbar. */
   aussenMm: number;
-  /** Innenmaß in mm; nicht beim Halbzylinder. Beim Knaufzylinder die Knaufseite. */
+  /** Innenmaß in mm; nicht beim Halbzylinder. Beim Knaufzylinder die Knaufseite. 0 heißt noch nicht gewählt. */
   innenMm?: number;
   /** Freiwillige Türbezeichnung, etwa „Haustür“. */
   tuer?: string;

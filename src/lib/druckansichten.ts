@@ -12,6 +12,7 @@
    Reine Funktionen, nur relative Importe (Endpunkte im Backend).
    ========================================================================== */
 
+import { nameMitAnrede } from './anrede';
 import { auftragswegZeilen } from './auftragsweg';
 import { freigabeZeilen } from './autoschluessel-anfrage';
 import { formatCents, formatDate, formatDateTime, formatDuration } from './format';
@@ -115,7 +116,7 @@ function tabelle(zeilen: Array<[string, string]>): string {
 
 function name(vorgang: BusinessRecord): string {
   const k = vorgang.contact;
-  return [k.salutation, k.firstName, k.lastName].filter(Boolean).join(' ');
+  return nameMitAnrede(k.salutation, k.firstName, k.lastName);
 }
 
 function anschrift(vorgang: BusinessRecord): string {

@@ -231,9 +231,9 @@ describe('Angaben der Position und Wortlaut', () => {
     expect(preisSperre(ladeBksPz88(pz88Roh))).toBeNull();
   });
 
-  it('Bausteine der Konfiguratoren: neuer Zylinder 30/30, Wechsel auf den Halbzylinder ohne Innenmaß', () => {
+  it('Bausteine der Konfiguratoren: neuer Zylinder ohne Maße, Wechsel auf den Halbzylinder ohne Innenmaß', () => {
     const neu = neuerZylinder(daten, 'n');
-    expect(neu).toMatchObject({ ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 30 });
+    expect(neu).toMatchObject({ ausfuehrung: 'doppel-standard', aussenMm: 0, innenMm: 0 });
     const halb = mitAusfuehrung(daten, { ...neu, aussenMm: 45 }, 'halb');
     expect(halb).toMatchObject({ ausfuehrung: 'halb', aussenMm: 45 });
     expect(halb).not.toHaveProperty('innenMm');

@@ -12,6 +12,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * Die enthaltenen Schlüssel folgen der Zylinderzahl (drei je Zylinder). Seit dem Meeting vom 21.12.2026: verkürzte
  * Zylinder 28/32 bis 28/47 als Anfrage (REQ-24), Sondermaß (REQ-25), Schlüssel ohne Sprung (REQ-27), Hinweis zum Preis
  * einer Nachbestellung (REQ-28), Schraube liegt bei (REQ-31), Vorhängeschloss nur zum Halbzylinder 30 mm (REQ-32).
+ * Seit dem Wettbewerbs-Check (REQ-62): Maße ohne Vorbelegung, Aufpreis an jedem Maß, Sicherungskarte neben der
+ * Schlüsselzahl.
  */
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -110,6 +112,12 @@ function waehlen(el: HTMLSelectElement, wert: string) {
   });
 }
 
+/** Beide Maße des offenen Zylinders wählen; vorbelegt ist keines. */
+function masseWaehlen(aussen: string, innen: string) {
+  waehlen(feld<HTMLSelectElement>('Außenmaß A'), aussen);
+  waehlen(feld<HTMLSelectElement>('Innenmaß B'), innen);
+}
+
 function radio(wert: string): HTMLInputElement {
   const r = [...behaelter.querySelectorAll<HTMLInputElement>('input[type="radio"]')].find((i) => i.value === wert);
   if (!r) throw new Error(`Auswahl „${wert}“ fehlt`);
@@ -134,7 +142,9 @@ describe('Preise in Abstimmung: Sperrschließung bis zur kostenlosen Anfrage', (
     // Gesperrter Zustand nur im Test: Seit A-121 sind die Preise in den Daten freigegeben.
     rendern(<MagtecGleichKonfigurator daten={{ ...defaults.abusMagtec(), preiseBestaetigt: false }} messhilfe={messhilfe} />);
     expect(text()).toContain(PREISE_IN_ABSTIMMUNG);
-    expect(text()).toContain(euro(4990));
+    expect(text()).toContain(`ab ${euro(4990)}`);
+    masseWaehlen('30', '30');
+    expect(text()).not.toContain(`ab ${euro(4990)}Bruttopreis`);
 
     // Zweiter Zylinder: Die enthaltenen Schlüssel steigen von 3 auf 6.
     klicken(knopf('Stückzahl Zylinder 1 erhöhen'));
@@ -155,6 +165,7 @@ describe('Preise in Abstimmung: Sperrschließung bis zur kostenlosen Anfrage', (
     expect(text()).toContain('Kostenlos anfragen');
     expect(text()).toContain(`laut Preisraster ${euro(11960)}`);
 
+    waehlen(feld<HTMLSelectElement>('Anrede'), 'Frau');
     tippen('input[autocomplete="given-name"]', 'Erika');
     tippen('input[autocomplete="family-name"]', 'Muster');
     tippen('input[autocomplete="email"]', 'erika@example.org');
@@ -171,7 +182,7 @@ describe('Preise in Abstimmung: Sperrschließung bis zur kostenlosen Anfrage', (
       kind: 'anfrage',
       area: 'gleichschliessende-zylinder',
       process: 'gefuehrte-anfrage',
-      contact: { firstName: 'Erika', lastName: 'Muster', email: 'erika@example.org', phone: '0301234567', country: 'Deutschland' },
+      contact: { salutation: 'Frau', firstName: 'Erika', lastName: 'Muster', email: 'erika@example.org', phone: '0301234567', country: 'Deutschland' },
       payload: {
         quelle: SYSTEM_ANFRAGE_QUELLE,
         system: 'abus-magtec',
@@ -199,6 +210,7 @@ describe('Preise freigegeben: derselbe Weg wie BKS PZ 88', () => {
     klicken(halb);
     expect(text()).toContain('Maß A (Schlüsselseite)');
     expect(text()).toContain('Die andere Seite hat fest 10 mm.');
+    waehlen(feld<HTMLSelectElement>('Maß A (Schlüsselseite)'), '30');
     expect(text()).toContain(euro(3990));
 
     klicken(knopf('Weiter'));
@@ -222,13 +234,14 @@ describe('Verkürzte Zylinder 28/32 bis 28/47 (REQ-24)', () => {
 
     klicken(radio('doppel-ng'));
     const aussen = feld<HTMLSelectElement>('Außenmaß A');
-    expect(aussen.options[0].textContent?.replace(/\s/g, ' ')).toBe('28 mm (verkürzt)');
+    const texte = (auswahl: HTMLSelectElement) => [...auswahl.options].map((o) => leer(o.textContent));
+    expect(texte(aussen).slice(0, 4)).toEqual(['Bitte wählen', '28 mm · Preis auf Anfrage', '30 mm', '35 mm · + 4,00 €']);
     expect(optionen(aussen)).not.toContain(27);
     expect(text()).toContain('Verkürzte Zylinder gibt es außen mit 28 mm und innen mit 32, 37, 42 oder 47 mm. Die Not- und Gefahrenfunktion ist auch bei diesen Maßen dabei. Den Preis nennen wir Ihnen auf Anfrage.');
 
-    waehlen(aussen, '28');
+    masseWaehlen('28', '32');
     expect(optionen(feld<HTMLSelectElement>('Innenmaß B'))).toEqual([32, 37, 42, 47]);
-    expect(feld<HTMLSelectElement>('Innenmaß B').value).toBe('32');
+    expect(texte(feld<HTMLSelectElement>('Innenmaß B'))[0]).toBe('32 mm · Preis auf Anfrage');
     // Zurück auf ein Standardmaß: 32 mm innen gibt es dort nicht mehr.
     waehlen(feld<HTMLSelectElement>('Außenmaß A'), '35');
     expect(feld<HTMLSelectElement>('Innenmaß B').value).toBe('30');
@@ -241,6 +254,7 @@ describe('Verkürzte Zylinder 28/32 bis 28/47 (REQ-24)', () => {
   it('ändert kein Maß still: Der Hinweis nennt das alte und das neue, die nächste Maßeingabe räumt ihn weg', () => {
     rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
     const hinweis = () => [...behaelter.querySelectorAll('[role="status"]')].map((el) => leer(el.textContent)).find((t) => t.startsWith('Wir haben')) ?? null;
+    masseWaehlen('30', '30');
     klicken(radio('doppel-ng'));
     expect(hinweis()).toBeNull();
     // Das Außenmaß zieht das Innenmaß mit: 28/30 gibt es nicht.
@@ -286,6 +300,8 @@ describe('Verkürzte Zylinder 28/32 bis 28/47 (REQ-24)', () => {
     expect(senden.mock.calls[0][0]).toMatchObject({
       payload: { system: 'abus-magtec', bestellung: { gruppen: [{ zylinder: [{ ausfuehrung: 'doppel-ng', aussenMm: 28, innenMm: 37 }] }] } },
     });
+    // Ohne Wahl geht keine Anrede mit (REQ-58).
+    expect(senden.mock.calls[0][0]).not.toHaveProperty('contact.salutation');
     expect(text()).toContain('Ihre Anfrage ist bei uns');
     expect(useCartStore.getState().items).toHaveLength(0);
   });
@@ -312,8 +328,19 @@ describe('Hinweise und Zubehör', () => {
     expect(text()).toContain('ab dem 6. Monat');
   });
 
+  it('neben der Schlüsselzahl der Sperrschließung steht, dass eine Sicherungskarte für die ganze Schließung gilt', () => {
+    const satz = 'Zum Lieferumfang gehört eine Sicherungskarte. Sie gilt für die ganze Schließung, nicht für jeden Zylinder einzeln.';
+    rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
+    expect(text()).toContain(satz);
+    act(() => wurzel?.unmount());
+    // Einzelschließung: Jeder Zylinder hat seine eigene Schließung, der Satz wäre dort falsch.
+    rendern(<MagtecEinzelKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
+    expect(text()).not.toContain('nicht für jeden Zylinder einzeln');
+  });
+
   it('Übersicht nennt den Umbau nach falschem Messen (REQ-25)', () => {
     rendern(<MagtecEinzelKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
+    masseWaehlen('30', '30');
     klicken(knopf('Weiter'));
     expect(text()).toContain('Falsch gemessen?');
     expect(text()).toContain('Die Zylinder sind modular');
@@ -323,6 +350,7 @@ describe('Hinweise und Zubehör', () => {
     rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
     expect(text()).toContain('Eine passende Schraube liegt bei.');
     expect(text()).not.toContain('Neue Stulpschraube mitbestellen');
+    masseWaehlen('30', '30');
     tippen(feld('Länge der alten Schraube in mm'), '6');
     expect(knopf('Weiter').disabled).toBe(true);
     tippen(feld('Länge der alten Schraube in mm'), '60');
@@ -334,6 +362,8 @@ describe('Hinweise und Zubehör', () => {
     rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
     expect(text()).not.toContain('Vorhängeschloss');
     klicken(radio('halbzylinder'));
+    // Ohne Maß steht noch nicht fest, ob es passt.
+    waehlen(feld<HTMLSelectElement>('Maß A (Schlüsselseite)'), '30');
     const kaestchen = () => [...behaelter.querySelectorAll('label')].find((l) => leer(l.textContent) === 'Vorhängeschloss für diesen Halbzylinder dazu')!.querySelector('input')!;
     klicken(kaestchen());
     expect(kaestchen().checked).toBe(true);

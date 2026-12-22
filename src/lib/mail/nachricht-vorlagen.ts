@@ -59,7 +59,10 @@ export const NACHRICHT_VORLAGEN: readonly NachrichtVorlage[] = [
   },
 ];
 
-/** Anfang des Betreffs der Vorlage „Ihr ausführender Betrieb“; daran erkennt der Vorgang den Versand. */
+/**
+ * Anfang des Betreffs der Vorlage „Ihr ausführender Betrieb“; daran erkennt der Vorgang den Versand. In der
+ * gesendeten Mail steht der Bereich davor („Autoschlüssel: Ihr ausführender Betrieb …“, REQ-55), in älteren nicht.
+ */
 export const BETRIEB_BETREFF_ANFANG = 'Ihr ausführender Betrieb';
 
 /** Platzhalter der Vorlage „Ihr ausführender Betrieb“, die der Server beim Senden füllt. */
@@ -72,7 +75,12 @@ export function betriebEinsetzen(text: string, betrieb: { firma: string; ort: st
 
 /** Wurde die Nachricht „Ihr ausführender Betrieb“ schon erfolgreich gesendet? */
 export function betriebMitgeteilt(mails: ReadonlyArray<{ art?: string | null; ergebnis?: string | null; betreff?: string | null }> | null | undefined): boolean {
-  return (mails ?? []).some((m) => m.art === 'nachricht' && m.ergebnis === 'gesendet' && (m.betreff ?? '').startsWith(BETRIEB_BETREFF_ANFANG));
+  return (mails ?? []).some(
+    (m) =>
+      m.art === 'nachricht'
+      && m.ergebnis === 'gesendet'
+      && (m.betreff?.startsWith(BETRIEB_BETREFF_ANFANG) || m.betreff?.includes(`: ${BETRIEB_BETREFF_ANFANG}`)),
+  );
 }
 
 /** Vorlage mit eingesetzter Vorgangsnummer; `undefined` für eine unbekannte Kennung. */
@@ -83,7 +91,7 @@ export function vorlageFuer(id: string, nummer: string): { betreff: string; text
   return { betreff: einsetzen(vorlage.betreff), text: einsetzen(vorlage.text) };
 }
 
-export const NACHRICHT_GRENZEN = { betreff: 150, text: 5000 } as const;
+export const NACHRICHT_GRENZEN = { betreff: 140, text: 5000 } as const;
 
 export const NACHRICHT_MELDUNG = {
   betreff: 'Bitte einen Betreff eintragen.',

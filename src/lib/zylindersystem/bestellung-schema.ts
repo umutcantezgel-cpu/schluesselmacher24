@@ -11,6 +11,7 @@ import { z } from 'zod';
 export const systemZylinderSchema = z.object({
   uid: z.string().max(80),
   ausfuehrung: z.string().max(80),
+  // Ab 1: Ein noch nicht gewähltes Maß steht im Konfigurator als 0 und kommt hier nie durch.
   aussenMm: z.number().int().min(1).max(400),
   innenMm: z.number().int().min(1).max(400).optional(),
   tuer: z.string().max(200).optional(),

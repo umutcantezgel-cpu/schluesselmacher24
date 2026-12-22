@@ -6,6 +6,8 @@
    ruhigen Platzhalter; ein Foto der Bildstelle geht immer vor.
    ========================================================================== */
 
+import { gelieferteBildId } from '@/bilder/medienstellen';
+
 /** Beitragsbild je Ratgeber (R01 bis R08). */
 export const RATGEBER_BILD: Readonly<Record<string, string>> = {
   'autoschluessel-verloren-was-tun': 'R01',
@@ -47,7 +49,8 @@ export const BEITRAG_BILD: Readonly<Record<string, string>> = {
   'profilzylinder-wechseln': 'L39',
   'fluchttuer-richtig-ausstatten': 'L38',
   'panikfunktionen-erklaert': 'K10',
-  'panikschloss-welche-funktion': 'K40',
+  // Bis das Panik-Einsteckschloss P01 aus dem Medien-Paket geliefert ist, die Wechselgarnitur (Funktion E).
+  'panikschloss-welche-funktion': gelieferteBildId('P01') ?? 'K40',
   'brandschutztuer-offen-halten': 'L57',
   'tuerschliesser-auswaehlen': 'L35',
   'wohnungstuer-nachruesten': 'L34',

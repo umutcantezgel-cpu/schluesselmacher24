@@ -10,13 +10,17 @@ import {
   bestellungsProbleme,
   preisAufstellung,
   preiseBestaetigt,
+  zylinderProblem,
+  zylinderTitel,
   type SystemAufstellung,
 } from '@/lib/zylindersystem/kern';
+import { abBestellung } from '@/lib/zylindersystem/ab-preis';
+import { massFehlt } from '@/lib/zylindersystem/masse';
 import type { SystemBestellung, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
-import { formatCents } from '@/lib/format';
 import { clearFlow, useFlow, type FlowState, type FlowStep } from '@/lib/flow/use-flow';
 import { FlowShell } from '@/components/flow/flow-shell';
-import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
+import { AufmassHinweis } from '@/components/forms/aufmass-hinweis';
+import { AbsendeFehler } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -33,7 +37,7 @@ import {
   type SystemAbschluss,
   type SystemAnfrageDaten,
 } from './anfrage-schritt';
-import { massFehlt } from './masse-felder';
+import { LaufendeSumme, summeKurz } from './laufende-summe';
 import { SchliessungSchema } from './schliessung-schema';
 import { SystemHinweis, SystemUebersicht, SystemZeichnungen } from './uebersicht';
 
@@ -41,6 +45,9 @@ import { SystemHinweis, SystemUebersicht, SystemZeichnungen } from './uebersicht
  * Ablauf der Konfiguratoren für Zylindersysteme (Pakete B28-PZ88-01, B28-MAGTEC-01), in beiden Wegen gleich: Zylinder
  * zusammenstellen, die vollständige Übersicht, erst danach „In den Warenkorb“. Die kostenlose Anfrage folgt statt des
  * Warenkorbs, solange die Preise nicht freigegeben sind oder ein Zylinder keinen Preis hat (REQ-24, REQ-25).
+ *
+ * Maße wählt der Kunde bewusst (Wettbewerbs-Check, Prinzip 1): Bis dahin zeigt die Summe „ab …“, und „Weiter“ führt zum
+ * Feld mit der Lücke. Der Weg zum Aufmaß vor Ort (REQ-54) steht am Anfang, an den Maßen und vor dem letzten Knopf.
  *
  * Zwischenspeicher (REQ-35): Jede Eingabe steht sofort im Browser (`useFlow`) und übersteht Neuladen und Rückkehr. Der
  * Abgleich über das Kundenkonto gehört zu REQ-56.
@@ -97,47 +104,6 @@ export function useSystemFlow<T extends MitAnfrage>({ daten, flowId, schritte, i
   });
 }
 
-/** Fehlt noch ein gültiges Maß, steht statt eines falschen Betrags ein Strich. */
-const summeFehlt = (a: SystemAufstellung): boolean => a.bloecke.some((b) => b.posten.some((p) => !p.angeboten));
-
-/** Kurze Summe für die schmale Leiste am Telefon; der ganze Satz steht in der laufenden Summe darüber. */
-function summeKurz(a: SystemAufstellung): string {
-  if (summeFehlt(a)) return '–';
-  if (!a.preisOffen) return formatCents(a.summeCents);
-  return a.summeCents === 0 ? 'auf Anfrage' : `ab ${formatCents(a.summeCents)}`;
-}
-
-/** Laufende Summe als Schriftfeld; Änderungen werden höflich angesagt. */
-function LaufendeSumme({ aufstellung: a, zusatz }: { aufstellung: SystemAufstellung; zusatz: string }) {
-  return (
-    <div aria-live="polite">
-      <dl className="grid grid-cols-3 border-y border-border">
-        <div className="py-4 pr-3">
-          <dt className="text-caption font-semibold text-foreground-muted">Zylinder</dt>
-          <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">{a.zylinderAnzahl}</dd>
-        </div>
-        <div className="border-l border-border py-4 pl-3 pr-3">
-          <dt className="text-caption font-semibold text-foreground-muted">Schlüssel</dt>
-          <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
-            {a.schluesselEnthalten} <span className="text-small font-normal text-foreground-muted">inklusive</span>
-            {a.schluesselZusaetzlich > 0 && <span className="block text-small">+ {a.schluesselZusaetzlich} zusätzlich</span>}
-          </dd>
-        </div>
-        <div className="border-l border-border py-4 pl-3">
-          <dt className="text-caption font-semibold text-foreground-muted">Summe</dt>
-          <dd key={`${a.summeCents}-${a.preisOffen ?? 0}`} className="mt-1 text-title font-bold tabular-nums text-foreground animate-schleier-ein">
-            {summeFehlt(a) ? '–' : a.preisOffen && a.summeCents === 0 ? 'Preis auf Anfrage' : formatCents(a.summeCents)}
-            {a.preisOffen && a.summeCents > 0 && !summeFehlt(a) ? (
-              <span className="block text-small font-normal text-foreground-muted">ohne {a.preisOffen} Zylinder mit Preis auf Anfrage</span>
-            ) : null}
-          </dd>
-        </div>
-      </dl>
-      <p className="mt-2 text-small leading-snug text-foreground-muted">Bruttopreis inkl. 19 % USt., zzgl. Versand. {zusatz}</p>
-    </div>
-  );
-}
-
 export interface SystemAblaufProps<T extends MitAnfrage> {
   daten: ZylinderSystemDaten;
   flow: FlowState<T>;
@@ -145,8 +111,11 @@ export interface SystemAblaufProps<T extends MitAnfrage> {
   ansicht: SystemAnsicht;
   abschluss: SystemAbschluss;
   hilfe?: HilfeKontakt;
-  /** Inhalt des ersten Schritts; bekommt die Aufstellung, damit Beträge nur einmal gerechnet werden. */
-  children: (aufstellung: SystemAufstellung) => ReactNode;
+  /**
+   * Inhalt des ersten Schritts; bekommt die Aufstellung, damit Beträge nur einmal gerechnet werden (bei fehlenden Maßen mit
+   * den kleinsten, für „ab …“), und wie oft „Weiter“ mit einer Maßlücke gedrückt wurde.
+   */
+  children: (aufstellung: SystemAufstellung, luecke: number) => ReactNode;
 }
 
 const alleZylinder = (b: SystemBestellung): SystemZylinder[] => (b.weg === 'einzel' ? b.zylinder : b.gruppen.flatMap((g) => g.zylinder));
@@ -157,6 +126,11 @@ export function SystemAblauf<T extends MitAnfrage>({ daten, flow, bestellung, an
   const [ergebnis, setErgebnis] = useState<{ reference: string; notices: string[] } | null>(null);
   const probleme = useMemo(() => bestellungsProbleme(daten, bestellung), [daten, bestellung]);
   const aufstellung = useMemo(() => preisAufstellung(daten, bestellung), [daten, bestellung]);
+  const zylinder = alleZylinder(bestellung);
+  const ohneMass = zylinder.findIndex(massFehlt);
+  const ab = ohneMass >= 0;
+  const anzeige = useMemo(() => (ab ? preisAufstellung(daten, abBestellung(daten, bestellung)) : aufstellung), [ab, daten, bestellung, aufstellung]);
+  const [luecke, setLuecke] = useState(0);
   const anfrageModus = istAnfrage(daten, bestellung);
   const preisHinweis = preiseBestaetigt(daten) ? undefined : PREISE_IN_ABSTIMMUNG;
   const anfrage = flow.data.anfrage ?? LEERE_ANFRAGE;
@@ -201,12 +175,21 @@ export function SystemAblauf<T extends MitAnfrage>({ daten, flow, bestellung, an
       onSubmit={handleSubmit}
       submitting={submitting}
       blockedHint={
-        (alleZylinder(bestellung).some(massFehlt) ? 'Bitte tragen Sie Ihre Maße in Millimetern ein.' : probleme[0])
+        probleme[0]
         ?? (schritt === ANFRAGE_SCHRITT.id
           ? 'Bitte füllen Sie die Pflichtangaben aus und stimmen Sie der Verarbeitung zu.'
           : 'Bitte vervollständigen Sie die Angaben.')
       }
-      summe={{ label: 'Summe', wert: summeKurz(aufstellung) }}
+      // Fehlt ein Maß, sperrt der Knopf nicht: Er sagt, welches, und führt zum Feld.
+      vorschlag={
+        ab && schritt === ersterSchritt
+          ? {
+              hinweis: `${zylinder.length > 1 ? `${zylinderTitel(zylinder[ohneMass], ohneMass)}: ` : ''}${zylinderProblem(daten, zylinder[ohneMass])}`,
+              onWeiter: () => setLuecke((n) => n + 1),
+            }
+          : null
+      }
+      summe={{ label: 'Summe', wert: summeKurz(anzeige, ab) }}
       raster="seite"
       {...(anfrageModus ? { schutz: abschluss.schutz } : {})}
       seite={
@@ -223,32 +206,22 @@ export function SystemAblauf<T extends MitAnfrage>({ daten, flow, bestellung, an
       }
     >
       <div className="space-y-6">
+        {schritt === ersterSchritt && <AufmassHinweis position="anfang" />}
+
         <LaufendeSumme
-          aufstellung={aufstellung}
+          aufstellung={anzeige}
+          ab={ab}
           zusatz={preisHinweis ? `${preisHinweis}.` : anfrageModus ? 'Sie schicken uns eine kostenlose Anfrage.' : 'Die Versandart wählen Sie im Warenkorb.'}
         />
 
         {schritt === ersterSchritt && (
           <div className="space-y-6">
-            <a href="#weiterfuehrend" className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline">
+            {/* Direkt zur Messhilfe; der Zwischenstand bleibt gespeichert. */}
+            <Link href={ansicht.messhilfeHref} className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline">
               <GlyphLineal size={16} className="shrink-0" />
               Zylinder richtig ausmessen
-            </a>
-            {children(aufstellung)}
-            <HilfeBlock
-              hilfe={hilfe}
-              stelle="masse"
-              titel="Maß unbekannt oder unsicher?"
-              satz={
-                <>
-                  Die{' '}
-                  <Link href={ansicht.messhilfeHref} className="font-semibold text-accent underline">
-                    Messhilfe
-                  </Link>{' '}
-                  zeigt, wo Sie messen. Oder rufen Sie uns an.
-                </>
-              }
-            />
+            </Link>
+            {children(anzeige, luecke)}
           </div>
         )}
 
@@ -298,6 +271,8 @@ export function SystemAblauf<T extends MitAnfrage>({ daten, flow, bestellung, an
             />
           </div>
         )}
+
+        {flow.isLast && <AufmassHinweis position="ende" />}
       </div>
     </FlowShell>
   );

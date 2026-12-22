@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import type { InfoHint, SummarySection, UploadRef } from '@/lib/types';
@@ -10,6 +11,7 @@ import { aktionMelden } from '@/lib/statistik';
 import { Alert } from '@/components/ui/alert';
 import { InfoTip } from '@/components/ui/info-tip';
 import { hinweisMitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
@@ -535,7 +537,7 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
         rows: [
           {
             label: 'Name',
-            value: [data.salutation, data.firstName, data.lastName].filter(Boolean).join(' ').trim(),
+            value: nameMitAnrede(data.salutation, data.firstName, data.lastName),
           },
           { label: 'Firma', value: data.company.trim() || 'Keine Angabe' },
           { label: 'E-Mail', value: data.email.trim() },
@@ -1023,20 +1025,7 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
       {flow.step?.id === 'kontakt' && (
         <div className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede">
-              {({ id, describedBy }) => (
-                <Select
-                  id={id}
-                  aria-describedby={describedBy}
-                  value={data.salutation}
-                  onChange={(event) => flow.set('salutation', event.target.value)}
-                >
-                  <option value="">Ohne Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={data.salutation} onAendern={(wert) => flow.set('salutation', wert)} />
 
             <Field label="Firma" hint="Nur bei gewerblichen Objekten nötig.">
               {({ id, describedBy }) => (

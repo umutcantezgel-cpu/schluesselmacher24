@@ -14,6 +14,7 @@ export function MillimeterFeld({
   hint,
   wert,
   fehler,
+  gemeldet = false,
   pflicht = false,
   onChange,
 }: {
@@ -23,12 +24,14 @@ export function MillimeterFeld({
   wert: number;
   /** Was an der Zahl nicht stimmt; steht auch am Knopf „Weiter“. */
   fehler?: string | null;
+  /** „Weiter“ gedrückt, obwohl noch etwas fehlt: Ein leeres Feld zeigt den Fehler dann sofort. */
+  gemeldet?: boolean;
   pflicht?: boolean;
   onChange: (mm: number) => void;
 }) {
   const [verlassen, setVerlassen] = useState(false);
   return (
-    <Field label={label} hint={hint} error={(verlassen && fehler) || undefined} required={pflicht}>
+    <Field label={label} hint={hint} error={((verlassen || (gemeldet && !wert)) && fehler) || undefined} required={pflicht}>
       {({ id, describedBy, invalid }) => (
         <TextInput
           id={id}

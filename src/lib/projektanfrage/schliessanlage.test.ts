@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { VorgangsAnlage } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
@@ -8,7 +8,7 @@ import type { Blatt } from '@/lib/pdf/blatt';
 import { erzeugePdf } from '@/lib/pdf/erzeuge-pdf';
 import { vorgangsblattInhalt } from '@/lib/pdf/vorgangsblatt';
 import { buildReference } from '@/lib/reference';
-import type { BusinessRecord } from '@/lib/types';
+import type { BusinessRecord, SchluesselprofilEinstellung } from '@/lib/types';
 
 import { formatCents } from '@/lib/format';
 
@@ -39,8 +39,9 @@ const stored: BusinessRecord[] = [];
 
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ 'x-forwarded-for': '203.0.113.9' }) }));
 
+const einstellung = vi.hoisted(() => ({ keyProfile: undefined as SchluesselprofilEinstellung | undefined }));
 vi.mock('@/lib/data', () => ({
-  getSettings: async () => defaults.settings(),
+  getSettings: async () => ({ ...defaults.settings(), ...einstellung }),
   getCollection: async (name: keyof typeof defaults) => defaults[name](),
   vorgangAnlegen: async ({ art, jahr, aufbauen }: VorgangsAnlage) => {
     const nummer = buildReference(art, jahr, stored.length + 1);
@@ -245,12 +246,51 @@ describe('Projektanfrage Schließanlage: nichts geht verloren (B28-OBJEKT-01)', 
       expect(betrieb.text).not.toContain(datei.fileName);
     }
     expect(kunde.text).toContain('Ihre Projektangaben');
-    expect(kunde.betreff).toBe(`Ihre Projektanfrage ${vorgang.reference} ist eingegangen`);
+    expect(kunde.betreff).toBe(`Schließanlagen: Projektanfrage eingegangen (${vorgang.reference})`);
     expect(kunde.html).not.toMatch(/<script|<img/i);
 
     // Das PDF entsteht wirklich (Anhang der Betriebsmail).
     const datei = await erzeugePdf(blatt, { komprimieren: false });
     expect(datei.length).toBeGreaterThan(5000);
+  });
+});
+
+describe('Projektanfrage Schließanlage: Schlüsselprofil aus den Einstellungen (REQ-42)', () => {
+  const TEXT = 'Ihre Anlage liefern wir in einem erfundenen Testprofil.';
+  afterEach(() => {
+    einstellung.keyProfile = undefined;
+  });
+  const mails = (vorgang: BusinessRecord) => [
+    kundeEingang({ vorgang, token: 'x'.repeat(43), onlineZahlung: false, kontext: { site: SITE } }).text,
+    betriebNeuerVorgang({ vorgang, adminUrl: `${SITE}/admin/42`, kontext: { site: SITE }, anhang: 'angehaengt' }).text,
+  ];
+
+  it('speichert das beim Absenden gültige Eigenprofil; Zusammenfassung und Mails nennen es auch nach dem Zurückstellen', async () => {
+    einstellung.keyProfile = { profil: 'eigenprofil', eigenprofilText: TEXT };
+    const { antwort, vorgang } = await absenden();
+    expect(antwort.ok).toBe(true);
+    expect(vorgang.payload.lieferprofil).toEqual({ profil: 'eigenprofil', text: TEXT });
+    einstellung.keyProfile = undefined;
+    expect(vorgang.summary.flatMap((s) => s.rows)).toContainEqual({ label: 'Schlüsselprofil', value: `Eigenprofil. ${TEXT}` });
+    for (const mail of mails(vorgang)) expect(mail).toContain(`Schlüsselprofil: Eigenprofil. ${TEXT}`);
+  });
+
+  it('nimmt kein Profil aus dem Browser und bleibt ohne gepflegten Text beim Werksprofil', async () => {
+    const gefaelscht = { ...eingabe().payload, lieferprofil: { profil: 'eigenprofil', text: 'gefälscht' } };
+    for (const keyProfile of [undefined, { profil: 'eigenprofil' as const, eigenprofilText: ' ' }]) {
+      einstellung.keyProfile = keyProfile;
+      const { antwort, vorgang } = await absenden(EINGABE, { payload: gefaelscht });
+      expect(antwort.ok).toBe(true);
+      expect(vorgang.payload.lieferprofil).toEqual({ profil: 'werksprofil' });
+      expect(JSON.stringify(vorgang)).not.toContain('gefälscht');
+    }
+  });
+
+  it('ältere Vorgänge ohne gespeichertes Profil nennen in den Mails weiter das Werksprofil', async () => {
+    const { vorgang } = await absenden();
+    const alt = { ...vorgang.payload };
+    delete alt.lieferprofil;
+    for (const mail of mails({ ...vorgang, payload: alt })) expect(mail).toContain('Schlüsselprofil: Werksprofil des Herstellers');
   });
 });
 

@@ -8,7 +8,8 @@ import { terminortZeile } from '../../auftragsweg';
 import { formatCents } from '../../format';
 import type { BusinessRecord } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
-import { ANTWORT_HINWEIS, nummerBaustein, statusLink, type VorlagenKontext } from './gemeinsam';
+import { ANTWORT_HINWEIS, statusLink, type VorlagenKontext } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export interface PartnerFreigabeDaten {
   vorgang: BusinessRecord;
@@ -27,7 +28,6 @@ export function partnerFreigabeMail({ vorgang, nachricht, kontext, zahlungsLink 
         'wir haben Ihre Anfrage geprüft und können den Auftrag über einen Partnerbetrieb in Ihrer Region ausführen. '
         + 'Verbindlich wird er mit Ihrer Zahlung. Danach geben wir ihn an den Partnerbetrieb weiter, der den genauen Termin mit Ihnen abstimmt.',
     },
-    nummerBaustein(vorgang),
     { art: 'absatz', text: `${terminortZeile('partner')}.` },
   ];
   if (typeof betrag === 'number' && betrag > 0) {
@@ -48,7 +48,8 @@ export function partnerFreigabeMail({ vorgang, nachricht, kontext, zahlungsLink 
   }
   bausteine.push(ANTWORT_HINWEIS);
   return baueMail({
-    betreff: `Ihr Auftrag ${vorgang.reference} ist freigegeben`,
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Auftrag freigegeben',
     anrede: anrede(vorgang.contact),
     bausteine,
     firma: kontext.firma,

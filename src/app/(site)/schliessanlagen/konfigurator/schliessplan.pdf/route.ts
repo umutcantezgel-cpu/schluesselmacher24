@@ -1,7 +1,7 @@
-import { getCollection } from '@/lib/data';
+import { getCollection, getSettings } from '@/lib/data';
 import { erzeugePdf } from '@/lib/pdf/erzeuge-pdf';
 import { SCHLIESSPLAN_DATEINAME, schliessplanBlatt } from '@/lib/pdf/schliessplan';
-import { bauformenAusKatalog, lieferZeilen, planAusFormular } from '@/lib/projektanfrage/schliessanlage';
+import { bauformenAusKatalog, lieferZeilen, lieferprofilAus, planAusFormular } from '@/lib/projektanfrage/schliessanlage';
 import { leseBegrenzt } from '@/lib/server/anfrage-koerper';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
 
@@ -30,7 +30,11 @@ export async function POST(request: Request) {
     const bauformen = bauformenAusKatalog(await getCollection('cylinderCatalog'));
     const plan = planAusFormular(feld, bauformen);
     if (!plan) return ungueltig;
-    const lieferung = [{ name: 'Marke', wert: plan.system ?? 'Keine Angabe' }, ...lieferZeilen().map((zeile) => ({ name: zeile.label, wert: zeile.value }))];
+    const lieferprofil = lieferprofilAus((await getSettings()).keyProfile);
+    const lieferung = [
+      { name: 'Marke', wert: plan.system ?? 'Keine Angabe' },
+      ...lieferZeilen(lieferprofil).map((zeile) => ({ name: zeile.label, wert: zeile.value })),
+    ];
     const daten = await erzeugePdf(schliessplanBlatt(plan, { lieferung }));
     return new Response(new Uint8Array(daten), {
       headers: { ...KOPF, 'content-type': 'application/pdf', 'content-disposition': `attachment; filename="${SCHLIESSPLAN_DATEINAME}"` },

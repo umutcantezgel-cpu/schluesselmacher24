@@ -30,8 +30,6 @@ import type { BusinessRecord } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import {
   ANTWORT_HINWEIS,
-  ART_LABEL,
-  nummerBaustein,
   positionsZeilen,
   terminZeilen,
   terminortAngaben,
@@ -39,6 +37,7 @@ import {
   zahlungsZeilen,
   type VorlagenKontext,
 } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export interface KundeEingangDaten {
   vorgang: BusinessRecord;
@@ -49,12 +48,12 @@ export interface KundeEingangDaten {
   kontext: VorlagenKontext;
 }
 
-const BETREFF: Record<BusinessRecord['kind'], string> = {
-  bestellung: 'Ihre Bestellung {nr} ist eingegangen',
-  termin: 'Ihre Terminbuchung {nr} ist eingegangen',
-  anfrage: 'Ihre Anfrage {nr} ist eingegangen',
-  projekt: 'Ihre Projektanfrage {nr} ist eingegangen',
-  partner: 'Ihre Bewerbung als Partnerbetrieb {nr} ist eingegangen',
+const ANLASS: Record<BusinessRecord['kind'], string> = {
+  bestellung: 'Bestellung eingegangen',
+  termin: 'Terminbuchung eingegangen',
+  anfrage: 'Anfrage eingegangen',
+  projekt: 'Projektanfrage eingegangen',
+  partner: 'Bewerbung eingegangen',
 };
 
 const EINLEITUNG: Record<BusinessRecord['kind'], string> = {
@@ -118,7 +117,6 @@ function zahlungsHinweis(vorgang: BusinessRecord, onlineZahlung: boolean): Baust
  */
 const AUTO_ANFRAGE_DANK = 'vielen Dank für Ihre Anfrage. Sie ist bei uns eingegangen.';
 
-/** Steht unter der Vorgangsnummer, damit die Nummer im Kopf der Mail bleibt (REQ-11). */
 const AUTO_ANFRAGE_ABLAUF =
   `${ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt. `
   + `${ANFRAGE_WEITER} ${ERST_MIT_BUCHUNG}`;
@@ -153,13 +151,9 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
   const art = vorgang.kind;
   const einsendung = istEinsendung(vorgang);
   const autoAnfrage = istAutoschluesselAnfrage(vorgang);
-  const betreff = einsendung
-    ? `Ihre Einsendung ${vorgang.reference} ist angemeldet`
-    : autoAnfrage
-      ? `Ihre kostenlose Anfrage ${vorgang.reference} ist eingegangen`
-      : BETREFF[art].replace('{nr}', vorgang.reference);
+  const anlass = einsendung ? 'Einsendung angemeldet' : autoAnfrage ? 'Kostenlose Anfrage eingegangen' : ANLASS[art];
   const einleitung = einsendung ? EINSENDUNG_EINLEITUNG : autoAnfrage ? AUTO_ANFRAGE_DANK : EINLEITUNG[art];
-  const bausteine: Baustein[] = [{ art: 'absatz', text: einleitung }, nummerBaustein(vorgang)];
+  const bausteine: Baustein[] = [{ art: 'absatz', text: einleitung }];
   if (autoAnfrage) bausteine.push({ art: 'absatz', text: AUTO_ANFRAGE_ABLAUF });
   if (nachweisNachzureichen(vorgang)) bausteine.push(NACHREICHEN_HINWEIS);
   // Einsendung (A-050, Punkt 5): gewählter Versand und der Verpackungshinweis des Inhabers.
@@ -171,22 +165,18 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
   const leistung = art === 'termin' ? anfrageKurz(vorgang.summary).leistung : undefined;
   const restZahlart = art === 'termin' ? restZahlartenText(vorgang.payload?.restZahlarten as unknown[] | undefined) : null;
   const felder: Array<[string, string]> = [
-    ['Art', ART_LABEL[art]],
     ...(leistung ? [['Leistung', leistung] as [string, string]] : []),
     ...terminZeilen(vorgang, kontext.firma),
     ...(autoAnfrage ? autoAnfrageZeilen(vorgang) : []),
   ];
   if (art === 'bestellung' && vorgang.lines?.length) {
-    bausteine.push({ art: 'felder', zeilen: felder });
     bausteine.push({ art: 'ueberschrift', text: 'Ihre Bestellung' }, { art: 'felder', zeilen: positionsZeilen(vorgang) });
   } else {
     // Terminort und Beträge vor der Zahlung (FA-KERN-03).
     const ort = terminortAngaben(vorgang, kontext.firma);
     if (ort) bausteine.push({ art: 'absatz', text: ort.zeile });
-    bausteine.push({
-      art: 'felder',
-      zeilen: [...felder, ...zahlungsZeilen(vorgang), ...(ort?.felder ?? []), ...(restZahlart ? [['Zahlart des Rests', restZahlart] as [string, string]] : [])],
-    });
+    const zeilen = [...felder, ...zahlungsZeilen(vorgang), ...(ort?.felder ?? []), ...(restZahlart ? [['Zahlart des Rests', restZahlart] as [string, string]] : [])];
+    if (zeilen.length) bausteine.push({ art: 'felder', zeilen });
   }
   // Projektanfrage (B28-OBJEKT-01): alle technischen Wünsche und Anhänge, ohne Freitext.
   const projekt = projektMailZeilen(vorgang);
@@ -217,8 +207,8 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
   );
 
   return baueMail({
-    betreff,
-    vorschau: einsendung ? `Einsendung ${vorgang.reference}: Bitte mit dem Begleitschein einschicken.` : `${ART_LABEL[art]} ${vorgang.reference} ist bei uns eingegangen.`,
+    kopf: vorgangskopf(vorgang),
+    anlass,
     anrede: anrede(vorgang.contact),
     bausteine,
     firma: kontext.firma,

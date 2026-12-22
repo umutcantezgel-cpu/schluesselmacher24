@@ -6,6 +6,7 @@ import { ladeAbusMagtec } from '@/lib/abus-magtec/laden';
 import { ladeBksPz88 } from '@/lib/bks-pz88/laden';
 
 import { SYSTEM_ANFRAGE_QUELLE, systemAnfrageVorgang } from './anfrage';
+import { systemBestellungSchema } from './bestellung-schema';
 import {
   anfrageNoetig,
   aussenMasse,
@@ -157,7 +158,8 @@ describe('Sondermaße über der Liste (REQ-25)', () => {
 
   it('ein Wechsel der Bauform behält ein Sondermaß, macht aber keines daraus', () => {
     expect(mitAusfuehrung(magtec, zylinder('doppel-ng', 75, 30), 'knauf')).toMatchObject({ aussenMm: 75, innenMm: 30 });
-    expect(mitAusfuehrung(magtec, zylinder('halb', 75), 'doppel-ng')).toMatchObject({ aussenMm: 75, innenMm: 70 });
+    // Vom Halbzylinder kommt kein Innenmaß mit: Es bleibt leer, bis der Kunde es wählt.
+    expect(mitAusfuehrung(magtec, zylinder('halb', 75), 'doppel-ng')).toMatchObject({ aussenMm: 75, innenMm: 0 });
     // 27 mm außen bleibt bei der einseitigen Gefahrenfunktion fest.
     expect(mitAusfuehrung(pz88, zylinder('doppel-gf-beidseitig', 85, 40), 'doppel-gf-einseitig')).toMatchObject({ aussenMm: 27, innenMm: 40 });
   });
@@ -213,9 +215,57 @@ describe('Geänderte Maße werden genannt (REQ-24)', () => {
     expect(wechsel(pz88, zylinder('halb', 27), 'doppel-gf-beidseitig')).toBe('Wir haben Maß A auf 31 mm geändert, weil es 27 mm in dieser Ausführung nicht gibt.');
   });
 
+  it('nach dem festen 27 mm der einseitigen Ausführung bittet der Satz um eine neue Wahl', () => {
+    const satz = 'Bitte wählen Sie Maß A neu: 27 mm waren in der bisherigen Ausführung fest.';
+    for (const id of ['doppel-gf-beidseitig', 'knauf', 'halb']) expect(wechsel(pz88, zylinder('doppel-gf-einseitig', 27, 45), id), id).toBe(satz);
+  });
+
   it('schweigt, wenn nichts gerückt ist, und erfindet bei leerem Feld kein altes Maß', () => {
     expect(wechsel(magtec, zylinder('doppel-ng', 30, 45), 'doppel-standard')).toBeNull();
     expect(wechsel(magtec, zylinder('doppel-ng', 75, 30), 'knauf')).toBeNull();
     expect(text(masseGeaendertText({ aussenMm: 0, innenMm: 45 }, { aussenMm: 30, innenMm: 45 })!)).toBe('Wir haben Ihre Maße auf 30/45 mm geändert.');
+  });
+});
+
+describe('Leere Maße (0) sind keine Vorbelegung und nie bestellbar (Wettbewerbs-Check, Prinzip 1)', () => {
+  it('bleiben beim Wechsel von Ausführung und Außenmaß leer, außer es gibt nur eines', () => {
+    expect(mitAusfuehrung(magtec, zylinder('doppel-standard', 0, 0), 'doppel-ng')).toMatchObject({ aussenMm: 0, innenMm: 0 });
+    expect(mitAusfuehrung(magtec, zylinder('doppel-standard', 0, 45), 'knauf')).toMatchObject({ aussenMm: 0, innenMm: 45 });
+    expect(mitAussenmass(magtec, zylinder('doppel-ng', 0, 0), 28)).toMatchObject({ aussenMm: 28, innenMm: 0 });
+    expect(mitAusfuehrung(pz88, zylinder('doppel-gf-beidseitig', 0, 0), 'doppel-gf-einseitig')).toMatchObject({ aussenMm: 27, innenMm: 0 });
+  });
+
+  it('das feste 27 mm der einseitigen Ausführung hat niemand gewählt: Nach dem Wechsel ist A zu wählen, B bleibt', () => {
+    expect(mitAusfuehrung(pz88, zylinder('doppel-gf-einseitig', 27, 0), 'doppel-gf-beidseitig')).toMatchObject({ aussenMm: 0, innenMm: 0 });
+    for (const id of ['doppel-gf-beidseitig', 'knauf']) {
+      expect(mitAusfuehrung(pz88, zylinder('doppel-gf-einseitig', 27, 45), id), id).toMatchObject({ aussenMm: 0, innenMm: 45 });
+    }
+    expect(mitAusfuehrung(pz88, zylinder('doppel-gf-einseitig', 27, 45), 'halb')).toMatchObject({ aussenMm: 0 });
+    // Ohne Wechsel bleibt es stehen, ein selbst gewähltes 27 mm der anderen Bauformen ebenso.
+    expect(mitAusfuehrung(pz88, zylinder('doppel-gf-einseitig', 27, 45), 'doppel-gf-einseitig')).toMatchObject({ aussenMm: 27, innenMm: 45 });
+    expect(mitAusfuehrung(pz88, zylinder('halb', 27), 'knauf')).toMatchObject({ aussenMm: 27, innenMm: 0 });
+  });
+
+  it('nennen, was fehlt, je Bauform', () => {
+    expect(zylinderProblem(magtec, zylinder('doppel-ng', 0, 0))).toBe('Bitte geben Sie Außenmaß A und Innenmaß B an.');
+    expect(zylinderProblem(magtec, zylinder('doppel-ng', 30, 0))).toBe('Bitte geben Sie Innenmaß B an.');
+    expect(zylinderProblem(magtec, zylinder('halb', 0))).toBe('Bitte geben Sie Maß A an.');
+    expect(preisAufstellung(magtec, einzel(zylinder('doppel-ng', 28, 0))).bloecke[0].posten[0]).toMatchObject({ angeboten: false, kennung: '' });
+    expect(postenText(preisAufstellung(magtec, einzel(zylinder('knauf', 0, 35))).bloecke[0].posten[0]).replace(/\s/g, ' ')).toContain('außen fehlt / innen 35 mm (Knaufseite)');
+  });
+
+  it('der Hinweis auf geänderte Maße schweigt, solange Maß A leer war oder wird', () => {
+    expect(masseGeaendertText({ aussenMm: 0, innenMm: 0 }, { aussenMm: 27, innenMm: 0 })).toBeNull();
+    expect(masseGeaendertText({ aussenMm: 27, innenMm: 0 }, { aussenMm: 0, innenMm: 0 })).toBeNull();
+    expect(text(masseGeaendertText({ aussenMm: 28, innenMm: 0 }, { aussenMm: 30, innenMm: 0 })!)).toBe('Wir haben Maß A auf 30 mm geändert, weil es 28 mm in dieser Ausführung nicht gibt.');
+  });
+
+  it('der Server lehnt sie ab: Schema der Bestellung und Anfrage', () => {
+    for (const z of [zylinder('doppel-gf-beidseitig', 0, 31), zylinder('doppel-gf-beidseitig', 31, 0), zylinder('halb', 0)]) {
+      expect(systemBestellungSchema().safeParse(einzel(z)).success).toBe(false);
+      expect(systemAnfrageVorgang({ bestellung: einzel(z), consent: true }, pz88).ok).toBe(false);
+      expect(bestellungProblem(pz88, einzel(z))).toContain('Bitte geben Sie');
+    }
+    expect(systemBestellungSchema().safeParse(einzel(zylinder('doppel-gf-beidseitig', 31, 31))).success).toBe(true);
   });
 });

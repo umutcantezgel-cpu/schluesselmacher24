@@ -117,7 +117,7 @@ describe('benachrichtigeNeuerVorgang', () => {
 
     const kunde = aufrufe.find((a) => a.an.includes('erika@example.org'));
     const team = aufrufe.find((a) => a.an.includes('team@schluesselmacher24.de'));
-    expect(kunde?.betreff).toBe('Ihre Terminbuchung SM24-T-2026-0007 ist eingegangen');
+    expect(kunde?.betreff).toBe('Autoschlüssel: Terminbuchung eingegangen (SM24-T-2026-0007)');
     expect(kunde?.antwortAn).toEqual(['info@schluesselmacher24.de']);
     expect(kunde?.schluessel).toBe('lokal-SM24-T-2026-0007-eingang-kunde');
     expect(team?.an).toEqual(['team@schluesselmacher24.de', 'inhaber@schluesselmacher24.de']);
@@ -177,9 +177,9 @@ describe('benachrichtigeZahlung', () => {
     mailEinrichten();
     await benachrichtigeZahlung({ vorgang: vorgang(), mail: { art: 'bezahlt' }, ereignisId: 'evt_1' });
     expect(aufrufe.map((a) => a.betreff)).toEqual([
-      'Zahlung erhalten (SM24-T-2026-0007)',
-      'Bezahlt: Termin SM24-T-2026-0007',
-      'Vertragsbestätigung – SM24-T-2026-0007',
+      'Autoschlüssel: Zahlung erhalten (SM24-T-2026-0007)',
+      'Autoschlüssel: Termin bezahlt (SM24-T-2026-0007)',
+      'Autoschlüssel: Vertragsbestätigung (SM24-T-2026-0007)',
     ]);
     expect(aufrufe[2]).toMatchObject({ an: ['erika@example.org'], schluessel: 'lokal-SM24-T-2026-0007-vertrag' });
     expect(gespeichert.mailLog?.map((m) => m.kind)).toEqual(['zahlung-erhalten', 'zahlung-erhalten', 'vertrag']);
@@ -193,7 +193,7 @@ describe('benachrichtigeZahlung', () => {
     };
     gespeichert = schonBestaetigt;
     await benachrichtigeZahlung({ vorgang: schonBestaetigt, mail: { art: 'bezahlt' }, ereignisId: 'evt_9' });
-    expect(aufrufe.map((a) => a.betreff)).not.toContain('Vertragsbestätigung – SM24-T-2026-0007');
+    expect(aufrufe.map((a) => a.betreff)).not.toContain('Autoschlüssel: Vertragsbestätigung (SM24-T-2026-0007)');
     expect(gespeichert.mailLog?.filter((m) => m.kind === 'vertrag')).toHaveLength(1);
   });
 
@@ -205,7 +205,7 @@ describe('benachrichtigeZahlung', () => {
     expect(aufrufe[0].schluessel).toBe('lokal-SM24-T-2026-0007-zahlung-nicht-abgeschlossen-evt_2');
     expect(aufrufe[1]).toMatchObject({
       an: ['team@schluesselmacher24.de', 'inhaber@schluesselmacher24.de'],
-      betreff: 'Rückruf empfohlen: Anzahlung nicht eingegangen – SM24-T-2026-0007',
+      betreff: 'Autoschlüssel: Rückruf empfohlen, Anzahlung nicht eingegangen (SM24-T-2026-0007)',
       schluessel: 'lokal-SM24-T-2026-0007-team-hinweis-rueckruf',
     });
     expect(gespeichert.mailLog?.map((m) => m.kind)).toEqual(['zahlung-nicht-abgeschlossen', 'team-hinweis']);
@@ -217,7 +217,7 @@ describe('benachrichtigeZahlung', () => {
     expect(aufrufe).toHaveLength(1);
     expect(aufrufe[0]).toMatchObject({
       an: ['team@schluesselmacher24.de', 'inhaber@schluesselmacher24.de'],
-      betreff: 'Anzahlung nicht eingegangen, Termin bleibt: SM24-T-2026-0007',
+      betreff: 'Autoschlüssel: Anzahlung nicht eingegangen, Termin bleibt (SM24-T-2026-0007)',
       schluessel: 'lokal-SM24-T-2026-0007-team-hinweis-anzahlung-offen:evt_4',
     });
     expect(gespeichert.mailLog?.map((m) => m.kind)).toEqual(['team-hinweis']);
@@ -236,7 +236,7 @@ describe('sendeWiderrufEingang', () => {
     mailEinrichten();
     const eintrag = await sendeWiderrufEingang({ an: 'erika@example.org', name: 'Erika Muster', eingegangenAm: '2026-10-24T10:00:00.000Z', vorgangsnummer: 'SM24-B-2026-0001' });
     expect(eintrag).toMatchObject({ kind: 'widerruf', to: 'erika@example.org', result: 'gesendet' });
-    expect(aufrufe[0].betreff).toBe('Eingang Ihrer Widerrufserklärung');
+    expect(aufrufe[0].betreff).toBe('Widerruf: Eingang Ihrer Widerrufserklärung (SM24-B-2026-0001)');
   });
 
   it('meldet ohne Einrichtung „nicht eingerichtet“', async () => {
@@ -262,7 +262,7 @@ describe('sendeWiderrufBetrieb', () => {
     expect(aufrufe).toHaveLength(1);
     expect(aufrufe[0]).toMatchObject({
       an: ['team@schluesselmacher24.de', 'inhaber@schluesselmacher24.de'],
-      betreff: 'Widerruf eingegangen: SM24-B-2026-0042',
+      betreff: 'Widerruf eingegangen (SM24-B-2026-0042)',
     });
   });
 

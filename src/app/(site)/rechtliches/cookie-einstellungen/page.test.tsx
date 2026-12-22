@@ -8,6 +8,15 @@ import CookieEinstellungenPage from './page';
 
 afterEach(() => vi.unstubAllEnvs());
 
+/*
+ * REQ-57: Der Zweck der Statistik nennt auch Schritte und Abbrüche (Entwurf zur anwaltlichen Prüfung, R10). Genau
+ * dieser Halbsatz weicht vom erfassten Stand ab, alles andere bleibt Zeichen für Zeichen.
+ */
+const ZWECK_VORHER = 'welche Seiten aufgerufen und welche Abläufe abgeschlossen werden.';
+const ZWECK_JETZT =
+  'welche Seiten aufgerufen, welche Schritte in Formularen und Konfiguratoren angezeigt und welche Abläufe abgeschlossen oder abgebrochen werden.';
+const MIT_STATISTIK = VORHER.cookieEinstellungen.mitStatistik.replace(ZWECK_VORHER, ZWECK_JETZT);
+
 describe('Cookie-Einstellungen', () => {
   it('bleibt ohne Mess-ID wie bisher: kein Analysedienst eingebunden', () => {
     vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', '');
@@ -22,6 +31,12 @@ describe('Cookie-Einstellungen', () => {
     expect(html).not.toContain('Derzeit ist kein Analysedienst eingebunden.');
     expect(html).toContain('Reichweitenmessung mit Google Analytics');
     expect(html).toContain('Statistik mit Google Analytics');
+  });
+
+  it('nennt im Zweck der Statistik Schritte und Abbrüche, sonst wäre die Einwilligung nicht informiert (REQ-57)', () => {
+    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', 'G-TEST1234');
+    expect(renderToStaticMarkup(<CookieEinstellungenPage />)).toContain(ZWECK_JETZT);
+    expect(VORHER.cookieEinstellungen.mitStatistik.split(ZWECK_VORHER)).toHaveLength(2);
   });
 });
 
@@ -44,7 +59,7 @@ describe('Cookie-Einstellungen und Videos', () => {
     for (const schalter of ['', 'aus']) {
       vi.stubEnv('SM24_VIDEOS', schalter);
       expect(ohne(''), `ohne Statistik ${schalter}`).toBe(ohneKlassen(VORHER.cookieEinstellungen.ohneStatistik));
-      expect(ohne('G-TEST1234'), `mit Statistik ${schalter}`).toBe(ohneKlassen(VORHER.cookieEinstellungen.mitStatistik));
+      expect(ohne('G-TEST1234'), `mit Statistik ${schalter}`).toBe(ohneKlassen(MIT_STATISTIK));
     }
   });
 
@@ -62,7 +77,7 @@ describe('Cookie-Einstellungen und Videos', () => {
       // Kategorien, Speicherung und Schaltflächen bleiben wie ohne Schalter.
       const youtubeCookies = '<p>Cookies, die YouTube nach Ihrem Klick auf „Video laden“ setzt, speichern nicht wir. Sie löschen sie über die Einstellungen Ihres Browsers.</p>';
       expect(html.split(youtubeCookies)).toHaveLength(2);
-      const vorher = ohneKlassen(messId ? VORHER.cookieEinstellungen.mitStatistik : VORHER.cookieEinstellungen.ohneStatistik);
+      const vorher = ohneKlassen(messId ? MIT_STATISTIK : VORHER.cookieEinstellungen.ohneStatistik);
       /* Einleitung: der erste Absatz nach der Überschrift (früher `<p class="mt-3">`) */
       const ohneEinleitung = (text: string) => text.replace(/(<\/h1>)<p>[\s\S]*?<\/p>/, '$1');
       expect(ohneEinleitung(html.replace(youtubeCookies, ''))).toBe(ohneEinleitung(vorher));

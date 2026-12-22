@@ -17,6 +17,8 @@ export const MAGTEC_PROFIL: SystemProfil = {
   nachbestellung:
     'Je eigenständiger Schließung oder Gruppe liegt eine Sicherungskarte bei. Nachbestellungen zu einer vorhandenen Karte nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung.',
   gruppenWeg: 'Sperrschließung',
+  karteHinweis:
+    'Zum Lieferumfang gehört eine Sicherungskarte. Sie gilt für die ganze Schließung, nicht für jeden Zylinder einzeln.',
   gefahrenfunktionSatz:
     'Not- und Gefahrenfunktion heißt: Der Zylinder lässt sich mit dem Schlüssel bedienen, auch wenn auf der anderen Seite ein Schlüssel steckt.',
   positionArt: 'Schließzylinder ABUS Magtec.1500 nach Maß',

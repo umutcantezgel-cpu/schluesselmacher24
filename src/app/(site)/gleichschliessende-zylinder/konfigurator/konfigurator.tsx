@@ -40,8 +40,9 @@ import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import { useCartStore } from '@/lib/store/cart';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AufmassHinweis } from '@/components/forms/aufmass-hinweis';
 import { Field } from '@/components/forms/field';
-import { HilfeBlock } from '@/components/forms/hilfe';
+import { HilfeBlock, TelefonZumMass } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { QuantityInput, Select } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
@@ -719,6 +720,9 @@ export function Konfigurator({
           </Alert>
         )}
 
+        {/* Aufmaß vor Ort (REQ-54): am Anfang, bei den Maßen und vor dem letzten Knopf. */}
+        {flow.isFirst && <AufmassHinweis position="anfang" />}
+
         {/* Laufende Summe — in jedem Schritt sichtbar */}
         <div aria-live="polite">
           <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
@@ -881,25 +885,17 @@ export function Konfigurator({
               </Alert>
             )}
 
-            {/* Maß unbekannt: kein Ende des Wegs (FA-QA-02), sondern Anleitung, Telefon oder Anfrage mit Foto. */}
-            <HilfeBlock
-              hilfe={hilfe}
-              stelle="masse"
-              titel="Maß unbekannt oder unsicher?"
-              satz={
-                <>
-                  Die Anleitung{' '}
-                  <Link href="/gleichschliessende-zylinder#messen" className="font-semibold text-accent underline">
-                    Zylinder richtig ausmessen
-                  </Link>{' '}
-                  zeigt, wo Sie messen. Oder rufen Sie uns an. Sie können uns auch eine{' '}
-                  <Link href="/service-und-termin/anfrage" className="font-semibold text-accent underline">
-                    Anfrage mit Foto Ihres Zylinders
-                  </Link>{' '}
-                  schicken.
-                </>
-              }
-            />
+            {/* Maß unbekannt: kein Ende des Wegs (FA-QA-02), sondern Aufmaß vor Ort oder Anfrage mit Foto; die
+                Anleitung zum Messen steht oben im Schritt. */}
+            <AufmassHinweis position="mitte" />
+            <TelefonZumMass hilfe={hilfe} />
+            <p className="text-small leading-relaxed text-foreground-muted">
+              Sie können uns auch eine{' '}
+              <Link href="/service-und-termin/anfrage" className="font-semibold text-accent underline">
+                Anfrage mit Foto Ihres Zylinders
+              </Link>{' '}
+              schicken.
+            </p>
             {tutorialHinweise?.messen}
             {tutorialHinweise?.funktion}
 
@@ -1174,6 +1170,8 @@ export function Konfigurator({
             </p>
 
             <SummaryList sections={summary} variante="schriftfeld" hervorheben="Gesamt" />
+
+            <AufmassHinweis position="ende" />
 
             <div className="flex flex-wrap gap-3">
               <Button variant="outline" size="md" onClick={() => flow.goTo('zylinder')}>

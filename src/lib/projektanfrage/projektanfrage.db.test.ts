@@ -57,6 +57,8 @@ describe('Projektanfragen in der Datenbank (B28-OBJEKT-01)', () => {
       expect(vorgang!.payload[feld], feld).toEqual(feld === 'contact' ? expect.objectContaining(SCHLIESSANLAGE_KONTAKT) : wert);
     }
     expect(vorgang!.payload.quelle).toBe(SCHLIESSANLAGE_QUELLE);
+    // Vorgabe aus Migration und Seed (REQ-42).
+    expect(vorgang!.payload.lieferprofil).toEqual({ profil: 'werksprofil' });
     const titel = vorgang!.summary.map((s) => s.title);
     expect(titel).toContain('Schließmatrix: Türen und Schlüssel');
     expect(titel).toContain('8. Service');

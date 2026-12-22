@@ -1,4 +1,5 @@
 import { KEY_KIND_OPTIONS, WORKING_KEYS_OPTIONS } from '@/components/autoschluessel/optionen';
+import { nameMitAnrede } from '@/lib/anrede';
 import { BAUJAHR_UNBEKANNT, KEIN_ANLIEGEN, baujahrText } from '@/lib/autoschluessel-anfrage';
 import { fahrzeugVorOrtNoetig } from '@/lib/fahrzeug-vor-ort';
 import type { CarKeyService, SummarySection, VehicleModel } from '@/lib/types';
@@ -63,7 +64,7 @@ export function anfrageZusammenfassung({
     {
       title: 'Kontakt',
       rows: [
-        { label: 'Name', value: [data.salutation, data.firstName.trim(), data.lastName.trim()].filter(Boolean).join(' ') },
+        { label: 'Name', value: nameMitAnrede(data.salutation, data.firstName, data.lastName) },
         ...(data.company.trim() ? [{ label: 'Firma', value: data.company.trim() }] : []),
         { label: 'E-Mail', value: data.email.trim() },
         { label: 'Telefon', value: data.phone.trim() },

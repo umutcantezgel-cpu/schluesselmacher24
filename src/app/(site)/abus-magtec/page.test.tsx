@@ -210,7 +210,9 @@ describe('Wege', () => {
     expect(t).toContain('bereits 3 Schlüssel inklusive');
     expect(t).toContain(`0 ist möglich. Jeder weitere Schlüssel kostet ${euro(990)}`);
     expect(t).toContain(euro(4990));
-    expect(t).toContain('Kennung MAGTEC-DZ-30-30');
+    // Kein Maß ist vorbelegt, also gibt es noch keine Kennung und die Summe steht als „ab“ (REQ-62).
+    expect(t).toContain(`ab ${euro(4990)}`);
+    expect(t).not.toContain('Kennung MAGTEC');
     expect(t).toContain(PREISE_IN_ABSTIMMUNG);
     expect(t).not.toMatch(/Servicetyp/);
     expect((await einzelMetadaten()).alternates?.canonical).toBe('/abus-magtec/einzelschliessung');

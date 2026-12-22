@@ -8,6 +8,7 @@ import { SCHRITTE_NACH_ART } from '@/lib/wege/naechste-schritte-listen';
 import { SYSTEM_ANFRAGE_QUELLE, SYSTEM_NOTIZ_HOECHSTENS } from '@/lib/zylindersystem/anfrage';
 import { summeText, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemBestellung, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
 import { TextArea, TextInput } from '@/components/forms/controls';
 import type { FormularSchutzHandle } from '@/components/forms/formular-schutz';
@@ -31,6 +32,8 @@ export interface SystemAbschluss {
 }
 
 export interface SystemAnfrageDaten {
+  /** Freiwillig; fehlt in Zwischenständen von vor dem 22.12.2026. */
+  anrede?: string;
   vorname: string;
   nachname: string;
   firma: string;
@@ -43,6 +46,7 @@ export interface SystemAnfrageDaten {
 }
 
 export const LEERE_ANFRAGE: SystemAnfrageDaten = {
+  anrede: '',
   vorname: '',
   nachname: '',
   firma: '',
@@ -71,6 +75,7 @@ export function anfrageVollstaendig(d: SystemAnfrageDaten | undefined): boolean 
 /** Eingabe für `submitRecord`: Zusammenstellung, Nachricht und Kontakt; Zusammenfassung und Preise bildet der Server. */
 export function anfrageEingabe(daten: ZylinderSystemDaten, bestellung: SystemBestellung, d: SystemAnfrageDaten): Omit<SubmitInput, 'schutz'> {
   const contact: ContactDetails = {
+    ...(d.anrede ? { salutation: d.anrede } : {}),
     firstName: d.vorname.trim(),
     lastName: d.nachname.trim(),
     ...(d.firma.trim() ? { company: d.firma.trim() } : {}),
@@ -114,6 +119,7 @@ export function AnfrageFelder({
         {preisHinweis ? ` ${preisHinweis}.` : ''} Den verbindlichen Preis nennen wir Ihnen im Angebot.
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
+        <AnredeFeld wert={wert.anrede ?? ''} onAendern={(anrede) => setze({ anrede })} className="sm:col-span-2 sm:max-w-xs" />
         <Field label="Vorname" required>
           {({ id }) => <TextInput id={id} autoComplete="given-name" value={wert.vorname} onChange={(e) => setze({ vorname: e.target.value })} />}
         </Field>

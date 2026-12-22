@@ -1,8 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 
-import type { ImageSlot } from '@/lib/types';
+import { FORMULARBILDER } from '@/bilder/formularbilder';
+import leereKarte from '@/bilder/illustrationen/sm24-de05-schluessel-nach-code.webp';
+import type { ImageSlot, MediaImage } from '@/lib/types';
 import type { KartenAntwort } from '@/lib/wege/nachweis';
 import { OptionCard } from '@/components/forms/option-card';
 import { PhotoUpload, type PickedFile } from '@/components/forms/photo-upload';
@@ -24,6 +27,12 @@ export const LEERE_KARTENFOTOS: KartenFotos = { vorderseite: [], rueckseite: [] 
 export const KARTE_ERKLAERUNG =
   'Die Sicherungskarte gehört zu Schließanlagen und zu Zylindern mit geschütztem Profil. Auf ihr steht die Nummer, '
   + 'nach der Nachschlüssel gefertigt werden. Sie ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen.';
+
+/** Wie eine Sicherungskarte aussieht: M08 aus dem Medien-Paket (REQ-64), bis zur Lieferung DE-05 aus dem Register. */
+const KARTENBILD: MediaImage = FORMULARBILDER.M08 ?? {
+  url: leereKarte.src,
+  alt: 'Leere Sicherungskarte neben einem Hausschlüssel und dem passenden Profilzylinder',
+};
 
 const ANTWORTEN: ReadonlyArray<{ wert: Exclude<KartenAntwort, ''>; titel: string; satz?: string }> = [
   {
@@ -72,6 +81,24 @@ export interface KartenNachweisProps {
   bereichId: string;
 }
 
+/** Erklärung mit Bild daneben; am Telefon steht das Bild klein darunter. */
+function KarteErklaert({ hinweis }: { hinweis?: string }) {
+  return (
+    <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-5">
+      <div className="min-w-0 flex-1 space-y-2 text-small leading-relaxed text-foreground-muted">
+        <p>{KARTE_ERKLAERUNG}</p>
+        {hinweis && <p>{hinweis}</p>}
+      </div>
+      <figure className="w-36 shrink-0">
+        <div className="relative aspect-4/3 overflow-hidden rounded-bild border border-border bg-surface">
+          <Image src={KARTENBILD.url} alt={KARTENBILD.alt} fill sizes="144px" className="object-contain" />
+        </div>
+        <figcaption className="mt-1 text-caption text-foreground-muted">Symbolbild</figcaption>
+      </figure>
+    </div>
+  );
+}
+
 export function KartenNachweis({
   idVorsilbe,
   verlangt,
@@ -110,7 +137,7 @@ export function KartenNachweis({
           <legend className="text-small font-semibold text-foreground">
             Gehört zu Ihrem Schlüssel eine Sicherungskarte?
           </legend>
-          <p className="mt-1 text-small leading-relaxed text-foreground-muted">{KARTE_ERKLAERUNG}</p>
+          <KarteErklaert />
           <div className="mt-3 flex flex-col gap-2">
             {ANTWORTEN.map(({ wert, titel, satz }) => (
               <OptionCard
@@ -144,10 +171,7 @@ export function KartenNachweis({
           </h3>
           <p className="mt-2 text-body font-semibold text-foreground">Sicherungskarte (Vorder- und Rückseite)</p>
           {verlangt && (
-            <div className="mt-1 space-y-2 text-small leading-relaxed text-foreground-muted">
-              <p>{KARTE_ERKLAERUNG}</p>
-              {hinweis && <p>{hinweis}</p>}
-            </div>
+            <KarteErklaert hinweis={hinweis} />
           )}
           <ol className="mt-4 flex flex-col gap-6">
             <li>

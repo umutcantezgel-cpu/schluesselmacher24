@@ -79,3 +79,9 @@ describe('Startseite: Reihenfolge „Leistungen und Produkte“ vor „Direkt be
     expect(flaechenKlassen(html, 'autoschluessel-titel')).toContain('bg-surface');
   });
 });
+
+describe('Startseite: Bilder', () => {
+  it('kein leerer Bildrahmen, auch solange F01 fehlt (REQ-64)', async () => {
+    expect(renderToStaticMarkup(await Startseite())).not.toContain('data-bild-id');
+  });
+});

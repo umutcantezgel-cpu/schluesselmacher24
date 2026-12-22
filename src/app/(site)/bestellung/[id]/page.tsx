@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { getRecord, getSettings } from '@/lib/data';
 import { istFotoanfrage } from '@/lib/foto-freigabe';
 import { einsendeAnschrift } from '@/lib/mail/einsendung';
@@ -237,9 +238,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
   const anschrift: SummarySection['rows'] = [
     {
       label: 'Name',
-      value: [record.contact.salutation, record.contact.firstName, record.contact.lastName]
-        .filter(Boolean)
-        .join(' '),
+      value: nameMitAnrede(record.contact.salutation, record.contact.firstName, record.contact.lastName),
     },
   ];
   if (record.contact.company) {

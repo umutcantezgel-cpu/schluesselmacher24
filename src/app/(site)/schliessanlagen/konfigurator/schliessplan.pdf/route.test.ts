@@ -1,14 +1,26 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { defaults } from '@/lib/data/defaults';
+import type { Blatt } from '@/lib/pdf/blatt';
 import { buildPayloadBase } from '@/lib/projektanfrage/schliessanlage';
 import { LIMITS, resetRateLimits } from '@/lib/server/rate-limit';
+import type { SchluesselprofilEinstellung } from '@/lib/types';
 import { SCHLIESSANLAGE_EINGABE as EINGABE } from '@/test/projektanfrage-eingaben';
 
 /* Schließplan als PDF vor dem Absenden (REQ-37): nur POST, nichts in der Adresse, nichts gespeichert. Daten erfunden (G4). */
 
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ 'x-forwarded-for': '203.0.113.37' }) }));
-vi.mock('@/lib/data', () => ({ getCollection: async (name: keyof typeof defaults) => defaults[name]() }));
+
+const stand = vi.hoisted(() => ({ keyProfile: undefined as SchluesselprofilEinstellung | undefined, blatt: null as Blatt | null }));
+vi.mock('@/lib/data', () => ({
+  getCollection: async (name: keyof typeof defaults) => defaults[name](),
+  getSettings: async () => ({ ...defaults.settings(), keyProfile: stand.keyProfile }),
+}));
+// Das PDF entsteht wirklich; das Blatt dazu merken wir uns, weil sein Text im PDF gepackt ist.
+vi.mock('@/lib/pdf/erzeuge-pdf', async (original) => {
+  const { erzeugePdf } = await original<typeof import('@/lib/pdf/erzeuge-pdf')>();
+  return { erzeugePdf: (blatt: Blatt) => erzeugePdf((stand.blatt = blatt)) };
+});
 
 const route = await import('./route');
 
@@ -35,6 +47,17 @@ describe('POST /schliessanlagen/konfigurator/schliessplan.pdf (REQ-37)', () => {
     expect(text.startsWith('%PDF-')).toBe(true);
     expect(text).toContain('/Lang (de-DE)');
     expect(text).toContain('/StructTreeRoot');
+  });
+
+  it('nennt das Schlüsselprofil aus den Einstellungen, ohne gepflegten Text das Werksprofil (REQ-42)', async () => {
+    const zeile = async (keyProfile?: SchluesselprofilEinstellung) => {
+      stand.keyProfile = keyProfile;
+      expect((await route.POST(anfrage(PLAN))).status).toBe(200);
+      return stand.blatt!.kopf.find((z) => z.name === 'Schlüsselprofil')!.wert;
+    };
+    expect(await zeile()).toBe('Werksprofil des Herstellers');
+    expect(await zeile({ profil: 'eigenprofil', eigenprofilText: '' })).toBe('Werksprofil des Herstellers');
+    expect(await zeile({ profil: 'eigenprofil', eigenprofilText: 'Erfundener Testsatz.' })).toBe('Eigenprofil. Erfundener Testsatz.');
   });
 
   it('kennt kein GET: Der Plan steht nie in einer Adresse', () => {

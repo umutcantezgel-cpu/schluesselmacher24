@@ -85,7 +85,7 @@ describe('Foto-Station für den Schlüssel', () => {
       KEY_PHOTO_SLOTS.filter((slot) => slot.required).map((slot) => [slot.steckplatz, slot.kurz]),
     );
     for (const slot of ZYLINDER_PHOTO_SLOTS) expect(slot.example.visual?.params?.typ, slot.kurz).not.toBe('funk');
-    expect(zylinder.split('Zeichnung zur Orientierung.')).toHaveLength(4);
+    expect(zylinder.split('Zeichnung zur Orientierung.')).toHaveLength(ZYLINDER_PHOTO_SLOTS.filter((slot) => !slot.example.bild).length + 1);
   });
 
   it('zeigt ein Video nur mit hinterlegter Datei', () => {
@@ -110,11 +110,12 @@ describe('Beispiele der Fotoplätze (REQ-06)', () => {
     for (const { example } of KEY_PHOTO_SLOTS) {
       expect(example.ratio).toBe('4/3');
       expect(example.visual, example.motif).toBeDefined();
-      expect(example.note).toBe(example.bild ? undefined : 'Zeichnung zur Orientierung.');
+      expect(example.note).toBe(example.bild ? 'Symbolbild.' : 'Zeichnung zur Orientierung.');
     }
     expect(REGISTRATION_EXAMPLE.note).toBe('Zeichnung zur Orientierung.');
     expect(readFileSync('src/components/autoschluessel/optionen.ts', 'utf8')).not.toContain('Eigene Aufnahme');
-    expect(station().split('Zeichnung zur Orientierung.')).toHaveLength(4);
+    const gezeichnet = KEY_PHOTO_SLOTS.filter((slot) => slot.required && !slot.example.bild);
+    expect(station().split('Zeichnung zur Orientierung.')).toHaveLength(gezeichnet.length + 1);
   });
 });
 

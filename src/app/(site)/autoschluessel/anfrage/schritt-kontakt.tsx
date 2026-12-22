@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Select, TextArea, TextInput, type TextInputProps } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { Alert } from '@/components/ui/alert';
@@ -63,15 +64,7 @@ export function SchrittKontakt({ data, onAendern, geprueft, werkstattHinweis }: 
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Anrede (freiwillig)">
-          {({ id, describedBy }) => (
-            <Select id={id} aria-describedby={describedBy} value={data.salutation} onChange={(event) => onAendern({ salutation: event.target.value })}>
-              <option value="">Keine Angabe</option>
-              <option value="Frau">Frau</option>
-              <option value="Herr">Herr</option>
-            </Select>
-          )}
-        </Field>
+        <AnredeFeld wert={data.salutation} onAendern={(wert) => onAendern({ salutation: wert })} />
         <TextFeld {...angabe('company', 'firma')} label="Firma (freiwillig)" autoComplete="organization" maxLength={200} />
         <TextFeld {...angabe('firstName', 'vorname')} label="Vorname" required autoComplete="given-name" maxLength={120} />
         <TextFeld {...angabe('lastName', 'nachname')} label="Nachname" required autoComplete="family-name" maxLength={120} />

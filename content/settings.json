@@ -252,5 +252,9 @@
       }
     ]
   },
+  "keyProfile": {
+    "profil": "werksprofil",
+    "eigenprofilText": ""
+  },
   "updatedAt": "2026-09-16T05:43:05.154Z"
 }

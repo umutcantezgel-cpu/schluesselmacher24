@@ -7,9 +7,11 @@
  * Berechtigung bestätigt (R13). Reine Funktionen ohne React.
  */
 
+import { nameMitAnrede } from '@/lib/anrede';
 import type { SummarySection } from '@/lib/types';
 
 export const ANLIEGEN = [
+  'Aufmaß und Beratung',
   'Zylinder oder Schloss tauschen',
   'Tür nachrüsten oder sichern',
   'Schließanlage oder Zutritt vor Ort',
@@ -108,7 +110,7 @@ export function schrittGueltig(daten: EinsatzDaten, schritt: EinsatzSchritt): bo
 
 /** Zusammenfassung für den Vorgang: Abschnitte „Anliegen und Ort“ und „Kontakt“. */
 export function einsatzZusammenfassung(daten: EinsatzDaten, anzahlFotos = 0): SummarySection[] {
-  const name = [daten.anrede, daten.vorname, daten.nachname].map((teil) => teil.trim()).filter(Boolean).join(' ');
+  const name = nameMitAnrede(daten.anrede, daten.vorname, daten.nachname);
   const ort = [daten.postleitzahl, daten.ort].map((teil) => teil.trim()).filter(Boolean).join(' ');
 
   return [

@@ -6,6 +6,7 @@
  * zeiten gibt es hier nicht (R4, R9). Reine Funktionen ohne React.
  */
 
+import { nameMitAnrede } from '@/lib/anrede';
 import type { SummarySection } from '@/lib/types';
 
 export const ANLIEGEN = [
@@ -101,7 +102,7 @@ export function schrittGueltig(daten: KontaktDaten, schritt: KontaktSchritt): bo
 /** Zusammenfassung für den Vorgang: Abschnitte „Nachricht“ und „Kontakt“. */
 export function kontaktZusammenfassung(daten: KontaktDaten, anzahlFotos = 0): SummarySection[] {
   const telefonWeg = daten.antwortweg === 'telefon';
-  const name = [daten.anrede, daten.vorname, daten.nachname].map((teil) => teil.trim()).filter(Boolean).join(' ');
+  const name = nameMitAnrede(daten.anrede, daten.vorname, daten.nachname);
 
   return [
     {

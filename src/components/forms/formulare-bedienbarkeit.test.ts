@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -149,12 +149,13 @@ describe('Bedienbarkeit aller mehrstufigen Formulare (FA-QA-02, FA Abschnitt 26)
     expect(einsendung).toContain("flow.goTo('nachweis')");
   });
 
-  it('Maß unbekannt ist in den Zylinderwegen kein Ende des Wegs', () => {
+  it('Maß unbekannt ist in den Zylinderwegen kein Ende des Wegs: Aufmaß vor Ort, darunter die Telefonnummer', () => {
     for (const datei of [
       'src/app/(site)/gleichschliessende-zylinder/konfigurator/konfigurator.tsx',
       'src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx',
+      'src/components/zylindersystem/zylinder-editor.tsx',
     ]) {
-      expect(lies(datei)).toMatch(/<HilfeBlock[\s\S]{0,80}stelle="masse"[\s\S]{0,80}titel="Maß (?:unbekannt|oder Zylindertyp unbekannt)/);
+      expect(lies(datei), datei).toMatch(/<AufmassHinweis position="mitte" \/>\s*<TelefonZumMass hilfe=\{hilfe\} \/>/);
     }
   });
 
@@ -177,5 +178,51 @@ describe('Bedienbarkeit aller mehrstufigen Formulare (FA-QA-02, FA Abschnitt 26)
     expect(gesperrtHinweis(ohneName, 'berechtigungen')).toMatch(/^Schlüssel 2 .+ entfernen Sie die Zeile\.$/);
     const mehrere = gesperrtHinweis({ ...INITIAL, customerType: 'mehrere-liegenschaften' }, 'objekt');
     expect(mehrere).toContain('mindestens zwei Liegenschaften');
+  });
+});
+
+/** Jedes Formular mit Anrede; ein neues kommt hier dazu. */
+const MIT_ANREDE = [
+  'src/app/(site)/autoschluessel/anfrage/schritt-kontakt.tsx',
+  'src/app/(site)/autoschluessel/gehaeuse/anfrage/anfrage-formular.tsx',
+  'src/app/(site)/beratung/beratung-formular.tsx',
+  'src/app/(site)/elektronische-zutrittsloesungen/konfigurator/zutritt-konfigurator.tsx',
+  'src/app/(site)/kasse/kasse-formular.tsx',
+  'src/app/(site)/partner-werden/partner-formular.tsx',
+  'src/app/(site)/schliessanlagen/konfigurator/schritte/abschluss.tsx',
+  'src/app/(site)/schluessel-einschicken/anmelden/einsende-formular.tsx',
+  'src/app/(site)/schluessel-nach-vorlage/anfrage/anfrage-formular.tsx',
+  'src/app/(site)/service-und-termin/anfrage/anfrage-formular.tsx',
+  'src/app/(site)/service-und-termin/kontakt/kontakt-formular.tsx',
+  'src/app/(site)/service-und-termin/vor-ort/einsatz-formular.tsx',
+  'src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx',
+  'src/components/fahrzeug-anfrage/formular.tsx',
+  'src/components/zylindersystem/anfrage-schritt.tsx',
+];
+
+describe('Anrede in allen Formularen gleich (REQ-58)', () => {
+  const quellen = readdirSync(path.join(wurzel, 'src'), { recursive: true, encoding: 'utf8' })
+    .filter((datei) => datei.endsWith('.tsx') && !datei.endsWith('.test.tsx'))
+    .map((datei) => `src/${datei}`);
+  const mit = (muster: RegExp) => quellen.filter((datei) => muster.test(lies(datei))).sort();
+
+  it('alle Formulare mit Anrede nutzen denselben Baustein, je Formular einmal', () => {
+    expect(mit(/<AnredeFeld\b/)).toEqual(MIT_ANREDE);
+    for (const datei of MIT_ANREDE) expect(lies(datei).match(/<AnredeFeld\b/g), datei).toHaveLength(1);
+  });
+
+  it('keine Datei hat eine eigene Auswahl, ein eigenes Feld oder einen freien Text für die Anrede', () => {
+    const eigene = /label="Anrede|honorific-prefix|<option[^>]*>\s*(?:Herr|Frau|Divers|Keine Anrede)\s*<|value="(?:Herr|Frau|Divers)"/i;
+    expect(mit(eigene)).toEqual(['src/components/forms/anrede.tsx']);
+  });
+
+  it('kein Formular setzt die Anrede selbst vor den Namen (nameMitAnrede lässt „Divers“ weg)', () => {
+    for (const datei of MIT_ANREDE) expect(lies(datei), datei).not.toMatch(/\[\s*[\w.]+\.(?:anrede|salutation)\b/);
+  });
+});
+
+describe('Messung aus den Formularen (REQ-57)', () => {
+  it.each(FORMULARE)('$name: Aktionen nur über aktionMelden, kein eigenes Ereignis', ({ datei }) => {
+    expect(lies(datei)).not.toContain('new CustomEvent(');
   });
 });

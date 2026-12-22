@@ -23,18 +23,25 @@ interface MengenWege {
   /** Größte Stückzahl einer Zusammenstellung. */
   hoechstens: number;
   kontakt?: Sonderanfrage;
+  /** Bisherige Auswahl für die Nachricht, je Zeile Stückzahl, Bauform und Maße (`auswahlZeilen`). */
+  auswahl?: string[];
+  /** Die Auswahl nennt die Stückzahl der Zusammenstellung, nicht die gewünschte: Die Nachricht bittet um diese Zahl. */
+  mengeOffen?: boolean;
 }
 
-/** Links für das Angebot; ohne E-Mail und Nummer führt der Weg ins Kontaktformular. */
-export function mengenWege({ name, hoechstens, kontakt }: MengenWege) {
-  const mail = kontakt?.email
-    ? `mailto:${kontakt.email}?subject=${encodeURIComponent(`Angebot für mehr als ${hoechstens} Zylinder ${name}`)}`
-    : null;
-  const whatsapp = whatsappLink(
-    kontakt?.whatsapp,
-    '',
+/**
+ * Links für das Angebot; ohne E-Mail und Nummer führt der Weg ins Kontaktformular. Beide Nachrichten nehmen die Auswahl
+ * mit, damit niemand sie abtippt (Wettbewerbs-Check, Prinzip 5).
+ */
+export function mengenWege({ name, hoechstens, kontakt, auswahl = [], mengeOffen = false }: MengenWege) {
+  const text = [
     `Hallo SCHLÜSSELMACHER24, ich brauche mehr als ${hoechstens} Zylinder ${name} und hätte gern ein Angebot.`,
-  );
+    ...(auswahl.length ? [`Meine Auswahl bisher${mengeOffen ? ' (gewünschte Stückzahl bitte ergänzen)' : ''}:`, ...auswahl] : []),
+  ];
+  const mail = kontakt?.email
+    ? `mailto:${kontakt.email}?subject=${encodeURIComponent(`Angebot für mehr als ${hoechstens} Zylinder ${name}`)}&body=${encodeURIComponent(text.join('\r\n'))}`
+    : null;
+  const whatsapp = whatsappLink(kontakt?.whatsapp, '', text.join('\n'));
   const per = mail && whatsapp ? 'per E-Mail oder WhatsApp' : mail ? 'per E-Mail' : whatsapp ? 'per WhatsApp' : 'über das Kontaktformular';
   return {
     mail,
@@ -48,7 +55,7 @@ const VERWEIS = 'inline-flex min-h-touch items-center font-semibold text-accent 
 
 /** Satz und Wege als ruhige Zeile unter dem Feld oder der Liste, sobald die Zusammenstellung voll ist. */
 export function MengenHinweis({ className, ...wege }: MengenWege & { className?: string }) {
-  const { satz, mail, whatsapp, kontaktformular } = mengenWege(wege);
+  const { satz, mail, whatsapp, kontaktformular } = mengenWege({ ...wege, mengeOffen: true });
   return (
     <div className={cn('text-small leading-relaxed text-foreground-muted', className)} data-mengen-hinweis>
       <p>{satz}</p>
@@ -73,8 +80,9 @@ export function MengenHinweis({ className, ...wege }: MengenWege & { className?:
   );
 }
 
-/** Anlass des Dialogs: gewünschte Stückzahl und die, auf der das Feld jetzt steht; ohne Zahl über den Knopf „hinzufügen“. */
+/** Anlass des Dialogs: gewünschte Stückzahl eines Zylinders und die, auf der sein Feld jetzt steht; leer über „hinzufügen“. */
 export interface MengenAnlass {
+  uid?: string;
   wunsch?: number;
   gesetzt?: number;
 }
@@ -84,8 +92,8 @@ export function MengenDialog({
   beiSchliessen,
   ...wege
 }: MengenWege & { anlass: MengenAnlass | null; beiSchliessen: () => void }) {
-  const { satz, mail, whatsapp, kontaktformular } = mengenWege(wege);
   const { wunsch, gesetzt } = anlass ?? {};
+  const { satz, mail, whatsapp, kontaktformular } = mengenWege({ ...wege, mengeOffen: wunsch === undefined });
   // Plus bei voller Zahl meldet genau eine mehr; alles darüber kann nur getippt sein.
   const getippt = wunsch !== undefined && gesetzt !== undefined && wunsch > gesetzt + 1;
   return (

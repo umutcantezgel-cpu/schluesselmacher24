@@ -51,6 +51,14 @@ describe('Vorgangsblatt', () => {
     expect(html).toContain('0301234567');
   });
 
+  it('Kunde mit Anrede, „Divers“ nie vor dem Namen (REQ-58)', () => {
+    const mit = (salutation: string) =>
+      vorgangsblattHtml({ vorgang: vorgang({ contact: { ...vorgang({}).contact, salutation } }), firma: einstellungenMitWerkstatt().company, nonce: 'n', jetzt: JETZT });
+    expect(mit('Frau')).toContain('Frau Erika Muster · Muster');
+    expect(mit('Divers')).toContain('Erika Muster · Muster');
+    expect(mit('Divers')).not.toContain('Divers');
+  });
+
   it('Zusammenfassung, Unterlagen und interne Notizen — alles maskiert', () => {
     expect(html).toContain('<h3>Objekt</h3>');
     expect(html).toContain('<th>Türen</th><td>12</td>');

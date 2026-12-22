@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { gelieferteBildId } from '@/bilder/medienstellen';
 import { alleMotiveDerSeite } from '@/bilder/motive';
 import { GROSSPROJEKTE } from '@/components/schliessanlagen/grossprojekte';
 import { LIEFERZEIT_LANG } from '@/lib/projektanfrage/schliessanlage-daten';
@@ -133,7 +134,11 @@ describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04
     const motive = ohneSignatur.match(/<figure[^>]*data-motiv="[^"]+"[\s\S]*?<\/figure>/g) ?? [];
     expect(motive).toHaveLength(alleMotiveDerSeite('/schliessanlagen').length);
     const ohneMotive = motive.reduce((rest, motiv) => rest.replace(motiv, ''), ohneSignatur);
-    expect(ohneMotive.match(/<img /g)).toHaveLength(3);
+    // Ebenso die Plätze des Medien-Pakets (REQ-64): der Rohling neben den Begriffen, nach der Lieferung die Schlüssel nach Rang.
+    const plaetze = ohneMotive.match(/<figure[^>]*data-medienplatz="[^"]+"[\s\S]*?<\/figure>/g) ?? [];
+    expect(plaetze.map((platz) => /data-medienplatz="([^"]+)"/.exec(platz)![1])).toEqual(['Z03', ...(gelieferteBildId('Z04') ? ['Z04'] : [])]);
+    const ohnePlaetze = plaetze.reduce((rest, platz) => rest.replace(platz, ''), ohneMotive);
+    expect(ohnePlaetze.match(/<img /g)).toHaveLength(3);
     // Das Kopffoto liegt im dunklen Kopf der Themenwelt vor der H1.
     expect(html.indexOf('Erfundenes Testbild Kopf')).toBeLessThan(html.indexOf('<h1'));
     expect(html.slice(0, html.indexOf('Erfundenes Testbild Kopf'))).toContain('flaeche-dunkel');

@@ -46,15 +46,18 @@ const CATEGORIES = [
   },
 ];
 
-/** „Statistik“, wenn Google Analytics eingebunden ist (Mess-ID gesetzt). */
+/**
+ * „Statistik“, wenn Google Analytics eingebunden ist (Mess-ID gesetzt). Schritte und Abbrüche (REQ-57) gehören zum
+ * Zweck, in den hier eingewilligt wird: Entwurf, vor dem Livegang anwaltlich prüfen (R10).
+ */
 const STATISTIK_AKTIV = {
   id: 'statistik' as const,
   label: 'Statistik',
   description:
-    'Reichweitenmessung mit Google Analytics (Google Ireland Limited): welche Seiten aufgerufen und welche '
-    + 'Abläufe abgeschlossen werden. Erst mit Ihrer Einwilligung wird das Skript geladen; dabei können Daten in '
-    + 'die USA übertragen werden. Schalten Sie die Statistik aus, endet die Messung und die Analytics-Cookies '
-    + 'werden gelöscht.',
+    'Reichweitenmessung mit Google Analytics (Google Ireland Limited): welche Seiten aufgerufen, welche Schritte '
+    + 'in Formularen und Konfiguratoren angezeigt und welche Abläufe abgeschlossen oder abgebrochen werden. Erst '
+    + 'mit Ihrer Einwilligung wird das Skript geladen; dabei können Daten in die USA übertragen werden. Schalten '
+    + 'Sie die Statistik aus, endet die Messung und die Analytics-Cookies werden gelöscht.',
   locked: false,
   active: true,
 };

@@ -128,10 +128,6 @@ export function positionsZeilen(vorgang: BusinessRecord): Array<[string, string]
   return zeilen;
 }
 
-export function nummerBaustein(vorgang: BusinessRecord): Baustein {
-  return { art: 'nummer', label: 'Ihre Vorgangsnummer', nummer: vorgang.reference };
-}
-
 export const ANTWORT_HINWEIS: Baustein = {
   art: 'absatz',
   text: 'Fragen? Antworten Sie einfach auf diese E-Mail und nennen Sie Ihre Vorgangsnummer.',

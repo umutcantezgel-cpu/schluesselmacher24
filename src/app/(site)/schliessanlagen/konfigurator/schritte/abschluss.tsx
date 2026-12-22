@@ -6,8 +6,9 @@ import { LIEFERZEIT_LANG, SICHERUNGSKARTE_HINWEIS, SYSTEM_NAMES } from '@/lib/pr
 import { buildPayloadBase, type Recommendation } from '@/lib/projektanfrage/schliessanlage-regeln';
 import { planTabelle } from '@/lib/projektanfrage/schliessanlage-zusammenfassung';
 import type { ContactDetails, SummarySection } from '@/lib/types';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
-import { Select, TextInput, type TextInputProps } from '@/components/forms/controls';
+import { TextInput, type TextInputProps } from '@/components/forms/controls';
 import { SummaryList } from '@/components/layout/summary-list';
 import { SchliessplanTabelle } from '@/components/schliessanlagen/schliessplan-tabelle';
 import { Alert } from '@/components/ui/alert';
@@ -176,15 +177,7 @@ function Kontakt({ flow }: { flow: Ablauf }) {
       </p>
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
-        <Field label="Anrede">
-          {({ id }) => (
-            <Select id={id} value={d.contact.salutation ?? ''} onChange={(e) => setContact('salutation', e.target.value)}>
-              <option value="">Keine Angabe</option>
-              <option value="Frau">Frau</option>
-              <option value="Herr">Herr</option>
-            </Select>
-          )}
-        </Field>
+        <AnredeFeld wert={d.contact.salutation ?? ''} onAendern={(wert) => setContact('salutation', wert)} />
         {feld('company', 'Firma oder Organisation', { autoComplete: 'organization' })}
         {feld('firstName', 'Vorname', { required: true, autoComplete: 'given-name' })}
         {feld('lastName', 'Nachname', { required: true, autoComplete: 'family-name' })}

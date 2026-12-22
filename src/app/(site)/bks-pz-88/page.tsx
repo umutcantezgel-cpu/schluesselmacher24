@@ -12,6 +12,7 @@ import { Alert } from '@/components/ui/alert';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { fotoDerStelle, mitFoto } from '@/components/ui/bildstelle';
 import { ButtonLink } from '@/components/ui/button';
+import { Medienbild } from '@/components/ui/medienbild';
 import { EintragsMotiv, SeitenMotiv } from '@/components/ui/motivbild';
 import { StiftzuhaltungGrafik } from '@/components/visual/generators/stiftzuhaltung';
 import { ZylinderMassGrafik } from '@/components/visual/generators/zylinder-mass';
@@ -42,6 +43,10 @@ import { ausfuehrungVon, masseBereich } from '@/lib/zylindersystem/kern';
 
 const PFAD = '/bks-pz-88';
 const ROUTE = 'bks-pz-88';
+
+/** Breite der Schnittansicht für die Bilder des Medien-Pakets. */
+const SCHNITT_SIZES = '(min-width: 1024px) 700px, calc(100vw - 56px)';
+
 const ANKER = [
   { href: '#beschreibung', label: 'Beschreibung' },
   { href: '#messen', label: 'Größen richtig messen' },
@@ -282,12 +287,18 @@ export default async function BksPz88Seite() {
         <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           {/* Schnittansicht (REQ-33) statt der früheren Erklärgrafiken, ohne gestrichelte Linie. */}
           <SchnittAnsicht
-            aussen={<StiftzylinderAussen title="Profilzylinder von der Seite, der Schlüssel steckt." />}
+            aussen={
+              <Medienbild id="Z01" sizes={SCHNITT_SIZES} ohneZeile>
+                <StiftzylinderAussen title="Profilzylinder von der Seite, der Schlüssel steckt." />
+              </Medienbild>
+            }
             schnitt={
-              <StiftzuhaltungGrafik
-                params={{ trennlinie: false }}
-                title="Derselbe Profilzylinder im Schnitt: Fünf Stifte mit Federn, der passende Schlüssel hebt sie alle auf eine Höhe."
-              />
+              <Medienbild id="Z01-X" sizes={SCHNITT_SIZES} ohneZeile>
+                <StiftzuhaltungGrafik
+                  params={{ trennlinie: false }}
+                  title="Derselbe Profilzylinder im Schnitt: Fünf Stifte mit Federn, der passende Schlüssel hebt sie alle auf eine Höhe."
+                />
+              </Medienbild>
             }
             unterschrift={
               <>

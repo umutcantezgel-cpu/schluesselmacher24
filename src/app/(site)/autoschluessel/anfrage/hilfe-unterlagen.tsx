@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { RUECKRUF_HREF } from '@/components/forms/hilfe';
 import { erreichbarkeitSatz } from '@/lib/erreichbarkeit';
 import { telefonLink } from '@/lib/telefon';
 import type { Erreichbarkeit } from '@/lib/types';
@@ -32,9 +31,10 @@ export function HilfeBeiUnterlagen({ telefon, erreichbarkeit }: { telefon?: stri
           Später weitermachen: Ihre Angaben bleiben auf diesem Gerät gespeichert. Die Fotos wählen Sie dann bitte erneut aus.
         </li>
         <li>
-          <Link href="/beratung#rueckruf" className="font-semibold text-accent underline">
+          {/* Volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF). */}
+          <a href={RUECKRUF_HREF} data-volle-navigation="" className="font-semibold text-accent underline">
             Rückruf erbitten
-          </Link>
+          </a>
           : Wir rufen Sie an und klären Ihre Fragen.
         </li>
       </ul>

@@ -3,18 +3,21 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { scrollVerhalten } from '@/lib/bewegung';
 import { LIEFERLAND } from '@/lib/kasse';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
+import { aktionMelden } from '@/lib/statistik';
 import type { ImageSlot, InfoHint, SummarySection, UploadSteckplatz } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
-import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
+import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
 import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import {
@@ -353,9 +356,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
         rows: [
           {
             label: 'Name',
-            value: [data.anrede, data.vorname.trim(), data.nachname.trim()]
-              .filter(Boolean)
-              .join(' '),
+            value: nameMitAnrede(data.anrede, data.vorname, data.nachname),
           },
           { label: 'Firma', value: data.firma.trim() || 'keine Angabe' },
           { label: 'E-Mail', value: data.email.trim() },
@@ -439,8 +440,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
       if (antwort.ok) {
         setResult(antwort);
         clearFlow(FLOW_ID);
-        // Messung (Strang S4 hört darauf): Fotoanfrage abgesendet.
-        window.dispatchEvent(new CustomEvent('sm24:aktion', { detail: { aktion: 'fotoanfrage' } }));
+        aktionMelden('fotoanfrage');
         if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: scrollVerhalten() });
       } else {
         setFehler(antwort.error ?? 'Die Anfrage konnte nicht gespeichert werden.');
@@ -745,20 +745,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede (freiwillig)">
-              {({ id, describedBy }) => (
-                <Select
-                  id={id}
-                  aria-describedby={describedBy}
-                  value={flow.data.anrede}
-                  onChange={(e) => flow.set('anrede', e.target.value)}
-                >
-                  <option value="">Keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={flow.data.anrede} onAendern={(wert) => flow.set('anrede', wert)} />
 
             <Field label="Firma (freiwillig)">
               {({ id, describedBy }) => (

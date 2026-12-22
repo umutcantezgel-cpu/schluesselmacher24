@@ -14,6 +14,7 @@ import {
   neueTuer,
   schliessanlageVorgang,
   tuerenFuerWohnungen,
+  type Lieferprofil,
   type ProjectData,
 } from '@/lib/projektanfrage/schliessanlage';
 import { SCHLIESSANLAGE_EINGABE as EINGABE } from '@/test/projektanfrage-eingaben';
@@ -69,11 +70,11 @@ afterEach(() => {
 });
 
 /** Konfigurator mit gespeichertem Zwischenstand auf einem Schritt öffnen; ohne Schritt leer von vorn. */
-function oeffnen(stepId?: string, teil: Partial<ProjectData> = {}, version = 2) {
+function oeffnen(stepId?: string, teil: Partial<ProjectData> = {}, version = 2, lieferprofil?: Lieferprofil) {
   if (stepId) window.localStorage.setItem(SPEICHER, JSON.stringify({ version, stepId, data: { ...INITIAL, ...teil } }));
   act(() => {
     wurzel = createRoot(behaelter);
-    wurzel.render(<ProjektKonfigurator doorTypes={BAUFORMEN} measuringInfo={KATALOG.measuringInfo} anfahrt={ANFAHRT} />);
+    wurzel.render(<ProjektKonfigurator doorTypes={BAUFORMEN} measuringInfo={KATALOG.measuringInfo} anfahrt={ANFAHRT} lieferprofil={lieferprofil} />);
   });
 }
 
@@ -434,6 +435,18 @@ describe('Projektkonfigurator Schließanlage: Marke, Beratung und Abschluss', ()
     expect(text()).toContain('Bei Schlüsselverlust ist ein Ersatz der Schließung auf Anfrage möglich.');
   });
 
+  it('REQ-42: Eigenprofil vom Server mit gepflegtem Text in Schritt 1 und im Überblick, der Verlusthinweis bleibt', () => {
+    const eigen: Lieferprofil = { profil: 'eigenprofil', text: 'Ihre Anlage liefern wir in einem erfundenen Testprofil.' };
+    oeffnen('kundentyp', {}, 2, eigen);
+    expect(text()).toContain('Lieferung im Eigenprofil');
+    expect(text()).toContain(`${eigen.text} Bei Schlüsselverlust ist ein Ersatz der Schließung auf Anfrage möglich.`);
+    expect(text()).not.toContain('Werksprofil');
+    act(() => wurzel?.unmount());
+    oeffnen('abschluss', EINGABE, 2, eigen);
+    expect(text()).toContain(`Eigenprofil. ${eigen.text}`);
+    expect(text()).not.toContain('Werksprofil');
+  });
+
   it('REQ-45: Beratungswege mit klarem Hinweis am Telefon, Anfahrt nur als Link, kein Video', () => {
     oeffnen('service');
     expect(text()).toContain('Nur ein allgemeiner Überblick über die Systeme, keine ausführliche Planung.');
@@ -459,6 +472,30 @@ describe('Projektkonfigurator Schließanlage: Marke, Beratung und Abschluss', ()
     const plan = formular.querySelector<HTMLInputElement>('input[name="plan"]')!.value;
     expect(Object.keys(JSON.parse(plan) as object).sort()).toEqual(['access', 'desiredSystem', 'doors', 'groups']);
     for (const privat of ['erika', 'Muster', 'Testgenossenschaft', 'Testviertel', 'Brandschutz']) expect(plan).not.toContain(privat);
+  });
+
+  it('REQ-54: Aufmaß vor Ort am Anfang, bei den Maßen und vor dem Absenden, sonst nirgends', () => {
+    const stellen: Record<string, string[]> = {};
+    for (const schritt of ['kundentyp', 'objekt', 'bestand', 'erweiterung', 'tueren', 'berechtigungen', 'dokumente', 'service', 'abschluss']) {
+      oeffnen(schritt, ZWEI_TUEREN);
+      const boxen = [...behaelter.querySelectorAll('[data-block="aufmass"]')];
+      stellen[schritt] = boxen.map((el) => el.getAttribute('data-position') ?? '');
+      for (const box of boxen) {
+        expect(box.querySelector('a')?.getAttribute('href')).toBe('/service-und-termin/vor-ort#einsatz');
+        expect(box.closest('.sm24-ablauf-leiste')).toBeNull();
+      }
+      act(() => wurzel?.unmount());
+      wurzel = null;
+    }
+    expect(stellen).toEqual({
+      kundentyp: ['anfang'], objekt: [], bestand: [], erweiterung: [], tueren: ['mitte'], berechtigungen: [], dokumente: [], service: [], abschluss: ['ende'],
+    });
+  });
+
+  it('REQ-54: im Schritt Türen ersetzt sie den Hilfeblock; dass Maße offen bleiben dürfen, steht weiter da', () => {
+    oeffnen('tueren', ZWEI_TUEREN);
+    expect(behaelter.querySelector('[data-block="hilfe"]')).toBeNull();
+    expect(text()).toContain('Bauform und Maß dürfen offen');
   });
 
   it('REQ-44, REQ-43n: Sicherungskarte ohne Aufpreis und Lieferzeit im Abschluss, kein Betrag über 0', () => {

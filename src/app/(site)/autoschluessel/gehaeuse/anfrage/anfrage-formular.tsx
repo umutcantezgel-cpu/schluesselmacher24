@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 
 import { FahrzeugWaehler } from '@/components/fahrzeug-auswahl/fahrzeug-waehler';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hilfe';
@@ -372,19 +373,7 @@ function GehaeuseFormular({ hilfe, vorbelegung, reihe }: { hilfe?: HilfeKontakt;
             )}
           </Field>
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <Field label="Anrede (freiwillig)">
-                {({ id, describedBy }) => (
-                  <TextInput
-                    id={id}
-                    aria-describedby={describedBy}
-                    autoComplete="honorific-prefix"
-                    value={data.anrede}
-                    onChange={(e) => flow.set('anrede', e.target.value)}
-                  />
-                )}
-              </Field>
-            </div>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} className="sm:col-span-2 sm:max-w-xs" />
             <Field label="Vorname" required>
               {({ id, describedBy, invalid }) => (
                 <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="given-name" value={data.vorname} onChange={(e) => flow.set('vorname', e.target.value)} />

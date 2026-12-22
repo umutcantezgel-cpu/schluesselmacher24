@@ -33,12 +33,12 @@ import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import {
   ANTWORT_HINWEIS,
   BEREICH_LABEL,
-  nummerBaustein,
   positionsZeilen,
   terminZeilen,
   zahlungsZeilen,
   type VorlagenKontext,
 } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export interface VertragsbestaetigungDaten {
   vorgang: BusinessRecord;
@@ -289,7 +289,6 @@ export function vertragsbestaetigung({ vorgang, kontext, settings, zahlarten }: 
             + 'Bitte bewahren Sie diese E-Mail auf: Sie enthält die Vertragsdaten, unsere AGB, die '
             + 'Widerrufsbelehrung und das Muster-Widerrufsformular.',
     },
-    nummerBaustein(vorgang),
     { art: 'ueberschrift', text: 'Ihr Vertragspartner' },
     { art: 'absatz', text: anbieterText(settings) },
     { art: 'ueberschrift', text: 'Vertragsinhalt' },
@@ -369,7 +368,8 @@ export function vertragsbestaetigung({ vorgang, kontext, settings, zahlarten }: 
   bausteine.push(ANTWORT_HINWEIS);
 
   return baueMail({
-    betreff: `Vertragsbestätigung – ${vorgang.reference}`,
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Vertragsbestätigung',
     vorschau: 'Ihre Vertragsdaten, AGB und Widerrufsbelehrung zum Aufbewahren.',
     anrede: anrede(vorgang.contact),
     bausteine,

@@ -13,10 +13,14 @@ import {
   variantenKennung,
   zylinderProblem,
 } from '@/lib/zylindersystem/kern';
+import { mitKleinstenMassen } from '@/lib/zylindersystem/ab-preis';
 import { masseGeaendertText } from '@/lib/zylindersystem/masse';
 import type { SystemAusfuehrung, SystemBauform, SystemWeg, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { formatCents } from '@/lib/format';
 import type { InfoHint } from '@/lib/types';
+import { AufmassHinweis } from '@/components/forms/aufmass-hinweis';
+import { TelefonZumMass } from '@/components/forms/hilfe';
+import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { Field } from '@/components/forms/field';
 import { QuantityInput, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
@@ -74,8 +78,12 @@ export interface ZylinderEditorProps<T extends SystemZylinder> {
   maxMenge: number;
   /** Erklärung zum Messen aus dem Zylinderkatalog. */
   messhilfe: InfoHint;
+  /** Telefon aus den Einstellungen für die Zeile unter dem Aufmaß-Hinweis. */
+  hilfe?: HilfeKontakt;
   /** Nach einer Bedienung geöffnet: Fokus auf die Überschrift (Tastatur und Screenreader). */
   fokus?: boolean;
+  /** „Weiter“ gedrückt, obwohl hier ein Maß fehlt (`MasseFelder`). */
+  gemeldet: number;
   onChange: (zylinder: T) => void;
   /** Mehr Stück gewünscht, als noch hineinpassen: Der Konfigurator bietet den Weg ins persönliche Angebot an. */
   onUeberMax: (wunsch: number) => void;
@@ -85,7 +93,7 @@ export interface ZylinderEditorProps<T extends SystemZylinder> {
   onEntfernen?: () => void;
   /** Weitere Felder, etwa die Schlüssel je Zylinder der Einzelschließung. */
   children?: ReactNode;
-  /** Zwischensumme dieses Zylinders (samt Schlüssel in der Einzelschließung) oder „Preis auf Anfrage“. */
+  /** Zwischensumme dieses Zylinders (samt Schlüssel in der Einzelschließung), „ab …“ oder „Preis auf Anfrage“. */
   zwischensumme: string;
 }
 
@@ -96,7 +104,9 @@ export function ZylinderEditor<T extends SystemZylinder>({
   titel,
   maxMenge,
   messhilfe,
+  hilfe,
   fokus = false,
+  gemeldet,
   onChange,
   onUeberMax,
   mengenHinweis,
@@ -119,7 +129,8 @@ export function ZylinderEditor<T extends SystemZylinder>({
   const stueck = stueckpreisCents(daten, zylinder);
   const name = `zylinder-${zylinder.uid}`;
   const typ = daten.profil.typBezeichnung;
-  const fertigBeschrieben = zylinderProblem(daten, zylinder) === null;
+  // Fehlt nur ein Maß, steht der Preis schon als „ab …“ da; andere Lücken nennt der Hinweis am Knopf.
+  const fertigBeschrieben = zylinderProblem(daten, mitKleinstenMassen(daten, zylinder)) === null;
 
   const setze = (patch: Partial<SystemZylinder>) => onChange({ ...zylinder, ...patch });
   const aendereMasse = (neu: T, hinweis: string | null = null) => {
@@ -208,7 +219,7 @@ export function ZylinderEditor<T extends SystemZylinder>({
           </div>
           <div className="mt-3 grid gap-4 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <MasseFelder daten={daten} ausfuehrung={a} zylinder={zylinder} onChange={aendereMasse} />
+              <MasseFelder daten={daten} ausfuehrung={a} zylinder={zylinder} gemeldet={gemeldet} onChange={aendereMasse} />
               <div role="status">
                 {masseHinweis && <p className="mt-3 text-small font-semibold leading-relaxed text-foreground">{masseHinweis}</p>}
               </div>
@@ -221,6 +232,10 @@ export function ZylinderEditor<T extends SystemZylinder>({
               Gemessen wird ab der Mitte der Stulpschraube, der langen Schraube in der Türkante.{' '}
               {a.innenMm ? 'Maß A messen Sie nach außen, Maß B nach innen.' : daten.hinweise.halb} {daten.hinweise.verlaengerung}
             </p>
+          </div>
+          <div className="mt-6 space-y-2">
+            <AufmassHinweis position="mitte" />
+            <TelefonZumMass hilfe={hilfe} />
           </div>
         </div>
 

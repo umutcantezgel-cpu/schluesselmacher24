@@ -15,15 +15,16 @@ import {
   HORIZON_LABELS,
   INSTALLATION_LABELS,
   KEIN_PAUSCHALPREIS,
-  LIEFERPROFIL,
   LIEFERZEIT_LANG,
   OBJEKTART_LABELS,
   TIMEFRAME_LABELS,
   UNTERLAGEN_ARTEN,
   VORHANGSCHLOSS,
+  WERKSPROFIL,
   profilHinweis,
   type DoorEntry,
   type DoorTypeOption,
+  type Lieferprofil,
   type ProjectData,
 } from './schliessanlage-daten';
 import { gruppenTueren, isFilled, schluesselName, tuerName, type PlanDaten } from './schliessanlage-plan';
@@ -86,10 +87,10 @@ export function planTabelle(d: PlanDaten): { tueren: string[]; schluessel: Array
   };
 }
 
-/** Feste Zeilen zur Lieferung (REQ-42, REQ-43n, REQ-44), gleich in Zusammenfassung, Mails und Schließplan-PDF. */
-export function lieferZeilen(): SummaryRow[] {
+/** Zeilen zur Lieferung (REQ-42, REQ-43n, REQ-44), gleich in Zusammenfassung, Mails und Schließplan-PDF. */
+export function lieferZeilen(lieferprofil: Lieferprofil = WERKSPROFIL): SummaryRow[] {
   return [
-    { label: 'Schlüsselprofil', value: profilHinweis(LIEFERPROFIL).zeile },
+    { label: 'Schlüsselprofil', value: profilHinweis(lieferprofil).zeile },
     { label: 'Sicherungskarte', value: `inklusive, ${formatCents(0)}` },
     { label: 'Lieferzeit', value: LIEFERZEIT_LANG },
   ];
@@ -109,7 +110,13 @@ function dateien(liste: DateiName[], art: UploadRef['category']): SummaryRow {
   return { label: UNTERLAGEN_ARTEN[art] ?? art, value: namen.length ? namen.join(', ') : 'Keine Dateien' };
 }
 
-export function buildSummary(d: ProjectData, bauformen: Bauform[], unterlagen: DateiName[], rec: Recommendation): SummarySection[] {
+export function buildSummary(
+  d: ProjectData,
+  bauformen: Bauform[],
+  unterlagen: DateiName[],
+  rec: Recommendation,
+  lieferprofil: Lieferprofil = WERKSPROFIL,
+): SummarySection[] {
   const plan = planTabelle(d);
   return [
     {
@@ -198,7 +205,7 @@ export function buildSummary(d: ProjectData, bauformen: Bauform[], unterlagen: D
         { label: 'Hinweise zum Service', value: freitext(d.serviceNote) },
       ],
     },
-    { title: 'Lieferung', rows: lieferZeilen() },
+    { title: 'Lieferung', rows: lieferZeilen(lieferprofil) },
     {
       title: 'Einordnung (Vorschlag)',
       rows: [

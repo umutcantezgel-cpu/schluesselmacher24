@@ -12,8 +12,8 @@ import { useHydrated } from '@/lib/client-state';
  * Vorleseprogramme. Jede Ebene bringt ihren eigenen Alternativtext mit, die verdeckte ist für Vorleser verborgen.
  *
  * Ohne JavaScript (`data-bewegung` fehlt an `<html>`) stehen beide Bilder untereinander, die Knöpfe entfallen.
- * Die Ebenen kommen fertig vom Server: heute die eigenen Zeichnungen, später Bilder aus dem Register
- * (Medienpaket L02: Z01 und Z01-X, Z02 und Z02-X) als `<Bildrahmen ratio="16/9" …/>` an derselben Stelle.
+ * Die Ebenen kommen fertig vom Server: heute die eigenen Zeichnungen, nach der Lieferung die Bilder des Medien-Pakets
+ * (`<Medienbild>` mit Z01 und Z01-X, Z02 und Z02-X), immer beide zusammen.
  */
 
 export interface SchnittAnsichtProps {

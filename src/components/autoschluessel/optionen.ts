@@ -1,3 +1,4 @@
+import { FORMULARBILDER } from '@/bilder/formularbilder';
 import { fahrzeugVorOrtNoetig } from '@/lib/fahrzeug-vor-ort';
 import type { CarKeyService, ImageSlot, InfoHint, KeyKind, MediaImage, UploadSteckplatz, VehicleModel, VisualRef } from '@/lib/types';
 
@@ -152,21 +153,24 @@ export interface PhotoSlotDef {
   required: boolean;
 }
 
-/** Hinweis unter jedem gezeichneten Beispiel; ein echtes Foto braucht ihn nicht. */
+/** Hinweis unter dem Beispiel: gezeichnet oder als Bild aus dem Medien-Paket (R7). */
 const ZEICHNUNG_HINWEIS = 'Zeichnung zur Orientierung.';
+const SYMBOLBILD_HINWEIS = 'Symbolbild.';
 
 /**
- * Echte Beispielfotos der Fotoplätze (REQ-06), Seitenverhältnis 4:3. Ein Eintrag genügt, dann ersetzt das Foto die
- * Zeichnung an jedem Weg; ohne Eintrag bleibt die Zeichnung. Die Formulare laden diese Datei im Browser, das
- * Bildregister darf nicht hinein (`register-grenze.test.ts`): Deshalb wird wie in `visual/moment-bild.tsx` nur das
- * einzelne Bild eingebunden, Adresse, Alt-Text und Maße wie im Register.
- * Vorgesehen: `bart` = M07 aus dem Medien-Paket vom 21.12.2026 (Los L01); für beide Seiten fehlt dort ein Motiv.
+ * Beispielfotos der Fotoplätze (REQ-06), Seitenverhältnis 4:3, aus dem Medien-Paket vom 21.12.2026. Steht das Bild in
+ * `formularbilder.ts`, ersetzt es die Zeichnung an jedem Weg. Für beide Seiten fehlt im Katalog noch ein Motiv
+ * (Vorschlag M09 und M10); Schlüssel ohne Fahrzeug behalten dort ihre Zeichnung (`foto-plaetze-zylinder.ts`).
  */
-const BEISPIELFOTOS: Partial<Record<PhotoSlotDef['id'], MediaImage>> = {};
+const BEISPIELFOTOS: Partial<Record<PhotoSlotDef['id'], MediaImage>> = {
+  vorderseite: FORMULARBILDER.M09,
+  rueckseite: FORMULARBILDER.M10,
+  bart: FORMULARBILDER.M07,
+};
 
 function beispiel(id: PhotoSlotDef['id'], motif: string, visual: VisualRef): ImageSlot {
   const bild = BEISPIELFOTOS[id];
-  return { motif, ratio: '4/3', visual, ...(bild ? { bild } : { note: ZEICHNUNG_HINWEIS }) };
+  return { motif, ratio: '4/3', visual, ...(bild ? { bild, note: SYMBOLBILD_HINWEIS } : { note: ZEICHNUNG_HINWEIS }) };
 }
 
 /** Die drei Pflichtaufnahmen in der Reihenfolge der Foto-Station (REQ-07), danach die freiwillige Nahaufnahme. */

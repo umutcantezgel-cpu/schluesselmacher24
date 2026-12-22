@@ -1,15 +1,15 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useMemo, useState } from 'react';
 
 import { SchluesselFotoFelder } from '@/components/autoschluessel/schluessel-fotos';
 import { FahrzeugWaehler } from '@/components/fahrzeug-auswahl/fahrzeug-waehler';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
-import { AbsendeFehler } from '@/components/forms/hilfe';
+import { AbsendeFehler, RUECKRUF_HREF } from '@/components/forms/hilfe';
 import { OptionCard } from '@/components/forms/option-card';
 import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten } from '@/components/forms/photo-upload';
 import { HINWEIS_UPLOAD_GESCHEITERT, aktuelleFelder, aktuellerStand, mitUploadHinweis } from '@/components/forms/upload-stand';
@@ -97,9 +97,10 @@ function TelefonMitErreichbarkeit({ telefon, erreichbarkeit }: { telefon?: strin
 function RueckrufZeile() {
   return (
     <>
-      <Link href="/beratung#rueckruf" className="font-semibold text-accent underline">
+      {/* Volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF). */}
+      <a href={RUECKRUF_HREF} data-volle-navigation="" className="font-semibold text-accent underline">
         Rückruf erbitten
-      </Link>
+      </a>
       : Wir rufen Sie an und klären Ihre Fragen.
     </>
   );
@@ -599,13 +600,7 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <Field label="Anrede (freiwillig)">
-                {({ id, describedBy }) => (
-                  <TextInput id={id} aria-describedby={describedBy} autoComplete="honorific-prefix" value={data.anrede} onChange={(e) => flow.set('anrede', e.target.value)} />
-                )}
-              </Field>
-            </div>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} className="sm:col-span-2 sm:max-w-xs" />
             <Field label="Vorname" required>
               {({ id, describedBy, invalid }) => (
                 <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="given-name" value={data.vorname} onChange={(e) => flow.set('vorname', e.target.value)} />

@@ -169,6 +169,11 @@ describe('einsatzZusammenfassung', () => {
     expect(kontakt.rows.find((r) => r.label === 'Name')?.value).toBe('Frau Erika Muster');
   });
 
+  it('schreibt „Divers“ nicht vor den Namen (REQ-58)', () => {
+    const [, kontakt] = einsatzZusammenfassung(daten({ anrede: 'Divers' }));
+    expect(kontakt.rows.find((r) => r.label === 'Name')?.value).toBe('Erika Muster');
+  });
+
   it('nennt fehlende Angaben ehrlich', () => {
     const [anliegen, kontakt] = einsatzZusammenfassung(INITIAL);
     expect(anliegen.rows.find((r) => r.label === 'Ort')?.value).toBe('keine Angabe');

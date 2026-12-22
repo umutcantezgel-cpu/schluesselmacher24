@@ -4,6 +4,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { useHydrated } from '@/lib/client-state';
 import { useCartStore } from '@/lib/store/cart';
 import { submitOrder } from '@/lib/actions/orders';
@@ -31,6 +32,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardBody } from '@/components/ui/card';
 import { InfoTip } from '@/components/ui/info-tip';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
 import { Select, TextArea, TextInput } from '@/components/forms/controls';
 import { SchutzFelder, useFormularSchutz } from '@/components/forms/formular-schutz';
@@ -274,10 +276,7 @@ export function KasseFormular({
     const anschrift: SummarySection['rows'] = [
       {
         label: 'Name',
-        value:
-          [werte.salutation, werte.firstName.trim(), werte.lastName.trim()]
-            .filter(Boolean)
-            .join(' ') || 'Noch nicht ausgefüllt',
+        value: nameMitAnrede(werte.salutation, werte.firstName, werte.lastName) || 'Noch nicht ausgefüllt',
       },
     ];
     if (werte.company.trim()) anschrift.push({ label: 'Firma', value: werte.company.trim() });
@@ -470,21 +469,7 @@ export function KasseFormular({
             <h2 className="text-title font-semibold text-foreground">Kontaktdaten</h2>
           </header>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <Field label="Anrede" hint="Freiwillige Angabe." className="sm:col-span-2 sm:max-w-xs">
-              {({ id, describedBy }) => (
-                <Select
-                  id={id}
-                  aria-describedby={describedBy}
-                  value={werte.salutation}
-                  onChange={(event) => setzen('salutation', event.target.value)}
-                  autoComplete="honorific-prefix"
-                >
-                  <option value="">Keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={werte.salutation} onAendern={(wert) => setzen('salutation', wert)} className="sm:col-span-2 sm:max-w-xs" />
 
             <Field label="Vorname" required error={fehler.firstName}>
               {({ id, describedBy, invalid }) => (

@@ -15,7 +15,8 @@ import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import { freigabeMail } from './freigabe';
 import { partnerFreigabeMail } from './partner-freigabe';
 import { terminFreigabeMail } from './termin-freigabe';
-import { ANTWORT_HINWEIS, nummerBaustein, statusLink, terminZeilen, type VorlagenKontext } from './gemeinsam';
+import { ANTWORT_HINWEIS, statusLink, terminZeilen, type VorlagenKontext } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 /** Status, zu denen der Kunde eine Mail erhält. */
 export const STATUS_MIT_MAIL = ['freigegeben', 'nicht-moeglich', 'wartet-auf-kunde', 'terminiert', 'versendet', 'storniert'] as const;
@@ -92,37 +93,37 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
   }
 
   const bausteine: Baustein[] = [];
-  let betreff: string;
+  let anlass: string;
 
   switch (status) {
     // Freigabe und Absage gibt es nur bei Fotoanfragen (oben); dies ist der Rückfall für andere Vorgänge.
     case 'freigegeben':
-      betreff = `Ihre Anfrage ist freigegeben (${vorgang.reference})`;
+      anlass = 'Anfrage freigegeben';
       bausteine.push({
         art: 'absatz',
         text: 'wir haben Ihre Anfrage geprüft. Die Anfertigung ist möglich. Sie müssen jetzt nichts tun, wir melden uns mit dem nächsten Schritt.',
       });
       break;
     case 'nicht-moeglich':
-      betreff = `Ergebnis Ihrer Anfrage (${vorgang.reference})`;
+      anlass = 'Ergebnis Ihrer Anfrage';
       bausteine.push({
         art: 'absatz',
         text: 'wir haben Ihre Anfrage geprüft. Leider können wir diesen Schlüssel nicht anfertigen. Sie müssen nichts weiter tun.',
       });
       break;
     case 'wartet-auf-kunde':
-      betreff = `Wir brauchen noch etwas von Ihnen (${vorgang.reference})`;
+      anlass = 'Wir brauchen noch etwas von Ihnen';
       bausteine.push({
         art: 'absatz',
         text: 'wir brauchen noch eine Angabe oder Unterlage von Ihnen. Bitte antworten Sie einfach auf diese E-Mail.',
       });
       break;
     case 'terminiert':
-      betreff = `Ihr Termin steht (${vorgang.reference})`;
+      anlass = 'Ihr Termin steht';
       bausteine.push({ art: 'absatz', text: 'Ihr Termin ist bei uns verbindlich eingeplant.' });
       break;
     case 'versendet': {
-      betreff = `Ihre Sendung ist unterwegs (${vorgang.reference})`;
+      anlass = 'Sendung unterwegs';
       // Foto-Anfrage und Einsendung (E6-OPUS-04, G-25): Es kommen Schlüssel zurück, keine Bestellung.
       const versandText = istFotoanfrage(vorgang)
         ? istEinsendung(vorgang)
@@ -133,7 +134,7 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
       break;
     }
     case 'storniert':
-      betreff = `Ihr Auftrag wurde storniert (${vorgang.reference})`;
+      anlass = 'Auftrag storniert';
       bausteine.push({
         art: 'absatz',
         text:
@@ -142,8 +143,6 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
       });
       break;
   }
-
-  bausteine.push(nummerBaustein(vorgang));
 
   const zeilen: Array<[string, string]> = status === 'terminiert' ? terminZeilen(vorgang, kontext.firma) : [];
   if (status === 'versendet' && vorgang.shipment) {
@@ -165,5 +164,5 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
   if (!verfolgung) bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' });
   bausteine.push(ANTWORT_HINWEIS);
 
-  return baueMail({ betreff, anrede: anrede(vorgang.contact), bausteine, firma: kontext.firma, site: kontext.site });
+  return baueMail({ kopf: vorgangskopf(vorgang), anlass, anrede: anrede(vorgang.contact), bausteine, firma: kontext.firma, site: kontext.site });
 }

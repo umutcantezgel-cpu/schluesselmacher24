@@ -11,11 +11,21 @@
 
 import { formatDateTime } from '../../format';
 import { WIDERRUF_ERKLAERUNG } from '../../rechtliches/widerruf-typen';
-import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
+import { VORGANGSNUMMER_MUSTER } from '../../zahlung/neu-buchen';
+import { anrede, baueMail, type Baustein, type Mailkopf, type MailInhalt } from '../html';
 import { ANTWORT_HINWEIS, type VorlagenKontext } from './gemeinsam';
 
 /** Freie Angaben erscheinen höchstens so lang in der Mail. */
 const ANGABEN_MAX = 500;
+
+/**
+ * Kopf der Widerrufsmails. Die Nummer kommt aus einem öffentlichen Formular: Groß im Kopf und im Betreff steht sie
+ * nur in der Form unserer Vorgangsnummern; jede andere Eingabe bleibt bei den Angaben.
+ */
+function kopf(nummer: string | undefined): Mailkopf {
+  const gross = nummer?.toUpperCase() ?? '';
+  return { bereich: 'Widerruf', art: 'Erklärung', ...(VORGANGSNUMMER_MUSTER.test(gross) ? { nummer: gross } : {}) };
+}
 
 export interface WiderrufEingangDaten {
   /** Name wie eingegeben. */
@@ -71,7 +81,8 @@ export function widerrufEingang({
     ANTWORT_HINWEIS,
   );
   return baueMail({
-    betreff: 'Eingang Ihrer Widerrufserklärung',
+    kopf: kopf(nummer),
+    anlass: 'Eingang Ihrer Widerrufserklärung',
     anrede: anrede({ firstName: name }),
     bausteine,
     firma: kontext.firma,
@@ -128,7 +139,8 @@ export function betriebWiderrufEingang({
   if (angaben?.trim()) bausteine.push({ art: 'nachricht', titel: 'Angaben des Kunden', text: angaben.trim() });
   bausteine.push({ art: 'knopf', href: adminUrl, label: 'Im Backend öffnen' });
   return baueMail({
-    betreff: `Widerruf eingegangen${nummer ? `: ${nummer}` : ''}`,
+    kopf: kopf(nummer),
+    anlass: 'Widerruf eingegangen',
     anrede: 'Hallo Team,',
     bausteine,
     site: kontext.site,

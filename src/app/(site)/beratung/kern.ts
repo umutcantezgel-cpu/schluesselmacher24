@@ -6,6 +6,7 @@
  * nicht (R4, R9). Das Zeitfenster ist ein Wunsch des Kunden. Reine Funktionen ohne React.
  */
 
+import { nameMitAnrede } from '@/lib/anrede';
 import { BERATUNGSWEGE, type Beratungsweg } from '@/lib/beratung/wege';
 import type { SummarySection } from '@/lib/types';
 
@@ -111,7 +112,7 @@ export function schrittGueltig(daten: BeratungDaten, schritt: BeratungSchritt): 
 
 /** Zusammenfassung für den Vorgang: Abschnitte „Anliegen“ und „Kontakt und Rückruf“. */
 export function beratungZusammenfassung(daten: BeratungDaten, anzahlFotos = 0): SummarySection[] {
-  const name = [daten.anrede, daten.vorname, daten.nachname].map((teil) => teil.trim()).filter(Boolean).join(' ');
+  const name = nameMitAnrede(daten.anrede, daten.vorname, daten.nachname);
   const ort = [daten.postleitzahl, daten.ort].map((teil) => teil.trim()).filter(Boolean).join(' ');
 
   return [

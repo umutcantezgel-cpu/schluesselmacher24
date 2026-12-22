@@ -153,4 +153,9 @@ describe('beratungZusammenfassung', () => {
     const [, kontakt] = beratungZusammenfassung(daten({ anrede: 'Frau' }));
     expect(kontakt.rows.find((r) => r.label === 'Name')?.value).toBe('Frau Erika Muster');
   });
+
+  it('schreibt „Divers“ nicht vor den Namen (REQ-58)', () => {
+    const [, kontakt] = beratungZusammenfassung(daten({ anrede: 'Divers' }));
+    expect(kontakt.rows.find((r) => r.label === 'Name')?.value).toBe('Erika Muster');
+  });
 });

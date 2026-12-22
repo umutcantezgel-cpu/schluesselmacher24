@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { getBildstellen, getCollection, getFahrzeugkatalog, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
+import { platzDerMarke } from '@/bilder/medienstellen';
 import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
@@ -25,6 +26,7 @@ import { kontakt } from '@/lib/rechtliches/firma';
 import { ButtonLink } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { Medienbild } from '@/components/ui/medienbild';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import {
   KeyKindBadges,
@@ -90,8 +92,10 @@ export default async function MakePage(props: PageProps) {
   // Alle Modellreihen der Marke aus dem Katalog (FZ-12): gepflegte zuerst, mit Bestand, Generationen und Ziel.
   // Keine Seite je Reihe (R2, R3), keine Preise für Katalogreihen (R9).
   const modellreihen = modellreihenDerMarke(katalog, make);
-  // Foto nur vom Inhaber (E08): Ohne Foto bleibt der Bildrahmen weg, statt einen leeren Platzhalter zu zeigen (R7, R12).
+  // Foto des Inhabers (E08), sonst der Platz der Marke im Medien-Paket (REQ-02): Fahrzeug ohne Markenzeichen (R12), bis
+  // zur Lieferung die Schlüsselarten. Eine Marke ohne Foto und ohne Platz bleibt ohne Bild, nie ein leerer Rahmen.
   const markenFoto = make.image ? fotoDerStelle(make.image) : undefined;
+  const markenPlatz = platzDerMarke(make.slug);
   // Fachbegriffe zu allen Schlüsselarten der Marke (M6-T09), dieselben Sätze wie im Lexikon.
   const wissen = fahrzeugWissen(keyKindsOfMake(make), make.models.some((m) => m.requiresVehicleOnSite));
   const [toneEinordnung, toneModelle, toneReihen, toneWissen, toneWeiter] = wechselndeFlaechen(
@@ -220,10 +224,14 @@ export default async function MakePage(props: PageProps) {
             </div>
           </div>
 
-          {markenFoto && (
+          {markenFoto ? (
             <div className="lg:col-span-5">
               <Bildrahmen foto={markenFoto} ratio="4/3" sizes="(min-width: 1024px) 503px, 100vw" />
             </div>
+          ) : (
+            markenPlatz && (
+              <Medienbild id={markenPlatz} statt="L01" sizes="(min-width: 1024px) 503px, calc(100vw - 56px)" className="lg:col-span-5" />
+            )
           )}
         </div>
       </Section>

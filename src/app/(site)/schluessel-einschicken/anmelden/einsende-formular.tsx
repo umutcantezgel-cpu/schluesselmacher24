@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { FahrzeugWaehler } from '@/components/fahrzeug-auswahl/fahrzeug-waehler';
 import { FlowShell } from '@/components/flow/flow-shell';
-import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
+import { AnredeFeld } from '@/components/forms/anrede';
+import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
@@ -612,15 +613,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede (freiwillig)">
-              {({ id, describedBy }) => (
-                <Select id={id} aria-describedby={describedBy} value={data.anrede} onChange={(e) => flow.set('anrede', e.target.value)}>
-                  <option value="">Keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} />
             <Field label="Firma (freiwillig)">
               {({ id, describedBy }) => (
                 <TextInput id={id} aria-describedby={describedBy} autoComplete="organization" value={data.firma} onChange={(e) => flow.set('firma', e.target.value)} />

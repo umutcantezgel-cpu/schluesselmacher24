@@ -20,6 +20,7 @@ import {
   SCHLIESSANLAGE_QUELLE,
   TIMEFRAME_LABELS,
   UNTERLAGEN_ARTEN,
+  WERKSPROFIL,
   type ProjectData,
 } from './schliessanlage-daten';
 import { isFilled } from './schliessanlage-plan';
@@ -49,6 +50,10 @@ export const FREIE_ANGABEN_HINWEIS = 'Außerdem übermittelt';
 const gespeichertSchema = projektSchema.extend({
   quelle: z.literal(SCHLIESSANLAGE_QUELLE),
   bauformen: z.record(z.string(), z.string()).default({}),
+  // Profil zum Zeitpunkt der Anfrage (REQ-42); ältere Vorgänge haben keines und kamen im Werksprofil.
+  lieferprofil: z
+    .union([z.object({ profil: z.literal('werksprofil') }), z.object({ profil: z.literal('eigenprofil'), text: z.string() })])
+    .default(WERKSPROFIL),
 });
 
 /**
@@ -63,7 +68,7 @@ export function schliessanlageMailZeilen(
 ): Array<[string, string]> | null {
   const gelesen = gespeichertSchema.safeParse(payload);
   if (!gelesen.success) return null;
-  const { bauformen, ...rest } = gelesen.data;
+  const { bauformen, lieferprofil, ...rest } = gelesen.data;
   const d: ProjectData = { ...rest, contact: INITIAL.contact };
   const frei = freieAngaben(d);
   return [
@@ -93,7 +98,7 @@ export function schliessanlageMailZeilen(
     ['Montage', beschriftung(INSTALLATION_LABELS, d.installation)],
     ['Beratung', beschriftung(CONSULTATION_LABELS, d.consultation)],
     ['Gewünschter Zeitraum', beschriftung(TIMEFRAME_LABELS, d.timeframe)],
-    ...lieferZeilen().map((zeile): [string, string] => [zeile.label, zeile.value]),
+    ...lieferZeilen(lieferprofil).map((zeile): [string, string] => [zeile.label, zeile.value]),
     ['Unterlagen', unterlagenText(uploads)],
     ...(frei.length ? [[FREIE_ANGABEN_HINWEIS, frei.join(', ')] as [string, string]] : []),
   ];

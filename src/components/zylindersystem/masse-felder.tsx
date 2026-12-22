@@ -2,20 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { formatMillimeter } from '@/lib/format';
+import { formatCents, formatMillimeter } from '@/lib/format';
+import { aussenAufpreisCents, innenAufpreisCents } from '@/lib/zylindersystem/ab-preis';
 import {
   SYSTEM_GRENZEN,
   aussenMasse,
   innenMasseZu,
-  istSondermass,
   laengstesMass,
   massBezeichnung,
   masseBereich,
-  mitAusfuehrung,
   mitAussenmass,
-  naechstesMass,
 } from '@/lib/zylindersystem/kern';
-import { massProblem, masseGeaendertText } from '@/lib/zylindersystem/masse';
+import { hatUeberlaenge, massProblem, masseGeaendertText } from '@/lib/zylindersystem/masse';
 import type { SystemAusfuehrung, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { ohneUnpassendes } from '@/lib/zylindersystem/zubehoer';
 import { Field } from '@/components/forms/field';
@@ -27,23 +25,21 @@ import { MillimeterFeld } from './millimeter-feld';
 /*
  * Maßfelder eines Zylinders (REQ-23 bis REQ-25): Auswahllisten für Standard und verkürzte Maße, darüber hinaus das
  * Sondermaß zum Eintippen. Welche Maße es gibt, entscheidet der Fachkern (`masse.ts`): 27 mm mit beidseitiger
- * Gefahrenfunktion oder 30/32 lassen sich hier nicht wählen und auch nicht eintippen.
+ * Gefahrenfunktion oder 30/32 lassen sich hier nicht wählen und auch nicht eintippen. Der erste Zylinder startet mit
+ * „Bitte wählen“, und an jedem Maß steht sein Aufpreis (Wettbewerbs-Check, Prinzipien 1 und 2).
  */
 
 export interface MasseFelderProps<T extends SystemZylinder> {
   daten: ZylinderSystemDaten;
   ausfuehrung: SystemAusfuehrung;
   zylinder: T;
+  /** „Weiter“ gedrückt, obwohl ein Maß fehlt: Jede neue Zahl zeigt die Lücke am Feld und setzt den Fokus hinein; 0 = nie. */
+  gemeldet: number;
   /** `hinweis`: Satz, wenn mit dem Außenmaß auch das Innenmaß gerückt ist; sonst `null` oder ohne Angabe. */
   onChange: (zylinder: T, hinweis?: string | null) => void;
 }
 
 const oder = (teile: Array<string | number>) => (teile.length < 2 ? teile.join('') : `${teile.slice(0, -1).join(', ')} oder ${teile[teile.length - 1]}`);
-
-/** Fehlt noch ein Maß, das zum Eintippen offen steht? Für den Hinweis am Knopf „Weiter“. */
-export function massFehlt(z: Pick<SystemZylinder, 'aussenMm' | 'innenMm'>): boolean {
-  return z.aussenMm === 0 || z.innenMm === 0;
-}
 
 /** Verkürzte Zylinder dieser Ausführung in einem Satz; `null`, wenn es keine gibt. */
 function kurzmassText(a: SystemAusfuehrung): string | null {
@@ -67,24 +63,36 @@ function kurzmassAnderswo(daten: ZylinderSystemDaten, a: SystemAusfuehrung): str
     : null;
 }
 
-function MassAuswahl({ label, hint, werte, kurz = [], wert, onChange }: {
+/** „ · + 6,00 €“ hinter dem Maß, nichts ohne Aufpreis; ohne Preis „Preis auf Anfrage“. */
+function aufpreisText(cents: number | null): string {
+  if (cents === null) return ' · Preis auf Anfrage';
+  return cents === 0 ? '' : ` · ${cents > 0 ? '+ ' : ''}${formatCents(cents)}`;
+}
+
+function MassAuswahl({ label, hint, werte, wert, aufpreis, gemeldet, onChange }: {
   label: string;
   hint: string;
   werte: number[];
-  /** Verkürzte Maße, in der Liste gekennzeichnet. */
-  kurz?: number[];
-  wert: number | undefined;
+  /** Gewähltes Maß; 0 heißt noch keines. */
+  wert: number;
+  /** Aufpreis eines Maßes in Cent; `null` ohne Preis. */
+  aufpreis: (mm: number) => number | null;
+  gemeldet: boolean;
   onChange: (mm: number) => void;
 }) {
-  const gewaehlt = wert !== undefined && werte.includes(wert);
+  const [verlassen, setVerlassen] = useState(false);
+  const gewaehlt = werte.includes(wert);
+  // Beim Öffnen ist noch nichts falsch: Rot wird ein leeres Feld erst nach dem Verlassen oder mit „Weiter“.
+  const fehlt = !gewaehlt && (wert !== 0 || verlassen || gemeldet);
   return (
-    <Field label={label} hint={hint} required>
-      {({ id, describedBy }) => (
+    <Field label={label} hint={hint} error={fehlt ? 'Bitte wählen Sie ein Maß.' : undefined} required>
+      {({ id, describedBy, invalid }) => (
         <Select
           id={id}
           aria-describedby={describedBy}
-          invalid={!gewaehlt}
-          className="font-mono font-semibold tabular-nums text-foreground"
+          invalid={invalid}
+          onBlur={() => setVerlassen(true)}
+          className="truncate font-semibold tabular-nums text-foreground"
           value={gewaehlt ? wert : ''}
           onChange={(event) => onChange(Number(event.target.value))}
         >
@@ -92,7 +100,7 @@ function MassAuswahl({ label, hint, werte, kurz = [], wert, onChange }: {
           {werte.map((mm) => (
             <option key={mm} value={mm}>
               {formatMillimeter(mm)}
-              {kurz.includes(mm) ? ' (verkürzt)' : ''}
+              {aufpreisText(aufpreis(mm))}
             </option>
           ))}
         </Select>
@@ -101,11 +109,11 @@ function MassAuswahl({ label, hint, werte, kurz = [], wert, onChange }: {
   );
 }
 
-export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, zylinder, onChange }: MasseFelderProps<T>) {
+export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, zylinder, gemeldet, onChange }: MasseFelderProps<T>) {
   const [sonderGewaehlt, setSonderGewaehlt] = useState(false);
   const felder = useRef<HTMLDivElement>(null);
   const fokusFolgt = useRef(false);
-  const sonder = sonderGewaehlt || massFehlt(zylinder) || istSondermass(a, zylinder.aussenMm, zylinder.innenMm);
+  const sonder = sonderGewaehlt || hatUeberlaenge(a, zylinder.aussenMm, zylinder.innenMm);
   const innenListe = a.innenMm;
   const laengstes = laengstesMass(a);
   const { sondermassMaxMm } = SYSTEM_GRENZEN;
@@ -131,6 +139,10 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
     felder.current?.querySelector<HTMLElement>(sonder ? 'input' : 'select')?.focus();
   }, [sonder]);
 
+  useEffect(() => {
+    if (gemeldet > 0) felder.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [gemeldet]);
+
   function sondermassEingeben() {
     fokusFolgt.current = true;
     setSonderGewaehlt(true);
@@ -147,20 +159,16 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
     onChange(ohneUnpassendes(daten, { ...zylinder, ...masse }));
   }
 
+  /**
+   * Zurück zur Liste: Maße, die in ihr stehen, bleiben. Alle anderen sind wieder zu wählen; aus einem Sondermaß 95 wird
+   * nie still ein bestellbares 80 (REQ-24).
+   */
   function zurueckZurListe() {
     fokusFolgt.current = true;
     setSonderGewaehlt(false);
-    onChange(
-      mitAusfuehrung(
-        daten,
-        {
-          ...zylinder,
-          aussenMm: naechstesMass(a.aussenMm, zylinder.aussenMm),
-          ...(innenListe ? { innenMm: naechstesMass(innenListe, zylinder.innenMm ?? zylinder.aussenMm) } : {}),
-        },
-        a.id,
-      ),
-    );
+    const aussenMm = aussenMasse(a).includes(zylinder.aussenMm) ? zylinder.aussenMm : 0;
+    const innenMm = zylinder.innenMm !== undefined && innenMasseZu(a, aussenMm).includes(zylinder.innenMm) ? zylinder.innenMm : 0;
+    onChange(ohneUnpassendes(daten, { ...zylinder, aussenMm, ...(innenListe ? { innenMm } : {}) }));
   }
 
   return (
@@ -172,6 +180,7 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
             hint={`Höchstens ${formatMillimeter(sondermassMaxMm)}${festHinweis}`}
             wert={zylinder.aussenMm}
             fehler={fehlerVon(a.aussenMm, zylinder.aussenMm)}
+            gemeldet={gemeldet > 0}
             pflicht
             onChange={(aussenMm) => tippen({ aussenMm })}
           />
@@ -180,8 +189,9 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
             label={massBezeichnung(a, 'aussen')}
             hint={`${aussenHinweis}${festHinweis}`}
             werte={aussenMasse(a)}
-            kurz={kurzAussen}
             wert={zylinder.aussenMm}
+            aufpreis={(mm) => aussenAufpreisCents(daten, a, mm)}
+            gemeldet={gemeldet > 0}
             onChange={aussenWaehlen}
           />
         )}
@@ -191,6 +201,7 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
             hint={`Höchstens ${formatMillimeter(sondermassMaxMm)}`}
             wert={zylinder.innenMm ?? 0}
             fehler={fehlerVon(innenListe, zylinder.innenMm ?? 0)}
+            gemeldet={gemeldet > 0}
             pflicht
             onChange={(innenMm) => tippen({ innenMm })}
           />
@@ -199,7 +210,9 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
             label={massBezeichnung(a, 'innen')}
             hint={`Möglich: ${kurzInnen(a, zylinder.aussenMm)}`}
             werte={innenMasseZu(a, zylinder.aussenMm)}
-            wert={zylinder.innenMm}
+            wert={zylinder.innenMm ?? 0}
+            aufpreis={(mm) => innenAufpreisCents(daten, a, zylinder.aussenMm, mm)}
+            gemeldet={gemeldet > 0}
             onChange={(innenMm) => onChange({ ...zylinder, innenMm })}
           />
         ))}

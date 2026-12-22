@@ -79,6 +79,18 @@ describe('Übersicht Schlüssel nach Code', () => {
     }
   });
 
+  it('zeigt mit und ohne Produkte die vier Schlösser als Bild, nie einen leeren Rahmen (REQ-19)', async () => {
+    for (const staende of [[], ['lieferbar']] as Verfuegbarkeit[][]) {
+      zustand.lines = mit(...staende);
+      const html = await seite();
+      const reihe = html.slice(html.indexOf('Typische Schlösser mit Code'), html.indexOf('Symbolbilder'));
+      expect([...reihe.matchAll(/data-medienplatz="(M\d{2})"/g)].map((m) => m[1]), staende.join()).toEqual(['M01', 'M02', 'M03', 'M04']);
+      expect(reihe.match(/<img [^>]*alt="[^"]+"/g), staende.join()).toHaveLength(4);
+      for (const name of ['Haustür', 'Briefkasten', 'Vorhangschloss', 'Spind']) expect(reihe).toContain(`>${name}</p>`);
+      expect(html.split('Typische Schlösser mit Code')).toHaveLength(2);
+    }
+  });
+
   it('mit lieferbarem Produkt: Kaufablauf aus den Rubrikdaten', async () => {
     zustand.lines = mit('lieferbar');
     const html = await seite();

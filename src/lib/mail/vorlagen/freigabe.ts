@@ -18,7 +18,8 @@ import { gewuenschteStueckzahl } from '../../foto-freigabe';
 import { zahlungEingegangen } from '../../partner/vermittlung';
 import type { BusinessRecord } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
-import { ANTWORT_HINWEIS, nummerBaustein, ohneSchraegstrich, statusLink, type VorlagenKontext } from './gemeinsam';
+import { ANTWORT_HINWEIS, ohneSchraegstrich, statusLink, type VorlagenKontext } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export type FreigabeErgebnis = 'freigegeben' | 'nicht-moeglich' | 'wartet-auf-kunde';
 
@@ -118,7 +119,6 @@ function freigegeben({ vorgang, nachricht, kontext, zahlungsLink, einsendeAnschr
         ? 'wir haben Ihren eingeschickten Schlüssel geprüft. Wir können die Kopien anfertigen.'
         : 'wir haben Ihre Fotos geprüft. Wir können Ihren Schlüssel nach Ihrer Vorlage anfertigen.',
     },
-    nummerBaustein(vorgang),
     { art: 'felder', zeilen: felder },
     ...nachrichten(freigabe.note, nachricht, 'Hinweis zur Freigabe'),
   ];
@@ -170,7 +170,8 @@ function freigegeben({ vorgang, nachricht, kontext, zahlungsLink, einsendeAnschr
   bausteine.push(ANTWORT_HINWEIS);
 
   return baueMail({
-    betreff: `${einsendung ? 'Ihre Einsendung' : 'Ihre Anfrage'} ist freigegeben (${vorgang.reference})`,
+    kopf: vorgangskopf(vorgang),
+    anlass: `${einsendung ? 'Einsendung' : 'Anfrage'} freigegeben`,
     vorschau: preis
       ? `Anfertigung möglich, Preis ${formatCents(preis)}. Mit der Zahlung erteilen Sie den Auftrag.`
       : 'Anfertigung möglich. Den Preis nennen wir Ihnen gesondert.',
@@ -191,7 +192,6 @@ function nichtMoeglich({ vorgang, nachricht, kontext }: FreigabeMailDaten): Mail
         `vielen Dank für Ihre ${einsendung ? 'Einsendung' : 'Anfrage und Ihre Fotos'}. Wir haben Ihren Schlüssel sorgfältig geprüft. Leider können `
         + 'wir ihn nicht nach Ihrer Vorlage anfertigen.',
     },
-    nummerBaustein(vorgang),
     ...nachrichten(vorgang.approval?.note, nachricht, 'Begründung'),
     {
       art: 'absatz',
@@ -209,7 +209,8 @@ function nichtMoeglich({ vorgang, nachricht, kontext }: FreigabeMailDaten): Mail
     ANTWORT_HINWEIS,
   ];
   return baueMail({
-    betreff: `Ergebnis Ihrer Anfrage (${vorgang.reference})`,
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Ergebnis Ihrer Anfrage',
     vorschau: 'Wir haben Ihre Anfrage geprüft.',
     anrede: anrede(vorgang.contact),
     bausteine,
@@ -228,7 +229,6 @@ function rueckfrage({ vorgang, nachricht, kontext }: FreigabeMailDaten): MailInh
         ? 'für die Prüfung Ihres Schlüssels brauchen wir noch eine Angabe von Ihnen.'
         : 'für die Prüfung Ihres Schlüssels brauchen wir noch etwas von Ihnen, etwa ein weiteres Foto oder eine Angabe.',
     },
-    nummerBaustein(vorgang),
     text
       ? { art: 'nachricht', titel: 'Unsere Rückfrage', text: text.slice(0, 4000) }
       : { art: 'absatz', text: 'Was genau wir brauchen, besprechen wir gern mit Ihnen.' },
@@ -244,7 +244,8 @@ function rueckfrage({ vorgang, nachricht, kontext }: FreigabeMailDaten): MailInh
     { art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' },
   ];
   return baueMail({
-    betreff: `Rückfrage zu Ihrer Anfrage (${vorgang.reference})`,
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Rückfrage zu Ihrer Anfrage',
     vorschau: 'Für die Prüfung brauchen wir noch eine Angabe von Ihnen.',
     anrede: anrede(vorgang.contact),
     bausteine,

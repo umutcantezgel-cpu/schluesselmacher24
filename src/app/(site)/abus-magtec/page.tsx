@@ -38,6 +38,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Medienbild } from '@/components/ui/medienbild';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { SeitenMotiv } from '@/components/ui/motivbild';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
@@ -57,6 +58,9 @@ import { ModulzylinderAussen, ModulzylinderSchnitt } from '@/components/zylinder
 
 const ROUTE = 'abus-magtec';
 const NAME = 'ABUS Magtec.1500';
+
+/** Breite der Schnittansicht für die Bilder des Medien-Pakets. */
+const SCHNITT_SIZES = '(min-width: 1024px) 700px, calc(100vw - 56px)';
 
 /** ABUS Bravus (REQ-25): nur sachlich genannt, ohne eigenes Angebot; der Weg ist die Anfrage. */
 const BRAVUS_ANFRAGE = '/service-und-termin/anfrage?thema=gleichschliessende-zylinder&artikel=ABUS%20Bravus';
@@ -283,9 +287,15 @@ export default async function AbusMagtecSeite() {
         {/* Modularer Aufbau (REQ-25): Zeichnung ohne Stifte, denn Magtec arbeitet mit Magnettechnologie im Schlüssel. */}
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
           <SchnittAnsicht
-            aussen={<ModulzylinderAussen title="Modularer Doppelzylinder von der Seite, in der Mitte der Schließbart." />}
+            aussen={
+              <Medienbild id="Z02" sizes={SCHNITT_SIZES} ohneZeile>
+                <ModulzylinderAussen title="Modularer Doppelzylinder von der Seite, in der Mitte der Schließbart." />
+              </Medienbild>
+            }
             schnitt={
-              <ModulzylinderSchnitt title="Derselbe Doppelzylinder im Schnitt: Module zu beiden Seiten sitzen auf einem durchgehenden Steg aus Stahl." />
+              <Medienbild id="Z02-X" sizes={SCHNITT_SIZES} ohneZeile>
+                <ModulzylinderSchnitt title="Derselbe Doppelzylinder im Schnitt: Module zu beiden Seiten sitzen auf einem durchgehenden Steg aus Stahl." />
+              </Medienbild>
             }
             unterschrift="Schema, nicht maßstäblich."
             className="lg:col-span-7"

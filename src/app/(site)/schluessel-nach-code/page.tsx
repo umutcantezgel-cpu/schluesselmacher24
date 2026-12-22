@@ -29,6 +29,7 @@ import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
 import { CodeAnfrageKnopf } from './code-anfrage-knopf';
 import { CodeFundstelleAbschnitt } from './code-fundstelle-abschnitt';
+import { CodeSchloesser } from './code-schloesser';
 import { anfrageAblauf } from './ablauf';
 
 const ROUTE = 'schluessel-nach-code';
@@ -179,31 +180,36 @@ export default async function SchluesselNachCodePage() {
       {ohneProdukte ? (
         /* Leerzustand (A-046): Ohne Codeprodukte prüfen wir den Code auf Anfrage. Die Seite sagt nur, was heute gilt (L-15, L-16). */
         <Section id="codelinien" tight labelledBy="trefferliste-titel">
-          <SectionHeading
-            id="trefferliste-titel"
-            title="Code anfragen"
-            lead={
-              page?.intro
-              ?? 'Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code fertigen wir den passenden Schlüssel.'
-            }
-          />
-          <div role="note" className="mt-8 flex max-w-measure items-start gap-3 border-t border-border pt-6">
-            <GlyphInfo size={18} className="mt-1 shrink-0 text-foreground-muted" />
-            <div className="min-w-0">
-              <p className="text-body font-semibold text-foreground">Direkt bestellen können Sie hier derzeit nicht.</p>
-              <p className="mt-2 text-body text-foreground-muted">
-                Wir prüfen Ihren Code auf Anfrage. Nennen Sie uns den Hersteller,
-                den Code genau wie aufgedruckt und die Stückzahl. Ein Foto von Schlüssel oder Schloss hilft
-                uns, ist aber freiwillig. Außerdem bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen.
-                So schützen wir Ihr Schloss vor Unbefugten. Wir melden uns mit einem Angebot oder einer Rückfrage.
-              </p>
-              <div className="mt-6">
-                <CodeAnfrageKnopf pfeil>
-                  Code anfragen
-                </CodeAnfrageKnopf>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
+            <div className="min-w-0 lg:col-span-7">
+              <SectionHeading
+                id="trefferliste-titel"
+                title="Code anfragen"
+                lead={
+                  page?.intro
+                  ?? 'Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code fertigen wir den passenden Schlüssel.'
+                }
+              />
+              <div role="note" className="mt-8 flex max-w-measure items-start gap-3 border-t border-border pt-6">
+                <GlyphInfo size={18} className="mt-1 shrink-0 text-foreground-muted" />
+                <div className="min-w-0">
+                  <p className="text-body font-semibold text-foreground">Direkt bestellen können Sie hier derzeit nicht.</p>
+                  <p className="mt-2 text-body text-foreground-muted">
+                    Wir prüfen Ihren Code auf Anfrage. Nennen Sie uns den Hersteller,
+                    den Code genau wie aufgedruckt und die Stückzahl. Ein Foto von Schlüssel oder Schloss hilft
+                    uns, ist aber freiwillig. Außerdem bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen.
+                    So schützen wir Ihr Schloss vor Unbefugten. Wir melden uns mit einem Angebot oder einer Rückfrage.
+                  </p>
+                  <div className="mt-6">
+                    <CodeAnfrageKnopf pfeil>
+                      Code anfragen
+                    </CodeAnfrageKnopf>
+                  </div>
+                </div>
+                <KleineZeichnung bildId="DE-05" groesse={120} className="ml-auto" />
               </div>
             </div>
-            <KleineZeichnung bildId="DE-05" groesse={120} className="ml-auto" />
+            <CodeSchloesser className="lg:col-span-5" />
           </div>
         </Section>
       ) : (
@@ -231,6 +237,7 @@ export default async function SchluesselNachCodePage() {
             Code anfragen
           </Link>
         </p>
+        <CodeSchloesser nebeneinander className="mt-10" />
       </Section>
         </>
       )}

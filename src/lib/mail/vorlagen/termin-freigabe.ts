@@ -7,7 +7,8 @@
 import { ERST_MIT_BUCHUNG, anfrageKurz, baujahrGueltig, baujahrText, freigabeZeilen } from '../../autoschluessel-anfrage';
 import type { BusinessRecord } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
-import { ANTWORT_HINWEIS, nummerBaustein, statusLink, type VorlagenKontext } from './gemeinsam';
+import { ANTWORT_HINWEIS, statusLink, type VorlagenKontext } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 export interface TerminFreigabeDaten {
   vorgang: BusinessRecord;
@@ -24,33 +25,31 @@ export function terminFreigabeMail({ vorgang, ergebnis, nachricht, kontext, term
   const zusatz = nachricht?.trim();
   const kurz = anfrageKurz(vorgang.summary);
   const bausteine: Baustein[] = [];
-  let betreff: string;
 
   if (ergebnis === 'nicht-moeglich') {
-    betreff = `Ergebnis Ihrer Anfrage (${vorgang.reference})`;
-    bausteine.push(
-      {
-        art: 'absatz',
-        text: 'wir haben Ihre Anfrage geprüft. Leider können wir diesen Auftrag nicht ausführen. Ihnen entstehen keine Kosten, Sie müssen nichts weiter tun.',
-      },
-      nummerBaustein(vorgang),
-    );
+    bausteine.push({
+      art: 'absatz',
+      text: 'wir haben Ihre Anfrage geprüft. Leider können wir diesen Auftrag nicht ausführen. Ihnen entstehen keine Kosten, Sie müssen nichts weiter tun.',
+    });
     const begruendung = zusatz || hinweis;
     if (begruendung) bausteine.push({ art: 'nachricht', titel: 'Begründung', text: begruendung.slice(0, 4000) });
     bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' }, ANTWORT_HINWEIS);
-    return baueMail({ betreff, anrede: anrede(vorgang.contact), bausteine, firma: kontext.firma, site: kontext.site });
+    return baueMail({
+      kopf: vorgangskopf(vorgang),
+      anlass: 'Ergebnis Ihrer Anfrage',
+      anrede: anrede(vorgang.contact),
+      bausteine,
+      firma: kontext.firma,
+      site: kontext.site,
+    });
   }
 
-  betreff = `Ihre Anfrage ${vorgang.reference} ist geprüft: Termin jetzt buchen`;
-  bausteine.push(
-    {
-      art: 'absatz',
-      text:
-        'wir haben Ihre Anfrage geprüft und können den Auftrag ausführen. Hier finden Sie den verbindlichen Preis '
-        + 'und Ihren persönlichen Link zur Terminbuchung.',
-    },
-    nummerBaustein(vorgang),
-  );
+  bausteine.push({
+    art: 'absatz',
+    text:
+      'wir haben Ihre Anfrage geprüft und können den Auftrag ausführen. Hier finden Sie den verbindlichen Preis '
+      + 'und Ihren persönlichen Link zur Terminbuchung.',
+  });
   const zeilen: Array<[string, string]> = [];
   if (kurz.leistung) zeilen.push(['Leistung', kurz.leistung]);
   if (kurz.fahrzeug) zeilen.push(['Fahrzeug', kurz.fahrzeug]);
@@ -75,8 +74,9 @@ export function terminFreigabeMail({ vorgang, ergebnis, nachricht, kontext, term
   }
   bausteine.push(ANTWORT_HINWEIS);
   return baueMail({
-    betreff,
-    vorschau: `Anfrage ${vorgang.reference}: verbindlicher Preis und Link zur Terminbuchung.`,
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Anfrage geprüft, Termin jetzt buchen',
+    vorschau: 'Verbindlicher Preis und Ihr persönlicher Link zur Terminbuchung.',
     anrede: anrede(vorgang.contact),
     bausteine,
     firma: kontext.firma,

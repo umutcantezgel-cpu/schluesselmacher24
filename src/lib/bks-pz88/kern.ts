@@ -47,7 +47,6 @@ export {
   masseBereich,
   masseText,
   mitAusfuehrung,
-  naechstesMass,
   neueUid,
   neuerZylinder,
   preisAufstellung,

@@ -9,13 +9,13 @@ import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import {
   ANTWORT_HINWEIS,
   ART_LABEL,
-  nummerBaustein,
   ohneSchraegstrich,
   statusLink,
   terminZeilen,
   zahlungsZeilen,
   type VorlagenKontext,
 } from './gemeinsam';
+import { vorgangskopf } from './herkunft';
 
 interface ZahlungsDaten {
   vorgang: BusinessRecord;
@@ -42,7 +42,6 @@ export function kundeBezahlt({ vorgang, kontext }: ZahlungsDaten): MailInhalt {
         + 'melden uns, sobald es Neuigkeiten gibt.';
   const bausteine: Baustein[] = [
     { art: 'absatz', text: einleitung },
-    nummerBaustein(vorgang),
     { art: 'felder', zeilen: [...terminZeilen(vorgang, kontext.firma), ...zahlungsZeilen(vorgang)] },
   ];
   // Fotoanfrage mit Einsendung: Gefertigt wird, sobald das Original da ist.
@@ -57,8 +56,8 @@ export function kundeBezahlt({ vorgang, kontext }: ZahlungsDaten): MailInhalt {
   }
   bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand abrufen' }, ANTWORT_HINWEIS);
   return baueMail({
-    betreff: `Zahlung erhalten (${vorgang.reference})`,
-    vorschau: foto ? 'Ihre Zahlung ist eingegangen, Ihr Auftrag ist erteilt.' : 'Ihre Zahlung ist eingegangen.',
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Zahlung erhalten',
     anrede: anrede(vorgang.contact),
     bausteine,
     firma: kontext.firma,
@@ -79,13 +78,14 @@ export function betriebBezahlt({ vorgang, kontext, adminUrl }: ZahlungsDaten & {
       + (vorgang.approval?.sendInRequired ? ' Der Originalschlüssel muss noch eingesendet werden.' : '')
     : 'zu diesem Vorgang ist die Online-Zahlung eingegangen.';
   return baueMail({
-    betreff: `Bezahlt: ${foto ? 'Schlüssel nach Vorlage' : ART_LABEL[vorgang.kind]} ${vorgang.reference}`,
+    kopf: vorgangskopf(vorgang),
+    anlass: `${ART_LABEL[vorgang.kind]} bezahlt`,
     anrede: 'Hallo Team,',
     bausteine: [
       { art: 'absatz', text: einleitung },
       {
         art: 'felder',
-        zeilen: [['Vorgangsnummer', vorgang.reference], ['Art', ART_LABEL[vorgang.kind]], ...terminZeilen(vorgang, kontext.firma), ...zahlungsZeilen(vorgang)],
+        zeilen: [['Art', ART_LABEL[vorgang.kind]], ...terminZeilen(vorgang, kontext.firma), ...zahlungsZeilen(vorgang)],
       },
       { art: 'knopf', href: adminUrl, label: 'Im Backend öffnen' },
     ],
@@ -111,30 +111,24 @@ export function kundeNichtAbgeschlossen({
     ? `Über den persönlichen Link aus unserer E-Mail zur Freigabe Ihrer Anfrage ${anfrageNummer} können Sie neu buchen.`
     : null;
   if (partnerTermin) {
-    bausteine.push(
-      {
-        art: 'absatz',
-        text: terminFreigegeben
-          ? PARTNER_NICHT_ZUSTANDE
-          : 'die Zahlung des Gesamtbetrags zu Ihrem Auftrag ist nicht bei uns eingegangen. Wir melden uns bei Ihnen.',
-      },
-      nummerBaustein(vorgang),
-    );
+    bausteine.push({
+      art: 'absatz',
+      text: terminFreigegeben
+        ? PARTNER_NICHT_ZUSTANDE
+        : 'die Zahlung des Gesamtbetrags zu Ihrem Auftrag ist nicht bei uns eingegangen. Wir melden uns bei Ihnen.',
+    });
     if (terminFreigegeben && ueberFreigabeLink) {
       bausteine.push({ art: 'absatz', text: ueberFreigabeLink });
     } else if (terminFreigegeben) {
       bausteine.push({ art: 'knopf', href: `${ohneSchraegstrich(kontext.site)}${neuBuchenHref(vorgang)}`, label: 'Neu buchen' });
     }
   } else if (istPartnerAnfrage(vorgang)) {
-    bausteine.push(
-      {
-        art: 'absatz',
-        text:
-          'die Zahlung zu Ihrem freigegebenen Auftrag wurde nicht abgeschlossen. Über den persönlichen Link aus '
-          + 'unserer E-Mail zur Freigabe können Sie weiter bezahlen. Verbindlich wird der Auftrag erst mit Ihrer Zahlung.',
-      },
-      nummerBaustein(vorgang),
-    );
+    bausteine.push({
+      art: 'absatz',
+      text:
+        'die Zahlung zu Ihrem freigegebenen Auftrag wurde nicht abgeschlossen. Über den persönlichen Link aus '
+        + 'unserer E-Mail zur Freigabe können Sie weiter bezahlen. Verbindlich wird der Auftrag erst mit Ihrer Zahlung.',
+    });
   } else if (vorgang.kind === 'termin') {
     bausteine.push({
       art: 'absatz',
@@ -143,7 +137,7 @@ export function kundeNichtAbgeschlossen({
           + 'deshalb wieder freigegeben. Sie können gern einen neuen Termin buchen.'
         : 'die Anzahlung für Ihren Termin ist nicht bei uns eingegangen. Wir melden uns bei Ihnen.',
     });
-    bausteine.push(nummerBaustein(vorgang), { art: 'felder', zeilen: terminZeilen(vorgang, kontext.firma) });
+    bausteine.push({ art: 'felder', zeilen: terminZeilen(vorgang, kontext.firma) });
     if (terminFreigegeben && ueberFreigabeLink) {
       bausteine.push({ art: 'absatz', text: ueberFreigabeLink });
     } else if (terminFreigegeben) {
@@ -151,30 +145,25 @@ export function kundeNichtAbgeschlossen({
     }
   } else if (istFotoanfrage(vorgang)) {
     // Der Link aus der Freigabe-Mail ersetzt den aus der Eingangsbestätigung.
-    bausteine.push(
-      {
-        art: 'absatz',
-        text:
-          'die Zahlung zu Ihrer freigegebenen Anfrage wurde nicht abgeschlossen. Die Freigabe bleibt bestehen. Über den '
-          + 'persönlichen Link aus unserer E-Mail zur Freigabe können Sie jederzeit weiter bezahlen. '
-          + 'Erst mit der Zahlung erteilen Sie den Auftrag.',
-      },
-      nummerBaustein(vorgang),
-    );
+    bausteine.push({
+      art: 'absatz',
+      text:
+        'die Zahlung zu Ihrer freigegebenen Anfrage wurde nicht abgeschlossen. Die Freigabe bleibt bestehen. Über den '
+        + 'persönlichen Link aus unserer E-Mail zur Freigabe können Sie jederzeit weiter bezahlen. '
+        + 'Erst mit der Zahlung erteilen Sie den Auftrag.',
+    });
   } else {
-    bausteine.push(
-      {
-        art: 'absatz',
-        text:
-          'Ihre Zahlung wurde nicht abgeschlossen. Ihre Angaben bleiben gespeichert. Über den persönlichen Link '
-          + 'aus Ihrer Eingangsbestätigung können Sie jederzeit weiter bezahlen.',
-      },
-      nummerBaustein(vorgang),
-    );
+    bausteine.push({
+      art: 'absatz',
+      text:
+        'Ihre Zahlung wurde nicht abgeschlossen. Ihre Angaben bleiben gespeichert. Über den persönlichen Link '
+        + 'aus Ihrer Eingangsbestätigung können Sie jederzeit weiter bezahlen.',
+    });
   }
   bausteine.push(ANTWORT_HINWEIS);
   return baueMail({
-    betreff: `Zahlung nicht abgeschlossen (${vorgang.reference})`,
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Zahlung nicht abgeschlossen',
     anrede: anrede(vorgang.contact),
     bausteine,
     firma: kontext.firma,
@@ -185,7 +174,8 @@ export function kundeNichtAbgeschlossen({
 /** Erstattung veranlasst (ganz oder teilweise). */
 export function kundeErstattet({ vorgang, kontext, betragCent }: ZahlungsDaten & { betragCent: number }): MailInhalt {
   return baueMail({
-    betreff: `Erstattung veranlasst (${vorgang.reference})`,
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Erstattung veranlasst',
     anrede: anrede(vorgang.contact),
     bausteine: [
       {
@@ -194,7 +184,6 @@ export function kundeErstattet({ vorgang, kontext, betragCent }: ZahlungsDaten &
           `wir haben eine Erstattung über ${formatCents(betragCent)} veranlasst. Je nach Zahlart dauert es einige `
           + 'Tage, bis der Betrag auf Ihrem Konto erscheint.',
       },
-      nummerBaustein(vorgang),
       ANTWORT_HINWEIS,
     ],
     firma: kontext.firma,

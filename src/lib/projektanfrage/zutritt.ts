@@ -8,6 +8,7 @@
 
 import { z } from 'zod';
 
+import { nameMitAnrede } from '../anrede';
 import { formatNumber } from '../format';
 import type { ContactDetails, InfoHint, SummarySection, UploadRef } from '../types';
 import { FREIE_ANGABEN_HINWEIS } from './schliessanlage';
@@ -690,7 +691,7 @@ export function buildAnswerSummary(data: ZutrittData, dateien: ZutrittDateien = 
 }
 
 export function buildContactSummary(data: ZutrittData): SummarySection {
-  const name = [data.anrede, data.vorname, data.nachname].filter(Boolean).join(' ').trim();
+  const name = nameMitAnrede(data.anrede, data.vorname, data.nachname);
   const ort = [data.plz.trim(), data.ort.trim()].filter(Boolean).join(' ');
   return {
     title: 'Kontakt',

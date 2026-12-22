@@ -10,6 +10,7 @@ import {
 } from '@/lib/client-state';
 
 import { SchrittHistorie, browserFenster } from './schritt-historie';
+import { useSchrittMessung } from './schritt-messung';
 
 export interface FlowStep {
   /** Stabile Kennung des Schrittes. */
@@ -227,6 +228,9 @@ export function useFlow<T extends object>(options: UseFlowOptions<T>): FlowState
     relevantSteps.findIndex((s) => s.id === current.stepId),
   );
   const step = relevantSteps[stepIndex] ?? relevantSteps[0] ?? steps[0];
+
+  // Schritte und Abbrüche für die Statistik, nur nach Einwilligung (REQ-57).
+  useSchrittMessung(storageKey, { ablauf: id, schritt: step?.id ?? '', nummer: stepIndex + 1, anzahl: relevantSteps.length });
 
   // Stand für den popstate-Hörer; nach jedem Rendern aktuell (siehe unten).
   const lage = useRef({ current, step, relevantSteps, validate, persist });

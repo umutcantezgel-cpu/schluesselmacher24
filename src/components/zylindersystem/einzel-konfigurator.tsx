@@ -55,14 +55,16 @@ export function SystemEinzelKonfigurator({ daten, messhilfe, hilfe, sonderanfrag
 
   return (
     <SystemAblauf daten={daten} flow={flow} bestellung={bestellung} ansicht={ansicht} abschluss={abschluss} hilfe={hilfe}>
-      {({ bloecke }) => (
+      {({ bloecke }, luecke) => (
         <ZylinderListe
           daten={daten}
           weg="einzel"
           zylinder={zylinder}
           hoechstens={SYSTEM_GRENZEN.einzelZylinder}
           messhilfe={messhilfe}
+          hilfe={hilfe}
           sonderanfrage={sonderanfrage}
+          luecke={luecke}
           vervollstaendigen={(z) => ({ ...z, schluessel: startSchluessel(daten.regeln) })}
           betrag={(index) => summeText(bloecke[index])}
           zusatz={(index) => `Schlüssel: ${schluesselText('einzel', bloecke[index].schluessel)}`}

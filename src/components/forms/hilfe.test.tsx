@@ -55,9 +55,10 @@ describe('Hilfeblock in den Formularen (FA-QA-02)', () => {
 
   it('„Rückruf erbitten“ lädt die Seite neu (<a>), damit die Warnung vor dem Verlassen greift', () => {
     const html = renderToStaticMarkup(<HilfeBlock hilfe={HILFE} spaeter mitDateien />);
-    expect(html).toContain(`<a href="${RUECKRUF_HREF}"`);
+    // Ohne das Attribut wechselte die Übergangsblende innerhalb der App (uebergang.ts) und die Warnung bliebe aus.
+    expect(html).toContain(`<a href="${RUECKRUF_HREF}" data-volle-navigation=""`);
     const fehler = renderToStaticMarkup(<AbsendeFehler fehler="x" />);
-    expect(fehler).toContain(`<a href="${RUECKRUF_HREF}"`);
+    expect(fehler).toContain(`<a href="${RUECKRUF_HREF}" data-volle-navigation=""`);
   });
 
   it('im Rückrufformular selbst ohne Rückruf-Verweis', () => {

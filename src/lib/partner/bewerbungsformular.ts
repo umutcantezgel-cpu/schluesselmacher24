@@ -8,6 +8,7 @@
  * laden diese Datei.
  */
 
+import { nameMitAnrede } from '../anrede';
 import type { SummarySection } from '../types';
 
 import { auftragsartName, istPartnerLeistung, PARTNER_LEISTUNGEN_LISTE, type PartnerLeistung } from './leistungen';
@@ -229,7 +230,7 @@ export function bewerbungZusammenfassung(b: PartnerBewerbung, kontakt: Bewerbung
       title: 'Betrieb',
       rows: [
         { label: 'Firma', value: b.firma },
-        { label: 'Ansprechpartner', value: [kontakt.salutation, kontakt.firstName, kontakt.lastName].filter(Boolean).join(' ') || '—' },
+        { label: 'Ansprechpartner', value: nameMitAnrede(kontakt.salutation, kontakt.firstName, kontakt.lastName) || '—' },
         { label: 'E-Mail', value: kontakt.email?.trim() || '—' },
         { label: 'Telefon', value: kontakt.phone?.trim() || '—' },
       ],

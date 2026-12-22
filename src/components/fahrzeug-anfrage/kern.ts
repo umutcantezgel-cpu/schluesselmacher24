@@ -16,6 +16,7 @@ import {
   type FormularKlasse,
   type RollerNachweis,
 } from '@/lib/fahrzeuge/anfrage-klassen';
+import { nameMitAnrede } from '@/lib/anrede';
 import { hatNutzbareDatei, uploadGescheitert, type DateiStand } from '@/components/forms/upload-stand';
 import { fahrzeuglisteZeile, fahrzeugPayload, reiheAusAdresse, reiheImKatalog, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { LIEFERLAND } from '@/lib/kasse';
@@ -487,7 +488,7 @@ export function zusammenfassung(klasse: FormularKlasse, daten: FahrzeugAnfrageDa
     {
       title: 'Kontakt',
       rows: [
-        { label: 'Name', value: [daten.anrede.trim(), daten.vorname.trim(), daten.nachname.trim()].filter(Boolean).join(' ') },
+        { label: 'Name', value: nameMitAnrede(daten.anrede, daten.vorname, daten.nachname) },
         { label: 'E-Mail', value: daten.email.trim() },
         { label: 'Telefon', value: daten.telefon.trim() },
         { label: 'Anschrift', value: anschrift || 'keine Angabe' },

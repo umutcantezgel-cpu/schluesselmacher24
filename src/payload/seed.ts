@@ -1060,6 +1060,8 @@ const GLOBAL_ERGAENZUNGEN = {
     'erreichbarkeit.zeilen',
     // A-166: Die Datenbank der Produktion bestand vor dem Feld; ohne Ergänzung bliebe der WhatsApp-Knopf aus.
     'firma.whatsapp',
+    // REQ-42: Der Text zum Eigenprofil fehlt hier mit Absicht, ihn schreibt nur der Inhaber.
+    'schliessanlagen.profil',
   ],
   zylinderkatalog: [] as string[],
   zylindersysteme: [] as string[],

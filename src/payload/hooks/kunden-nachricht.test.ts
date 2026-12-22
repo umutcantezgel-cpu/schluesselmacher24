@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { mailVerlaufText, MAILTEXT_HOECHSTENS, sendeVorlage } from '../../lib/mail/versand';
-import { NACHRICHT_MELDUNG, NACHRICHT_VORLAGEN, nachrichtPruefen, vorlageFuer } from '../../lib/mail/nachricht-vorlagen';
+import { NACHRICHT_GRENZEN, NACHRICHT_MELDUNG, NACHRICHT_VORLAGEN, nachrichtPruefen, vorlageFuer } from '../../lib/mail/nachricht-vorlagen';
 import { kundenNachricht } from '../../lib/mail/vorlagen/nachricht';
 import { vorgangZuSeite } from '../../lib/data/payload-mapping';
 import type { Vorgaenge } from '../../payload-types';
@@ -81,12 +81,14 @@ describe('Nachricht an den Kunden', () => {
     expect(antwort.status).toBe(200);
     expect(gesendet).toHaveLength(1);
     expect(gesendet[0].to).toEqual(['erika@example.org']);
-    expect(gesendet[0].subject).toBe('Rückfrage zu Ihrem Auftrag');
+    // Der Bereich steht vor dem Betreff des Teams, die Vorgangsnummer dahinter (REQ-55).
+    const betreff = 'Schlüssel nach Code: Rückfrage zu Ihrem Auftrag (SM24-B-2026-0061)';
+    expect(gesendet[0].subject).toBe(betreff);
     expect(gesendet[0].text).toContain('Welche Farbe soll der Anhänger haben?');
 
     const geschrieben = update.mock.calls[0][0].data as Partial<Vorgaenge>;
     const mail = geschrieben.mails?.at(-1);
-    expect(mail).toMatchObject({ art: 'nachricht', an: 'erika@example.org', ergebnis: 'gesendet', betreff: 'Rückfrage zu Ihrem Auftrag' });
+    expect(mail).toMatchObject({ art: 'nachricht', an: 'erika@example.org', ergebnis: 'gesendet', betreff });
     expect(mail?.am).toBeTruthy();
     // Der gespeicherte Text ist genau der Text, der hinausging.
     expect(mail?.text).toBe(gesendet[0].text);
@@ -94,7 +96,7 @@ describe('Nachricht an den Kunden', () => {
 
     // Beim Lesen und erneuten Schreiben des Protokolls bleibt der Text erhalten.
     const wieder = vorgangZuSeite({ ...vorgang(), mails: geschrieben.mails } as Vorgaenge);
-    expect(wieder.mailLog?.at(-1)).toMatchObject({ kind: 'nachricht', subject: 'Rückfrage zu Ihrem Auftrag', body: gesendet[0].text });
+    expect(wieder.mailLog?.at(-1)).toMatchObject({ kind: 'nachricht', subject: betreff, body: gesendet[0].text });
   });
 
   it('hält auch eine gescheiterte Nachricht mit Text im Verlauf fest', async () => {
@@ -102,7 +104,7 @@ describe('Nachricht an den Kunden', () => {
     const antwort = await kundenNachrichtHandler(req({ betreff: 'Termin', text: 'leider müssen wir verschieben.' }));
     expect(antwort.status).toBe(502);
     const mail = (update.mock.calls[0][0].data as Partial<Vorgaenge>).mails?.at(-1);
-    expect(mail).toMatchObject({ art: 'nachricht', ergebnis: 'fehlgeschlagen', betreff: 'Termin' });
+    expect(mail).toMatchObject({ art: 'nachricht', ergebnis: 'fehlgeschlagen', betreff: 'Schlüssel nach Code: Termin (SM24-B-2026-0061)' });
     expect(mail?.text).toContain('leider müssen wir verschieben.');
   });
 
@@ -115,7 +117,7 @@ describe('Nachricht an den Kunden', () => {
     );
     const antwort = await kundenNachrichtHandler(r as never);
     expect(antwort.status).toBe(200);
-    expect(gesendet[0].subject).toBe('Ihr ausführender Betrieb (SM24-B-2026-0061)');
+    expect(gesendet[0].subject).toBe('Schlüssel nach Code: Ihr ausführender Betrieb (SM24-B-2026-0061)');
     expect(gesendet[0].text).toContain('Testbetrieb Mitte GmbH, Gießen');
     expect(gesendet[0].text).not.toContain('{firma}');
     const mail = (update.mock.calls[0][0].data as Partial<Vorgaenge>).mails?.at(-1);
@@ -180,7 +182,7 @@ describe('Vorlagen und Prüfung', () => {
     expect(nachrichtPruefen('', 'Text')).toBe(NACHRICHT_MELDUNG.betreff);
     expect(nachrichtPruefen('Betreff', '  ')).toBe(NACHRICHT_MELDUNG.text);
     expect(nachrichtPruefen('a\r\nb', 'Text')).toBe(NACHRICHT_MELDUNG.zeilenumbruch);
-    expect(nachrichtPruefen('x'.repeat(151), 'Text')).toBe(NACHRICHT_MELDUNG.betreffLang);
+    expect(nachrichtPruefen('x'.repeat(NACHRICHT_GRENZEN.betreff + 1), 'Text')).toBe(NACHRICHT_MELDUNG.betreffLang);
     expect(nachrichtPruefen('Betreff', 'x'.repeat(5001))).toBe(NACHRICHT_MELDUNG.textLang);
   });
 
@@ -191,7 +193,7 @@ describe('Vorlagen und Prüfung', () => {
       betreff: ' Abholung ',
       text: 'Ihr Auftrag ist fertig.\n\nBitte Ausweis mitbringen.',
     });
-    expect(inhalt.betreff).toBe('Abholung');
+    expect(inhalt.betreff).toBe('Schlüssel nach Code: Abholung (SM24-B-2026-0061)');
     expect(inhalt.text).toContain('Ihr Auftrag ist fertig.');
     expect(inhalt.text).toContain('Bitte Ausweis mitbringen.');
     expect(inhalt.text).toContain('SM24-B-2026-0061');

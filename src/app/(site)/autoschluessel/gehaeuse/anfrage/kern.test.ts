@@ -124,6 +124,13 @@ describe('gehaeuseZusammenfassung', () => {
     expect(teile[1].rows.find((z) => z.label === 'Anschrift')?.value).toBe('35576 Wetzlar');
   });
 
+  it('nennt den Namen mit Anrede, „Divers“ nie davor (REQ-58)', () => {
+    const name = (anrede: string) => gehaeuseZusammenfassung({ ...GUELTIG, anrede })[1].rows.find((z) => z.label === 'Name')?.value;
+    expect(name('Frau')).toBe('Frau Anna Beispiel');
+    expect(name('Divers')).toBe('Anna Beispiel');
+    expect(kontaktAus({ ...GUELTIG, anrede: 'Divers' }).salutation).toBe('Divers');
+  });
+
   it('zeigt „Gewünschte Leistung“ direkt vor „Ihr Anliegen“ (FA-SHOP-02C)', () => {
     const zeilen = gehaeuseZusammenfassung(GUELTIG)[0].rows;
     const labels = zeilen.map((z) => z.label);

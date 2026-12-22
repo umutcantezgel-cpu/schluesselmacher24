@@ -23,6 +23,7 @@ export const AREA_KEYS = [
 ] as const;
 
 export const contactSchema = z.object({
+  // Freier Text statt der Auswahl aus `lib/anrede.ts`: Zwischenstände von vor REQ-58 (etwa „Dr.“) scheitern nicht.
   salutation: text(40).optional(),
   firstName: text(120).min(1),
   lastName: text(120).min(1),

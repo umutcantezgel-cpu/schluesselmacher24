@@ -11,7 +11,8 @@ import type { SystemAusfuehrung, SystemKurzmass } from './typen';
    - Kurzmaße: feste Paare (`kurzmasse`, etwa 28/32), nur so wie eingetragen; ohne `preisCents` auf Anfrage.
    - Sondermaße: länger als die Liste, immer auf Anfrage. Die andere Seite steht in der Liste oder ist auch
      länger. Eine Seite mit nur einem Maß (27 mm bei einseitiger Gefahrenfunktion) bleibt fest.
-   Ein Tippfehler wie 30/32 ist keines davon. Rein, ohne React und ohne Server; keine Zahl steht hier.
+   Ein Tippfehler wie 30/32 ist keines davon. Ein Maß, das noch niemand gewählt hat, steht als 0: Jeder Zylinder wird
+   nach Maß gefertigt, darum belegt nichts eines vor. Rein, ohne React und ohne Server; keine Maßzahl steht hier.
    ========================================================================== */
 
 export function ausfuehrungVon<A extends SystemAusfuehrung>(daten: { ausfuehrungen: A[] }, id: string): A | undefined {
@@ -34,6 +35,11 @@ export function masseBereich(werte: number[]): string {
 /** Aufzählung mit „und“: „28/32, 28/37 und 28/42“. */
 export function aufzaehlung(teile: string[]): string {
   return teile.length < 2 ? teile.join('') : `${teile.slice(0, -1).join(', ')} und ${teile[teile.length - 1]}`;
+}
+
+/** Fehlt noch ein Maß dieses Zylinders? */
+export function massFehlt(z: { aussenMm: number; innenMm?: number }): boolean {
+  return z.aussenMm === 0 || z.innenMm === 0;
 }
 
 /* ---------- Raster, Kurzmaß, Sondermaß ------------------------------------ */
@@ -80,6 +86,11 @@ export function laengstesMass(a: SystemAusfuehrung): number {
   return Math.max(...a.aussenMm, ...(a.innenMm ?? []));
 }
 
+/** Ist eine Seite länger als ihre Liste? Dann stehen die Maße zum Eintippen offen, auch solange die andere fehlt. */
+export function hatUeberlaenge(a: SystemAusfuehrung, aussenMm: number, innenMm = 0): boolean {
+  return aussenMm > Math.max(...a.aussenMm) || innenMm > Math.max(...(a.innenMm ?? [Infinity]));
+}
+
 /** Sondermaß: mindestens eine Seite länger als die Liste, die andere ein Listenmaß oder auch länger. */
 export function istSondermass(a: SystemAusfuehrung, aussenMm: number, innenMm?: number): boolean {
   const aussenLang = istLang(a.aussenMm, aussenMm);
@@ -107,6 +118,10 @@ function moeglichAussen(a: SystemAusfuehrung): string {
 /** Problem der Maße eines Zylinders in einem Satz oder `null`; `name` ist die Ausführung zum Anzeigen. */
 export function massProblem(a: SystemAusfuehrung, name: string, aussenMm: number, innenMm?: number): string | null {
   if (istAngeboten(a, aussenMm, innenMm) || istSondermass(a, aussenMm, innenMm)) return null;
+  if (massFehlt({ aussenMm, innenMm })) {
+    const fehlen = [...(aussenMm === 0 ? [hatInnenmass(a) ? 'Außenmaß A' : 'Maß A'] : []), ...(innenMm === 0 ? ['Innenmaß B'] : [])];
+    return `Bitte geben Sie ${aufzaehlung(fehlen)} an.`;
+  }
   const { sondermassMaxMm } = SYSTEM_GRENZEN;
   if ([aussenMm, innenMm ?? 0].some((mm) => mm > sondermassMaxMm)) {
     return `Maße über ${formatMillimeter(sondermassMaxMm)} je Seite gibt es nicht. Bitte prüfen Sie Ihre Eingabe.`;
@@ -130,41 +145,46 @@ export function massProblem(a: SystemAusfuehrung, name: string, aussenMm: number
 /* ---------- Maße anpassen -------------------------------------------------- */
 
 /** Nächster Wert einer Liste zu einem Ziel (bei Gleichstand der kleinere). */
-export function naechstesMass(werte: number[], ziel: number): number {
+function naechstesMass(werte: number[], ziel: number): number {
   return werte.reduce((best, wert) => (Math.abs(wert - ziel) < Math.abs(best - ziel) ? wert : best), werte[0] ?? ziel);
 }
 
-/** Behält ein Maß, das in der Liste steht oder ein Sondermaß ist; sonst das nächste der Liste. */
+/** Behält ein Maß, das in der Liste steht oder ein Sondermaß ist; sonst das nächste der Liste. Leer bleibt leer, außer es gibt nur eines. */
 function passend(liste: number[], mm: number): number {
+  if (mm === 0 && liste.length > 1) return 0;
   return liste.includes(mm) || istLang(liste, mm) ? mm : naechstesMass(liste, mm);
 }
 
 /**
  * Maße für eine Ausführung passend machen: Wählbares bleibt stehen, sonst gilt das nächste Maß. Ein verkürztes
- * Außenmaß behält nur seine festen Innenmaße; beim Halbzylinder entfällt das Innenmaß.
+ * Außenmaß behält nur seine festen Innenmaße; beim Halbzylinder entfällt das Innenmaß. Kommt es mit der Bauform
+ * dazu, bleibt es leer, bis der Kunde es wählt.
  */
-export function passendeMasse(a: SystemAusfuehrung, aussenMm: number, innenMm?: number): { aussenMm: number; innenMm?: number } {
-  if (istKurzAussen(a, aussenMm)) return { aussenMm, innenMm: naechstesMass(innenMasseZu(a, aussenMm), innenMm ?? aussenMm) };
+export function passendeMasse(a: SystemAusfuehrung, aussenMm: number, innenMm = 0): { aussenMm: number; innenMm?: number } {
+  if (istKurzAussen(a, aussenMm)) return { aussenMm, innenMm: innenMm && naechstesMass(innenMasseZu(a, aussenMm), innenMm) };
   const aussen = passend(a.aussenMm, aussenMm);
-  if (!a.innenMm) return { aussenMm: aussen };
-  // Vom Halbzylinder kommend gibt es noch kein Innenmaß: dann nie ungefragt ein Sondermaß.
-  return { aussenMm: aussen, innenMm: innenMm === undefined ? naechstesMass(a.innenMm, aussenMm) : passend(a.innenMm, innenMm) };
+  return a.innenMm ? { aussenMm: aussen, innenMm: passend(a.innenMm, innenMm) } : { aussenMm: aussen };
 }
 
 /**
  * Satz, wenn eine andere Wahl die Maße verschoben hat, sonst `null`: Die Zylinder werden nach Maß gefertigt, darum
  * ändert sich kein Maß still (REQ-24). `gewollt` sind die Maße vor der Anpassung, `neu` die danach. Fällt das Innenmaß
- * weg oder kommt es dazu (Halbzylinder), zählt nur Maß A.
+ * weg, kommt es dazu (Halbzylinder) oder fehlt es noch, zählt nur Maß A; war oder ist auch das leer, gibt es nichts zu sagen.
  */
 export function masseGeaendertText(
   gewollt: { aussenMm: number; innenMm?: number },
   neu: { aussenMm: number; innenMm?: number },
 ): string | null {
-  const beide = gewollt.innenMm !== undefined && neu.innenMm !== undefined;
+  const beide = Boolean(gewollt.innenMm && neu.innenMm);
   if (gewollt.aussenMm === neu.aussenMm && (!beide || gewollt.innenMm === neu.innenMm)) return null;
+  // Leer wird ein Außenmaß nur, wenn es in der alten Ausführung fest war (27 mm einseitig, `mitAusfuehrung`).
+  if (gewollt.innenMm && gewollt.aussenMm !== 0 && neu.aussenMm === 0) {
+    return `Bitte wählen Sie Maß A neu: ${formatMillimeter(gewollt.aussenMm)} waren in der bisherigen Ausführung fest.`;
+  }
+  if (!beide && (gewollt.aussenMm === 0 || neu.aussenMm === 0)) return null;
   const text = (m: { aussenMm: number; innenMm?: number }) =>
     beide && m.innenMm !== undefined ? `${m.aussenMm}/${formatMillimeter(m.innenMm)}` : formatMillimeter(m.aussenMm);
-  // Ein leeres Sondermaß steht als 0: Dann gibt es kein Maß, das fehlen könnte.
-  const leer = gewollt.aussenMm === 0 || (beide && gewollt.innenMm === 0);
-  return `Wir haben ${beide ? 'Ihre Maße' : 'Maß A'} auf ${text(neu)} geändert${leer ? '' : `, weil es ${text(gewollt)} in dieser Ausführung nicht gibt`}.`;
+  // War Maß A noch leer, gibt es kein Maß, das fehlen könnte.
+  const grund = gewollt.aussenMm === 0 ? '' : `, weil es ${text(gewollt)} in dieser Ausführung nicht gibt`;
+  return `Wir haben ${beide ? 'Ihre Maße' : 'Maß A'} auf ${text(neu)} geändert${grund}.`;
 }

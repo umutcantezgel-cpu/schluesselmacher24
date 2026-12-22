@@ -82,14 +82,16 @@ describe('Sicherheitsrichtlinie', () => {
 
 describe('Datenschutzerklärung und Verarbeitungsübersicht', () => {
   const settings = echteEinstellungen();
+  /** Absatz zu Schritten und Abbrüchen (REQ-57), nach diesem Paket ergänzt; geprüft in `datenschutz/statistik-ablaeufe.test.tsx`. */
+  const ABLAEUFE = /<p id="statistik-ablaeufe">[\s\S]*?<\/p>/;
 
   it('ohne Schalter: beide Fassungen Zeichen für Zeichen wie vor dem Paket', () => {
     vi.stubEnv('SM24_VIDEOS', '');
     // Ohne Angabe gilt der Schalter des Servers (so rendert die Seite), ausdrücklich `false` ebenso.
     expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} />)).toBe(VORHER.datenschutz.ohneStatistik);
-    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik />)).toBe(VORHER.datenschutz.mitStatistik);
+    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik />).replace(ABLAEUFE, '')).toBe(VORHER.datenschutz.mitStatistik);
     expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} videos={false} />)).toBe(VORHER.datenschutz.ohneStatistik);
-    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik videos={false} />)).toBe(VORHER.datenschutz.mitStatistik);
+    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} statistik videos={false} />).replace(ABLAEUFE, '')).toBe(VORHER.datenschutz.mitStatistik);
   });
 
   it('ohne Schalter: Verarbeitungen und Dienstleister unverändert', () => {

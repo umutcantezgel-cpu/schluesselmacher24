@@ -4,7 +4,8 @@
  */
 
 import { BERATUNGSWEGE, type Beratungsweg } from '../beratung/wege';
-import type { ContactDetails, InfoHint, UploadRef } from '../types';
+import { enthaeltPlatzhalter, istPlatzhalter } from '../platzhalter';
+import type { ContactDetails, InfoHint, SchluesselprofilEinstellung, UploadRef } from '../types';
 
 /* ==========================================================================
    Lieferung: eine Quelle für Konfigurator, Zusammenfassung, Mail und Seiten
@@ -16,19 +17,30 @@ export const LIEFERZEIT_LANG =
   'Die Lieferzeit liegt in der Regel bei 2 bis 4 Wochen. Sie hängt von System, Größe der Anlage, Saison und '
   + 'Auslastung ab. Verbindlich nennen wir sie Ihnen mit dem Angebot.';
 
-export type Lieferprofil = 'werksprofil' | 'eigenprofil';
+/** Profil, in dem der Betrieb liefert (REQ-42). Ein Eigenprofil gibt es nur mit dem Text, den der Inhaber dazu pflegt. */
+export type Lieferprofil = { profil: 'werksprofil' } | { profil: 'eigenprofil'; text: string };
 
-/** Profil, in dem der Betrieb zurzeit liefert (REQ-42, Stufe 1). Stufe 2 liest den Wert aus den Einstellungen. */
-export const LIEFERPROFIL: Lieferprofil = 'werksprofil';
+/** Vorgabe, auch für ältere Vorgänge ohne gespeichertes Profil. */
+export const WERKSPROFIL: Lieferprofil = { profil: 'werksprofil' };
 
-/** Hinweis zur Lieferung im gewählten Profil, dazu der Wert der Zeile „Schlüsselprofil“ (REQ-42). */
-export function profilHinweis(profil: Lieferprofil): { titel: string; text: string; zeile: string } {
+/**
+ * Gültiges Profil aus den Einstellungen (Admin: Einstellungen › Schließanlagen), gelesen nur auf dem Server. Ohne
+ * gepflegten Text oder mit Redaktions-Platzhalter bleibt es beim Werksprofil: Die Seite verspricht nie etwas Leeres.
+ */
+export function lieferprofilAus(einstellung: SchluesselprofilEinstellung | undefined): Lieferprofil {
+  const text = einstellung?.eigenprofilText.replace(/\s+/g, ' ').trim() ?? '';
+  if (einstellung?.profil !== 'eigenprofil' || istPlatzhalter(text) || enthaeltPlatzhalter(text)) return WERKSPROFIL;
+  return { profil: 'eigenprofil', text: /[.!?]$/.test(text) ? text : `${text}.` };
+}
+
+/** Hinweis zur Lieferung im gültigen Profil, dazu der Wert der Zeile „Schlüsselprofil“ (REQ-42). */
+export function profilHinweis(lieferprofil: Lieferprofil): { titel: string; text: string; zeile: string } {
   const ersatz = 'Bei Schlüsselverlust ist ein Ersatz der Schließung auf Anfrage möglich.';
-  if (profil === 'eigenprofil') {
+  if (lieferprofil.profil === 'eigenprofil') {
     return {
       titel: 'Lieferung im Eigenprofil',
-      text: `Ihre Anlage liefern wir im Eigenprofil unseres Betriebs. ${ersatz}`,
-      zeile: 'Eigenprofil unseres Betriebs',
+      text: `${lieferprofil.text} ${ersatz}`,
+      zeile: `Eigenprofil. ${lieferprofil.text}`,
     };
   }
   return {

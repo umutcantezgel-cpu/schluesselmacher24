@@ -243,7 +243,16 @@ export interface Settings {
   legalTexts?: LegalTexts;
   /** Einsenden von Schlüsseln (G-24, A-010). Fehlt in älteren Ständen; dann gelten die Standardwerte. */
   sendIn?: EinsendeEinstellungen;
+  /** Schlüsselprofil der Schließanlagen (REQ-42). Fehlt in älteren Ständen; dann gilt das Werksprofil. */
+  keyProfile?: SchluesselprofilEinstellung;
   updatedAt: string;
+}
+
+/** Schlüsselprofil, in dem der Betrieb Schließanlagen liefert (REQ-42); ausgewertet in `lieferprofilAus`. */
+export interface SchluesselprofilEinstellung {
+  profil: 'werksprofil' | 'eigenprofil';
+  /** Was der Kunde zur Lieferung im Eigenprofil liest; leer bleibt die Seite beim Werksprofil. */
+  eigenprofilText: string;
 }
 
 /**

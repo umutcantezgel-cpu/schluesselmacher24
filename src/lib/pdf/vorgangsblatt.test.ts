@@ -88,6 +88,14 @@ describe('vorgangsblattInhalt', () => {
     expect(zahlung?.zeilen?.find((z) => z.name === 'Zahlungsbeleg')?.wert).toBe('Stripe pi_TEST123');
   });
 
+  it('nennt den Kunden mit Anrede, „Divers“ nie vor dem Namen (REQ-58)', () => {
+    const name = (salutation: string) =>
+      vorgangsblattInhalt({ vorgang: vorgang({ contact: { ...vorgang().contact, salutation } }), firma: echteEinstellungen().company, jetzt: JETZT })
+        .abschnitte.find((a) => a.titel === 'Kunde')?.zeilen?.find((z) => z.name === 'Name')?.wert;
+    expect(name('Frau')).toBe('Frau Erika Łódź-Škoda');
+    expect(name('Divers')).toBe('Erika Łódź-Škoda');
+  });
+
   it('nennt die Fahrzeugklasse der gemeinsamen Anfrage im Kopf, sonst nicht (FA-KERN-02B)', () => {
     const anfrage = vorgang({ kind: 'anfrage', area: 'autoschluessel', payload: { quelle: 'fahrzeug-anfrage', klasse: 'roller', roller: 'versicherungskennzeichen' } });
     const kopf = vorgangsblattInhalt({ vorgang: anfrage, firma: echteEinstellungen().company, jetzt: JETZT }).kopf;

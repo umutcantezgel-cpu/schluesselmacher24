@@ -254,6 +254,13 @@ describe('Absenden', () => {
     expect(scooter.map((u) => `${u.category}:${u.steckplatz}`)).toEqual(['dokument:ersatznachweis', 'dokument:typenschild']);
   });
 
+  it('nennt den Namen mit Anrede, „Divers“ nie davor (REQ-58)', () => {
+    const name = (anrede: string) => zusammenfassung('motorrad', { ...MOTORRAD, anrede })[1].rows.find((z) => z.label === 'Name')?.value;
+    expect(name('Frau')).toBe('Frau Anna Beispiel');
+    expect(name('Divers')).toBe('Anna Beispiel');
+    expect(kontaktAus({ ...MOTORRAD, anrede: 'Divers' }).salutation).toBe('Divers');
+  });
+
   it('fasst Klasse, Fahrzeug und Kontakt zusammen', () => {
     const [fahrzeug, kontakt] = zusammenfassung('motorrad', MOTORRAD);
     expect(fahrzeug.title).toBe('Motorrad');

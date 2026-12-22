@@ -1117,7 +1117,7 @@ export const Vorgaenge: CollectionConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'anrede', type: 'text', label: 'Anrede', admin: { width: '20%' } },
+                    { name: 'anrede', type: 'text', label: 'Anrede', admin: { width: '20%', description: 'Freiwillig: Herr, Frau oder Divers. Ältere Vorgänge können freien Text enthalten.' } },
                     { name: 'vorname', type: 'text', label: 'Vorname', required: true, admin: { width: '40%' } },
                     { name: 'nachname', type: 'text', label: 'Nachname', required: true, admin: { width: '40%' } },
                   ],

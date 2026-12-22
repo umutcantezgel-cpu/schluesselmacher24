@@ -84,9 +84,9 @@ describe('Ungültige Kombinationen sind nicht bestellbar', () => {
     expect(aussenMasse(beidseitig)).not.toContain(27);
     for (const aussenMm of aussenMasse(beidseitig)) expect(innenMasseZu(beidseitig, aussenMm)).not.toContain(27);
     expect(aussenMasse(einseitig)).toEqual([27]);
-    // Auch ein Wechsel aus 27 mm heraus landet nie auf 27 mm beidseitig.
+    // Auch ein Wechsel aus 27 mm heraus landet nie auf 27 mm beidseitig: Das Außenmaß ist neu zu wählen.
     for (const innenMm of innenMasseZu(einseitig, 27)) {
-      expect(mitAusfuehrung(daten, doppel({ ausfuehrung: 'doppel-gf-einseitig', aussenMm: 27, innenMm }), 'doppel-gf-beidseitig').aussenMm).toBe(31);
+      expect(mitAusfuehrung(daten, doppel({ ausfuehrung: 'doppel-gf-einseitig', aussenMm: 27, innenMm }), 'doppel-gf-beidseitig').aussenMm).toBe(0);
     }
   });
 
@@ -286,11 +286,14 @@ describe('Aufstellung und festgeschriebene Angaben', () => {
 });
 
 describe('Bausteine der Konfiguratoren', () => {
-  it('neuer Zylinder ist bestellbar: 31/31 mit beidseitiger Gefahrenfunktion für 34,90 €', () => {
+  it('neuer Zylinder hat beidseitige Gefahrenfunktion, aber kein Maß: erst gewählt ist er bestellbar (REQ-62)', () => {
     const neu = neuerZylinder(daten, 'n1');
-    expect(neu).toMatchObject({ ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, menge: 1 });
-    expect(zylinderProblem(daten, neu)).toBeNull();
-    expect(stueckpreisCents(daten, neu)).toBe(3490);
+    expect(neu).toMatchObject({ ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 0, innenMm: 0, menge: 1 });
+    expect(zylinderProblem(daten, neu)).toBe('Bitte geben Sie Außenmaß A und Innenmaß B an.');
+    expect(stueckpreisCents(daten, neu)).toBeNull();
+    const gewaehlt = { ...neu, aussenMm: 31, innenMm: 31 };
+    expect(zylinderProblem(daten, gewaehlt)).toBeNull();
+    expect(stueckpreisCents(daten, gewaehlt)).toBe(3490);
   });
 
   it('„Sperrschließung“ kommt im Wortlaut von BKS PZ 88 nicht vor (REQ-22)', () => {
@@ -300,12 +303,14 @@ describe('Bausteine der Konfiguratoren', () => {
 
   it('Wechsel der Ausführung hält wählbare Maße und passt die übrigen an', () => {
     const z = doppel({ ausfuehrung: 'doppel-gf-einseitig', aussenMm: 27, innenMm: 45 });
-    expect(mitAusfuehrung(daten, z, 'doppel-gf-beidseitig')).toMatchObject({ ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 45 });
+    // Das feste 27 mm hat niemand gewählt: Nach dem Wechsel ist das Außenmaß neu zu wählen.
+    expect(mitAusfuehrung(daten, z, 'doppel-gf-beidseitig')).toMatchObject({ ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 0, innenMm: 45 });
     expect(mitAusfuehrung(daten, doppel({ aussenMm: 45 }), 'doppel-gf-einseitig')).toMatchObject({ aussenMm: 27, innenMm: 31 });
     const halb = mitAusfuehrung(daten, z, 'halb');
-    expect(halb).toMatchObject({ ausfuehrung: 'halb', aussenMm: 27 });
+    expect(halb).toMatchObject({ ausfuehrung: 'halb', aussenMm: 0 });
     expect(halb).not.toHaveProperty('innenMm');
-    for (const id of daten.ausfuehrungen.map((a) => a.id)) expect(zylinderProblem(daten, mitAusfuehrung(daten, z, id))).toBeNull();
+    // Gewählte Maße sind nach jedem Wechsel ohne weitere Eingabe bestellbar.
+    for (const { id } of daten.ausfuehrungen) expect(zylinderProblem(daten, mitAusfuehrung(daten, doppel({ aussenMm: 40, innenMm: 45 }), id)), id).toBeNull();
   });
 });
 

@@ -99,6 +99,9 @@ describe('Übergang je Rubrik', () => {
     expect(klickAuf('/autoschluessel', { button: 1 })).toBeNull();
     expect(klickAuf('/autoschluessel', {}, { target: '_blank' })).toBeNull();
     expect(klickAuf('/dokument.pdf', {}, { download: '' })).toBeNull();
+    // Wege aus einem Formular mit Dateien: Seite neu laden, damit die Rückfrage vor dem Verlassen kommt (REQ-54)
+    expect(klickAuf('/beratung#rueckruf', {}, { 'data-volle-navigation': '' })).toBeNull();
+    expect(klickAuf('/beratung#rueckruf')).toBe('/beratung#rueckruf');
     expect(zielAusKlick({ button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, target: document.body }, ORT)).toBeNull();
   });
 });

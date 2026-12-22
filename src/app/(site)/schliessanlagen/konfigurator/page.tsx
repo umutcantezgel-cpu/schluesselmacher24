@@ -5,7 +5,7 @@ import { getBildstellen, getCollection, getPageContent, getSettings } from '@/li
 import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
-import { bauformenAusKatalog, objektartAusAdresse } from '@/lib/projektanfrage/schliessanlage';
+import { bauformenAusKatalog, lieferprofilAus, objektartAusAdresse } from '@/lib/projektanfrage/schliessanlage';
 import { kartenLink } from '@/lib/kartenlink';
 import { sitzZeilen } from '@/lib/rechtliches/firma';
 import { PageHeader } from '@/components/layout/page-header';
@@ -94,6 +94,7 @@ export default async function SchliessanlagenKonfiguratorPage(props: {
           bildstellen={fotos}
           vorbelegung={objektart ? { objektart } : undefined}
           anfahrt={karte ? { zeilen: sitzZeilen(settings.company), href: karte } : undefined}
+          lieferprofil={lieferprofilAus(settings.keyProfile)}
         />
       </Section>
 

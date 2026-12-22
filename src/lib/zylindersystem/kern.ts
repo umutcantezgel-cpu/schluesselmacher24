@@ -10,7 +10,6 @@ import {
   istSondermass,
   kurzmassVon,
   massProblem,
-  naechstesMass,
   passendeMasse,
 } from './masse';
 import { schluesselProblem, schluesselRechnung, type SystemSchluessel } from './schluessel';
@@ -39,7 +38,6 @@ export {
   kurzmassVon,
   laengstesMass,
   masseBereich,
-  naechstesMass,
 } from './masse';
 export {
   mitZusatz,
@@ -127,14 +125,12 @@ export function massBezeichnung(a: SystemAusfuehrung, seite: 'aussen' | 'innen')
  * „30 mm (Schlüsselseite) / innen 10 mm fest“.
  */
 export function masseText(a: SystemAusfuehrung | undefined, aussenMm: number, innenMm?: number): string {
+  const text = (mm: number | undefined) => (mm ? formatMillimeter(mm) : 'fehlt');
   if (a && !hatInnenmass(a)) {
-    const schluesselseite = `${formatMillimeter(aussenMm)} (Schlüsselseite)`;
+    const schluesselseite = `${text(aussenMm)} (Schlüsselseite)`;
     return a.festesInnenMm === undefined ? schluesselseite : `${schluesselseite} / innen ${formatMillimeter(a.festesInnenMm)} fest`;
   }
-  const innen = innenMm === undefined ? 'fehlt' : formatMillimeter(innenMm);
-  return a?.bauform === 'knaufzylinder'
-    ? `außen ${formatMillimeter(aussenMm)} / innen ${innen} (Knaufseite)`
-    : `außen ${formatMillimeter(aussenMm)} / innen ${innen}`;
+  return `außen ${text(aussenMm)} / innen ${text(innenMm)}${a?.bauform === 'knaufzylinder' ? ' (Knaufseite)' : ''}`;
 }
 
 /**
@@ -542,11 +538,6 @@ export function bestellDetails(daten: ZylinderSystemDaten, b: SystemBestellung):
 
 /* ---------- Bausteine für die Konfiguratoren ------------------------------ */
 
-/** Vorbelegung eines Maßes: der Wert nahe am Bezugsmaß der Preisliste. */
-function vorbelegung(werte: number[], regeln: SystemRegeln): number {
-  return naechstesMass(werte, regeln.grundMm);
-}
-
 /** Fortlaufende, vorhersagbare Kennung (gleich auf Server und im Browser). */
 export function neueUid(praefix: string, vorhanden: string[]): string {
   let n = 1;
@@ -562,12 +553,16 @@ function angepasst<T extends SystemZylinder>(daten: Pick<ZylinderSystemDaten, 'n
 }
 
 /**
- * Zylinder auf eine Ausführung umstellen. Wählbare Maße bleiben stehen, sonst gilt das nächste wählbare
- * Maß; beim Halbzylinder entfällt das Innenmaß. Ein Vorhängeschloss, das nicht mehr passt, fällt weg.
+ * Zylinder auf eine Ausführung umstellen. Gewählte Maße bleiben stehen, sonst gilt das nächste wählbare Maß; statt
+ * eines festen Maßes der alten Ausführung wählt der Kunde neu. Beim Halbzylinder entfällt das Innenmaß. Ein
+ * Vorhängeschloss, das nicht mehr passt, fällt weg.
  */
 export function mitAusfuehrung<T extends SystemZylinder>(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'zubehoer'>, z: T, id: string): T {
   const a = ausfuehrungVon(daten, id);
-  return a ? angepasst(daten, a, z) : z;
+  if (!a) return z;
+  // Ein festes Außenmaß (27 mm einseitig) hat niemand gewählt: Beim Wechsel in eine andere Ausführung ist es wieder leer.
+  const fest = id !== z.ausfuehrung && ausfuehrungVon(daten, z.ausfuehrung)?.aussenMm.length === 1;
+  return angepasst(daten, a, fest ? { ...z, aussenMm: 0 } : z);
 }
 
 /**
@@ -578,16 +573,11 @@ export function mitAussenmass<T extends SystemZylinder>(daten: Pick<ZylinderSyst
   return mitAusfuehrung(daten, { ...z, aussenMm }, z.ausfuehrung);
 }
 
-/** Neuer Zylinder: erster Doppelzylinder der Daten (sonst die erste Ausführung), Maße nahe am Bezugsmaß. */
-export function neuerZylinder(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen' | 'regeln'>, uid: string): SystemZylinder {
+/**
+ * Neuer Zylinder: erster Doppelzylinder der Daten (sonst die erste Ausführung), ohne Maße. Vorbelegt ließe sich ein
+ * nie gemessener Zylinder bestellen (Wettbewerbs-Check, Prinzip 1).
+ */
+export function neuerZylinder(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen'>, uid: string): SystemZylinder {
   const a = ausfuehrungenDerBauform(daten, 'doppelzylinder')[0] ?? daten.ausfuehrungen[0];
-  const aussenMm = vorbelegung(a.aussenMm, daten.regeln);
-  return {
-    uid,
-    ausfuehrung: a.id,
-    aussenMm,
-    ...(a.innenMm ? { innenMm: vorbelegung(a.innenMm, daten.regeln) } : {}),
-    tuer: '',
-    menge: 1,
-  };
+  return { uid, ausfuehrung: a.id, ...passendeMasse(a, 0), tuer: '', menge: 1 };
 }

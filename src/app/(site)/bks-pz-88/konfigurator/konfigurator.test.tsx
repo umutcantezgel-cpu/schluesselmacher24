@@ -9,7 +9,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * Seit dem Meeting vom 21.12.2026: Gleichschließung statt Sperrschließung und nur eine Schließung (REQ-22, REQ-29),
  * keine Ausführung ohne Gefahrenfunktion und nie 27 mm beidseitig (REQ-23), Sondermaß als Anfrage (REQ-25),
  * zusätzliche Schlüssel ab 0 (REQ-27), Dialog über 20 Stück (REQ-30), Stulpschraube und Vorhängeschloss (REQ-31,
- * REQ-32), Zwischenspeicher (REQ-35).
+ * REQ-32), Zwischenspeicher (REQ-35). Seit dem Wettbewerbs-Check (REQ-62): kein Maß ist vorbelegt, Aufpreis an jedem
+ * Maß, Auswahl in der Nachricht über 20 Stück; dazu der Weg zum Aufmaß vor Ort (REQ-54).
  */
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -132,6 +133,12 @@ function waehlen(el: HTMLSelectElement, wert: string) {
   });
 }
 
+/** Beide Maße des offenen Zylinders wählen; vorbelegt ist keines. */
+function masseWaehlen(aussen: string, innen: string) {
+  waehlen(feld<HTMLSelectElement>('Außenmaß A'), aussen);
+  waehlen(feld<HTMLSelectElement>('Innenmaß B'), innen);
+}
+
 function radio(wert: string): HTMLInputElement {
   const r = [...behaelter.querySelectorAll<HTMLInputElement>('input[type="radio"]')].filter((i) => i.value === wert).at(-1);
   if (!r) throw new Error(`Auswahl „${wert}“ fehlt`);
@@ -147,6 +154,7 @@ describe('Gleichschließung', () => {
     // Der einzige Zylinder ist zum Bearbeiten offen.
     expect(text()).toContain('Maße dieses Zylinders');
     expect(text()).toContain('Sie haben mit Ihrem Zylinder bereits 3 Schlüssel inklusive. Möchten Sie weitere bestellen?');
+    masseWaehlen('31', '31');
 
     klicken(knopf('Zusätzliche Schlüssel erhöhen'), 2);
     klicken(knopf('Stückzahl Zylinder 1 erhöhen'));
@@ -188,6 +196,7 @@ describe('Gleichschließung', () => {
 describe('Einzelschließung', () => {
   it('Schlüssel je Zylinder, Halbzylinder ohne Innenmaß, Übersicht, dann Warenkorb', () => {
     rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    masseWaehlen('31', '31');
     klicken(knopf('Zusätzliche Schlüssel, Zylinder 1 erhöhen'));
     expect(text()).toContain(euro(DOPPEL + SCHLUESSEL));
 
@@ -221,29 +230,29 @@ describe('Einzelschließung', () => {
 });
 
 describe('Gefahrenfunktion (REQ-23)', () => {
-  it('startet beidseitig mit 31/31; „ohne Gefahrenfunktion“ gibt es nicht', () => {
+  it('startet beidseitig; „ohne Gefahrenfunktion“ gibt es nicht', () => {
     rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
     expect(radio('doppel-gf-beidseitig').checked).toBe(true);
     expect(() => radio('doppel-standard')).toThrow();
     expect(text()).not.toMatch(/ohne Gefahrenfunktion/i);
-    expect(feld<HTMLSelectElement>('Außenmaß A').value).toBe('31');
   });
 
   it('27 mm ist beidseitig nicht wählbar, einseitig steht außen fest 27 mm', () => {
     rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
     expect(optionen(feld<HTMLSelectElement>('Außenmaß A'))).not.toContain(27);
     expect(optionen(feld<HTMLSelectElement>('Innenmaß B'))).not.toContain(27);
+    masseWaehlen('31', '31');
 
     klicken(radio('doppel-gf-einseitig'));
     expect(optionen(feld<HTMLSelectElement>('Außenmaß A'))).toEqual([27]);
     expect(optionen(feld<HTMLSelectElement>('Innenmaß B'))).not.toContain(27);
     expect(text()).toContain('Beidseitig ist bei 27 mm technisch nicht möglich.');
 
-    // Zurück auf beidseitig: 27 mm rückt auf das nächste erlaubte Maß, und das steht da.
+    // Zurück auf beidseitig: 27 mm hat niemand gewählt, darum ist A neu zu wählen, und das steht da.
     expect(text()).toContain('Wir haben Ihre Maße auf 27/31 mm geändert, weil es 31/31 mm in dieser Ausführung nicht gibt.');
     klicken(radio('doppel-gf-beidseitig'));
-    expect(feld<HTMLSelectElement>('Außenmaß A').value).toBe('31');
-    expect(text()).toContain('Wir haben Ihre Maße auf 31/31 mm geändert, weil es 27/31 mm in dieser Ausführung nicht gibt.');
+    expect([feld<HTMLSelectElement>('Außenmaß A').value, feld<HTMLSelectElement>('Innenmaß B').value]).toEqual(['', '31']);
+    expect(text()).toContain('Bitte wählen Sie Maß A neu: 27 mm waren in der bisherigen Ausführung fest.');
   });
 
   it('auch als Sondermaß eingetippt geht 27 mm beidseitig nicht weiter', () => {
@@ -262,9 +271,9 @@ describe('Sondermaß (REQ-25)', () => {
   it('eingetippte Maße gehen als kostenlose Anfrage raus, nicht in den Warenkorb', async () => {
     rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
     klicken(knopf('Länger als 80 mm? Sondermaß eingeben'));
-    tippen(feld('Außenmaß A'), '');
-    expect(text()).toContain('Bitte tragen Sie Ihre Maße in Millimetern ein.');
+    expect(text()).toContain('Bitte geben Sie Außenmaß A und Innenmaß B an.');
     tippen(feld('Außenmaß A'), '85');
+    expect(text()).toContain('Bitte geben Sie Innenmaß B an.');
     tippen(feld('Innenmaß B'), '90');
     expect(text()).toContain('Preis auf Anfrage');
     klicken(knopf('Weiter'));
@@ -287,13 +296,21 @@ describe('Sondermaß (REQ-25)', () => {
     expect(useCartStore.getState().items).toHaveLength(0);
   });
 
-  it('„Standardmaß wählen“ führt zurück zur Liste mit dem nächsten Maß', () => {
+  it.each([
+    ['95', '100', '', ''],
+    ['35', '100', '35', ''],
+    ['95', '40', '', '40'],
+    ['35', '40', '35', '40'],
+  ])('„Standardmaß wählen“ nach %s/%s: Maße der Liste bleiben, aus einem Sondermaß wird kein anderes Maß', (aussen, innen, a, b) => {
     rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
     klicken(knopf('Länger als 80 mm? Sondermaß eingeben'));
-    tippen(feld('Außenmaß A'), '95');
+    tippen(feld('Außenmaß A'), aussen);
+    tippen(feld('Innenmaß B'), innen);
     klicken(knopf('Standardmaß wählen'));
-    expect(feld<HTMLSelectElement>('Außenmaß A').value).toBe('80');
-    expect(knopf('Weiter').disabled).toBe(false);
+    expect([feld<HTMLSelectElement>('Außenmaß A').value, feld<HTMLSelectElement>('Innenmaß B').value]).toEqual([a, b]);
+    // Fehlt ein Maß, führt „Weiter“ zum Feld statt in die Übersicht.
+    klicken(knopf('Weiter'));
+    expect(behaelter.querySelector('[role="alert"]') !== null).toBe(!a || !b);
   });
 
   it('der Fokus folgt: ins erste Zahlenfeld und zurück auf die erste Auswahlliste', () => {
@@ -321,6 +338,7 @@ describe('Sondermaß (REQ-25)', () => {
 describe('Stückzahl und Schlüssel (REQ-27, REQ-30)', () => {
   it('200 getippt: 20 Zylinder, Dialog mit beiden Wegen, enthaltene Schlüssel unverändert', () => {
     rendern(<SperrKonfigurator daten={daten} messhilfe={messhilfe} sonderanfrage={sonderanfrage} />);
+    masseWaehlen('31', '35');
     const menge = feld('Stückzahl');
     act(() => menge.focus());
     tippen(menge, '200');
@@ -330,10 +348,13 @@ describe('Stückzahl und Schlüssel (REQ-27, REQ-30)', () => {
     expect(leer(dialog.textContent)).toContain('Mehr als 20 Stück?');
     expect(leer(dialog.textContent)).toContain('Sie haben 200 eingegeben. War das ein Tippfehler? Wir haben die Stückzahl auf 20 gesetzt.');
     expect(leer(dialog.textContent)).toContain('Schreiben Sie uns kurz per E-Mail oder WhatsApp. Wir erstellen ein individuelles Angebot.');
-    const ziele = [...dialog.querySelectorAll('a')].map((a) => decodeURIComponent(a.href));
+    // Beide Nachrichten nennen Bauform, Maße und die gewünschte Zahl; der Kunde sieht und ändert sie vor dem Senden.
+    const ziele = [...dialog.querySelectorAll('a')].map((a) => leer(decodeURIComponent(a.href)));
+    const nachricht =
+      'Hallo SCHLÜSSELMACHER24, ich brauche mehr als 20 Zylinder BKS PZ 88 und hätte gern ein Angebot. Meine Auswahl bisher: 200 × Doppelzylinder, Beidseitige Gefahrenfunktion, außen 31 mm, innen 35 mm';
     expect(ziele).toEqual([
-      'mailto:werkstatt@example.org?subject=Angebot für mehr als 20 Zylinder BKS PZ 88',
-      expect.stringContaining('phone=4915123456789&text=Hallo SCHLÜSSELMACHER24, ich brauche mehr als 20 Zylinder BKS PZ 88'),
+      `mailto:werkstatt@example.org?subject=Angebot für mehr als 20 Zylinder BKS PZ 88&body=${nachricht}`,
+      expect.stringContaining(`phone=4915123456789&text=${nachricht}`),
     ]);
 
     // Escape schließt, der Fokus geht zurück ins Mengenfeld; der Weg steht danach unter dem Feld.
@@ -393,6 +414,7 @@ describe('Stückzahl und Schlüssel (REQ-27, REQ-30)', () => {
 describe('Zubehör (REQ-31, REQ-32)', () => {
   it('Stulpschraube mit gemessener Länge geht mit in den Warenkorb, die Summe bleibt gleich', () => {
     rendern(<SperrKonfigurator daten={daten} messhilfe={messhilfe} />);
+    masseWaehlen('31', '31');
     klicken(feldKaestchen('Neue Stulpschraube mitbestellen'));
     expect(text()).toContain('40 mm (Empfehlung)');
     expect(text()).toContain('Er ist in der Summe nicht enthalten.');
@@ -422,7 +444,7 @@ describe('Zubehör (REQ-31, REQ-32)', () => {
 describe('Zwischenspeicher (REQ-35)', () => {
   it('zwei Zylinder mit Maßen überstehen das Neuladen; der Hinweis steht da', () => {
     rendern(<SperrKonfigurator daten={daten} messhilfe={messhilfe} />);
-    waehlen(feld<HTMLSelectElement>('Außenmaß A'), '45');
+    masseWaehlen('45', '31');
     klicken(knopf('Weiteren Zylinder hinzufügen'));
     waehlen(feld<HTMLSelectElement>('Innenmaß B'), '60');
     abbauen();
@@ -441,6 +463,154 @@ describe('Zwischenspeicher (REQ-35)', () => {
     expect(text()).not.toContain('wiederhergestellt');
     expect(text()).toContain('Bisher 1 von höchstens 20 Zylindern');
     expect(knopf('Weiter').disabled).toBe(false);
+  });
+});
+
+describe('Maße bewusst wählen (Wettbewerbs-Check, Prinzipien 1 und 2)', () => {
+  const summe = () => leer(behaelter.querySelector('dl')?.textContent);
+
+  it('startet mit „Bitte wählen“, ohne rotes Feld, mit leerer Zeichnung und „ab“ vor der Summe', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    for (const name of ['Außenmaß A', 'Innenmaß B']) {
+      const auswahl = feld<HTMLSelectElement>(name);
+      expect(auswahl.value).toBe('');
+      expect(auswahl.options[0].textContent).toBe('Bitte wählen');
+    }
+    expect(behaelter.querySelector('[aria-invalid="true"], [role="alert"]')).toBeNull();
+    expect(text()).toContain('Hier sehen Sie Ihren Zylinder, sobald Sie die Maße gewählt haben.');
+    expect(behaelter.querySelector('svg[aria-label^="Maßzeichnung"], svg title')).toBeNull();
+    expect(summe()).toContain(`Summeab ${euro(DOPPEL)}`);
+    expect(text()).toContain(`Zwischensummeab ${euro(DOPPEL)}`);
+
+    masseWaehlen('31', '40');
+    expect(summe()).toContain(`Summe${euro(DOPPEL + 600)}`);
+    expect(text()).not.toContain(`Zwischensummeab`);
+    expect(text()).not.toContain('Hier sehen Sie Ihren Zylinder');
+  });
+
+  it('„Weiter“ nennt die Lücke, zeigt sie am Feld und setzt den Fokus hinein', () => {
+    rendern(<SperrKonfigurator daten={daten} messhilfe={messhilfe} />);
+    const weiter = knopf('Weiter');
+    expect(weiter.disabled).toBe(false);
+    expect(leer(document.getElementById(weiter.getAttribute('aria-describedby')!)?.textContent)).toBe('Bitte geben Sie Außenmaß A und Innenmaß B an.');
+    klicken(weiter);
+    expect(text()).toContain('Schritt 1 von 2');
+    expect(document.activeElement).toBe(feld('Außenmaß A'));
+    expect([...behaelter.querySelectorAll('[role="alert"]')].map((el) => leer(el.textContent))).toEqual(['Bitte wählen Sie ein Maß.', 'Bitte wählen Sie ein Maß.']);
+
+    // Nur noch B fehlt: Fokus dorthin, A ist nicht mehr rot.
+    waehlen(feld<HTMLSelectElement>('Außenmaß A'), '35');
+    klicken(weiter);
+    expect(document.activeElement).toBe(feld('Innenmaß B'));
+    expect(behaelter.querySelectorAll('[role="alert"]')).toHaveLength(1);
+    waehlen(feld<HTMLSelectElement>('Innenmaß B'), '35');
+    expect(behaelter.querySelector('[role="alert"]')).toBeNull();
+    klicken(weiter);
+    expect(text()).toContain('Schritt 2 von 2');
+    expect(text()).toContain('außen 35 mm / innen 35 mm');
+  });
+
+  it('ein leeres Feld wird rot, wenn man es verlässt', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    act(() => feld('Außenmaß A').focus());
+    expect(behaelter.querySelector('[role="alert"]')).toBeNull();
+    act(() => feld('Außenmaß A').blur());
+    expect(behaelter.querySelectorAll('[role="alert"]')).toHaveLength(1);
+    expect(feld('Außenmaß A').getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('„Weiter“ öffnet den geschlossenen Zylinder, dem das Maß fehlt; Öffnen von Hand meldet nichts', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    klicken(knopf('Fertig: Zylinder 1'));
+    expect(text()).toContain('außen fehlt / innen fehlt');
+    klicken(knopf('Weiter'));
+    expect(document.activeElement).toBe(feld('Außenmaß A'));
+    klicken(knopf('Fertig: Zylinder 1'));
+    klicken(knopf('Bearbeiten: Zylinder 1'));
+    expect(document.activeElement?.tagName).toBe('H3');
+    expect(behaelter.querySelector('[role="alert"]')).toBeNull();
+  });
+
+  it('auch ein leeres Sondermaß-Feld nimmt den Fokus und nennt den Fehler', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    klicken(knopf('Länger als 80 mm? Sondermaß eingeben'));
+    tippen(feld('Außenmaß A'), '95');
+    klicken(knopf('Weiter'));
+    expect(document.activeElement).toBe(feld('Innenmaß B'));
+    expect(behaelter.querySelector('[role="alert"]')?.textContent).toContain('Möglich sind 31, 35');
+    // Zurück zur Liste: 95 steht dort nicht, beide Maße sind zu wählen.
+    klicken(knopf('Standardmaß wählen'));
+    expect(feld<HTMLSelectElement>('Außenmaß A').value).toBe('');
+    expect(feld<HTMLSelectElement>('Innenmaß B').value).toBe('');
+  });
+
+  it('ein weiterer Zylinder übernimmt das letzte Maß; vom Halbzylinder kommend bleibt B offen', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    masseWaehlen('45', '50');
+    klicken(knopf('Weiteren Zylinder hinzufügen'));
+    expect([feld<HTMLSelectElement>('Außenmaß A').value, feld<HTMLSelectElement>('Innenmaß B').value]).toEqual(['45', '50']);
+    klicken(radio('halbzylinder'));
+    klicken(radio('doppelzylinder'));
+    expect([feld<HTMLSelectElement>('Außenmaß A').value, feld<HTMLSelectElement>('Innenmaß B').value]).toEqual(['45', '']);
+    expect(text()).toContain('Zylinder 2: Bitte geben Sie Innenmaß B an.');
+  });
+
+  it('27 mm der einseitigen Gefahrenfunktion hat niemand gewählt: zurück auf beidseitig ist A wieder offen', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    klicken(radio('doppel-gf-einseitig'));
+    expect(feld<HTMLSelectElement>('Außenmaß A').value).toBe('27');
+    klicken(radio('doppel-gf-beidseitig'));
+    expect(feld<HTMLSelectElement>('Außenmaß A').value).toBe('');
+    expect(text()).not.toContain('Wir haben');
+  });
+
+  it('jedes Maß nennt seinen Aufpreis gegenüber dem kleinsten, gerechnet wie die Summe', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    const texte = (name: string) => [...feld<HTMLSelectElement>(name).options].map((o) => leer(o.textContent));
+    for (const name of ['Außenmaß A', 'Innenmaß B']) {
+      expect(texte(name).slice(0, 4)).toEqual(['Bitte wählen', '31 mm', '35 mm · + 3,00 €', '40 mm · + 6,00 €']);
+    }
+    masseWaehlen('40', '35');
+    expect(summe()).toContain(`Summe${euro(DOPPEL + 600 + 300)}`);
+  });
+});
+
+describe('Aufmaß vor Ort (REQ-54)', () => {
+  const stellen = () => [...behaelter.querySelectorAll('[data-block="aufmass"]')].map((el) => el.getAttribute('data-position'));
+
+  it('steht am Anfang, an den Maßen und vor dem letzten Knopf; der alte Hilfeblock ist ersetzt', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    expect(stellen()).toEqual(['anfang', 'mitte']);
+    expect(behaelter.querySelector('[data-block="hilfe"]')).toBeNull();
+    expect(text()).not.toContain('Fragen zum Maß?');
+    expect([...behaelter.querySelectorAll('a')].find((a) => leer(a.textContent) === 'Zylinder richtig ausmessen')?.getAttribute('href')).toBe('/bks-pz-88#messen');
+    masseWaehlen('31', '31');
+    klicken(knopf('Weiter'));
+    expect(stellen()).toEqual(['ende']);
+    // Vor dem letzten Knopf, im Lauf der Seite.
+    const ende = behaelter.querySelector('[data-block="aufmass"]')!;
+    expect(ende.compareDocumentPosition(knopf('In den Warenkorb')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('an den Maßen steht die Telefonnummer, sobald eine veröffentlicht ist (FA-QA-02), in beiden Wegen', () => {
+    for (const Weg of [EinzelKonfigurator, SperrKonfigurator]) {
+      rendern(<Weg daten={daten} messhilfe={messhilfe} hilfe={{ telefon: '06441 123456' }} />);
+      const zeile = [...behaelter.querySelectorAll('p')].find((p) => leer(p.textContent) === 'Fragen zum Maß? Rufen Sie uns an: 06441 123456.')!;
+      expect(zeile.querySelector('a')?.getAttribute('href')).toMatch(/^tel:/);
+      expect(zeile.previousElementSibling?.getAttribute('data-position')).toBe('mitte');
+      abbauen();
+    }
+  });
+
+  it('endet der Weg in der Anfrage, steht der Hinweis erst dort am Ende', () => {
+    rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
+    klicken(knopf('Länger als 80 mm? Sondermaß eingeben'));
+    tippen(feld('Außenmaß A'), '85');
+    tippen(feld('Innenmaß B'), '90');
+    klicken(knopf('Weiter'));
+    expect(stellen()).toEqual([]);
+    klicken(knopf('Weiter'));
+    expect(stellen()).toEqual(['ende']);
   });
 });
 

@@ -4,10 +4,11 @@ import {
   CROSS_KEY_LABELS,
   CUSTOMER_TYPES,
   DESIRED_SYSTEM_LABELS,
-  LIEFERPROFIL,
   OBJEKTARTEN,
+  WERKSPROFIL,
   WOHNUNGEN_HOECHSTENS,
   profilHinweis,
+  type Lieferprofil,
   type ProjectData,
 } from '@/lib/projektanfrage/schliessanlage-daten';
 import { istVorbelegung, listenLeer, tuerenFuerWohnungen, wohnungenHinweis, wohnungenInListe } from '@/lib/projektanfrage/schliessanlage-plan';
@@ -59,9 +60,9 @@ const HINT_PROPERTIES: InfoHint = {
 type ZaehlerFeld = 'buildings' | 'properties' | 'areas' | 'doorCount' | 'lockPoints' | 'userCount';
 
 /** Schritt 1: Auftraggeber und Marke (REQ-42), dazu offen, in welchem Profil wir liefern. */
-export function SchrittKundentyp({ flow }: { flow: Ablauf }) {
+export function SchrittKundentyp({ flow, lieferprofil = WERKSPROFIL }: { flow: Ablauf; lieferprofil?: Lieferprofil }) {
   const d = flow.data;
-  const profil = profilHinweis(LIEFERPROFIL);
+  const profil = profilHinweis(lieferprofil);
 
   function waehleKundentyp(value: string) {
     const customerType = value as ProjectData['customerType'];

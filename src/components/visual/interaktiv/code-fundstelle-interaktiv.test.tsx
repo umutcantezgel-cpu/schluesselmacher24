@@ -24,6 +24,14 @@ describe('CodeFundstelleInteraktiv', () => {
     expect(html).toContain(`class="${FLAECHE} relative overflow-hidden"`);
     expect(html).not.toContain('border border-border bg-surface p-4');
   });
+
+  it('zeigt ein gereichtes Foto statt der Zeichnung seines Orts, ohne Foto bleibt die Zeichnung (REQ-64)', () => {
+    const mitFoto = renderToStaticMarkup(<CodeFundstelleInteraktiv fotos={{ schluesselkopf: <b>Foto</b> }} texte={{ schluesselkopf: 'Satz' }} />);
+    expect(mitFoto).toContain('<b>Foto</b>');
+    expect(mitFoto).not.toContain('<svg');
+    expect(mitFoto).toContain('Satz');
+    expect(renderToStaticMarkup(<CodeFundstelleInteraktiv fotos={{ schluesselkopf: undefined }} />)).toContain('<svg');
+  });
 });
 
 describe('CodeFundstelleInteraktiv (Scannerlinie, K-007)', () => {

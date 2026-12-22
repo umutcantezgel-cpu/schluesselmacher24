@@ -496,6 +496,9 @@ export interface Vorgaenge {
     labelDatei?: (number | null) | InterneDateien;
   };
   kontakt: {
+    /**
+     * Freiwillig: Herr, Frau oder Divers. Ältere Vorgänge können freien Text enthalten.
+     */
     anrede?: string | null;
     vorname: string;
     nachname: string;
@@ -5279,6 +5282,16 @@ export interface Einstellungen {
         }[]
       | null;
   };
+  schliessanlagen?: {
+    /**
+     * Erst auf Eigenprofil stellen, wenn Sie es wirklich liefern. Ohne den Text darunter bleibt die Seite beim Werksprofil.
+     */
+    profil?: ('werksprofil' | 'eigenprofil') | null;
+    /**
+     * Was der Kunde zur Lieferung im Eigenprofil liest, in ein bis zwei ganzen Sätzen. Nur was wirklich gilt. Den Satz zum Ersatz bei Schlüsselverlust ergänzt die Seite selbst.
+     */
+    eigenprofilText?: string | null;
+  };
   aufbewahrung: {
     /**
      * Auch Sicherungskarte und Vollmacht.
@@ -5819,6 +5832,12 @@ export interface EinstellungenSelect<T extends boolean = true> {
               empfohlenFuer?: T;
               id?: T;
             };
+      };
+  schliessanlagen?:
+    | T
+    | {
+        profil?: T;
+        eigenprofilText?: T;
       };
   aufbewahrung?:
     | T

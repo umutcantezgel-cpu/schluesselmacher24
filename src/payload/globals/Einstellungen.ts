@@ -497,6 +497,36 @@ export const Einstellungen: GlobalConfig = {
           ],
         },
         {
+          // Werks- oder Eigenprofil (REQ-42): ausgewertet in `lieferprofilAus` (lib/projektanfrage/schliessanlage-daten.ts).
+          label: 'Schließanlagen',
+          name: 'schliessanlagen',
+          description: 'In welchem Schlüsselprofil Sie Schließanlagen liefern. Steht im Konfigurator, in der Zusammenfassung und im Schließplan-PDF.',
+          fields: [
+            {
+              name: 'profil',
+              type: 'select',
+              label: 'Schlüsselprofil',
+              defaultValue: 'werksprofil',
+              options: [
+                { label: 'Werksprofil des Herstellers', value: 'werksprofil' },
+                { label: 'Eigenprofil unseres Betriebs', value: 'eigenprofil' },
+              ],
+              admin: { description: 'Erst auf Eigenprofil stellen, wenn Sie es wirklich liefern. Ohne den Text darunter bleibt die Seite beim Werksprofil.' },
+            },
+            {
+              name: 'eigenprofilText',
+              type: 'textarea',
+              label: 'Text zum Eigenprofil',
+              maxLength: 300,
+              admin: {
+                description:
+                  'Was der Kunde zur Lieferung im Eigenprofil liest, in ein bis zwei ganzen Sätzen. Nur was wirklich gilt. '
+                  + 'Den Satz zum Ersatz bei Schlüsselverlust ergänzt die Seite selbst.',
+              },
+            },
+          ],
+        },
+        {
           label: 'Aufbewahrung',
           name: 'aufbewahrung',
           description: 'Wie lange hochgeladene Unterlagen aufbewahrt werden (Tage).',

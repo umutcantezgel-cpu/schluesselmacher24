@@ -433,6 +433,10 @@ describe('Sicherungskarte von beiden Seiten (REQ-18, R13)', () => {
     expect(behaelter.querySelector('input[type="radio"]')).toBeNull();
     expect(behaelter.textContent).toContain(TITEL);
     expect(behaelter.textContent).toContain(KARTE_ERKLAERUNG);
+    // Wie eine Karte aussieht, zeigt ein Bild daneben, als Symbolbild benannt (REQ-64).
+    const kartenbild = behaelter.querySelector('section[aria-labelledby$="-titel"] figure:has(img)');
+    expect(kartenbild?.querySelector('img')?.getAttribute('alt')).toMatch(/karte/i);
+    expect(kartenbild?.querySelector('figcaption')?.textContent).toBe('Symbolbild');
     expect(knopfMitText('Foto wählen (1. Vorderseite der Karte)')).toBeDefined();
     expect(knopfMitText('Foto wählen (2. Rückseite der Karte)')).toBeDefined();
     expect(behaelter.textContent).toContain('Dann genügen der Code und die Sicherungskarte.');

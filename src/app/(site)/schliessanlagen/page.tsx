@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBildstellen, getCodeLines, getPageContent, getRubrik, getSettings, getSystemerklaerungen } from '@/lib/data';
+import { MEDIENSTELLEN } from '@/bilder/medienstellen';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
+import { Medienbild } from '@/components/ui/medienbild';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -85,6 +88,7 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
         + 'Plan vor der Fertigung mit Ihnen ab. Danach ist er die Grundlage der Anlage.',
       figure: {
         stelle: 'schliessanlagen-schliessplan',
+        bildId: MEDIENSTELLEN.Z05.bildId,
         motif: 'Schemazeichnung Schließplan: Raster aus Türen, Schlüsseln und Kreuzen',
         ratio: '16/9',
       },
@@ -339,19 +343,29 @@ export default async function SchliessanlagenPage() {
             <SeitenMotiv seite="/schliessanlagen" className="mt-10" />
           </div>
 
-          <dl className="border-t border-border lg:col-span-5">
-            {GLOSSARY.map((item) => (
-              <div key={item.term} className="border-b border-border py-5">
-                <dt className="flex items-start justify-between gap-3">
-                  <span className="text-title-sm font-semibold text-foreground">{item.term}</span>
-                  <InfoTip hint={hinweisMitFoto(item.hint, fotos)} />
-                </dt>
-                <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">
-                  {item.summary}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="lg:col-span-5">
+            <dl className="border-t border-border">
+              {GLOSSARY.map((item) => (
+                <div key={item.term} className="border-b border-border py-5">
+                  <dt className="flex items-start justify-between gap-3">
+                    <span className="text-title-sm font-semibold text-foreground">{item.term}</span>
+                    <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(item.hint, fotos))} />
+                  </dt>
+                  <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">
+                    {item.summary}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {/* Rohling (REQ-39, Medien-Paket Z03) */}
+            <Medienbild
+              id="Z03"
+              statt="K02"
+              sizes="(min-width: 1024px) 503px, calc(100vw - 56px)"
+              unterschrift="Vom Rohling zum Schlüssel: Welche Einschnitte er bekommt, steht erst mit dem Schließplan fest"
+              className="mt-8"
+            />
+          </div>
         </div>
       </Section>
 
@@ -366,8 +380,14 @@ export default async function SchliessanlagenPage() {
               title="Schließanlagen in einfacher Sprache"
               lead="Zwei Arten reichen für die meisten Objekte. Wählen Sie unter dem Plan einen Schlüssel oder eine Tür, dann sehen Sie, was zusammengehört."
             />
-            {/* Rang der Schlüssel als Zeichnung (REQ-39), statt der früheren Fotoreihe */}
+            {/* Rang der Schlüssel als Zeichnung (REQ-39), statt der früheren Fotoreihe; nach der Lieferung das Foto Z04 darunter */}
             <SchluesselHierarchie className="order-last max-w-lg" />
+            <Medienbild
+              id="Z04"
+              sizes="(min-width: 1024px) 480px, calc(100vw - 56px)"
+              unterschrift="Oben der Generalhauptschlüssel (GHS), darunter zwei Hauptgruppenschlüssel (HGS), unten vier Einzelschlüssel"
+              className="order-last max-w-lg lg:mt-8"
+            />
           </div>
           <div className="lg:col-span-7">
             <SchliessplanInteraktiv

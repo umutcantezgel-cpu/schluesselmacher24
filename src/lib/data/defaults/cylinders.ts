@@ -16,7 +16,9 @@ export function cylinderCatalog(): CylinderCatalog {
         'Gemessen wird immer von der Mitte der Stulpschraube bis zum äußeren Ende des Zylinders, '
         + 'einmal nach außen (Maß A) und einmal nach innen (Maß B). Messen Sie den eingebauten '
         + 'Zylinder oder legen Sie den ausgebauten Zylinder an ein Lineal. Ein zu kurzer Zylinder '
-        + 'lässt sich nicht sicher schließen, ein zu langer steht vor und lässt sich leichter angreifen.',
+        + 'lässt sich nicht sicher schließen, ein zu langer steht vor und lässt sich leichter angreifen. '
+        + 'Außen sollte der Zylinder möglichst bündig mit dem Schutzbeschlag abschließen und möglichst '
+        + 'nicht mehr als 3\u00a0mm überstehen.',
       figure: {
         motif: 'Messzeichnung Zylinder: Maß A außen, Maß B innen, Mitte Stulpschraube',
         ratio: '16/9',

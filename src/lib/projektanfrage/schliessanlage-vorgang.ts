@@ -18,8 +18,10 @@ import {
   SCHLUESSEL_HOECHSTENS,
   TUEREN_HOECHSTENS,
   VORHANGSCHLOSS,
+  WERKSPROFIL,
   WOHNUNGEN_HOECHSTENS,
   type DoorTypeOption,
+  type Lieferprofil,
   type Objektart,
   type ProjectData,
 } from './schliessanlage-daten';
@@ -127,7 +129,14 @@ export function schliessanlageVorgang(
     contact,
     doorTypes,
     uploads,
-  }: { contact: ContactDetails; doorTypes: DoorTypeOption[]; uploads: Array<Pick<UploadRef, 'fileName' | 'category'>> },
+    lieferprofil = WERKSPROFIL,
+  }: {
+    contact: ContactDetails;
+    doorTypes: DoorTypeOption[];
+    uploads: Array<Pick<UploadRef, 'fileName' | 'category'>>;
+    /** Aus den Einstellungen; ein Wert aus dem Browser fällt mit dem Schema weg (REQ-42). */
+    lieferprofil?: Lieferprofil;
+  },
 ): ProjektVorgang {
   const form = projektSchema.safeParse(payload);
   if (!form.success) return { ok: false };
@@ -149,8 +158,9 @@ export function schliessanlageVorgang(
       gewuenschtesSystem: beschriftung(DESIRED_SYSTEM_LABELS, d.desiredSystem),
       empfehlung: rec.system,
       empfehlungBegruendung: rec.reasons,
+      lieferprofil,
     },
-    summary: buildSummary(d, doorTypes, uploads.map((u) => ({ name: u.fileName, category: u.category })), rec),
+    summary: buildSummary(d, doorTypes, uploads.map((u) => ({ name: u.fileName, category: u.category })), rec, lieferprofil),
   };
 }
 

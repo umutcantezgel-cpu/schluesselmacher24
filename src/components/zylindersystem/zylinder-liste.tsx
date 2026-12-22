@@ -3,8 +3,11 @@
 import { useRef, useState, type ReactNode } from 'react';
 
 import { mitAusfuehrung, neueUid, neuerZylinder, zylinderAnzahl, zylinderTitel } from '@/lib/zylindersystem/kern';
+import { massFehlt } from '@/lib/zylindersystem/masse';
+import { auswahlZeilen } from '@/lib/zylindersystem/mengen-nachricht';
 import type { SystemWeg, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import type { InfoHint } from '@/lib/types';
+import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { Button } from '@/components/ui/button';
 import { GlyphPlus } from '@/components/visual/glyphen/plus';
 
@@ -15,7 +18,8 @@ import { ZylinderZeile } from './zylinder-zeile';
 /*
  * Zylinder einer Zusammenstellung (REQ-29, REQ-30), in beiden Wegen gleich: einer ist zum Bearbeiten offen, die übrigen
  * stehen als Zeile. Über der Höchstzahl endet nichts still: Der Knopf und das Mengenfeld öffnen den Dialog mit dem Weg
- * ins persönliche Angebot, danach steht derselbe Hinweis unter dem Feld.
+ * ins persönliche Angebot, danach steht derselbe Hinweis unter dem Feld. „Weiter“ mit einer Maßlücke öffnet den
+ * Zylinder, dem das Maß fehlt.
  */
 
 export interface ZylinderListeProps<T extends SystemZylinder> {
@@ -25,7 +29,10 @@ export interface ZylinderListeProps<T extends SystemZylinder> {
   /** Höchste Zahl aller Zylinder zusammen. */
   hoechstens: number;
   messhilfe: InfoHint;
+  hilfe?: HilfeKontakt;
   sonderanfrage?: Sonderanfrage;
+  /** Zählt, wie oft „Weiter“ mit einer Maßlücke gedrückt wurde (`SystemAblauf`). */
+  luecke: number;
   /** Macht aus einem Zylinder mit Ausführung und Maßen einen dieses Wegs (Einzelschließung: mit Schlüsseln). */
   vervollstaendigen: (zylinder: SystemZylinder) => T;
   /** Betrag eines Zylinders zum Anzeigen, auch „Preis auf Anfrage“. */
@@ -43,7 +50,9 @@ export function ZylinderListe<T extends SystemZylinder>({
   zylinder: liste,
   hoechstens,
   messhilfe,
+  hilfe,
   sonderanfrage,
+  luecke,
   vervollstaendigen,
   betrag,
   zusatz,
@@ -58,7 +67,29 @@ export function ZylinderListe<T extends SystemZylinder>({
   const aufgeklappt = offen === undefined ? (liste.length === 1 ? liste[0].uid : null) : offen;
   const anzahl = zylinderAnzahl(liste);
   const voll = anzahl >= hoechstens;
-  const mengen = { name: daten.name, hoechstens, kontakt: sonderanfrage };
+  const mengen = { name: daten.name, hoechstens, kontakt: sonderanfrage, auswahl: auswahlZeilen(daten, liste) };
+  // Im Dialog zählt die gewünschte Zahl, nicht die, auf der das Feld jetzt steht.
+  const gewuenscht = liste.map((z) => (z.uid === anlass?.uid ? { ...z, menge: anlass.wunsch ?? z.menge } : z));
+
+  // „Weiter“ mit einer Lücke: den betroffenen Zylinder öffnen, seine Maßfelder nehmen den Fokus. Nach dem nächsten
+  // Öffnen von Hand gilt die Meldung nicht mehr.
+  const [gemeldet, setGemeldet] = useState<{ uid: string; nr: number } | null>(null);
+  const [gesehen, setGesehen] = useState(luecke);
+  if (gesehen !== luecke) {
+    setGesehen(luecke);
+    const offenesMass = liste.find(massFehlt);
+    if (offenesMass) {
+      setGemeldet({ uid: offenesMass.uid, nr: luecke });
+      setOffen(offenesMass.uid);
+      setFokus(null);
+    }
+  }
+
+  function oeffnen(uid: string) {
+    setGemeldet(null);
+    setOffen(uid);
+    setFokus(uid);
+  }
 
   function aendern(neu: T) {
     onChange(liste.map((z) => (z.uid === neu.uid ? neu : z)));
@@ -75,8 +106,7 @@ export function ZylinderListe<T extends SystemZylinder>({
     const basis = neuerZylinder(daten, uid);
     const neu = letzter ? mitAusfuehrung(daten, { ...basis, aussenMm: letzter.aussenMm, innenMm: letzter.innenMm }, letzter.ausfuehrung) : basis;
     onChange([...liste, vervollstaendigen(neu)]);
-    setOffen(uid);
-    setFokus(uid);
+    oeffnen(uid);
   }
 
   // „Fertig“ und „Entfernen“ verschwinden mit dem Klick: Der Fokus geht auf den nächsten sinnvollen Knopf.
@@ -99,6 +129,8 @@ export function ZylinderListe<T extends SystemZylinder>({
             const titel = zylinderTitel(z, index);
             const maxMenge = hoechstens - (anzahl - z.menge);
             const loeschen = liste.length > 1 ? () => entfernen(z.uid) : undefined;
+            // Ohne Maß rechnet der Ablauf mit den kleinsten: „ab 34,90 €“.
+            const preis = massFehlt(z) && /^\d/.test(betrag(index)) ? `ab ${betrag(index)}` : betrag(index);
             return (
               <li key={z.uid}>
                 {aufgeklappt === z.uid ? (
@@ -109,13 +141,15 @@ export function ZylinderListe<T extends SystemZylinder>({
                     titel={titel}
                     maxMenge={maxMenge}
                     messhilfe={messhilfe}
+                    hilfe={hilfe}
                     fokus={fokus === z.uid}
+                    gemeldet={gemeldet?.uid === z.uid ? gemeldet.nr : 0}
                     onChange={aendern}
-                    onUeberMax={(wunsch) => setAnlass({ wunsch, gesetzt: Math.max(1, maxMenge) })}
+                    onUeberMax={(wunsch) => setAnlass({ uid: z.uid, wunsch, gesetzt: Math.max(1, maxMenge) })}
                     mengenHinweis={voll && <MengenHinweis {...mengen} />}
                     onFertig={schliessen}
                     onEntfernen={loeschen}
-                    zwischensumme={betrag(index)}
+                    zwischensumme={preis}
                   >
                     {felder?.(z, titel, aendern)}
                   </ZylinderEditor>
@@ -125,11 +159,8 @@ export function ZylinderListe<T extends SystemZylinder>({
                     zylinder={z}
                     titel={titel}
                     zusatz={zusatz?.(index)}
-                    betrag={betrag(index)}
-                    onBearbeiten={() => {
-                      setOffen(z.uid);
-                      setFokus(z.uid);
-                    }}
+                    betrag={preis}
+                    onBearbeiten={() => oeffnen(z.uid)}
                     onEntfernen={loeschen}
                   />
                 )}
@@ -149,7 +180,7 @@ export function ZylinderListe<T extends SystemZylinder>({
         {voll && !aufgeklappt && <MengenHinweis {...mengen} />}
       </div>
       {/* Außerhalb der Liste: Ihr Zeilenabstand verschöbe sonst den mittig stehenden Dialog. */}
-      <MengenDialog anlass={anlass} beiSchliessen={() => setAnlass(null)} {...mengen} />
+      <MengenDialog anlass={anlass} beiSchliessen={() => setAnlass(null)} {...mengen} auswahl={auswahlZeilen(daten, gewuenscht)} />
     </div>
   );
 }

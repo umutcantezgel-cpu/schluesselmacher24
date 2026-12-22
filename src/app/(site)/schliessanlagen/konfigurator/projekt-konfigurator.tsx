@@ -9,7 +9,8 @@ import { aktionMelden } from '@/lib/statistik';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
-import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
+import { AufmassHinweis } from '@/components/forms/aufmass-hinweis';
+import { AbsendeFehler, HilfeBlock, TelefonZumMass } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { Alert } from '@/components/ui/alert';
@@ -22,6 +23,7 @@ import {
   OBJEKTART_LABELS,
   SCHLIESSANLAGE_QUELLE,
   type DoorTypeOption,
+  type Lieferprofil,
   type Objektart,
   type ProjectData,
 } from '@/lib/projektanfrage/schliessanlage-daten';
@@ -53,6 +55,8 @@ export interface ProjektKonfiguratorProps {
   vorbelegung?: { objektart?: Objektart };
   /** Anschrift und Kartenlink zur Hauptstelle (REQ-45); fehlt bei Platzhalterdaten. */
   anfahrt?: Anfahrt;
+  /** Werks- oder Eigenprofil aus den Einstellungen, vom Server (REQ-42); ohne Angabe Werksprofil. */
+  lieferprofil?: Lieferprofil;
 }
 
 const FLOW_ID = 'schliessanlagen-projekt';
@@ -68,7 +72,7 @@ const WEITER = {
   berechtigungen: 'Fertig, weiter',
 };
 
-export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstellen, vorbelegung, anfahrt }: ProjektKonfiguratorProps) {
+export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstellen, vorbelegung, anfahrt, lieferprofil }: ProjektKonfiguratorProps) {
   const schutz = useFormularSchutz();
 
   // Objektart aus dem Link als Startwert, wie im Zutrittskonfigurator (B28-OBJEKT-02).
@@ -101,8 +105,9 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
           ...skizzen.map((file) => ({ name: file.name, category: 'grundriss' as const })),
         ],
         recommendation,
+        lieferprofil,
       ),
-    [d, doorTypes, planFiles, skizzen, recommendation],
+    [d, doorTypes, planFiles, skizzen, recommendation, lieferprofil],
   );
 
   async function handleSubmit() {
@@ -203,14 +208,21 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
         </Alert>
       )}
 
-      {stepId === 'kundentyp' && <SchrittKundentyp flow={flow} />}
+      {/* Aufmaß vor Ort (REQ-54): am Anfang, bei den Maßen und vor dem Absenden. */}
+      {stepId === 'kundentyp' && (
+        <div className="space-y-6">
+          <AufmassHinweis position="anfang" />
+          <SchrittKundentyp flow={flow} lieferprofil={lieferprofil} />
+        </div>
+      )}
       {stepId === 'objekt' && <SchrittObjekt flow={flow} bildstellen={bildstellen} />}
       {stepId === 'bestand' && <SchrittBestand flow={flow} bildstellen={bildstellen} />}
       {stepId === 'erweiterung' && <SchrittErweiterung flow={flow} />}
       {stepId === 'tueren' && (
         <div className="grid gap-5">
           <SchrittTueren flow={flow} doorTypes={doorTypes} measuringInfo={measuringInfo} />
-          <HilfeBlock hilfe={hilfe} stelle="masse" titel="Maß unbekannt?" satz="Lassen Sie Bauform und Maß offen. Wir klären beides mit Ihnen." />
+          <AufmassHinweis position="mitte" />
+          <TelefonZumMass hilfe={hilfe} />
         </div>
       )}
       {stepId === 'berechtigungen' && <SchrittBerechtigungen flow={flow} bildstellen={bildstellen} />}
@@ -221,7 +233,12 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
         </div>
       )}
       {stepId === 'service' && <SchrittService flow={flow} anfahrt={anfahrt} />}
-      {stepId === 'abschluss' && <SchrittAbschluss flow={flow} recommendation={recommendation} summary={summary} />}
+      {stepId === 'abschluss' && (
+        <div className="space-y-6">
+          <SchrittAbschluss flow={flow} recommendation={recommendation} summary={summary} />
+          <AufmassHinweis position="ende" />
+        </div>
+      )}
     </FlowShell>
   );
 }

@@ -66,7 +66,7 @@ const ohneLeerraum = (text: string) => text.replace(/\s+/g, ' ');
 describe('Vertragsbestätigung', () => {
   it('Bestellung: Anbieter, Positionen ohne Code, Zustimmungen, Ausschluss und Belehrung für Waren', () => {
     const mail = vertragsbestaetigung({ vorgang: bestellung(), kontext, settings, zahlarten: null });
-    expect(mail.betreff).toBe('Vertragsbestätigung – SM24-B-2026-0007');
+    expect(mail.betreff).toBe('Schlüssel nach Code: Vertragsbestätigung (SM24-B-2026-0007)');
     const text = mail.text;
 
     // Anbieterkennung, aber nie die Steuernummer.

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 
 import { FlowShell } from '@/components/flow/flow-shell';
+import { AnredeFeld } from '@/components/forms/anrede';
 import { Select, TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
@@ -232,15 +233,7 @@ export function KontaktFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-6">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Anrede (freiwillig)">
-              {({ id }) => (
-                <Select id={id} value={data.anrede} onChange={(e) => flow.set('anrede', e.target.value)}>
-                  <option value="">Keine Angabe</option>
-                  <option value="Frau">Frau</option>
-                  <option value="Herr">Herr</option>
-                </Select>
-              )}
-            </Field>
+            <AnredeFeld wert={data.anrede} onAendern={(wert) => flow.set('anrede', wert)} />
             <Field label="Vorname" required>
               {({ id, describedBy, invalid }) => (
                 <TextInput

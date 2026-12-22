@@ -16,6 +16,8 @@ import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { AUFGABEN } from '@/lib/start/aufgaben';
 import { START_KATEGORIEN } from '@/lib/start/kategorien';
+import { gelieferteBildId } from '@/bilder/medienstellen';
+import { bildAusRegister } from '@/bilder/register';
 import { ratgeberBild } from '@/lib/ratgeber-bilder';
 import { HUB_FRAGE } from '@/components/hub/intent-hub';
 import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
@@ -89,9 +91,12 @@ const TRUST_POINTS = [
   },
 ];
 
+/** F01 ist noch nicht geliefert: bis dahin das Auto aus dem Medien-Paket (A01) oder der Funkschlüssel K16, nie ein leerer Rahmen. */
+const AUTO_BILD = bildAusRegister('F01') ? 'F01' : (gelieferteBildId('A01') ?? 'K16');
+
 /** Fahrzeugklassen in der Reihenfolge der Bilder F01 bis F06 (Dokument 12, Abschnitt 3.3). */
 const FAHRZEUGKLASSEN = [
-  ['autoschluessel', 'F01'],
+  ['autoschluessel', AUTO_BILD],
   ['motorradschluessel', 'F02'],
   ['roller-und-kleinstfahrzeuge', 'F03'],
   ['e-scooter', 'F04'],

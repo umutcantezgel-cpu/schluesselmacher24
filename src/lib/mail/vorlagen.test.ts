@@ -105,7 +105,7 @@ describe('Anrede und Maskierung', () => {
 describe('Eingangsbestätigung an den Kunden', () => {
   it('enthält Positionen und Summen, den privaten Link und den Zahlungshinweis — aber keine Codes und keinen Freitext', () => {
     const mail = kundeEingang({ vorgang: vorgang(), token: TOKEN, onlineZahlung: true, kontext: { site: SITE, firma: FIRMA } });
-    expect(mail.betreff).toBe('Ihre Bestellung SM24-B-2026-0007 ist eingegangen');
+    expect(mail.betreff).toBe('Schlüssel nach Code: Bestellung eingegangen (SM24-B-2026-0007)');
     for (const inhalt of [mail.html, mail.text]) {
       expect(inhalt).toContain('SM24-B-2026-0007');
       expect(inhalt).toContain('2 × Schlüssel nach Code (Profil MS)');
@@ -126,7 +126,7 @@ describe('Eingangsbestätigung an den Kunden', () => {
 
   it('zeigt beim Termin, bis wann er reserviert ist (deutsche Zeit)', () => {
     const mail = kundeEingang({ vorgang: termin(), token: TOKEN, onlineZahlung: true, kontext: { site: SITE } });
-    expect(mail.betreff).toBe('Ihre Terminbuchung SM24-T-2026-0003 ist eingegangen');
+    expect(mail.betreff).toBe('Autoschlüssel: Terminbuchung eingegangen (SM24-T-2026-0003)');
     expect(mail.text).toContain('Montag, 2. November 2026, 09:30 Uhr');
     // 14:31 UTC = 16:31 in Wetzlar (Sommerzeit)
     expect(mail.text).toContain('bis 24.10.2026, 16:31 Uhr');
@@ -150,7 +150,7 @@ describe('Eingangsbestätigung an den Kunden', () => {
       onlineZahlung: false,
       kontext: { site: SITE, firma: defaults.settings().company },
     });
-    expect(mail.betreff).toBe('Ihre Anfrage SM24-B-2026-0007 ist eingegangen');
+    expect(mail.betreff).toBe('Schlüssel nach Code: Anfrage eingegangen (SM24-B-2026-0007)');
     expect(mail.html).not.toContain('[Platzhalter');
     expect(mail.text).not.toContain('[Platzhalter');
   });
@@ -188,10 +188,12 @@ describe('Kostenlose Autoschlüssel-Anfrage (REQ-08 bis REQ-11)', () => {
     }
   });
 
-  it('trägt die Vorgangsnummer im Kopf: im Betreff und gleich nach dem Dank, beim Team vor den Eckdaten', () => {
+  it('trägt Bereich und Vorgangsnummer im Kopf: im Betreff und vor der Anrede, beim Team vor den Eckdaten (REQ-11, REQ-55)', () => {
     const mail = kunde(anfrage());
-    expect(mail.betreff).toBe('Ihre kostenlose Anfrage SM24-A-2026-0011 ist eingegangen');
-    expect(mail.text).toContain('Sie ist bei uns eingegangen.\n\nIhre Vorgangsnummer: SM24-A-2026-0011\n\nIhre Anfrage ist kostenlos und unverbindlich.');
+    expect(mail.betreff).toBe('Autoschlüssel: Kostenlose Anfrage eingegangen (SM24-A-2026-0011)');
+    expect(mail.text.startsWith('Autoschlüssel · Anfrage\nVorgangsnummer: SM24-A-2026-0011\n')).toBe(true);
+    expect(mail.text.match(/Vorgangsnummer: SM24-A-2026-0011/g)).toHaveLength(1);
+    expect(mail.text).toContain('Sie ist bei uns eingegangen.\n\nIhre Anfrage ist kostenlos und unverbindlich.');
     expect(mail.text).toContain('Stand ansehen');
     const teammail = team(anfrage());
     expect(teammail.betreff).toContain('SM24-A-2026-0011');
@@ -221,6 +223,17 @@ describe('Kostenlose Autoschlüssel-Anfrage (REQ-08 bis REQ-11)', () => {
 });
 
 describe('Mail an den Betrieb', () => {
+  it('nennt die Ablage im Backend nur, wo sie anders heißt als der Bereich im Kopf (REQ-55)', () => {
+    const team = (teil: Partial<BusinessRecord>) => betriebNeuerVorgang({ vorgang: vorgang({ kind: 'anfrage', ...teil }), adminUrl: SITE, kontext: { site: SITE } }).text;
+    const vorOrt = team({ area: 'service-und-termin', payload: { quelle: 'vor-ort' } });
+    expect(vorOrt.startsWith('Einsatz vor Ort · Anfrage\n')).toBe(true);
+    expect(vorOrt).toContain('Ablage im Backend: Service und Termin');
+    const zylinder = team({ area: 'gleichschliessende-zylinder', payload: {} });
+    expect(zylinder.startsWith('Gleichschließende Zylinder · Anfrage\n')).toBe(true);
+    for (const text of [vorOrt, zylinder]) expect(text).not.toMatch(/^Bereich:/m);
+    expect(zylinder).not.toContain('Ablage im Backend');
+  });
+
   it('sagt, ob das Vorgangsblatt angehängt ist, oder dass es nicht erzeugt werden konnte', () => {
     const daten = { vorgang: vorgang(), adminUrl: 'https://schluesselmacher24.de/admin/collections/vorgaenge/42', kontext: { site: SITE } };
     const angehaengt = betriebNeuerVorgang({ ...daten, anhang: 'angehaengt' });
@@ -261,7 +274,7 @@ describe('Mail an den Betrieb', () => {
       adminUrl: 'https://schluesselmacher24.de/admin/collections/vorgaenge/42',
       kontext: { site: SITE },
     });
-    expect(mail.betreff).toBe('Neu: Bestellung SM24-B-2026-0007 – Schlüssel nach Code');
+    expect(mail.betreff).toBe('Schlüssel nach Code: Neue Bestellung (SM24-B-2026-0007)');
     expect(mail.text).toContain('https://schluesselmacher24.de/admin/collections/vorgaenge/42');
     for (const verboten of [TOKEN, 'WVWZZZ', 'boese.example', '4711', 'juergen@example.org', '0301234567']) {
       expect(mail.html).not.toContain(verboten);

@@ -8,16 +8,19 @@ import { SCHLIESSANLAGE_EINGABE as EINGABE } from '@/test/projektanfrage-eingabe
 import {
   HAUPTSCHLUESSEL,
   INITIAL,
-  LIEFERPROFIL,
   SCHLUESSEL_HOECHSTENS,
   TUEREN_HOECHSTENS,
   VORHANGSCHLOSS,
+  WERKSPROFIL,
   WOHNUNGEN_HOECHSTENS,
   bauformWechsel,
   bauformenAusKatalog,
   buildPayloadBase,
+  buildSummary,
   gefahrenfunktionEinseitig,
   istVorbelegung,
+  lieferZeilen,
+  lieferprofilAus,
   listenLeer,
   masseFuer,
   masseText,
@@ -162,20 +165,46 @@ describe('Bauform, Maß und Gefahrenfunktion (REQ-43e, REQ-43f)', () => {
   });
 });
 
-describe('Lieferprofil (REQ-42, Stufe 1)', () => {
-  it('liefert im Werksprofil und verspricht kein Eigenprofil', () => {
-    expect(LIEFERPROFIL).toBe('werksprofil');
-    const heute = profilHinweis('werksprofil');
+describe('Lieferprofil (REQ-42)', () => {
+  const EIGENTEXT = 'Ihre Anlage liefern wir in einem erfundenen Testprofil.';
+  const eigen = (eigenprofilText: string) => lieferprofilAus({ profil: 'eigenprofil', eigenprofilText });
+
+  it('liefert in der Vorgabe im Werksprofil und verspricht kein Eigenprofil', () => {
+    expect(lieferprofilAus(defaults.settings().keyProfile)).toEqual(WERKSPROFIL);
+    const heute = profilHinweis(WERKSPROFIL);
     expect(heute.titel).toBe('Lieferung im Werksprofil');
     expect(heute.text).toContain('Ein Eigenprofil bieten wir derzeit nicht an.');
     expect(heute.zeile).toBe('Werksprofil des Herstellers');
   });
 
-  it('hält die zweite Fassung bereit; der Hinweis zum Schlüsselverlust gilt in beiden', () => {
-    expect(profilHinweis('eigenprofil').text).not.toContain('Werksprofil');
-    for (const profil of ['werksprofil', 'eigenprofil'] as const) {
+  it('bleibt ohne gepflegten Text beim Werksprofil, auch bei Leerzeichen, Platzhaltern und älteren Ständen', () => {
+    for (const leer of ['', '  \n ', '[Text eintragen]', 'Wir liefern im Profil [Platzhalter: Name].']) expect(eigen(leer), leer).toEqual(WERKSPROFIL);
+    expect(lieferprofilAus(undefined)).toEqual(WERKSPROFIL);
+    // Ein vorbereiteter Text allein schaltet nichts um.
+    expect(lieferprofilAus({ profil: 'werksprofil', eigenprofilText: EIGENTEXT })).toEqual(WERKSPROFIL);
+  });
+
+  it('zeigt im Eigenprofil den gepflegten Text als ganzen Satz; der Hinweis zum Schlüsselverlust gilt in beiden', () => {
+    expect(eigen(EIGENTEXT)).toEqual({ profil: 'eigenprofil', text: EIGENTEXT });
+    expect(eigen(' Ihre Anlage liefern wir\nin einem erfundenen Testprofil ')).toEqual(eigen(EIGENTEXT));
+    const hinweis = profilHinweis(eigen(EIGENTEXT));
+    expect(hinweis.titel).toBe('Lieferung im Eigenprofil');
+    expect(hinweis.text).toContain(EIGENTEXT);
+    expect(hinweis.text).not.toContain('Werksprofil');
+    expect(hinweis.zeile).toBe(`Eigenprofil. ${EIGENTEXT}`);
+    for (const profil of [WERKSPROFIL, eigen(EIGENTEXT)]) {
       expect(profilHinweis(profil).text).toContain('Bei Schlüsselverlust ist ein Ersatz der Schließung auf Anfrage möglich.');
     }
+  });
+
+  it('steht in der Zusammenfassung in der Zeile „Schlüsselprofil“, ohne Angabe im Werksprofil', () => {
+    const zeile = (...profil: Parameters<typeof lieferZeilen>) =>
+      buildSummary(EINGABE, BAUFORMEN, [], recommend(EINGABE), ...profil)
+        .find((abschnitt) => abschnitt.title === 'Lieferung')!
+        .rows.find((r) => r.label === 'Schlüsselprofil')!.value;
+    expect(zeile()).toBe('Werksprofil des Herstellers');
+    expect(zeile(eigen(EIGENTEXT))).toBe(`Eigenprofil. ${EIGENTEXT}`);
+    expect(lieferZeilen(eigen(EIGENTEXT)).map((r) => r.label)).toEqual(lieferZeilen().map((r) => r.label));
   });
 });
 

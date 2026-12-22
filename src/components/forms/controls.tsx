@@ -16,6 +16,8 @@ const control =
 
 const ok = 'border border-input zeiger:hover:border-foreground-muted';
 const bad = 'border-2 border-danger';
+/** Fokusring innen: Der Rahmen der Stückzahl schneidet ab, was über ihn hinaussteht. Der Umriss gilt bei erzwungenen Farben. */
+const ringInnen = 'focus-visible:ring-inset focus-visible:ring-offset-0 focus-visible:-outline-offset-2';
 
 export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
   invalid?: boolean;
@@ -113,6 +115,7 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id, o
           'inline-flex min-h-touch min-w-touch w-12 items-center justify-center bg-surface-muted text-foreground-muted transition-colors duration-quick',
           'hover:bg-surface-sunken hover:text-foreground active:bg-surface-sunken',
           'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface-muted disabled:hover:text-foreground-muted',
+          ringInnen,
         )}
       >
         <GlyphMinus size={18} />
@@ -129,7 +132,7 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id, o
         // Beim Fokus markiert: Die neue Zahl ersetzt die alte, statt sich anzuhängen (aus 1 wird 10, nicht 110; REQ-27).
         onFocus={(e) => e.target.select()}
         onChange={(e) => setze(Math.trunc(Number(e.target.value)) || min)}
-        className="zahl-ohne-pfeile w-16 border-x border-input bg-surface text-center text-eingabe font-semibold tabular-nums text-foreground"
+        className={cn('zahl-ohne-pfeile w-16 border-x border-input bg-surface text-center text-eingabe font-semibold tabular-nums text-foreground', ringInnen)}
       />
       <button
         type="button"
@@ -139,6 +142,7 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id, o
           'inline-flex min-h-touch min-w-touch w-12 items-center justify-center bg-surface-muted text-foreground-muted transition-colors duration-quick',
           'hover:bg-surface-sunken hover:text-foreground active:bg-surface-sunken',
           'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface-muted disabled:hover:text-foreground-muted',
+          ringInnen,
         )}
       >
         <GlyphPlus size={18} />

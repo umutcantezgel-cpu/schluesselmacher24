@@ -5,6 +5,7 @@
  * Dokumente stehen nur als Eintrag in der Liste, nie als Bild. Reine Funktion, nur relative Importe.
  */
 
+import { nameMitAnrede } from '../anrede';
 import { auftragswegZeilen } from '../auftragsweg';
 import { freigabeZeilen } from '../autoschluessel-anfrage';
 import { istEinsendung } from '../einsenden/vorgang';
@@ -50,7 +51,7 @@ export const FUSS = 'Interne Unterlage mit personenbezogenen Daten. Nur für die
 
 function name(vorgang: BusinessRecord): string {
   const k = vorgang.contact;
-  return [k.salutation, k.firstName, k.lastName].filter(Boolean).join(' ');
+  return nameMitAnrede(k.salutation, k.firstName, k.lastName);
 }
 
 function anschrift(vorgang: BusinessRecord): string {
