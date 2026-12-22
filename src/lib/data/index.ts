@@ -52,6 +52,9 @@ export type { CollectionName, Collections, DataAdapter, VorgangsAenderung };
 const useJson = !mitDatenbank();
 const adapter: DataAdapter = useJson ? new JsonFileAdapter() : new PayloadAdapter();
 
+/** Leistungen, die der Betrieb nicht mehr anbietet (REQ-53, 21.12.2026); ihre Adressen leitet next.config.ts weiter. */
+const ENTFALLENE_LEISTUNGEN: ReadonlySet<string> = new Set(['sicherheitstechnik/panik-und-alarmtaster']);
+
 /** Je Anfrage wird jede Sammlung höchstens einmal gelesen. */
 const readCached = cache((name: CollectionName) => adapter.read(name));
 
@@ -67,6 +70,10 @@ export async function getCollection<K extends CollectionName>(name: K): Promise<
     // Festartikel (A-124) gelten auch ohne Datenbank; ein gepflegter Artikel gleicher Kennung geht vor.
     const gepflegt = oeffentlicheEintraege(inhalt as Collections['standardArticles']);
     return mitFestartikeln(gepflegt, FESTARTIKEL) as Collections[K];
+  }
+  if (name === 'servicePages') {
+    // Entfallene Leistungen (REQ-53) können in der Datenbank noch als aktiv stehen; die Seite kennt sie nicht mehr.
+    return (inhalt as Collections['servicePages']).filter((s) => !ENTFALLENE_LEISTUNGEN.has(`${s.area}/${s.slug}`)) as Collections[K];
   }
   if (name === 'guides') {
     // Ratgeber aus dem Repo (M6) gelten auch ohne Datenbank; ein gepflegter Ratgeber gleicher Kennung geht vor.

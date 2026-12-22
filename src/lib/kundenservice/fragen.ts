@@ -8,6 +8,7 @@ import { WIDERRUF_ERKLAEREN_HREF } from '@/lib/navigation';
 import { kontakt, standort } from '@/lib/rechtliches/firma';
 import { ZAHLUNG_OHNE_ONLINE } from '@/lib/rechtliches/zahlarten';
 import type { Settings } from '@/lib/types';
+import { ABHOLUNG, versandpartnerSatz } from '@/lib/versand/versandpartner';
 
 /*
  * Häufige Fragen im Kundenservice (M1-T02). Jede Antwort steht schon an anderer Stelle der Seite: in den AGB,
@@ -52,10 +53,11 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
   const agb = eingebauteAgb(settings);
   const widerruf = eingebauterWiderruf(settings);
   const { booking, shipping } = settings;
-  const abholung = shipping.find((option) => option.id === 'abholung');
+  const abholung = shipping.find((option) => option.id === ABHOLUNG);
   const mitLieferzeit = shipping.filter((option) => option.deliveryTime?.trim());
   const online = zahlarten && zahlarten.length > 0 ? zahlarten : null;
   const { email } = kontakt(settings.company);
+  const versandpartner = versandpartnerSatz(shipping);
 
   const gruppen: FragenGruppe[] = [
     {
@@ -127,7 +129,8 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
           frage: 'Welche Versandarten gibt es, und was kosten sie?',
           antwort: [
             `${aufzaehlung(shipping.map((option) => `${option.label} (${kosten(option.priceCents)})`))}. `
-              + 'Welche Versandart zur Verfügung steht, hängt von den bestellten Artikeln ab; Sie wählen sie im Warenkorb.',
+              + 'Welche Versandart zur Verfügung steht, hängt von den bestellten Artikeln ab; Sie wählen sie im Warenkorb.'
+              + (versandpartner ? ` ${versandpartner}` : ''),
           ],
           mehr: { href: '/rechtliches/versand-und-zahlung', label: 'Zahlung und Versand' },
         },

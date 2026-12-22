@@ -105,7 +105,8 @@ describe('Wissen aller Seiten im Gedächtnis (A-141)', () => {
       expect(ids.has(`daten/branche-${b.slug}`), b.slug).toBe(true);
       b.fragen.forEach((_, i) => expect(ids.has(`daten/branche-${b.slug}-frage-${i + 1}`), b.slug).toBe(true));
     }
-    expect(lexikon().length).toBe(126);
+    // Zwei Einträge der Fluchttür-Elektrik sind entfallen (REQ-53, 126 → 124).
+    expect(lexikon().length).toBe(124);
     expect(normen().length).toBe(18);
   });
 

@@ -213,7 +213,8 @@ describe('WarenkorbSchublade', () => {
 
 /*
  * Kaufzentrale (A-110, Plan E1-08): Titel mit Stückzahl, Bild je Position, „Ändern“ zur Warenkorbseite,
- * „Neu“ für etwa sechs Sekunden und ein Leerzustand mit Shop-Einstiegen. Entfernen und Mengen fehlen mit Absicht.
+ * „Neu“ für etwa sechs Sekunden und ein Leerzustand mit Shop-Einstiegen. „Entfernen“ gibt es seit REQ-47, eine
+ * Mengenwahl fehlt mit Absicht (Staffelpreise).
  */
 describe('Warenkorb-Schublade als Kaufzentrale', () => {
   const neuerArtikel: CartItem = {
@@ -250,15 +251,46 @@ describe('Warenkorb-Schublade als Kaufzentrale', () => {
     expect(aendern.map((a) => a.getAttribute('href'))).toEqual(['/warenkorb#ck-test-1', '/warenkorb#st-test-1', '/warenkorb#zs-test-1']);
   });
 
-  it('bietet kein Entfernen und keine Mengenwahl in der Schublade', () => {
+  it('bietet je Position „Entfernen“ mit 44 px, aber keine Mengenwahl', () => {
     useCartStore.setState({ items: testkorb });
     rendern();
     act(() => useWarenkorbSchublade.getState().oeffnen());
     const panel = dialog();
-    expect(panel.textContent).not.toContain('Position entfernen');
     expect(panel.querySelector('input')).toBeNull();
-    // Der einzige Knopf ist „Warenkorb schließen“.
-    expect(panel.querySelectorAll('button')).toHaveLength(1);
+    const knoepfe = Array.from(panel.querySelectorAll('li button'));
+    expect(knoepfe.map((b) => b.textContent)).toEqual([
+      'Entfernen: Schlüssel nach Code',
+      'Entfernen: Testartikel',
+      'Entfernen: Gleichschließende Zylinder',
+    ]);
+    for (const knopf of knoepfe) {
+      expect(knopf.className).toContain('min-h-touch');
+      expect(knopf.querySelector('svg')).not.toBeNull();
+    }
+    // Sonst nur „Warenkorb schließen“.
+    expect(panel.querySelectorAll('button')).toHaveLength(knoepfe.length + 1);
+  });
+
+  it('führt nach dem Entfernen zur nächsten Position, zuletzt zu „Schließen“, und sagt den Rest an (REQ-47)', () => {
+    useCartStore.setState({ items: testkorb.slice(0, 2) });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    const panel = dialog();
+    const ansage = () => panel.querySelector('[role="status"]')?.textContent;
+    expect(ansage()).toBe('');
+
+    act(() => panel.querySelector<HTMLButtonElement>('li button')?.click());
+    expect(useCartStore.getState().items.map((item) => item.uid)).toEqual(['st-test-1']);
+    expect(document.activeElement?.textContent).toBe('Ändern: Testartikel');
+    expect(ansage()).toBe('Schlüssel nach Code entfernt. Noch eine Position im Warenkorb.');
+
+    act(() => panel.querySelector<HTMLButtonElement>('li button')?.click());
+    expect(useCartStore.getState().items).toHaveLength(0);
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Warenkorb schließen');
+    expect(ansage()).toBe('Testartikel entfernt. Ihr Warenkorb ist leer.');
+    // Die Schublade bleibt offen und zeigt den Leerzustand.
+    expect(useWarenkorbSchublade.getState().offen).toBe(true);
+    expect(panel.textContent).toContain('Zum Shop');
   });
 
   it('lässt lange Titel umbrechen und hält den Betrag daneben (A-110, Prüfbefund P6)', () => {

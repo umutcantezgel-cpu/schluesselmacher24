@@ -30,8 +30,8 @@ export const LEISTUNGS_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
     begriffe: ['tuerschliesser', 'feststellanlage'],
   },
   'panik-und-fluchttuertechnik': {
-    normen: ['din-en-179', 'din-en-1125', 'din-en-13637', 'asr-a2-3'],
-    begriffe: ['panikschloss', 'panikfunktion', 'notausgangsverschluss', 'paniktuerverschluss'],
+    normen: ['din-en-179', 'din-en-1125', 'asr-a2-3'],
+    begriffe: ['panikschloss', 'panikfunktion', 'paniktuerverschluss'],
   },
   'reparatur-und-austausch': {
     normen: ['din-18251'],
@@ -103,15 +103,8 @@ export const KATEGORIE_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
     ],
   },
   panikschloesser: {
-    normen: ['din-en-179', 'din-en-1125', 'din-en-13637', 'asr-a2-3'],
-    begriffe: [
-      'fluchttuer',
-      'panikschloss',
-      'panikfunktion',
-      'notausgangsverschluss',
-      'paniktuerverschluss',
-      'elektrisch-gesteuerte-fluchttueranlage',
-    ],
+    normen: ['din-en-179', 'din-en-1125', 'asr-a2-3'],
+    begriffe: ['fluchttuer', 'panikschloss', 'panikfunktion', 'paniktuerverschluss'],
   },
   // DIN EN 12209 nennt das Kastenzusatzschloss als Merkmal; ihr Text für Kunden spricht aber vom Einsteckschloss.
   zusatzschloesser: {

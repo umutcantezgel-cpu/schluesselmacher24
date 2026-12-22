@@ -1096,7 +1096,7 @@ const NACHWEISE: Record<string, unknown>[] = [
     status: 'bereithalten',
     beschreibung:
       'Grundlage für die Aussage auf der Seite „Tür- und Schließtechnik“: Bearbeitung und '
-      + 'Instandhaltung von Notausgangs- und Paniktürverschlüssen. Bitte Zertifikat oder '
+      + 'Instandhaltung von Panikschlössern und Paniktürverschlüssen. Bitte Zertifikat oder '
       + 'Schulungsnachweis hochladen und den Status auf „Liegt vor“ setzen.',
     oeffentlich: false,
   },

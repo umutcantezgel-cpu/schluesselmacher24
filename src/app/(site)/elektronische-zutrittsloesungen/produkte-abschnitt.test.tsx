@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { FESTARTIKEL } from '@/lib/festartikel';
 import type { StandardArticle } from '@/lib/types';
 
 /*
@@ -94,5 +95,18 @@ describe('Elektronische Zutrittslösungen: Produkte mit Preisen', () => {
     expect(h2[bausteine - 1]).toMatch(/^Produkte mit Preisen/);
     // Der Weg für Projekte bleibt die Anfrage.
     expect(html).toContain('href="/elektronische-zutrittsloesungen/konfigurator"');
+  });
+
+  it('nur Artikel auf Anfrage: kein Versprechen von Preisen, jede Karte führt mit dem Artikel in die Anfrage (REQ-48, REQ-51)', async () => {
+    artikel = FESTARTIKEL.filter((a) => a.categoryId === 'elektronische-zutrittsloesungen');
+    const html = renderToStaticMarkup(await Seite());
+    const start = html.indexOf('id="produkte"');
+    const abschnitt = html.slice(start, html.indexOf('id="bausteine"', start));
+    expect(abschnitt).toContain('Produkte auf Anfrage');
+    expect(html).not.toContain('Produkte mit Preisen');
+    expect(abschnitt).not.toMatch(/\d,\d{2}|USt\./);
+    for (const name of ['ABUS HomeTec Pro CFA3100 Türschlossantrieb', 'BURG-WÄCHTER secuENTRY home 5000 CYL']) {
+      expect(abschnitt).toContain(`href="/service-und-termin/anfrage?artikel=${encodeURIComponent(name)}"`);
+    }
   });
 });

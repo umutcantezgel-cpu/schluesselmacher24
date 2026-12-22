@@ -29,6 +29,7 @@ import { getBildstellen, getCollection, getPageContent, getSettings } from '@/li
 import { formatCents, formatNumber } from '@/lib/format';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
+import { versandpartnerSatz } from '@/lib/versand/versandpartner';
 
 /*
  * BKS PZ88 Produktseite (Shopvorgabe der Inhaberin vom 10.12.2026, A-124). Aufbau nach Seite 1 der Vorgabe: Bild
@@ -157,7 +158,12 @@ export default async function BksPz88Seite() {
       answer: `${PZ88_NACHBESTELLUNG}${zusatz ? ' Zusatzschlüssel zur neuen Bestellung wählen Sie direkt im Kaufbereich.' : ' Zusätzliche Schlüssel fragen Sie bitte bei uns an.'}`,
     },
     ...(versandSatz
-      ? [{ question: 'Was kostet der Versand?', answer: `${versandSatz}. Die Versandart wählen Sie im Warenkorb.` }]
+      ? [
+          {
+            question: 'Was kostet der Versand?',
+            answer: [`${versandSatz}.`, versandpartnerSatz(versand), 'Die Versandart wählen Sie im Warenkorb.'].filter(Boolean).join(' '),
+          },
+        ]
       : []),
   ];
 

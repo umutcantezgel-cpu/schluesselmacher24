@@ -16,23 +16,25 @@ import type { CartItem } from '@/lib/types';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
+import { EntfernenKnopf } from '@/components/ui/entfernen-knopf';
 import { Leerzustand } from '@/components/ui/leerzustand';
 import { MomentBild } from '@/components/visual/moment-bild';
 import { GlyphKreuz } from '@/components/visual/glyphen/kreuz';
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import { SM24_CADENCE } from '@/components/visual/motion/springs';
+import { usePositionEntfernen } from './position-entfernen';
 import { PositionsBild } from './positions-bild';
 
 /**
- * Warenkorb-Schublade (Fusionslauf F2): fährt von rechts herein, wie das Menü. Zeigt nur an und führt weiter;
+ * Warenkorb-Schublade (Fusionslauf F2): fährt von rechts herein, wie das Menü. Zeigt die Positionen und führt weiter;
  * Preise kommen aus dem Warenkorb-Store und werden genauso summiert wie auf der Warenkorbseite.
  * Steht einmal im Layout und liest ihren Zustand aus `useWarenkorbSchublade`.
  * Motion-Paket M4: Öffnen gleitet mit langer Auslaufkurve, Schließen bleibt kurz; die Positionen fahren bei
  * jedem Öffnen gestaffelt ein (Takt `SM24_CADENCE.micro`). Beträge stehen still (R9).
  *
  * Kaufzentrale (A-110, Plan E1-08): Jede Position hat ein Bild, den Link „Ändern“ zur Warenkorbseite und das
- * Abzeichen „Neu“ für etwa sechs Sekunden nach dem Hinzufügen. Entfernen und Mengen bleiben auf `/warenkorb`
- * (A-092-14), damit die Schublade nur zeigt und weiterführt.
+ * Abzeichen „Neu“ für etwa sechs Sekunden nach dem Hinzufügen. Mengen ändert man auf `/warenkorb`, weil die
+ * Staffelpreise dort Katalogdaten brauchen (A-092-14). Entfernen braucht keine und geht auch hier (REQ-47).
  */
 
 /** Knopf als Kontur (Rand 2 px in Akzentfarbe, 48 px hoch, volle Breite). */
@@ -191,6 +193,14 @@ export function WarenkorbSchublade() {
     return () => document.removeEventListener('keydown', taste);
   }, [offen]);
 
+  // Nach dem Entfernen weiter bei „Ändern“ der nächsten Position, sonst bei „Schließen“ (REQ-47).
+  const { entfernen, ansage } = usePositionEntfernen((naechste) => {
+    const ziel = naechste
+      ? panelRef.current?.querySelector<HTMLElement>(`a[href="/warenkorb#${naechste}"]`)
+      : schliessenKnopfRef.current;
+    ziel?.focus();
+  });
+
   const zeigen = geladen ? items : [];
   // Dieselbe Summe wie auf der Warenkorbseite: Stückpreis mal Menge, ohne Versand.
   const zwischensumme = cartTotals({ items: zeigen, updatedAt: '' }, []).itemsCents;
@@ -279,31 +289,40 @@ export function WarenkorbSchublade() {
                   >
                     <PositionsBild item={item} />
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        {/* Lange Wörter brechen um, damit die Zeile bei 360 px Breite nicht über den Betrag ragt (A-110, Prüfbefund P6). */}
-                        <p className="min-w-0 break-words hyphens-auto font-semibold text-foreground">{titel}</p>
-                        {istNeu && <Badge tone="neutral">Neu</Badge>}
+                      <div className="flex items-start gap-4">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            {/* Lange Wörter brechen um, damit die Zeile bei 360 px Breite nicht über den Betrag ragt (A-110, Prüfbefund P6). */}
+                            <p className="min-w-0 break-words hyphens-auto font-semibold text-foreground">{titel}</p>
+                            {istNeu && <Badge tone="neutral">Neu</Badge>}
+                          </div>
+                          {zeile && <p className="text-small text-foreground-muted">{zeile}</p>}
+                          <p className="text-small text-foreground-muted">Menge {item.qty}</p>
+                        </div>
+                        <p className="shrink-0 text-body font-semibold tabular-nums text-foreground">
+                          {formatCents(item.unitPriceCents * item.qty)}
+                        </p>
                       </div>
-                      {zeile && <p className="text-small text-foreground-muted">{zeile}</p>}
-                      <p className="text-small text-foreground-muted">Menge {item.qty}</p>
-                      <Link
-                        href={`/warenkorb#${item.uid}`}
-                        onClick={schliessen}
-                        className="mt-1 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
-                      >
-                        Ändern
-                        <span className="sr-only">: {titel}</span>
-                      </Link>
+                      <div className="mt-2 flex items-center justify-between gap-4">
+                        <Link
+                          href={`/warenkorb#${item.uid}`}
+                          onClick={schliessen}
+                          className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
+                        >
+                          Ändern
+                          <span className="sr-only">: {titel}</span>
+                        </Link>
+                        <EntfernenKnopf kompakt gegenstand={titel} onClick={() => entfernen(item.uid, titel)} />
+                      </div>
                     </div>
-                    <p className="shrink-0 text-body font-semibold tabular-nums text-foreground">
-                      {formatCents(item.unitPriceCents * item.qty)}
-                    </p>
                   </li>
                 );
               })}
             </ul>
           )}
         </div>
+
+        {ansage}
 
         {zeigen.length > 0 && (
           <div className="border-t border-border p-6">

@@ -8,6 +8,7 @@ import { unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { useCartStore } from '@/lib/store/cart';
+import { VERSANDPARTNER_SATZ } from '@/lib/versand/versandpartner';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
@@ -499,7 +500,7 @@ export function BestellFormular({
           <div className="flex flex-col gap-3">
             <ZahlartenZeile zahlarten={zahlarten ?? null} />
             <p className="text-caption leading-snug text-foreground-muted">
-              Die Versandart wählen Sie im Warenkorb. Sie wird dort mit den Kosten ausgewiesen.
+              {VERSANDPARTNER_SATZ} Die Versandart wählen Sie im Warenkorb. Sie wird dort mit den Kosten ausgewiesen.
             </p>
             <WerkstattZeile {...werkstatt} className="border-t border-border pt-3" />
             <p className="text-caption leading-relaxed text-foreground-muted">

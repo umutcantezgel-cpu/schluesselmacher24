@@ -21,6 +21,7 @@ import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
 import { aufstellungZeilen, bestellungProblem, preisAufstellung, preiseBestaetigt, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import { ABHOLUNG } from '@/lib/versand/versandpartner';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 import {
   standardPositionPruefen,
@@ -42,18 +43,20 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardBody } from '@/components/ui/card';
+import { EntfernenKnopf } from '@/components/ui/entfernen-knopf';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
 import { OptionCard } from '@/components/forms/option-card';
 import { QuantityInput } from '@/components/forms/controls';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphLaden } from '@/components/visual/glyphen/laden';
-import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
 
 import { CodeProfilBild } from './code-profil-bild';
+import { usePositionEntfernen } from '@/components/warenkorb/position-entfernen';
 import { PositionsBild } from '@/components/warenkorb/positions-bild';
+import { VersandpartnerZeile } from '@/components/warenkorb/versandpartner-zeile';
 import { eigeneBildUrl } from '@/components/shop/in-den-warenkorb';
 import { mitFoto, type Bildstellenfotos, fotoDerStelle } from '@/components/ui/bildstelle';
 
@@ -77,8 +80,11 @@ export interface WarenkorbAnsichtProps {
 /** Vorschaubild einer Position: höchstens 96 px breit, ab sm sichtbar. */
 const VORSCHAU_GROESSE = '96px';
 
-/** Kennung der Versandart „Abholung im Fachbetrieb“ in den Einstellungen. */
-const ABHOLUNG = 'abholung';
+/** Name der Position: Fokusziel, wenn die Position davor entfernt wird, mit Abstand zum festen Seitenkopf. */
+const POSITION_TITEL = 'scroll-mt-28 text-title-sm font-semibold text-foreground';
+
+/** Fokusziel nach dem Entfernen der letzten Position: die Überschrift des leeren Warenkorbs. */
+const LEER_TITEL = 'warenkorb-leer-titel';
 
 type CodePosition = Extract<CartItem, { kind: 'code-schluessel' }>;
 type ZylinderPosition = Extract<CartItem, { kind: 'zylinder-schliessung' }>;
@@ -179,11 +185,35 @@ function staffelHinweis(line: CodeLine): string | null {
   return `Einzelpreis ${formatCents(line.priceCents)} je Stück, ${stufen.join(', ')}.`;
 }
 
-export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, magtec, werkstatt, bildstellen, zahlarten }: WarenkorbAnsichtProps) {
+export function WarenkorbAnsicht(props: WarenkorbAnsichtProps) {
+  // Nach dem Entfernen weiter bei der nächsten Position, sonst bei „Ihr Warenkorb ist leer“ (REQ-47).
+  const { entfernen, ansage } = usePositionEntfernen((naechste) => {
+    const ziel = naechste ? document.getElementById(naechste)?.querySelector('h3') : document.getElementById(LEER_TITEL);
+    ziel?.focus();
+  });
+  return (
+    <>
+      <WarenkorbInhalt {...props} entfernen={entfernen} />
+      {ansage}
+    </>
+  );
+}
+
+function WarenkorbInhalt({
+  shipping,
+  codeLines,
+  standardArticles,
+  catalog,
+  pz88,
+  magtec,
+  werkstatt,
+  bildstellen,
+  zahlarten,
+  entfernen,
+}: WarenkorbAnsichtProps & { entfernen: (uid: string, name: string) => void }) {
   const items = useCartStore((state) => state.items);
   const shippingOptionId = useCartStore((state) => state.shippingOptionId);
   const updateQty = useCartStore((state) => state.updateQty);
-  const entfernen = useCartStore((state) => state.remove);
   const setShipping = useCartStore((state) => state.setShipping);
 
   // Der Warenkorb liegt im Browser. Vor dem Hydrieren wird bewusst nichts
@@ -300,7 +330,9 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           {/* Moment „leerer Ring“ (GE099, A-158) */}
           <MomentBild moment="warenkorb-leer" groesse={160} />
           <div className="min-w-0 flex-1">
-            <h2 className="text-title-sm font-semibold text-foreground">Ihr Warenkorb ist leer</h2>
+            <h2 id={LEER_TITEL} tabIndex={-1} className="scroll-mt-28 text-title-sm font-semibold text-foreground">
+              Ihr Warenkorb ist leer
+            </h2>
             <p className="mt-2 text-small text-foreground-muted">
               Hier sammeln Sie, was Sie direkt bestellen möchten.{' '}
               {aufzaehlung(['Gleichschließende Zylinder', ...systemWege.map((weg) => weg.label)], 'und')} stellen Sie
@@ -359,7 +391,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                     )}
 
                     <div className="min-w-0 flex-1 sm:col-span-4 sm:col-start-3">
-                      <h3 className="text-title-sm font-semibold text-foreground">
+                      <h3 tabIndex={-1} className={POSITION_TITEL}>
                         {position.line ? (
                           <Link
                             href={`/schluessel-nach-code/${position.line.slug}`}
@@ -466,22 +498,18 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                     </div>
                   </div>
 
-                  <div className="sm:col-span-4 sm:col-start-3">
-                    <Button
-                      variant="ghost"
-                      onClick={() => entfernen(position.item.uid)}
-                      className="px-0 text-small"
-                    >
-                      <GlyphPapierkorb size={16} />
-                      Position entfernen
-                      <span className="sr-only">: {position.line?.name ?? 'Schlüssel nach Code'}</span>
-                    </Button>
+                  <div className="sm:col-span-7 sm:col-start-3">
+                    <EntfernenKnopf
+                      text="Position entfernen"
+                      gegenstand={position.line?.name ?? 'Schlüssel nach Code'}
+                      onClick={() => entfernen(position.item.uid, position.line?.name ?? 'Schlüssel nach Code')}
+                    />
                   </div>
                 </div>
               </li>
             ) : position.art === 'system' ? (
               <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
-                <SystemPositionKarte position={position} bildstellen={bildstellen} onRemove={() => entfernen(position.item.uid)} />
+                <SystemPositionKarte position={position} bildstellen={bildstellen} onRemove={(name) => entfernen(position.item.uid, name)} />
               </li>
             ) : position.art === 'standard' ? (
               <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
@@ -493,7 +521,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                       : null;
                     updateQty(position.item.uid, wert, daten ? unitPriceForCodeLine(daten, wert) : undefined);
                   }}
-                  onRemove={() => entfernen(position.item.uid)}
+                  onRemove={(name) => entfernen(position.item.uid, name)}
                 />
               </li>
             ) : (
@@ -521,7 +549,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
 
                   <div className="min-w-0 sm:col-span-7 sm:col-start-3">
                     <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                      <h3 className="text-title-sm font-semibold text-foreground">
+                      <h3 tabIndex={-1} className={POSITION_TITEL}>
                         Gleichschließende Zylinder
                       </h3>
                       <Badge tone="outline">Zusammenstellung</Badge>
@@ -556,16 +584,12 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                       im Konfigurator.
                     </p>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-                      <Button
-                        variant="ghost"
-                        onClick={() => entfernen(position.item.uid)}
-                        className="px-0"
-                      >
-                        <GlyphPapierkorb size={16} />
-                        Position entfernen
-                        <span className="sr-only">: Gleichschließende Zylinder</span>
-                      </Button>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+                      <EntfernenKnopf
+                        text="Position entfernen"
+                        gegenstand="Gleichschließende Zylinder"
+                        onClick={() => entfernen(position.item.uid, 'Gleichschließende Zylinder')}
+                      />
                       <Link
                         href="/gleichschliessende-zylinder/konfigurator"
                         className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
@@ -724,14 +748,13 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
               {kasseGesperrt && <p className="mt-2 text-small text-foreground-muted">{kasseGesperrt}</p>}
             </div>
 
-            {/* Wer verkauft und womit bezahlt wird, direkt am Kassenknopf wie in der Kasse (A-164, Kaufweg WK-2).
-                Bei Abholung steht die Werkstatt schon unter der Versandart. */}
-            {(werkstatt?.standort && gewaehlteVersandart?.id !== ABHOLUNG) || zahlarten?.length ? (
-              <div className="mt-4 space-y-2">
-                {gewaehlteVersandart?.id !== ABHOLUNG && <WerkstattZeile {...werkstatt} />}
-                <ZahlartenZeile zahlarten={zahlarten ?? null} />
-              </div>
-            ) : null}
+            {/* Wer verkauft, wer versendet (REQ-49) und womit bezahlt wird, direkt am Kassenknopf wie in der Kasse
+                (A-164, Kaufweg WK-2). Bei Abholung steht die Werkstatt schon unter der Versandart. */}
+            <div className="mt-4 space-y-2 empty:hidden">
+              {gewaehlteVersandart?.id !== ABHOLUNG && <WerkstattZeile {...werkstatt} />}
+              <VersandpartnerZeile versandart={gewaehlteVersandart} />
+              <ZahlartenZeile zahlarten={zahlarten ?? null} />
+            </div>
 
             {/* Hinweis als Zeile mit Glyphe, ohne Fläche */}
             <p className="mt-4 flex items-start gap-2 text-small text-foreground-muted">
@@ -789,7 +812,7 @@ function SystemPositionKarte({
 }: {
   position: Extract<Position, { art: 'system' }>;
   bildstellen?: Bildstellenfotos;
-  onRemove: () => void;
+  onRemove: (name: string) => void;
 }) {
   const { item, profil, name, aufstellung, problem } = position;
   const weg = profil.position[item.bestellung.weg];
@@ -819,7 +842,7 @@ function SystemPositionKarte({
 
       <div className="min-w-0 sm:col-span-7 sm:col-start-3">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <h3 className="text-title-sm font-semibold text-foreground">{weg.label}</h3>
+          <h3 tabIndex={-1} className={POSITION_TITEL}>{weg.label}</h3>
           <Badge tone="outline">Zusammenstellung</Badge>
         </div>
 
@@ -858,12 +881,8 @@ function SystemPositionKarte({
           zusammenstellen.
         </p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-          <Button variant="ghost" onClick={onRemove} className="px-0">
-            <GlyphPapierkorb size={16} />
-            Position entfernen
-            <span className="sr-only">: {weg.label}</span>
-          </Button>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <EntfernenKnopf text="Position entfernen" gegenstand={weg.label} onClick={() => onRemove(weg.label)} />
           <Link
             href={weg.konfigurator}
             className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
@@ -888,7 +907,7 @@ function StandardPositionKarte({
 }: {
   position: Extract<Position, { art: 'standard' }>;
   onQty: (qty: number) => void;
-  onRemove: () => void;
+  onRemove: (name: string) => void;
 }) {
   const { item, article } = position;
   // Varianten (B28-SHOP-01): gewählte Variante mit Merkmalen, Bild und Höchstmenge; der Server prüft sie erneut.
@@ -924,7 +943,7 @@ function StandardPositionKarte({
 
         <div className="min-w-0 flex-1 sm:col-span-4 sm:col-start-3">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-            <h3 className="text-title-sm font-semibold text-foreground">
+            <h3 tabIndex={-1} className={POSITION_TITEL}>
               {article ? (
                 <Link
                   href={`/artikel/${article.slug}`}
@@ -999,12 +1018,12 @@ function StandardPositionKarte({
         </div>
       </div>
 
-      <div className="sm:col-span-4 sm:col-start-3">
-        <Button variant="ghost" onClick={onRemove} className="px-0 text-small">
-          <GlyphPapierkorb size={16} />
-          Position entfernen
-          <span className="sr-only">: {article?.name ?? item.label}</span>
-        </Button>
+      <div className="sm:col-span-7 sm:col-start-3">
+        <EntfernenKnopf
+          text="Position entfernen"
+          gegenstand={article?.name ?? item.label}
+          onClick={() => onRemove(article?.name ?? item.label)}
+        />
       </div>
     </div>
   );

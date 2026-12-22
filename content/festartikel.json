@@ -1,5 +1,5 @@
 {
-  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe der Inhaberin vom 10.12.2026 (Aufbau, Merkmale, Produkttexte); Preise, Zusatzschlüssel (7,90 € je Schlüssel) und Lieferzeit nach der Preisliste der Inhaberin, Stand 11.12.2026, die die Liste vom 10.12.2026 ersetzt. Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts. Herstellerartikel auf Anfrage (BKS, ABUS, BURG-WÄCHTER): Produktart und Merkmale nach Herstellerangaben, Recherche 10.12.2026; ohne Preis, ohne Herstellerbilder. Rubriken und Artikelarten des Sortiments (M5, A-155): allgemeine Artikelarten ohne Hersteller in eigenen Worten nach content/normen.json und content/lexikon.json, ohne Preis und nicht in Suchmaschinen; BKS-Panikschlösser Serie 18, 19, 21 und 23 nach den Produktseiten von Gretsch-Unitas, Recherche 13.12.2026.",
+  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe der Inhaberin vom 10.12.2026 (Aufbau, Merkmale, Produkttexte); Preise, Zusatzschlüssel (7,90 € je Schlüssel) und Lieferzeit nach der Preisliste der Inhaberin, Stand 11.12.2026, die die Liste vom 10.12.2026 ersetzt. Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts. Herstellerartikel auf Anfrage (BKS, ABUS, BURG-WÄCHTER): Produktart und Merkmale nach Herstellerangaben, Recherche 10.12.2026; ohne Preis, ohne Herstellerbilder. Rubriken und Artikelarten des Sortiments (M5, A-155): allgemeine Artikelarten ohne Hersteller in eigenen Worten nach content/normen.json und content/lexikon.json, ohne Preis und nicht in Suchmaschinen; „Panikschloss auf Anfrage“ (REQ-52) fasst seit 21.12.2026 die BKS-Serien 18, 19, 21 und 23 zusammen; Türart, Verriegelung, Funktionen und Normen nach den Produktseiten von Gretsch-Unitas, Recherche 13.12.2026.",
   "artikel": [
     {
       "id": "bks-pz88-profilzylinder",
@@ -2289,138 +2289,10 @@
       "categoryId": "tuerschliesser"
     },
     {
-      "id": "bks-panikschloss-serie-18",
-      "slug": "bks-panikschloss-serie-18",
-      "name": "BKS Panikschloss Serie 18 für Rohrrahmentüren",
-      "description": "Panikschloss von BKS für Rohrrahmentüren, manuell verriegelnd. Der Hersteller führt es in den Panikfunktionen B, C, D und E, ein- und zweiflügelig, dazu Ausführungen mit Panikriegel. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
-      "manufacturer": "BKS",
-      "manufacturerId": "bks",
-      "scope": "",
-      "properties": [
-        {
-          "name": "Produktart",
-          "value": "Panikschloss"
-        },
-        {
-          "name": "Türart",
-          "value": "Rohrrahmentür"
-        },
-        {
-          "name": "Verriegelung",
-          "value": "manuell"
-        },
-        {
-          "name": "Panikfunktionen",
-          "value": "B, C, D, E; mit Panikriegel auch P"
-        },
-        {
-          "name": "Normen laut Hersteller",
-          "value": "DIN EN 179, DIN EN 1125, DIN EN 12209 und DIN 18251, für die Panikschlösser insgesamt"
-        }
-      ],
-      "deliveryTime": "",
-      "priceCents": 0,
-      "maxQty": 1,
-      "shippingClass": "zylinder",
-      "image": {
-        "motif": "Panik-Einsteckschloss mit Edelstahlstulp",
-        "ratio": "4/3",
-        "bildId": "K10"
-      },
-      "gallery": [],
-      "tags": [
-        "BKS",
-        "Panikschloss",
-        "Fluchttür",
-        "Rohrrahmentür"
-      ],
-      "seo": {
-        "title": "BKS Panikschloss Serie 18 für Rohrrahmentüren",
-        "description": "BKS Panikschloss Serie 18: manuell verriegelnd, für Rohrrahmentüren, Panikfunktionen B, C, D und E. Preis auf Anfrage.",
-        "internalLinks": [
-          {
-            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
-            "label": "Panik- und Fluchttürtechnik"
-          },
-          {
-            "href": "/informationsportal/lexikon#begriff-panikfunktion",
-            "label": "Panikfunktionen B, D und E erklärt"
-          }
-        ]
-      },
-      "example": false,
-      "availability": "auf-anfrage",
-      "categoryId": "panikschloesser"
-    },
-    {
-      "id": "bks-panikschloss-serie-19",
-      "slug": "bks-panikschloss-serie-19",
-      "name": "BKS Panikschloss Serie 19, selbstverriegelnd",
-      "description": "Selbstverriegelndes Panikschloss von BKS für Rohrrahmentüren, in den Panikfunktionen B, C und E. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
-      "manufacturer": "BKS",
-      "manufacturerId": "bks",
-      "scope": "",
-      "properties": [
-        {
-          "name": "Produktart",
-          "value": "Panikschloss"
-        },
-        {
-          "name": "Türart",
-          "value": "Rohrrahmentür"
-        },
-        {
-          "name": "Verriegelung",
-          "value": "selbstverriegelnd"
-        },
-        {
-          "name": "Panikfunktionen",
-          "value": "B, C, E"
-        },
-        {
-          "name": "Normen laut Hersteller",
-          "value": "DIN EN 179, DIN EN 1125, DIN EN 12209 und DIN 18251, für die Panikschlösser insgesamt"
-        }
-      ],
-      "deliveryTime": "",
-      "priceCents": 0,
-      "maxQty": 1,
-      "shippingClass": "zylinder",
-      "image": {
-        "motif": "Panik-Einsteckschloss mit Edelstahlstulp",
-        "ratio": "4/3",
-        "bildId": "K10"
-      },
-      "gallery": [],
-      "tags": [
-        "BKS",
-        "Panikschloss",
-        "Fluchttür",
-        "selbstverriegelnd"
-      ],
-      "seo": {
-        "title": "BKS Panikschloss Serie 19, selbstverriegelnd",
-        "description": "BKS Panikschloss Serie 19: selbstverriegelnd, für Rohrrahmentüren, Panikfunktionen B, C und E. Preis und Lieferzeit auf Anfrage.",
-        "internalLinks": [
-          {
-            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
-            "label": "Panik- und Fluchttürtechnik"
-          },
-          {
-            "href": "/informationsportal/lexikon#begriff-panikfunktion",
-            "label": "Panikfunktionen B, D und E erklärt"
-          }
-        ]
-      },
-      "example": false,
-      "availability": "auf-anfrage",
-      "categoryId": "panikschloesser"
-    },
-    {
-      "id": "bks-panikschloss-serie-21",
-      "slug": "bks-panikschloss-serie-21",
-      "name": "BKS Panikschloss Serie 21, selbstverriegelnd",
-      "description": "Selbstverriegelndes Panikschloss von BKS, das der Hersteller bei den Schlössern für Holz- und Stahltüren führt, in den Panikfunktionen B, C und E. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "id": "panikschloss-auf-anfrage",
+      "slug": "panikschloss-auf-anfrage",
+      "name": "Panikschloss auf Anfrage",
+      "description": "Ein Panikschloss ist ein Einsteckschloss für Türen in Rettungswegen. Von innen öffnet die Tür mit Drücker oder Stange, auch wenn sie abgeschlossen ist. Wie sie sich von außen verhält, legt die Panikfunktion fest: E, B, D oder C. Kennen Sie die Funktion nicht, fragen Sie einfach ohne sie an. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
       "manufacturer": "BKS",
       "manufacturerId": "bks",
       "scope": "",
@@ -2431,79 +2303,15 @@
         },
         {
           "name": "Türart laut Hersteller",
-          "value": "Holz- und Stahltüren"
+          "value": "Rohrrahmentüren, Holz- und Stahltüren"
         },
         {
           "name": "Verriegelung",
-          "value": "selbstverriegelnd"
+          "value": "je nach Modell manuell oder selbstverriegelnd"
         },
         {
           "name": "Panikfunktionen",
-          "value": "B, C, E"
-        },
-        {
-          "name": "Normen laut Hersteller",
-          "value": "DIN EN 179, DIN EN 1125, DIN EN 12209 und DIN 18251, für die Panikschlösser insgesamt"
-        }
-      ],
-      "deliveryTime": "",
-      "priceCents": 0,
-      "maxQty": 1,
-      "shippingClass": "zylinder",
-      "image": {
-        "motif": "Panik-Einsteckschloss mit Edelstahlstulp",
-        "ratio": "4/3",
-        "bildId": "K10"
-      },
-      "gallery": [],
-      "tags": [
-        "BKS",
-        "Panikschloss",
-        "Fluchttür",
-        "selbstverriegelnd"
-      ],
-      "seo": {
-        "title": "BKS Panikschloss Serie 21, selbstverriegelnd",
-        "description": "BKS Panikschloss Serie 21: selbstverriegelnd, für Holz- und Stahltüren, Panikfunktionen B, C und E. Preis auf Anfrage.",
-        "internalLinks": [
-          {
-            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
-            "label": "Panik- und Fluchttürtechnik"
-          },
-          {
-            "href": "/informationsportal/lexikon#begriff-panikschloss",
-            "label": "Was ist ein Panikschloss?"
-          }
-        ]
-      },
-      "example": false,
-      "availability": "auf-anfrage",
-      "categoryId": "panikschloesser"
-    },
-    {
-      "id": "bks-panikschloss-serie-23",
-      "slug": "bks-panikschloss-serie-23",
-      "name": "BKS Panikschloss Serie 23 für Holz- und Stahltüren",
-      "description": "Manuell verriegelndes Panikschloss von BKS aus den Schlössern für Holz- und Stahltüren, in den Panikfunktionen B, C, D und E. Als Panikriegelschloss gibt es Ausführungen mit Funktion P, außerdem Modelle mit höher gelegter Fluchttürfunktion. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
-      "manufacturer": "BKS",
-      "manufacturerId": "bks",
-      "scope": "",
-      "properties": [
-        {
-          "name": "Produktart",
-          "value": "Panikschloss"
-        },
-        {
-          "name": "Türart laut Hersteller",
-          "value": "Holz- und Stahltüren"
-        },
-        {
-          "name": "Verriegelung",
-          "value": "manuell"
-        },
-        {
-          "name": "Panikfunktionen",
-          "value": "B, C, D, E; als Panikriegelschloss auch P"
+          "value": "E, B, D und C, je nach Modell"
         },
         {
           "name": "Normen laut Hersteller",
@@ -2526,16 +2334,20 @@
         "Fluchttür"
       ],
       "seo": {
-        "title": "BKS Panikschloss Serie 23 für Holz- und Stahltüren",
-        "description": "BKS Panikschloss Serie 23: manuell verriegelnd, für Holz- und Stahltüren, Panikfunktionen B, C, D und E. Preis auf Anfrage.",
+        "title": "Panikschloss auf Anfrage: Funktion E, B, D oder C",
+        "description": "Panikschloss für Fluchttüren auf Anfrage: Panikfunktionen E, B, D und C einfach erklärt. Funktion auswählen oder offen lassen, wir klären den Rest.",
         "internalLinks": [
           {
             "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
             "label": "Panik- und Fluchttürtechnik"
           },
           {
+            "href": "/ratgeber/panikschloss-welche-funktion",
+            "label": "Ratgeber: Welche Panikfunktion passt?"
+          },
+          {
             "href": "/informationsportal/lexikon#begriff-panikfunktion",
-            "label": "Panikfunktionen B, D und E erklärt"
+            "label": "Panikfunktion im Lexikon"
           }
         ]
       },
@@ -2594,124 +2406,6 @@
           {
             "href": "/informationsportal/normen#norm-din-en-1125",
             "label": "DIN EN 1125 kurz erklärt"
-          },
-          {
-            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
-            "label": "Panik- und Fluchttürtechnik"
-          }
-        ],
-        "noindex": true
-      },
-      "example": false,
-      "availability": "auf-anfrage",
-      "categoryId": "panikschloesser"
-    },
-    {
-      "id": "notausgangsverschluss",
-      "slug": "notausgangsverschluss",
-      "name": "Notausgangsverschluss mit Drücker oder Stoßplatte",
-      "description": "Öffnet die Tür in Fluchtrichtung über einen Drücker oder eine Stoßplatte, ohne Schlüssel. Gedacht für Türen, deren Nutzer Tür und Verschluss kennen, sodass keine Panik zu erwarten ist. Welche Lösung Ihre Tür braucht, hängt vom Gebäude und seiner Nutzung ab und wird vorab geklärt. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
-      "manufacturer": "[Hersteller nach Absprache]",
-      "scope": "",
-      "properties": [
-        {
-          "name": "Produktart",
-          "value": "Notausgangsverschluss"
-        },
-        {
-          "name": "Betätigung",
-          "value": "Drücker oder Stoßplatte"
-        },
-        {
-          "name": "Einsatz",
-          "value": "Türen, an denen keine Panik zu erwarten ist"
-        },
-        {
-          "name": "Norm",
-          "value": "DIN EN 179"
-        }
-      ],
-      "deliveryTime": "",
-      "priceCents": 0,
-      "maxQty": 1,
-      "shippingClass": "zylinder",
-      "image": {
-        "motif": "Notausgangsverschluss mit Drücker an einer Fluchttür",
-        "ratio": "4/3",
-        "bildId": "K38"
-      },
-      "gallery": [],
-      "tags": [
-        "Notausgang",
-        "Fluchttür",
-        "DIN EN 179"
-      ],
-      "seo": {
-        "title": "Notausgangsverschluss nach DIN EN 179",
-        "description": "Notausgangsverschluss mit Drücker oder Stoßplatte für Türen, an denen keine Panik zu erwarten ist. Preis auf Anfrage.",
-        "internalLinks": [
-          {
-            "href": "/informationsportal/lexikon#begriff-notausgangsverschluss",
-            "label": "Was ist ein Notausgangsverschluss?"
-          },
-          {
-            "href": "/informationsportal/normen#norm-din-en-179",
-            "label": "DIN EN 179 kurz erklärt"
-          },
-          {
-            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
-            "label": "Panik- und Fluchttürtechnik"
-          }
-        ],
-        "noindex": true
-      },
-      "example": false,
-      "availability": "auf-anfrage",
-      "categoryId": "panikschloesser"
-    },
-    {
-      "id": "elektrisch-gesteuerte-fluchttueranlage",
-      "slug": "elektrisch-gesteuerte-fluchttueranlage",
-      "name": "Elektrisch gesteuerte Fluchttüranlage",
-      "description": "Hält eine Fluchttür im Alltag elektrisch verriegelt und gibt sie im Notfall über ein Auslöseelement frei. Die Anlage besteht mindestens aus Auslöseelement, elektrischem Verriegelungselement und Steuerung; eine Zeitverzögerung oder ein Sperrmodus können hinzukommen. Planung und Preis klären wir mit Ihnen auf Anfrage.",
-      "manufacturer": "[Hersteller nach Absprache]",
-      "scope": "",
-      "properties": [
-        {
-          "name": "Produktart",
-          "value": "Elektrisch gesteuerte Fluchttüranlage"
-        },
-        {
-          "name": "Bestandteile",
-          "value": "Auslöseelement, elektrisches Verriegelungselement, Steuerung"
-        },
-        {
-          "name": "Norm",
-          "value": "DIN EN 13637"
-        }
-      ],
-      "deliveryTime": "",
-      "priceCents": 0,
-      "maxQty": 1,
-      "shippingClass": "zylinder",
-      "image": {
-        "motif": "Fluchttür mit Notauslöser und Steuerung an der Wand",
-        "ratio": "4/3",
-        "bildId": "K39"
-      },
-      "gallery": [],
-      "tags": [
-        "Fluchttür",
-        "Fluchttürsteuerung",
-        "DIN EN 13637"
-      ],
-      "seo": {
-        "title": "Elektrisch gesteuerte Fluchttüranlage, DIN EN 13637",
-        "description": "Elektrisch gesteuerte Fluchttüranlage: im Alltag verriegelt, im Notfall über das Auslöseelement frei. Planung und Preis auf Anfrage.",
-        "internalLinks": [
-          {
-            "href": "/informationsportal/normen#norm-din-en-13637",
-            "label": "DIN EN 13637 kurz erklärt"
           },
           {
             "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",

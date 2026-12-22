@@ -244,7 +244,6 @@ export const NAV_AREAS: NavArea[] = [
         title: 'Weiteres',
         links: [
           { href: '/sicherheitstechnik/smarte-funktionen', label: 'Smart-Home-Sicherheitsfunktionen' },
-          { href: '/sicherheitstechnik/panik-und-alarmtaster', label: 'Panik- und Alarmtaster' },
           { href: '/sicherheitstechnik/kombinierte-konzepte', label: 'Kombinierte Konzepte' },
           { href: '/ratgeber/einbruchschutz-wo-anfangen', label: 'Wo sinnvoll anfangen?' },
         ],

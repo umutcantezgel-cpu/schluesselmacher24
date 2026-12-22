@@ -39,6 +39,7 @@ import { SchluesselGrafik } from '@/components/visual/generators/schluessel';
 import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
+import { VersandpartnerZeile } from '@/components/warenkorb/versandpartner-zeile';
 
 export interface KasseFormularProps {
   shipping: ShippingOption[];
@@ -754,13 +755,12 @@ export function KasseFormular({
           </Alert>
         )}
 
-        {/* Wer verkauft und womit bezahlt wird: die echte Werkstatt und die Zahlarten des Checkouts */}
-        {(werkstatt?.standort || zahlarten?.length) ? (
-          <div className="space-y-2">
-            <WerkstattZeile {...werkstatt} />
-            <ZahlartenZeile zahlarten={zahlarten} />
-          </div>
-        ) : null}
+        {/* Wer verkauft, wer versendet (REQ-49) und womit bezahlt wird: die echte Werkstatt, DHL und die Zahlarten des Checkouts */}
+        <div className="space-y-2 empty:hidden">
+          <WerkstattZeile {...werkstatt} />
+          <VersandpartnerZeile versandart={versandart} />
+          <ZahlartenZeile zahlarten={zahlarten} />
+        </div>
 
         {/* Mobil steht der Betrag direkt über dem Knopf, damit er beim Absenden im Blick bleibt. */}
         <div className="flex items-baseline justify-between gap-4 lg:hidden">

@@ -26,7 +26,7 @@ import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 import { KontaktKarte } from '@/components/shop/kontakt-karte';
 import { ButtonLink } from '@/components/ui/button';
 
-import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, zuListenArtikel } from '../../artikel-ansicht';
+import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, listenSatz, zuListenArtikel } from '../../artikel-ansicht';
 import { ZylinderKaufAbschnitt, ladeKategorieKauf } from '@/components/shop/zylinder-kauf-abschnitt';
 import { ArtikelListe } from '../../artikel-liste';
 
@@ -131,11 +131,7 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
             <SectionHeading
               id="artikel-titel"
               title="Artikel auswählen"
-              lead={
-                direktkauf
-                  ? 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften, Lieferumfang und Staffelpreise und wählen die Stückzahl.'
-                  : 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften und Lieferumfang.'
-              }
+              lead={listenSatz(artikel)}
             />
             {!direktkauf && (
               <div className="mb-6">
@@ -145,7 +141,8 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
               </div>
             )}
             <UnterkategorienListe eintraege={unter} />
-            <PreisHinweis alle className="mt-8" />
+            {/* Nur wo Preise stehen (REQ-48): Eine Liste ganz auf Anfrage nennt keine. */}
+            {direktkauf && <PreisHinweis alle className="mt-8" />}
             <ArtikelListe
               articles={artikel.map(zuListenArtikel)}
               hinweis={beispiele > 0 ? <BeispielHinweis beispiele={beispiele} gesamt={artikel.length} /> : null}

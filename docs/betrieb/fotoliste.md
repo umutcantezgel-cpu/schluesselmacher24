@@ -126,7 +126,7 @@ Zeichnungen (kein Foto nötig): Messzeichnung Profilzylinder, Schließplan der G
 
 - Leistungsseiten Sicherheitstechnik und Tür- und Schließtechnik, je ein Foto:
   - Werkstatt- und Produktfotos (10): Profilzylinder und Spezialzylinder; Einsteckschlösser; Mehrfachverriegelungen; Schutzbeschläge; Türzusatzschlösser; Türschließer; Panik- und Fluchttürtechnik; Reparatur und Austausch von Schließkomponenten; technische Beratung an bestehenden Türen; Montage und Anpassung.
-  - Anwendungsfotos (7): Videoüberwachung; Alarmtechnik; Sicherung der Außenhaut; mechanischer Schutz; Smart-Home-Sicherheitsfunktionen; Panik- und Alarmtaster; kombinierte Sicherheitskonzepte. Ohne erkennbare Personen, Kameras im Bild nur mit Hinweis auf den Einsatz.
+  - Anwendungsfotos (6): Videoüberwachung; Alarmtechnik; Sicherung der Außenhaut; mechanischer Schutz; Smart-Home-Sicherheitsfunktionen; kombinierte Sicherheitskonzepte. Ohne erkennbare Personen, Kameras im Bild nur mit Hinweis auf den Einsatz.
   - Querformat (4/3 oder 16/9).
 - Sicherheitstechnik: Objektfoto Hauseingang mit Außenkamera, Türkontakt und Sicherheitsbeschlag. Querformat (4/3). Ohne erkennbare Personen. (/sicherheitstechnik)
 - Tür- und Schließtechnik: Detailaufnahme einer massiven Mehrfachverriegelung im Querschnitt, Schwenkriegel greift ins Schließblech. Querformat (4/3). (/tuer-und-schliesstechnik)

@@ -71,7 +71,7 @@ export function settings(): Settings {
       {
         id: 'brief-verfolgt',
         label: 'Versand verfolgbar',
-        description: 'Versand mit Sendungsverfolgung. Geeignet für einzelne Schlüssel.',
+        description: 'Versand mit DHL und Sendungsverfolgung. Geeignet für einzelne Schlüssel.',
         priceCents: 495,
         tracked: true,
         insured: false,
@@ -80,7 +80,7 @@ export function settings(): Settings {
       {
         id: 'paket-versichert',
         label: 'Paket versichert',
-        description: 'Versicherter Paketversand mit Sendungsverfolgung.',
+        description: 'Versicherter Paketversand mit DHL und Sendungsverfolgung.',
         priceCents: 795,
         tracked: true,
         insured: true,

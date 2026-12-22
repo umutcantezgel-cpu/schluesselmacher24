@@ -124,6 +124,17 @@ describe('Artikelliste einer Kategorie', () => {
     expect(await seite.generateStaticParams()).toEqual([]);
   });
 
+  it('nur Artikel auf Anfrage: keine Preisangabe über der Liste; gemischt nennt sie beide Wege (REQ-48)', async () => {
+    zustand.artikel = [artikel('a', { categoryId: 'test-technik', availability: 'auf-anfrage' })];
+    const nurAnfrage = await html('test-technik');
+    expect(nurAnfrage).not.toContain('Alle Preise inkl.');
+    expect(nurAnfrage).toContain('artikel=Testartikel%20a');
+    zustand.artikel.push(artikel('b', { categoryId: 'test-technik' }));
+    const gemischt = await html('test-technik');
+    expect(gemischt).toContain('Alle Preise inkl.');
+    expect(gemischt).toContain('bestellen ihn direkt oder fragen ihn an.');
+  });
+
   it('nur Beispiele: noindex', async () => {
     zustand.artikel = [artikel('muster', { categoryId: 'test-technik', example: true })];
     expect((await seite.generateMetadata(params('test-technik'))).robots).toEqual({ index: false, follow: true });

@@ -989,14 +989,13 @@
           ]
         },
         {
-          "heading": "Notausgangsverschluss für Türen ohne Panik",
-          "text": "Ein Notausgangsverschluss öffnet die Tür in Fluchtrichtung über einen Drücker oder eine Stoßplatte, ohne Schlüssel. Er ist für Türen gedacht, deren Nutzer Tür und Verschluss kennen, sodass keine Panik zu erwarten ist. Die Tür geht dabei nach außen auf. Die Norm DIN EN 179 legt Anforderungen und Prüfverfahren für diese Verschlüsse fest und gilt für Türen in Rettungswegen. Ihre Eigenschaften werden in einem Klassifizierungsschlüssel angegeben. Wo Panik möglich ist, etwa in öffentlichen Gebäuden, kommen Paniktürverschlüsse nach DIN EN 1125 in Betracht.",
+          "heading": "DIN EN 179 für Türen ohne Panik",
+          "text": "Die Norm DIN EN 179 ist für Türen gedacht, an denen im Notfall nicht mit Panik zu rechnen ist, weil die Nutzer Tür und Verschluss kennen. Sie gilt für Türen in Rettungswegen und legt Anforderungen und Prüfverfahren fest. Geöffnet wird in Fluchtrichtung mit einer Bewegung am Drücker, ein Schlüssel ist nicht nötig. Die Eigenschaften eines Verschlusses stehen in einem Klassifizierungsschlüssel. Der Hersteller BKS nennt die Norm auch für seine Panikschlösser. Wo Panik möglich ist, etwa in öffentlichen Gebäuden, kommen Paniktürverschlüsse nach DIN EN 1125 in Betracht.",
           "quelle": [
-            "content/lexikon.json#notausgangsverschluss",
             "content/normen.json#din-en-179",
             "content/normen.json#din-en-1125",
-            "content/branchen.json#bueros-und-verwaltungen",
-            "content/lexikon.json#notausgang"
+            "content/festartikel.json#panikschloss-auf-anfrage",
+            "content/lexikon.json#panikschloss"
           ]
         },
         {
@@ -1011,24 +1010,26 @@
         },
         {
           "heading": "Welcher Verschluss zu welcher Tür passt",
-          "text": "Die Auswahl beginnt bei der Frage, wer die Tür nutzt. Kennen die Nutzer Tür und Verschluss, passt in der Regel ein Notausgangsverschluss nach DIN EN 179. Kommen viele Unbekannte zusammen, ist ein Paniktürverschluss nach DIN EN 1125 die passende Wahl. Zuerst zählt also die Nutzung. Danach zählt die Zulassung der Tür, denn Teile solcher Türen dürfen Sie nur gegen zugelassene Teile tauschen. Welche Lösung Ihre Tür braucht, hängt zusätzlich vom Gebäude und seiner Nutzung ab. Die Entscheidung fällt deshalb vorab und nicht erst beim Einbau.",
+          "text": "Die Auswahl beginnt bei der Frage, wer die Tür nutzt. Kennen die Nutzer Tür und Verschluss, ist in der Regel DIN EN 179 der Maßstab, etwa für ein Panikschloss mit Drücker. Kommen viele Unbekannte zusammen, ist ein Paniktürverschluss nach DIN EN 1125 die passende Wahl. Zuerst zählt also die Nutzung. Danach zählt die Zulassung der Tür, denn Teile solcher Türen dürfen Sie nur gegen zugelassene Teile tauschen. Welche Lösung Ihre Tür braucht, hängt zusätzlich vom Gebäude und seiner Nutzung ab. Die Entscheidung fällt deshalb vorab und nicht erst beim Einbau.",
           "quelle": [
-            "content/lexikon.json#notausgangsverschluss",
-            "content/lexikon.json#paniktuerverschluss",
             "content/normen.json#din-en-179",
             "content/normen.json#din-en-1125",
+            "content/festartikel.json#panikschloss-auf-anfrage",
+            "content/lexikon.json#paniktuerverschluss",
             "content/lexikon.json#bauaufsichtliche-zulassung"
           ]
         },
         {
-          "heading": "Elektrisch verriegelte Fluchttür nach DIN EN 13637",
-          "text": "Eine elektrisch gesteuerte Fluchttüranlage hält die Tür im Alltag elektrisch verriegelt. Sie besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen. Fällt der Strom aus, gibt die elektrische Verriegelung die Tür von selbst frei. Die Norm DIN EN 13637 legt Anforderungen und Prüfverfahren für solche Anlagen an Türen in Fluchtwegen fest. Für rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
+          "heading": "Elektrische Verriegelungen an Fluchttüren",
+          "text": "Manche Fluchttüren sind im Alltag elektrisch verriegelt. Nach der ASR A2.3 lässt sich eine solche Verriegelung über einen Notöffnungstaster sicher freigeben. Fällt der Strom aus, gibt sie die Tür von selbst frei. Für elektrisch gesteuerte Fluchttüranlagen gibt es die Norm DIN EN 13637. Solche Anlagen bieten wir nicht an. Zu unseren Leistungen gehört die mechanische Seite der Tür, also Panikschlösser und Panikstangen, abgestimmt mit Beschlag und Zylinder. Für mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
           "quelle": [
-            "content/lexikon.json#elektrisch-gesteuerte-fluchttueranlage",
+            "content/lexikon.json#notoeffnungstaster",
+            "content/branchen.json#kliniken",
             "content/normen.json#din-en-13637",
             "content/normen.json#din-en-179",
             "content/normen.json#din-en-1125",
-            "content/service-pages.json#panik-und-fluchttuertechnik"
+            "content/service-pages.json#panik-und-fluchttuertechnik",
+            "_werkstatt/meeting-2026-12-21/ANFORDERUNGEN.md"
           ]
         },
         {
@@ -1079,7 +1080,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-13T00:00:00.000Z"
+      "updatedAt": "2026-12-21T00:00:00.000Z"
     },
     {
       "id": "panikfunktionen-erklaert",
@@ -1090,7 +1091,7 @@
       "body": [
         {
           "heading": "So arbeitet ein Panikschloss",
-          "text": "Ein Panikschloss ist ein Einsteckschloss für Türen in Rettungswegen. Von innen öffnet es mit einer Bewegung von Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Dabei ziehen sich Falle und Riegel gemeinsam zurück. Ein Panikschloss verbindet beides: außen verschlossen, innen jederzeit zu öffnen. Wie die Tür von außen verhält, legt die Panikfunktion fest, zum Beispiel B, D oder E. Die Arbeitsstättenverordnung verlangt, dass sich solche Türen von innen leicht öffnen lassen, solange Beschäftigte anwesend sind. Ein Einsteckschloss sitzt in einer Tasche in der Türkante. Bei offener Tür sehen Sie den Stulp mit Falle und Riegel.",
+          "text": "Ein Panikschloss ist ein Einsteckschloss für Türen in Rettungswegen. Von innen öffnet es mit einer Bewegung von Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Dabei ziehen sich Falle und Riegel gemeinsam zurück. Ein Panikschloss verbindet beides: außen verschlossen, innen jederzeit zu öffnen. Wie sich die Tür von außen verhält, legt die Panikfunktion fest. Die Arbeitsstättenverordnung verlangt, dass sich solche Türen von innen leicht öffnen lassen, solange Beschäftigte anwesend sind. Ein Einsteckschloss sitzt in einer Tasche in der Türkante. Bei offener Tür sehen Sie den Stulp mit Falle und Riegel.",
           "quelle": [
             "content/lexikon.json#panikschloss",
             "content/lexikon.json#notausgang",
@@ -1100,28 +1101,28 @@
         },
         {
           "heading": "Die Panikfunktion beschreibt die Außenseite",
-          "text": "Hersteller bezeichnen die Funktionen mit Buchstaben. Ein Panikschloss für Rohrrahmentüren führt zum Beispiel die Funktionen B, C, D und E, einflügelig und zweiflügelig. Ein selbstverriegelndes Panikschloss für Holz- und Stahltüren führt der Hersteller in den Funktionen B, C und E. Bei Zylindern meint Panikfunktion meist, dass sich der Zylinder für Panikschlösser eignet. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung.",
+          "text": "Hersteller bezeichnen die Funktionen mit Buchstaben. BKS führt seine Panikschlösser je nach Modell in den Funktionen E, B, D und C, für Rohrrahmentüren ebenso wie für Holztüren und Stahltüren. Nicht jedes Modell gibt es in jeder Funktion. Bei Zylindern meint Panikfunktion meist, dass sich der Zylinder für Panikschlösser eignet. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung.",
           "quelle": [
             "content/lexikon.json#panikfunktion",
-            "content/festartikel.json#bks-panikschloss-serie-18",
-            "content/festartikel.json#bks-panikschloss-serie-21"
+            "content/festartikel.json#panikschloss-auf-anfrage"
           ]
         },
         {
-          "heading": "Funktionen B, D und E im Vergleich",
-          "text": "Welche Funktionen ein Schloss führt, zeigen die Angaben des jeweiligen Herstellers. Bei B, der Umschaltfunktion, schalten Sie den Außendrücker mit dem Schlüssel frei oder sperren ihn, und das bleibt bis zum nächsten Umschalten so. Bei D, der Durchgangsfunktion, ist der Außendrücker nach dem Aufschließen oder dem Öffnen von innen frei, bis die Tür wieder abgeschlossen wird. Bei E, der Wechselfunktion, hat die Tür außen einen festen Knauf oder Griff und öffnet von außen nur mit dem Schlüssel. Der Unterschied liegt also darin, wann der Außendrücker frei ist.",
+          "heading": "Manuell verriegelnd oder selbstverriegelnd",
+          "text": "Panikschlösser unterscheiden sich auch darin, wie sie verriegeln. Bei einem manuell verriegelnden Schloss fährt der Riegel erst aus, wenn Sie abschließen. Ist die Tür nur zugezogen, hält sie allein die Falle. Ein selbstverriegelndes Panikschloss verriegelt, sobald die Tür ins Schloss fällt, ohne dass jemand den Schlüssel dreht. Das hilft an Türen, bei denen das Abschließen leicht vergessen wird. Von innen öffnen beide Ausführungen mit Drücker oder Stange. Welche Ausführung es für Ihre Tür gibt, hängt vom Modell ab.",
           "quelle": [
-            "content/lexikon.json#panikfunktion",
-            "content/festartikel.json#bks-panikschloss-serie-18"
+            "content/lexikon.json#falle-und-riegel",
+            "content/lexikon.json#panikschloss",
+            "content/festartikel.json#panikschloss-auf-anfrage",
+            "https://www.g-u.com/en-en/products/door-technology/locks/panic-lock"
           ]
         },
         {
-          "heading": "Welche Funktion zur Tür passt",
-          "text": "Welche Funktion passt, hängt davon ab, wer von außen hinein soll. Soll von außen nur mit Schlüssel geöffnet werden, kommt E in Betracht. Soll der Außendrücker nach dem Aufschließen frei sein, kommt D in Betracht. Manche Panikschlösser verriegeln manuell, andere selbstverriegelnd. Die Serie 19 von BKS ist selbstverriegelnd und führt die Funktionen B, C und E. Als Panikriegelschloss gibt es Ausführungen mit Funktion P, außerdem Modelle mit höher gelegter Fluchttürfunktion. Dazu kommt die Zulassung der Tür.",
+          "heading": "Wo Sie die passende Funktion finden",
+          "text": "Welche Funktion passt, hängt davon ab, wer von außen hinein soll, und von der Zulassung der Tür. Bei E öffnet die Tür von außen nur mit dem Schlüssel. Bei B und D gibt es Zeiten, in denen der Außendrücker frei ist. C, der Schließzwang, wird sehr selten verwendet. In einem eigenen Ratgeber vergleichen wir die vier Funktionen und nennen die Fragen, mit denen Sie die Auswahl eingrenzen. Er heißt „Panikschloss: Welche Funktion passt“ und steht unter Weiterlesen.",
           "quelle": [
             "content/lexikon.json#panikfunktion",
-            "content/festartikel.json#bks-panikschloss-serie-19",
-            "content/festartikel.json#bks-panikschloss-serie-23",
+            "content/ratgeber-beitraege.json#panikschloss-welche-funktion",
             "content/lexikon.json#bauaufsichtliche-zulassung"
           ]
         },
@@ -1148,14 +1149,14 @@
           ]
         },
         {
-          "heading": "Panikschloss, Notausgang und Paniktür unterscheiden",
-          "text": "Drei Begriffe sollten Sie auseinanderhalten. Ein Panikschloss ist ein Einsteckschloss mit Drücker oder Stange, das von innen öffnet. Ein Notausgangsverschluss öffnet über Drücker oder Stoßplatte, ohne Schlüssel, und ist für Türen gedacht, an denen keine Panik zu erwarten ist. Ein Paniktürverschluss arbeitet mit einer waagerechten Stange quer über das Türblatt und passt zu Gebäuden mit vielen Menschen, die die Tür nicht kennen. Die Normen dazu sind DIN EN 179 und DIN EN 1125. Die Norm DIN EN 1125 gilt für Türen in Rettungswegen. Ein Druck auf die Stange genügt, auch wenn viele Menschen gleichzeitig gegen die Tür drängen. Der Hersteller nennt für Panikschlösser insgesamt außerdem DIN EN 12209 und DIN 18251.",
+          "heading": "Panikschloss und Paniktürverschluss unterscheiden",
+          "text": "Zwei Begriffe klingen ähnlich. Ein Panikschloss ist ein Einsteckschloss, das von innen mit Drücker oder Stange öffnet. Ein Paniktürverschluss arbeitet mit einer waagerechten Stange quer über das Türblatt und passt zu Gebäuden mit vielen Menschen, die die Tür nicht kennen. Ein Druck auf die Stange genügt, auch wenn viele Menschen gleichzeitig gegen die Tür drängen. Dazu gibt es zwei Normen für Türen in Rettungswegen. DIN EN 179 gilt für Türen, an denen keine Panik zu erwarten ist, DIN EN 1125 für Türen, an denen sie möglich ist. Der Hersteller nennt für Panikschlösser insgesamt außerdem DIN EN 12209 und DIN 18251.",
           "quelle": [
             "content/lexikon.json#panikschloss",
-            "content/lexikon.json#notausgangsverschluss",
             "content/lexikon.json#paniktuerverschluss",
+            "content/normen.json#din-en-179",
             "content/normen.json#din-en-1125",
-            "content/festartikel.json#bks-panikschloss-serie-18"
+            "content/festartikel.json#panikschloss-auf-anfrage"
           ]
         },
         {
@@ -1164,7 +1165,7 @@
           "quelle": [
             "content/lexikon.json#bauaufsichtliche-zulassung",
             "content/berater/themen/selbst-gemacht.md",
-            "content/festartikel.json#bks-panikschloss-serie-18",
+            "content/festartikel.json#panikschloss-auf-anfrage",
             "content/lexikon.json#einsteckschloss",
             "content/service-pages.json#panik-und-fluchttuertechnik"
           ]
@@ -1180,8 +1181,12 @@
       },
       "seo": {
         "title": "Panikschloss erklärt",
-        "description": "Wie ein Panikschloss arbeitet, welche Panikfunktionen es gibt, welcher Zylinder passt und wann ein Fachbetrieb nötig ist.",
+        "description": "Wie ein Panikschloss arbeitet, was die Panikfunktion bedeutet, welcher Zylinder passt und wann ein Fachbetrieb nötig ist.",
         "internalLinks": [
+          {
+            "href": "/ratgeber/panikschloss-welche-funktion",
+            "label": "Panikschloss: Welche Funktion passt"
+          },
           {
             "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
             "label": "Panik- und Fluchttürtechnik"
@@ -1196,7 +1201,134 @@
           }
         ]
       },
-      "updatedAt": "2026-12-13T00:00:00.000Z"
+      "updatedAt": "2026-12-21T00:00:00.000Z"
+    },
+    {
+      "id": "panikschloss-welche-funktion",
+      "slug": "panikschloss-welche-funktion",
+      "title": "Panikschloss: Welche Funktion passt, E, B, D oder C",
+      "excerpt": "Von innen öffnet eine Tür mit Panikschloss immer. Die Panikfunktion entscheidet, wie sie sich von außen verhält. Wir vergleichen E, B, D und C und zeigen, welche Fragen vor der Wahl zu klären sind.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Innen gleich, außen entscheidet der Buchstabe",
+          "text": "Eine Tür mit Panikschloss öffnet von innen immer über Drücker oder Stange, auch wenn sie abgeschlossen ist. Darin gleichen sich alle Funktionen. Der Buchstabe sagt nur, was auf der Außenseite passiert: ob dort ein Drücker oder ein fester Knauf sitzt und wann der Drücker die Tür öffnet. Lässt er sich bewegen, ohne dass die Tür aufgeht, läuft er leer. Dieser Ratgeber hilft Ihnen bei der Wahl der Funktion. Wie das Schloss arbeitet und welcher Zylinder hineinpasst, steht im Ratgeber „Panikschloss erklärt“.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "content/lexikon.json#panikschloss",
+            "https://www.bks.de/de-de/produkte/schloesser/panikschloss"
+          ]
+        },
+        {
+          "heading": "E, die Wechselfunktion: von außen nur mit Schlüssel",
+          "text": "Bei E sitzt außen ein fester Knauf oder Griff, der sich nicht drücken lässt. Von außen öffnet die Tür nur mit dem Schlüssel. Das ist die einfachste Regel: Wer hinein soll, braucht einen Schlüssel, und niemand muss daran denken, einen Drücker wieder zu sperren. Den passenden Beschlag mit festem Knauf außen und Drücker innen nennt man Wechselgarnitur. Soll die Tür tagsüber von außen ohne Schlüssel aufgehen, passt E nicht. Der Hersteller BKS nennt als Einsatz unter anderem Hauseingänge von Mehrfamilienhäusern, Eingänge von Geschäftshäusern und Lagern, Tiefgaragen und Heizungsräume.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "content/lexikon.json#wechselgarnitur",
+            "https://www.bks.de/de-de/produkte/schloesser/panikschloss"
+          ]
+        },
+        {
+          "heading": "B, die Umschaltfunktion: frei oder gesperrt",
+          "text": "Bei B sitzt innen und außen ein Drücker. Mit dem Schlüssel legen Sie fest, ob der Drücker außen die Tür öffnet oder leer läuft. Der eingestellte Zustand bleibt, bis jemand wieder umschaltet. So lässt sich eine Tür tagsüber von beiden Seiten benutzen und nach Feierabend von außen sperren. Dafür muss jemand mit Schlüssel das Umschalten übernehmen, sonst bleibt der Drücker außen frei oder gesperrt. B passt, wenn es feste Zeiten gibt, zu denen die Tür von außen ohne Schlüssel aufgehen soll.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "https://www.bks.de/de-de/produkte/schloesser/panikschloss"
+          ]
+        },
+        {
+          "heading": "D, die Durchgangsfunktion: nach innen folgt außen",
+          "text": "Auch bei D sitzt außen ein Drücker. Solange die Tür abgeschlossen ist, läuft er leer. Schließt jemand auf oder öffnet jemand von innen, wird der Außendrücker frei und bleibt es, bis die Tür wieder abgeschlossen wird. Nach einer Flucht kommen Helfer deshalb ohne Schlüssel hinein, BKS nennt dafür die Feuerwehr als Beispiel. Im Alltag hat das eine Kehrseite: Geht jemand von innen hinaus, lässt sich die Tür danach auch von außen öffnen. Wählen Sie D nur, wenn jemand die Tür danach zuverlässig wieder abschließt.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "https://www.bks.de/de-de/produkte/schloesser/panikschloss",
+            "https://www.assaabloy.com/ch/en/msl/faq-msl"
+          ]
+        },
+        {
+          "heading": "C, der Schließzwang: sehr selten verwendet",
+          "text": "Bei C öffnet der Außendrücker nur, solange Sie den Schlüssel in der Öffnungsstellung halten. In dieser Stellung lässt sich der Schlüssel nicht abziehen. Erst wenn Sie ihn zurückdrehen, läuft der Drücker wieder leer, und der Schlüssel kommt heraus. Die Tür wird von außen also zwangsläufig wieder geschlossen, daher der Name. In der Praxis wird diese Funktion sehr selten verwendet. Fragen Sie sie gezielt an, wenn außen ein Drücker sitzen soll und er trotzdem nie frei bleiben darf.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "_werkstatt/meeting-2026-12-21/ANFORDERUNGEN.md",
+            "https://www.bks.de/de-de/produkte/schloesser/panikschloss"
+          ]
+        },
+        {
+          "heading": "Vier Fragen grenzen die Auswahl ein",
+          "text": "Klären Sie zuerst, ob die Tür von außen jemals ohne Schlüssel aufgehen soll. Wenn nicht, spricht das für E. Klären Sie dann, ob es dafür feste Zeiten gibt, etwa nur tagsüber. In diesem Fall ist B ein Kandidat. Die dritte Frage betrifft D: Darf der Außendrücker frei bleiben, nachdem jemand von innen hinausgegangen ist, kommt D in Betracht, sonst scheidet D aus. Sehen Sie zuletzt nach, was außen montiert ist. Zu E gehört ein fester Knauf oder Griff, zu B, C und D ein Drücker. Eine andere Funktion kann deshalb auch einen neuen Beschlag bedeuten. Bleibt mehr als eine Funktion übrig, entscheiden wir das mit Ihnen anhand der Tür.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "content/lexikon.json#wechselgarnitur",
+            "content/lexikon.json#drueckergarnitur",
+            "content/festartikel.json#panikschloss-auf-anfrage",
+            "https://www.bks.de/de-de/produkte/schloesser/panikschloss"
+          ]
+        },
+        {
+          "heading": "Schule, Pflege, Betrieb und Wohnhaus",
+          "text": "BKS nennt für B, C und D dieselben Einsatzorte: Flurtüren in Verwaltungen und Bürogebäuden, Altenheime und Nebeneingänge, auch von Kindergärten, Schulen und Hotels. Das sind Beispiele des Herstellers, keine Vorschrift. Ob Ihre Tür eine Panikfunktion braucht, legen Bauvorschriften und Brandschutzkonzept fest. Für Arbeitsstätten nennt die ASR A2.3 das Panikschloss als Beispiel: Ist eine Tür im Fluchtweg aus betrieblichen Gründen mechanisch verschlossen, muss sie beim Betätigen des Drückers entriegeln. Für Kindertagesstätten und bestimmte Bereiche psychiatrischer Kliniken können abweichende Lösungen nötig sein, festgelegt in einer Gefährdungsbeurteilung. Für ein privates Haus beschreiben Sie uns die Tür und was sie können soll, dann klären wir die Funktion mit Ihnen.",
+          "quelle": [
+            "content/branchen.json#bueros-und-verwaltungen",
+            "content/branchen.json#kitas",
+            "content/normen.json#asr-a2-3",
+            "content/service-pages.json#panik-und-fluchttuertechnik",
+            "content/festartikel.json#panikschloss-auf-anfrage",
+            "https://www.bks.de/de-de/produkte/schloesser/panikschloss"
+          ]
+        },
+        {
+          "heading": "Zulassung und Brandschutz gehen vor",
+          "text": "An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Schloss, Beschlag und Zylinder müssen dazu passen, und Teile dürfen Sie nur gegen zugelassene Teile tauschen. Wählen Sie die Funktion deshalb nicht allein nach dem Alltag. Gibt es für das Gebäude ein Brandschutzkonzept, halten Sie es für die Anfrage bereit. Auch der Zylinder gehört zur Prüfung, denn manche Panikschlösser brauchen einen mit Freilauf. Außerdem gibt es nicht jedes Modell in jeder Funktion.",
+          "quelle": [
+            "content/lexikon.json#bauaufsichtliche-zulassung",
+            "content/lexikon.json#freilauf",
+            "content/berater/themen/selbst-gemacht.md",
+            "content/festartikel.json#panikschloss-auf-anfrage"
+          ]
+        },
+        {
+          "heading": "Diese Angaben helfen bei der Anfrage",
+          "text": "Kennen Sie die Funktion, nennen Sie den Buchstaben. Kennen Sie ihn nicht, fragen Sie einfach ohne ihn an. Hilfreich sind Fotos der Tür von beiden Seiten und vom Stulp, also dem Blech an der Türkante, das Sie bei offener Tür sehen. Schreiben Sie dazu, ob innen ein Drücker oder eine Stange sitzt und was außen montiert ist. Nennen Sie die Art der Tür, etwa Rohrrahmentür, Holztür oder Stahltür, und wenn möglich das Dornmaß. Vor Arbeiten an der Tür weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+          "quelle": [
+            "content/festartikel.json#panikschloss-auf-anfrage",
+            "content/lexikon.json#einsteckschloss",
+            "content/lexikon.json#dornmass",
+            "content/lexikon.json#arbeiten-vor-ort"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Beschlag mit festem Knauf außen und Drücker innen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/artikel/panikschloss-auf-anfrage",
+        "label": "Funktion wählen und anfragen"
+      },
+      "seo": {
+        "title": "Panikfunktion E, B, D oder C: Welche passt",
+        "description": "Panikfunktionen E, B, D und C im Vergleich: was außen an der Tür passiert, wo der Unterschied liegt und welche Fragen vor der Wahl zu klären sind.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber/panikfunktionen-erklaert",
+            "label": "Panikschloss erklärt"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-panikfunktion",
+            "label": "Panikfunktion im Lexikon"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-21T00:00:00.000Z"
     },
     {
       "id": "brandschutztuer-offen-halten",
@@ -2335,11 +2467,13 @@
         },
         {
           "heading": "Fluchttüren als Sonderfall",
-          "text": "Eine Fluchttür liegt in einem Fluchtweg oder Rettungsweg. Von innen muss sie sich im Notfall immer öffnen lassen, selbst wenn sie außen abgeschlossen ist. Eine elektrisch gesteuerte Fluchttüranlage hält die Tür im Alltag elektrisch verriegelt. Im Notfall gibt ein Auslöseelement die Tür frei. Die Anlage besteht mindestens aus dem Auslöseelement, einem elektrischen Verriegelungselement und einer Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen. Für die elektrisch verriegelte Fluchttür nennt die ASR A2.3 den Notöffnungstaster, mit dem sie sicher freigegeben wird. Fällt der Strom aus, gibt die elektrische Verriegelung die Tür von selbst frei. Welche Technik sie braucht, hängt vom Gebäude ab.",
+          "text": "Eine Fluchttür liegt in einem Fluchtweg oder Rettungsweg. Von innen muss sie sich im Notfall immer öffnen lassen, selbst wenn sie außen abgeschlossen ist. Ein Türöffner oder ein Motorschloss darf daran nichts ändern. Für die elektrisch verriegelte Fluchttür nennt die ASR A2.3 den Notöffnungstaster, mit dem sie sicher freigegeben wird. Fällt der Strom aus, gibt die elektrische Verriegelung die Tür von selbst frei. Elektrisch gesteuerte Fluchttüranlagen bieten wir nicht an. Ob ein Türöffner oder ein Motorschloss an Ihrer Fluchttür möglich ist, hängt von der Tür und ihrer Zulassung ab.",
           "quelle": [
             "content/lexikon.json#fluchttuer",
-            "content/lexikon.json#elektrisch-gesteuerte-fluchttueranlage",
-            "content/lexikon.json#notoeffnungstaster"
+            "content/lexikon.json#notoeffnungstaster",
+            "content/lexikon.json#elektrischer-tueroeffner",
+            "content/lexikon.json#motorschloss",
+            "_werkstatt/meeting-2026-12-21/ANFORDERUNGEN.md"
           ]
         },
         {
@@ -2395,7 +2529,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-13T00:00:00.000Z"
+      "updatedAt": "2026-12-21T00:00:00.000Z"
     },
     {
       "id": "briefkastenschluessel-nachbestellen",

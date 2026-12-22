@@ -191,6 +191,10 @@ export function AllgemeineAnfrage({
   useEffect(() => {
     if (themaFest && data.thema !== CODE_ANFRAGE_THEMA) flow.set('thema', CODE_ANFRAGE_THEMA);
   }, [themaFest, data.thema, flow]);
+  // Ein gespeicherter Stand trägt vielleicht noch den Artikel einer früheren Anfrage: Der aus der Adresse gilt (REQ-48).
+  useEffect(() => {
+    if (fahrzeug && flow.restored && !data.objekt.includes(fahrzeug)) flow.set('objekt', fahrzeug);
+  }, [fahrzeug, data.objekt, flow]);
   const thema = themen.find((t) => t.key === data.thema);
   const schluesselThema = SCHLUESSEL_THEMEN.has(data.thema);
   const codeAnfrage = data.thema === CODE_ANFRAGE_THEMA;

@@ -47,6 +47,7 @@ export const BEITRAG_BILD: Readonly<Record<string, string>> = {
   'profilzylinder-wechseln': 'L39',
   'fluchttuer-richtig-ausstatten': 'L38',
   'panikfunktionen-erklaert': 'K10',
+  'panikschloss-welche-funktion': 'K40',
   'brandschutztuer-offen-halten': 'L57',
   'tuerschliesser-auswaehlen': 'L35',
   'wohnungstuer-nachruesten': 'L34',

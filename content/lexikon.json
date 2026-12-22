@@ -592,7 +592,7 @@
     "bereich": "flucht-und-brandschutz",
     "text": [
       "Ein Panikschloss ist ein Einsteckschloss für Türen in Rettungswegen. Von innen öffnet es mit einer Bewegung von Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Falle und Riegel ziehen sich dabei gemeinsam zurück.",
-      "Wie sich die Tür von außen verhält, legt die Panikfunktion fest, zum Beispiel B, D oder E. Nicht jeder Zylinder passt in jedes Panikschloss, maßgeblich sind die Unterlagen des Herstellers.",
+      "Wie sich die Tür von außen verhält, legt die Panikfunktion fest, mit den Buchstaben E, B, D und C. Nicht jeder Zylinder passt in jedes Panikschloss, maßgeblich sind die Unterlagen des Herstellers.",
       "In Arbeitsstätten verlangt die Arbeitsstättenverordnung, dass sich Türen in Fluchtwegen von innen jederzeit ohne besondere Hilfsmittel leicht öffnen lassen, solange Beschäftigte anwesend sind. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile, sonst kann die Zulassung der Tür verloren gehen."
     ],
     "mehr": {
@@ -601,8 +601,7 @@
     },
     "siehe": [
       "panikfunktion",
-      "freilauf",
-      "notausgangsverschluss"
+      "freilauf"
     ]
   },
   {
@@ -610,36 +609,22 @@
     "begriff": "Panikfunktion",
     "bereich": "flucht-und-brandschutz",
     "text": [
-      "Die Panikfunktion beschreibt, wie sich eine Tür mit Panikschloss von außen verhält. Von innen öffnet die Tür in jedem Fall über Drücker oder Stange, auch wenn sie abgeschlossen ist. Hersteller bezeichnen die Funktionen mit Buchstaben.",
-      "Bei B, der Umschaltfunktion, schalten Sie den Außendrücker mit dem Schlüssel frei oder sperren ihn, und das bleibt bis zum nächsten Umschalten so. Bei D, der Durchgangsfunktion, ist der Außendrücker nach dem Aufschließen oder dem Öffnen von innen frei, bis die Tür wieder abgeschlossen wird.",
-      "Bei E, der Wechselfunktion, hat die Tür außen einen festen Knauf oder Griff und öffnet von außen nur mit dem Schlüssel. Welche Funktion passt, hängt davon ab, wer von außen hinein soll, und von der Zulassung der Tür. Bei Zylindern meint Panikfunktion meist, dass sich der Zylinder für Panikschlösser eignet."
+      "Die Panikfunktion beschreibt, wie sich eine Tür mit Panikschloss von außen verhält. Von innen öffnet sie immer über Drücker oder Stange. Bei Zylindern meint Panikfunktion meist, dass sich der Zylinder für Panikschlösser eignet.",
+      "Bei E, der Wechselfunktion, sitzt außen ein fester Knauf oder Griff, und die Tür öffnet von außen nur mit dem Schlüssel. Bei B, der Umschaltfunktion, schalten Sie den Außendrücker mit dem Schlüssel frei oder sperren ihn, bis Sie wieder umschalten. Bei D, der Durchgangsfunktion, ist er nach dem Aufschließen oder dem Öffnen von innen frei, bis die Tür wieder abgeschlossen wird.",
+      "Bei C, dem Schließzwang, öffnet der Außendrücker nur, solange Sie den Schlüssel in Öffnungsstellung halten. Danach ist die Tür von außen zwangsläufig wieder geschlossen. C wird sehr selten verwendet. Welche Funktion passt, hängt auch von der Zulassung der Tür ab."
     ],
     "mehr": {
-      "href": "/tuer-und-schliesstechnik",
-      "label": "Tür und Schließtechnik"
+      "href": "/ratgeber/panikschloss-welche-funktion",
+      "label": "Ratgeber: Welche Panikfunktion passt"
     },
     "siehe": [
       "panikschloss",
-      "freilauf",
-      "notausgangsverschluss"
-    ]
-  },
-  {
-    "id": "notausgangsverschluss",
-    "begriff": "Notausgangsverschluss",
-    "bereich": "flucht-und-brandschutz",
-    "text": [
-      "Ein Notausgangsverschluss öffnet eine Tür in Fluchtrichtung über einen Drücker oder eine Stoßplatte, ohne Schlüssel. Er ist für Türen gedacht, deren Nutzer die Tür und ihren Verschluss kennen, sodass keine Panik zu erwarten ist.",
-      "DIN EN 179 legt Anforderungen an solche Verschlüsse fest und beschreibt ihre Prüfung. Für Türen, an denen eine Panik möglich ist, gibt es Paniktürverschlüsse nach DIN EN 1125.",
-      "Welche Lösung eine Tür braucht, hängt vom Gebäude und seiner Nutzung ab und wird vorab geklärt."
+      "wechselgarnitur",
+      "freilauf"
     ],
-    "mehr": {
-      "href": "/tuer-und-schliesstechnik",
-      "label": "Tür und Schließtechnik"
-    },
-    "siehe": [
-      "paniktuerverschluss",
-      "panikschloss"
+    "quelle": [
+      "content/ratgeber-beitraege.json#panikschloss-welche-funktion",
+      "_werkstatt/meeting-2026-12-21/ANFORDERUNGEN.md"
     ]
   },
   {
@@ -656,7 +641,6 @@
       "label": "Tür und Schließtechnik"
     },
     "siehe": [
-      "notausgangsverschluss",
       "panikschloss",
       "panikfunktion"
     ]
@@ -1719,7 +1703,6 @@
     },
     "siehe": [
       "panikschloss",
-      "notausgangsverschluss",
       "paniktuerverschluss"
     ],
     "quelle": [
@@ -1742,7 +1725,6 @@
       "label": "Einzelhandel im Überblick"
     },
     "siehe": [
-      "notausgangsverschluss",
       "fluchttuer",
       "panikschloss"
     ],
@@ -1769,30 +1751,6 @@
       "rauchabschnitt"
     ],
     "quelle": [
-      "content/branchen.json"
-    ]
-  },
-  {
-    "id": "elektrisch-gesteuerte-fluchttueranlage",
-    "begriff": "Elektrisch gesteuerte Fluchttüranlage",
-    "bereich": "flucht-und-brandschutz",
-    "text": [
-      "Eine elektrisch gesteuerte Fluchttüranlage hält eine Fluchttür im Alltag elektrisch verriegelt. Im Notfall gibt ein Auslöseelement die Tür frei.",
-      "Die Anlage besteht mindestens aus dem Auslöseelement, einem elektrischen Verriegelungselement und einer Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.",
-      "Nach der ASR A2.3 lässt sich eine elektrisch verriegelte Fluchttür über einen Notöffnungstaster sicher freigeben und gibt bei Stromausfall von selbst frei. Für solche Anlagen gibt es die Norm DIN EN 13637."
-    ],
-    "mehr": {
-      "href": "/branchen/kliniken",
-      "label": "Kliniken im Überblick"
-    },
-    "siehe": [
-      "fluchttuer",
-      "notoeffnungstaster",
-      "panikschloss"
-    ],
-    "quelle": [
-      "content/festartikel.json#elektrisch-gesteuerte-fluchttueranlage",
-      "content/normen.json",
       "content/branchen.json"
     ]
   },
@@ -1847,19 +1805,20 @@
     "text": [
       "Ein Notöffnungstaster dient dazu, eine elektrische Verriegelung an einer Fluchttür sicher freizugeben. Nach der ASR A2.3 lassen sich elektrisch verriegelte Fluchttüren auf diese Weise freigeben.",
       "Fällt der Strom aus, gibt die elektrische Verriegelung die Tür von selbst frei.",
-      "Wir prüfen Ihre Tür vor Ort und stimmen die Technik darauf ab."
+      "Für elektrisch gesteuerte Fluchttüranlagen gibt es die Norm DIN EN 13637. Solche Anlagen und ihre Taster bieten wir nicht an."
     ],
     "mehr": {
       "href": "/branchen/kliniken",
       "label": "Kliniken im Überblick"
     },
     "siehe": [
-      "elektrisch-gesteuerte-fluchttueranlage",
-      "fluchttuer"
+      "fluchttuer",
+      "rettungsweg"
     ],
     "quelle": [
       "content/branchen.json",
-      "content/service-pages.json#panik-und-fluchttuertechnik"
+      "content/normen.json#din-en-13637",
+      "_werkstatt/meeting-2026-12-21/ANFORDERUNGEN.md"
     ]
   },
   {

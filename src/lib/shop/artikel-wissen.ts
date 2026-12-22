@@ -1,5 +1,7 @@
 import { wissenAus, type WissenZuordnung } from '@/lib/leistungen/wissen';
 
+import { PANIKSCHLOSS_SLUG } from './panikfunktionen';
+
 /*
  * Normen und Fachbegriffe je Festartikel (M2-T02, A-148, A-149). Zugeordnet ist nur, was Name, Beschreibung, Merkmale,
  * Schlagworte oder die Herstellerangaben des Artikels selbst nennen. Eine Norm steht nur dort, wo der Hersteller sie für
@@ -31,14 +33,9 @@ export const ARTIKEL_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
   },
   // Fenster-Zusatzsicherung: Der Lexikoneintrag Zusatzschloss beschreibt diese Bauart (A-164).
   'burg-waechter-winsafe-ws-22': { normen: [], begriffe: ['zusatzschloss', 'gleichschliessend'] },
-  // Panikschlösser (A-164): Funktion, Fluchttür und Dornmaß nennt der Text selbst. Die Normen stehen schon als
+  // Panikschloss (A-164, REQ-52): Funktion, Fluchttür und Dornmaß nennt der Text selbst. Die Normen stehen schon als
   // Merkmal „laut Hersteller“ auf der Seite; Herstellerangaben je Produkt fehlen dafür, daher hier ohne Normen.
-  ...Object.fromEntries(
-    ['bks-panikschloss-serie-18', 'bks-panikschloss-serie-19', 'bks-panikschloss-serie-21', 'bks-panikschloss-serie-23'].map((slug) => [
-      slug,
-      { normen: [], begriffe: ['panikschloss', 'panikfunktion', 'fluchttuer', 'dornmass'] },
-    ]),
-  ),
+  [PANIKSCHLOSS_SLUG]: { normen: [], begriffe: ['panikschloss', 'panikfunktion', 'fluchttuer', 'dornmass'] },
   // Fenster-Zusatzschloss und -Zusatzsicherung: Der Lexikoneintrag beschreibt genau diese Bauart (A-164).
   'abus-fts88': { normen: [], begriffe: ['zusatzschloss'] },
   'abus-fts96': { normen: [], begriffe: ['zusatzschloss'] },

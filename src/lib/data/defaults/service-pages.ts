@@ -203,18 +203,6 @@ export function servicePages(): ServicePage[] {
       'Wir richten Smart-Home-Funktionen ein, die beim Schutz helfen. Licht und Schaltmodule lassen das Gebäude bewohnt wirken, auch wenn niemand da ist.',
     ],
     [
-      'panik-und-alarmtaster',
-      'Panik- und Alarmtaster',
-      'Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen vorab fest, wer sie erhält.',
-      [
-        'Fest montierte oder mobile Taster',
-        'Feste Wege für die Benachrichtigung',
-        'Einsatz nur für zulässige Zwecke',
-        'Abgestimmt auf Ihre vorhandene Alarmtechnik',
-      ],
-      'Mit einem Panik- oder Alarmtaster lösen Sie im Notfall eine Benachrichtigung aus. Wir richten die Taster ein und legen mit Ihnen fest, wer sie erhält.',
-    ],
-    [
       'kombinierte-konzepte',
       'Kombinierte Sicherheitskonzepte',
       'Wir planen Mechanik, Elektronik, Zutrittskontrolle, Kamera und Alarm gemeinsam in einem Konzept.',

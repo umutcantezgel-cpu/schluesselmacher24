@@ -334,7 +334,7 @@ export default async function TuerUndSchliesstechnikPage() {
                 An Brand-, Rauchschutz- und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Wird dort etwa eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen. Im Schadensfall kann das zu Fragen der Haftung führen.
               </p>
               <p>
-                Wir bearbeiten und warten Notausgangs- und Paniktürverschlüsse nach DIN EN 179 und DIN EN 1125. Jede Änderung an diesen Türen prüfen wir vorher darauf, ob sie zulässig ist. Was wir ändern, dokumentieren wir.
+                Wir bearbeiten und warten Panikschlösser und Paniktürverschlüsse nach DIN EN 179 und DIN EN 1125. Jede Änderung an diesen Türen prüfen wir vorher darauf, ob sie zulässig ist. Was wir ändern, dokumentieren wir.
               </p>
             </div>
             <Link

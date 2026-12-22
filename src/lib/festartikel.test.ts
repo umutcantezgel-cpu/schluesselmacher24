@@ -148,7 +148,8 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
 
   it('führt Artikel von BKS, ABUS und BURG-WÄCHTER ohne Preis und ohne Varianten', () => {
     const herstellerArtikel = anfrage().filter((a) => a.manufacturerId);
-    expect(herstellerArtikel.length).toBeGreaterThanOrEqual(19);
+    // Vier BKS-Panikschlösser stehen seit REQ-52 in einem Artikel (19 → 16).
+    expect(herstellerArtikel.length).toBeGreaterThanOrEqual(16);
     for (const id of hersteller) expect(herstellerArtikel.some((a) => a.manufacturerId === id)).toBe(true);
     for (const a of anfrage()) {
       // Ohne Kennung nur die allgemeinen Artikelarten (M5): Platzhalter statt Hersteller, nie als Marke gezeigt.
@@ -162,7 +163,8 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
 
   it('hält die allgemeinen Artikelarten aus Suchmaschinen, Herstellerartikel bleiben auffindbar (R3)', () => {
     const allgemein = anfrage().filter((a) => !a.manufacturerId);
-    expect(allgemein.length).toBeGreaterThanOrEqual(22);
+    // Notausgangsverschluss und elektrisch gesteuerte Fluchttüranlage sind entfallen (REQ-53, 22 → 20).
+    expect(allgemein.length).toBeGreaterThanOrEqual(20);
     for (const a of allgemein) expect(a.seo.noindex, a.id).toBe(true);
     for (const a of anfrage().filter((x) => x.manufacturerId)) expect(a.seo.noindex, a.id).toBeUndefined();
   });
@@ -196,8 +198,6 @@ const RUNDE_9: Record<string, string> = {
   'obenliegender-tuerschliesser': 'K34',
   bodentuerschliesser: 'K35',
   'paniktuerverschluss-mit-stange': 'K37',
-  notausgangsverschluss: 'K38',
-  'elektrisch-gesteuerte-fluchttueranlage': 'K39',
   wechselgarnitur: 'K40',
   schutzbeschlag: 'K41',
   'elektronischer-tuerbeschlag': 'K42',
@@ -231,7 +231,7 @@ describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
     expect(id('abus-hometec-pro-cfa3100')).toBe('K28');
     expect(id('burg-waechter-secuentry-home-5000-cyl')).toBe('K24');
     // Artikelarten aus M5 mit einem passenden Symbolbild des Registers (Familie K, Kategoriebilder).
-    for (const serie of ['18', '19', '21', '23']) expect(id(`bks-panikschloss-serie-${serie}`), serie).toBe('K10');
+    expect(id('panikschloss-auf-anfrage')).toBe('K10');
     for (const slug of ['drueckergarnitur', 'feuerschutz-drueckergarnitur']) expect(id(slug), slug).toBe('K11');
     expect(id('schutzbeschlag-mit-zylinderabdeckung')).toBe('K12');
     expect(id('einsteckschloss-fuer-profilzylinder')).toBe('K13');

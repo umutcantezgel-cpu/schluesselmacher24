@@ -94,7 +94,7 @@ describe('Normen und Fachbegriffe der Shop-Kategorien (A-164)', () => {
   });
 
   it('löst Anker auf und lässt Kategorien ohne Eintrag ohne Abschnitt', () => {
-    expect(kategorieWissen('panikschloesser')?.normen.map((n) => n.kennung)).toEqual(['DIN EN 179', 'DIN EN 1125', 'DIN EN 13637', 'ASR A2.3']);
+    expect(kategorieWissen('panikschloesser')?.normen.map((n) => n.kennung)).toEqual(['DIN EN 179', 'DIN EN 1125', 'ASR A2.3']);
     expect(kategorieWissen('zusatzschloesser')?.begriffe[0].href).toBe('/informationsportal/lexikon#begriff-zusatzschloss');
     expect(kategorieWissen('vorhangschloesser')).toBeNull();
     expect(kategorieWissen('schluesseltresore')).toBeNull();
