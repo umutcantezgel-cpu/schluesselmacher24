@@ -97,6 +97,21 @@ describe('AGB', () => {
     expect(mit).toContain(`– ${settings.shipping[0].label}: 2–4 Werktage`);
   });
 
+  it('beschreibt Autoschlüssel-Termine als kostenlose Anfrage mit Preis nach der Prüfung (E-09)', () => {
+    const paragraf4 = agbAbschnitte({ settings, zahlarten: null, siteUrl: SITE }).find((a) => a.id === 'vertragsschluss-termin')!;
+    expect(paragraf4.absaetze).toHaveLength(3);
+    expect(paragraf4.absaetze[0]).toBe(
+      '(1) Im Autoschlüssel-Ablauf nennen Sie Fahrzeug, Schlüsselart und gewünschte Leistung und senden uns eine kostenlose, '
+        + 'unverbindliche Anfrage. Nach der Prüfung teilen wir Ihnen den verbindlichen Preis und die Höhe der Anzahlung in Textform '
+        + 'mit und senden Ihnen einen persönlichen Link. Über diesen Link wählen Sie einen Termin.',
+    );
+    expect(paragraf4.absaetze[2]).toBe(
+      '(3) Ergibt sich bei der Arbeit, dass eine andere Leistung nötig ist, führen wir sie nur mit Ihrer Zustimmung zu einem '
+        + 'vorher genannten Preis aus.',
+    );
+    expect(text([paragraf4])).not.toMatch(/Preisrahmen|Festpreis/);
+  });
+
   it('verrechnet die Anzahlung und erfindet keine Fristen für Absagen', () => {
     const agb = text(agbAbschnitte({ settings, zahlarten: null, siteUrl: SITE }));
     expect(agb).toContain('Die Anzahlung wird vollständig mit dem Endpreis verrechnet.');

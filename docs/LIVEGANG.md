@@ -134,7 +134,7 @@ Reihenfolge: **1 Postfach → 2 Supabase → 3 Resend → 4 Stripe (Testmodus) �
    - `charge.dispute.created`
 
    Signing secret → `PAYMENT_WEBHOOK_SECRET`.
-7. **Developers → API keys**: Secret key → `PAYMENT_API_KEY` (im Testmodus `sk_test_…`). Dazu `PAYMENT_PROVIDER=stripe`.
+7. **Developers → API keys**: Secret key → `PAYMENT_API_KEY` (im Testmodus `sk_test_…`). Dazu `PAYMENT_PROVIDER=stripe`. In der Produktion schaltet ein Testschlüssel die Online-Zahlung nicht ein (E-08): Vorgänge bleiben „offen“, der Webhook antwortet mit 503, Build und Backend (Einstellungen → Anbindungen) nennen den Grund. Testzahlungen laufen in einer Vorschau-Umgebung.
 8. Optional: `PAYMENT_INVOICES=1`, wenn Stripe zu jeder Zahlung eine Rechnung erzeugen soll (kostenpflichtige Stripe-Funktion). Sonst kommen Rechnungen wie gewohnt aus der Buchhaltungssoftware, mit dem CSV-Export im Backend als Grundlage.
 
 Erstattungen löst ihr im Stripe-Dashboard aus. Der Stand am Vorgang folgt automatisch.
@@ -180,7 +180,7 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
    - **Shop → Zylindersysteme (PZ 88, Magtec)**: Preise mit der Preisliste des Inhabers vergleichen. Der Haken „Preise bestätigt (bestellbar)“ bei Magtec steht seit A-121 im Bestand (Anweisung des Nutzers vom 09.12.2026); eine schon befüllte Datenbank, deren Zylindersysteme nie gespeichert wurden, zieht ihn beim Build einmal nach (A-122), sonst einmal im Admin setzen (MA-76); stimmt der Abgleich des Inhabers nicht (MA-75), den Haken entfernen, dann endet Magtec wieder als kostenlose Anfrage.
 
    Wichtig: Änderungen an `content/settings.json` wirken nach dem ersten Build nicht mehr, ab dann nur noch im Backend pflegen.
-4. Durchklicken mit der Stripe-Testkarte `4242 4242 4242 4242` (beliebiges Datum in der Zukunft, beliebige Prüfziffer):
+4. Durchklicken mit der Stripe-Testkarte `4242 4242 4242 4242` (beliebiges Datum in der Zukunft, beliebige Prüfziffer). Das geht nur in einer Vorschau-Umgebung mit eigener Datenbank; in der Produktion bietet die Seite mit einem Testschlüssel keine Online-Zahlung an (Abschnitt 4, Punkt 7):
    - **Autoschlüssel: kostenlose Anfrage, Freigabe, Buchung** (Briefing des Inhabers vom 28.11.2026):
      1. `/autoschluessel/anfrage` bis „Kostenlos anfragen“ durchgehen (mit Testfotos und Fahrzeugschein-Testbild). Es darf keine Zahlung und keine Terminwahl geben; Kunde und Betrieb bekommen die Eingangsmail.
      2. Im Backend den Vorgang öffnen, Reiter **Terminbuchung freigeben**: Gesamtpreis eintragen, Status „Freigegeben“, speichern. Der Kunde bekommt die Mail mit seinem persönlichen Link.
@@ -225,7 +225,7 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
   1. Mess-ID (`G-…`) als `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel eintragen und neu deployen. Ohne ID lädt nichts von Google, und es erscheint kein Einwilligungshinweis.
   2. In GA4 die Aufbewahrungsdauer festlegen, Google-Signale und Werbefunktionen aus lassen und die Auftragsverarbeitungsbedingungen akzeptieren. Unter „Optimierte Analysen“ die Option „Seitenänderungen basierend auf Browserverlaufsereignissen“ ausschalten: Die Seite meldet Seitenaufrufe selbst, immer ohne Adressparameter, und auf Vorgangsseiten (`/bestellung/…`) gar nicht. Dort auch „Formularinteraktionen“ und „Ausgehende Klicks“ ausschalten: Schritte und Abbrüche meldet die Seite selbst, ohne Eingaben; ein Klick auf WhatsApp enthielte den vorbereiteten Nachrichtentext.
   3. Die Ereignisse `bestellung`, `fotoanfrage`, `terminanfrage`, `partneranmeldung` und `projektanfrage` als Schlüsselereignisse markieren. Für `ablauf_schritt` und `ablauf_abbruch` die Parameter `ablauf`, `schritt`, `nummer` und `anzahl` als benutzerdefinierte Dimensionen anlegen, sonst fehlen sie in den Berichten.
-  4. Datenschutzerklärung und Cookie-Seite schalten den GA4-Abschnitt automatisch ein. Beides vor dem Einschalten juristisch prüfen lassen. Nach der Freigabe und vor dem Setzen der Mess-ID `VERARBEITUNGEN_FASSUNG` in `src/lib/rechtliches/verarbeitungen.ts` auf Nummer 3 mit dem Datum der Freigabe setzen.
+  4. Datenschutzerklärung und Cookie-Seite schalten den GA4-Abschnitt automatisch ein. Beides vor dem Einschalten juristisch prüfen lassen. Nach der Freigabe und vor dem Setzen der Mess-ID `VERARBEITUNGEN_FASSUNG` in `src/lib/rechtliches/verarbeitungen.ts` um eins hochzählen (Stand 22.12.2026: Nummer 3) und das Datum der Freigabe eintragen.
 
 ## Betrieb
 

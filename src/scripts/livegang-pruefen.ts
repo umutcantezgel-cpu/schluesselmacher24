@@ -4,6 +4,8 @@
  *   content/settings.json),
  * - Mailadressen der Umgebung (Absender, Antwortadresse, Betriebsempfänger):
  *   nur als Hinweis, wenn sie nicht auf der eigenen Domain liegen,
+ * - Stripe-Testschlüssel in der Produktion (E-08): nur als Hinweis, die
+ *   Online-Zahlung bleibt dann aus (src/lib/umgebung.ts),
  * - Quelltext der Rechtsseiten unter src/app/(site)/rechtliches/,
  * - Beispiel-Einträge (A-046): SM24_BEISPIELE=1 oder ein veröffentlichtes
  *   Produkt aus den Musterdaten ohne Beispiel-Haken (ohne Datenbank
@@ -42,7 +44,7 @@ import {
   type ProduktEintrag,
 } from '../lib/livegang-pruefung';
 import type { Settings } from '../lib/types';
-import { mitDatenbank } from '../lib/umgebung';
+import { TESTSCHLUESSEL_HINWEIS, mitDatenbank, testschluesselInProduktion } from '../lib/umgebung';
 
 async function firmendaten(): Promise<Fund[]> {
   if (!mitDatenbank()) {
@@ -112,6 +114,9 @@ try {
     console.warn(`Livegang-Prüfung: ${hinweise.length} Hinweise zu den Mailadressen der Umgebung (blockieren nicht).`);
     for (const hinweis of hinweise) console.warn(`  ${hinweis.ort}  ${hinweis.hinweis}`);
   }
+
+  // Testschlüssel (E-08): Hinweis, kein Abbruch. Die Seite läuft, nur ohne Online-Zahlung.
+  if (testschluesselInProduktion()) console.warn(`Livegang-Prüfung: Hinweis zur Online-Zahlung (blockiert nicht). ${TESTSCHLUESSEL_HINWEIS}`);
 
   const kontaktZahl = kontakte?.funde.length ?? 0;
   if (funde.length === 0) {

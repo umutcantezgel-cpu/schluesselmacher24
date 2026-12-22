@@ -2975,7 +2975,7 @@
         },
         {
           "heading": "Die Freigabe kommt vor der Zahlung",
-          "text": "Bei Eingang prüfen wir den Schlüssel. Den Preis für die Kopien nennen wir Ihnen nach der Prüfung mit der Freigabe, bevor Sie etwas bezahlen. Ist die Anfertigung möglich, erhalten Sie die Freigabe mit Preis und einem persönlichen Zahlungslink. Die Freigabe allein ist noch keine Fertigungszusage. Mit Ihrer Zahlung erteilen Sie den Auftrag, erst danach fertigen wir die Kopie. Die Dauer hängt vom Schlüsseltyp und von der Qualität der Fotos ab. Wir melden uns, sobald die Prüfung abgeschlossen ist. Mit dem Stand des Auftrags sehen Sie, wie weit Ihre Einsendung ist.",
+          "text": "Bei Eingang prüfen wir den Schlüssel. Den Preis für die Kopien nennen wir Ihnen nach der Prüfung mit der Freigabe, bevor Sie etwas bezahlen. Ist die Anfertigung möglich, erhalten Sie die Freigabe mit Preis und erfahren, wie Sie bezahlen. Die Freigabe allein ist noch keine Fertigungszusage. Mit Ihrer Zahlung erteilen Sie den Auftrag, erst danach fertigen wir die Kopie. Die Dauer hängt vom Schlüsseltyp und von der Qualität der Fotos ab. Wir melden uns, sobald die Prüfung abgeschlossen ist. Mit dem Stand des Auftrags sehen Sie, wie weit Ihre Einsendung ist.",
           "quelle": [
             "content/tutorials.json#schluessel-richtig-einschicken",
             "src/app/(site)/schluessel-einschicken/page.tsx",

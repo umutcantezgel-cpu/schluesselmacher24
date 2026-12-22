@@ -317,11 +317,28 @@ export interface ZahlungKonfiguration {
   rechnungen: boolean;
 }
 
-/** Vollständige Stripe-Anbindung oder `null`. */
+/**
+ * Steht in der Produktion ein Stripe-Testschlüssel (`sk_test_…`, `rk_test_…`)? Damit ließe sich eine Bestellung
+ * ohne echtes Geld „bezahlen“. Lokal und in Vorschauen ist der Testmodus gewollt (E-08).
+ */
+export function testschluesselInProduktion(): boolean {
+  return process.env.VERCEL_ENV === 'production' && /^(sk|rk)_test_/.test(wert('PAYMENT_API_KEY') ?? '');
+}
+
+/** Fürs Team (Backend → Anbindungen, Livegang-Prüfung). Nennt den Variablennamen, nie den Wert. */
+export const TESTSCHLUESSEL_HINWEIS =
+  'PAYMENT_API_KEY ist ein Testschlüssel von Stripe. In der Produktion bleibt die Online-Zahlung damit aus, Vorgänge '
+  + 'stehen auf „offen“. Zum Einschalten den Live-Schlüssel und das Webhook-Geheimnis des Live-Endpunkts eintragen und neu deployen.';
+
+/**
+ * Vollständige Stripe-Anbindung oder `null`. Mit einem Testschlüssel in der Produktion gilt die Online-Zahlung als
+ * nicht eingerichtet; Kasse, Mails, Rechtstexte, Webhook und Backend fragen alle hier nach.
+ */
 export function zahlungKonfiguration(): ZahlungKonfiguration | null {
   const apiKey = wert('PAYMENT_API_KEY');
   const webhookSecret = wert('PAYMENT_WEBHOOK_SECRET');
   if (process.env.PAYMENT_PROVIDER?.trim() !== 'stripe' || !apiKey || !webhookSecret) return null;
+  if (testschluesselInProduktion()) return null;
   const zahlarten = liste(process.env.PAYMENT_METHODS);
   return {
     provider: 'stripe',

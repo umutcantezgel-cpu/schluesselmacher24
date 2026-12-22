@@ -17,7 +17,7 @@ import { anbieterEinzeilig, angabe, firmenname, kontakt, standort } from './firm
    ========================================================================== */
 
 /** Fassung der eingebauten Texte, z. B. für den Nachweis erteilter Zustimmungen. */
-export const RECHTSTEXTE_FASSUNG = '2026-10-24';
+export const RECHTSTEXTE_FASSUNG = '2026-12-22';
 
 /** Ein Absatz: Fließtext oder eine Aufzählung. */
 export type Absatz = string | { liste: string[] };
@@ -272,15 +272,16 @@ export function agbAbschnitte({ settings, zahlarten, siteUrl = getSiteUrl() }: A
         + 'versenden bzw. zur Abholung bereitstellen.',
     ]),
     abschnitt(4, 'vertragsschluss-termin', 'Autoschlüssel-Termine', [
-      '(1) Im Autoschlüssel-Ablauf wählen Sie Fahrzeug, Leistung und Schlüsselart. Wir zeigen Ihnen '
-        + 'daraufhin einen Festpreis, einen Preisrahmen oder den Hinweis, dass der Preis erst nach '
-        + 'einer Prüfung feststeht, sowie die Höhe der Anzahlung. Anschließend wählen Sie einen Termin.',
+      // Abs. 1 und 3 seit 22.12.2026 (E-09), anwaltliche Prüfung steht aus (R10).
+      '(1) Im Autoschlüssel-Ablauf nennen Sie Fahrzeug, Schlüsselart und gewünschte Leistung und senden '
+        + 'uns eine kostenlose, unverbindliche Anfrage. Nach der Prüfung teilen wir Ihnen den '
+        + 'verbindlichen Preis und die Höhe der Anzahlung in Textform mit und senden Ihnen einen '
+        + 'persönlichen Link. Über diesen Link wählen Sie einen Termin.',
       '(2) Mit dem Klick auf „Zahlungspflichtig buchen“ geben Sie ein verbindliches Angebot über die '
         + 'gewählte Leistung zum gewählten Termin ab. Der Vertrag kommt zustande, wenn wir die Buchung '
         + 'per E-Mail bestätigen.',
-      '(3) Haben wir einen Preisrahmen genannt oder steht der Preis erst nach einer Prüfung fest, '
-        + 'teilen wir Ihnen den verbindlichen Preis vor Beginn der Arbeiten mit. Liegt er über dem '
-        + 'genannten Rahmen, führen wir die Leistung nur mit Ihrer Zustimmung aus.',
+      '(3) Ergibt sich bei der Arbeit, dass eine andere Leistung nötig ist, führen wir sie nur mit '
+        + 'Ihrer Zustimmung zu einem vorher genannten Preis aus.',
     ]),
     abschnitt(5, 'anfragen', 'Anfragen und Projekte', [
       '(1) Anfragen über die geführten Formulare und Konfiguratoren – etwa Schlüssel nach Vorlage, '

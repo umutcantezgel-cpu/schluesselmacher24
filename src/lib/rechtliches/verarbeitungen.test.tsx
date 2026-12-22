@@ -37,6 +37,11 @@ describe('Verarbeitungsverzeichnis', () => {
     expect(DIENSTLEISTER.map((d) => d.id)).toEqual(['vercel', 'supabase', 'stripe', 'resend']);
   });
 
+  it('nennt DHL als Empfänger beim Versand und den Schließplan beim Mailversand (E-10, E-11)', () => {
+    expect(liste.find((e) => e.id === 'vorgaenge')!.empfaenger).toContain('bei Versand DHL als Versandunternehmen (Name und Lieferanschrift)');
+    expect(liste.find((e) => e.id === 'email')!.daten).toContain('bei Schließanlagen Ihr Schließplan als PDF');
+  });
+
   it('nennt den Upload beim Auswählen, die 24-Stunden-Löschung und die Fristen aus den Einstellungen', () => {
     const dateien = liste.find((e) => e.id === 'dateien')!;
     expect(dateien.speicherdauer).toContain('schon beim Auswählen');

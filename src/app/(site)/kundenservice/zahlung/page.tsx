@@ -74,8 +74,11 @@ export default async function ZahlungPage() {
           {partner && ' Vermitteln wir den Termin an einen Partnerbetrieb, zahlen Sie den Gesamtbetrag vorab.'}
         </li>
         <li>
-          <strong>Schlüssel nach Vorlage und eingeschickte Schlüssel:</strong> Mit der Freigabe erhalten Sie einen
-          persönlichen Zahlungslink. Erst mit Ihrer Zahlung erteilen Sie den Auftrag.
+          <strong>Schlüssel nach Vorlage und eingeschickte Schlüssel:</strong>{' '}
+          {online
+            ? 'Mit der Freigabe erhalten Sie einen persönlichen Zahlungslink.'
+            : 'Nach der Freigabe erhalten Sie von uns die Angaben zur Zahlung.'}{' '}
+          Erst mit Ihrer Zahlung erteilen Sie den Auftrag.
         </li>
         {auszug && (
           <li>

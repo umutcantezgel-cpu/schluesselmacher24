@@ -17,9 +17,9 @@ export const ABSCHLUSS_TEXT: Readonly<Record<RubrikAbschluss, { titel: string; s
       'Sie fragen kostenlos an. Nach der Prüfung erhalten Sie den verbindlichen Preis und einen Link, über den Sie den Termin buchen und die Anzahlung leisten.',
   },
   'angebot-zahlungslink': {
-    titel: 'Prüfen lassen, dann mit Zahlungslink beauftragen',
+    titel: 'Prüfen lassen, dann mit der Zahlung beauftragen',
     satz:
-      'Wir prüfen Ihre Angaben und nennen Ihnen Preis und Ablauf. Den Auftrag erteilen Sie erst danach, in der Regel über einen persönlichen Zahlungslink.',
+      'Wir prüfen Ihre Angaben und nennen Ihnen Preis und Ablauf. Den Auftrag erteilen Sie erst danach, in der Regel mit Ihrer Zahlung.',
   },
   anfrage: {
     titel: 'Anfragen, wir melden uns mit Preis',

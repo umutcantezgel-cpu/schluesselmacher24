@@ -109,6 +109,15 @@ describe('POST /api/zahlung/stripe', () => {
     expect(verbuchen).not.toHaveBeenCalled();
   });
 
+  it('antwortet in der Produktion mit Testschlüssel mit 503 und verbucht nichts (E-08)', async () => {
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    const response = await POST(anfrage(ereignis('checkout.session.completed', sitzung())));
+    expect(response.status).toBe(503);
+    expect(verbuchen).not.toHaveBeenCalled();
+    expect(gespeichert.payment?.status).toBe('offen');
+  });
+
   it('lehnt fehlende und falsche Signaturen mit 400 ohne Details ab', async () => {
     const body = ereignis('checkout.session.completed', sitzung());
     const ohne = await POST(anfrage(body, null));

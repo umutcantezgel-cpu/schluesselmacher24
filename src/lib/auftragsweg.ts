@@ -319,7 +319,7 @@ export const PARTNER_JETZT_NICHTS = 'Jetzt nichts. Sie zahlen erst, wenn wir Ihn
 /** Partnerweg ohne Festpreis: Anfrage ohne Zahlung. */
 export const PARTNER_OHNE_FESTPREIS =
   'Für Ihren Fall gibt es noch keinen festen Preis. Sie senden uns eine Anfrage ohne Zahlung. Wir nennen Ihnen '
-  + 'den Gesamtpreis und schicken Ihnen einen persönlichen Zahlungslink. Verbindlich wird der Auftrag erst mit Ihrer Zahlung.';
+  + 'den Gesamtpreis und sagen Ihnen, wie Sie bezahlen. Verbindlich wird der Auftrag erst mit Ihrer Zahlung.';
 
 /** Beschreibung der Zahlung im Partnerweg (Zahlungsseite, Kontoauszug). */
 export const PARTNER_ZAHLUNG = 'Autoschlüssel-Auftrag über Partnerbetrieb (Gesamtbetrag)';
