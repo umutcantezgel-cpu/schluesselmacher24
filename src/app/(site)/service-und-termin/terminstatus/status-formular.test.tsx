@@ -74,4 +74,15 @@ describe('Terminstatus-Formular (REQ-11)', () => {
       expect(sprung).toHaveBeenCalledTimes(1);
     });
   });
+
+  it('rollt auch zur Meldung, wenn nichts gefunden wurde; der Fokus springt nicht aus dem Formular', async () => {
+    vi.mocked(fetchRecordStatus).mockResolvedValue({ ok: false, error: 'Zu dieser Kombination wurde nichts gefunden.' });
+    const sprung = vi.fn();
+    Element.prototype.scrollIntoView = sprung;
+    await absenden((ansicht) => {
+      expect(sprung).toHaveBeenCalledTimes(1);
+      expect(sprung.mock.contexts[0]).toBe(ansicht.querySelector('[role="alert"]')!.parentElement);
+      expect(document.activeElement?.getAttribute('role')).not.toBe('group');
+    });
+  });
 });

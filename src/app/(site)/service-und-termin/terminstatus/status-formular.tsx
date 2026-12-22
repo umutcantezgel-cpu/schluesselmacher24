@@ -66,6 +66,7 @@ export function TerminStatusFormular() {
   const [fehler, setFehler] = useState<{ text: string; grenze: boolean } | null>(null);
   const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);
   const ergebnisRef = useRef<HTMLDivElement>(null);
+  const fehlerRef = useRef<HTMLDivElement>(null);
 
   // Am Telefon liegt das Ergebnis unter dem sichtbaren Bereich: hinspringen und den Fokus mitnehmen.
   useEffect(() => {
@@ -73,6 +74,11 @@ export function TerminStatusFormular() {
     ergebnisRef.current?.focus({ preventScroll: true });
     ergebnisRef.current?.scrollIntoView({ block: 'start', behavior: scrollVerhalten() });
   }, [ergebnis]);
+
+  // Die Meldung liest das Vorleseprogramm selbst vor (role="alert"); der Fokus bleibt am Formular, nur das Bild rollt mit.
+  useEffect(() => {
+    if (fehler) fehlerRef.current?.scrollIntoView({ block: 'center', behavior: scrollVerhalten() });
+  }, [fehler]);
 
   async function suchen(event: React.FormEvent) {
     event.preventDefault();
@@ -136,14 +142,16 @@ export function TerminStatusFormular() {
       </form>
 
       {fehler && (
-        // An der Abfragegrenze wurde nicht gesucht: „Nichts gefunden“ klänge, als gäbe es den Vorgang nicht.
-        <Alert tone="warning" title={fehler.grenze ? 'Bitte später noch einmal versuchen' : 'Nichts gefunden'} className="mt-6" role="alert">
-          {fehler.text} {fehler.grenze ? 'Wenn es eilt' : 'Wenn Sie die Nummer nicht mehr haben'}, helfen wir Ihnen über die{' '}
-          <Link href="/service-und-termin/kontakt" className="font-semibold underline">
-            Kontaktseite
-          </Link>
-          {' '}weiter.
-        </Alert>
+        <div ref={fehlerRef}>
+          {/* An der Abfragegrenze wurde nicht gesucht: „Nichts gefunden“ klänge, als gäbe es den Vorgang nicht. */}
+          <Alert tone="warning" title={fehler.grenze ? 'Bitte später noch einmal versuchen' : 'Nichts gefunden'} className="mt-6" role="alert">
+            {fehler.text} {fehler.grenze ? 'Wenn es eilt' : 'Wenn Sie die Nummer nicht mehr haben'}, helfen wir Ihnen über die{' '}
+            <Link href="/service-und-termin/kontakt" className="font-semibold underline">
+              Kontaktseite
+            </Link>
+            {' '}weiter.
+          </Alert>
+        </div>
       )}
 
       {ergebnis && (
