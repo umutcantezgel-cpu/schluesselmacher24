@@ -4,7 +4,7 @@ import type { BksPz88Daten } from './bks-pz88/typen';
 import { verfuegbarkeitVon } from './data/shop';
 import type { CartItem, CodeLine, CylinderCatalog, StandardArticle } from './types';
 import { standardPositionPruefen } from './varianten';
-import { kartenAntwortVeraltet } from './wege/nachweis';
+import { kartenAntwortFehlt } from './wege/nachweis';
 import { anfrageNoetig, bestellungProblem, preisSperre } from './zylindersystem/kern';
 
 /*
@@ -38,7 +38,7 @@ export function zusammenstellungProblem(
 }
 
 /**
- * `kartenantwort`: Der Schlüssel ist bestellbar, nur seine Angabe zur Sicherungskarte ist veraltet (REQ-18).
+ * `kartenantwort`: Der Schlüssel ist bestellbar, nur die Antwort zur Sicherungskarte fehlt noch (REQ-18, E-06).
  * `nicht-bestellbar`: Artikel, Variante oder Zusammenstellung gibt es so nicht (mehr). `null`: alles in Ordnung.
  */
 export type KorbSperre = 'kartenantwort' | 'nicht-bestellbar' | null;
@@ -47,7 +47,7 @@ export function korbSperre(item: CartItem, daten: KorbStammdaten): KorbSperre {
   if (item.kind === 'code-schluessel') {
     const line = daten.codeLines.find((l) => l.id === item.codeLineId);
     if (!line?.active || verfuegbarkeitVon(line) !== 'lieferbar') return 'nicht-bestellbar';
-    return kartenAntwortVeraltet(item) ? 'kartenantwort' : null;
+    return kartenAntwortFehlt(item, line) ? 'kartenantwort' : null;
   }
   if (item.kind === 'standard') {
     const article = daten.standardArticles.find((a) => a.id === item.productId);

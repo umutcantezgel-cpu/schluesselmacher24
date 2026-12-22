@@ -6,7 +6,8 @@
  */
 
 import type { BusinessRecord } from '../../types';
-import { anrede, baueMail, type MailInhalt } from '../html';
+import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
+import { HOCHLADEN_PLATZHALTER } from '../nachricht-vorlagen';
 import { ANTWORT_HINWEIS, type VorlagenKontext } from './gemeinsam';
 import { vorgangskopf } from './herkunft';
 
@@ -17,10 +18,12 @@ export interface KundenNachrichtDaten {
   kontext: VorlagenKontext;
   betreff: string;
   text: string;
+  /** Persönlicher Link zur Vorgangsseite für den Platzhalter `{hochladen}` (E-07). */
+  nachweisLink?: string;
 }
 
 /** Freie Nachricht an den Kunden: Anrede, Text in Absätzen, Hinweis zur Antwort. */
-export function kundenNachricht({ vorgang, kontext, betreff, text }: KundenNachrichtDaten): MailInhalt {
+export function kundenNachricht({ vorgang, kontext, betreff, text, nachweisLink }: KundenNachrichtDaten): MailInhalt {
   const absaetze = text
     .trim()
     .split(/\n{2,}/)
@@ -30,7 +33,12 @@ export function kundenNachricht({ vorgang, kontext, betreff, text }: KundenNachr
     kopf: vorgangskopf(vorgang),
     anlass: betreff,
     anrede: anrede(vorgang.contact),
-    bausteine: [...absaetze.map((absatz) => ({ art: 'absatz' as const, text: absatz })), ANTWORT_HINWEIS],
+    bausteine: [
+      ...absaetze.map((absatz): Baustein =>
+        nachweisLink && absatz === HOCHLADEN_PLATZHALTER ? { art: 'knopf', href: nachweisLink, label: 'Nachweis hochladen' } : { art: 'absatz', text: absatz },
+      ),
+      ANTWORT_HINWEIS,
+    ],
     firma: kontext.firma,
     site: kontext.site,
   });

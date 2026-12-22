@@ -25,7 +25,7 @@ import {
   widerrufEingang,
   type StatusMitMail,
 } from '@/lib/mail/vorlagen';
-import { betriebAnzahlungOffen, betriebRueckrufEmpfohlen } from '@/lib/mail/vorlagen/team-hinweis';
+import { betriebAnzahlungOffen, betriebNachweisHochgeladen, betriebRueckrufEmpfohlen } from '@/lib/mail/vorlagen/team-hinweis';
 import { schliessplanKopie } from '@/lib/pdf/schliessplan-kopie';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import type { BusinessRecord, MailLogEntry, Settings } from '@/lib/types';
@@ -334,6 +334,31 @@ export async function benachrichtigeStatus({
     console.error('[benachrichtigung] Statusmail nicht versendet', error);
     return null;
   }
+}
+
+/* ---------- Nachweis ----------------------------------------------------- */
+
+/** Hinweis an das Team: Der Kunde hat einen Nachweis hochgeladen (E-07). Läuft nach der Antwort an den Browser. */
+export async function benachrichtigeNachweis({ vorgang, art, kennung }: {
+  vorgang: BusinessRecord;
+  /** Name des Nachweises, etwa „Fahrzeugschein“. */
+  art: string;
+  /** Kennung der ersten Datei: eine Mail je Hochladen. */
+  kennung: string;
+}): Promise<void> {
+  if (!mailKonfiguration()) return;
+  await nachDerAntwort(async () => {
+    const settings = await getSettings();
+    const an = teamEmpfaenger(settings.company);
+    if (an.length === 0) return;
+    const eintrag = await sendeVorlage({
+      art: 'team-hinweis',
+      an,
+      inhalt: betriebNachweisHochgeladen({ vorgang, art, kontext: vorlagenKontext(settings), adminUrl: adminLink(vorgang.id) }),
+      idempotenzSchluessel: idempotenzSchluessel(vorgang.reference, 'team-hinweis', `nachweis:${kennung}`),
+    });
+    await protokollieren(vorgang.id, [eintrag]);
+  });
 }
 
 /* ---------- Widerruf ----------------------------------------------------- */

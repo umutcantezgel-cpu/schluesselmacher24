@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { formatCents } from '@/lib/format';
 import { istEinsendung } from '@/lib/einsenden/vorgang';
+import { nachweisAnsicht } from '@/lib/nachweis/stand';
 import { VERPACKUNG_HINWEIS } from '@/lib/versand/varianten';
 import { freigabeZahlbar, gewuenschteStueckzahl } from '@/lib/foto-freigabe';
 import type { BusinessRecord } from '@/lib/types';
@@ -34,7 +35,8 @@ export function FotoErgebnis({ record, einsendeAnschrift }: { record: BusinessRe
     return (
       <Alert tone="warning" title="Rückfrage zu Ihrer Anfrage">
         Für die Prüfung brauchen wir noch {einsendung ? 'eine Angabe' : 'eine Angabe oder ein weiteres Foto'} von Ihnen. Einzelheiten stehen in
-        unserer E-Mail. Antworten Sie einfach darauf.
+        unserer E-Mail. Haben wir Ihnen eine Frage gestellt, antworten Sie einfach darauf.
+        {nachweisAnsicht(record) && ' Einen fehlenden Nachweis laden Sie auf dieser Seite hoch.'}
       </Alert>
     );
   }

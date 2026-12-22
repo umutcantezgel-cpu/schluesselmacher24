@@ -1613,7 +1613,7 @@ describe('submitRecord: gemeinsame Fahrzeugschlüssel-Anfrage aus dem Formular (
       klasse: 'roller',
       daten: { hersteller: 'Testwerk', modell: 'R 50', roller: 'versicherungskennzeichen', transponder: 'unklar', ersatznachweis: 'versicherungsbescheinigung', fin: 'WVWZZZ1JZXW000001' },
     },
-    'e-scooter': { klasse: 'e-scooter', daten: { hersteller: 'Testwerk', modell: 'E 20', ersatznachweis: 'kaufbeleg' } },
+    'e-scooter': { klasse: 'e-scooter', daten: { hersteller: 'Testwerk', modell: 'E 20', ersatznachweis: 'kaufbeleg', schluesselFuer: 'akku' } },
     seniorenmobil: { klasse: 'seniorenmobil', daten: { hersteller: 'Testwerk', modell: 'S 6', ersatznachweis: 'betriebserlaubnis', keinTypenschild: true } },
     fahrrad: { klasse: 'fahrrad', daten: { schlossHersteller: 'Testschloss', schluesselnummer: 'K 4711', ersatznachweis: 'codekarte' } },
     'nicht-gefunden': { klasse: 'nicht-gefunden', daten: { hersteller: 'Testmarke', modell: 'Testmodell', baujahr: '2012', transponder: 'ja' } },
@@ -1647,6 +1647,20 @@ describe('submitRecord: gemeinsame Fahrzeugschlüssel-Anfrage aus dem Formular (
     expect(stored[0].payload).toMatchObject({ quelle: 'fahrzeug-anfrage', klasse: FAELLE[name].klasse });
     expect(stored[0].summary[0].rows[0].label).toBe('Fahrzeugklasse');
     expect(stored[0].uploads.every((u) => u.steckplatz)).toBe(true);
+  });
+
+  it('„Wozu gehört der Schlüssel?“ (E-16): freiwillig, sonst nur ein angebotener Wert', async () => {
+    const { eingabe } = ausFormular('e-scooter');
+    expect((await submitRecord(eingabe)).ok).toBe(true);
+    expect(stored[0].payload).toMatchObject({ schluesselFuer: 'akku' });
+    const payload = { ...(eingabe.payload as Record<string, unknown>) };
+    delete payload.schluesselFuer;
+    expect((await submitRecord({ ...eingabe, payload })).ok).toBe(true);
+    for (const falsch of ['http://boese.example', '', 'toString', 7, null]) {
+      resetRateLimits();
+      expect((await submitRecord({ ...eingabe, payload: { ...payload, schluesselFuer: falsch } })).ok, String(falsch)).toBe(false);
+    }
+    expect(stored).toHaveLength(2);
   });
 
   it.each(Object.keys(FAELLE))('%s: ohne Pflichtunterlage abgelehnt, je Unterlage', async (name) => {
@@ -1764,7 +1778,7 @@ describe('submitRecord: Code anfragen (FA-11-17, A-046)', () => {
     uploads: [],
     payload: {},
   };
-  const gueltig = { thema: 'schluessel-nach-code', schloss: 'Briefkastenanlage', code: ' B1042 ', stueckzahl: 2, berechtigt: true };
+  const gueltig = { thema: 'schluessel-nach-code', schloss: 'Briefkastenanlage', code: ' B1042 ', stueckzahl: 2, berechtigt: true, sicherungskarte: 'nein' };
 
   it('nimmt eine vollständige Code-Anfrage an und speichert die geprüften Angaben', async () => {
     const ergebnis = await submitRecord({ ...basis, payload: gueltig });
@@ -1796,6 +1810,7 @@ describe('submitRecord: Code anfragen (FA-11-17, A-046)', () => {
           { label: 'Code wie aufgedruckt', value: 'B1042' },
           { label: 'Stückzahl', value: '2' },
           { label: 'Berechtigung', value: 'bestätigt' },
+          { label: 'Sicherungskarte', value: 'keine' },
         ],
       },
     ]);
@@ -1806,6 +1821,11 @@ describe('submitRecord: Code anfragen (FA-11-17, A-046)', () => {
   it('lehnt ab ohne Schloss, Code, Stückzahl oder Berechtigung (R13)', async () => {
     for (const falsch of [{ schloss: '' }, { code: '' }, { stueckzahl: 0 }, { berechtigt: false }, { berechtigt: undefined }]) {
       expect((await submitRecord({ ...basis, payload: { ...gueltig, ...falsch } })).ok, JSON.stringify(falsch)).toBe(false);
+    }
+    // Die Antwort zur Sicherungskarte ist Pflicht (E-06); die Meldung sagt, was fehlt.
+    for (const sicherungskarte of [undefined, '', 'vorhanden']) {
+      const ohneAntwort = await submitRecord({ ...basis, payload: { ...gueltig, sicherungskarte } });
+      expect(ohneAntwort).toMatchObject({ ok: false, error: expect.stringContaining('Bitte beantworten Sie die Frage nach der Sicherungskarte.') });
     }
     // Auch eine allgemeine Anfrage zum Thema Code braucht die Angaben.
     expect((await submitRecord({ ...basis, payload: { thema: 'schluessel-nach-code', beschreibung: 'Ich brauche einen Schlüssel für meinen Briefkasten.' } })).ok).toBe(false);
@@ -1827,8 +1847,10 @@ describe('submitRecord: Code anfragen (FA-11-17, A-046)', () => {
     expect((await submitRecord({ ...basis, payload: mitKarte, uploads: [datei('schluesselfoto', 'schluessel-spitze'), karte, karte] })).ok).toBe(true);
     expect(stored[0].uploads.map((u) => u.steckplatz)).toEqual(['schluessel-spitze', 'sicherungskarte', 'sicherungskarte']);
     expect(stored[0].summary[0].rows.at(-1)).toEqual({ label: 'Sicherungskarte', value: 'vorhanden, Foto liegt bei' });
-    // Ohne Karte bleibt die Anfrage frei von Pflichtfotos.
-    expect((await submitRecord({ ...basis, payload: { ...gueltig, sicherungskarte: 'nein' } })).ok).toBe(true);
+    // Ohne Karte bleibt die Anfrage frei von Pflichtfotos; „Weiß ich nicht“ steht im Vorgang zum Prüfen (E-06).
+    expect((await submitRecord({ ...basis, payload: gueltig })).ok).toBe(true);
+    expect((await submitRecord({ ...basis, payload: { ...gueltig, sicherungskarte: 'unklar' } })).ok).toBe(true);
+    expect(stored[0].summary[0].rows.at(-1)).toEqual({ label: 'Sicherungskarte', value: 'unklar, bitte prüfen' });
   });
 });
 
@@ -1847,6 +1869,7 @@ describe('submitOrder', () => {
           qty: 1,
           unitPriceCents: 1,
           photoRefs: [],
+          sicherungskarte: 'nein',
         },
       ],
       shippingOptionId,
@@ -1975,12 +1998,12 @@ describe('submitOrder', () => {
       expect(JSON.stringify([stored[0].summary, stored[0].payload])).not.toContain('Foto liegt bei');
     });
 
-    it('ohne Antwort geht die Bestellung durch, der Vorgang sagt es der Werkstatt', async () => {
+    it('ohne Antwort lehnt der Server ab und sagt, wo die Frage steht (E-06)', async () => {
       const ergebnis = await bestellen({});
-      expect(ergebnis.ok, ergebnis.error).toBe(true);
-      expect(zeilen()).toContainEqual({ label: '— Sicherungskarte', value: 'nicht beantwortet, bitte prüfen' });
-      // Die leere Antwort liest die Produktionsliste (`kartenVermerk`).
-      expect(stored[0].payload.items).toMatchObject([{ sicherungskarte: '' }]);
+      expect(ergebnis.ok).toBe(false);
+      expect(ergebnis.error).toContain(`„${line.name}“: Bitte beantworten Sie die Frage nach der Sicherungskarte.`);
+      expect(ergebnis.error).toContain('im Warenkorb an der Position');
+      expect(stored).toHaveLength(0);
     });
 
     it('eine erfundene oder leere Antwort aus dem Browser lehnt das Schema ab', async () => {
@@ -1996,8 +2019,7 @@ describe('submitOrder', () => {
       async (satz) => {
         const ergebnis = await bestellen({ note: `Sicherungskarte: ${satz}`, photoRefs: [karte('41')] });
         expect(ergebnis.ok).toBe(false);
-        expect(ergebnis.error).toContain(`„${line.name}“: Ihre Angabe zur Sicherungskarte stammt aus einer früheren Fassung dieser Seite`);
-        expect(ergebnis.error).toContain('legen Sie ihn noch einmal hinein');
+        expect(ergebnis.error).toContain(`„${line.name}“: Bitte beantworten Sie die Frage nach der Sicherungskarte.`);
         expect(stored).toHaveLength(0);
       },
     );
@@ -2158,7 +2180,7 @@ describe('submitOrder', () => {
   it('speichert die Zustimmungen und verlangt die Anfertigungs-Bestätigung nur bei Sonderanfertigungen', async () => {
     const total = line.priceCents + shipping.priceCents;
     const ohne = await submitOrder({
-      items: [{ kind: 'code-schluessel', uid: 'a', codeLineId: line.id, code: line.codeExample, qty: 1, unitPriceCents: 1, photoRefs: [] }],
+      items: [{ kind: 'code-schluessel', uid: 'a', codeLineId: line.id, code: line.codeExample, qty: 1, unitPriceCents: 1, photoRefs: [], sicherungskarte: 'nein' }],
       shippingOptionId: shipping.id,
       contact,
       acceptedTerms: true,
@@ -2177,7 +2199,7 @@ describe('submitOrder', () => {
     const total = line.priceCents + shipping.priceCents;
     const mit = (kontakt: typeof contact) =>
       submitOrder({
-        items: [{ kind: 'code-schluessel', uid: 'a', codeLineId: line.id, code: line.codeExample, qty: 1, unitPriceCents: 1, photoRefs: [] }],
+        items: [{ kind: 'code-schluessel', uid: 'a', codeLineId: line.id, code: line.codeExample, qty: 1, unitPriceCents: 1, photoRefs: [], sicherungskarte: 'nein' }],
         shippingOptionId: shipping.id,
         contact: kontakt,
         acceptedTerms: true,

@@ -30,7 +30,7 @@ const ABSCHNITTE: EinstiegAbschnitt[] = [
   {
     titel: 'Welches Schloss?',
     absaetze: [
-      'Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. Schreiben Sie in die Beschreibung, für welches Schloss Sie den Schlüssel brauchen.',
+      'Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. In der Anfrage können Sie auswählen, wozu der Schlüssel gehört.',
     ],
   },
 ];

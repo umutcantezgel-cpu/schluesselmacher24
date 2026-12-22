@@ -1,9 +1,9 @@
 import { serviceInfo } from '@/components/autoschluessel/optionen';
+import { FeldFehler } from '@/components/forms/feld-fehler';
 import { OptionCard } from '@/components/forms/option-card';
 import { Alert } from '@/components/ui/alert';
 import type { CarKeyService, VehicleModel } from '@/lib/types';
 
-import { FeldFehler } from './feld-fehler';
 import { leistungText } from './leistung-vorwahl';
 
 export interface SchrittLeistungProps {

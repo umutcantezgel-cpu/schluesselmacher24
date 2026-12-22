@@ -3,11 +3,11 @@
 import type { KatalogStatus } from '@/components/autoschluessel/fahrzeug-suche';
 import type { KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
 import { Select, TextInput } from '@/components/forms/controls';
+import { FeldFehler } from '@/components/forms/feld-fehler';
 import { Field } from '@/components/forms/field';
 import { OptionCard } from '@/components/forms/option-card';
 import type { VehicleMake } from '@/lib/types';
 
-import { FeldFehler } from './feld-fehler';
 import { OTHER_MODEL } from './schritte';
 
 export interface SchrittModellProps {

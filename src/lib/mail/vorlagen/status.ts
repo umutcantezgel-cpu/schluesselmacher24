@@ -15,7 +15,7 @@ import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import { freigabeMail } from './freigabe';
 import { partnerFreigabeMail } from './partner-freigabe';
 import { terminFreigabeMail } from './termin-freigabe';
-import { ANTWORT_HINWEIS, statusLink, terminZeilen, type VorlagenKontext } from './gemeinsam';
+import { ANTWORT_HINWEIS, nachweisHochladen, statusLink, terminZeilen, type VorlagenKontext } from './gemeinsam';
 import { vorgangskopf } from './herkunft';
 
 /** Status, zu denen der Kunde eine Mail erhält. */
@@ -77,15 +77,17 @@ export interface StatusMailDaten {
   einsendeAnschrift?: string[];
   /** Freigabe einer kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01): persönlicher Link zur Terminbuchung. */
   terminLink?: string;
+  /** Rückfrage bei fehlendem Nachweis (E-07): persönlicher Link zur Vorgangsseite mit dem Hochladen. */
+  nachweisLink?: string;
 }
 
-export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, einsendeAnschrift, terminLink }: StatusMailDaten): MailInhalt {
+export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, einsendeAnschrift, terminLink, nachweisLink }: StatusMailDaten): MailInhalt {
   // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): verbindlicher Preis und Link zur Terminbuchung bzw. Absage.
   if (istAutoschluesselAnfrage(vorgang) && (status === 'freigegeben' || status === 'nicht-moeglich')) {
     return terminFreigabeMail({ vorgang, ergebnis: status, nachricht, kontext, terminLink });
   }
   if (istFotoanfrage(vorgang) && (status === 'freigegeben' || status === 'nicht-moeglich' || status === 'wartet-auf-kunde')) {
-    return freigabeMail({ vorgang, ergebnis: status, nachricht, kontext, zahlungsLink, einsendeAnschrift });
+    return freigabeMail({ vorgang, ergebnis: status, nachricht, kontext, zahlungsLink, einsendeAnschrift, nachweisLink });
   }
   // Partner-Anfrage ohne Festpreis (FA-KERN-03): Gesamtpreis und persönlicher Zahlungslink.
   if (istPartnerAnfrage(vorgang) && status === 'freigegeben') {
@@ -115,7 +117,9 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
       anlass = 'Wir brauchen noch etwas von Ihnen';
       bausteine.push({
         art: 'absatz',
-        text: 'wir brauchen noch eine Angabe oder Unterlage von Ihnen. Bitte antworten Sie einfach auf diese E-Mail.',
+        text: nachweisLink
+          ? 'wir brauchen noch etwas von Ihnen. Haben wir Ihnen eine Frage gestellt, antworten Sie einfach auf diese E-Mail.'
+          : 'wir brauchen noch eine Angabe von Ihnen. Bitte antworten Sie einfach auf diese E-Mail.',
       });
       break;
     case 'terminiert':
@@ -161,7 +165,8 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
   const text = nachricht?.trim();
   if (text) bausteine.push({ art: 'nachricht', titel: 'Nachricht von uns', text: text.slice(0, 4000) });
 
-  if (!verfolgung) bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' });
+  if (nachweisLink) bausteine.push(...nachweisHochladen(nachweisLink));
+  else if (!verfolgung) bausteine.push({ art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' });
   bausteine.push(ANTWORT_HINWEIS);
 
   return baueMail({ kopf: vorgangskopf(vorgang), anlass, anrede: anrede(vorgang.contact), bausteine, firma: kontext.firma, site: kontext.site });

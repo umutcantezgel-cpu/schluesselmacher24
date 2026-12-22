@@ -6,13 +6,14 @@
    ========================================================================== */
 
 import type { MailInhalt } from '@/lib/mail/html';
+import { vorlageFuer } from '@/lib/mail/nachricht-vorlagen';
 import { ausfuehrungBestaetigenMail } from '@/lib/mail/vorlagen/ausfuehrung';
 import { betriebNeuerVorgang } from '@/lib/mail/vorlagen/betrieb-neuer-vorgang';
 import { kundeErinnerung } from '@/lib/mail/vorlagen/erinnerung';
 import { kundeEingang } from '@/lib/mail/vorlagen/kunde-eingang';
 import { kundenNachricht } from '@/lib/mail/vorlagen/nachricht';
 import { statusMail, type StatusMailDaten } from '@/lib/mail/vorlagen/status';
-import { betriebAnzahlungOffen, betriebRueckrufEmpfohlen } from '@/lib/mail/vorlagen/team-hinweis';
+import { betriebAnzahlungOffen, betriebNachweisHochgeladen, betriebRueckrufEmpfohlen } from '@/lib/mail/vorlagen/team-hinweis';
 import { testmail } from '@/lib/mail/vorlagen/testmail';
 import { vertragsbestaetigung } from '@/lib/mail/vorlagen/vertragsbestaetigung';
 import { betriebWiderrufEingang, widerrufEingang } from '@/lib/mail/vorlagen/widerruf-eingang';
@@ -191,6 +192,7 @@ export function mustermails(eingabe = ''): Mustermail[] {
     ['status-freigegeben', 'status', 'kunde', 'Schließanlagen', projekt, status(projekt, 'freigegeben')],
     ['status-nicht-moeglich', 'status', 'kunde', 'Schließanlagen', projekt, status(projekt, 'nicht-moeglich')],
     ['status-wartet', 'status', 'kunde', 'Schlüssel nach Code', bestellung, status(bestellung, 'wartet-auf-kunde')],
+    ['status-wartet-nachweis', 'status', 'kunde', 'Autoschlüssel', autoAnfrage, status(autoAnfrage, 'wartet-auf-kunde', { nachweisLink: `${SITE}/bestellung/42?t=link-schluessel` })],
     ['status-terminiert', 'status', 'kunde', 'Autoschlüssel', termin, status(termin, 'terminiert')],
     ['status-versendet', 'status', 'kunde', 'Schlüssel nach Code', bestellung, status({ ...bestellung, shipment: { carrier: 'dhl', trackingNumber: mit('00340434161234567890') } }, 'versendet')],
     ['status-storniert', 'status', 'kunde', 'Autoschlüssel', termin, status(termin, 'storniert')],
@@ -210,12 +212,21 @@ export function mustermails(eingabe = ''): Mustermail[] {
     ['ausfuehrung-bestaetigen', 'ausfuehrung', 'kunde', 'Autoschlüssel', termin, ausfuehrungBestaetigenMail({ vorgang: termin, kontext, link: `${SITE}/auftrag-bestaetigen/42?k=einmal-schluessel`, telefon: '06441 8056279' })],
     ['erinnerung', 'erinnerung', 'kunde', 'Autoschlüssel', terminBezahlt, kundeErinnerung({ vorgang: terminBezahlt, kontext })],
     ['nachricht', 'nachricht', 'kunde', 'Schlüssel nach Code', bestellung, kundenNachricht({ vorgang: bestellung, kontext, betreff: 'Rückfrage zu Ihrem Auftrag SM24-B-2026-0007', text: mit('zu Ihrem Auftrag haben wir eine kurze Frage:\n\nWelche Farbe soll der Schlüsselkopf haben?') })],
+    [
+      'nachricht-unterlagen-fehlen',
+      'nachricht',
+      'kunde',
+      'Autoschlüssel',
+      autoAnfrage,
+      kundenNachricht({ vorgang: autoAnfrage, kontext, ...vorlageFuer('unterlagen-fehlen', autoAnfrage.reference)!, nachweisLink: `${SITE}/bestellung/42?t=link-schluessel` }),
+    ],
     ['zahlung-erhalten', 'zahlung', 'kunde', 'Autoschlüssel', terminBezahlt, kundeBezahlt({ vorgang: terminBezahlt, kontext })],
     ['zahlung-erhalten-team', 'zahlung', 'team', 'Schlüssel nach Code', bezahlt, betriebBezahlt({ vorgang: bezahlt, kontext, adminUrl: ADMIN })],
     ['zahlung-nicht-abgeschlossen', 'zahlung', 'kunde', 'Autoschlüssel', termin, kundeNichtAbgeschlossen({ vorgang: termin, kontext, terminFreigegeben: true })],
     ['erstattung', 'zahlung', 'kunde', 'Schlüssel nach Code', bezahlt, kundeErstattet({ vorgang: bezahlt, kontext, betragCent: 1000 })],
     ['team-rueckruf', 'team-hinweis', 'team', 'Autoschlüssel', termin, betriebRueckrufEmpfohlen({ vorgang: termin, kontext, adminUrl: ADMIN })],
     ['team-anzahlung-offen', 'team-hinweis', 'team', 'Autoschlüssel', termin, betriebAnzahlungOffen({ vorgang: termin, kontext, adminUrl: ADMIN })],
+    ['team-nachweis', 'team-hinweis', 'team', 'Autoschlüssel', autoAnfrage, betriebNachweisHochgeladen({ vorgang: autoAnfrage, kontext, adminUrl: ADMIN, art: 'Fahrzeugschein' })],
     ['vertrag-bestellung', 'vertragsbestaetigung', 'kunde', 'Schlüssel nach Code', bezahlt, vertrag(bezahlt)],
     ['vertrag-zylinder', 'vertragsbestaetigung', 'kunde', 'Zylinder BKS PZ 88', zylinder, vertrag(zylinder)],
     ['vertrag-termin', 'vertragsbestaetigung', 'kunde', 'Autoschlüssel', terminBezahlt, vertrag(terminBezahlt)],

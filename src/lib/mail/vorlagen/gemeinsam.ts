@@ -128,6 +128,15 @@ export function positionsZeilen(vorgang: BusinessRecord): Array<[string, string]
   return zeilen;
 }
 
+/** Fehlender Nachweis (E-07): Hinweis und Knopf mit dem neuen persönlichen Link zur Vorgangsseite. */
+export function nachweisHochladen(link: string): Baustein[] {
+  return [
+    { art: 'absatz', text: 'Fehlt uns noch ein Nachweis, laden Sie ihn bitte über diesen persönlichen Link hoch:' },
+    { art: 'knopf', href: link, label: 'Nachweis hochladen' },
+    { art: 'absatz', text: 'Der Link ersetzt frühere Links zu Ihrem Vorgang. Bitte geben Sie ihn nicht weiter.' },
+  ];
+}
+
 export const ANTWORT_HINWEIS: Baustein = {
   art: 'absatz',
   text: 'Fragen? Antworten Sie einfach auf diese E-Mail und nennen Sie Ihre Vorgangsnummer.',

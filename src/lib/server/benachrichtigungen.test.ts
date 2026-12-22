@@ -38,7 +38,7 @@ vi.mock('@/lib/pdf/erzeuge-pdf', async (original) => {
 });
 const { erzeugePdf } = await import('@/lib/pdf/erzeuge-pdf');
 
-const { benachrichtigeNeuerVorgang, benachrichtigeZahlung, sendeWiderrufBetrieb, sendeWiderrufEingang } = await import(
+const { benachrichtigeNachweis, benachrichtigeNeuerVorgang, benachrichtigeZahlung, sendeWiderrufBetrieb, sendeWiderrufEingang } = await import(
   './benachrichtigungen'
 );
 
@@ -321,6 +321,28 @@ describe('benachrichtigeZahlung', () => {
     await benachrichtigeZahlung({ vorgang: vorgang(), mail: { art: 'nicht-abgeschlossen', terminFreigegeben: false }, ereignisId: 'evt_3' });
     expect(aufrufe).toHaveLength(1);
     expect(aufrufe[0].an).toEqual(['erika@example.org']);
+  });
+});
+
+describe('benachrichtigeNachweis (E-07)', () => {
+  it('sagt dem Team mit Link ins Backend Bescheid, ohne Dateinamen, und protokolliert die Mail', async () => {
+    mailEinrichten();
+    await benachrichtigeNachweis({ vorgang: vorgang(), art: 'Fahrzeugschein', kennung: '71' });
+    expect(aufrufe).toHaveLength(1);
+    expect(aufrufe[0].an).toEqual(['team@schluesselmacher24.de', 'inhaber@schluesselmacher24.de']);
+    expect(aufrufe[0].betreff).toBe('Autoschlüssel: Nachweis hochgeladen, bitte prüfen (SM24-T-2026-0007)');
+    expect(aufrufe[0].schluessel).toBe('lokal-SM24-T-2026-0007-team-hinweis-nachweis:71');
+    expect(aufrufe[0].text).toContain('Nachweis: Fahrzeugschein');
+    expect(aufrufe[0].text).toContain('/admin/collections/vorgaenge/42');
+    expect(aufrufe[0].text).not.toMatch(/\?t=/);
+    expect(gespeichert.mailLog?.map((m) => [m.kind, m.result])).toEqual([['team-hinweis', 'gesendet']]);
+  });
+
+  it('versendet ohne Einrichtung nichts', async () => {
+    const fetchSpion = vi.fn();
+    vi.stubGlobal('fetch', fetchSpion);
+    await benachrichtigeNachweis({ vorgang: vorgang(), art: 'Fahrzeugschein', kennung: '71' });
+    expect(fetchSpion).not.toHaveBeenCalled();
   });
 });
 

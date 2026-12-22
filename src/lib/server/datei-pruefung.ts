@@ -33,7 +33,7 @@ const KATEGORIEN_MIT_PDF: readonly UploadKategorie[] = ['fahrzeugschein', 'grund
 /*
  * Vercel nimmt je Anfrage höchstens 4,5 MB an. Mit 4 MB je Datei passt die
  * Anfrage samt Formularfeldern sicher darunter. Fotos verkleinert der Browser
- * vorher (photo-upload.tsx); größere Dateien schickt der Kunde per E-Mail.
+ * vorher (photo-upload.tsx); von einer größeren Datei lädt der Kunde ein Foto oder nur die nötigen Seiten hoch.
  */
 export const MAX_BILD_BYTES = 4 * 1024 * 1024;
 export const MAX_PDF_BYTES = 4 * 1024 * 1024;
@@ -86,7 +86,7 @@ export function maxBytesFuer(typ: Dateityp): number {
 }
 
 export const MELDUNG_ZU_GROSS =
-  'Die Datei ist größer als 4 MB. Bitte verkleinern Sie sie oder senden Sie sie uns per E-Mail.';
+  'Die Datei ist größer als 4 MB. Bitte laden Sie ein Foto davon oder eine kleinere Datei hoch.';
 
 export const MELDUNG_FORMAT =
   'Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC '
@@ -119,7 +119,7 @@ export function pruefeDatei(bytes: Uint8Array, kategorie: UploadKategorie): Prue
       status: 413,
       fehler:
         typ.art === 'pdf'
-          ? 'Das PDF ist größer als 4 MB. Bitte senden Sie nur die nötigen Seiten oder schicken Sie es uns per E-Mail.'
+          ? 'Das PDF ist größer als 4 MB. Bitte laden Sie nur die nötigen Seiten oder ein Foto davon hoch.'
           : 'Das Foto ist größer als 4 MB. Bitte wählen Sie eine kleinere Aufnahme oder senden Sie es uns per E-Mail.',
     };
   }

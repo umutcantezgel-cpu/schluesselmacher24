@@ -1581,6 +1581,9 @@ export type VorgangsAenderung = Partial<
   Pick<
     BusinessRecord,
     | 'status'
+    | 'summary'
+    | 'uploads'
+    | 'nachweis'
     | 'appointment'
     | 'payment'
     | 'timeline'
@@ -1602,6 +1605,11 @@ export type VorgangsAenderung = Partial<
 
 const eintragZuSeite = (n: { am: string; von: 'kunde' | 'team' | 'system'; text: string }) =>
   ({ at: n.am, actor: n.von, message: n.text });
+
+const abschnittZuPayload = (s: BusinessRecord['summary'][number]) => ({
+  titel: s.title,
+  zeilen: s.rows.map((r) => ({ label: r.label, wert: r.value })),
+});
 
 const eintragZuPayload = (n: BusinessRecord['timeline'][number]) => ({ am: n.at, von: n.actor, text: n.message });
 
@@ -1948,6 +1956,7 @@ export function vorgangZuSeite(doc: Vorgaenge): BusinessRecord {
   for (const [key, value] of Object.entries(kontaktOptional)) {
     if (value !== undefined) (record.contact as unknown as Record<string, unknown>)[key] = value;
   }
+  if (doc.nachweis) record.nachweis = doc.nachweis;
   if (doc.angebot) record.quote = doc.angebot as unknown as BusinessRecord['quote'];
   if (doc.termin?.datum && doc.termin.uhrzeit) {
     record.appointment = {
@@ -2030,10 +2039,7 @@ export function vorgangZuPayload(record: BusinessRecord): VorgangDaten {
       ort: c.city,
       land: c.country,
     },
-    zusammenfassung: record.summary.map((s) => ({
-      titel: s.title,
-      zeilen: s.rows.map((r) => ({ label: r.label, wert: r.value })),
-    })),
+    zusammenfassung: record.summary.map(abschnittZuPayload),
     termin: record.appointment
       ? {
           datum: record.appointment.date,
@@ -2048,6 +2054,7 @@ export function vorgangZuPayload(record: BusinessRecord): VorgangDaten {
     daten: record.payload,
     angebot: (record.quote ?? null) as unknown as Record<string, unknown> | null,
     uploads: record.uploads as unknown as Record<string, unknown>[],
+    nachweis: record.nachweis,
     zugriffsHash: record.accessTokenHash,
     positionen: record.lines?.map((l) => ({
       art: l.kind,
@@ -2090,6 +2097,9 @@ export function vorgangZuPayload(record: BusinessRecord): VorgangDaten {
 export function vorgangAenderungZuPayload(aenderung: VorgangsAenderung): Partial<VorgangDaten> {
   const daten: Partial<VorgangDaten> = {};
   if (aenderung.status !== undefined) daten.status = aenderung.status;
+  if (aenderung.summary !== undefined) daten.zusammenfassung = aenderung.summary.map(abschnittZuPayload);
+  if (aenderung.uploads !== undefined) daten.uploads = aenderung.uploads as unknown as Record<string, unknown>[];
+  if (aenderung.nachweis !== undefined) daten.nachweis = aenderung.nachweis;
   if (aenderung.appointment !== undefined) {
     daten.termin = {
       datum: aenderung.appointment.date,

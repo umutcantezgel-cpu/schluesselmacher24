@@ -20,6 +20,7 @@ import { fahrzeugklasseText } from './fahrzeuge/anfrage-klassen';
 import { istMassbestellung, massePruefungVon, massePruefungZeile } from './kasse';
 import { escapeHtml } from './mail/html';
 import { ART_LABEL, BEREICH_LABEL, UMFANG_LABEL, ZAHLUNG_LABEL } from './mail/vorlagen/gemeinsam';
+import { NACHWEIS_STAND_LABEL } from './nachweis/arten';
 import { vermittlungZeilen } from './partner/vermittlung';
 import { vorgangOrtText } from './terminort';
 import type { BusinessRecord, CompanyProfile, OrderLine, UploadRef } from './types';
@@ -145,6 +146,7 @@ export function vorgangsblattHtml({ vorgang, firma, nonce, jetzt = new Date() }:
       // Fahrzeugklasse der gemeinsamen Anfrage (FA-KERN-02B), nur wenn der Vorgang eine trägt.
       ...(fahrzeugklasseText(vorgang.payload) ? [['Fahrzeugklasse', t(fahrzeugklasseText(vorgang.payload))] as [string, string]] : []),
       ['Status', t(STATUS_LABEL[vorgang.status] ?? vorgang.status)],
+      ...(vorgang.nachweis ? [['Nachweis', t(NACHWEIS_STAND_LABEL[vorgang.nachweis])] as [string, string]] : []),
       ['Eingegangen', t(`${formatDateTime(vorgang.createdAt)} Uhr`)],
       ['Kunde', t([name(vorgang), vorgang.contact.company].filter(Boolean).join(' · '))],
       ['E-Mail', t(vorgang.contact.email)],
@@ -336,7 +338,7 @@ function masseHinweis(vorgang: BusinessRecord): string | undefined {
 
 /**
  * Offene Code- und Zylinderpositionen, älteste Zahlung zuerst. Hinweise: die
- * Prüfung der Maße (nur Zylinder nach Maß), die Antwort zur Sicherungskarte und die
+ * Prüfung der Maße (nur Zylinder nach Maß), Sicherungskarte und Stand des Nachweises, die
  * Anmerkung zum Artikel (Warenkorb, gleiche Reihenfolge wie die Positionen), der
  * Lieferhinweis und die Versandart.
  */
@@ -364,6 +366,7 @@ export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsp
         hinweise: [
           ...(masse && istMassbestellung(line) ? [masse] : []),
           ...(karte ? [`Sicherungskarte: ${karte}`] : []),
+          ...(vorgang.nachweis ? [`Nachweis: ${NACHWEIS_STAND_LABEL[vorgang.nachweis]}`] : []),
           ...(notiz ? [`Anmerkung: ${notiz}`] : []),
           ...(lieferhinweis ? [`Lieferhinweis: ${lieferhinweis}`] : []),
           ...(versand ? [`Versand: ${versand}`] : []),

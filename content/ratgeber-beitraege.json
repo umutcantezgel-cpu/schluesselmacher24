@@ -3755,7 +3755,7 @@
       "body": [
         {
           "heading": "Welches Schloss gemeint ist",
-          "text": "Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. Der Schlüssel gehört deshalb nicht bei jedem Fahrzeug zum selben Schloss. Sehen Sie vor der Anfrage am Fahrzeug nach, welches Schloss Ihr Fahrzeug hat. In der Anfrage geben Sie zuerst Hersteller und Typ Ihres Fahrzeugs an. Danach sagen Sie, ob Sie noch einen Schlüssel haben. In der Anfrage wählen Sie außerdem, was auf Ihr Fahrzeug zutrifft. Schreiben Sie dann in die Beschreibung, für welches Schloss Sie den Schlüssel brauchen. Mit der Anfrage entsteht noch kein Vertrag.",
+          "text": "Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. Der Schlüssel gehört deshalb nicht bei jedem Fahrzeug zum selben Schloss. Sehen Sie vor der Anfrage am Fahrzeug nach, welches Schloss Ihr Fahrzeug hat. In der Anfrage geben Sie zuerst Hersteller und Typ Ihres Fahrzeugs an. Danach sagen Sie, ob Sie noch einen Schlüssel haben. In der Anfrage wählen Sie außerdem, was auf Ihr Fahrzeug zutrifft. Wozu der Schlüssel gehört, können Sie dort auch auswählen: Zündschloss, Akku oder Anderes. Mit der Anfrage entsteht noch kein Vertrag.",
           "quelle": [
             "src/app/(site)/e-scooter/page.tsx",
             "content/rubriken.json#e-scooter",

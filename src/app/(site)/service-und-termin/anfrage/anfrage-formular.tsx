@@ -19,6 +19,7 @@ import { AuswahlSuche, passendeEintraege } from '@/components/forms/auswahl-such
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
+import { feldFokussieren } from '@/components/forms/feld-fehler';
 import { LEERE_KARTENFOTOS, fehlendeKartenseiten, type KartenFotos } from '@/components/forms/karten-nachweis';
 import { OptionCard } from '@/components/forms/option-card';
 import { EmailFeld } from '@/components/forms/kontakt-felder';
@@ -46,8 +47,8 @@ import {
   SYSTEM_FELD,
   SYSTEM_HINWEIS,
 } from '@/lib/schluessel-hersteller';
-import { ALLGEMEINE_ANFRAGE_MAX, PFLICHTTEXT_FEHLT, textZuLang, type KartenAntwort } from '@/lib/wege/nachweis';
-import { CodeUnterlagen } from './code-unterlagen';
+import { ALLGEMEINE_ANFRAGE_MAX, KARTENANTWORT_FEHLT, PFLICHTTEXT_FEHLT, textZuLang, type KartenAntwort } from '@/lib/wege/nachweis';
+import { CodeUnterlagen, KARTENFRAGE_FELD } from './code-unterlagen';
 
 /** Was im Schritt noch fehlt, in einem Satz (FA-QA-02); die Angaben, die die Prüfung verlangt. */
 const GESPERRT: Record<string, string> = {
@@ -64,6 +65,9 @@ const STEPS: FlowStep[] = [
   { id: 'kontakt', short: 'Kontakt', title: 'Ihre Kontaktdaten', hint: 'Wir melden uns per E-Mail oder telefonisch.' },
   { id: 'pruefen', short: 'Prüfen', title: 'Angaben prüfen und absenden', hint: 'Bitte kontrollieren Sie Ihre Angaben vor dem Absenden.' },
 ];
+
+/** Zeile unter der Überschrift im Schritt „Unterlagen“ der Code-Anfrage: Dort ist die Kartenfrage Pflicht (E-06). */
+const CODE_UNTERLAGEN_HINWEIS = 'Die Fotos sind freiwillig. Bitte beantworten Sie die Frage nach der Sicherungskarte.';
 
 /**
  * Themen, bei denen ein Schlüssel nur über einen geführten Weg mit Unterlagen entsteht (FA-KERN-02B): Hier
@@ -184,8 +188,10 @@ export function AllgemeineAnfrage({
   const [fehler, setFehler] = useState<string | null>(null);
   const [erfolg, setErfolg] = useState<{ reference: string; notices: string[]; summary: SummarySection[]; schritte: NaechsterSchritt[] } | null>(null);
 
-  const schutz = useFormularSchutz();
+  /** „Weiter“ wurde ohne Antwort auf die Kartenfrage gedrückt: Die Meldung steht dann an der Frage (E-06). */
+  const [frageGeprueft, setFrageGeprueft] = useState(false);
 
+  const schutz = useFormularSchutz();
 
   const flow = useFlow<FormData>({
     id: 'allgemeine-anfrage',
@@ -250,15 +256,27 @@ export function AllgemeineAnfrage({
   const codeAnfrage = data.thema === CODE_ANFRAGE_THEMA;
   // Dieselbe Kategorie am Upload-Feld und im Vorgang (Frist der gespeicherten Datei).
   const uploadKategorie = codeAnfrageUploadKategorie(data.thema);
-  // Mit Sicherungskarte gehören beide Seiten dazu (REQ-18). Dateien liegen nicht im Zwischenstand: Nach einem
-  // Neuladen fehlen sie, darum gilt die Sperre auch vor dem Absenden.
+  // Die Frage nach der Sicherungskarte ist Pflicht (E-06), mit „Ja“ gehören beide Seiten dazu (REQ-18). Dateien liegen
+  // nicht im Zwischenstand: Nach einem Neuladen fehlen sie, darum gilt die Sperre auch vor dem Absenden.
+  const antwortFehlt = codeAnfrage && !data.sicherungskarte;
   const mitKarte = codeAnfrage && data.sicherungskarte === 'ja';
   const karteFehlt = mitKarte ? fehlendeKartenseiten(karte) : undefined;
-  const karteOffen = karteFehlt && (flow.step?.id === 'unterlagen' || flow.step?.id === 'pruefen')
-    ? mitUploadHinweis(karteFehlt, uploadGescheitert(karte.vorderseite, karte.rueckseite))
-    : undefined;
+  const kartenLuecke = antwortFehlt
+    ? KARTENANTWORT_FEHLT
+    : karteFehlt && mitUploadHinweis(karteFehlt, uploadGescheitert(karte.vorderseite, karte.rueckseite));
+  const karteOffen = flow.step?.id === 'unterlagen' || flow.step?.id === 'pruefen' ? kartenLuecke : undefined;
   const textFehler = textZuLang(data.beschreibung, ALLGEMEINE_ANFRAGE_MAX);
-  const shellFlow = { ...flow, canContinue: flow.canContinue && !karteOffen };
+  const shellFlow = {
+    ...flow,
+    step: codeAnfrage && flow.step?.id === 'unterlagen' ? { ...flow.step, hint: CODE_UNTERLAGEN_HINWEIS } : flow.step,
+    canContinue: flow.canContinue && !karteOffen,
+  };
+
+  /** „Weiter“ ohne Antwort: Meldung an der Frage zeigen und den Fokus dorthin setzen. */
+  function antwortVerlangen() {
+    setFrageGeprueft(true);
+    feldFokussieren(KARTENFRAGE_FELD);
+  }
   const kartenDateien = mitKarte ? [...karte.vorderseite, ...karte.rueckseite] : [];
   const unterlagen = codeAnfrage ? [...Object.values(fotos).flat(), ...schloss, ...kartenDateien] : dateien;
 
@@ -395,6 +413,7 @@ export function AllgemeineAnfrage({
               ?? (flow.step?.id === 'kontakt' ? emailFehler(data.email) : undefined)
               ?? GESPERRT[flow.step?.id === 'anliegen' && codeAnfrage ? 'anliegen-code' : (flow.step?.id ?? '')]
         }
+        vorschlag={antwortFehlt && flow.step?.id === 'unterlagen' ? { hinweis: KARTENANTWORT_FEHLT, onWeiter: antwortVerlangen } : null}
         ungesichert={unterlagen.length > 0}
         mitDateien
       >
@@ -653,6 +672,7 @@ export function AllgemeineAnfrage({
                 onAntwort={(antwort) => flow.set('sicherungskarte', antwort)}
                 karte={karte}
                 onKarte={(seite, neu) => setKarte((alt) => ({ ...alt, [seite]: neu }))}
+                fehler={frageGeprueft && antwortFehlt ? KARTENANTWORT_FEHLT : undefined}
               />
             ) : (
               <PhotoUpload
@@ -772,7 +792,16 @@ export function AllgemeineAnfrage({
 
         {flow.step?.id === 'pruefen' && (
           <div>
-            {karteOffen && <OffenerSchritt text={karteOffen} schritt="Unterlagen" onGehe={() => flow.goTo('unterlagen')} />}
+            {karteOffen && (
+              <OffenerSchritt
+                text={karteOffen}
+                schritt="Unterlagen"
+                onGehe={() => {
+                  setFrageGeprueft(true);
+                  flow.goTo('unterlagen');
+                }}
+              />
+            )}
             <SummaryList sections={zusammenfassung} />
 
             <Alert tone="info" className="mt-6">

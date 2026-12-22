@@ -25,7 +25,7 @@ import { aufstellungZeilen, preisAufstellung, preiseBestaetigt, type SystemAufst
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { ABHOLUNG } from '@/lib/versand/versandpartner';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
-import { KARTENANTWORT_VERALTET, KARTEN_LABEL, kartenAntwortVeraltet } from '@/lib/wege/nachweis';
+import { KARTEN_LABEL_KORB } from '@/lib/wege/nachweis';
 import {
   standardPositionPruefen,
   standardPreisdaten,
@@ -49,6 +49,7 @@ import { Card, CardBody } from '@/components/ui/card';
 import { EntfernenKnopf } from '@/components/ui/entfernen-knopf';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
+import { feldFokussieren } from '@/components/forms/feld-fehler';
 import { OptionCard } from '@/components/forms/option-card';
 import { QuantityInput } from '@/components/forms/controls';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
@@ -58,6 +59,7 @@ import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/we
 import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
 
 import { CodeProfilBild } from './code-profil-bild';
+import { KartenAntwortNachholen, korbKartenFrage } from './karten-antwort-nachholen';
 import { usePositionEntfernen } from '@/components/warenkorb/position-entfernen';
 import { PositionsBild } from '@/components/warenkorb/positions-bild';
 import { VersandpartnerZeile } from '@/components/warenkorb/versandpartner-zeile';
@@ -307,13 +309,17 @@ function WarenkorbInhalt({
   const summen = cartTotals(cart, shipping);
   const gewaehlteVersandart = shipping.find((option) => option.id === shippingOptionId) ?? null;
   // Dieselbe Prüfung wie in der Kasse.
-  const sperren = items.map((item) => korbSperre(item, { codeLines, standardArticles, catalog, pz88, magtec })).filter((sperre) => sperre !== null);
-  const nichtVerfuegbar = sperren.length > 0;
-  /** Nur Antworten zur Sicherungskarte sind veraltet: Der Schlüssel ist bestellbar, es braucht keine Anfrage. */
-  const nurKartenantwort = sperren.every((sperre) => sperre === 'kartenantwort');
+  const sperren = items.map((item) => korbSperre(item, { codeLines, standardArticles, catalog, pz88, magtec }));
+  const gesperrt = sperren.filter((sperre) => sperre !== null);
+  const nichtVerfuegbar = gesperrt.length > 0;
+  /** Positionen, denen nur die Antwort zur Sicherungskarte fehlt (E-06): Der Schlüssel ist bestellbar, die Frage steht dort. */
+  const offeneFragen = items.filter((_, index) => sperren[index] === 'kartenantwort').map((item) => item.uid);
+  const nurKartenantwort = offeneFragen.length === gesperrt.length;
   // Warum „Zur Kasse“ gesperrt ist, steht direkt am Knopf (A-164, Kaufweg WK-1); Wortlaut aus den Hinweisen der Seite.
   const kasseGesperrt = nichtVerfuegbar
-    ? 'Bitte entfernen Sie zuerst die Position, die derzeit nicht bestellbar ist.'
+    ? nurKartenantwort
+      ? 'Bitte beantworten Sie zuerst die Frage nach der Sicherungskarte an der Position.'
+      : 'Bitte entfernen Sie zuerst die Position, die derzeit nicht bestellbar ist.'
     : versandarten.length === 0
       ? 'Für diese Artikel gibt es keine gemeinsame Versandart.'
       : !gewaehlteVersandart
@@ -376,11 +382,16 @@ function WarenkorbInhalt({
         </h2>
 
         {nichtVerfuegbar && (
-          <Alert tone="warning" title="Eine Position ist derzeit nicht bestellbar">
+          <Alert tone="warning" title={nurKartenantwort ? 'Eine Angabe fehlt noch' : 'Eine Position ist derzeit nicht bestellbar'}>
             {/* Kein Verweis auf einen Link an der Position: den gibt es nur bei „auf Anfrage“ (FA-INHALT-03I, L-12, L-18).
                 „Position“ bleibt, weil der Knopf „Position entfernen“ heißt. */}
             {nurKartenantwort ? (
-              'Bitte entfernen Sie den Schlüssel und legen Sie ihn noch einmal in den Warenkorb. Warum das nötig ist, steht direkt an der Position.'
+              <>
+                <p>Bitte beantworten Sie die Frage nach der Sicherungskarte. Sie steht direkt an der Position.</p>
+                <Button type="button" variant="outline" className="mt-3" onClick={() => feldFokussieren(korbKartenFrage(offeneFragen[0]))}>
+                  Zur Frage
+                </Button>
+              </>
             ) : (
               <>
                 Bitte entfernen Sie die betroffene Position. Brauchen Sie das Produkt trotzdem, schreiben Sie uns über das{' '}
@@ -449,7 +460,7 @@ function WarenkorbInhalt({
                         {position.item.sicherungskarte && (
                           <div className="flex flex-wrap gap-x-2">
                             <dt className="font-semibold text-foreground-muted">Sicherungskarte:</dt>
-                            <dd className="text-foreground">{KARTEN_LABEL[position.item.sicherungskarte]}</dd>
+                            <dd className="text-foreground">{KARTEN_LABEL_KORB[position.item.sicherungskarte]}</dd>
                           </div>
                         )}
                         {position.item.note && (
@@ -460,11 +471,6 @@ function WarenkorbInhalt({
                         )}
                       </dl>
 
-                      {kartenAntwortVeraltet(position.item) && (
-                        <p className="mt-3 text-small font-semibold text-danger" role="note">
-                          {KARTENANTWORT_VERALTET}
-                        </p>
-                      )}
                       {position.line && !position.line.active && (
                         <p className="mt-3 text-small font-semibold text-danger">
                           Dieser Schlüssel ist derzeit nicht bestellbar. Bitte entfernen Sie die Position.
@@ -534,6 +540,9 @@ function WarenkorbInhalt({
                     />
                   </div>
                 </div>
+                {offeneFragen.includes(position.item.uid) && (
+                  <KartenAntwortNachholen uid={position.item.uid} bezeichnung={position.line?.name ?? 'Schlüssel nach Code'} />
+                )}
               </li>
             ) : position.art === 'system' ? (
               <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">

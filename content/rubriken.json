@@ -141,7 +141,7 @@
       },
       {
         "titel": "Schlüssel angeben",
-        "text": "Ob Sie noch einen Schlüssel haben. Für welches Schloss Sie ihn brauchen, schreiben Sie in die Beschreibung.",
+        "text": "Ob Sie noch einen Schlüssel haben. Wenn Sie möchten, wählen Sie aus, wozu er gehört: Zündschloss, Akku oder Anderes.",
         "icon": "schluessel-kopieren"
       },
       {

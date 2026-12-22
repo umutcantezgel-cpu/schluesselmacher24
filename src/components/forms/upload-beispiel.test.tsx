@@ -13,6 +13,7 @@ import { ZYLINDER_PHOTO_SLOTS } from '@/components/autoschluessel/foto-plaetze-z
 import { KEY_PHOTO_SLOTS, REGISTRATION_EXAMPLE } from '@/components/autoschluessel/optionen';
 import { BEISPIEL_ERSATZNACHWEIS, BEISPIEL_FAHRZEUGSCHEIN, BEISPIEL_TYPENSCHILD } from '@/components/fahrzeug-anfrage/kern';
 
+import { BEISPIEL_KARTE_VORDERSEITE } from './karten-nachweis';
 import { PhotoUpload, beispielFuerFeld } from './photo-upload';
 import { UPLOAD_ZEICHNUNGEN, UploadBeispiel } from './upload-beispiel';
 
@@ -96,6 +97,7 @@ const GELIEFERT: Record<string, ImageSlot[]> = {
   BEISPIEL_FAHRZEUGSCHEIN: [BEISPIEL_FAHRZEUGSCHEIN],
   BEISPIEL_ERSATZNACHWEIS: [BEISPIEL_ERSATZNACHWEIS],
   BEISPIEL_TYPENSCHILD: [BEISPIEL_TYPENSCHILD],
+  BEISPIEL_KARTE_VORDERSEITE: [BEISPIEL_KARTE_VORDERSEITE],
   REGISTRATION_EXAMPLE: [REGISTRATION_EXAMPLE],
   'slot.example': [...KEY_PHOTO_SLOTS, ...ZYLINDER_PHOTO_SLOTS].map((s) => s.example),
 };

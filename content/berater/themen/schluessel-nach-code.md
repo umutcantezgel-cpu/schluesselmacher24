@@ -19,7 +19,7 @@ Sie nennen uns den Hersteller, den Code genau wie aufgedruckt und die Stückzahl
 
 ## Berechtigung bei geschützten Profilen
 <!-- quelle: src/app/(site)/service-und-termin/anfrage/anfrage-formular.tsx -->
-Die Bestätigung der Berechtigung ist Pflicht. Sie gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Haben Sie eine, laden Sie in der Anfrage Vorder- und Rückseite hoch.
+Die Bestätigung der Berechtigung ist Pflicht. Sie gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Bei geschützten Profilen fragen wir nach einem Nachweis, etwa der Sicherungskarte. Die Frage nach der Karte ist Pflicht. Haben Sie eine, laden Sie in der Anfrage Vorder- und Rückseite hoch. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Wir prüfen das vor der Fertigung.
 
 ## Weitere Schlüssel mit Sicherungskarte
 <!-- quelle: src/components/schliessung/nachbestellen.tsx -->

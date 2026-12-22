@@ -6,6 +6,7 @@ import {
   BESCHREIBUNG_MAX,
   KARTEN_ANTWORTEN,
   KARTEN_LABEL,
+  KARTEN_LABEL_KORB,
   PFLICHTTEXT_FEHLT,
   SCHLUESSEL_STECKPLAETZE,
   STECKPLATZ_LABEL,
@@ -15,7 +16,7 @@ import {
   dateiBezeichnung,
   fotoAnfrageVerlangtKarte,
   kartenAntwort,
-  kartenAntwortVeraltet,
+  kartenAntwortFehlt,
   kartenVermerk,
   pflichttextFehler,
   steckplatzPasst,
@@ -40,12 +41,21 @@ describe('Berechtigungsnachweis in den Schlüsselwegen (R13, E6-OPUS-01)', () =>
     expect(kartenAntwort(undefined)).toBe('');
   });
 
-  it('erkennt Körbe aus der Zeit vor dem eigenen Feld: Notiz ohne Antwort (REQ-18)', () => {
-    const note = 'Sicherungskarte: vorhanden, Foto liegt bei';
-    expect(kartenAntwortVeraltet({ note })).toBe(true);
-    expect(kartenAntwortVeraltet({ note, sicherungskarte: 'nein' })).toBe(false);
-    expect(kartenAntwortVeraltet({ note: ' ' })).toBe(false);
-    expect(kartenAntwortVeraltet({})).toBe(false);
+  it('verlangt die Antwort genau bei Linien, die nach der Karte fragen, auch in früheren Körben (E-06)', () => {
+    const fragt = { photoUpload: 'optional' } as const;
+    const frueher: { note: string; sicherungskarte?: string } = { note: 'Sicherungskarte: vorhanden, Foto liegt bei' };
+    for (const position of [{}, frueher as { sicherungskarte?: string }, { sicherungskarte: '' }, { sicherungskarte: 'vorhanden' }]) {
+      expect(kartenAntwortFehlt(position, fragt)).toBe(true);
+    }
+    for (const { wert } of KARTEN_ANTWORTEN) expect(kartenAntwortFehlt({ ...frueher, sicherungskarte: wert }, fragt)).toBe(false);
+    // Mit Pflichtfoto steht die Karte ohne Frage fest, ohne Fotos fragt die Linie nicht.
+    expect(kartenAntwortFehlt({}, { photoUpload: 'pflicht' })).toBe(false);
+    expect(kartenAntwortFehlt({}, { photoUpload: 'nein' })).toBe(false);
+  });
+
+  it('sagt „bitte prüfen“ nur der Werkstatt, nicht dem Kunden im Warenkorb', () => {
+    expect(KARTEN_LABEL.unklar).toContain('bitte prüfen');
+    expect(KARTEN_LABEL_KORB.unklar).toBe('weiß ich nicht, wir prüfen das vor der Fertigung');
   });
 
   it('unterscheidet im Vermerk für die Werkstatt „nicht beantwortet“ von „nicht gefragt“ (REQ-18)', () => {

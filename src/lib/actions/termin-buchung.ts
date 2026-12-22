@@ -82,7 +82,8 @@ const BERECHTIGUNG_FEHLT =
 const TERMIN_FEHLT = 'Bitte wählen Sie ein freies Zeitfenster aus.';
 
 const UNTERLAGEN_FEHLEN =
-  'Zu Ihrer Anfrage fehlen noch Unterlagen, die wir vor einem Termin brauchen. Bitte melden Sie sich bei uns, wir helfen Ihnen weiter.';
+  'Zu Ihrer Anfrage fehlen noch Unterlagen, die wir vor einem Termin brauchen. Einen fehlenden Nachweis laden Sie auf Ihrer Vorgangsseite '
+  + 'hoch. Sie öffnen sie über Ihren persönlichen Link. Fehlt etwas anderes, melden Sie sich bitte bei uns, wir helfen Ihnen weiter.';
 
 const FREIGABE_GEAENDERT =
   'Die Angaben zu Ihrer Terminbuchung haben sich eben geändert. Bitte laden Sie die Seite neu und prüfen Sie Preis und Anzahlung.';
@@ -242,6 +243,7 @@ export async function terminBuchen(input: TerminBuchungEingabe): Promise<TerminB
     uploads: [],
     // Die Unterlagen liegen bei der Anfrage; der Termin verweist auf dieselben Kundendateien.
     dateienUebernehmen: anfrage.uploads,
+    ...(anfrage.nachweis === 'geprueft' ? { nachweis: 'geprueft' as const } : {}),
     quote,
     appointment,
     payment,

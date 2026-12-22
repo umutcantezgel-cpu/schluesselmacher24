@@ -4,8 +4,9 @@
  *
  * - Schlüssel nach Code: Ein Pflichtfoto der Codelinie ist der Nachweis der Rubrik, die
  *   Sicherungskarte eines geschützten Profils (heute ZY-02), von vorn und von hinten (REQ-18). Andere
- *   Codelinien und die Code-Anfrage fragen nach der Karte; die Antwort „ja“ verlangt dieselben zwei Seiten.
- *   Kasse und Anfrage prüfen sie auch auf dem Server (`kartenseitenPruefen`).
+ *   Codelinien und die Code-Anfrage fragen nach der Karte. Die Antwort ist Pflicht (E-06): „ja“ verlangt
+ *   dieselben zwei Seiten, „weiß ich nicht“ geht durch und steht im Vorgang als „bitte prüfen“.
+ *   Kasse und Anfrage prüfen das auch auf dem Server (`kartenseitenPruefen`).
  * - Schlüssel nach Vorlage (Anfrage mit Fotos): Gehört der Schlüssel zu einer Anlage mit Sicherungskarte („ja“), ist ein
  *   Foto der Karte Pflicht. „Nein“ und „weiß ich nicht“ halten die Anfrage nicht auf; die Werkstatt
  *   prüft vor der Fertigung (die Antwort steht im Vorgang).
@@ -30,6 +31,9 @@ export const KARTEN_LABEL: Record<Exclude<KartenAntwort, ''>, string> = {
   unklar: 'unklar, bitte prüfen',
 };
 
+/** Dieselbe Antwort im Warenkorb und an der Kasse: „bitte prüfen“ gilt der Werkstatt, nicht dem Kunden. */
+export const KARTEN_LABEL_KORB: typeof KARTEN_LABEL = { ...KARTEN_LABEL, unklar: 'weiß ich nicht, wir prüfen das vor der Fertigung' };
+
 /** Kategorie des Fotos einer Codelinie: Pflichtfoto ist die Sicherungskarte, sonst ein Schlüsselfoto. */
 export function codeFotoKategorie(line: Pick<CodeLine, 'photoUpload'>): Extract<UploadRef['category'], 'schluesselfoto' | 'sicherungskarte'> {
   return line.photoUpload === 'pflicht' ? 'sicherungskarte' : 'schluesselfoto';
@@ -38,6 +42,14 @@ export function codeFotoKategorie(line: Pick<CodeLine, 'photoUpload'>): Extract<
 /** Verlangt die Codelinie die Sicherungskarte als Nachweis? */
 export function codeVerlangtKarte(line: Pick<CodeLine, 'photoUpload'>): boolean {
   return codeFotoKategorie(line) === 'sicherungskarte';
+}
+
+/**
+ * Fragt die Codelinie nach der Sicherungskarte? Die Antwort ist dann Pflicht (E-06). Eine Linie mit Pflichtfoto verlangt
+ * die Karte ohne Frage, eine Linie ohne Fotos fragt nicht.
+ */
+export function codeFragtKarte(line: Pick<CodeLine, 'photoUpload'>): boolean {
+  return line.photoUpload === 'optional';
 }
 
 /** Verlangt die Foto-Anfrage die Sicherungskarte? Nur bei der Antwort „ja“. */
@@ -65,8 +77,8 @@ export function kartenAntwort(wert: unknown): KartenAntwort {
 }
 
 /**
- * Zeile zur Sicherungskarte für die Werkstatt, in der Bestellung und in der Produktionsliste (REQ-18, R13). Die Kasse
- * speichert `''`, wenn die Linie nach der Karte fragt und die Antwort fehlt. Ohne Feld wurde nicht gefragt: `null`.
+ * Zeile zur Sicherungskarte für die Werkstatt, in der Bestellung und in der Produktionsliste (REQ-18, R13). `''` steht nur
+ * in Bestellungen aus der Zeit, als die Antwort freiwillig war. Ohne Feld wurde nicht gefragt: `null`.
  */
 export function kartenVermerk(wert: unknown): string | null {
   if (wert === '') return 'nicht beantwortet, bitte prüfen';
@@ -74,17 +86,16 @@ export function kartenVermerk(wert: unknown): string | null {
   return antwort ? KARTEN_LABEL[antwort] : null;
 }
 
-/** Meldung zu einer Codeposition mit veralteter Antwort, gleich im Warenkorb und an der Kasse. */
-export const KARTENANTWORT_VERALTET =
-  'Ihre Angabe zur Sicherungskarte stammt aus einer früheren Fassung dieser Seite und lässt sich nicht mehr prüfen. '
-  + 'Bitte entfernen Sie den Schlüssel aus dem Warenkorb und legen Sie ihn noch einmal hinein.';
+/** Meldung zur offenen Frage, gleich im Formular, im Warenkorb, an der Kasse und auf dem Server (E-06). */
+export const KARTENANTWORT_FEHLT =
+  'Bitte beantworten Sie die Frage nach der Sicherungskarte. Sind Sie unsicher, wählen Sie „Weiß ich nicht“.';
 
 /**
- * Körbe aus der Zeit vor dem Feld `sicherungskarte` tragen die Antwort als freien Text in `note`. Sie bleiben lesbar,
- * bestellt wird aber erst nach einer neuen, prüfbaren Antwort (REQ-18, R13).
+ * Fehlt an einer Codeposition die Antwort? Das gilt auch für Körbe aus früheren Fassungen: ohne Antwort oder mit der
+ * Antwort als freiem Text in `note`. Sie bleiben lesbar, der Warenkorb fragt nach.
  */
-export function kartenAntwortVeraltet(position: { note?: string; sicherungskarte?: KartenAntwort }): boolean {
-  return Boolean(position.note?.trim()) && !position.sicherungskarte;
+export function kartenAntwortFehlt(position: { sicherungskarte?: unknown }, line: Pick<CodeLine, 'photoUpload'>): boolean {
+  return codeFragtKarte(line) && !kartenAntwort(position.sicherungskarte);
 }
 
 /**

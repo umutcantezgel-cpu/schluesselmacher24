@@ -35,8 +35,8 @@ import {
   unterlagenWeg,
   type UnterlagenWeg,
 } from '@/lib/server/unterlagen-pflicht';
-import { QUELLE_RUBRIK, fotoAnfrageVerlangtKarte, pflichttextFehler, textZuLang, vorOrtOhneBerechtigung } from '@/lib/wege/nachweis';
-import { FAHRZEUG_ANFRAGE_QUELLE, type AnfrageKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
+import { KARTENANTWORT_FEHLT, QUELLE_RUBRIK, fotoAnfrageVerlangtKarte, pflichttextFehler, textZuLang, vorOrtOhneBerechtigung } from '@/lib/wege/nachweis';
+import { FAHRZEUG_ANFRAGE_QUELLE, istSchluesselFuer, type AnfrageKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import { CODE_ANFRAGE_QUELLE, codeAnfragePruefen, mitGeprueftemCode } from '@/lib/wege/code-anfrage';
 import { gehaeuseLeistungSichern } from '@/app/(site)/autoschluessel/gehaeuse/anfrage/leistung';
@@ -451,6 +451,10 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     if (!klasseRubrik || data.area !== 'autoschluessel') {
       return { ok: false, notices: [], error: INVALID_INPUT };
     }
+    // Wozu der Schlüssel gehört (E-16): freiwillig, sonst nur einer der angebotenen Werte.
+    if (payload.schluesselFuer !== undefined && !istSchluesselFuer(payload.schluesselFuer)) {
+      return { ok: false, notices: [], error: INVALID_INPUT };
+    }
     if ((await getRubrik(klasseRubrik))?.status !== 'live') {
       const telefon = (await getSettings()).company?.phone ?? '';
       return { ok: false, notices: [], error: wegGesperrtMeldung(istPlatzhalter(telefon) ? undefined : telefon.trim()) };
@@ -487,13 +491,16 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     }
   }
 
-  // Code-Anfrage (FA-11-17, A-046): Hersteller, Code, Stückzahl und Berechtigung (R13) sind Pflicht. Wer eine
-  // Sicherungskarte angibt, lädt beide Seiten hoch, wie bei der Bestellung (REQ-18). Die geprüften Werte ersetzen
-  // die aus dem Browser, im Vorgang und im Abschnitt „Code“ der Zusammenfassung.
+  // Code-Anfrage (FA-11-17, A-046): Hersteller, Code, Stückzahl, Berechtigung (R13) und die Antwort zur
+  // Sicherungskarte (E-06) sind Pflicht. Wer eine Karte angibt, lädt beide Seiten hoch, wie bei der Bestellung (REQ-18).
+  // Die geprüften Werte ersetzen die aus dem Browser, im Vorgang und im Abschnitt „Code“ der Zusammenfassung.
   if (codeAnfrage) {
     const angaben = codeAnfragePruefen(payload);
     if (!angaben) {
       return { ok: false, notices: [], error: INVALID_INPUT };
+    }
+    if (!angaben.sicherungskarte) {
+      return { ok: false, notices: [], error: KARTENANTWORT_FEHLT };
     }
     const fehlt = angaben.sicherungskarte === 'ja' ? kartenseitenPruefen(uploads, storageStatus().configured) : null;
     if (fehlt) {

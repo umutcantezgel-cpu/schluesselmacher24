@@ -146,6 +146,7 @@ describe('Code anfragen: Hersteller und System (REQ-14, REQ-15)', () => {
           code: 'B1042',
           stueckzahl: 2,
           berechtigt: true,
+          sicherungskarte: 'nein',
           vorname: 'Erika',
           nachname: 'Muster',
           email: 'erika@example.org',
@@ -227,7 +228,31 @@ describe('Code anfragen: Briefkasten, Fotos und Sicherungskarte (REQ-16, REQ-18,
       'Schritt 3: Spitze von vorn',
     ]);
     expect(behaelter.textContent).not.toMatch(/Klappschlüssel|Smart Key|Tasten/);
-    expect(knopf('Weiter').disabled).toBe(false);
+    // Ohne Fotos geht es weiter, sobald die Kartenfrage beantwortet ist (E-06).
+    act(() => behaelter.querySelector<HTMLInputElement>('input[name="anfrage-karte"][value="unklar"]')!.click());
+    act(() => knopf('Weiter').click());
+    expect(feld('Vorname')).not.toBeNull();
+  });
+
+  it('ohne Antwort zur Karte bleibt „Weiter“ stehen: Meldung an der Frage, Fokus auf die erste Antwort (E-06)', () => {
+    stand('unterlagen');
+    rendern();
+    expect(behaelter.textContent).toContain('Die Fotos sind freiwillig. Bitte beantworten Sie die Frage nach der Sicherungskarte.');
+    expect(hinweis()).toContain('Bitte beantworten Sie die Frage nach der Sicherungskarte.');
+    act(() => knopf('Weitermachen').click());
+    act(() => knopf('Weiter').click());
+    expect(feld('Vorname')).toBeNull();
+    const frage = behaelter.querySelector('fieldset[role="radiogroup"]')!;
+    expect(frage.querySelector('[role="alert"]')?.textContent).toContain('wählen Sie „Weiß ich nicht“');
+    expect(document.activeElement).toBe(frage.querySelector('input[value="ja"]'));
+  });
+
+  it('ein alter Zwischenstand ohne Antwort wird vor dem Absenden angehalten und führt zur Frage (E-06)', () => {
+    stand('pruefen');
+    rendern();
+    expect(knopf('Anfrage absenden').disabled).toBe(true);
+    act(() => knopf('Zum Schritt „Unterlagen“').click());
+    expect(behaelter.querySelector('fieldset[role="radiogroup"] [role="alert"]')).not.toBeNull();
   });
 
   it('verlangt bei „Ja“ beide Seiten der Karte und sendet alle Dateien mit Steckplatz', async () => {

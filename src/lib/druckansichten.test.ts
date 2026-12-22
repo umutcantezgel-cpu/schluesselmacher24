@@ -160,6 +160,9 @@ describe('Produktionsliste', () => {
     expect(mitKarte.hinweise[0]).toBe('Sicherungskarte: unklar, bitte prüfen');
     const [ohneAntwort] = produktionsPositionen([bestellung({ payload: { items: [{ sicherungskarte: '' }] } })]);
     expect(ohneAntwort.hinweise[0]).toBe('Sicherungskarte: nicht beantwortet, bitte prüfen');
+    // Stand des Nachweises (E-07), sobald der Vorgang einen trägt.
+    const [mitStand] = produktionsPositionen([bestellung({ payload: { items: [{ sicherungskarte: 'ja' }] }, nachweis: 'liegt-vor' })]);
+    expect(mitStand.hinweise.slice(0, 2)).toEqual(['Sicherungskarte: vorhanden, Foto liegt bei', 'Nachweis: liegt vor, bitte prüfen']);
   });
 
   it('nennt bei Zylindern nach Maß, ob die Maße geprüft sind oder die Prüfzeit läuft (REQ-34)', () => {

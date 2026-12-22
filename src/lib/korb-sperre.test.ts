@@ -31,14 +31,16 @@ const system = (kind: 'bks-pz88' | 'abus-magtec', ausfuehrung: string) =>
 
 describe('korbSperre', () => {
   it('lässt bestellbare Positionen durch', () => {
-    for (const item of [schluessel(), schluessel({ sicherungskarte: 'nein' }), standard(), zylinder(30), system('bks-pz88', 'doppel-gf-beidseitig')]) {
+    for (const item of [schluessel({ sicherungskarte: 'unklar' }), schluessel({ sicherungskarte: 'nein' }), standard(), zylinder(30), system('bks-pz88', 'doppel-gf-beidseitig')]) {
       expect(korbSperre(item, daten), item.kind).toBeNull();
     }
   });
 
-  it('trennt die veraltete Kartenantwort vom Schlüssel, den es nicht mehr gibt', () => {
+  it('trennt die fehlende Kartenantwort vom Schlüssel, den es nicht mehr gibt (E-06)', () => {
     const alt = schluessel({ note: 'Sicherungskarte: keine' });
     expect(korbSperre(alt, daten)).toBe('kartenantwort');
+    expect(korbSperre(schluessel(), daten)).toBe('kartenantwort');
+    expect(korbSperre(schluessel(), { ...daten, codeLines: [{ ...linie, photoUpload: 'nein' }] })).toBeNull();
     expect(korbSperre(alt, { ...daten, codeLines: [] })).toBe('nicht-bestellbar');
     expect(korbSperre(alt, { ...daten, codeLines: [{ ...linie, active: false }] })).toBe('nicht-bestellbar');
     expect(korbSperre(alt, { ...daten, codeLines: [{ ...linie, availability: 'auf-anfrage' }] })).toBe('nicht-bestellbar');

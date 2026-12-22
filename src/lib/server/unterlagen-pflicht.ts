@@ -394,11 +394,11 @@ export const FEHLT_KURZ: Record<FehlendeUnterlage, string> = {
 };
 
 /** Gespeicherte Unterlagen eines Vorgangs für die Pflichtregel: Im Backend zählen nur Dateien mit Kennung. */
-function mitKennung(uploads: readonly Pick<UploadRef, 'category' | 'steckplatz' | 'storageKey'>[] | null | undefined): SteckplatzAngabe[] {
+export function mitKennung(uploads: readonly Pick<UploadRef, 'category' | 'steckplatz' | 'storageKey'>[] | null | undefined): SteckplatzAngabe[] {
   return (uploads ?? []).filter((upload) => Boolean(upload.storageKey)).map((upload) => ({ ...upload, uploadToken: 'gespeichert' }));
 }
 
-const funktionierendeSchluessel = (payload: Record<string, unknown>) => (typeof payload.workingKeys === 'number' ? payload.workingKeys : null);
+export const funktionierendeSchluessel = (payload: Record<string, unknown>) => (typeof payload.workingKeys === 'number' ? payload.workingKeys : null);
 
 /**
  * Warnung im Backend vor der Terminfreigabe einer kostenlosen Autoschlüssel-Anfrage (REQ-08): Die Buchung über den
@@ -417,8 +417,8 @@ export function terminfreigabeWarnung(vorgang: {
   if (!Array.isArray(fehlt) || fehlt.length === 0) return null;
   return (
     `Am Vorgang fehlt: ${fehlt.map((art) => FEHLT_KURZ[art]).join(', ')}. Solange das so ist, lehnt die Online-Buchung über den `
-    + 'persönlichen Link ab. Ist der Nachweis per E-Mail gekommen, vereinbaren Sie den Termin bitte telefonisch und tragen Sie '
-    + 'ihn als Telefontermin ein.'
+    + 'persönlichen Link ab. Einen fehlenden Fahrzeugschein lädt der Kunde auf seiner Vorgangsseite hoch. Geht das nicht, vereinbaren '
+    + 'Sie den Termin bitte telefonisch und tragen Sie ihn als Telefontermin ein.'
   );
 }
 

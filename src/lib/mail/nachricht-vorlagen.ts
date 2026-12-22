@@ -25,7 +25,8 @@ export const NACHRICHT_VORLAGEN: readonly NachrichtVorlage[] = [
     betreff: 'Bitte Unterlagen nachreichen ({nummer})',
     text:
       'damit wir Ihren Auftrag bearbeiten können, fehlt uns noch etwas:\n\n\n'
-      + 'Bitte schicken Sie es uns als Antwort auf diese E-Mail. Danach arbeiten wir an Ihrem Auftrag weiter.',
+      + 'Bitte laden Sie es über diesen persönlichen Link hoch:\n\n{hochladen}\n\n'
+      + 'Der Link ersetzt frühere Links zu Ihrem Vorgang. Danach arbeiten wir an Ihrem Auftrag weiter.',
   },
   {
     id: 'termin-verschieben',
@@ -67,6 +68,12 @@ export const BETRIEB_BETREFF_ANFANG = 'Ihr ausführender Betrieb';
 
 /** Platzhalter der Vorlage „Ihr ausführender Betrieb“, die der Server beim Senden füllt. */
 export const BETRIEB_PLATZHALTER = /\{(firma|ort)\}/;
+
+/**
+ * Platzhalter der Vorlage „Unterlagen fehlen“ (E-07), ein eigener Absatz: Der Server setzt dort den Knopf „Nachweis
+ * hochladen“ mit einem neuen persönlichen Link ein.
+ */
+export const HOCHLADEN_PLATZHALTER = '{hochladen}';
 
 /** Setzt Firma und Ort des Partnerbetriebs in Betreff oder Text ein. */
 export function betriebEinsetzen(text: string, betrieb: { firma: string; ort: string }): string {

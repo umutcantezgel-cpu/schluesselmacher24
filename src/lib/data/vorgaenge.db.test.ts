@@ -554,7 +554,7 @@ describe('Bestellungen', () => {
     const settings = await getSettings();
     const versand = settings.shipping.find((s) => s.productClasses.includes('code-schluessel'))!;
     const ergebnis = await submitOrder({
-      items: [{ kind: 'code-schluessel', uid: 'a', codeLineId: kennung, code: '0812', qty, unitPriceCents: 1, photoRefs: [] }],
+      items: [{ kind: 'code-schluessel', uid: 'a', codeLineId: kennung, code: '0812', qty, unitPriceCents: 1, photoRefs: [], sicherungskarte: 'nein' }],
       shippingOptionId: versand.id,
       contact: { ...contact, street: 'Musterweg 1', postalCode: '35576', city: 'Wetzlar' },
       acceptedTerms: true,

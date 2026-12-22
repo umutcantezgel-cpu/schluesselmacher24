@@ -18,7 +18,7 @@ import { gewuenschteStueckzahl } from '../../foto-freigabe';
 import { zahlungEingegangen } from '../../partner/vermittlung';
 import type { BusinessRecord } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
-import { ANTWORT_HINWEIS, ohneSchraegstrich, statusLink, type VorlagenKontext } from './gemeinsam';
+import { ANTWORT_HINWEIS, nachweisHochladen, ohneSchraegstrich, statusLink, type VorlagenKontext } from './gemeinsam';
 import { vorgangskopf } from './herkunft';
 
 export type FreigabeErgebnis = 'freigegeben' | 'nicht-moeglich' | 'wartet-auf-kunde';
@@ -33,6 +33,8 @@ export interface FreigabeMailDaten {
   zahlungsLink?: string;
   /** Anschrift der Werkstatt in Zeilen, Firmenname zuerst. Leer: folgt gesondert. */
   einsendeAnschrift?: string[];
+  /** Rückfrage bei fehlendem Nachweis (E-07): persönlicher Link zur Vorgangsseite mit dem Hochladen. */
+  nachweisLink?: string;
 }
 
 /** Nachrichten des Teams — der Hinweis aus der Freigabe und die Nachricht zum Statuswechsel, ohne Dopplung. */
@@ -219,7 +221,7 @@ function nichtMoeglich({ vorgang, nachricht, kontext }: FreigabeMailDaten): Mail
   });
 }
 
-function rueckfrage({ vorgang, nachricht, kontext }: FreigabeMailDaten): MailInhalt {
+function rueckfrage({ vorgang, nachricht, kontext, nachweisLink }: FreigabeMailDaten): MailInhalt {
   const text = nachricht?.trim();
   const einsendung = istEinsendung(vorgang);
   const bausteine: Baustein[] = [
@@ -241,7 +243,7 @@ function rueckfrage({ vorgang, nachricht, kontext }: FreigabeMailDaten): MailInh
           ? 'Ihr Schlüssel bleibt so lange bei uns.'
           : 'Ihren Originalschlüssel senden Sie bitte erst ein, wenn wir Sie ausdrücklich darum bitten.'),
     },
-    { art: 'knopf', href: statusLink(kontext.site), label: 'Stand ansehen' },
+    ...(nachweisLink ? nachweisHochladen(nachweisLink) : [{ art: 'knopf' as const, href: statusLink(kontext.site), label: 'Stand ansehen' }]),
   ];
   return baueMail({
     kopf: vorgangskopf(vorgang),

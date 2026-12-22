@@ -224,6 +224,28 @@ describe('vorgangNachAenderung', () => {
     expect(gesendet).toHaveLength(1);
   });
 
+  it('schickt bei „Wartet auf Kunde“ und fehlendem Nachweis einen neuen Link zum Hochladen, sonst keinen (E-07)', async () => {
+    const r = req();
+    const senden = async (teil: Partial<Vorgaenge>) => {
+      gesendet.length = 0;
+      update.mockClear();
+      r.context['sm24Vorhaben:42'] = { statusMail: { status: 'wartet-auf-kunde' } };
+      await nach({ doc: doc({ status: 'wartet-auf-kunde', nachrichtAnKunde: null, ...teil }), operation: 'update', req: r });
+      return { text: gesendet[0].text, daten: update.mock.calls[0][0].data as Partial<Vorgaenge> };
+    };
+    const mit = await senden({ nachweis: 'fehlt', zugriffsHash: 'alt' });
+    const link = /\/bestellung\/42\?t=([\w-]+)/.exec(mit.text);
+    expect(link).not.toBeNull();
+    expect(mit.text).toContain('Nachweis hochladen');
+    expect(mit.daten.zugriffsHash).toBe(hashToken(link![1]));
+    expect(mit.daten.notizen?.at(-1)?.text).toContain('neuem persönlichem Link zum Hochladen des Nachweises');
+    for (const nachweis of [null, 'liegt-vor', 'geprueft'] as const) {
+      const ohne = await senden({ nachweis });
+      expect(ohne.text, String(nachweis)).not.toMatch(/\?t=|Nachweis hochladen/);
+      expect(ohne.daten.zugriffsHash, String(nachweis)).toBeUndefined();
+    }
+  });
+
   it('sendet beim Annehmen die Vertragsbestätigung genau einmal', async () => {
     const r = req();
     r.payload.findGlobal = vi.fn(async () => einstellungenZuPayload(einstellungenMitWerkstatt()) as never);

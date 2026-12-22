@@ -29,8 +29,9 @@ export const FOTO_VORSILBE = 'foto';
 /** Der feste Satz des Inhabers zum Nachreichen (REQ-08, R13): Die Anfrage geht ohne Nachweis, die Fertigung nie. */
 export const OHNE_NACHWEIS_KEIN_SCHLUESSEL = 'Ohne Fahrzeugschein und Berechtigungsnachweis fertigen wir keinen Schlüssel.';
 
-/** Weg zum Nachreichen: Antworten auf unsere Mails gehen an den Betrieb (versand.ts), einen eigenen Upload-Link gibt es nicht. */
-export const NACHREICHEN_WEG = 'Schicken Sie uns die Zulassungsbescheinigung als Antwort auf unsere E-Mail mit Ihrer Vorgangsnummer.';
+/** Weg zum Nachreichen (E-07): Die Bestätigungsmail trägt den persönlichen Link zur Vorgangsseite, dort lädt der Kunde hoch. */
+export const NACHREICHEN_WEG =
+  'Sie laden die Zulassungsbescheinigung über Ihren persönlichen Link hoch. Er steht in der E-Mail, die Sie nach dem Absenden bekommen.';
 
 export interface UnterlagenAngaben {
   workingKeys: number | null;

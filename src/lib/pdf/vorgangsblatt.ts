@@ -15,6 +15,7 @@ import { formatCents, formatDate, formatDateTime, formatDuration } from '../form
 import { massePruefungZeile } from '../kasse';
 import { ART_LABEL, BEREICH_LABEL, UMFANG_LABEL, ZAHLUNG_LABEL } from '../mail/vorlagen/gemeinsam';
 import { DIENSTLEISTER } from '../mail/vorlagen/status';
+import { NACHWEIS_STAND_LABEL } from '../nachweis/arten';
 import { vermittlungZeilen } from '../partner/vermittlung';
 import { vorgangOrtText } from '../terminort';
 import type { BusinessRecord, CompanyProfile, PriceQuote, RecordConsents, RecordStatus, UploadRef } from '../types';
@@ -162,6 +163,7 @@ export function vorgangsblattInhalt({ vorgang, firma, bilder = [], jetzt = new D
     { name: 'Bereich', wert: BEREICH_LABEL[vorgang.area] ?? vorgang.area },
     // Fahrzeugklasse der gemeinsamen Anfrage (FA-KERN-02B), nur wenn der Vorgang eine trägt.
     ...(fahrzeugklasseText(vorgang.payload) ? [{ name: 'Fahrzeugklasse', wert: fahrzeugklasseText(vorgang.payload)! }] : []),
+    ...(vorgang.nachweis ? [{ name: 'Nachweis', wert: NACHWEIS_STAND_LABEL[vorgang.nachweis] }] : []),
     { name: 'Eingegangen', wert: uhr(vorgang.createdAt) },
   ];
 
