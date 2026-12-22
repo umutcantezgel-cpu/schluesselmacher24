@@ -1,6 +1,6 @@
 # Anforderungen · Meeting-Aufnahme vom 21.12.2026 (G13-bereinigt)
 
-- **Quelle:** Vollständige Auswertung der 96:48-Minuten-Aufnahme (`Karl-Kellner-Ring.m4a`, 20/20 Segmente, 00:00–96:48.64)
+- **Quelle:** Vollständige Auswertung der 96:48-Minuten-Aufnahme (20/20 Segmente, 00:00–96:48.64)
 - **Teilnehmer (Rollen):** `Fachberater` (Meister/Branchenexperte), `Inhaber` (Entscheider), `Entwickler`
 - **Schutzmodus (G13 — öffentliches Repo):** Alle internen Einkaufspreise, Margen, Rabatte/Prozente, Hosting-Abokosten, privaten Namen, Telefonate, Scherze und unbestätigten Fremdangaben wurden vollständig entfernt. Das unbereinigte Transkript und die Audio-Datei liegen **nicht** im Repository.
 - **Rechte & Grenzen:**

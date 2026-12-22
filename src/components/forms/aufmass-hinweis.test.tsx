@@ -56,7 +56,7 @@ describe('Aufmaß-Hinweis (REQ-54)', () => {
     expect(ANLIEGEN).toContain('Aufmaß und Beratung');
   });
 
-  it('geht durch die Übergangsblende, die mit gewählten Dateien vor dem Verlassen fragt (uebergang-blende.test.tsx)', () => {
+  it('geht durch die Übergangsblende, die mit gewählten Dateien vor dem Verlassen fragt (seiten-uebergang.test.tsx)', () => {
     const link = document.createElement('div');
     link.innerHTML = html('ende');
     const ort = { href: 'https://schluesselmacher24.de/schliessanlagen/konfigurator', origin: 'https://schluesselmacher24.de', pathname: '/schliessanlagen/konfigurator' };
