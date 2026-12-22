@@ -5,23 +5,31 @@ import { useState } from 'react';
 
 import { FORMULARBILDER } from '@/bilder/formularbilder';
 import leereKarte from '@/bilder/illustrationen/sm24-de05-schluessel-nach-code.webp';
-import type { ImageSlot, MediaImage } from '@/lib/types';
+import type { ImageSlot, MediaImage, UploadRef } from '@/lib/types';
 import type { KartenAntwort } from '@/lib/wege/nachweis';
+import { FeldFehler } from '@/components/forms/feld-fehler';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, type PickedFile } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, type PickedFile } from '@/components/forms/photo-upload';
 import { hatNutzbareDatei } from '@/components/forms/upload-stand';
 
 /* ==========================================================================
    Sicherungskarte im Weg „Schlüssel nach Code“, bei der Bestellung und in der Code-Anfrage (REQ-18, R13)
    - Linien, die eine Karte verlangen: beide Seiten sind Pflicht, der Server prüft sie noch einmal
      (kartenseitenPruefen in lib/server/unterlagen-pflicht.ts).
-   - Alle anderen Linien und die Code-Anfrage: Frage nach der Karte; nur bei „Ja“ folgen dieselben zwei Plätze.
+   - Alle anderen Linien und die Code-Anfrage: Frage nach der Karte. Die Antwort ist Pflicht (E-06); nur bei „Ja“
+     folgen dieselben zwei Plätze. Fehlt sie, steht die Meldung an der Frage (`fehler`) und `feldFokussieren`
+     setzt den Fokus auf die erste Antwort.
    ========================================================================== */
 
 export type KartenSeite = 'vorderseite' | 'rueckseite';
 export type KartenFotos = Record<KartenSeite, PickedFile[]>;
 
 export const LEERE_KARTENFOTOS: KartenFotos = { vorderseite: [], rueckseite: [] };
+
+/** Kennung der Frage: Sprungziel der Kaufleiste und Ziel von `feldFokussieren`, wenn die Antwort fehlt. */
+export function kartenFrageFeld(idVorsilbe: string): string {
+  return `${idVorsilbe}-kartenfrage`;
+}
 
 /** Was eine Sicherungskarte ist, im Wortlaut des Lexikons (Eintrag „sicherungskarte“, geprüft im Test). */
 export const KARTE_ERKLAERUNG =
@@ -37,14 +45,14 @@ const KARTENBILD: MediaImage = FORMULARBILDER.M08 ?? {
 const ANTWORTEN: ReadonlyArray<{ wert: Exclude<KartenAntwort, ''>; titel: string; satz?: string }> = [
   {
     wert: 'ja',
-    titel: 'Ja, mit Sicherungskarte',
+    titel: 'Ja',
     satz: 'Etwa bei einer gesicherten Einzelschließung oder Sperrschließung. Sie laden dann beide Seiten der Karte hoch.',
   },
   { wert: 'nein', titel: 'Nein' },
   { wert: 'unklar', titel: 'Weiß ich nicht', satz: 'Wir prüfen das vor der Fertigung.' },
 ];
 
-const BEISPIEL_VORDERSEITE: ImageSlot = {
+export const BEISPIEL_KARTE_VORDERSEITE: ImageSlot = {
   motif: 'Beispielfoto: Sicherungskarte von vorn, ganze Karte im Bild, Kartennummer lesbar',
   ratio: '3/2',
   note: 'Die ganze Karte, scharf und ohne Spiegelung.',
@@ -66,6 +74,16 @@ export function fehlendeKartenseiten(fotos: KartenFotos): string | undefined {
   return `Bitte fügen Sie noch ${seite} Ihrer Sicherungskarte hinzu.`;
 }
 
+/** Beide Kartenseiten als Verweise einer Warenkorbposition, in der Reihenfolge der Plätze. */
+export function kartenAlsUploads(fotos: KartenFotos): UploadRef[] {
+  const uploadedAt = new Date().toISOString();
+  return [...fotos.vorderseite, ...fotos.rueckseite].map((datei) => ({
+    id: datei.id,
+    ...alsUpload(datei, 'sicherungskarte', 'sicherungskarte'),
+    uploadedAt,
+  }));
+}
+
 export interface KartenNachweisProps {
   /** Vorsilbe der Feldkennungen. */
   idVorsilbe: string;
@@ -79,6 +97,8 @@ export interface KartenNachweisProps {
   onFotos: (seite: KartenSeite, dateien: PickedFile[]) => void;
   /** Kennung des Nachweisbereichs; Sprung- und Fokusziel der Kaufleiste (A-110). */
   bereichId: string;
+  /** Meldung an der Frage, wenn die Antwort beim Absenden fehlt (E-06). */
+  fehler?: string;
 }
 
 /** Erklärung mit Bild daneben; am Telefon steht das Bild klein darunter. */
@@ -108,10 +128,13 @@ export function KartenNachweis({
   fotos,
   onFotos,
   bereichId,
+  fehler,
 }: KartenNachweisProps) {
   // Der Fehler erscheint erst an einem Platz, der schon eine Datei hatte, nicht am noch leeren zweiten.
   const [beruehrt, setBeruehrt] = useState<readonly KartenSeite[]>([]);
   const titelId = `${bereichId}-titel`;
+  const frageFeld = kartenFrageFeld(idVorsilbe);
+  const fehlerId = `${frageFeld}-fehler`;
 
   const feld = (seite: KartenSeite) => ({
     category: 'sicherungskarte' as const,
@@ -133,9 +156,22 @@ export function KartenNachweis({
   return (
     <div className="flex flex-col gap-4">
       {!verlangt && (
-        <fieldset>
+        <fieldset
+          role="radiogroup"
+          aria-required="true"
+          aria-invalid={fehler ? true : undefined}
+          aria-describedby={fehler ? fehlerId : undefined}
+          id={frageFeld}
+          data-feld={frageFeld}
+          tabIndex={-1}
+          className="scroll-mt-28 focus:outline-hidden"
+        >
           <legend className="text-small font-semibold text-foreground">
             Gehört zu Ihrem Schlüssel eine Sicherungskarte?
+            <span className="ml-1 text-danger" aria-hidden>
+              *
+            </span>
+            <span className="sr-only"> (Pflichtangabe)</span>
           </legend>
           <KarteErklaert />
           <div className="mt-3 flex flex-col gap-2">
@@ -151,6 +187,11 @@ export function KartenNachweis({
               />
             ))}
           </div>
+          {fehler && (
+            <div id={fehlerId} className="mt-2">
+              <FeldFehler text={fehler} />
+            </div>
+          )}
         </fieldset>
       )}
 
@@ -180,7 +221,7 @@ export function KartenNachweis({
                 schritt={1}
                 label="Vorderseite der Karte"
                 description="Die ganze Karte von vorn. Die Nummer muss lesbar sein."
-                example={BEISPIEL_VORDERSEITE}
+                example={BEISPIEL_KARTE_VORDERSEITE}
                 beispielHinweis="Zeichnung zur Orientierung."
               />
             </li>

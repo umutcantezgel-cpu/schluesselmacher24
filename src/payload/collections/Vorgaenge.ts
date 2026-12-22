@@ -11,11 +11,14 @@ import { kundenNachrichtSenden } from '../hooks/kunden-nachricht';
 import { korrekturText, stornoKorrekturVorAenderung } from '../hooks/storno-korrektur';
 import { druckansichten } from '../hooks/druckansichten';
 import { terminfreigabeVorAenderung } from '../hooks/terminfreigabe';
+import { nachweisVorAenderung } from '../hooks/nachweis';
 import { terminAktionen } from '../hooks/termin-aktionen';
 import { vorgangNachAenderung, vorgangVorAenderung } from '../hooks/vorgang-benachrichtigen';
 import { AUFTRAGSWEGE, AUFTRAGSWEG_LABEL } from '../../lib/auftragsweg';
 import { AUTOSCHLUESSEL_ANFRAGE_QUELLE } from '../../lib/autoschluessel-anfrage';
 import { KATEGORIE_LABEL } from '../../lib/druckansichten';
+import { NACHWEIS_STAND_LABEL } from '../../lib/nachweis/arten';
+import { karteUnklar } from '../../lib/nachweis/stand';
 import { AUSZAHLUNG_LABEL, VERMITTLUNG_LABEL, VERMITTLUNG_STAENDE } from '../../lib/partner/vermittlung';
 import { LEAD_ERGEBNISSE, LEAD_RUECKGABEN } from '../../lib/partner/lead-verlauf';
 import { aktiverAuszahlungswegText } from '../../lib/zahlung/auszahlung';
@@ -23,15 +26,15 @@ import { ERSTATTUNGS_WEGE, STORNO_ENTSCHEIDUNGEN, zahlungsstandText } from '../.
 import { AUFTRAGSARTEN, feldNurTeam } from './Partnerbetriebe';
 import { fahrzeugklasseText } from '../../lib/fahrzeuge/anfrage-klassen';
 import { terminfreigabeWarnung, unterlagenHinweis } from '../../lib/server/unterlagen-pflicht';
-import type { UploadRef } from '../../lib/types';
+import type { AreaKey, NachweisStand, RecordKind, UploadRef } from '../../lib/types';
 import { dateiBezeichnung } from '../../lib/wege/nachweis';
 import { SENDUNGSNUMMER_MAX, bereinigeSendungsnummer, teamSendungAenderung } from '../../lib/einsenden/sendung';
 
 /** Der Vorgang aus dem Backend in der Form, die die Pflichtregel liest (unterlagen-pflicht.ts). */
 function fuerPflichtregel(daten: Record<string, unknown>) {
   return {
-    kind: String(daten.art ?? ''),
-    area: String(daten.bereich ?? ''),
+    kind: String(daten.art ?? '') as RecordKind,
+    area: String(daten.bereich ?? '') as AreaKey,
     payload: (daten.daten as Record<string, unknown> | null | undefined) ?? {},
     uploads: Array.isArray(daten.uploads) ? (daten.uploads as UploadRef[]) : [],
   };
@@ -54,10 +57,17 @@ export function steckplatzUebersicht(daten: Record<string, unknown> | null | und
   );
   const hinweis = unterlagenHinweis(vorgang);
   if (hinweis) zeilen.push(`Hinweis: ${hinweis}`);
+  // „Weiß ich nicht“ zur Sicherungskarte (E-06), bis das Team den Nachweis auf „geprüft“ setzt.
+  if (daten.nachweis !== 'geprueft' && karteUnklar({ ...vorgang, createdAt: String(daten.createdAt ?? '') })) {
+    zeilen.push('Hinweis: Sicherungskarte unklar, bitte prüfen. Der Kunde weiß nicht, ob es zu seinem Schlüssel eine Karte gibt.');
+  }
   return zeilen.length ? zeilen.join('\n') : null;
 }
 
 export { VORGANG_STATUS };
+
+/** Stand des Berechtigungsnachweises (E-07). Leer: Der Vorgang braucht keinen oder ist älter als das Feld. */
+export const NACHWEIS_OPTIONEN = (Object.keys(NACHWEIS_STAND_LABEL) as NachweisStand[]).map((value) => ({ label: NACHWEIS_STAND_LABEL[value], value }));
 
 /** Kostenlose Autoschlüssel-Anfrage aus dem Assistenten (B28-AUTO-01): nur dann zeigt das Backend die Terminfreigabe. */
 function istAutoAnfrageImAdmin(data: Record<string, unknown> | null | undefined): boolean {
@@ -182,6 +192,7 @@ export const Vorgaenge: CollectionConfig = {
       'art',
       'bereich',
       'status',
+      'nachweis',
       'auftragsweg',
       'zahlung.status',
       'restzahlung.restCent',
@@ -218,7 +229,9 @@ export const Vorgaenge: CollectionConfig = {
     // Lead-Verlauf (FA-PLATTFORM-01B) nach der Prüfung der Vermittlung: nur Wechsel, die gelten, kommen hinein.
     // Terminfreigabe der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01) nach den Statusmails: Sie prüft Preis und
     // Anzahlung beim Freigeben und merkt die Freigabe-Mail erneut vor, wenn sich die Angaben danach ändern.
+    // Nachweis (E-07) zuerst: Er erkennt ein veraltetes Formular an fehlenden Notizen, die der nächste Hook wieder anhängt.
     beforeChange: [
+      nachweisVorAenderung,
       vorgangVorAenderung,
       terminfreigabeVorAenderung,
       vermittlungVorAenderung,
@@ -297,6 +310,22 @@ export const Vorgaenge: CollectionConfig = {
       index: true,
       options: VORGANG_STATUS,
       admin: { position: 'sidebar' },
+    },
+    {
+      // Berechtigungsnachweis (E-07): vom Server beim Anlegen gesetzt und nach dem Nachreichen auf „liegt vor“.
+      name: 'nachweis',
+      type: 'select',
+      label: 'Nachweis',
+      index: true,
+      options: NACHWEIS_OPTIONEN,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Berechtigungsnachweis: Fahrzeugschein, Berechtigungsnachweis oder Sicherungskarte. Bei „fehlt“ kann der Kunde auf seiner '
+          + 'Vorgangsseite hochladen; danach steht hier „liegt vor, bitte prüfen“ und das Team bekommt eine Mail. Nach der Prüfung '
+          + 'auf „geprüft“ setzen. Ist etwas unlesbar oder fehlt noch etwas, wieder auf „fehlt“ setzen und den Status „Wartet auf '
+          + 'Kunde“ wählen: Die Mail enthält dann einen neuen persönlichen Link zum Hochladen. Leer: kein Nachweis nötig.',
+      },
     },
     {
       // Auftragsweg (FA-KERN-03, A-049): vom Server bei der Buchung gesetzt; Änderung nur mit Begründung.
@@ -413,6 +442,8 @@ export const Vorgaenge: CollectionConfig = {
               type: 'array',
               label: 'Angaben des Kunden',
               admin: nurLesen,
+              // Der Server schreibt hier nach („nachgereicht am …“, E-07); ein offenes Formular dreht das nicht zurück.
+              ...systemFeld,
               fields: [
                 { name: 'titel', type: 'text', label: 'Abschnitt' },
                 {

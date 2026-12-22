@@ -35,6 +35,7 @@ import { Vorgangsnummer } from '@/components/weg/vorgangsnummer';
 import { VarianteBeschreibung } from '../../schluessel-einschicken/versand-variante';
 import { FotoErgebnis } from './foto-ergebnis';
 import { JetztBezahlen } from './jetzt-bezahlen';
+import { NachweisBereich } from './nachweis-bereich';
 import { SendungsnummerFormular } from './sendungsnummer-formular';
 
 interface BestellungSeiteProps {
@@ -368,6 +369,8 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                 </p>
               )}
             </div>
+
+            <NachweisBereich record={record} token={token} />
 
             {terminBuchbar && (
               <section className="border-t border-border pt-8">

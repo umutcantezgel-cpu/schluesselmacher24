@@ -63,7 +63,7 @@ export interface CodeAnfrageAngaben {
   /** Code wie aufgedruckt. */
   code: string;
   stueckzahl: number;
-  /** Antwort auf die Frage nach der Sicherungskarte; ohne Antwort leer (frühere Vorgänge kennen sie nicht). */
+  /** Antwort auf die Frage nach der Sicherungskarte. Pflicht beim Absenden (E-06, records.ts); frühere Vorgänge kennen sie nicht. */
   sicherungskarte?: KartenAntwort;
 }
 

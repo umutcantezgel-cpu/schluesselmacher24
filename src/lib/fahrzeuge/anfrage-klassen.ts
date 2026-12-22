@@ -130,6 +130,26 @@ export function fahrzeugklasseText(payload: Record<string, unknown> | null | und
   return `${klasse.bezeichnung}, ${payload.roller === 'versicherungskennzeichen' ? 'mit Versicherungskennzeichen' : 'mit Fahrzeugschein'}`;
 }
 
+/** E-Scooter und Seniorenmobil (E-16): Der Schlüssel kann zum Zündschloss oder zum Akku gehören. Freiwillige Angabe. */
+export const SCHLUESSEL_FUER_FRAGE = 'Wozu gehört der Schlüssel?';
+/** Dieselbe Angabe als Zeile in Zusammenfassung und Mails. */
+export const SCHLUESSEL_FUER_ZEILE = 'Schlüssel gehört zu';
+
+export const SCHLUESSEL_FUER = { zuendschloss: 'Zündschloss', akku: 'Akku', anderes: 'Anderes' } as const;
+
+export type SchluesselFuer = keyof typeof SCHLUESSEL_FUER;
+
+export function istSchluesselFuer(wert: unknown): wert is SchluesselFuer {
+  return typeof wert === 'string' && Object.hasOwn(SCHLUESSEL_FUER, wert);
+}
+
+/** Zeile für die Mails an Team und Kunde; leer ohne Angabe. */
+export function schluesselFuerZeilen(payload: Record<string, unknown> | null | undefined): Array<[string, string]> {
+  return payload?.quelle === FAHRZEUG_ANFRAGE_QUELLE && istSchluesselFuer(payload.schluesselFuer)
+    ? [[SCHLUESSEL_FUER_ZEILE, SCHLUESSEL_FUER[payload.schluesselFuer]]]
+    : [];
+}
+
 /* ==========================================================================
    Gemeinsame Fahrzeugschlüssel-Anfrage (FA-KERN-02B, A-048)
    Ein Formular für alle Klassen außer dem Auto-Termin. Hier steht je Klasse nur, was das Formular
@@ -180,6 +200,8 @@ export interface AnfrageFormularDaten {
   fahrzeugListe?: boolean;
   /** Wird die Frage nach dem Chip im Schlüssel gestellt? */
   chip: boolean;
+  /** Fragt freiwillig, wozu der Schlüssel gehört (E-16). */
+  schluesselFuer?: boolean;
   /** Beispiel im Feld Beschreibung. */
   beschreibungBeispiel: string;
   /** Titel der Bestätigung und Weg zurück. */
@@ -244,6 +266,7 @@ export const ANFRAGE_FORMULAR: Readonly<Record<FormularKlasse, AnfrageFormularDa
     baujahr: 'freiwillig',
     katalog: null,
     chip: false,
+    schluesselFuer: true,
     beschreibungBeispiel: 'Zweitschlüssel für das Schloss am Akku gewünscht.',
     bestaetigung: 'Ihre Anfrage zum E-Scooter ist bei uns',
     zurueck: { href: '/e-scooter', label: 'Zurück zu E-Scootern' },
@@ -264,6 +287,7 @@ export const ANFRAGE_FORMULAR: Readonly<Record<FormularKlasse, AnfrageFormularDa
     baujahr: 'freiwillig',
     katalog: null,
     chip: false,
+    schluesselFuer: true,
     beschreibungBeispiel: 'Der einzige Schlüssel ist verloren, wir brauchen einen neuen.',
     bestaetigung: 'Ihre Anfrage zum Seniorenmobil ist bei uns',
     zurueck: { href: '/seniorenmobile', label: 'Zurück zu Seniorenmobilen' },

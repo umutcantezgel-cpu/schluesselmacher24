@@ -120,7 +120,7 @@ export const MAX_AUSWAHL_FOTO_BYTES = 12 * 1024 * 1024;
 export const QUALITAETSSTUFEN = [0.85, 0.7, 0.6] as const;
 
 export const MELDUNG_UPLOAD_ZU_GROSS =
-  'Die Datei ist größer als 4 MB – bitte senden Sie sie uns per E-Mail.';
+  'Die Datei ist größer als 4 MB. Bitte laden Sie ein Foto davon oder eine kleinere Datei hoch.';
 
 /** Fotos, die der Browser neu kodieren kann; HEIC/HEIF nur, wo er es dekodiert (Safari). */
 const VERKLEINERBAR = /^image\/(jpeg|png|webp|heic|heif)$/;
@@ -409,7 +409,7 @@ export function PhotoUpload({
       if (file.size > grenze) {
         setLocalError(
           grenze === MAX_UPLOAD_BYTES
-            ? `„${file.name}“ ist größer als ${formatFileSize(grenze)} – bitte senden Sie die Datei per E-Mail.`
+            ? `„${file.name}“ ist größer als ${formatFileSize(grenze)}. Bitte laden Sie ein Foto davon oder eine kleinere Datei hoch.`
             : `„${file.name}“ ist größer als ${formatFileSize(grenze)}.`,
         );
         continue;

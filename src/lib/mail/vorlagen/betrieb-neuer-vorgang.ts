@@ -10,10 +10,12 @@
 
 import { KEIN_ANLIEGEN, istAutoschluesselAnfrage } from '../../autoschluessel-anfrage';
 import { KATEGORIE_LABEL } from '../../druckansichten';
+import { schluesselFuerZeilen } from '../../fahrzeuge/anfrage-klassen';
+import { karteUnklar } from '../../nachweis/stand';
 import type { BusinessRecord } from '../../types';
 import { projektMailZeilen } from '../../projektanfrage/mail';
 import { NACHWEIS_FEHLT, nachweisNachzureichen } from '../../server/unterlagen-pflicht';
-import { dateiBezeichnung } from '../../wege/nachweis';
+import { KARTEN_LABEL, dateiBezeichnung } from '../../wege/nachweis';
 import { baueMail, type MailInhalt } from '../html';
 import { ART_LABEL, BEREICH_LABEL, terminZeilen, zahlungsZeilen, type VorlagenKontext } from './gemeinsam';
 import { vorgangskopf } from './herkunft';
@@ -67,7 +69,10 @@ export function betriebNeuerVorgang({ vorgang, adminUrl, kontext, anhang }: Betr
           ...terminZeilen(vorgang, kontext.firma),
           ...zahlungsZeilen(vorgang),
           ...unterlagenZeilen(vorgang),
+          // „Weiß ich nicht“ zur Sicherungskarte (E-06): Das Team prüft vor der Fertigung.
+          ...(karteUnklar(vorgang) ? [['Sicherungskarte', KARTEN_LABEL.unklar] as [string, string]] : []),
           ...autoAnfrageZeilen(vorgang),
+          ...schluesselFuerZeilen(vorgang.payload),
         ],
       },
       ...(projekt?.length ? [{ art: 'ueberschrift' as const, text: 'Projektangaben' }, { art: 'felder' as const, zeilen: projekt }] : []),

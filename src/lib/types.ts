@@ -904,12 +904,12 @@ export type CartItem =
       unitPriceCents: number;
       photoRefs: UploadRef[];
       /**
-       * Antwort auf die Frage nach der Sicherungskarte (REQ-18, R13), nur bei Linien, die keine Karte verlangen. Bei
-       * „ja“ verlangt der Server beide Kartenseiten; den Satz dazu bildet er selbst (`kartenVermerk`). Leer steht nur in
-       * Bestellungen: Die Linie fragt nach der Karte, der Kunde hat nicht geantwortet.
+       * Antwort auf die Pflichtfrage nach der Sicherungskarte (REQ-18, E-06, R13), nur bei Linien, die danach fragen.
+       * Bei „ja“ verlangt der Server beide Kartenseiten; den Satz dazu bildet er selbst (`kartenVermerk`). Körbe aus
+       * früheren Fassungen haben sie nicht, der Warenkorb fragt nach. Leer steht nur in früheren Bestellungen.
        */
       sicherungskarte?: '' | 'ja' | 'nein' | 'unklar';
-      /** Nur in Körben aus der Zeit vor `sicherungskarte`: die Antwort als freier Text (`kartenAntwortVeraltet`). */
+      /** Nur in Körben aus der Zeit vor `sicherungskarte`: die Antwort als freier Text (`kartenAntwortFehlt`). */
       note?: string;
     }
   | {
@@ -1327,6 +1327,11 @@ export interface BusinessRecord {
   /** Für die Übersicht aufbereitete Zusammenfassung. */
   summary: SummarySection[];
   uploads: UploadRef[];
+  /**
+   * Stand des Berechtigungsnachweises (E-07). Der Server setzt ihn beim Anlegen und nach dem Nachreichen, das Team im
+   * Backend. Fehlt er, braucht der Vorgang keinen Nachweis oder ist älter als das Feld (src/lib/nachweis/stand.ts).
+   */
+  nachweis?: NachweisStand;
   quote?: PriceQuote;
   appointment?: AppointmentInfo;
   payment?: PaymentInfo;
@@ -1371,6 +1376,9 @@ export interface BusinessRecord {
   /** Vom Team dokumentierte Erstattung (FA-KERN-04). */
   refund?: RefundInfo;
 }
+
+/** Stand des Berechtigungsnachweises am Vorgang (E-07). */
+export type NachweisStand = 'fehlt' | 'liegt-vor' | 'geprueft';
 
 /** Auftragsweg eines Autoschlüssel-Auftrags (FA-KERN-03). */
 export type Auftragsweg = 'hauptzentrale' | 'eigenbereich' | 'partner';

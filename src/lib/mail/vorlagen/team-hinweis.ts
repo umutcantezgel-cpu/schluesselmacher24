@@ -8,6 +8,7 @@
  * Unterlagen. Reine Funktion, relative Importe.
  */
 
+import { NACHWEIS_STAND_LABEL } from '../../nachweis/arten';
 import type { BusinessRecord } from '../../types';
 import { baueMail, type MailInhalt } from '../html';
 import { BEREICH_LABEL, terminZeilen, type VorlagenKontext } from './gemeinsam';
@@ -125,6 +126,29 @@ export function betriebAnzahlungOffen({ vorgang, adminUrl, kontext }: RueckrufDa
           ...terminZeilen(vorgang, kontext.firma),
         ],
       },
+      { art: 'knopf', href: adminUrl, label: 'Im Backend öffnen' },
+    ],
+    site: kontext.site,
+  });
+}
+
+/** Der Kunde hat auf seiner Vorgangsseite einen Nachweis hochgeladen (E-07). Keine Dateinamen, keine Inhalte. */
+export function betriebNachweisHochgeladen({ vorgang, adminUrl, kontext, art }: RueckrufDaten & { art: string }): MailInhalt {
+  const name = [vorgang.contact.firstName, vorgang.contact.lastName].filter(Boolean).join(' ');
+  return baueMail({
+    kopf: vorgangskopf(vorgang),
+    anlass: 'Nachweis hochgeladen, bitte prüfen',
+    vorschau: `${name} hat einen Nachweis hochgeladen.`,
+    anrede: 'Hallo Team,',
+    bausteine: [
+      {
+        art: 'absatz',
+        text:
+          'der Kunde hat über seinen persönlichen Link einen Nachweis hochgeladen. Der Vorgang steht jetzt auf '
+          + `„Nachweis: ${NACHWEIS_STAND_LABEL['liegt-vor']}“. Bitte prüfen Sie die Unterlagen im Backend und setzen Sie den Nachweis danach `
+          + `auf „${NACHWEIS_STAND_LABEL.geprueft}“.`,
+      },
+      { art: 'felder', zeilen: [['Name', name], ['Nachweis', art], ['Leistung', leistungText(vorgang)]] },
       { art: 'knopf', href: adminUrl, label: 'Im Backend öffnen' },
     ],
     site: kontext.site,

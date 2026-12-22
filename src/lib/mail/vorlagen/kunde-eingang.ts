@@ -23,7 +23,9 @@ import {
   restZahlartenText,
 } from '../../autoschluessel-anfrage';
 import { istEinsendung } from '../../einsenden/vorgang';
-import { nachweisNachzureichen } from '../../server/unterlagen-pflicht';
+import { schluesselFuerZeilen } from '../../fahrzeuge/anfrage-klassen';
+import type { NachweisArt } from '../../nachweis/arten';
+import { karteUnklar, nachweisAnsicht } from '../../nachweis/stand';
 import {
   PROJEKT_ANGABEN_TITEL,
   PROJEKT_FREITEXT_HINWEIS,
@@ -130,14 +132,42 @@ const AUTO_ANFRAGE_ABLAUF =
   `${ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt. `
   + `${ANFRAGE_WEITER} ${ERST_MIT_BUCHUNG}`;
 
-/** Nachzureichender Fahrzeugschein (REQ-08): was fehlt, wie er zu uns kommt und dass ohne ihn nichts gefertigt wird (R13). */
-const NACHREICHEN_HINWEIS: Baustein = {
-  art: 'hinweis',
-  titel: 'Bitte reichen Sie noch nach',
-  text:
-    'Zulassungsbescheinigung Teil I (Fahrzeugschein): als Foto oder PDF, vollständig und lesbar. Antworten Sie dafür auf '
-    + 'diese E-Mail und hängen Sie die Datei an. Ohne diesen Nachweis fertigen wir keinen Schlüssel.',
+const HOCHLADEN = 'über Ihren persönlichen Link unten in dieser E-Mail hoch';
+
+const FEHLENDER_NACHWEIS: Record<NachweisArt, string> = {
+  fahrzeugschein: 'Zulassungsbescheinigung Teil I (Fahrzeugschein): als Foto oder PDF, vollständig und lesbar.',
+  berechtigung: 'Berechtigungsnachweis: als Foto oder PDF, vollständig und lesbar.',
+  sicherungskarte: 'Sicherungskarte: Vorder- und Rückseite als Foto oder PDF, vollständig und lesbar.',
 };
+
+/**
+ * Nachzureichende Nachweise (REQ-08, E-07): was fehlt, dass der Kunde es auf seiner Vorgangsseite hochlädt und dass ohne
+ * Nachweis nichts gefertigt wird (R13). Wer nicht weiß, ob es eine Sicherungskarte gibt (E-06), muss nichts tun.
+ */
+function nachweisHinweise(vorgang: BusinessRecord): Baustein[] {
+  const unklar = karteUnklar(vorgang);
+  const fehlt = (nachweisAnsicht(vorgang)?.fehlt ?? []).filter((art) => !(unklar && art === 'sicherungskarte'));
+  return [
+    ...(fehlt.length
+      ? [{
+          art: 'hinweis' as const,
+          titel: 'Bitte reichen Sie noch nach',
+          text:
+            `${fehlt.map((art) => FEHLENDER_NACHWEIS[art]).join(' ')} Laden Sie die Datei ${HOCHLADEN}. `
+            + 'Ohne diesen Nachweis fertigen wir keinen Schlüssel.',
+        }]
+      : []),
+    ...(unklar
+      ? [{
+          art: 'hinweis' as const,
+          titel: 'Sicherungskarte',
+          text:
+            'Sie wissen nicht, ob es zu Ihrem Schlüssel eine Sicherungskarte gibt. Wir prüfen das vor der Fertigung. '
+            + `Finden Sie eine Karte, laden Sie bitte Vorder- und Rückseite ${HOCHLADEN}.`,
+        }]
+      : []),
+  ];
+}
 
 /** Leistung und Fahrzeug der Autoschlüssel-Anfrage; statt eines Betrags „Auf Anfrage“ (REQ-10). */
 function autoAnfrageZeilen(vorgang: BusinessRecord): Array<[string, string]> {
@@ -165,7 +195,8 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext, schliessp
   const bausteine: Baustein[] = [{ art: 'absatz', text: einleitung }];
   if (autoAnfrage) bausteine.push({ art: 'absatz', text: AUTO_ANFRAGE_ABLAUF });
   if (schliessplanAngehaengt) bausteine.push({ art: 'absatz', text: SCHLIESSPLAN_ANHANG_HINWEIS });
-  if (nachweisNachzureichen(vorgang)) bausteine.push(NACHREICHEN_HINWEIS);
+  const nachweise = nachweisHinweise(vorgang);
+  bausteine.push(...nachweise);
   // Einsendung (A-050, Punkt 5): gewählter Versand und der Verpackungshinweis des Inhabers.
   if (einsendung) {
     bausteine.push({ art: 'absatz', text: `Ihr Versand: ${versandBezeichnung(vorgang.payload?.versand, kontext.sendIn)}. ${VERPACKUNG_HINWEIS}` });
@@ -178,6 +209,7 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext, schliessp
     ...(leistung ? [['Leistung', leistung] as [string, string]] : []),
     ...terminZeilen(vorgang, kontext.firma),
     ...(autoAnfrage ? autoAnfrageZeilen(vorgang) : []),
+    ...schluesselFuerZeilen(vorgang.payload),
   ];
   if (art === 'bestellung' && vorgang.lines?.length) {
     bausteine.push({ art: 'ueberschrift', text: 'Ihre Bestellung' }, { art: 'felder', zeilen: positionsZeilen(vorgang) });
@@ -208,7 +240,7 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext, schliessp
   if (hinweis) bausteine.push(hinweis);
 
   bausteine.push(
-    { art: 'knopf', href: vorgangsLink(kontext.site, vorgang.id, token), label: einsendung ? 'Stand und Begleitschein ansehen' : 'Stand ansehen' },
+    { art: 'knopf', href: vorgangsLink(kontext.site, vorgang.id, token), label: einsendung ? 'Stand und Begleitschein ansehen' : nachweise.length ? 'Stand ansehen und Nachweis hochladen' : 'Stand ansehen' },
     {
       art: 'absatz',
       text: 'Über diesen persönlichen Link sehen Sie jederzeit Ihre Angaben und den Stand. Bitte geben Sie ihn nicht weiter.',

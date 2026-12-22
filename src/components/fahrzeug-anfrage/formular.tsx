@@ -6,7 +6,7 @@ import { SchluesselFotoFelder } from '@/components/autoschluessel/schluessel-fot
 import { FahrzeugWaehler } from '@/components/fahrzeug-auswahl/fahrzeug-waehler';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { AnredeFeld } from '@/components/forms/anrede';
-import { TextArea, TextInput } from '@/components/forms/controls';
+import { Select, TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AbsendeFehler, RUECKRUF_HREF } from '@/components/forms/hilfe';
@@ -21,7 +21,16 @@ import { Button } from '@/components/ui/button';
 import { Erreichbarkeit as ErreichbarkeitAnzeige } from '@/components/vertrauen/erreichbarkeit';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
-import { ANFRAGE_FORMULAR, ANFRAGE_KLASSEN_DATEN, ERSATZNACHWEISE, FAHRZEUG_ANFRAGE_QUELLE, type FormularKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
+import {
+  ANFRAGE_FORMULAR,
+  ANFRAGE_KLASSEN_DATEN,
+  ERSATZNACHWEISE,
+  FAHRZEUG_ANFRAGE_QUELLE,
+  SCHLUESSEL_FUER,
+  SCHLUESSEL_FUER_FRAGE,
+  type FormularKlasse,
+  type SchluesselFuer,
+} from '@/lib/fahrzeuge/anfrage-klassen';
 import { angabeOhneReihe, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { clearFlow } from '@/lib/flow/use-flow';
 import { telefonLink } from '@/lib/telefon';
@@ -465,6 +474,26 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
                 />
               ))}
             </fieldset>
+          )}
+          {formular.schluesselFuer && (
+            <Field label={`${SCHLUESSEL_FUER_FRAGE} (freiwillig)`}>
+              {({ id, describedBy, invalid }) => (
+                <Select
+                  id={id}
+                  aria-describedby={describedBy}
+                  invalid={invalid}
+                  value={data.schluesselFuer}
+                  onChange={(e) => flow.set('schluesselFuer', e.target.value as SchluesselFuer | '')}
+                >
+                  <option value="">keine Angabe</option>
+                  {Object.entries(SCHLUESSEL_FUER).map(([wert, text]) => (
+                    <option key={wert} value={wert}>
+                      {text}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
           )}
         </div>
       )}

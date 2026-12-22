@@ -98,6 +98,12 @@ export default async function UnterlagenUndDatenschutzPage() {
         </li>
       </ul>
 
+      <h2>Nachweis nachreichen</h2>
+      <p>
+        Fehlt uns zu Ihrem Vorgang noch ein Nachweis, laden Sie ihn auf Ihrer Vorgangsseite hoch. Sie öffnen die Seite
+        über den persönlichen Link in unserer E-Mail. Ohne Nachweis fertigen wir keinen Schlüssel.
+      </p>
+
       {auszug ? (
         <>
           <h2>Wann Dateien bei uns ankommen</h2>

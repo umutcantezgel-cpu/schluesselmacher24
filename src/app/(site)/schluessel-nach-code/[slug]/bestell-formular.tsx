@@ -18,10 +18,11 @@ import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { Kaufbox } from '@/components/shop/kaufbox';
 import { KaufLeiste } from '@/components/shop/kauf-leiste';
 import { LEERE_SCHLUESSELFOTOS, SchluesselFotoFelder, type SchluesselFotos } from '@/components/autoschluessel/schluessel-fotos';
-import { KartenNachweis, LEERE_KARTENFOTOS, fehlendeKartenseiten, type KartenFotos } from '@/components/forms/karten-nachweis';
+import { feldFokussieren } from '@/components/forms/feld-fehler';
+import { KartenNachweis, LEERE_KARTENFOTOS, fehlendeKartenseiten, kartenAlsUploads, kartenFrageFeld, type KartenFotos } from '@/components/forms/karten-nachweis';
 import { alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { aktuelleFelder, hatNutzbareDatei, mitUploadHinweis, uploadGescheitert } from '@/components/forms/upload-stand';
-import { SCHLUESSEL_STECKPLAETZE, codeVerlangtKarte, type KartenAntwort } from '@/lib/wege/nachweis';
+import { KARTENANTWORT_FEHLT, SCHLUESSEL_STECKPLAETZE, codeFragtKarte, codeVerlangtKarte, type KartenAntwort } from '@/lib/wege/nachweis';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphWarenkorb } from '@/components/visual/glyphen/warenkorb';
 import { LiveSchluessel } from '@/components/visual/interaktiv/live-schluessel';
@@ -57,7 +58,8 @@ export interface BestellFormularProps {
  *
  * Aufbau wie eine Kaufbox (A-110, Plan E1-06): Preis je Stück oben, Staffel,
  * Codefeld, bei Briefkästen der Haftungshinweis (REQ-21), drei empfohlene
- * Schlüsselfotos (REQ-16) und Sicherungskarte (REQ-18, R13), dann Stückzahl und Knopf.
+ * Schlüsselfotos (REQ-16) und die Pflichtfrage nach der Sicherungskarte (REQ-18, E-06, R13), dann Stückzahl
+ * und Knopf.
  */
 export function BestellFormular({
   line,
@@ -74,6 +76,8 @@ export function BestellFormular({
   const [fotos, setFotos] = useState<SchluesselFotos>(LEERE_SCHLUESSELFOTOS);
   const [karte, setKarte] = useState<KartenFotos>(LEERE_KARTENFOTOS);
   const [kartenAntwort, setKartenAntwort] = useState<KartenAntwort>('');
+  /** Der Knopf wurde ohne Antwort auf die Kartenfrage gedrückt: Die Meldung steht dann an der Frage (E-06). */
+  const [frageGeprueft, setFrageGeprueft] = useState(false);
   const [added, setAdded] = useState(false);
 
   // Kennungen für Box, Kaufleiste und die Verknüpfung von Knopf und Sperrgrund (A-110).
@@ -131,6 +135,7 @@ export function BestellFormular({
   const mitFotos = line.photoUpload !== 'nein';
   const karteVerlangt = codeVerlangtKarte(line);
   const karteNoetig = karteVerlangt || kartenAntwort === 'ja';
+  const antwortFehlt = codeFragtKarte(line) && kartenAntwort === '';
   // Beide Seiten der Karte; ein gescheiterter Upload zählt nicht (FA-QA-01-UPLOAD).
   const karteFehlt = karteNoetig ? fehlendeKartenseiten(karte) : undefined;
   const fotoHinweis = mitFotos && codeValid && !Object.values(fotos).some(hatNutzbareDatei);
@@ -152,8 +157,11 @@ export function BestellFormular({
     0,
   );
 
-  const canSubmit = codeValid && !karteFehlt;
+  const canSubmit = codeValid && !karteFehlt && !antwortFehlt;
   const nurNachweisFehlt = codeValid && Boolean(karteFehlt);
+  // Es fehlt nur die Antwort: Der Knopf bleibt bedienbar und führt zur Frage (E-06).
+  const nurAntwortFehlt = codeValid && antwortFehlt;
+  const frageFeld = kartenFrageFeld(`foto-${line.slug}`);
 
   useEffect(() => {
     if (!added || !scrollZiel.current) return;
@@ -165,6 +173,11 @@ export function BestellFormular({
     const ausLeiste = leisteAusgeloest.current;
     leisteAusgeloest.current = false;
     setTouched(true);
+    if (nurAntwortFehlt) {
+      setFrageGeprueft(true);
+      feldFokussieren(frageFeld);
+      return;
+    }
     if (!canSubmit) return;
 
     // Laufende Uploads abschließen, damit Kennung und Schlüssel mitgehen.
@@ -179,13 +192,7 @@ export function BestellFormular({
       ...SCHLUESSEL_STECKPLAETZE.flatMap((platz) =>
         fotosJetzt[platz].map((datei) => ({ id: datei.id, ...alsUpload(datei, 'schluesselfoto', platz), uploadedAt })),
       ),
-      ...(karteNoetig
-        ? [...karteJetzt.vorderseite, ...karteJetzt.rueckseite].map((datei) => ({
-            id: datei.id,
-            ...alsUpload(datei, 'sicherungskarte', 'sicherungskarte'),
-            uploadedAt,
-          }))
-        : []),
+      ...(karteNoetig ? kartenAlsUploads(karteJetzt) : []),
     ];
 
     addCodeKey({
@@ -195,7 +202,7 @@ export function BestellFormular({
       unitPriceCents,
       photoRefs,
       // Die Antwort geht mit in den Vorgang: Der Server prüft bei „ja“ beide Seiten, „Weiß ich nicht“ klärt die Werkstatt.
-      ...(!karteVerlangt && kartenAntwort ? { sicherungskarte: kartenAntwort } : {}),
+      ...(kartenAntwort ? { sicherungskarte: kartenAntwort } : {}),
     });
 
     setCode(normalized);
@@ -222,9 +229,18 @@ export function BestellFormular({
   // Warum der Knopf gesperrt ist; über `aria-describedby` mit dem Knopf verknüpft (A-110).
   const sperrgrund = canSubmit
     ? undefined
-    : codeValid
-      ? mitUploadHinweis(karteFehlt ?? '', uploadGescheitert(karte.vorderseite, karte.rueckseite))
-      : 'Bitte tragen Sie zuerst den Schlüsselcode ein.';
+    : !codeValid
+      ? 'Bitte tragen Sie zuerst den Schlüsselcode ein.'
+      : antwortFehlt
+        ? KARTENANTWORT_FEHLT
+        : mitUploadHinweis(karteFehlt ?? '', uploadGescheitert(karte.vorderseite, karte.rueckseite));
+
+  /** Wohin die Kaufleiste führt, solange noch etwas fehlt. */
+  const sprung = nurAntwortFehlt
+    ? { text: 'Frage beantworten', zielId: frageFeld, fokusId: frageFeld }
+    : nurNachweisFehlt
+      ? { text: 'Nachweis ergänzen', zielId: nachweisBereichId, fokusId: nachweisBereichId }
+      : { text: 'Code eingeben', zielId: boxId, fokusId: codeFeldId };
 
   const preisText = formatCents(unitPriceCents);
 
@@ -245,6 +261,7 @@ export function BestellFormular({
         markDirty();
       }}
       bereichId={nachweisBereichId}
+      fehler={frageGeprueft && antwortFehlt ? KARTENANTWORT_FEHLT : undefined}
     />
   );
 
@@ -283,7 +300,7 @@ export function BestellFormular({
             size="lg"
             fullWidth
             onClick={handleAdd}
-            disabled={!canSubmit}
+            disabled={!canSubmit && !nurAntwortFehlt}
             aria-describedby={[sperrgrund && sperrId, briefkasten && briefkastenId].filter(Boolean).join(' ') || undefined}
           >
             <GlyphWarenkorb size={18} />
@@ -427,15 +444,15 @@ export function BestellFormular({
       />
 
       {/* Feste Kaufleiste am Smartphone (A-110, E1-07): zeigt sich, solange der Knopf der Box nicht im Bild ist */}
-      {/* Fehlt bei gültigem Code nur noch der Pflichtnachweis, führt die Leiste dorthin statt zum Codefeld (R13, A-110). */}
+      {/* Fehlt bei gültigem Code nur noch Antwort oder Pflichtnachweis, führt die Leiste dorthin statt zum Codefeld (R13, E-06). */}
       <KaufLeiste
         knopfId={knopfId}
-        zielId={nurNachweisFehlt ? nachweisBereichId : boxId}
+        zielId={sprung.zielId}
         preis={preisText}
         preisZusatz="je Stück"
         aktion={canSubmit ? { text: 'In den Warenkorb', ausfuehren: leisteAusfuehren } : undefined}
-        sprungText={nurNachweisFehlt ? 'Nachweis ergänzen' : 'Code eingeben'}
-        fokusId={nurNachweisFehlt ? nachweisBereichId : codeFeldId}
+        sprungText={sprung.text}
+        fokusId={sprung.fokusId}
       />
     </div>
   );

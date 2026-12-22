@@ -121,8 +121,9 @@ export default async function BerechtigungsnachweisPage() {
       </p>
       <ul>
         <li>
-          <strong>Schlüssel nach Code:</strong> Bei Codelinien mit geschütztem Profil laden Sie bei der Bestellung ein Foto
-          der Sicherungskarte hoch.
+          <strong>Schlüssel nach Code:</strong> Bei Codelinien mit geschütztem Profil laden Sie bei der Bestellung beide
+          Seiten der Sicherungskarte hoch. Bei den übrigen Linien fragen wir, ob es eine Karte gibt. Wissen Sie es nicht,
+          wählen Sie „Weiß ich nicht“. Wir prüfen das vor der Fertigung.
         </li>
         <li>
           <strong>Schlüssel nach Vorlage:</strong> Im Formular fragen wir, ob es zu Ihrem Schlüssel eine Sicherungskarte

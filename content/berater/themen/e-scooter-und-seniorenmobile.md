@@ -10,8 +10,8 @@ stichworte: e-scooter schlüssel, schlüssel e-scooter, zündschloss, schloss am
 E-Scooter werden nicht zugelassen und haben deshalb keinen Fahrzeugschein. Als Nachweis genügt zum Beispiel die Betriebserlaubnis oder Datenbestätigung, die Versicherungsbescheinigung oder der Kaufbeleg. Dazu fotografieren Sie das Typenschild mit Hersteller und Fahrzeugidentifizierungsnummer. Sie können die Nummer auch eintippen. Hat Ihr Fahrzeug kein Typenschild, sagen Sie es uns in der Anfrage.
 
 ## Welches Schloss gemeint ist
-<!-- quelle: src/app/(site)/e-scooter/page.tsx -->
-Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. Schreiben Sie in die Beschreibung, für welches Schloss Sie den Schlüssel brauchen.
+<!-- quelle: src/lib/fahrzeuge/anfrage-klassen.ts -->
+Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. In der Anfrage können Sie auswählen, wozu der Schlüssel gehört: Zündschloss, Akku oder Anderes. Die Angabe ist freiwillig.
 
 ## Was der Nachweis zeigen muss
 <!-- quelle: src/lib/fahrzeuge/anfrage-klassen.ts -->

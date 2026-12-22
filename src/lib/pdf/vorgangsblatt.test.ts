@@ -106,6 +106,14 @@ describe('vorgangsblattInhalt', () => {
     expect(html).toContain('Roller, Mofa oder Moped, mit Versicherungskennzeichen');
   });
 
+  it('nennt den Stand des Nachweises im Kopf, ohne Stand keine Zeile (E-07)', () => {
+    const mit = vorgang({ nachweis: 'liegt-vor' });
+    const kopf = vorgangsblattInhalt({ vorgang: mit, firma: echteEinstellungen().company, jetzt: JETZT }).kopf;
+    expect(kopf.find((z) => z.name === 'Nachweis')?.wert).toBe('liegt vor, bitte prüfen');
+    expect(vorgangsblattHtml({ vorgang: mit, nonce: 'n', jetzt: JETZT })).toContain('<th>Nachweis</th><td>liegt vor, bitte prüfen</td>');
+    expect(blatt.kopf.some((z) => z.name === 'Nachweis')).toBe(false);
+  });
+
   it('hat für jeden Status einen nächsten Schritt', () => {
     for (const status of STATUS_REIHENFOLGE) expect(NAECHSTER_SCHRITT[status].length, status).toBeGreaterThan(5);
   });

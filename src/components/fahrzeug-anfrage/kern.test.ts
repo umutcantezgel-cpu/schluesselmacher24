@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ANFRAGE_FORMULAR, ANFRAGE_KLASSEN_DATEN, FORMULAR_KLASSEN, fahrzeugklasseText } from '@/lib/fahrzeuge/anfrage-klassen';
+import { ANFRAGE_FORMULAR, ANFRAGE_KLASSEN_DATEN, FORMULAR_KLASSEN, fahrzeugklasseText, type FormularKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
 import { LIEFERLAND } from '@/lib/kasse';
 import { fehlendeFahrzeugUnterlagen } from '@/lib/server/unterlagen-pflicht';
 
@@ -68,6 +68,8 @@ describe('Klassendaten der gemeinsamen Anfrage (FA-KERN-02B)', () => {
     // Katalogsuche nur für Krafträder, Chip-Frage für Motorrad, Roller und „nicht gefunden“.
     expect(FORMULAR_KLASSEN.filter((k) => ANFRAGE_FORMULAR[k].katalog === 'kraftrad')).toEqual(['motorrad', 'roller']);
     expect(FORMULAR_KLASSEN.filter((k) => ANFRAGE_FORMULAR[k].chip)).toEqual(['motorrad', 'roller', 'nicht-gefunden']);
+    // „Wozu gehört der Schlüssel?“ nur dort, wo er auch zum Akku gehören kann (E-16).
+    expect(FORMULAR_KLASSEN.filter((k) => ANFRAGE_FORMULAR[k].schluesselFuer)).toEqual(['e-scooter', 'seniorenmobil']);
   });
 
   it('nennt die Klasse für Admin und Vorgangsblatt nur bei der gemeinsamen Anfrage', () => {
@@ -249,6 +251,22 @@ describe('Absenden', () => {
       schluesselnummer: 'K 1',
       keinSchluesselMehr: true,
     });
+  });
+
+  it('nimmt „Wozu gehört der Schlüssel?“ freiwillig auf, nur bei E-Scooter und Seniorenmobil (E-16)', () => {
+    const zeile = (klasse: FormularKlasse, daten: FahrzeugAnfrageDaten) =>
+      zusammenfassung(klasse, daten).flatMap((a) => a.rows).find((r) => r.label === 'Schlüssel gehört zu')?.value;
+    for (const klasse of ['e-scooter', 'seniorenmobil'] as const) {
+      const mit: FahrzeugAnfrageDaten = { ...MOTORRAD, schluesselFuer: 'akku' };
+      expect(payloadAus(klasse, mit)).toMatchObject({ schluesselFuer: 'akku' });
+      expect(zeile(klasse, mit)).toBe('Akku');
+      // Ohne Angabe: Der Schritt bleibt gültig, die Nutzlast ohne Feld, die Zusammenfassung sagt es.
+      expect(schrittGueltig(klasse, { ...MOTORRAD, transponder: '' }, 'schluessel')).toBe(true);
+      expect(payloadAus(klasse, MOTORRAD)).not.toHaveProperty('schluesselFuer');
+      expect(zeile(klasse, MOTORRAD)).toBe('keine Angabe');
+    }
+    expect(payloadAus('motorrad', { ...MOTORRAD, schluesselFuer: 'akku' })).not.toHaveProperty('schluesselFuer');
+    expect(zeile('motorrad', { ...MOTORRAD, schluesselFuer: 'akku' })).toBeUndefined();
   });
 
   it('schickt nur die Dateien der Pflichtliste, je mit Kategorie und Steckplatz', () => {

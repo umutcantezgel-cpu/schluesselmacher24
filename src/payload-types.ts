@@ -230,6 +230,10 @@ export interface Vorgaenge {
     | 'abgeschlossen'
     | 'storniert';
   /**
+   * Berechtigungsnachweis: Fahrzeugschein, Berechtigungsnachweis oder Sicherungskarte. Bei „fehlt“ kann der Kunde auf seiner Vorgangsseite hochladen; danach steht hier „liegt vor, bitte prüfen“ und das Team bekommt eine Mail. Nach der Prüfung auf „geprüft“ setzen. Ist etwas unlesbar oder fehlt noch etwas, wieder auf „fehlt“ setzen und den Status „Wartet auf Kunde“ wählen: Die Mail enthält dann einen neuen persönlichen Link zum Hochladen. Leer: kein Nachweis nötig.
+   */
+  nachweis?: ('fehlt' | 'liegt-vor' | 'geprueft') | null;
+  /**
    * Hauptzentrale und Eigenbereich: Anzahlung, Rest beim Termin. Partnernetzwerk: Gesamtbetrag vor der Vermittlung. Ändern nur mit Begründung (steht danach in den Notizen).
    */
   auftragsweg?: ('hauptzentrale' | 'eigenbereich' | 'partner') | null;
@@ -3013,6 +3017,7 @@ export interface VorgaengeSelect<T extends boolean = true> {
   telefonterminHinweis?: T;
   fahrzeugklasse?: T;
   status?: T;
+  nachweis?: T;
   auftragsweg?: T;
   auftragswegGrund?: T;
   kundeInformieren?: T;

@@ -21,6 +21,8 @@ interface CartState {
     /** Antwort zur Sicherungskarte (REQ-18). */
     sicherungskarte?: CodePosition['sicherungskarte'];
   }) => void;
+  /** Antwort zur Sicherungskarte an einer liegenden Position nachtragen, bei „ja“ mit beiden Kartenseiten (E-06). */
+  setKartenAntwort: (uid: string, antwort: NonNullable<CodePosition['sicherungskarte']>, kartenfotos: UploadRef[]) => void;
   addCylinderOrder: (draft: CylinderOrderDraft, unitPriceCents: number, note?: string) => void;
   /** BKS PZ 88: Einzel- oder Gleichschließung als eine Position (Paket B28-PZ88-01, REQ-22). */
   addPz88: (bestellung: Pz88Bestellung, unitPriceCents: number) => void;
@@ -106,6 +108,21 @@ export const useCartStore = create<CartState>()(
             ],
           };
         }),
+
+      setKartenAntwort: (uid, antwort, kartenfotos) =>
+        set((state) => ({
+          items: state.items.map((i) =>
+            i.uid === uid && i.kind === 'code-schluessel'
+              ? {
+                  ...i,
+                  sicherungskarte: antwort,
+                  // Der freie Text früherer Körbe und alte Kartenfotos gelten nicht mehr.
+                  note: undefined,
+                  photoRefs: [...i.photoRefs.filter((foto) => foto.category !== 'sicherungskarte'), ...kartenfotos],
+                }
+              : i,
+          ),
+        })),
 
       addCylinderOrder: (draft, unitPriceCents, note) =>
         set((state) => ({

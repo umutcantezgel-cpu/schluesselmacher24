@@ -5,10 +5,9 @@ import Link from 'next/link';
 import { FahrzeugSuche, type FahrzeugWahl, type KatalogStatus } from '@/components/autoschluessel/fahrzeug-suche';
 import { anfrageHref, fahrzeugZiel, type KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
 import { MarkeModellAuswahl } from '@/components/fahrzeug-auswahl/auswahl';
+import { FeldFehler } from '@/components/forms/feld-fehler';
 import { OptionCard } from '@/components/forms/option-card';
 import type { VehicleMake } from '@/lib/types';
-
-import { FeldFehler } from './feld-fehler';
 
 export interface SchrittFahrzeugProps {
   makes: VehicleMake[];

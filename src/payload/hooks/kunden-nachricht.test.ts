@@ -4,9 +4,10 @@ import { mailVerlaufText, MAILTEXT_HOECHSTENS, sendeVorlage } from '../../lib/ma
 import { NACHRICHT_GRENZEN, NACHRICHT_MELDUNG, NACHRICHT_VORLAGEN, nachrichtPruefen, vorlageFuer } from '../../lib/mail/nachricht-vorlagen';
 import { kundenNachricht } from '../../lib/mail/vorlagen/nachricht';
 import { vorgangZuSeite } from '../../lib/data/payload-mapping';
+import { hashToken } from '../../lib/server/access-token';
 import type { Vorgaenge } from '../../payload-types';
 
-import { MELDUNG_BETRIEB_NICHT_FREI, MELDUNG_NICHT_ANGENOMMEN, MELDUNG_NUR_MODELL_A, MELDUNG_OHNE_BETRIEB, kundenNachrichtHandler } from './kunden-nachricht';
+import { MELDUNG_BETRIEB_NICHT_FREI, MELDUNG_HOCHLADEN_ABSATZ, MELDUNG_KEIN_HOCHLADEN, MELDUNG_NICHT_ANGENOMMEN, MELDUNG_NUR_MODELL_A, MELDUNG_OHNE_BETRIEB, kundenNachrichtHandler } from './kunden-nachricht';
 
 /* FA-KERN-05: Nachricht an den Kunden aus dem Vorgang mit Mailverlauf. Resend nur als Attrappe über einen
  * nachgebildeten `fetch` (G5), erfundene Testdaten (G4). */
@@ -150,6 +151,41 @@ describe('Nachricht an den Kunden', () => {
     expect(gesendet).toHaveLength(0);
     expect(update).not.toHaveBeenCalled();
     expect((await versuch(FREI, { status: 'termin-bestaetigt' })).status).toBe(200);
+  });
+
+  it('„Unterlagen fehlen“ schickt einen neuen persönlichen Link zum Hochladen und setzt den Nachweis auf „fehlt“ (E-07)', async () => {
+    const vorlage = vorlageFuer('unterlagen-fehlen', 'SM24-B-2026-0061')!;
+    const antwort = await kundenNachrichtHandler(req(vorlage));
+    expect(antwort.status).toBe(200);
+    const link = /\/bestellung\/61\?t=([\w-]+)/.exec(gesendet[0].text);
+    expect(link).not.toBeNull();
+    expect(gesendet[0].text).toContain('Nachweis hochladen');
+    expect(gesendet[0].text).not.toContain('{hochladen}');
+    expect(gesendet[0].text).not.toMatch(/Antwort auf diese E-Mail/);
+    const daten = update.mock.calls[0][0].data as Partial<Vorgaenge>;
+    expect(daten).toMatchObject({ nachweis: 'fehlt', zugriffsHash: hashToken(link![1]) });
+    expect(daten.notizen?.at(-1)?.text).toBe('Nachweis: Der Kunde kann über einen neuen persönlichen Link hochladen; der bisherige gilt nicht mehr.');
+    // Der Link-Schlüssel steht nicht im gespeicherten Mailverlauf.
+    expect(JSON.stringify(daten.mails)).not.toContain(link![1]);
+  });
+
+  it('behält den bisherigen Link, wenn die Mail mit dem Hochladen scheitert (E-07)', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ message: 'kaputt' }), { status: 500 })));
+    expect((await kundenNachrichtHandler(req(vorlageFuer('unterlagen-fehlen', 'x')!))).status).toBe(502);
+    const daten = update.mock.calls[0][0].data as Partial<Vorgaenge>;
+    expect(daten).not.toHaveProperty('zugriffsHash');
+    expect(daten).not.toHaveProperty('nachweis');
+  });
+
+  it('lehnt {hochladen} mitten im Satz und an einem erledigten Vorgang ab, bevor etwas hinausgeht (E-07)', async () => {
+    const fehler = async (body: unknown, doc = vorgang()) => {
+      const antwort = await kundenNachrichtHandler(req(body, MITARBEITER, doc));
+      return { status: antwort.status, error: ((await antwort.json()) as { error?: string }).error };
+    };
+    expect(await fehler({ betreff: 'a', text: 'Hier: {hochladen}' })).toEqual({ status: 400, error: MELDUNG_HOCHLADEN_ABSATZ });
+    expect(await fehler(vorlageFuer('unterlagen-fehlen', 'x')!, vorgang({ status: 'abgeschlossen' }))).toEqual({ status: 400, error: MELDUNG_KEIN_HOCHLADEN });
+    expect(gesendet).toHaveLength(0);
+    expect(update).not.toHaveBeenCalled();
   });
 
   it('prüft Anmeldung, Rolle, Eingabe und Mailanbindung, bevor etwas hinausgeht', async () => {

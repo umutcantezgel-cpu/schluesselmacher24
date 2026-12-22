@@ -24,3 +24,7 @@ Zum Programmieren und Anlernen brauchen wir Ihr Fahrzeug, per Versand geht das n
 ## Ihr Nachweis beim Termin
 <!-- quelle: src/app/(site)/autoschluessel/nachmachen/page.tsx -->
 Sie zeigen uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.
+
+## Fahrzeugschein nachreichen
+<!-- quelle: src/app/(site)/autoschluessel/anfrage/unterlagen-pruefung.ts -->
+Haben Sie den Fahrzeugschein gerade nicht zur Hand, senden Sie die Anfrage ohne ihn ab und wählen, dass Sie ihn nachreichen. Sie laden ihn später über Ihren persönlichen Link hoch. Er steht in der E-Mail, die Sie nach dem Absenden bekommen. Ohne Fahrzeugschein und Berechtigungsnachweis fertigen wir keinen Schlüssel.

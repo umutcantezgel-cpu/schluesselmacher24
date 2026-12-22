@@ -206,11 +206,25 @@ describe('Kostenlose Autoschlüssel-Anfrage (REQ-08 bis REQ-11)', () => {
     expect(kunde(offen).text).toContain('Bitte reichen Sie noch nach');
     expect(kunde(offen).text).toContain('Zulassungsbescheinigung Teil I (Fahrzeugschein)');
     expect(kunde(offen).text).toContain('Ohne diesen Nachweis fertigen wir keinen Schlüssel.');
+    // Hochladen statt Antworten (E-07): Der Knopf führt auf die Vorgangsseite.
+    expect(kunde(offen).text).toMatch(/Laden Sie die Datei .*persönlichen Link.* hoch/);
+    expect(kunde(offen).text).toContain(`Stand ansehen und Nachweis hochladen:\n${SITE}/bestellung/42?t=${TOKEN}`);
+    expect(kunde(offen).text).not.toContain('Antworten Sie dafür');
     expect(team(offen).text).toContain('Fahrzeugschein: Nachweis fehlt, vor der Fertigung anfordern');
     // Liegt der Fahrzeugschein vor, steht nichts davon in den Mails.
     for (const v of [anfrage(), anfrage({ unterlagenNachreichen: true })]) {
       expect(kunde(v).text).not.toContain('reichen Sie noch nach');
       expect(team(v).text).not.toContain('Nachweis fehlt');
+    }
+  });
+
+  it('nennt Kunde und Team, wozu der Schlüssel gehört, nur bei der Fahrzeug-Anfrage und nur mit Angabe (E-16)', () => {
+    const scooter = (payload: Record<string, unknown>) => anfrage({ quelle: 'fahrzeug-anfrage', klasse: 'e-scooter', ...payload });
+    for (const mail of [kunde(scooter({ schluesselFuer: 'akku' })), team(scooter({ schluesselFuer: 'akku' }))]) {
+      expect(mail.text).toContain('Schlüssel gehört zu: Akku');
+    }
+    for (const v of [scooter({}), scooter({ schluesselFuer: 'http://boese.example' }), anfrage({ schluesselFuer: 'akku' })]) {
+      expect(kunde(v).text + team(v).text).not.toMatch(/Schlüssel gehört zu|boese/);
     }
   });
 

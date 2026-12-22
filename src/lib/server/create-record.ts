@@ -14,6 +14,7 @@ import {
   type VorgangsAenderung,
 } from '@/lib/data';
 import { AnlageAbgelehntFehler } from '@/lib/data/anlage-abgelehnt';
+import { nachweisBeimAnlegen } from '@/lib/nachweis/stand';
 import { buchungsOrt } from '@/lib/terminort';
 import { createPayment, storageStatus } from '@/lib/integrations';
 import { quoteCarKeyService } from '@/lib/pricing';
@@ -30,6 +31,7 @@ import type {
   BusinessRecord,
   ContactDetails,
   KeyKind,
+  NachweisStand,
   OrderLine,
   OrderTotals,
   PriceQuote,
@@ -80,6 +82,8 @@ export interface TrustedRecordInput {
    * zusätzlich auf sie. Nur Server-Code setzt diese Angabe, nie der Browser.
    */
   dateienUebernehmen?: UploadRef[];
+  /** Schon geprüfter Nachweis der Anfrage, aus der dieser Termin entsteht (E-07); sonst ergibt er sich aus den Unterlagen. */
+  nachweis?: NachweisStand;
   /**
    * Bindung an einen bestehenden Vorgang, geprüft und verknüpft in derselben Transaktion wie die Anlage
    * (B28-AUTO-01B: höchstens ein laufender Termin je Freigabe). Lehnt `pruefen` ab, meldet `createRecord` den
@@ -207,6 +211,16 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
         lines: input.lines,
         totals: input.totals,
         consents: input.consents,
+        // Vor der Zuordnung zählt keine neue Datei; dateienZuordnen setzt den Stand danach noch einmal.
+        nachweis:
+          input.nachweis
+          ?? nachweisBeimAnlegen({
+            kind: input.kind,
+            area: input.area,
+            payload: input.payload,
+            uploads: input.dateienUebernehmen ?? [],
+            createdAt: timestamp,
+          }),
         ...(input.auftragsweg ? { auftragsweg: input.auftragsweg } : {}),
         ...(input.remainder ? { remainder: input.remainder } : {}),
       }),
@@ -563,7 +577,8 @@ async function dateienZuordnen(
       return verweis && ids.has(verweis.id) ? { ...upload, storageKey: verweis.id } : upload;
     });
     if (zugeordnet.length < uploads.length) notices.push(DATEIEN_NICHT_ZUGEORDNET);
-    return (await vorgangDateienSetzen(saved.id, zugeordnet, vermerkt)) ?? saved;
+    const nachweis = nachweisBeimAnlegen({ ...saved, uploads: vermerkt });
+    return (await vorgangDateienSetzen(saved.id, zugeordnet, vermerkt, nachweis)) ?? saved;
   } catch (error) {
     console.error('[vorgang] Dateien nicht zugeordnet', error);
     notices.push(DATEIEN_NICHT_ZUGEORDNET);

@@ -18,6 +18,7 @@ import { aufstellungZeilen, preisAufstellung } from '@/lib/zylindersystem/kern';
 import { LIEFERLAND, istMassbestellung, istSonderanfertigung } from '@/lib/kasse';
 import { korbSperre } from '@/lib/korb-sperre';
 import { standardPreisdaten, varianteBezeichnung, varianteNachId, zusatzschluesselText } from '@/lib/varianten';
+import { KARTEN_LABEL_KORB } from '@/lib/wege/nachweis';
 import { aktionMelden } from '@/lib/statistik';
 import type {
   Cart,
@@ -207,7 +208,9 @@ export function KasseFormular({
   const mitAnfertigung = positionen.some(istSonderanfertigung);
   const mitMassen = positionen.some(istMassbestellung);
   // Die Schublade führt direkt hierher: Was der Warenkorb sperrt, steht vor dem Ausfüllen da, nicht erst nach dem Absenden.
-  const gesperrt = items.some((item) => korbSperre(item, { codeLines, standardArticles, catalog, pz88, magtec }) !== null);
+  const sperren = items.map((item) => korbSperre(item, { codeLines, standardArticles, catalog, pz88, magtec })).filter((sperre) => sperre !== null);
+  /** Es fehlt nur die Antwort zur Sicherungskarte (E-06): Der Schlüssel ist bestellbar. */
+  const nurKartenantwort = sperren.length > 0 && sperren.every((sperre) => sperre === 'kartenantwort');
 
   const cart: Cart = useMemo(
     // Der Zeitstempel wird erst beim Absenden auf dem Server gesetzt.
@@ -227,6 +230,7 @@ export function KasseFormular({
           label: line?.name ?? 'Schlüssel nach Code',
           value: `Code ${item.code} · ${item.qty} Stück · ${formatCents(item.unitPriceCents * item.qty)}`,
         });
+        if (item.sicherungskarte) artikel.push({ label: 'Sicherungskarte', value: KARTEN_LABEL_KORB[item.sicherungskarte] });
       } else if (item.kind === 'standard') {
         const article = standardArticles.find((eintrag) => eintrag.id === item.productId);
         const variante = article ? varianteNachId(article, item.variantId) : undefined;
@@ -442,9 +446,9 @@ export function KasseFormular({
     <form onSubmit={absenden} noValidate className="relative grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-gutter lg:col-span-12">
       <SchutzFelder schutz={schutz} />
       <div className="space-y-10 lg:col-span-7">
-        {gesperrt && (
-          <Alert tone="warning" title="Eine Position ist so nicht bestellbar">
-            Bitte prüfen Sie zuerst Ihren{' '}
+        {sperren.length > 0 && (
+          <Alert tone="warning" title={nurKartenantwort ? 'Eine Angabe fehlt noch' : 'Eine Position ist so nicht bestellbar'}>
+            {nurKartenantwort ? 'Bitte beantworten Sie zuerst die Frage nach der Sicherungskarte in Ihrem' : 'Bitte prüfen Sie zuerst Ihren'}{' '}
             <Link href="/warenkorb" className="font-semibold text-accent hover:underline">
               Warenkorb
             </Link>

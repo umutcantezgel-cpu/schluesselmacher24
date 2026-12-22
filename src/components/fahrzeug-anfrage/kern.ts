@@ -12,9 +12,12 @@ import {
   ANFRAGE_KLASSEN_DATEN,
   ERSATZNACHWEISE,
   FAHRZEUG_ANFRAGE_QUELLE,
+  SCHLUESSEL_FUER,
+  SCHLUESSEL_FUER_ZEILE,
   type ErsatznachweisArt,
   type FormularKlasse,
   type RollerNachweis,
+  type SchluesselFuer,
 } from '@/lib/fahrzeuge/anfrage-klassen';
 import { nameMitAnrede } from '@/lib/anrede';
 import { hatNutzbareDatei, uploadGescheitert, type DateiStand } from '@/components/forms/upload-stand';
@@ -59,6 +62,8 @@ export interface FahrzeugAnfrageDaten {
   /** Noch ein Schlüssel da (auch defekt) oder ausdrücklich keiner mehr. */
   schluessel: SchluesselStand | '';
   transponder: TransponderAntwort | '';
+  /** Wozu der Schlüssel gehört, freiwillig (E-16). */
+  schluesselFuer: SchluesselFuer | '';
   /** Art des Ersatznachweises (nur auf dem Ersatzweg). */
   ersatznachweis: ErsatznachweisArt | '';
   /** Fahrzeug-Identifizierungsnummer statt des Typenschild-Fotos. */
@@ -91,6 +96,7 @@ export const INITIAL: FahrzeugAnfrageDaten = {
   schluesselnummer: '',
   schluessel: '',
   transponder: '',
+  schluesselFuer: '',
   ersatznachweis: '',
   fin: '',
   keinTypenschild: false,
@@ -475,6 +481,7 @@ export function zusammenfassung(klasse: FormularKlasse, daten: FahrzeugAnfrageDa
     label: 'Schlüssel',
     value: daten.schluessel === 'keiner' ? 'kein Schlüssel mehr vorhanden' : daten.schluessel === 'vorhanden' ? 'vorhanden, drei Fotos' : 'noch offen',
   });
+  if (formular.schluesselFuer) zeilen.push({ label: SCHLUESSEL_FUER_ZEILE, value: daten.schluesselFuer ? SCHLUESSEL_FUER[daten.schluesselFuer] : 'keine Angabe' });
   zeilen.push({ label: 'Ihr Anliegen', value: daten.beschreibung.trim() || KEIN_ANLIEGEN });
 
   return [
@@ -534,6 +541,7 @@ export function payloadAus(klasse: FormularKlasse, daten: FahrzeugAnfrageDaten):
     ...(klasse === 'roller' && daten.roller ? { roller: daten.roller } : {}),
     ...(klassenDaten.schloss ? { schlossHersteller: daten.schlossHersteller.trim(), schluesselnummer: daten.schluesselnummer.trim() } : {}),
     ...(formular.chip ? { transponder: daten.transponder || 'unklar' } : {}),
+    ...(formular.schluesselFuer && daten.schluesselFuer ? { schluesselFuer: daten.schluesselFuer } : {}),
     ...(ersatz && daten.ersatznachweis ? { ersatznachweis: daten.ersatznachweis } : {}),
     ...(ersatz && klassenDaten.typenschild && finGueltig(fin) ? { fin } : {}),
     ...(ersatz && klassenDaten.typenschild && daten.keinTypenschild ? { keinTypenschild: true } : {}),

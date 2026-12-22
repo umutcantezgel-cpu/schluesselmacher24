@@ -116,7 +116,7 @@ describe('PhotoUpload · Größengrenzen (Vercel: 4,5 MB je Anfrage)', () => {
 
   it('übersetzt eine 413 ohne JSON (Plattformgrenze) in eine verständliche Meldung', () => {
     expect(uploadFehler(413, {})).toBe(MELDUNG_UPLOAD_ZU_GROSS);
-    expect(MELDUNG_UPLOAD_ZU_GROSS).toMatch(/4 MB.*E-Mail/);
+    expect(MELDUNG_UPLOAD_ZU_GROSS).toMatch(/4 MB.*Foto davon/);
     expect(uploadFehler(413, { error: 'Das PDF ist größer als 4 MB.' })).toBe('Das PDF ist größer als 4 MB.');
     expect(uploadFehler(502, {})).toBe('Die Datei konnte nicht hochgeladen werden.');
   });

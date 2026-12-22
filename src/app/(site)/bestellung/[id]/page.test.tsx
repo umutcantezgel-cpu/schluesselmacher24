@@ -22,11 +22,14 @@ vi.mock('@/lib/server/access-token', async (original) => ({
 }));
 
 const { defaults } = await import('@/lib/data/defaults');
+// Mit Dateiablage; der Fall ohne steht im Test.
+const ablage = vi.hoisted(() => ({ configured: true }));
+vi.mock('@/lib/integrations', async (original) => ({ ...(await original<typeof import('@/lib/integrations')>()), storageStatus: () => ablage }));
 vi.mock('@/lib/data', () => ({ getRecord: async () => geladen.vorgang, getSettings: async () => defaults.settings() }));
 
 const { default: BestellungSeite } = await import('./page');
 
-const seite = async (salutation: string | undefined) => {
+const seite = async (salutation: string | undefined, teil: Partial<BusinessRecord> = {}) => {
   geladen.vorgang = {
     id: '42',
     reference: 'SM24-A-2026-0011',
@@ -42,12 +45,14 @@ const seite = async (salutation: string | undefined) => {
     uploads: [],
     internalNotes: [],
     timeline: [],
+    ...teil,
   };
   const element = await BestellungSeite({ params: Promise.resolve({ id: '42' }), searchParams: Promise.resolve({ t: 'schluessel' }) });
   return renderToStaticMarkup(element);
 };
 
 beforeEach(() => {
+  ablage.configured = true;
   geladen.vorgang = undefined;
 });
 
@@ -61,5 +66,44 @@ describe('Vorgangsseite: Name (REQ-58)', () => {
     const html = await seite(anrede);
     expect(html).toContain(`>${name}<`);
     if (anrede === 'Divers') expect(html).not.toContain('Divers');
+  });
+});
+
+describe('Vorgangsseite: Nachweis nachreichen (E-07)', () => {
+  const offen: Partial<BusinessRecord> = { payload: { quelle: 'autoschluessel-anfrage', workingKeys: 1, unterlagenNachreichen: true }, nachweis: 'fehlt' };
+  const bereich = (html: string) => /<section id="nachweis"[\s\S]*?<\/section>/.exec(html)?.[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') ?? null;
+
+  it('nennt den fehlenden Fahrzeugschein und bietet das Hochladen an', async () => {
+    const html = await seite(undefined, offen);
+    expect(bereich(html)).toContain('Uns fehlt noch der Fahrzeugschein (Zulassungsbescheinigung Teil I). Ohne diesen Nachweis fertigen wir keinen Schlüssel.');
+    expect(bereich(html)).toContain('Nachweis absenden');
+    expect(html).toMatch(/<option value="fahrzeugschein" selected="">Fahrzeugschein<\/option>/);
+    expect(html).not.toMatch(/Antworten Sie (dafür|einfach)/);
+  });
+
+  it('„Weiß ich nicht“ zur Sicherungskarte: Der Kunde muss nichts tun (E-06)', async () => {
+    const code: Partial<BusinessRecord> = { kind: 'bestellung', area: 'schluessel-nach-code', payload: { items: [{ sicherungskarte: 'unklar' }] }, nachweis: 'fehlt' };
+    expect(bereich(await seite(undefined, code))).toContain('Sonst müssen Sie nichts tun.');
+    // Fragt das Team ausdrücklich nach, gilt das nicht mehr.
+    expect(bereich(await seite(undefined, { ...code, status: 'wartet-auf-kunde' }))).toContain('Uns fehlt noch die Sicherungskarte');
+  });
+
+  it('nach dem Hochladen: liegt vor, weitere Datei auf Wunsch; nach „geprüft“ und am Ende nichts mehr', async () => {
+    const schein = { id: 'u1', fileName: 's.jpg', sizeBytes: 1, mimeType: 'image/jpeg', uploadedAt: '2026-12-22T10:00:00.000Z', category: 'fahrzeugschein' as const, steckplatz: 'fahrzeugschein' as const, storageKey: '7' };
+    const text = bereich(await seite(undefined, { ...offen, nachweis: 'liegt-vor', uploads: [schein] }));
+    expect(text).toContain('Ihr Nachweis liegt uns vor. Wir prüfen ihn.');
+    expect(text).toContain('Weitere Datei hochladen');
+    expect(text).not.toContain('Nachweis absenden');
+    expect(bereich(await seite(undefined, { ...offen, nachweis: 'geprueft' }))).toBeNull();
+    expect(bereich(await seite(undefined, { ...offen, status: 'storniert' }))).toBeNull();
+    expect(bereich(await seite(undefined))).toBeNull();
+  });
+
+  it('ohne Dateiablage: Weg zur Kontaktseite statt eines Formulars, das nichts annimmt', async () => {
+    ablage.configured = false;
+    const html = await seite(undefined, offen);
+    expect(bereich(html)).toContain('Hier können gerade keine Dateien angenommen werden.');
+    expect(bereich(html)).not.toContain('Nachweis absenden');
+    expect(html).toContain('href="/service-und-termin/kontakt"');
   });
 });

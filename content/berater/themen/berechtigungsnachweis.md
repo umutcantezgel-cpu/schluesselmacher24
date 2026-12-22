@@ -2,7 +2,7 @@
 titel: Berechtigungsnachweis
 stufe: 2
 link: /schluessel-nach-code
-stichworte: berechtigungsnachweis, nachweis, berechtigt, berechtigung schlüssel, sicherungskarte nachweis, fahrzeugschein, vollmacht halter, ausweis, schlüssel nachmachen erlaubt, eigentümer, mieter, geschütztes profil, halter bestätigung
+stichworte: berechtigungsnachweis, nachweis, nachweis nachreichen, nachweis hochladen, unterlagen nachreichen, berechtigt, berechtigung schlüssel, sicherungskarte nachweis, fahrzeugschein, vollmacht halter, ausweis, schlüssel nachmachen erlaubt, eigentümer, mieter, geschütztes profil, halter bestätigung
 ---
 
 ## Warum ein Nachweis nötig ist
@@ -20,6 +20,10 @@ Mit einer Sicherungskarte kann niemand ohne Ihre Zustimmung Nachschlüssel beste
 ## Fahrzeugschlüssel: Ausweis und Fahrzeugschein
 <!-- quelle: src/app/(site)/autoschluessel/nachmachen/page.tsx -->
 Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an.
+
+## Nachweis nachreichen
+<!-- quelle: src/app/(site)/bestellung/[id]/nachweis-bereich.tsx -->
+Fehlt uns zu Ihrem Vorgang noch ein Nachweis, laden Sie ihn auf Ihrer Vorgangsseite hoch. Sie öffnen die Seite über den persönlichen Link in unserer E-Mail. Das geht mit Fahrzeugschein, Berechtigungsnachweis und Sicherungskarte. Ohne diesen Nachweis fertigen wir keinen Schlüssel.
 
 ## Fahrzeug nicht auf Ihren Namen
 <!-- quelle: src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx -->

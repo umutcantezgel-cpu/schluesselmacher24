@@ -5,6 +5,7 @@ import { terminBuchenPfad, terminFreigabeOffen } from '../../lib/autoschluessel-
 import { einstellungenZuSeite, vorgangAenderungZuPayload, vorgangZuSeite } from '../../lib/data/payload-mapping';
 import { EINSENDE_QUELLE } from '../../lib/einsenden/vorgang';
 import { formatCents } from '../../lib/format';
+import { nachweisAnsicht } from '../../lib/nachweis/stand';
 import { auftragErteiltVerlauf, freigabeZahlbar, istFotoanfrage } from '../../lib/foto-freigabe';
 import { kundenVerlauf } from '../../lib/kundenstatus';
 import { antwortAdresse, idempotenzSchluessel, sendeVorlage, vorlagenKontext } from '../../lib/mail/versand';
@@ -65,7 +66,7 @@ const ZAHLUNGSSTAND: Record<string, string> = {
   'teilweise-erstattet': 'Teilweise erstattet',
 };
 
-const veraltet = (grund: string) => `Der Vorgang wurde inzwischen geändert (${grund}). Bitte die Seite neu laden.`;
+export const veraltet = (grund: string) => `Der Vorgang wurde inzwischen geändert (${grund}). Bitte die Seite neu laden.`;
 export const MELDUNG_ZAHLUNG_EINGEGANGEN = veraltet('Zahlung eingegangen');
 export const MELDUNG_TERMIN_FREIGEGEBEN = veraltet('Termin wurde freigegeben');
 
@@ -326,7 +327,17 @@ async function freigabeAngaben(
   status: StatusMitMail,
   settings: Settings | undefined,
   site: string,
-): Promise<{ mail: Pick<StatusMailDaten, 'zahlungsLink' | 'einsendeAnschrift' | 'terminLink'>; hash?: string; notiz?: string }> {
+): Promise<{ mail: Pick<StatusMailDaten, 'zahlungsLink' | 'einsendeAnschrift' | 'terminLink' | 'nachweisLink'>; hash?: string; notiz?: string }> {
+  // Rückfrage bei fehlendem Nachweis (E-07): neuer persönlicher Link, über den der Kunde ihn hochlädt.
+  if (status === 'wartet-auf-kunde' && vorgang.nachweis === 'fehlt' && nachweisAnsicht(vorgang)) {
+    const { createAccessToken } = await import('../../lib/server/access-token');
+    const neu = createAccessToken();
+    return {
+      mail: { nachweisLink: vorgangsLink(site, vorgang.id, neu.token) },
+      hash: neu.hash,
+      notiz: 'Rückfrage mit neuem persönlichem Link zum Hochladen des Nachweises gesendet; der bisherige Link gilt nicht mehr.',
+    };
+  }
   // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): neuer persönlicher Link zur Terminbuchung, auch ohne
   // Online-Zahlung (dann bleibt die Anzahlung nach der Buchung offen, wie im Bestand).
   if (status === 'freigegeben' && terminFreigabeOffen(vorgang)) {

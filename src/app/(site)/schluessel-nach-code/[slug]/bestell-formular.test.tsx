@@ -386,16 +386,17 @@ describe('Drei Schlüsselfotos im Code-Weg (REQ-16)', () => {
     expect(behaelter.querySelector('[data-station]')?.getAttribute('data-pflicht')).toBe('false');
     expect(behaelter.textContent).toContain('Haben Sie keinen Schlüssel mehr? Dann genügt der Code.');
     tippe(codeFeld(), LINIE.codeExample);
+    antworte('nein');
     expect(knopfMitText('In den Warenkorb')?.disabled).toBe(false);
     await inDenWarenkorb();
-    expect(spy.mock.calls[0][0]).toMatchObject({ photoRefs: [] });
-    expect(spy.mock.calls[0][0]).not.toHaveProperty('sicherungskarte');
+    expect(spy.mock.calls[0][0]).toMatchObject({ photoRefs: [], sicherungskarte: 'nein' });
   });
 
   it('die Fotos landen mit Steckplatz, Kennung und Einmal-Schlüssel im Warenkorb', async () => {
     rendern({ line: FREIWILLIG });
     tippe(codeFeld(), LINIE.codeExample);
     for (const platz of ['schluessel-spitze', 'schluessel-vorderseite', 'schluessel-rueckseite']) klicke(`Schlüsselfoto ${platz}`);
+    antworte('nein');
     await inDenWarenkorb();
     const refs = (spy.mock.calls[0][0] as CodeEingabe).photoRefs!;
     expect(refs.map((ref) => ref.steckplatz)).toEqual(['schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze']);
@@ -469,7 +470,9 @@ describe('Sicherungskarte von beiden Seiten (REQ-18, R13)', () => {
 
   it('ohne Kartenpflicht: Frage mit drei Antworten, Plätze erst bei „Ja“, dann beide Pflicht', async () => {
     rendern({ line: FREIWILLIG });
-    const frage = Array.from(behaelter.querySelectorAll('legend')).find((l) => l.textContent === 'Gehört zu Ihrem Schlüssel eine Sicherungskarte?');
+    const frage = Array.from(behaelter.querySelectorAll('legend')).find((l) => l.textContent?.startsWith('Gehört zu Ihrem Schlüssel eine Sicherungskarte?'));
+    expect(frage?.textContent).toContain('(Pflichtangabe)');
+    expect(frage?.closest('fieldset')?.getAttribute('aria-required')).toBe('true');
     expect(frage?.closest('fieldset')?.querySelectorAll('input[type="radio"]')).toHaveLength(3);
     expect(folgtAuf(behaelter.querySelector('[data-station]'), frage)).toBe(true);
     expect(behaelter.textContent).not.toContain(TITEL);
@@ -485,6 +488,37 @@ describe('Sicherungskarte von beiden Seiten (REQ-18, R13)', () => {
     expect(new Set(eingabe.photoRefs!.map((ref) => ref.storageKey)).size).toBe(2);
     // Die Antwort geht als eigenes Feld mit; den Satz für die Werkstatt bildet der Server.
     expect(eingabe.sicherungskarte).toBe('ja');
+  });
+
+  it('ohne Antwort kommt nichts in den Warenkorb: Meldung an der Frage und Fokus auf die erste Antwort (E-06)', async () => {
+    rendern({ line: FREIWILLIG });
+    // Ohne gültigen Code bleibt der Knopf gesperrt und nennt zuerst den Code.
+    expect(knopfMitText('In den Warenkorb')?.disabled).toBe(true);
+    tippe(codeFeld(), LINIE.codeExample);
+    expect(knopfMitText('In den Warenkorb')?.disabled).toBe(false);
+    expect(sperrgrund()).toContain('Bitte beantworten Sie die Frage nach der Sicherungskarte.');
+    expect(behaelter.querySelector('[role="alert"]')).toBeNull();
+    await inDenWarenkorb();
+    expect(spy).not.toHaveBeenCalled();
+    const frage = behaelter.querySelector('fieldset[role="radiogroup"]')!;
+    expect(frage.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(frage.getAttribute('aria-describedby')!)?.textContent).toContain('wählen Sie „Weiß ich nicht“');
+    expect(document.activeElement).toBe(frage.querySelector('input[type="radio"]'));
+    antworte('unklar');
+    expect(behaelter.querySelector('[role="alert"]')).toBeNull();
+    expect(sperrgrund()).toBe('');
+    await inDenWarenkorb();
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('die Kaufleiste führt ohne Antwort zur Frage (E-06)', () => {
+    rendern({ line: FREIWILLIG });
+    kaufknopfAusDemBild();
+    tippe(codeFeld(), LINIE.codeExample);
+    const leiste = behaelter.querySelector<HTMLElement>('.sm24-eigene-leiste');
+    expect(knopfMitText('In den Warenkorb', leiste)).toBeUndefined();
+    act(() => knopfMitText('Frage beantworten', leiste)?.click());
+    expect(document.activeElement).toBe(behaelter.querySelector('fieldset[role="radiogroup"]'));
   });
 
   it('„Weiß ich nicht“ hält nicht auf und geht als Antwort mit; Kartenfotos eines früheren „Ja“ bleiben draußen', async () => {
@@ -518,6 +552,7 @@ describe('Haftungshinweis bei Briefkasten-Aufklebern (REQ-21)', () => {
     expect(folgtAuf(kasten, knopf)).toBe(true);
     // Vorleseprogramme hören ihn auch am Knopf, wenn nichts mehr gesperrt ist.
     act(() => tippe(feld as HTMLInputElement, BRIEFKASTEN.codeExample));
+    antworte('nein');
     expect(knopf?.disabled).toBe(false);
     expect(sperrgrund()).toContain(TEXT);
   });

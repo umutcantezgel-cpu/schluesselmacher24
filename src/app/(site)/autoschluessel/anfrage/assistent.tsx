@@ -13,6 +13,7 @@ import { Alert } from '@/components/ui/alert';
 import { InfoTip } from '@/components/ui/info-tip';
 import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { FlowShell } from '@/components/flow/flow-shell';
+import { FeldFehler, feldFokussieren } from '@/components/forms/feld-fehler';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { Field } from '@/components/forms/field';
 import { TextInput } from '@/components/forms/controls';
@@ -38,7 +39,6 @@ import { AnfrageBestaetigung } from '@/components/autoschluessel/anfrage-bestaet
 import { SchluesselartZeichnung } from '@/components/visual/schluesselart-zeichnung';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { ausserhalbDerRegion, ausserhalbHinweis } from '@/lib/terminort';
-import { FeldFehler, feldFokussieren } from './feld-fehler';
 import { HilfeBeiUnterlagen } from './hilfe-unterlagen';
 import { leistungenFuer, vorgewaehlteLeistung, type AndererWeg } from './leistung-vorwahl';
 import { SchrittAbsenden } from './schritt-absenden';

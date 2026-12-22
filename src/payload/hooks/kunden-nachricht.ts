@@ -3,8 +3,11 @@ import type { Endpoint, PayloadRequest } from 'payload';
 import { auftragswegVon } from '../../lib/auftragsweg';
 import { vorgangZuSeite } from '../../lib/data/payload-mapping';
 import { antwortAdresse, idempotenzSchluessel, sendeVorlage, vorlagenKontext } from '../../lib/mail/versand';
-import { BETRIEB_PLATZHALTER, betriebEinsetzen, nachrichtPruefen } from '../../lib/mail/nachricht-vorlagen';
+import { BETRIEB_PLATZHALTER, HOCHLADEN_PLATZHALTER, betriebEinsetzen, nachrichtPruefen } from '../../lib/mail/nachricht-vorlagen';
+import { vorgangsLink } from '../../lib/mail/vorlagen/gemeinsam';
 import { kundenNachricht } from '../../lib/mail/vorlagen/nachricht';
+import { NACHWEIS_NOTIZ } from '../../lib/nachweis/arten';
+import { nachweisAnsicht } from '../../lib/nachweis/stand';
 import { mailKonfiguration } from '../../lib/umgebung';
 import type { Partnerbetriebe, Vorgaenge } from '../../payload-types';
 import { hatRolle } from '../access/rollen';
@@ -28,6 +31,14 @@ export const MELDUNG_BETRIEB_NICHT_FREI = (stand: string) =>
 /** Die Vermittlung steht noch nicht bei „angenommen“ oder „Termin bestätigt“. */
 export const MELDUNG_NICHT_ANGENOMMEN =
   'Der Partnerbetrieb hat den Auftrag noch nicht angenommen. Die Vorlage „Ihr ausführender Betrieb“ geht erst danach hinaus.';
+
+/** Vorlage „Unterlagen fehlen“ (E-07) an einem Vorgang, der zu Ende ist. */
+export const MELDUNG_KEIN_HOCHLADEN =
+  `Dieser Vorgang ist abgeschlossen, der Kunde kann nichts mehr hochladen. Bitte löschen Sie den Platzhalter ${HOCHLADEN_PLATZHALTER} aus dem Text.`;
+
+/** `{hochladen}` wird nur als eigener Absatz zum Knopf; sonst ginge der Platzhalter so an den Kunden. */
+export const MELDUNG_HOCHLADEN_ABSATZ =
+  `Der Platzhalter ${HOCHLADEN_PLATZHALTER} muss allein in einem Absatz stehen, mit einer Leerzeile davor und danach.`;
 
 /** Modell B oder Partnerweg mit zentraler Zahlung: Wer Vertragspartner ist, klärt erst der Anwalt (R10). */
 export const MELDUNG_NUR_MODELL_A =
@@ -127,18 +138,36 @@ export async function kundenNachrichtHandler(req: PayloadRequest): Promise<Respo
 
   const vorgang = vorgangZuSeite(doc);
   const einstellungen = await einstellungenLaden(req);
+  const kontext = vorlagenKontext(einstellungen);
+  // Unterlagen fehlen (E-07): Der Kunde bekommt einen neuen persönlichen Link, der Nachweis steht danach auf „fehlt“.
+  let neu: { token: string; hash: string } | undefined;
+  if (gefuellt.text.includes(HOCHLADEN_PLATZHALTER)) {
+    if (!gefuellt.text.split(/\n{2,}/).some((absatz) => absatz.trim() === HOCHLADEN_PLATZHALTER)) return json(400, { error: MELDUNG_HOCHLADEN_ABSATZ });
+    if (!nachweisAnsicht({ ...vorgang, nachweis: 'fehlt' })) return json(400, { error: MELDUNG_KEIN_HOCHLADEN });
+    // Erst hier laden: Der Link-Schlüssel gehört zum Server der Seite.
+    neu = (await import('../../lib/server/access-token')).createAccessToken();
+  }
   const eintrag = await sendeVorlage({
     art: 'nachricht',
     an: vorgang.contact.email,
-    inhalt: kundenNachricht({ vorgang, kontext: vorlagenKontext(einstellungen), betreff: gefuellt.betreff, text: gefuellt.text }),
+    inhalt: kundenNachricht({
+      vorgang,
+      kontext,
+      betreff: gefuellt.betreff,
+      text: gefuellt.text,
+      ...(neu ? { nachweisLink: vorgangsLink(kontext.site, vorgang.id, neu.token) } : {}),
+    }),
     antwortAn: antwortAdresse(einstellungen?.company),
     // Neuer Schlüssel je Klick: Zwei gleiche Nachrichten dürfen beide hinausgehen.
     idempotenzSchluessel: idempotenzSchluessel(vorgang.reference, 'nachricht', String(Date.now())),
   });
   const gesendet = eintrag.result === 'gesendet';
+  // Bei einer Zeitüberschreitung kann die Mail angekommen sein; dann muss ihr Link gelten (wie bei der Statusmail).
+  const linkGilt = Boolean(neu) && (gesendet || /Zeitlimit/.test(eintrag.error ?? ''));
 
   await vorgangVermerken(req, id, {
     mailLog: [...(vorgang.mailLog ?? []), eintrag],
+    ...(linkGilt ? { accessTokenHash: neu?.hash, nachweis: 'fehlt' as const } : {}),
     internalNotes: [
       ...vorgang.internalNotes,
       {
@@ -148,6 +177,9 @@ export async function kundenNachrichtHandler(req: PayloadRequest): Promise<Respo
           ? `Nachricht „${gefuellt.betreff.trim().slice(0, 150)}“ an den Kunden gesendet (${benutzerName(req.user)}). Text im Mailverlauf.`
           : `Nachricht an den Kunden nicht gesendet (${benutzerName(req.user)}): ${eintrag.error ?? 'unbekannter Fehler'}.`,
       },
+      ...(linkGilt
+        ? [{ at: eintrag.at, actor: 'system' as const, message: `${NACHWEIS_NOTIZ}Der Kunde kann über einen neuen persönlichen Link hochladen; der bisherige gilt nicht mehr.` }]
+        : []),
     ],
   });
 

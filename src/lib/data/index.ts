@@ -5,6 +5,7 @@ import type { Payload, PayloadRequest, Where } from 'payload';
 import { cache } from 'react';
 
 import type { CollectionName, Collections, DataAdapter } from './adapter';
+import { DateienNichtZugeordnetFehler } from './dateien-nicht-zugeordnet';
 import { JsonFileAdapter } from './json-adapter';
 import { PayloadAdapter, payloadInstanz } from './payload-adapter';
 import {
@@ -577,20 +578,21 @@ export async function updateRecord(id: string, patch: Partial<Vorgang>) {
 
 /**
  * Vermerkt am Vorgang die zugeordneten Kundendateien (Beziehung fürs Backend)
- * und die Upload-Angaben mit Kennung.
+ * und die Upload-Angaben mit Kennung, dazu den Stand des Nachweises, wie er sich daraus ergibt (E-07).
  */
 export async function vorgangDateienSetzen(
   id: string,
   dateiIds: number[],
   uploads: Vorgang['uploads'],
+  nachweis?: Vorgang['nachweis'],
 ): Promise<Vorgang | null> {
-  if (useJson) return updateRecord(id, { uploads });
+  if (useJson) return updateRecord(id, { uploads, ...(nachweis ? { nachweis } : {}) });
   if (!/^\d{1,15}$/.test(id)) return null;
   const payload = await payloadInstanz();
   const doc = (await payload.update({
     collection: 'vorgaenge',
     id: Number(id),
-    data: { dateien: dateiIds, uploads: uploads as unknown as Record<string, unknown>[] },
+    data: { dateien: dateiIds, uploads: uploads as unknown as Record<string, unknown>[], ...(nachweis ? { nachweis } : {}) },
     overrideAccess: true,
     depth: 0,
   })) as Vorgaenge;
@@ -635,6 +637,43 @@ export async function vorgangAendern(
     if (!vorgang) return null;
     const aenderung = aendern(vorgang);
     return aenderung ? aenderungSchreiben(payload, t, vorgang, aenderung) : vorgang;
+  });
+}
+
+/**
+ * Unterlagen nachreichen (E-07): In einer Transaktion prüft `aendern` den gesperrten Vorgang, dann werden die
+ * hochgeladenen Kundendateien zugeordnet und Vorgang und Dateiliste ergänzt. Alles oder nichts: Passt eine Datei nicht
+ * (falscher oder verbrauchter Schlüssel), bleibt der Vorgang, wie er war.
+ *
+ * `null` ohne Vorgang oder bei `null` aus `aendern`. Der Dateimodus kennt keine Kundendateien; dort lehnt die Aktion
+ * vorher ab (`storageStatus`).
+ */
+export async function vorgangDateienNachreichen(
+  id: string,
+  dateien: Array<{ id: string; uploadToken: string }>,
+  aendern: (vorgang: Vorgang) => VorgangsAenderung | null,
+): Promise<Vorgang | null> {
+  if (useJson || !/^\d{1,15}$/.test(id)) return null;
+  const payload = await payloadInstanz();
+  const { verknuepfeKundendateien } = await import('@/lib/server/kundendateien');
+  return inTransaktion(payload, async (t) => {
+    const vorgang = await vorgangSperren(payload, t, { vorgangId: id });
+    const aenderung = vorgang ? aendern(vorgang) : null;
+    if (!aenderung) return null;
+    const neu = await verknuepfeKundendateien({ vorgangId: id, uploads: dateien, payload, req: t.req() });
+    if (neu.length < dateien.length) throw new DateienNichtZugeordnetFehler();
+    const ort = { collection: 'vorgaenge', id: Number(id), overrideAccess: true, depth: 0 } as const;
+    // Die bisherige Liste aus der Datenbank: In `uploads` können Dateien stehen, deren Frist schon abgelaufen ist.
+    const bisher = ((await payload.findByID({ ...ort, req: t.req() })) as Vorgaenge).dateien ?? [];
+    const doc = (await payload.update({
+      ...ort,
+      data: {
+        ...vorgangAenderungZuPayload(aenderung),
+        dateien: [...bisher.map((datei) => (typeof datei === 'object' ? datei.id : datei)), ...neu],
+      },
+      req: t.req(),
+    })) as Vorgaenge;
+    return vorgangZuSeite(doc);
   });
 }
 

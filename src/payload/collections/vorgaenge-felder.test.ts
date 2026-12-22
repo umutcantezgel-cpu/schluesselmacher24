@@ -94,4 +94,24 @@ describe('Backend-Felder der Vorgänge (E6-OPUS-04)', () => {
     expect(neu).toBe('Fahrzeugschein: schein.jpg\nSchlüssel Vorderseite: a.jpg\nSchlüssel Rückseite: b.jpg\nSchlüssel Spitze und Profil von vorne: c.jpg');
     expect(steckplatzUebersicht({ art: 'anfrage', bereich: 'service-und-termin', daten: {}, uploads: [] })).toBeNull();
   });
+
+  it('sagt bei „Weiß ich nicht“ zur Sicherungskarte „bitte prüfen“, bis der Nachweis geprüft ist (E-06)', () => {
+    const bestellung = { art: 'bestellung', bereich: 'schluessel-nach-code', createdAt: '2026-12-22T08:00:00.000Z', daten: { items: [{ sicherungskarte: 'unklar' }] }, uploads: [] };
+    expect(steckplatzUebersicht(bestellung)).toContain('Sicherungskarte unklar, bitte prüfen');
+    expect(steckplatzUebersicht({ ...bestellung, nachweis: 'geprueft' })).toBeNull();
+    expect(steckplatzUebersicht({ ...bestellung, daten: { items: [{ sicherungskarte: 'nein' }] } })).toBeNull();
+  });
+
+  it('hat das Feld „Nachweis“ mit den drei Ständen, änderbar durch das Team und in der Liste (E-07)', () => {
+    const feld = finde(Vorgaenge.fields, 'nachweis') as MitName & { options?: Array<{ label: string; value: string }>; defaultValue?: unknown; admin?: { readOnly?: boolean } };
+    expect(feld.label).toBe('Nachweis');
+    expect(feld.options).toEqual([
+      { value: 'fehlt', label: 'fehlt' },
+      { value: 'liegt-vor', label: 'liegt vor, bitte prüfen' },
+      { value: 'geprueft', label: 'geprüft' },
+    ]);
+    expect(feld.admin?.readOnly).toBeFalsy();
+    expect(feld.defaultValue).toBeUndefined();
+    expect(Vorgaenge.admin?.defaultColumns).toContain('nachweis');
+  });
 });
