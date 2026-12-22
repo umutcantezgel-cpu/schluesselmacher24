@@ -499,6 +499,8 @@ async function absendeKnopf(page) {
 
 const SCHRITTBILDER = process.env.SM24_SCHRITTBILDER ?? null;
 let schrittBildNr = 0;
+/** „Weiter“ der Ablaufleiste; nach einer Liste heißt der Knopf „Fertig, weiter …“ (REQ-43g). */
+const WEITER = /^(Weiter|Fertig, weiter( zu den Schlüsseln)?)$/;
 
 /**
  * Ganzseitiges Bild des aktuellen Schritts, nur mit SM24_SCHRITTBILDER. Fehler sind unerheblich.
@@ -533,7 +535,7 @@ async function durchlaufe(page, { emailWert = PRUEF_EMAIL, maxSchritte = 20, nur
         break;
       }
     }
-    const weiter = page.getByRole('button', { name: 'Weiter', exact: true });
+    const weiter = page.getByRole('button', { name: WEITER });
     if ((await weiter.count()) > 0) {
       let bereit = await weiter.first().isEnabled().catch(() => false);
       if (!bereit) {
@@ -623,7 +625,7 @@ async function f01({ page }) {
   s = summeWerte(await dlWerte(page));
   pruefe(`Menge 3: 3 × ${centText(cents)}`, s.zwischen === 3 * cents, centText(s.zwischen));
   await page.getByRole('button', { name: 'Position entfernen' }).first().click();
-  pruefe('Entfernen zeigt „leer“ (in main)', await warteBis(() => page.locator('main').getByText('Ihr Warenkorb ist leer').isVisible(), 6000));
+  pruefe('Entfernen zeigt „leer“ (in main)', await warteBis(() => page.locator('main').getByRole('heading', { name: 'Ihr Warenkorb ist leer' }).isVisible(), 6000));
   return {
     ok: pr.every((p) => p.ok),
     begruendung: pr.map((p) => `${p.name}: ${p.ok ? 'ja' : 'nein'}${p.detail ? ` (${p.detail})` : ''}`).join('; '),
@@ -633,6 +635,9 @@ async function f01({ page }) {
 async function f02({ page, ziel }) {
   // Sonderanfertigung (bks-pz88), damit die Kasse beide Bestätigungen zeigt (kasse-formular.tsx: mitAnfertigung).
   await laden(page, '/bks-pz-88/einzelschliessung');
+  // Die Maße haben seit M-2112 keine Vorgabe; ohne Auswahl bleibt die Seite absichtlich im ersten Schritt.
+  await page.getByLabel(/^Außenmaß A/).selectOption({ index: 1 });
+  await page.getByLabel(/^Innenmaß B/).selectOption({ index: 1 });
   await page.getByRole('button', { name: /^Fertig\s*:\s*Zylinder 1/ }).click();
   await page.getByRole('button', { name: 'Weiter', exact: true }).first().click();
   await warteBis(async () => (await schrittTitel(page)) === 'Übersicht prüfen', 6000);
@@ -1025,7 +1030,7 @@ async function durchlaufeMit(page, vorgaben, { maxSchritte = 10 } = {}) {
     zuletzt = titel;
     await felderFuellen(page, { emailWert: PRUEF_EMAIL, stufe: 1 });
     await vorgabenSetzen(page, vorgaben);
-    const weiter = page.getByRole('button', { name: 'Weiter', exact: true });
+    const weiter = page.getByRole('button', { name: WEITER });
     if ((await weiter.count()) > 0) {
       let bereit = await weiter.first().isEnabled().catch(() => false);
       if (!bereit) {

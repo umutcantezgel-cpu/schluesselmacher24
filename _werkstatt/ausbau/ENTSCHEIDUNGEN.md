@@ -3825,4 +3825,20 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   laufen über Rechnung oder Zahlung vor Ort. Mit dem Live-Schlüssel erscheint sie von selbst.
 - Am Commit steht bei GitHub ein roter Vercel-Eintrag: Er gehört zum zweiten Vercel-Projekt am selben Repository, wie schon bei
   Livegang 91, und betrifft die Domain nicht. Lösen kann das nur der Inhaber (steht in `docs/FORTSCHRITT.md`).
-- Folgepunkt: Bildverzeichnis `src/bilder/register.ts` aus dem Browserpaket der Artikel- und Codeseiten holen.
+- Folgepunkt: Bildverzeichnis `src/bilder/register.ts` aus dem Browserpaket der Artikel- und Codeseiten holen (erledigt mit Livegang 93).
+
+## Livegang 93: Bildverzeichnis bleibt auf dem Server (M-2112c) auf main (2026-12-22 11:46 MEZ, Orchestrator)
+
+- Folgepunkt aus Livegang 92. Das Verzeichnis aller Bilder lief bisher in Shop, Artikelseiten, Schlüssel nach Code und Warenkorb
+  mit in den Browser. Jetzt schlägt der Server die Bilder nach und reicht nur die benötigten Angaben weiter
+  (`src/components/ui/bild-ansicht.tsx`). Das spart je Seite 34 bis 41 KB Skript (gzip, netto nach dem Zuwachs im HTML).
+- Eine unabhängige Gegenprüfung fand keinen sichtbaren Fehler, aber vier Lücken in der Absicherung; alle vier sind geschlossen
+  (Bild-ID im Platzhalter, Test der echten Warenkorbseite mit Gegenprobe, Grenztest folgt Weiterexporten, toter Code entfernt).
+- Vor dem Push: Typen, ESLint und Tests grün, Datenbanktests 299 grün, Bau mit und ohne Datenbank, Rundgang 230 Seiten ohne
+  Fehler, Onpage streng ohne Befund, Bildstellen auf 8 Seiten bei 390 und 1440 px gleich wie vorher.
+- main 7bafb83a → c70268ee per Fast-Forward, ausgeliefert ab 11:50. Produktion: 241 Seiten Status 200, sichtbarer Text auf allen
+  Seiten unverändert, Sitemap und robots.txt gleich, fünf Nebendomains 308 auf www, 28 Browseransichten ohne Mangel, CI grün,
+  keine Laufzeitfehler.
+- `funktionsliste.mjs` (F-01 bis F-19) nach dem Meeting-Paket nachgeholt: zuerst 16 von 19. Die drei Abweichungen waren veraltete
+  Erwartungen des Werkzeugs (Maß ist jetzt Pflicht ohne Vorgabe, Knopf „Fertig, weiter …“, Satz „Ihr Warenkorb ist leer“ zusätzlich
+  als Ansage). Werkzeug nachgezogen, ohne eine Prüfung zu lockern; danach 19 von 19, auch nur mit der Tastatur.

@@ -95,6 +95,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Sicherungskarte, drei Schlüssel je Zylinder, höchstens 20 Zylinder, DHL in Texten und Versandarten, eigene 3D-Bilder, keine
   Online-Zahlung mit Testschlüssel. Live seit Livegang 92 (main 7bafb83a). Was nur der Inhaber liefern kann, steht in
   `_werkstatt/meeting-2026-12-21/OFFEN-FUER-INHABER.md`.
+- 2026-12-22 · M-2112c: Das Bildverzeichnis bleibt auf dem Server, Shop, Artikel, Schlüssel nach Code und Warenkorb laden 34 bis
+  41 KB weniger Skript. Live seit Livegang 93 (main c70268ee). Alle 19 Bestandsfunktionen geprüft, auch nur mit Tastatur.
 - 2026-12-21 · A-194 Welle Ü3: Prüftore nach dem Vorbild von ceoswoods und K-Aqua. CI prüft jetzt zusätzlich das
   JavaScript je Seite und doppelt erzeugte Adressen; `_werkstatt/ausbau/werkzeuge/tore.sh a` (vor jedem Commit) und
   `b` (vor jedem Livegang) bündeln alles Übrige. Gefunden und behoben: 404-Seiten verschoben sich beim Laden auf dem
