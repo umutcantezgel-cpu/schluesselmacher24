@@ -264,7 +264,7 @@ export function WhatsAppKnopf({ nummer, verborgen = false }: { nummer: string; v
         zustand.current.klickSperre = false;
       }}
       className={cn(
-        'sm24-schwebend sm24-whatsapp inline-flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-whatsapp text-white shadow-overlay',
+        'sm24-schwebend sm24-whatsapp inline-flex items-center justify-center rounded-full bg-whatsapp text-white shadow-overlay',
         verborgen && 'invisible opacity-0',
       )}
     >
