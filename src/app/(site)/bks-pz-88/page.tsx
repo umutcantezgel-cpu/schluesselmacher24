@@ -399,7 +399,8 @@ export default async function BksPz88Seite() {
           title="Preise aller Größen"
           lead="Preis je Stück, immer mit beidseitiger Not- und Gefahrenfunktion."
         />
-        <div className="table-scroll mt-6">
+        {/* Am Telefon seitlich rollbar: mit Tabulator erreichbar, damit die Pfeiltasten rollen. */}
+        <div className="table-scroll mt-6" tabIndex={0} role="region" aria-label="Preistabelle BKS PZ88, seitlich rollbar">
           <table className="w-full min-w-[26rem] max-w-[797px] border-collapse text-small">
             <caption className="sr-only">Preise des BKS PZ88 je Größe und Schließart, je Stück in Euro.</caption>
             <thead>

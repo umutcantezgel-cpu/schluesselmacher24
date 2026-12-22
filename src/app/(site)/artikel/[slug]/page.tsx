@@ -457,7 +457,7 @@ function VariantenTabelle({ article }: { article: StandardArticle }) {
   const varianten = article.varianten ?? [];
   const mitNummer = varianten.some((v) => v.artikelnummer);
   return (
-    <div className="table-scroll mt-6">
+    <div className="table-scroll mt-6" tabIndex={0} role="region" aria-label={`Varianten von ${article.name}, seitlich rollbar`}>
       <table className="w-full border-collapse text-small">
         <caption className="sr-only">Varianten von {article.name} mit Preis je Stück und Verfügbarkeit.</caption>
         <thead>
