@@ -86,9 +86,9 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     const h1 = html.indexOf('<h1');
     expect(bild).toBeGreaterThan(-1);
     expect(bild).toBeLessThan(h1);
-    expect(html).toMatch(/<div class="sm24-kopf-bild lg:order-2"><div class="[^"]*aspect-\[4\/3\][^"]*"><img /);
+    expect(html).toMatch(/<div class="sm24-kopf-bild lg:col-start-2 lg:row-start-1"><div class="[^"]*aspect-\[4\/3\][^"]*"><img /);
     // Am Telefon flach (2:1), damit der Hauptknopf über der Aktionsleiste im ersten Bildschirm steht (A-177)
-    expect(html).toMatch(/<div class="sm24-kopf-bild lg:order-2"><div class="[^"]*max-md:aspect-\[2\/1\][^"]*"><img /);
+    expect(html).toMatch(/<div class="sm24-kopf-bild lg:col-start-2 lg:row-start-1"><div class="[^"]*max-md:aspect-\[2\/1\][^"]*"><img /);
     expect(html).toContain('<div class="min-w-0 lg:order-1"><h1');
     const img = html.match(/<img [^>]*>/g) ?? [];
     expect(img).toHaveLength(1);
@@ -143,7 +143,7 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
   it('zeigt ohne freigegebenes Kopfbild den ruhigen Platzhalter im Format der Bildstelle', () => {
     const html = renderToStaticMarkup(<PageHeader title="Titel" bild={{ bildId: 'L99', ratio: '3/2' }} />);
     expect(html).not.toContain('<img');
-    expect(html).toMatch(/<div class="sm24-kopf-bild lg:order-2"><div aria-hidden="true" class="[^"]*aspect-\[3\/2\][^"]*ring-border/);
+    expect(html).toMatch(/<div class="sm24-kopf-bild lg:col-start-2 lg:row-start-1"><div aria-hidden="true" class="[^"]*aspect-\[3\/2\][^"]*ring-border/);
   });
 
   it('zeigt in der Arbeitsansicht weder Bild noch Zeichnung, die H1 kompakt', () => {
@@ -212,11 +212,11 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
   it('stellt das Kopfbild am Telefon quer neben den Text, damit der Titel im ersten Bildschirm steht (A-177)', () => {
     const html = renderToStaticMarkup(<PageHeader title="Schlüssel nach Code" lead="Kurz." bild={{ bildId: 'L01' }} />);
     expect(html).toMatch(/class="sm24-kopf-raster grid /);
-    expect(html).toMatch(/class="sm24-kopf-bild lg:order-2"/);
+    expect(html).toMatch(/class="sm24-kopf-bild lg:col-start-2 lg:row-start-1"/);
     const css = readFileSync(path.join(process.cwd(), 'src/app/(site)/globals.css'), 'utf8');
     const regel = css.slice(css.indexOf('@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px)'));
     expect(regel).toMatch(/^@media [^{]+\{\s*\.sm24-kopf-raster \{\s*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 36%\);/);
-    expect(regel).toMatch(/\.sm24-kopf-raster > \.sm24-kopf-bild \{\s*order: 2;/);
+    expect(regel).toMatch(/\.sm24-kopf-raster > \.sm24-kopf-bild \{\s*grid-area: 1 \/ 2;/);
   });
 
   it('stellt ein Werkstatt-Rätsel neben den Text im goldenen Schnitt (1,618 : 1), auch in der Arbeitsansicht (A-190)', () => {
