@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { SITZUNG_TAGE } from '@/lib/konto/regeln';
+import { KONTO_COOKIE } from '@/lib/server/konto-cookie';
 import { gaMessId } from '@/lib/statistik';
 import { videosFreigegeben } from '@/lib/tutorials/freigabe';
+import { kundenkontoVerfuegbar } from '@/lib/umgebung';
 
 import { CookieSettings } from './cookie-einstellungen';
 
@@ -18,6 +21,8 @@ export default function CookieEinstellungenPage() {
   // Videos von YouTube nur mit dem Schalter SM24_VIDEOS=an (FA-INHALT-01C): dann eine eigene Einleitung, die mit
   // eingebetteten Videos wahr bleibt. Entwurf zur anwaltlichen Prüfung (R10); ohne Schalter bleibt alles wie bisher.
   const videos = videosFreigegeben();
+  // Das Cookie der Anmeldung nur nennen, wenn es „Mein Konto“ gibt (E-14). Entwurf zur anwaltlichen Prüfung (R10).
+  const konto = kundenkontoVerfuegbar();
   return (
     <>
       <h1 className="text-headline font-bold text-balance">Cookie-Einstellungen</h1>
@@ -56,6 +61,12 @@ export default function CookieEinstellungenPage() {
           Einwilligung ist dafür nicht erforderlich.
         </p>
       )}
+      {konto && (
+        <p>
+          Eine Ausnahme ist „Mein Konto“: Melden Sie sich dort an, setzen wir ein notwendiges Cookie. Eine Einwilligung
+          ist auch dafür nicht erforderlich.
+        </p>
+      )}
 
       <CookieSettings statistikAktiv={statistik} />
 
@@ -86,6 +97,17 @@ export default function CookieEinstellungenPage() {
           Cookies, die YouTube nach Ihrem Klick auf „Video laden“ setzt, speichern nicht wir. Sie löschen sie über
           die Einstellungen Ihres Browsers.
         </p>
+      )}
+
+      {konto && (
+        <>
+          <h2 className="text-title font-bold">Anmeldung in „Mein Konto“</h2>
+          <p>
+            Das Cookie <code>{KONTO_COOKIE}</code> setzen wir erst, wenn Sie sich in „Mein Konto“ anmelden. Es enthält nur
+            eine zufällige Kennung, damit Sie auf diesem Gerät angemeldet bleiben. Es gilt {SITZUNG_TAGE} Tage und wird
+            gelöscht, wenn Sie sich abmelden oder Ihr Konto löschen. Zur Auswertung nutzen wir es nicht.
+          </p>
+        </>
       )}
 
       {statistik && (

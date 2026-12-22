@@ -5,10 +5,11 @@ import { WerkstattRegal } from '@/components/werkstatt/werkstatt-regal';
 import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 import { getRubriken, getSettings } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
-import { FOOTER_CONTENT, FOOTER_LEGAL, NAV_AREAS, WIDERRUF_BUTTON, type NavLink } from '@/lib/navigation';
+import { FOOTER_CONTENT, FOOTER_LEGAL, KONTO_LINK, NAV_AREAS, WIDERRUF_BUTTON, type NavLink } from '@/lib/navigation';
 import { jahrInBerlin } from '@/lib/berliner-zeit';
 import { anbieterZeilen, kontakt, standort } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
+import { kundenkontoVerfuegbar } from '@/lib/umgebung';
 import { GrossstaedteFuss } from '@/components/lokal/grossstaedte-fuss';
 import { Erreichbarkeit } from '@/components/vertrauen/erreichbarkeit';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
@@ -194,9 +195,9 @@ export async function SiteFooter() {
 
           <FussSpalte titel="Service" nav="Service">
             <ul>
-              {[...FOOTER_CONTENT, ...FOOTER_BERATER, ...FOOTER_PARTNER].map((link) => (
+              {[...FOOTER_CONTENT, ...(kundenkontoVerfuegbar() ? [KONTO_LINK] : []), ...FOOTER_BERATER, ...FOOTER_PARTNER].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={linkKlasse}>
+                  <Link href={link.href} prefetch={link === KONTO_LINK ? false : undefined} className={linkKlasse}>
                     {link.label}
                   </Link>
                 </li>

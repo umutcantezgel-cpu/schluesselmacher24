@@ -39,6 +39,8 @@ export interface SiteHeaderProps {
   erreichbarkeit?: { kernaussage: string; zeilen: readonly string[] } | null;
   /** Block „Shop“ im Menü (A-110): die sichtbaren Hauptkategorien mit Zahl; ohne Daten entfällt er. */
   shop?: ShopMenue | null;
+  /** „Mein Konto“ im Menü (E-14); nur, wenn das Kundenkonto eingerichtet ist. */
+  konto?: boolean;
 }
 
 /** Ziel von „Termin“ im Kopf. */
@@ -86,7 +88,7 @@ function MenueKnopf({
   );
 }
 
-export function SiteHeader({ gruppen, telefon, erreichbarkeit, shop }: SiteHeaderProps) {
+export function SiteHeader({ gruppen, telefon, erreichbarkeit, shop, konto }: SiteHeaderProps) {
   const pathname = usePathname();
   useSpaetVorladen(KOPF_ZIELE, pathname);
   const [menueOffen, setMenueOffen] = useState(false);
@@ -224,6 +226,7 @@ export function SiteHeader({ gruppen, telefon, erreichbarkeit, shop }: SiteHeade
         erreichbarkeit={erreichbarkeit}
         telefon={telefon}
         shop={shop}
+        konto={konto}
         rueckfokus={ausloeser}
       />
     </>

@@ -9,6 +9,7 @@ import type { MailInhalt } from '@/lib/mail/html';
 import { ausfuehrungBestaetigenMail } from '@/lib/mail/vorlagen/ausfuehrung';
 import { betriebNeuerVorgang } from '@/lib/mail/vorlagen/betrieb-neuer-vorgang';
 import { kundeErinnerung } from '@/lib/mail/vorlagen/erinnerung';
+import { kontoErinnerungMail, kontoLinkMail } from '@/lib/mail/vorlagen/konto';
 import { kundeEingang } from '@/lib/mail/vorlagen/kunde-eingang';
 import { kundenNachricht } from '@/lib/mail/vorlagen/nachricht';
 import { statusMail, type StatusMailDaten } from '@/lib/mail/vorlagen/status';
@@ -238,5 +239,23 @@ export function mustermails(eingabe = ''): Mustermail[] {
       mail: betriebWiderrufEingang({ ...widerruf(), zugeordnet: false, adminUrl: ADMIN }),
     },
     { name: 'testmail', datei: 'testmail', an: 'team', bereich: 'Testmail', nummer: null, ohneNummer: 'Prüft den Versand, gehört zu keinem Vorgang.', mail: testmail({ kontext, jetzt: AM }) },
+    {
+      name: 'konto-link',
+      datei: 'konto',
+      an: 'kunde',
+      bereich: 'Mein Konto',
+      nummer: null,
+      ohneNummer: 'Die Anmeldung gilt für alle Vorgänge zur Adresse, nicht für einen.',
+      mail: kontoLinkMail({ kontext, link: `${SITE}/konto/anmelden?t=einmal-schluessel` }),
+    },
+    {
+      name: 'konto-erinnerung',
+      datei: 'konto',
+      an: 'kunde',
+      bereich: 'Mein Konto',
+      nummer: null,
+      ohneNummer: 'Es geht um das Konto, nicht um einen Vorgang.',
+      mail: kontoErinnerungMail({ kontext, letzteAnmeldung: '2026-01-10', loeschungAb: '2027-01-10' }),
+    },
   ];
 }

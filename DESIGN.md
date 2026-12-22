@@ -145,7 +145,7 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   mit Link und legt ein Fundstück ins Regal; sechs öffnen das Werkstattschloss und führen zum Spiel am
   Schlüsselbrett. Jede Aussage wörtlich aus `content/lexikon.json`; Ansage über `aria-live`, Knöpfe 44 px.
 - Stand nur im Besuch (Arbeitsspeicher), kein Speicher im Browser. Kein Regal auf Kasse, Warenkorb, Bestätigungen,
-  Rechtstexten und unter geführten Abläufen; gedruckt entfällt beides. Keine Uhr (R9).
+  im Kundenkonto, auf Rechtstexten und unter geführten Abläufen; gedruckt entfällt beides. Keine Uhr (R9).
 
 ## Werkstatt-Ansicht (A-191)
 - Belohnung des Werkstatt-Spiels und kleines Geheimnis. Eingang: das offene Werkstattschloss im Regal (nach sechs

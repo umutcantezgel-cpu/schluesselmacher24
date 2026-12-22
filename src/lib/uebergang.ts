@@ -63,6 +63,7 @@ export const UEBERGANG_JE_RUBRIK: Readonly<Record<string, Uebergang>> = {
   kasse: 'kasse',
   suche: 'kasse',
   bestellung: 'kasse',
+  konto: 'kasse',
   'auftrag-bestaetigen': 'kasse',
   // Nebenseiten nehmen den Übergang ihres Handwerks: Rechtstexte werden gelesen, Partner fragen an
   rechtliches: 'blaettern',
@@ -101,6 +102,7 @@ export const TITEL_JE_RUBRIK: Readonly<Record<string, string>> = {
   kasse: 'Kasse',
   suche: 'Suche',
   bestellung: 'Bestellung',
+  konto: 'Mein Konto',
   'auftrag-bestaetigen': 'Auftrag',
   rechtliches: 'Rechtliches',
   'partner-werden': 'Partner werden',

@@ -1,3 +1,4 @@
+import { KONTO_HREF } from '@/lib/konto/regeln';
 import type { AreaKey, ProcessKind, Rubrik, RubrikNavigation } from '@/lib/types';
 
 /* ==========================================================================
@@ -520,6 +521,9 @@ export const FOOTER_CONTENT: NavLink[] = [
   { href: '/service-und-termin/terminstatus', label: 'Terminstatus' },
   { href: '/service-und-termin/kontakt', label: 'Kontakt' },
 ];
+
+/** Kundenkonto (E-14): in Menü und Fuß nur, wenn es eingerichtet ist (`kundenkontoVerfuegbar`). */
+export const KONTO_LINK: NavLink = { href: KONTO_HREF, label: 'Mein Konto' };
 
 /** Beschriftung der vier Kundenprozesse, überall gleich benannt. */
 export const PROCESS_LABELS: Record<ProcessKind, { label: string; hint: string }> = {

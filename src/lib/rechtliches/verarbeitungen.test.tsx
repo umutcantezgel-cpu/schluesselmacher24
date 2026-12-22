@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { DatenschutzInhalt } from '@/app/(site)/rechtliches/datenschutz/datenschutz-inhalt';
+import { LINK_GUELTIG_MINUTEN, LOESCHFRIST_MONATE, SITZUNG_TAGE } from '@/lib/konto/regeln';
 import { AKTIONEN } from '@/lib/statistik';
 
 import { echteEinstellungen, platzhalterEinstellungen } from './test-hilfen';
@@ -121,5 +122,27 @@ describe('Google Analytics in der Datenschutzerklärung', () => {
     expect(mit).toContain('Reichweitenmessung mit Google Analytics (nur mit Einwilligung)');
     expect(mit).toContain('Google Ireland Limited');
     expect(mit).not.toContain('keine Cookies oder Techniken zur Analyse');
+  });
+});
+
+describe('Kundenkonto in der Datenschutzerklärung (E-14, Entwurf R10)', () => {
+  const settings = echteEinstellungen();
+  const eintrag = verarbeitungen(settings, { konto: true }).find((e) => e.id === 'konto')!;
+
+  it('erscheint nur, wenn es das Konto gibt', () => {
+    expect(verarbeitungen(settings).some((e) => e.id === 'konto')).toBe(false);
+    expect(renderToStaticMarkup(<DatenschutzInhalt settings={settings} />)).not.toContain('Mein Konto');
+    const mit = klartext(renderToStaticMarkup(<DatenschutzInhalt settings={settings} konto />)).replace(/<!-- -->/g, '');
+    for (const text of [eintrag.titel, eintrag.zweck, eintrag.rechtsgrundlage, eintrag.speicherdauer]) expect(mit).toContain(text);
+    expect(mit).toContain('setzen wir zusätzlich ein Cookie');
+  });
+
+  it('nennt die Fristen, nach denen der Code arbeitet, und dass das Konto freiwillig ist', () => {
+    expect(eintrag.titel).toContain('freiwillig');
+    expect(eintrag.speicherdauer).toContain(`${LINK_GUELTIG_MINUTEN} Minuten`);
+    expect(eintrag.speicherdauer).toContain(`${SITZUNG_TAGE} Tage`);
+    expect(eintrag.speicherdauer).toContain(`${LOESCHFRIST_MONATE} Monate`);
+    expect(eintrag.rechtsgrundlage).toMatch(/Art\. 6 .*§ 25 Abs\. 2 Nr\. 2 TDDDG/);
+    expect(eintrag.pruefhinweis).toContain('anwaltlich');
   });
 });

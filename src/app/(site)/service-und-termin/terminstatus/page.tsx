@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
+import { KONTO_LINK } from '@/lib/navigation';
+import { kundenkontoVerfuegbar } from '@/lib/umgebung';
 import { PageHeader } from '@/components/layout/page-header';
 import { TerminStatusFormular } from './status-formular';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
@@ -32,6 +35,15 @@ export default function TerminStatusPage() {
 
       <div className="shell py-8 md:py-12">
         <TerminStatusFormular />
+        {kundenkontoVerfuegbar() && (
+          <p className="mt-8 max-w-3xl border-t border-border pt-6 text-small leading-relaxed text-foreground-muted">
+            Sie haben mehrere Vorgänge oder die Nummer nicht zur Hand? In{' '}
+            <Link href={KONTO_LINK.href} prefetch={false} className="font-semibold text-accent underline">
+              {KONTO_LINK.label}
+            </Link>{' '}
+            sehen Sie alle Vorgänge zu Ihrer E-Mail-Adresse. Sie brauchen kein Passwort.
+          </p>
+        )}
       </div>
     </>
   );

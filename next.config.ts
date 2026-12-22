@@ -102,9 +102,10 @@ function cspBerater(): string {
     .join('; ');
 }
 
-/** Adressen, die einen Zugangsschlüssel tragen (Bestellung, Auftragsbestätigung, Terminbuchung, Widerruf). */
+/** Adressen, die einen Zugangsschlüssel tragen (Bestellung, Kundenkonto, Auftragsbestätigung, Terminbuchung, Widerruf). */
 const SEITEN_MIT_SCHLUESSEL = [
   '/bestellung/:path*',
+  '/konto/:path*',
   '/auftrag-bestaetigen/:path*',
   '/autoschluessel/termin-buchen/:path*',
   '/rechtliches/widerruf/erklaeren',
@@ -198,6 +199,8 @@ const nextConfig: NextConfig = {
       { source: '/_next/static/immutable/chunks/:datei(turbopack-worker-[\\w-]+\\.js)', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
       // Seiten mit Zugangsschlüssel in der Adresse (A-169): gar kein Referer, auch nicht der Ursprung.
       ...SEITEN_MIT_SCHLUESSEL.map((source) => ({ source, headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] })),
+      // Kundenkonto (E-14): nirgends zwischengespeichert. Das noindex steht in den Metadaten jeder Seite.
+      { source: '/konto/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
       ...suchmaschinenKopfzeilen(),
     ];
   },

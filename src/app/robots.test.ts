@@ -13,7 +13,7 @@ afterEach(() => {
 describe('robots.txt', () => {
   /* FA-SEO-01C: Keine Umgebung sperrt alles — sonst sähe die Suchmaschine das noindex nicht
    * (FA-RECHERCHE-05, Abschnitt 4). Die Sitemap nennt robots.txt nur, wo indexiert werden darf. */
-  const NIE = ['/admin', '/api/', '/kasse', '/warenkorb', '/bestellung'];
+  const NIE = ['/admin', '/api/', '/kasse', '/warenkorb', '/bestellung', '/konto'];
 
   it('lässt in der Vorschau crawlen, sperrt nur Vorgänge und nennt keine Sitemap', () => {
     vi.stubEnv('VERCEL', '1');

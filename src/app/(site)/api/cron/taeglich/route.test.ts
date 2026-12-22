@@ -7,8 +7,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const bereinige = vi.fn();
 const zaehler = vi.fn();
 const erinnere = vi.fn();
+const konto = vi.fn();
 
 const ERINNERUNGEN = { tageVorher: 1, termintag: '2026-10-26', termine: 2, gesendet: 1, bereitsErinnert: 1, fehlgeschlagen: 0 };
+const KONTO = { links: 3, anmeldungen: 2, konten: 1, erinnert: 1, fehlgeschlagen: 0 };
 
 vi.mock('@/lib/server/kundendateien', () => ({
   bereinigeKundendateien: (...args: unknown[]) => bereinige(...args),
@@ -18,6 +20,9 @@ vi.mock('@/lib/server/rate-limit', () => ({
 }));
 vi.mock('@/lib/server/termin-erinnerungen', () => ({
   terminErinnerungenSenden: (...args: unknown[]) => erinnere(...args),
+}));
+vi.mock('@/lib/server/konto-aufraeumen', () => ({
+  kundenkontoAufraeumen: (...args: unknown[]) => konto(...args),
 }));
 
 const { GET } = await import('./route');
@@ -45,6 +50,8 @@ beforeEach(() => {
   zaehler.mockResolvedValue(7);
   erinnere.mockReset();
   erinnere.mockResolvedValue(ERINNERUNGEN);
+  konto.mockReset();
+  konto.mockResolvedValue(KONTO);
 });
 
 afterEach(() => {
@@ -98,6 +105,7 @@ describe('GET /api/cron/taeglich', () => {
       kundendateien: { geloescht: 1, fehlgeschlagen: 0, uebersprungen: 0 },
       ratenzaehler: { geloescht: 7 },
       erinnerungen: ERINNERUNGEN,
+      kundenkonto: KONTO,
     });
     expect(text).not.toContain('erika');
     expect(bereinige).toHaveBeenCalledTimes(1);
@@ -119,6 +127,21 @@ describe('GET /api/cron/taeglich', () => {
     expect(body.kundendateien.geloescht).toBe(1);
     expect(body.erinnerungen).toEqual({ fehler: 'Lauf fehlgeschlagen.' });
     expect(bereinige).toHaveBeenCalledTimes(2);
+    log.mockRestore();
+  });
+
+  it('meldet einen Fehlschlag beim Kundenkonto mit 500 und ohne Adresse, die übrigen Teile laufen', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    konto.mockResolvedValueOnce({ ...KONTO, erinnert: 0, fehlgeschlagen: 1 });
+    expect((await GET(aufruf(`Bearer ${GEHEIM}`))).status).toBe(500);
+
+    konto.mockRejectedValueOnce(new Error('Abfrage mit erika@example.com'));
+    const kaputt = await GET(aufruf(`Bearer ${GEHEIM}`));
+    expect(kaputt.status).toBe(500);
+    const body = await kaputt.json();
+    expect(body.kundenkonto).toEqual({ fehler: 'Lauf fehlgeschlagen.' });
+    expect(body.kundendateien.geloescht).toBe(1);
+    expect(JSON.stringify(log.mock.calls.flat().map(String))).not.toContain('erika@example.com');
     log.mockRestore();
   });
 

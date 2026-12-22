@@ -162,12 +162,23 @@ describe('Kopfzeilen aus next.config.ts', () => {
   it('schickt von Seiten mit Zugangsschlüssel keinen Referer (A-169)', async () => {
     const liste = await regeln();
     const trifft = (source: string, pfad: string) => pathToRegexp(source, [], { strict: true, sensitive: false, delimiter: '/' }).test(pfad);
-    for (const adresse of ['/bestellung/abc', '/auftrag-bestaetigen/abc', '/autoschluessel/termin-buchen/abc', '/rechtliches/widerruf/erklaeren']) {
+    for (const adresse of ['/bestellung/abc', '/auftrag-bestaetigen/abc', '/autoschluessel/termin-buchen/abc', '/rechtliches/widerruf/erklaeren', '/konto', '/konto/anmelden', '/konto/vorgang/abc']) {
       const passend = liste.filter((r) => trifft(r.source, adresse));
       const letzte = passend.flatMap((r) => r.headers).filter((h) => h.key === 'Referrer-Policy').at(-1);
       expect(letzte?.value, adresse).toBe('no-referrer');
     }
     const start = liste.filter((r) => trifft(r.source, '/')).flatMap((r) => r.headers);
     expect(start.filter((h) => h.key === 'Referrer-Policy').at(-1)?.value).toBe('strict-origin-when-cross-origin');
+  });
+
+  it('hält das Kundenkonto aus Zwischenspeichern heraus (E-14)', async () => {
+    const liste = await regeln();
+    const trifft = (source: string, pfad: string) => pathToRegexp(source, [], { strict: true, sensitive: false, delimiter: '/' }).test(pfad);
+    const kopf = (pfad: string, key: string) =>
+      liste.filter((r) => trifft(r.source, pfad)).flatMap((r) => r.headers).filter((h) => h.key === key).at(-1)?.value;
+    for (const adresse of ['/konto', '/konto/anmelden', '/konto/loeschen', '/konto/vorgang/abc']) {
+      expect(kopf(adresse, 'Cache-Control'), adresse).toBe('private, no-store');
+    }
+    expect(kopf('/kontor', 'Cache-Control')).toBeUndefined();
   });
 });

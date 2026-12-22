@@ -4,11 +4,8 @@ import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest, allowRequestJe } from '@/lib/
 
 import { getAppointments, getCollection, getRecordByReference, getSettings } from '@/lib/data';
 import { heuteInBerlin } from '@/lib/berliner-zeit';
-import { einsendeKundenStatus, kundenEinsendeSendung } from '@/lib/einsenden/sendung';
-import { istEinsendung } from '@/lib/einsenden/vorgang';
-import { kundenSendung } from '@/lib/kundenstatus';
 import { addDays, availableSlots, bookableDays, earliestBookableDate, minutenInBerlin } from '@/lib/scheduling';
-import { vorgangOrtText } from '@/lib/terminort';
+import { vorgangFuerKunden } from '@/lib/server/kunden-ansicht';
 import type { Auftragsweg, Terminstandort } from '@/lib/auftragsweg';
 import { standorteErmitteln } from '@/lib/partner/partnerweg-daten';
 import type { TimeSlot } from '@/lib/types';
@@ -118,45 +115,7 @@ export async function fetchRecordStatus(reference: string, email: string) {
     };
   }
 
-  // Kundenstatus aus einer Quelle (E6-OPUS-04): dieselben Wörter wie auf der Vorgangsseite, mit den
-  // eigenen Namen der Foto-Anfrage und der Einsendung (E6-OPUS-02), mit „Unterwegs zu uns“ (FA-SHOP-03B).
-  const anzeige = einsendeKundenStatus(record);
-  const sendungZuUns = record.einsendeSendung?.trackingNumber
-    ? kundenEinsendeSendung(record, (await getSettings().catch(() => null))?.sendIn)
-    : undefined;
-  return {
-    ok: true as const,
-    record: {
-      reference: record.reference,
-      kind: record.kind,
-      status: record.status,
-      statusLabel: anzeige.label,
-      statusText: anzeige.text,
-      // Der Begleitschein liegt auf der Vorgangsseite; hierher führt nur der Link aus der Eingangsbestätigung.
-      statusHinweis:
-        istEinsendung(record) && record.status === 'neu'
-          ? 'Den Begleitschein finden Sie über den Knopf „Stand und Begleitschein ansehen“ in unserer Eingangsbestätigung.'
-          : undefined,
-      // Nach dem Versand: Dienstleister, Sendungsnummer und öffentlicher Verfolgungslink (G-25).
-      sendung: kundenSendung(record),
-      // Sendung des Kunden zur Werkstatt (FA-SHOP-03B): wie auf der Vorgangsseite.
-      sendungZuUns,
-      createdAt: record.createdAt,
-      updatedAt: record.updatedAt,
-      appointment: record.appointment,
-      // Ort mit Werkstatt-Anschrift (Erg. Leitfaden §1), nur bei Terminen.
-      ort: record.appointment ? vorgangOrtText(record, (await getSettings()).company) : undefined,
-      // Ohne Kennungen des Zahlungsdienstleisters (Sitzung, Zahlung).
-      payment: record.payment
-        ? {
-            scope: record.payment.scope,
-            amountCents: record.payment.amountCents,
-            status: record.payment.status,
-            paidAt: record.payment.paidAt,
-          }
-        : undefined,
-      summary: record.summary,
-      timeline: record.timeline,
-    },
-  };
+  // Feste Feldliste, dieselbe wie im Kundenkonto (src/lib/server/kunden-ansicht.ts); dazu der Verlauf.
+  const settings = await getSettings().catch(() => null);
+  return { ok: true as const, record: { ...vorgangFuerKunden(record, settings), timeline: record.timeline } };
 }

@@ -100,4 +100,8 @@ describe('Root-Layout: Shop im Menü (A-110)', () => {
     expect(layout).toMatch(/console\.error\('\[kopf\] Shop-Menü nicht geladen, Block entfällt', error\);\s*return null;/);
     expect(layout).toContain('shop={shop}');
   });
+
+  it('zeigt den Zugang zum Kundenkonto nur, wenn es das Konto gibt (E-14)', () => {
+    expect(readFileSync(path.join(__dirname, 'layout.tsx'), 'utf8')).toContain('konto={kundenkontoVerfuegbar()}');
+  });
 });

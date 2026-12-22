@@ -11,6 +11,7 @@ import {
   istSchaufenster,
   istSichtpruefung,
   istVorschauMitVerwaltung,
+  kundenkontoVerfuegbar,
   kundenvorgaengeAnnehmen,
   mailKonfiguration,
   mitDatenbank,
@@ -33,6 +34,7 @@ const VARIABLEN = [
   'MAIL_PROVIDER', 'MAIL_API_KEY', 'MAIL_FROM_ADDRESS', 'MAIL_FROM_NAME', 'MAIL_REPLY_TO', 'MAIL_TEAM_ADDRESS',
   'MAIL_REDIRECT_TO', 'PAYMENT_PROVIDER', 'PAYMENT_API_KEY', 'PAYMENT_WEBHOOK_SECRET', 'PAYMENT_METHODS',
   'PAYMENT_INVOICES', 'GOOGLE_SITE_VERIFICATION', 'SM24_INDEXIERUNG', 'SM24_SCHAUFENSTER', 'SM24_SCHAUFENSTER_DATEI',
+  'SM24_KUNDENKONTO',
 ];
 
 beforeEach(() => {
@@ -405,6 +407,46 @@ describe('Mailversand', () => {
     vi.stubEnv('VERCEL', '1');
     vi.stubEnv('VERCEL_ENV', 'production');
     expect(mailKonfiguration()?.redirectTo).toBeUndefined();
+  });
+});
+
+describe('Kundenkonto (E-14)', () => {
+  const einrichten = () => {
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('MAIL_PROVIDER', 'resend');
+    vi.stubEnv('MAIL_API_KEY', 're_test');
+    vi.stubEnv('MAIL_FROM_ADDRESS', 'info@schluesselmacher24.de');
+  };
+
+  it('gibt es nur mit Datenbank und Mailversand', () => {
+    expect(kundenkontoVerfuegbar()).toBe(false);
+    einrichten();
+    expect(kundenkontoVerfuegbar()).toBe(true);
+    vi.stubEnv('MAIL_API_KEY', '');
+    expect(kundenkontoVerfuegbar()).toBe(false);
+    einrichten();
+    vi.stubEnv('SM24_DATA', 'json');
+    expect(kundenkontoVerfuegbar()).toBe(false);
+  });
+
+  it('ist ohne Angabe an und mit SM24_KUNDENKONTO=aus abgeschaltet', () => {
+    einrichten();
+    for (const wert of ['', 'an', 'x']) {
+      vi.stubEnv('SM24_KUNDENKONTO', wert);
+      expect(kundenkontoVerfuegbar(), wert).toBe(true);
+    }
+    for (const wert of ['aus', ' AUS ']) {
+      vi.stubEnv('SM24_KUNDENKONTO', wert);
+      expect(kundenkontoVerfuegbar(), wert).toBe(false);
+    }
+  });
+
+  it('fehlt in der Vorschau mit Verwaltung: Dort nimmt die Seite nichts von Kunden an', () => {
+    einrichten();
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    expect(kundenkontoVerfuegbar()).toBe(false);
   });
 });
 

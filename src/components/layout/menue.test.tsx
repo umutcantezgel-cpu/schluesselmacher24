@@ -131,7 +131,9 @@ function Probe({
   pfad = '/',
   telefon = TELEFON,
   shop = null,
+  konto,
 }: {
+  konto?: boolean;
   pfad?: string;
   telefon?: typeof TELEFON | null;
   shop?: ShopMenue | null;
@@ -151,6 +153,7 @@ function Probe({
         erreichbarkeit={ERREICHBARKEIT}
         telefon={telefon}
         shop={shop}
+        konto={konto}
         rueckfokus={knopf}
       />
     </>
@@ -590,5 +593,23 @@ describe('Menü unter 1024 px: Block Shop am Anfang (A-110)', () => {
     expect(panel().querySelector('section[aria-labelledby]')).toBeNull();
     expect(panel().querySelector('a[href="/shop"]')).toBeNull();
     expect(panel().querySelectorAll('ul[aria-label="Bereiche"] > li > button')).toHaveLength(BEREICHE_IM_MENUE);
+  });
+});
+
+describe('Zugang zum Kundenkonto (E-14)', () => {
+  it.each([true, false])('steht im Menü nur, wenn es das Konto gibt (breit: %s)', (istBreit) => {
+    breit = istBreit;
+    zeichnen();
+    oeffnen();
+    expect(link(panel(), 'Mein Konto')).toBeUndefined();
+
+    zeichnen({ konto: true, pfad: '/konto' });
+    const zugang = link(panel(), 'Mein Konto')!;
+    expect(zugang.getAttribute('href')).toBe('/konto');
+    expect(zugang.getAttribute('aria-current')).toBe('page');
+    expect(zugang.className).toMatch(/\bmin-h-(touch|12)\b/);
+    expect(bedienbar()).toContain(zugang);
+    klick(zugang);
+    expect(offen()).toBe(false);
   });
 });

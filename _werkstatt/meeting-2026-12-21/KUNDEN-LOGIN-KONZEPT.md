@@ -1,6 +1,7 @@
 # Kunden-Login: Konzept und Entscheidungsgrundlage (REQ-56)
 
-**Stand:** 22.12.2026, Payload 3.96.0. **Status:** Konzept, Stufe 0 erledigt, sonst kein Code. An Supabase, Vercel und Resend ist nichts geändert (G3).
+**Stand:** 22.12.2026, Payload 3.96.0. **Status:** Stufe 0 und Stufe 1 gebaut (E-14), Blick im Browser und anwaltliche Prüfung stehen aus. An Supabase, Vercel und Resend ist nichts geändert (G3).
+Betriebsanleitung: `docs/betrieb/kundenkonto.md`.
 Dieses Dokument nennt bewusst keine Beträge und keine Tarife (G13).
 
 ## 1 · Ergebnis in Kürze
@@ -168,17 +169,18 @@ Zu ergänzen sind ein Eintrag „Kundenkonto“ in `src/lib/rechtliches/verarbei
 
 ### Stufe 1 · Anmelden und Übersicht
 
-- [ ] Drei Sammlungen, Feld am Vorgang, additive Migration mit Befüllung, Aufräumen im täglichen Lauf.
-- [ ] Seiten Anmelden, Einlösen, Übersicht, Vorgang; Abmelden, Konto löschen; Mailvorlage im gemeinsamen Mail-Design.
-- Tests Link: gültig genau einmal; abgelaufen, verbraucht, ersetzt und verändert werden gleich abgelehnt; Aufruf ohne Knopf
+- [x] Drei Sammlungen, Feld am Vorgang, additive Migration mit Befüllung, Aufräumen im täglichen Lauf (22.12.2026).
+- [x] Seiten Anmelden, Einlösen, Übersicht, Vorgang; Abmelden, Konto löschen; Mailvorlage im gemeinsamen Mail-Design (22.12.2026).
+- [x] Tests Link: gültig genau einmal; abgelaufen, verbraucht, ersetzt und verändert werden gleich abgelehnt; Aufruf ohne Knopf
   verbraucht nichts; zwei gleichzeitige Einlösungen ergeben eine Sitzung.
-- Tests Zugriff: Kunde A sieht keinen Vorgang von B, auch nicht über Adresse, Nummer oder Datei; Groß- und Kleinschreibung der
+- [x] Tests Zugriff: Kunde A sieht keinen Vorgang von B, auch nicht über Adresse, Nummer oder Datei; Groß- und Kleinschreibung der
   Adresse egal, `a_b@` trifft nicht `axb@`; ausgegebene Felder gegen eine feste Liste; Payload-Schnittstelle ohne Team-Konto gesperrt.
-- Tests Preisgabe: gleiche Antwort mit und ohne Vorgang; Grenzen je Adresse und Anschluss; kein Schlüssel in Protokoll,
+- [x] Tests Preisgabe: gleiche Antwort mit und ohne Vorgang; Grenzen je Adresse und Anschluss; kein Schlüssel in Protokoll,
   Mail-Protokoll oder Statistik.
-- Tests Sitzung: Abmelden, überall abmelden, Sperre und Löschung wirken beim nächsten Aufruf; Cookie mit allen Schutzmerkmalen;
+- [x] Tests Sitzung: Abmelden, überall abmelden, Sperre und Löschung wirken beim nächsten Aufruf; Cookie mit allen Schutzmerkmalen;
   Team-Anmeldung im selben Browser bleibt bestehen.
-- Bedienung: Tastatur, Screenreader, 390 px; ohne Datenbank eine klare Meldung.
+- [x] Ohne Datenbank eine klare Meldung.
+- [ ] Bedienung im Browser: Tastatur, Screenreader, 390 px.
 
 ### Stufe 2 · Mehr aus dem Konto
 
@@ -191,7 +193,7 @@ Zu ergänzen sind ein Eintrag „Kundenkonto“ in `src/lib/rechtliches/verarbei
 - Tests: Zwischenstand nur nach ausdrücklichem Speichern, ohne hochgeladene Dateien, mit Löschfrist; der neuere Stand gewinnt
   nie still.
 
-**Abschalten:** Ein Schalter blendet `/konto` aus. Links in Mails und die Statusabfrage laufen unverändert weiter.
+**Abschalten:** `SM24_KUNDENKONTO=aus` blendet `/konto` aus. Links in Mails und die Statusabfrage laufen unverändert weiter.
 
 ## 11 · Was der Inhaber entscheidet
 

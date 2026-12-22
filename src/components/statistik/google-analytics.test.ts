@@ -30,6 +30,7 @@ describe('Google Analytics: private Seiten (A-168)', () => {
     expect(istPrivaterPfad('/bestellung')).toBe(true);
     expect(istPrivaterPfad('/autoschluessel/termin-buchen/SM-1')).toBe(true);
     expect(istPrivaterPfad('/autoschluessel')).toBe(false);
+    expect(istPrivaterPfad('/konto/anmelden')).toBe(true);
     expect(istPrivaterPfad('/bestellungen-info')).toBe(false);
     expect(PRIVATE_PFADE.every((p) => p.startsWith('/'))).toBe(true);
   });
