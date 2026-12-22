@@ -118,7 +118,7 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
     expect(await meldungen(speichern({ bksPz88: { ...original.bksPz88, doppelzylinder: -1, schluesselMin: 7, schluesselMax: 3, ausfuehrungen: zeilen } }))).toEqual([
       'bksPz88.doppelzylinder: Negative Preise gibt es nicht. Bitte einen Betrag ab 0 eintragen.',
       'bksPz88.schluesselMax: „Schlüssel höchstens“ (3) liegt unter „Schlüssel mindestens“ (7). Bitte die Höchstzahl erhöhen oder die Mindestzahl senken.',
-      'bksPz88.ausfuehrungen.3.aussenMm: Bitte die Maße aufsteigend eintragen: 31 mm steht hinter 35 mm.',
+      'bksPz88.ausfuehrungen.2.aussenMm: Bitte die Maße aufsteigend eintragen: 31 mm steht hinter 35 mm.',
     ]);
     const keine = original.abusMagtec.ausfuehrungen!.map((z) => ({ ...z, angeboten: false }));
     expect(await meldungen(speichern({ abusMagtec: { ausfuehrungen: keine } }))).toEqual([
@@ -150,9 +150,9 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
         schutz: { start: startSignieren(Date.now() - 10_000), website: '' },
       });
 
-    // Knauf 45/45 = 44,90 + 6 × 3,00 + 1 weiterer Schlüssel 14,90 (Preisliste).
+    // Knauf 45/45 = 44,90 + 6 × 3,00 + 1 weiterer Schlüssel 7,90 (Preisliste vom 11.12.2026, REQ-26).
     const vorher = preisAufstellung(await getBksPz88(), bestellung).summeCents;
-    expect(vorher).toBe(4490 + 6 * 300 + 1490);
+    expect(vorher).toBe(4490 + 6 * 300 + 790);
     const erste = await bestellen(vorher + versand.priceCents);
     expect(erste.ok).toBe(true);
     const alt = await getRecord(erste.recordId!);
@@ -426,6 +426,90 @@ describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121, A-122)', () 
     expect(await payload.kv.get(STAND)).toEqual({ systeme: { abusMagtec: true } });
     await seed();
     expect((await lesen()).updatedAt).toBe(vorher.updatedAt);
+  }, 180_000);
+});
+
+/*
+ * BKS PZ 88 nach dem Meeting vom 21.12.2026: Eine Datenbank aus der Zeit davor trägt 14,90 € je Zusatzschlüssel (REQ-26)
+ * und die Zeile „doppel-standard“ ohne Gefahrenfunktion (REQ-23). Der Seed zieht beides nach, den Preis nur einmal.
+ */
+describe('Zylindersysteme: Abgleich BKS PZ 88 (REQ-23, REQ-26)', () => {
+  const STAND = 'sm24:seed-stand:zylindersysteme';
+  const PREIS = 'sm24:seed-einmal:zylindersysteme.bksPz88.schluesselPreis';
+  const seed = () => inhalteUebernehmen(payload, { ortsstamm: 'aus' });
+  const vermerke = new Map<string, unknown>();
+
+  /** Block wie vor dem Meeting: fünf Ausführungen, 14,90 € je Zusatzschlüssel; `ausfuehrungen` am Kern vorbei geschrieben. */
+  async function standVorher(schluesselPreis = 14.9) {
+    await payload.updateGlobal({ slug: 'zylindersysteme', data: { ...ohneVerwaltung(original), bksPz88: { ...START.bksPz88, preisstand: '2026-11-28', schluesselPreis } } as never, depth: 0, context });
+    const { rows } = await payload.db.drizzle.execute(sql`SELECT id FROM "zylindersysteme" LIMIT 1;`);
+    const eltern = (rows as Array<{ id: number }>)[0].id;
+    // Die Speicherprüfung lässt die entfallene Zeile nicht mehr zu, in der Datenbank der Produktion steht sie noch.
+    await payload.db.drizzle.execute(sql`
+      INSERT INTO "zylindersysteme_bks_pz88_ausfuehrungen" ("_order", "_parent_id", "id", "kennung", "bezeichnung", "angeboten", "aussen_mm", "innen_mm")
+      VALUES (0, ${eltern}, 'alt-doppel-standard', 'doppel-standard', 'Doppelzylinder, Standard (BKS-Servicetyp 8890)', true, '27, 31', '27, 31');`);
+    await payload.db.drizzle.execute(sql`UPDATE "zylindersysteme" SET "updated_at" = "created_at";`);
+    await payload.kv.delete(STAND);
+    await payload.kv.delete(PREIS);
+  }
+
+  beforeAll(async () => {
+    for (const vermerk of [STAND, PREIS]) vermerke.set(vermerk, await payload.kv.get(vermerk));
+  });
+
+  afterAll(async () => {
+    await payload.db.drizzle.execute(sql`DELETE FROM "zylindersysteme_bks_pz88_ausfuehrungen" WHERE "kennung" = 'doppel-standard';`);
+    await payload.updateGlobal({ slug: 'zylindersysteme', data: ohneVerwaltung(original) as never, depth: 0, context });
+    for (const [vermerk, wert] of vermerke) {
+      if (wert === null || wert === undefined) await payload.kv.delete(vermerk);
+      else await payload.kv.set(vermerk, wert);
+    }
+  });
+
+  it('alter Stand: Seite zeigt vorher 14,90 €, nach dem Seed 7,90 € und keine Zeile ohne Gefahrenfunktion', async () => {
+    await standVorher();
+    const vorher = await getBksPz88();
+    expect(vorher.regeln.schluesselCents).toBe(1490);
+    // Schon vor dem Abgleich ist die entfallene Ausführung nicht mehr wählbar: Es zählt der Startbestand.
+    expect(vorher.ausfuehrungen.map((a) => a.id)).not.toContain('doppel-standard');
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.bksPz88.schluesselPreis).toBe(7.9);
+    expect(nachher.bksPz88.preisstand).toBe(heuteInBerlin());
+    expect(nachher.bksPz88.ausfuehrungen?.map((z) => z.kennung)).toEqual(START.bksPz88.ausfuehrungen!.map((z) => z.kennung));
+    expect((await getBksPz88()).regeln.schluesselCents).toBe(790);
+    // Nichts anderes ändert sich, und der Admin lässt sich wieder speichern.
+    expect(ohneVerwaltung(nachher)).toEqual({ ...JSON.parse(JSON.stringify(START)), bksPz88: { ...JSON.parse(JSON.stringify(START.bksPz88)), preisstand: heuteInBerlin() } });
+    await expect(speichern({ bksPz88: { halbzylinder: 19.9 } })).resolves.toBeDefined();
+  }, 120_000);
+
+  it('das eigene Schreiben zählt nicht als Speichern im Admin: der Schalter von Magtec folgt weiter', async () => {
+    await standVorher();
+    await seed();
+    const { updatedAt } = await lesen();
+    expect(await payload.kv.get(STAND)).toMatchObject({ geschrieben: updatedAt });
+
+    // Hatte der Admin gespeichert, bleibt es für den Schalter dabei (A-122).
+    await standVorher();
+    await payload.db.drizzle.execute(sql`UPDATE "zylindersysteme" SET "updated_at" = "created_at" + interval '5 seconds';`);
+    await seed();
+    expect((await lesen()).bksPz88.schluesselPreis).toBe(7.9);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: {} });
+  }, 180_000);
+
+  it('ein anderer Preis des Inhabers bleibt; setzt er später wieder 14,90 €, auch', async () => {
+    await standVorher(15.9);
+    await seed();
+    expect((await lesen()).bksPz88.schluesselPreis).toBe(15.9);
+    expect((await lesen()).bksPz88.ausfuehrungen).toHaveLength(4);
+
+    await standVorher();
+    await seed();
+    await speichern({ bksPz88: { schluesselPreis: 14.9 } });
+    const gesetzt = await lesen();
+    await seed();
+    expect((await lesen()).bksPz88.schluesselPreis).toBe(14.9);
+    expect((await lesen()).updatedAt).toBe(gesetzt.updatedAt);
   }, 180_000);
 });
 

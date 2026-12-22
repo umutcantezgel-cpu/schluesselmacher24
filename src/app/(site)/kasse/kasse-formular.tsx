@@ -14,7 +14,7 @@ import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { aufstellungZeilen, preisAufstellung } from '@/lib/zylindersystem/kern';
-import { LIEFERLAND, istSonderanfertigung } from '@/lib/kasse';
+import { LIEFERLAND, istMassbestellung, istSonderanfertigung } from '@/lib/kasse';
 import { standardPreisdaten, varianteBezeichnung, varianteNachId, zusatzschluesselText } from '@/lib/varianten';
 import { aktionMelden } from '@/lib/statistik';
 import type {
@@ -46,7 +46,7 @@ export interface KasseFormularProps {
   codeLines: CodeLine[];
   standardArticles: StandardArticle[];
   catalog: CylinderCatalog;
-  /** Preisliste BKS PZ 88: Einzel- und Sperrschließung rechnen damit wie der Server. */
+  /** Preisliste BKS PZ 88: Einzelschließung und Gleichschließung rechnen damit wie der Server. */
   pz88: BksPz88Daten;
   /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01): rechnet wie der Server; ohne Daten gilt der Betrag der Position. */
   magtec?: AbusMagtecDaten;
@@ -148,6 +148,7 @@ export function KasseFormular({
   const [fehler, setFehler] = useState<Fehler>({});
   const [agbBestaetigt, setAgbBestaetigt] = useState(false);
   const [anfertigungBestaetigt, setAnfertigungBestaetigt] = useState(false);
+  const [masseGeprueft, setMasseGeprueft] = useState(false);
   const [bestaetigungsFehler, setBestaetigungsFehler] = useState<string | null>(null);
   const [formularFehler, setFormularFehler] = useState<string | null>(null);
   const [hinweise, setHinweise] = useState<string[]>([]);
@@ -201,6 +202,7 @@ export function KasseFormular({
 
   // Schlüssel nach Code und Zylinder werden nach Kundenangaben gefertigt — nur dann ist der Hinweis nötig.
   const mitAnfertigung = positionen.some(istSonderanfertigung);
+  const mitMassen = positionen.some(istMassbestellung);
 
   const cart: Cart = useMemo(
     // Der Zeitstempel wird erst beim Absenden auf dem Server gesetzt.
@@ -350,6 +352,7 @@ export function KasseFormular({
       deliveryNote: werte.deliveryNote.trim() || undefined,
       acceptedTerms: agbBestaetigt,
       acceptedCustomMade: mitAnfertigung && anfertigungBestaetigt,
+      ...(mitMassen ? { massePruefung: masseGeprueft ? 'sofort' : 'abwarten' } : {}),
       // Der Server bestellt nur, wenn sein Betrag mit dem angezeigten übereinstimmt.
       expectedTotalCents: summen.totalCents,
       schutz: await schutz.daten(),
@@ -720,6 +723,32 @@ export function KasseFormular({
             </p>
           </div>
         </section>
+
+        {/* Zylinder nach Maß (REQ-34): freiwillig, nie vorausgewählt und ohne Einfluss auf das Absenden. Entwurf zur
+            Prüfung (R10): Frist von 48 Stunden nach dem Meeting vom 21.12.2026, noch nicht freigegeben (G9). */}
+        {mitMassen && (
+          <section className="border-t border-border pt-8" aria-labelledby="masse-pruefen-titel">
+            <h2 id="masse-pruefen-titel" className="text-title font-semibold text-foreground">
+              Maße noch einmal prüfen (freiwillig)
+            </h2>
+            <p id="masse-pruefen-hinweis" className="mt-3 text-small leading-relaxed text-foreground-muted">
+              Nach der Bestellung schicken wir Ihnen Ihre Maße per E-Mail. Bitte prüfen Sie Ihre Maße innerhalb von
+              48&nbsp;Stunden, falls etwas zu ändern ist.
+            </p>
+            <label className="mt-4 flex min-h-touch cursor-pointer items-start gap-3 rounded-feld border border-border bg-surface p-4">
+              <input
+                type="checkbox"
+                checked={masseGeprueft}
+                onChange={(event) => setMasseGeprueft(event.target.checked)}
+                aria-describedby="masse-pruefen-hinweis"
+                className="mt-0.5 size-5 shrink-0 accent-accent"
+              />
+              <span className="text-small leading-relaxed text-foreground">
+                Ich bin sicher, ich habe alles geprüft. Bitte sofort bearbeiten.
+              </span>
+            </label>
+          </section>
+        )}
       </div>
 
       {/* Bestellübersicht und Absenden */}

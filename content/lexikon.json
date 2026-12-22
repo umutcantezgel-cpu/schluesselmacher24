@@ -1307,7 +1307,7 @@
     "bereich": "zylinder-und-schluessel",
     "text": [
       "Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung. Die Bürotür öffnet dann nicht mit dem Kellerschlüssel.",
-      "In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel. Das ist das Gegenstück zur Einzelschließung.",
+      "Bei einer Gleichschließung schließen alle Zylinder mit demselben Schlüssel. Das ist das Gegenstück zur Einzelschließung.",
       "Bei BKS PZ 88 gibt es den Weg Einzelschließung mit BKS-Servicezylindern, unter anderem für Knaufzylinder und Halbzylinder."
     ],
     "mehr": {

@@ -113,17 +113,17 @@ function SystemKarte({
 
 /**
  * Wege von BKS PZ88 (A-124): zuerst der Doppelzylinder nach Größe (Shopvorgabe 10.12.2026), dann die
- * Servicezylinder für Einzel- und Sperrschließung, die auf derselben Seite weiter unten stehen.
+ * Servicezylinder als Einzelschließung oder gleichschließend, die auf derselben Seite weiter unten stehen.
  */
 const BKS_WEGE = [
   { href: '/bks-pz-88', label: 'Größe wählen' },
-  { href: '/bks-pz-88#weitere', label: 'Einzel- und Sperrschließung' },
+  { href: '/bks-pz-88#weitere', label: 'Einzeln oder gleichschließend' },
 ] as const;
 
 /** Die beiden Wege von ABUS Magtec.1500 (A-121): greifen nur mit freigegebenen Preisen, sonst „Zusammenstellen“ zur Systemseite. */
 const MAGTEC_WEGE = [
   { href: MAGTEC_POSITION.einzel.konfigurator, label: 'Einzelschließung' },
-  { href: MAGTEC_POSITION.sperr.konfigurator, label: 'Gleichschließend' },
+  { href: MAGTEC_POSITION.sperr.konfigurator, label: 'Sperrschließung' },
 ] as const;
 
 export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, lead, bks, bksAb, abus, fotos, codeAb, artikel, gzAb }: DirektBestellenProps) {

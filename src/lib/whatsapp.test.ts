@@ -38,4 +38,10 @@ describe('WhatsApp-Knopf (A-166)', () => {
     expect(decodeURIComponent(new URL(link!).searchParams.get('text')!)).toContain('Autoschlüssel');
     expect(whatsappLink(undefined, '/')).toBeNull();
   });
+
+  it('nimmt statt des Vorschlags einen eigenen Text, etwa für große Mengen (REQ-30)', () => {
+    const link = whatsappLink('+4915123456789', '/bks-pz-88', 'Ich brauche mehr als 20 Zylinder & Schlüssel.');
+    expect(new URL(link!).searchParams.get('text')).toBe('Ich brauche mehr als 20 Zylinder & Schlüssel.');
+    expect(whatsappLink('0151', '/', 'Text')).toBeNull();
+  });
 });

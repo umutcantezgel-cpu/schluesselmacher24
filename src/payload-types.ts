@@ -4724,7 +4724,7 @@ export interface Zylindersysteme {
      */
     verlaengerungJeStufeUndSeite: number;
     /**
-     * Im Preis enthaltene Schlüssel je Schließung (bei der Sperrschließung einmal je Gruppe). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
+     * Im Preis enthaltene Schlüssel je Schließung (bei der Gleichschließung einmal über alle Zylinder). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
      */
     schluesselInklusive: number;
     /**
@@ -4732,11 +4732,11 @@ export interface Zylindersysteme {
      */
     schluesselPreis: number;
     /**
-     * Kleinste wählbare Zahl je Schließung (bei der Sperrschließung einmal je Gruppe).
+     * Kleinste wählbare Zahl je Schließung (bei der Gleichschließung einmal über alle Zylinder).
      */
     schluesselMin: number;
     /**
-     * Größte wählbare Zahl je Schließung (bei der Sperrschließung einmal je Gruppe).
+     * Größte wählbare Zahl je Schließung (bei der Gleichschließung einmal über alle Zylinder).
      */
     schluesselMax: number;
     /**
@@ -4798,7 +4798,7 @@ export interface Zylindersysteme {
      */
     verlaengerungJeStufeUndSeite: number;
     /**
-     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
+     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
      */
     schluesselInklusive: number;
     /**
@@ -4806,11 +4806,11 @@ export interface Zylindersysteme {
      */
     schluesselPreis: number;
     /**
-     * Kleinste wählbare Zahl je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     * Kleinste wählbare Zahl je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder).
      */
     schluesselMin: number;
     /**
-     * Größte wählbare Zahl je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     * Größte wählbare Zahl je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder).
      */
     schluesselMax: number;
     /**

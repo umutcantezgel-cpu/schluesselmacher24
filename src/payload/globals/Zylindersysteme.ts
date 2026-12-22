@@ -60,8 +60,8 @@ function anzahl(name: keyof SystemPflege, label: string, min: number, max: numbe
 /** Bezug der Schlüsselzahlen im Wortlaut des Systems. */
 function schluesselBezug(basis: PflegeDaten): string {
   return basis.regeln.schluesselJe === 'zylinder'
-    ? 'je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe)'
-    : 'je Schließung (bei der Sperrschließung einmal je Gruppe)';
+    ? 'je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder)'
+    : 'je Schließung (bei der Gleichschließung einmal über alle Zylinder)';
 }
 
 function ausfuehrungenFeld(basis: PflegeDaten): ArrayField {

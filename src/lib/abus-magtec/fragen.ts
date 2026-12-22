@@ -8,6 +8,9 @@ import type { AbusMagtecDaten } from './typen';
  * Jede Zahl kommt aus den Daten (`getAbusMagtec`); die Preise stehen so, wie die Seite sie zeigt.
  */
 
+/** Überschrift der Seite ohne gepflegten Text, dieselbe für den KI-Berater. */
+export const MAGTEC_TITEL = 'ABUS Magtec.1500: Einzelschließung oder Sperrschließung';
+
 /** Eckdaten im Kopf der Seite. */
 export function magtecFakten(daten: AbusMagtecDaten): { label: string; value: string }[] {
   const r = daten.regeln;
@@ -21,23 +24,37 @@ export function magtecFakten(daten: AbusMagtecDaten): { label: string; value: st
   ];
 }
 
-/** Fragen nur mit Aussagen aus dem Briefing. */
+/**
+ * Preis zusätzlicher Schlüssel jetzt und bei einer späteren Nachbestellung (REQ-28): auf der Seite und am Feld
+ * „Zusätzliche Schlüssel“ im Konfigurator. Die Beträge sind die gültigen Preise, keine Spanne (R9).
+ */
+export function nachbestellHinweis(daten: Pick<AbusMagtecDaten, 'nachbestellungSchluesselCents'> & { regeln: Pick<AbusMagtecDaten['regeln'], 'schluesselCents'> }): string {
+  return (
+    `Erstauslieferung: aktuell ${formatCents(daten.regeln.schluesselCents)} je Schlüssel, wenn Sie ihn gleich mitbestellen. `
+    + 'Bei Nachbestellungen (ab dem 6. Monat) gelten höhere Preise. Das ist branchenüblich, je älter eine Anlage ist. '
+    + `Zurzeit kostet ein nachbestellter Einzelschlüssel ${formatCents(daten.nachbestellungSchluesselCents)}. `
+    + 'Nachbestellungen bearbeiten wir nur nach Prüfung Ihrer Berechtigung.'
+  );
+}
+
+/** Fragen nur mit Aussagen aus dem Briefing und dem Meeting vom 21.12.2026. */
 export function magtecFragen(daten: AbusMagtecDaten): { question: string; answer: string }[] {
   const r = daten.regeln;
   return [
     {
-      question: 'Was unterscheidet Einzelschließung und gleichschließende Gruppe?',
+      question: 'Was unterscheidet Einzelschließung und Sperrschließung?',
       answer:
         'Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung: Die Bürotür öffnet nicht mit dem '
-        + 'Kellerschlüssel. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel, etwa '
-        + 'Haustür, Garage und Nebentür. Mehrere voneinander getrennte Gruppen sind in einer Zusammenstellung möglich.',
+        + 'Kellerschlüssel. In der Sperrschließung schließen alle Zylinder mit demselben Schlüssel, etwa Haustür, Garage '
+        + 'und Nebentür. Türen, die getrennt bleiben sollen, bestellen Sie als eigene Zusammenstellung.',
     },
     {
       question: 'Wie viele Schlüssel sind dabei?',
       answer:
         `${daten.hinweise.schluessel} Jeder weitere Schlüssel kostet ${formatCents(r.schluesselCents)}, wenn Sie ihn gleich `
-        + 'mitbestellen. Zwei Doppelzylinder in einer Gruppe bringen so sechs gleiche Schlüssel mit.',
+        + 'mitbestellen. Zwei Doppelzylinder in einer Sperrschließung bringen so sechs gleiche Schlüssel mit.',
     },
+    { question: 'Was kostet ein Schlüssel, den ich später nachbestelle?', answer: nachbestellHinweis(daten) },
     {
       question: 'Ab welcher Länge kostet ein Zylinder mehr?',
       answer: `${daten.hinweise.verlaengerung} Je 5 mm kostet ${formatCents(r.verlaengerungJeStufeUndSeiteCents)}.`,
@@ -48,6 +65,7 @@ export function magtecFragen(daten: AbusMagtecDaten): { question: string; answer
     },
     { question: 'Welches Maß gilt beim Knaufzylinder?', answer: daten.hinweise.knauf },
     { question: 'Welches Maß gilt beim Halbzylinder?', answer: daten.hinweise.halb },
+    { question: 'Was passiert, wenn ich falsch gemessen habe?', answer: daten.hinweise.umbau },
     { question: 'Gibt es Sondermaße, Freilauf oder andere Oberflächen?', answer: `${daten.hinweise.sondermasse} ${daten.hinweise.freilauf}` },
     {
       question: 'Bekomme ich eine Sicherungskarte?',

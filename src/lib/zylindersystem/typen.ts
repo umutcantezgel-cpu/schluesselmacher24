@@ -55,10 +55,38 @@ export interface SystemAusfuehrung {
   aussenMm: number[];
   /** Wählbare Innenmaße in mm; fehlt beim Halbzylinder (nur ein Maß). Beim Knaufzylinder die Knaufseite. */
   innenMm?: number[];
+  /** Verkürzte Zylinder als feste Paare, zusätzlich zu den Listen (REQ-24); nur so bestellbar wie eingetragen. */
+  kurzmasse?: SystemKurzmass[];
   /** Halbzylinder mit fester zweiter Seite (nicht wählbar, ohne Zuschlag), etwa 10 mm. */
   festesInnenMm?: number;
   /** Doppelzylinder mit Gefahrenfunktion: Aufpreis aus den Regeln. */
   gefahrenfunktionAufpreis?: boolean;
+}
+
+/** Ein verkürzter Zylinder, etwa 28/32 mm. Ohne `preisCents` nur mit „Preis auf Anfrage“ (kein erfundener Preis, G9). */
+export interface SystemKurzmass {
+  aussenMm: number;
+  innenMm: number;
+  preisCents?: number;
+}
+
+/**
+ * Zubehör zu einem Zylinder (REQ-31, REQ-32). Ohne `preisCents` ist es ein unverbindlicher Wunsch: Es steht in den
+ * Angaben, nie in der Summe, und gilt nicht als bestellt (R9).
+ */
+export interface SystemZubehoer {
+  stulpschraube?: {
+    /** Liegt jedem Zylinder ohnehin eine Schraube bei? Dann ist nur die Länge der alten eine Angabe. */
+    imLieferumfang: boolean;
+    /** Länge, wenn der Kunde seine alte Schraube nicht messen kann. */
+    empfehlungMm: number;
+    preisCents?: number;
+  };
+  vorhaengeschloss?: {
+    /** Einziges Maß der Schlüsselseite, zu dem es passt; längere Halbzylinder stehen über. */
+    halbzylinderAussenMm: number;
+    preisCents?: number;
+  };
 }
 
 /** Hinweise eines Systems, wortgleich angezeigt; Systeme dürfen weitere führen. */
@@ -72,7 +100,7 @@ export interface SystemHinweise {
   gfEinseitig?: string;
 }
 
-/** Bestellweg: jeder Zylinder mit eigener Schließung oder Gruppen mit gemeinsamem Schlüssel. */
+/** Bestellweg: jeder Zylinder mit eigener Schließung oder alle Zylinder mit demselben Schlüssel. */
 export type SystemWeg = 'einzel' | 'sperr';
 
 /** Festgeschriebene Position eines Wegs: Kennung, Bezeichnung, Konfigurator. */
@@ -97,10 +125,14 @@ export interface SystemProfil {
   /** Überschrift und Text des Hinweises zu Sicherungskarte und Nachbestellung (R13), in beiden Wegen. */
   hinweisTitel: string;
   nachbestellung: string;
-  /** Name des Gruppenwegs, z. B. „Sperrschließung“ oder „Gleichschließend“. */
+  /** Name des Wegs mit gemeinsamem Schlüssel: „Gleichschließung“ (ohne Karte) oder „Sperrschließung“ (mit Karte). */
   gruppenWeg: string;
   /** Satz zur Gefahrenfunktion im Konfigurator. */
   gefahrenfunktionSatz: string;
+  /** Modularer Aufbau: Hinweis zum Umbau nach falschem Messen; fehlt, wo ihn nichts belegt (REQ-25). */
+  umbauHinweis?: string;
+  /** Hinweis am Feld für zusätzliche Schlüssel, etwa zum Preis einer späteren Nachbestellung (REQ-28). */
+  schluesselHinweis?: string;
   /** Art der Position in Druckansicht und PDF, z. B. „Schließzylinder BKS PZ 88 nach Maß“. */
   positionArt: string;
   position: Record<SystemWeg, SystemPosition>;
@@ -123,6 +155,7 @@ export interface ZylinderSystemDaten {
   regeln: SystemRegeln;
   ausfuehrungen: SystemAusfuehrung[];
   hinweise: SystemHinweise;
+  zubehoer?: SystemZubehoer;
   profil: SystemProfil;
 }
 
@@ -141,6 +174,10 @@ export interface SystemZylinder {
   tuer?: string;
   /** Stückzahl. In der Einzelschließung bekommt jedes Stück seine eigene Schließung. */
   menge: number;
+  /** Neue Stulpschraube je Zylinder (oder bei beiliegender Schraube die Länge der alten); `null` = Empfehlung. */
+  stulpschraube?: { laengeMm: number | null };
+  /** Vorhängeschloss dazu; nur beim passenden Halbzylinder. */
+  vorhaengeschloss?: boolean;
 }
 
 /** Zylinder der Einzelschließung: Schlüssel gehören zum Zylinder. */
@@ -149,16 +186,23 @@ export interface SystemEinzelZylinder extends SystemZylinder {
   schluessel: number;
 }
 
-/** Schließgruppe: alle Zylinder schließen mit denselben Schlüsseln. */
+/** Eine Schließung: alle Zylinder schließen mit denselben Schlüsseln. */
 export interface SystemGruppe {
   uid: string;
-  /** Name der Gruppe, etwa „Haus“ oder „Gartenhaus“. Leer: „Schließgruppe n“. */
+  /** Freiwilliger Name, etwa „Haus“ oder „Gartenhaus“. Leer: „Ihre Schließung“. */
   name: string;
-  /** Schlüssel der Gruppe, einmal über alle Zylinder der Gruppe. */
+  /** Alle Schlüssel der Schließung (enthaltene und zusätzliche), einmal über alle Zylinder. */
   schluessel: number;
   zylinder: SystemZylinder[];
 }
 
+/** `sperr` trägt genau eine Gruppe (REQ-29); die Liste bleibt, damit gespeicherte Warenkörbe lesbar sind. */
 export type SystemBestellung =
   | { weg: 'einzel'; zylinder: SystemEinzelZylinder[] }
   | { weg: 'sperr'; gruppen: SystemGruppe[] };
+
+/** Eine Zeile der Aufstellung: Bezeichnung und Angabe. */
+export interface SystemZeile {
+  label: string;
+  value: string;
+}

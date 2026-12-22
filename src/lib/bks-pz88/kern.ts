@@ -24,7 +24,7 @@ import { PZ88_PROFIL } from './profil';
    Preisformel der Preisliste: Stufen(x) = 0 unter `ersteStufeAbMm`, sonst (x − grundMm) / stufeMm.
    Stückpreis = Grundpreis + Zuschlag je Stufe und Seite × (Stufen(außen) + Stufen(innen)).
    Schlüssel: je Schließung frei wählbar, einige enthalten, jeder weitere einzeln. Einzelschließung:
-   jeder Zylinder ist eine eigene Schließung. Sperrschließung: einmal je Gruppe.
+   jeder Zylinder ist eine eigene Schließung. Gleichschließung: einmal über alle Zylinder.
    ========================================================================== */
 
 export {
@@ -63,16 +63,13 @@ export {
   zylinderTitel,
 } from '@/lib/zylindersystem/kern';
 
-/**
- * Grenzen eines Bestellwegs. Keine Preise, sondern Schutz vor Unsinn (der Inhaberin als Rückfrage
- * gemeldet): Darüber führt der Weg in die kostenlose Anfrage für Schließanlagen.
- */
+/** Grenzen eines Bestellwegs (Schutz vor Tippfehlern, siehe `SYSTEM_GRENZEN`). */
 export const PZ88_GRENZEN = SYSTEM_GRENZEN;
 
 /** Festgeschriebene Position je Weg: Kennung, Bezeichnung, Konfigurator. */
 export const PZ88_POSITION = PZ88_PROFIL.position;
 
-/** Lieferumfang laut Preisliste („Sperrschließung ohne Sicherungskarte, Ausführung Messing vernickelt“). */
+/** Lieferumfang laut Preisliste: Messing vernickelt, ohne Sicherungskarte. */
 export const PZ88_AUSFUEHRUNG = PZ88_PROFIL.ausfuehrung;
 
 /** Hinweis in beiden Wegen (Briefing: Berechtigungsprüfung bei Nachbestellungen, R13). Keine weiteren Zusagen. */
@@ -85,7 +82,7 @@ export function variantenKennung(a: SystemAusfuehrung, aussenMm: number, innenMm
   return kennungMitPraefix(PZ88_PROFIL.kennungPraefix, a, aussenMm, innenMm);
 }
 
-/** „2 × Doppelzylinder, Standard · BKS-Servicetyp 8890 · außen 31 mm / innen 35 mm · je 32,90 €“. */
+/** „2 × Doppelzylinder, Beidseitige Gefahrenfunktion · BKS-Servicetyp 8893 · außen 31 mm / innen 35 mm · je 37,90 €“. */
 export function postenText(p: SystemPosten): string {
   return systemPostenText(p, PZ88_PROFIL.typBezeichnung);
 }

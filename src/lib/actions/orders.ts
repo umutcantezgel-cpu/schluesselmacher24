@@ -10,6 +10,7 @@ import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { systemBestellungSchema } from '@/lib/zylindersystem/bestellung-schema';
 import {
+  anfrageNoetig,
   aufstellungZeilen,
   bereinigteBestellung,
   bestellDetails,
@@ -27,7 +28,7 @@ import { herstellerAngabeProblem, systemeFuerSperrschliessung } from '@/lib/konf
 import { formatCents } from '@/lib/format';
 import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/formular-schutz';
 import { storageStatus } from '@/lib/integrations';
-import { LIEFERLAND, bestellBereich, istSonderanfertigung } from '@/lib/kasse';
+import { LIEFERLAND, MASSE_PRUEFUNG, bestellBereich, istMassbestellung, istSonderanfertigung, type MassePruefung } from '@/lib/kasse';
 import { availableShipping, cartTotals, priceCylinderOrder, unitPriceForCodeLine } from '@/lib/pricing';
 import { RECHTSTEXTE_FASSUNG } from '@/lib/rechtliches/texte';
 import { createRecord } from '@/lib/server/create-record';
@@ -50,6 +51,8 @@ export interface CheckoutInput {
   acceptedTerms: boolean;
   /** Nur Pflicht, wenn der Warenkorb Anfertigungen nach Kundenangaben enthält. */
   acceptedCustomMade: boolean;
+  /** Freiwillig bei Zylindern nach Maß (REQ-34): „sofort“ mit gesetztem Häkchen; ohne Angabe gilt „abwarten“. */
+  massePruefung?: MassePruefung;
   /**
    * Der Gesamtbetrag, den der Kunde beim Absenden gesehen hat. Weicht der
    * serverseitig berechnete Betrag ab, wird nicht bestellt (§ 312j BGB).
@@ -181,6 +184,7 @@ const checkoutSchema = z.object({
   acceptedTerms: z.literal(true),
   // Ob die Bestätigung nötig ist, ergibt sich erst aus den geprüften Positionen.
   acceptedCustomMade: z.boolean(),
+  massePruefung: z.enum(MASSE_PRUEFUNG).optional(),
   expectedTotalCents: z.number().int().min(0),
 });
 
@@ -260,14 +264,15 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
   /**
    * Position eines Zylindersystems (BKS PZ 88, ABUS Magtec): Ausführung, Maße, Schlüssel und Grenzen aus den
    * Daten prüfen und den Preis neu berechnen; der Betrag aus dem Browser zählt nicht. Sind die Preise des
-   * Systems nicht freigegeben, ist die Position nicht bestellbar (Weg: kostenlose Anfrage im Konfigurator).
+   * Systems nicht freigegeben oder hat ein Zylinder nur einen „Preis auf Anfrage“ (verkürzt, Sondermaß), ist die
+   * Position nicht bestellbar (Weg: kostenlose Anfrage im Konfigurator).
    */
   function systemPosition(daten: ZylinderSystemDaten, item: Extract<CartItem, { kind: 'bks-pz88' | 'abus-magtec' }>): string | null {
     const weg = daten.profil.position[item.bestellung.weg];
     const sperre = preisSperre(daten);
     if (sperre) return `${weg.label}: ${sperre}`;
     const bestellung = bereinigteBestellung(item.bestellung);
-    const problem = bestellungProblem(daten, bestellung);
+    const problem = bestellungProblem(daten, bestellung) ?? anfrageNoetig(daten, bestellung);
     if (problem) return `${weg.label}: ${problem}`;
     const aufstellung = preisAufstellung(daten, bestellung);
     verified.push({ ...item, bestellung, unitPriceCents: aufstellung.summeCents });
@@ -424,6 +429,9 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
     return fail('Bitte bestätigen Sie den Hinweis zur Anfertigung nach Ihren Angaben, um die Bestellung abzuschließen.');
   }
 
+  // Prüfung der Maße (REQ-34): Ob sie zur Bestellung gehört, entscheidet der Server aus den geprüften Positionen.
+  const massePruefung = verified.some(istMassbestellung) ? (data.massePruefung ?? 'abwarten') : null;
+
   // Versandart muss existieren und zu allen Artikeln passen.
   const shipping = availableShipping(verified, settings.shipping).find(
     (option) => option.id === data.shippingOptionId,
@@ -471,6 +479,16 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
         },
       ],
     },
+    ...(massePruefung
+      ? [
+          {
+            title: 'Maße',
+            rows: [
+              { label: 'Prüfung der Maße', value: massePruefung === 'sofort' ? 'Sofort bearbeiten, Maße geprüft' : '48 Stunden Prüfzeit gewünscht' },
+            ],
+          },
+        ]
+      : []),
   ];
 
   const consents: RecordConsents = {
@@ -496,6 +514,7 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       shippingOptionId: shipping.id,
       shippingLabel: shipping.label,
       deliveryNote: data.deliveryNote,
+      ...(massePruefung ? { massePruefung: { entscheidung: massePruefung, am: consents.at } } : {}),
       totals,
     },
     summary,

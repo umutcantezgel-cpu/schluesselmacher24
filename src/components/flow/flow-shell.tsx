@@ -454,7 +454,7 @@ export function FlowShell<T extends object>({
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-karte bg-surface-muted px-4 py-3">
               <p className="flex items-center gap-2 text-small text-foreground-muted">
                 <GlyphSpeichern size={16} />
-                Ihr Zwischenstand von zuletzt wurde geladen.
+                Zuletzt gespeicherter Stand wiederhergestellt.
                 {mitDateien && ' Ausgewählte Dateien und Fotos sind dabei nicht gespeichert; bitte wählen Sie sie erneut aus.'}
               </p>
               <div className="flex gap-2">

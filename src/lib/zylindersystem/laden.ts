@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { SystemProfil } from './typen';
+import type { SystemKurzmass, SystemProfil } from './typen';
 
 /* ==========================================================================
    Zylindersysteme: Bausteine zum Laden und Prüfen der Daten (Datenschicht, Server).
@@ -32,6 +32,12 @@ export const regelnSchema = z
   })
   .refine((r) => r.schluesselMin <= r.schluesselMax, { message: 'Schlüssel: Mindestzahl über der Höchstzahl.' });
 
+/** Zubehör eines Systems (REQ-31, REQ-32); ohne `preisCents` nur als unverbindlicher Wunsch. */
+export const zubehoerSchema = z.object({
+  stulpschraube: z.object({ imLieferumfang: z.boolean(), empfehlungMm: mmSchema, preisCents: centSchema.optional() }).optional(),
+  vorhaengeschloss: z.object({ halbzylinderAussenMm: mmSchema, preisCents: centSchema.optional() }).optional(),
+});
+
 /** Felder jeder Ausführung; ein System ergänzt seine eigenen (Herstellertyp, Kürzel, Beschreibung). */
 export const ausfuehrungFelder = {
   id: z.string().min(1),
@@ -41,6 +47,7 @@ export const ausfuehrungFelder = {
   funktionLabel: z.string().min(1),
   aussenMm: z.array(mmSchema).min(1),
   innenMm: z.array(mmSchema).min(1).optional(),
+  kurzmasse: z.array(z.object({ aussenMm: mmSchema, innenMm: mmSchema, preisCents: centSchema.positive().optional() })).min(1).optional(),
   gefahrenfunktionAufpreis: z.boolean().optional(),
 };
 
@@ -52,7 +59,7 @@ export const NUR_HALB_OHNE_INNEN = { message: 'Nur der Halbzylinder hat kein Inn
 
 interface GeladeneDaten {
   regeln: { grundMm: number; stufeMm: number; ersteStufeAbMm: number };
-  ausfuehrungen: Array<{ id: string; aussenMm: number[]; innenMm?: number[] }>;
+  ausfuehrungen: Array<{ id: string; aussenMm: number[]; innenMm?: number[]; kurzmasse?: SystemKurzmass[] }>;
 }
 
 /**
@@ -75,6 +82,13 @@ export function ladeSystem<T extends GeladeneDaten>(roh: unknown, schema: z.ZodT
         throw new Error(`Daten zu ${titel}: ${a.id} mit ${wert} mm passt nicht in die Stufen.`);
       }
     }
+    // Verkürzte Paare gibt es nur mit zweitem Maß, je Paar einmal und nie zugleich als freies Außenmaß der Liste.
+    const paare = (a.kurzmasse ?? []).map((k) => `${k.aussenMm}/${k.innenMm}`);
+    if (paare.length && !a.innenMm) throw new Error(`Daten zu ${titel}: ${a.id} hat nur ein Maß, also keine verkürzten Paare.`);
+    const doppelt = paare.find((paar, i) => paare.indexOf(paar) !== i);
+    if (doppelt) throw new Error(`Daten zu ${titel}: ${a.id} führt ${doppelt} mm doppelt.`);
+    const frei = a.kurzmasse?.find((k) => a.aussenMm.includes(k.aussenMm));
+    if (frei) throw new Error(`Daten zu ${titel}: ${frei.aussenMm} mm außen gibt es bei ${a.id} nur als festes Paar, bitte nicht in die Außenmaße eintragen.`);
   }
   return { ...daten, profil };
 }

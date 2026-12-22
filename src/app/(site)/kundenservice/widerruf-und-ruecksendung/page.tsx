@@ -70,7 +70,7 @@ export default async function WiderrufUndRuecksendungPage() {
           <h2>Wofür das Widerrufsrecht nicht gilt</h2>
           <p>
             Für Waren, die wir nach Ihren Angaben anfertigen, besteht kein Widerrufsrecht. Im Shop sind das Schlüssel nach
-            Code, gleichschließende Zylinder, die BKS PZ 88 als Einzel- und Sperrschließung und die ABUS Magtec.1500.
+            Code, gleichschließende Zylinder, die BKS PZ 88 als Einzel- und Gleichschließung und die ABUS Magtec.1500.
             Standardartikel sind dagegen vorgefertigt. Liegt eine Anfertigung im Warenkorb, bestätigen Sie in der Kasse in
             einem eigenen Kästchen, dass sie nach Ihren Angaben gefertigt wird.
           </p>

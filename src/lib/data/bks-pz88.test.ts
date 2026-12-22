@@ -29,7 +29,7 @@ describe('Datenschicht BKS PZ 88', () => {
     const { getBksPz88 } = await import('@/lib/data');
     const daten = await getBksPz88();
     expect(daten.regeln).toEqual(roh.regeln);
-    expect(daten.ausfuehrungen).toHaveLength(5);
+    expect(daten.ausfuehrungen).toHaveLength(4);
     // Unbekannte Zusatzfelder der Datei (Quelle) fallen weg.
     expect(daten).not.toHaveProperty('_quelle');
   });

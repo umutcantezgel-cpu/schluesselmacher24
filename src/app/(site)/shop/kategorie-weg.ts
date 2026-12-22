@@ -210,16 +210,16 @@ export function abPreisJeSystem<A extends SystemAusfuehrung>(
 
 /**
  * Ab-Preis der Seite /bks-pz-88 (A-124): Dort stehen der Artikel „BKS PZ88 Profilzylinder“ nach Größe und, weiter
- * unten, die Servicezylinder-Wege. Eine Karte, die zur Seite führt, nennt den kleinsten Preis von beiden, damit „ab“
- * auf Karte und Seite derselbe Betrag ist (R9). Ohne Artikel und ohne freigegebene Preisliste `null`.
+ * unten, die Servicezylinder-Wege. Eine Karte, die zur Seite führt, nennt den Ab-Preis des Artikels wie der Kopf der
+ * Seite, damit „ab“ auf Karte und Seite derselbe Betrag ist (R9): Der Halbzylinder der Servicezylinder ist günstiger,
+ * steht dort aber nicht im Kopf (REQ-23). Fehlt der Artikel, gilt die freigegebene Preisliste, sonst `null`.
  */
 export function pz88SeitenAb(
   bks: Parameters<typeof abPreisJeSystem>[0],
   artikel: readonly Pick<StandardArticle, 'id' | 'name' | 'merkmale' | 'varianten' | 'maxQty' | 'shippingClass' | 'availability'>[],
 ): number | null {
   const pz88 = artikel.find((a) => a.id === BKS_PZ88_ARTIKEL_ID && (a.availability ?? 'lieferbar') === 'lieferbar');
-  const preise = [abPreisJeSystem(bks), pz88 ? pz88AbPreisCents(pz88) : null].filter((p): p is number => p !== null);
-  return preise.length ? Math.min(...preise) : null;
+  return (pz88 && pz88AbPreisCents(pz88)) ?? abPreisJeSystem(bks);
 }
 
 /**

@@ -15,6 +15,7 @@ import { auftragswegVon, istPartnerAnfrage, terminortZeile } from '../../auftrag
 import { istEinsendung } from '../../einsenden/vorgang';
 import { formatCents, formatDateTime } from '../../format';
 import { gewuenschteStueckzahl, istFotoanfrage } from '../../foto-freigabe';
+import { istMassbestellung, massePruefungVon, type MassePruefung } from '../../kasse';
 import { eigentextAlsText } from '../../rechtliches/eigentext-text';
 import { anbieterZeilen, firmenname, kontakt, registereintrag, ustId } from '../../rechtliches/firma';
 import {
@@ -27,7 +28,7 @@ import {
   widerrufsbelehrung,
   type RechtsAbschnitt,
 } from '../../rechtliches/texte';
-import type { BusinessRecord, CompanyProfile, RecordConsents, Settings } from '../../types';
+import type { BusinessRecord, CompanyProfile, OrderLine, RecordConsents, Settings } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import {
   ANTWORT_HINWEIS,
@@ -164,6 +165,52 @@ function fotoauftragInhalt(vorgang: BusinessRecord): Array<[string, string]> {
   return zeilen;
 }
 
+/** Einzelheiten einer Position als Zeilen: Name vor dem ersten „: “, danach die Angabe; ohne Namen die Ausführung. */
+function einzelheiten(line: OrderLine): Array<[string, string]> {
+  return line.details
+    .split('\n')
+    .filter((zeile) => zeile.trim())
+    .map((zeile): [string, string] => {
+      const trenner = zeile.indexOf(': ');
+      return trenner > 0 ? [zeile.slice(0, trenner), zeile.slice(trenner + 2)] : ['Ausführung', zeile];
+    });
+}
+
+/**
+ * Hinweis zur Prüfung der Maße je Antwort in der Kasse (REQ-34). Entwurf zur Prüfung (R10): Die Frist von 48 Stunden
+ * stammt aus dem Meeting vom 21.12.2026 und ist noch nicht freigegeben (G9). Sie beschränkt keine gesetzlichen Rechte;
+ * AGB und Widerrufsbelehrung bleiben unverändert.
+ */
+const MASSE_HINWEIS: Record<MassePruefung, Baustein> = {
+  sofort: {
+    art: 'hinweis',
+    titel: 'Maße geprüft',
+    text: 'Sie haben bestätigt, dass Ihre Maße geprüft sind. Wir bearbeiten Ihre Bestellung sofort.',
+  },
+  abwarten: {
+    art: 'hinweis',
+    titel: 'Bitte prüfen Sie Ihre Maße',
+    text:
+      'Bitte prüfen Sie Ihre Maße innerhalb von 48 Stunden. Stimmt etwas nicht, antworten Sie auf diese E-Mail. '
+      + 'Danach beginnen wir mit der Anfertigung. Ihre gesetzlichen Rechte, etwa bei Mängeln, bleiben davon unberührt.',
+  },
+};
+
+/** Zylinder nach Maß: die Zusammenstellung mit allen Maßen, dazu der Hinweis; ohne gespeicherte Antwort nur die Maße. */
+function massBausteine(vorgang: BusinessRecord): Baustein[] {
+  const zylinder = (vorgang.lines ?? []).filter(istMassbestellung);
+  if (!zylinder.length) return [];
+  const antwort = massePruefungVon(vorgang.payload);
+  return [
+    { art: 'ueberschrift', text: 'Ihre Zusammenstellung' },
+    ...zylinder.flatMap((line): Baustein[] => [
+      { art: 'absatz', text: line.label },
+      { art: 'felder', zeilen: einzelheiten(line) },
+    ]),
+    ...(antwort ? [MASSE_HINWEIS[antwort]] : []),
+  ];
+}
+
 function zustimmungsZeilen(consents: RecordConsents | undefined): Array<[string, string]> {
   if (!consents) return [];
   const am = consents.at ? `ja, am ${formatDateTime(consents.at)} Uhr` : 'ja';
@@ -255,6 +302,8 @@ export function vertragsbestaetigung({ vorgang, kontext, settings, zahlarten }: 
           : terminInhalt(vorgang, settings.company),
     },
   ];
+
+  bausteine.push(...massBausteine(vorgang));
 
   const zahlung = zahlungsZeilen(vorgang);
   if (zahlung.length) bausteine.push({ art: 'felder', zeilen: zahlung });

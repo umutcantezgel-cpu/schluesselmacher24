@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getBksPz88, getCollection, getPageContent, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
+import { kontakt } from '@/lib/rechtliches/firma';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -29,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const WEITERFUEHREND = [
   { href: '/bks-pz-88#messen', label: 'Zylinder richtig ausmessen' },
   { href: '/bks-pz-88#preise', label: 'So setzt sich der Preis zusammen' },
-  { href: '/bks-pz-88/sperrschliessung', label: 'Mehrere Türen mit einem Schlüssel: Sperrschließung' },
+  { href: '/bks-pz-88/gleichschliessend', label: 'Mehrere Türen mit einem Schlüssel: Gleichschließung' },
   { href: '/schliessanlagen', label: 'Größeres Vorhaben? Zu den Schließanlagen' },
   { href: '/service-und-termin/kontakt', label: 'Frage zur Zusammenstellung stellen' },
 ];
@@ -63,7 +64,12 @@ export default async function Pz88EinzelSeite() {
       />
 
       <Section tight>
-        <EinzelKonfigurator daten={daten} messhilfe={katalog.measuringInfo} hilfe={hilfeAus(settings)} />
+        <EinzelKonfigurator
+          daten={daten}
+          messhilfe={katalog.measuringInfo}
+          hilfe={hilfeAus(settings)}
+          sonderanfrage={{ email: kontakt(settings.company).email, whatsapp: settings.company.whatsapp }}
+        />
       </Section>
 
       {/* Zusatzabstand, damit die feste Ablauf-Navigation nichts verdeckt. */}

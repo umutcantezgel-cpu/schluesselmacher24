@@ -44,11 +44,35 @@ describe('Rubrikseite Gleichschließende Zylinder: Abschnitt BKS PZ 88', () => {
     expect(abschnitt).toBeGreaterThan(-1);
     expect(abschnitt).toBeLessThan(html.indexOf('Mehrere Zylinder, ein Schlüssel'));
     expect(html).toContain('href="/bks-pz-88/einzelschliessung"');
-    expect(html).toContain('href="/bks-pz-88/sperrschliessung"');
+    expect(html).toContain('href="/bks-pz-88/gleichschliessend"');
     expect(html).toContain('href="/bks-pz-88"');
     expect(html).toContain('Die Bürotür öffnet nicht mit dem Kellerschlüssel.');
     // Der bestehende Konfigurator bleibt erreichbar.
     expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
+  });
+
+  it('trennt die Begriffe: BKS PZ 88 gleichschließend ohne Karte, ABUS Magtec als Sperrschließung mit Karte (REQ-22)', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    const bks = html.slice(html.indexOf('id="bks-pz-88"'), html.indexOf('id="abus-magtec"'));
+    const magtec = html.slice(html.indexOf('id="abus-magtec"'), html.indexOf('id="grundprinzip-titel"'));
+    expect(bks).toContain('BKS PZ 88: Einzelschließung / Gleichschließung');
+    expect(bks).toContain('Jede Tür mit eigenem Schlüssel');
+    expect(bks).toContain('Mehrere Türen mit einem Schlüssel');
+    expect(bks).toContain('Gleichschließung zusammenstellen');
+    expect(bks).not.toMatch(/Weg [12]/);
+    // Die Erklärung für Laien steht vor den Wegen; sonst fällt das Wort „Sperrschließung“ bei BKS nicht.
+    const erklaerung = bks.indexOf('Haben Sie eine Sperrschließung mit Sicherungskarte?');
+    const wege = bks.indexOf('Jede Tür mit eigenem Schlüssel');
+    expect(erklaerung).toBeGreaterThan(-1);
+    expect(erklaerung).toBeLessThan(wege);
+    expect(bks.slice(wege)).not.toContain('Sperrschließung');
+    // Die Seite selbst nennt auch Zylinder ohne Karte „Sperrschließung“: Die Karte gehört zu Systemen, nicht zum Wort.
+    expect(bks.slice(erklaerung, wege).replace(/\s+/g, ' ')).toContain('bei Systemen wie ABUS Magtec gehört eine Sicherungskarte dazu.');
+    expect(bks.slice(erklaerung, wege)).toContain('artikel=Schl%C3%BCssel%20zur%20Sicherungskarte');
+    expect(bks).not.toContain('artikel=ABUS');
+    expect(magtec).toContain('Sperrschließung zusammenstellen');
+    expect(magtec).toContain('href="/abus-magtec/sperrschliessung"');
+    expect(magtec).not.toContain('ruppe');
   });
 
   it('nennt bei ABUS Magtec ohne bestätigte Preise den Hinweis wie im Shop (A-120, R9)', async () => {

@@ -140,7 +140,7 @@ describe('FlowShell', () => {
     expect(mit).toContain('Ausgewählte Dateien und Fotos sind dabei nicht gespeichert');
     expect(mit).not.toContain('min-h-touch-sm');
     const ohne = rahmen({}, 1, { restored: true });
-    expect(ohne).toContain('Ihr Zwischenstand von zuletzt wurde geladen.');
+    expect(ohne).toContain('Zuletzt gespeicherter Stand wiederhergestellt.');
     expect(ohne).not.toContain('Ausgewählte Dateien');
   });
 

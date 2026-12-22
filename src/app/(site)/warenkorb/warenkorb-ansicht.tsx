@@ -8,6 +8,7 @@ import { MomentBild } from '@/components/visual/moment-bild';
 import { useCartStore } from '@/lib/store/cart';
 import { availableShipping, cartTotals, priceCylinderOrder, type CylinderPriceBreakdown, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
+import { validateCylinderDraft } from '@/lib/cylinder-rules';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { istPlatzhalter } from '@/lib/platzhalter';
@@ -19,7 +20,7 @@ import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
-import { aufstellungZeilen, bestellungProblem, preisAufstellung, preiseBestaetigt, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
+import { anfrageNoetig, aufstellungZeilen, bestellungProblem, preisAufstellung, preiseBestaetigt, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { ABHOLUNG } from '@/lib/versand/versandpartner';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
@@ -65,7 +66,7 @@ export interface WarenkorbAnsichtProps {
   codeLines: CodeLine[];
   standardArticles: StandardArticle[];
   catalog: CylinderCatalog;
-  /** Preisliste BKS PZ 88: Positionen der Einzel- und Sperrschließung rechnen damit wie die Kasse. */
+  /** Preisliste BKS PZ 88: Positionen der Einzel- und Gleichschließung rechnen damit wie die Kasse. */
   pz88: BksPz88Daten;
   /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01); ohne Daten ist eine solche Position nicht bestellbar. */
   magtec?: AbusMagtecDaten;
@@ -93,7 +94,7 @@ type SystemPosition = Extract<CartItem, { kind: 'bks-pz88' | 'abus-magtec' }>;
 
 type Position =
   | { art: 'code'; item: CodePosition; line: CodeLine | null }
-  | { art: 'zylinder'; item: ZylinderPosition; breakdown: CylinderPriceBreakdown }
+  | { art: 'zylinder'; item: ZylinderPosition; breakdown: CylinderPriceBreakdown; problem: string | null }
   | { art: 'system'; item: SystemPosition; profil: SystemProfil; name: string; aufstellung: SystemAufstellung | null; problem: string | null }
   | { art: 'standard'; item: StandardPosition; article: StandardArticle | null };
 
@@ -110,12 +111,12 @@ const SYSTEM_POSITION_BILD: Record<SystemPosition['kind'], string> = {
   'abus-magtec': SYSTEM_BILD['abus-magtec'],
 };
 
-/** Systemseite BKS PZ 88 mit beiden Wegen (Einzel- und Sperrschließung) und ihren Ab-Preisen. */
+/** Systemseite BKS PZ 88 mit beiden Wegen (Einzel- und Gleichschließung) und ihren Ab-Preisen. */
 const BKS_SEITE = '/bks-pz-88';
 
 /**
  * Weiterer Weg im Warenkorb (A-119, V-02): BKS PZ 88 nur mit freigegebenen Preisen, sonst keiner. Ziel ist die
- * Systemseite wie bei Shop-Kachel und Startseite: Dort stehen Einzel- und Sperrschließung nebeneinander.
+ * Systemseite wie bei Shop-Kachel und Startseite: Dort stehen Einzel- und Gleichschließung nebeneinander.
  */
 export function bksWeg(pz88: Pick<BksPz88Daten, 'preiseBestaetigt'>): { href: string; label: string } | null {
   return preiseBestaetigt(pz88) ? { href: BKS_SEITE, label: 'BKS PZ 88' } : null;
@@ -123,7 +124,7 @@ export function bksWeg(pz88: Pick<BksPz88Daten, 'preiseBestaetigt'>): { href: st
 
 /**
  * Weiterer Weg ABUS Magtec.1500 (A-121): wie BKS PZ 88 nur mit freigegebenen Preisen; ohne Daten keiner. Ziel ist die
- * Systemseite mit Einzelschließung und gleichschließender Gruppe.
+ * Systemseite mit Einzelschließung und Sperrschließung.
  */
 export function magtecWeg(magtec?: Pick<AbusMagtecDaten, 'preiseBestaetigt'>): { href: string; label: string } | null {
   return magtec && preiseBestaetigt(magtec) ? { href: MAGTEC_PFAD, label: 'ABUS Magtec.1500' } : null;
@@ -132,6 +133,17 @@ export function magtecWeg(magtec?: Pick<AbusMagtecDaten, 'preiseBestaetigt'>): {
 /** Aufzählung im Satz: „a, b und c“ bzw. „a, b oder c“. */
 function aufzaehlung(teile: string[], wort: 'und' | 'oder'): string {
   return teile.length < 2 ? (teile[0] ?? '') : `${teile.slice(0, -1).join(', ')} ${wort} ${teile[teile.length - 1]}`;
+}
+
+/** Warum eine Zusammenstellung nicht bestellbar ist (Regel der Kasse) und was zu tun ist; ohne Problem nichts. */
+function ZusammenstellungProblem({ problem }: { problem: string | null }) {
+  if (!problem) return null;
+  return (
+    <p className="mt-3 text-small font-semibold text-danger" role="note">
+      Diese Zusammenstellung ist so nicht bestellbar: {problem} Bitte entfernen Sie die Position und stellen Sie sie im
+      Konfigurator neu zusammen.
+    </p>
+  );
 }
 
 /** Position eines Zylindersystems ohne Daten (etwa ohne Preisraster): nicht bestellbar. */
@@ -260,7 +272,7 @@ function WarenkorbInhalt({
             profil: daten.profil,
             name: daten.name,
             aufstellung,
-            problem: preisSperre(daten) ?? bestellungProblem(daten, item.bestellung),
+            problem: preisSperre(daten) ?? bestellungProblem(daten, item.bestellung) ?? anfrageNoetig(daten, item.bestellung),
           };
         }
         const breakdown = priceCylinderOrder(item.draft, catalog);
@@ -268,6 +280,8 @@ function WarenkorbInhalt({
           art: 'zylinder',
           item: { ...item, unitPriceCents: breakdown.totalCents },
           breakdown,
+          // Dieselbe Regel wie beim Absenden: Ein älterer Korb kann 27 mm mit Gefahrenfunktion tragen (REQ-23).
+          problem: validateCylinderDraft(item.draft, catalog),
         };
       }),
     [items, codeLines, standardArticles, catalog, pz88, magtec],
@@ -298,7 +312,7 @@ function WarenkorbInhalt({
           || position.article.example
           || verfuegbarkeitVon(position.article) !== 'lieferbar'
           || !standardPositionPruefen(position.article, position.item.variantId, position.item.zusatzschluessel).ok))
-      || (position.art === 'system' && position.problem !== null),
+      || ((position.art === 'system' || position.art === 'zylinder') && position.problem !== null),
   );
   // Warum „Zur Kasse“ gesperrt ist, steht direkt am Knopf (A-164, Kaufweg WK-1); Wortlaut aus den Hinweisen der Seite.
   const kasseGesperrt = nichtVerfuegbar
@@ -579,6 +593,8 @@ function WarenkorbInhalt({
                       </p>
                     )}
 
+                    <ZusammenstellungProblem problem={position.problem} />
+
                     <p className="mt-3 text-small text-foreground-muted">
                       Stückzahl 1 für die ganze Zusammenstellung. Zylinder ändern oder ergänzen Sie
                       im Konfigurator.
@@ -801,8 +817,8 @@ function WarenkorbInhalt({
 }
 
 /**
- * Position eines Zylindersystems (Pakete B28-PZ88-01, B28-MAGTEC-01): Einzelschließung oder Gruppen mit allen
- * Zylindern, Maßen, Herstellertypen und Schlüsseln. Stückzahl 1 für die ganze Zusammenstellung, wie beim
+ * Position eines Zylindersystems (Pakete B28-PZ88-01, B28-MAGTEC-01): Einzelschließung oder gemeinsame Schließung mit
+ * allen Zylindern, Maßen, Herstellertypen, Schlüsseln und Zubehör. Stückzahl 1 für die ganze Zusammenstellung, wie beim
  * Zylinder-Konfigurator. Bezeichnung und Konfigurator kommen aus dem Profil des Systems.
  */
 function SystemPositionKarte({
@@ -816,7 +832,6 @@ function SystemPositionKarte({
 }) {
   const { item, profil, name, aufstellung, problem } = position;
   const weg = profil.position[item.bestellung.weg];
-  const gruppen = item.bestellung.weg === 'sperr' ? item.bestellung.gruppen.length : 0;
   return (
     <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
       <div className="hidden sm:col-span-2 sm:block">
@@ -850,11 +865,7 @@ function SystemPositionKarte({
           <>
             <p className="mt-1 text-small text-foreground-muted">
               {aufstellung.zylinderAnzahl} Zylinder ·{' '}
-              {item.bestellung.weg === 'einzel'
-                ? 'jeder mit eigener Schließung'
-                : gruppen === 1
-                  ? 'eine Schließgruppe'
-                  : `${gruppen} getrennte Schließgruppen`}{' '}
+              {item.bestellung.weg === 'einzel' ? 'jeder mit eigener Schließung' : 'alle mit demselben Schlüssel'}{' '}
               · {aufstellung.schluesselGesamt} Schlüssel
             </p>
 
@@ -869,12 +880,7 @@ function SystemPositionKarte({
           </>
         )}
 
-        {problem && (
-          <p className="mt-3 text-small font-semibold text-danger" role="note">
-            Diese Zusammenstellung ist so nicht bestellbar: {problem} Bitte entfernen Sie die Position und stellen Sie
-            sie im Konfigurator neu zusammen.
-          </p>
-        )}
+        <ZusammenstellungProblem problem={problem} />
 
         <p className="mt-3 text-small text-foreground-muted">
           Stückzahl 1 für die ganze Zusammenstellung. Ändern: Position entfernen und im Konfigurator neu

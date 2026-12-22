@@ -75,7 +75,7 @@ describe('Global Zylindersysteme: Aufbau', () => {
 
   it('die Ausführungen sind fest: nicht sortierbar, höchstens so viele wie im Startbestand, Kennung nur lesbar', () => {
     const pz = feld(reiter[0], 'ausfuehrungen') as unknown as { maxRows: number; admin: { isSortable: boolean }; fields: Field[] };
-    expect(pz.maxRows).toBe(5);
+    expect(pz.maxRows).toBe(4);
     expect(pz.admin.isSortable).toBe(false);
     expect(felder(pz.fields).map((f) => ('name' in f ? f.name : f.type))).toEqual(['kennung', 'bezeichnung', 'angeboten', 'aussenMm', 'innenMm']);
     expect(felder(pz.fields)[0]).toMatchObject({ admin: { readOnly: true } });

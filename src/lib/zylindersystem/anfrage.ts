@@ -11,14 +11,16 @@ import {
   preisAufstellung,
   preiseBestaetigt,
   schluesselText,
+  summeText,
 } from './kern';
 import type { SystemBestellung, ZylinderSystemDaten } from './typen';
 
 /* ==========================================================================
    Zylindersysteme: kostenlose Anfrage mit der vollständigen Zusammenstellung (Paket B28-MAGTEC-01).
 
-   Solange die Preise eines Systems nicht freigegeben sind (`preiseBestaetigt: false`), endet der
-   Konfigurator nicht im Warenkorb, sondern in einer Anfrage. Wie beim Schließplan-Planer prüft der
+   Solange die Preise eines Systems nicht freigegeben sind (`preiseBestaetigt: false`) oder ein Zylinder nur
+   mit „Preis auf Anfrage“ zu haben ist (verkürzt wie 28/32, Sondermaß), endet der Konfigurator nicht im
+   Warenkorb, sondern in einer Anfrage, für BKS PZ 88 wie für ABUS Magtec. Wie beim Schließplan-Planer prüft der
    Server die Zusammenstellung aus dem Browser selbst und baut Daten und Zusammenfassung des Vorgangs
    neu; die Zusammenfassung aus dem Browser fällt weg. Reine Funktionen, ohne Server-Abhängigkeit.
    ========================================================================== */
@@ -31,17 +33,20 @@ export type SystemAnfrageVorgang =
   | { ok: true; payload: Record<string, unknown>; summary: SummarySection[] }
   | { ok: false; fehler?: string };
 
-/** Zusammenfassung des Vorgangs: je Zylinder bzw. Gruppe ein Abschnitt, dann Preis, Lieferumfang und Nachricht. */
+/** Zusammenfassung des Vorgangs: je Zylinder bzw. für die Schließung ein Abschnitt, dann Preis, Lieferumfang und Nachricht. */
 export function anfrageZusammenfassung(daten: ZylinderSystemDaten, b: SystemBestellung, notiz = ''): SummarySection[] {
   const a = preisAufstellung(daten, b);
   const position = daten.profil.position[b.weg];
-  // Wie die Übersicht im Konfigurator: je Zylinder („Zylinder 2 · Bürotür“) bzw. je Gruppe ein Abschnitt.
+  // Wie die Übersicht im Konfigurator: je Zylinder („Zylinder 2 · Bürotür“) bzw. für die Schließung ein Abschnitt.
   const bloecke: SummarySection[] = a.bloecke.map((block) => ({
-    title: b.weg === 'einzel' ? block.titel : `Schließgruppe: ${block.titel}`,
+    title: block.titel,
     rows: [
-      ...block.posten.map((p) => ({ label: b.weg === 'einzel' ? 'Zylinder' : p.name, value: postenText(p, a.typBezeichnung) })),
-      { label: b.weg === 'einzel' ? 'Schlüssel' : 'Schlüssel der Gruppe', value: schluesselText(b.weg, block.schluessel) },
-      { label: b.weg === 'einzel' ? 'Summe dieses Zylinders' : 'Summe der Gruppe', value: formatCents(block.summeCents) },
+      ...block.posten.flatMap((p) => {
+        const name = b.weg === 'einzel' ? 'Zylinder' : p.name;
+        return [{ label: name, value: postenText(p, a.typBezeichnung) }, ...(p.zubehoer ?? []).map((z) => ({ label: `${name} · ${z.label}`, value: z.value }))];
+      }),
+      { label: 'Schlüssel', value: schluesselText(b.weg, block.schluessel) },
+      { label: b.weg === 'einzel' ? 'Summe dieses Zylinders' : 'Summe der Schließung', value: summeText(block) },
     ],
   }));
   return [
@@ -61,7 +66,12 @@ export function anfrageZusammenfassung(daten: ZylinderSystemDaten, b: SystemBest
     {
       title: 'Preis',
       rows: [
-        { label: 'Summe laut Preisraster', value: formatCents(a.summeCents) },
+        ...(a.preisOffen
+          ? [
+              { label: 'Zylinder mit Preis auf Anfrage', value: `${a.preisOffen} Stück` },
+              { label: 'Summe der übrigen Zylinder und Schlüssel laut Preisraster', value: formatCents(a.summeCents) },
+            ]
+          : [{ label: 'Summe laut Preisraster', value: formatCents(a.summeCents) }]),
         {
           label: 'Stand',
           value: preiseBestaetigt(daten)
@@ -102,8 +112,10 @@ export function systemAnfrageVorgang(payload: Record<string, unknown>, daten: Zy
       consent: true,
       preisstand: daten.preisstand,
       preiseBestaetigt: preiseBestaetigt(daten),
-      // Summe laut Preisraster, nur zur Orientierung: Das Angebot nennt den verbindlichen Preis.
+      // Summe laut Preisraster, nur zur Orientierung: Das Angebot nennt den verbindlichen Preis. Zylinder ohne Preis
+      // sind darin nicht enthalten und stehen als Stückzahl daneben.
       richtwertCents: aufstellung.summeCents,
+      ...(aufstellung.preisOffen ? { preisAufAnfrage: aufstellung.preisOffen } : {}),
       zeilen: aufstellungZeilen(aufstellung),
       details: bestellDetails(daten, bestellung),
     },

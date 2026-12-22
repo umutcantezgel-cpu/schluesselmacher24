@@ -9,7 +9,7 @@
  * Link nicht; sie wählt, wer den Link öffnet.
  */
 
-import { aktiveHersteller, measureOptions, wirksameZusatzIds } from '@/lib/cylinder-rules';
+import { aktiveHersteller, masseZurFunktion, wirksameZusatzIds } from '@/lib/cylinder-rules';
 import {
   KEINE_HERSTELLER_VORGABE,
   SCHUTZ_OPTION_ID,
@@ -79,7 +79,8 @@ export function positionenZuPlan(
 function tuerPasst(t: PlanTuer, katalog: CylinderCatalog): boolean {
   const form = katalog.forms.find((f) => f.id === t.form && f.active);
   if (!form) return false;
-  const werte = measureOptions(form);
+  // Mit Gefahrenfunktion ohne 27 mm, wie in der Oberfläche und in der Kasse (REQ-23).
+  const werte = masseZurFunktion(form, katalog.functions.find((fn) => fn.id === t.funktionId));
   if (!werte.includes(t.a)) return false;
   if (form.measures === 'beide' ? t.b === undefined || !werte.includes(t.b) : t.b !== undefined) return false;
   return !t.funktionId || katalog.functions.some((fn) => fn.id === t.funktionId && fn.active && fn.forms.includes(form.id));

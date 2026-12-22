@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
 import { Field } from '@/components/forms/field';
@@ -11,34 +12,40 @@ import { KaufLeiste } from '@/components/shop/kauf-leiste';
 import { Alert } from '@/components/ui/alert';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { GlyphWarenkorb } from '@/components/visual/glyphen/warenkorb';
+import { MengenHinweis, type Sonderanfrage } from '@/components/zylindersystem/mengen-dialog';
 import {
+  PZ88_SPEICHER,
   abPreisFuerWahl,
-  gefahrFuer,
-  gefahrenfunktionen,
   groessen,
   gueltigeWahl,
-  hat27er,
+  istStartStand,
   schliessarten,
-  startWahl,
+  standAlsText,
+  standAusSpeicher,
+  startStand,
   varianteZurWahl,
   wahlAlsParameter,
   wahlAusParametern,
   type Pz88Artikel,
-  type Pz88Wahl,
+  type Pz88Stand,
 } from '@/lib/bks-pz88/produkt';
+import { removeStoredValue, useStoredValue, writeStoredValue } from '@/lib/client-state';
 import { formatCents, formatNumber } from '@/lib/format';
 import { varianteBezeichnung, zusatzschluesselAufpreis, zusatzschluesselText } from '@/lib/varianten';
 
 /*
- * Kaufbereich der BKS-PZ88-Produktseite (Shopvorgabe vom 10.12.2026, A-124): drei Auswahlfelder in der Reihenfolge
- * der Vorgabe, Preis bei jeder Auswahl neu, Stückzahl und ein klarer Knopf. Wie bei eBay-Variantenangeboten muss die
- * Größe bewusst gewählt werden, bevor etwas in den Warenkorb kommt; Schließart und Gefahrenfunktion starten mit
- * „Verschiedenschließend“ und „Ohne“ (keine teurere Vorauswahl). Bei 27er-Maßen gibt es nur „Ohne Gefahrenfunktion“.
- * Die Wahl steht in der Adresse, damit Neuladen und geteilte Links sie behalten. Warenkorb und Kasse sind dieselben
- * wie bei jedem Artikel; der Server prüft Variante und Preis beim Absenden aus den Daten.
+ * Kaufbereich der BKS-PZ88-Produktseite (Shopvorgabe vom 10.12.2026, A-124): Auswahlfelder in der Reihenfolge der
+ * Vorgabe, Preis bei jeder Auswahl neu, Stückzahl und ein klarer Knopf. Wie bei eBay-Variantenangeboten muss die
+ * Größe bewusst gewählt werden, bevor etwas in den Warenkorb kommt; die Schließart startet mit „Verschiedenschließend“
+ * (keine teurere Vorauswahl). Die Gefahrenfunktion ist keine Wahl mehr, sondern immer dabei (REQ-23). Die Wahl steht in
+ * der Adresse, damit geteilte Links sie behalten. Warenkorb und Kasse sind dieselben wie bei jedem Artikel; der Server
+ * prüft Variante und Preis beim Absenden aus den Daten.
  *
- * Preisliste vom 11.12.2026 (A-129): Feld 4 wählt Zusatzschlüssel je Zylinder bei beiden Schließarten; ihr Aufpreis
+ * Preisliste vom 11.12.2026 (A-129): Feld 3 wählt Zusatzschlüssel je Zylinder bei beiden Schließarten; ihr Aufpreis
  * geht in den Stückpreis ein, jede Anzahl ist eine eigene Warenkorbposition.
+ *
+ * Zwischenspeicher (REQ-35): Die ganze Auswahl samt Zusatzschlüsseln und Stückzahl liegt im Browser (`PZ88_SPEICHER`)
+ * und übersteht Neuladen und Rückkehr. Die Adresse geht vor; nach dem Hinzufügen zum Warenkorb ist er leer.
  */
 
 export interface Pz88KaufProps {
@@ -47,6 +54,8 @@ export interface Pz88KaufProps {
   weiterePfad?: string;
   /** Lieferzeit im Wortlaut der Preisliste, nur wenn gepflegt. */
   lieferzeit?: string;
+  /** E-Mail und WhatsApp für mehr als die Höchstmenge (REQ-30), aus den Einstellungen. */
+  sonderanfrage?: Sonderanfrage;
 }
 
 /** Kurze Hilfetexte direkt am Feld (Vorgabe Punkt 3), Wortlaut aus der Shopvorgabe. */
@@ -56,13 +65,7 @@ const HILFE_SCHLIESSART: Record<string, string> = {
     'Mehrere gemeinsam bestellte Zylinder lassen sich mit demselben Schlüssel öffnen und schließen. Bei einer späteren Nachbestellung stimmen wir die passende Schließung vorab mit Ihnen ab.',
 };
 
-const HILFE_GEFAHR: Record<string, string> = {
-  'Ohne Gefahrenfunktion': 'Ein innen steckender Schlüssel kann das Aufschließen von außen verhindern.',
-  'Mit beidseitiger Gefahrenfunktion':
-    'Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt.',
-};
-
-/** Hilfe zu Feld 4 je Schließart (Preisliste vom 11.12.2026). */
+/** Hilfe zu Feld 3 je Schließart (Preisliste vom 11.12.2026). */
 function hilfeZusatz(schliessart: string, inklusive: number, preis: number): string {
   const grund = `${formatNumber(inklusive)} Schlüssel je Zylinder sind im Preis enthalten, jeder Zusatzschlüssel kostet ${formatCents(preis)}.`;
   return schliessart === 'Gleichschließend'
@@ -75,19 +78,32 @@ function keinAbo(): () => void {
   return () => {};
 }
 
-export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88KaufProps) {
-  // Die Adresse gilt beim Laden: vor dem Hydrieren (und im Quelltext) die Startwahl, danach die Wahl aus der Adresse.
-  // Nach der ersten Änderung zählt nur noch der eigene Zustand; er schreibt die Adresse mit.
-  const adresseBeimLaden = useSyncExternalStore(keinAbo, () => window.location.search, () => '');
-  const ausAdresse = useMemo(
-    () => (adresseBeimLaden ? wahlAusParametern(artikel, new URLSearchParams(adresseBeimLaden)) : startWahl(artikel)),
-    [adresseBeimLaden, artikel],
-  );
-  const [geaendert, setGeaendert] = useState<Pz88Wahl | null>(null);
-  const wahl = geaendert ?? ausAdresse;
-  const [wunsch, setWunsch] = useState(1);
-  const [zusatz, setZusatz] = useState(0);
-  const [hinweis, setHinweis] = useState<string | null>(null);
+/** Trefferfläche von 44 px ohne höhere Zeile (DESIGN.md, Verweise im Satz). */
+const VERWEIS = '-my-3 inline-block py-3 font-semibold text-accent hover:underline';
+
+export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit, sonderanfrage }: Pz88KaufProps) {
+  // Vor dem Hydrieren (und im Quelltext) steht die Startwahl, danach die Wahl aus der Adresse, sonst der gemerkte
+  // Stand. Nach der ersten Änderung zählt nur noch der eigene Zustand; er schreibt Adresse und Speicher mit.
+  const adresse = useSyncExternalStore(keinAbo, () => window.location.search, () => '');
+  const gemerkt = useStoredValue(PZ88_SPEICHER);
+  const { stand: standBeimLaden, wiederhergestellt } = useMemo(() => {
+    const parameter = new URLSearchParams(adresse);
+    const ausSpeicher = standAusSpeicher(artikel, gemerkt);
+    const ausAdresse =
+      parameter.has('groesse') || parameter.has('schliessart') ? wahlAusParametern(artikel, parameter) : null;
+    // Eine Adresse mit anderer Wahl (geteilter Link) beginnt neu; Schlüssel und Stückzahl gehören zur gemerkten Wahl.
+    const passt =
+      ausSpeicher !== null
+      && (ausAdresse === null
+        || (ausAdresse.groesse === ausSpeicher.wahl.groesse && ausAdresse.schliessart === ausSpeicher.wahl.schliessart));
+    return {
+      stand: passt ? ausSpeicher : { ...startStand(artikel), ...(ausAdresse ? { wahl: ausAdresse } : {}) },
+      wiederhergestellt: passt && !istStartStand(artikel, ausSpeicher),
+    };
+  }, [adresse, gemerkt, artikel]);
+  const [geaendert, setGeaendert] = useState<Pz88Stand | null>(null);
+  const stand = geaendert ?? standBeimLaden;
+  const { wahl, zusatz } = stand;
   const [fehlt, setFehlt] = useState(false);
   const [hinzugefuegt, setHinzugefuegt] = useState<{ menge: number; bezeichnung: string } | null>(null);
   const groesseRef = useRef<HTMLSelectElement>(null);
@@ -97,18 +113,15 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
   const mengeHinweisId = useId();
   const sperrId = useId();
 
-  function aendern(neu: Pz88Wahl) {
-    const { wahl: gueltig, angepasst } = gueltigeWahl(artikel, neu);
-    setGeaendert(gueltig);
+  function aendern(teil: Partial<Pz88Stand>) {
+    const neu = { ...stand, ...teil, wahl: gueltigeWahl(artikel, teil.wahl ?? wahl) };
+    setGeaendert(neu);
     setHinzugefuegt(null);
-    setFehlt(false);
-    setHinweis(
-      angepasst && hat27er(gueltig.groesse)
-        ? 'Bei Größen mit 27 mm gibt es nur die Ausführung ohne Gefahrenfunktion. Wir haben das für Sie umgestellt.'
-        : null,
-    );
+    setFehlt((vorher) => vorher && !neu.wahl.groesse);
+    if (istStartStand(artikel, neu)) removeStoredValue(PZ88_SPEICHER);
+    else writeStoredValue(PZ88_SPEICHER, standAlsText(neu));
     // Wahl in die Adresse schreiben, ohne neuen Eintrag im Verlauf und ohne Neuladen.
-    const p = wahlAlsParameter(artikel, gueltig).toString();
+    const p = wahlAlsParameter(artikel, neu.wahl).toString();
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${p ? `?${p}` : ''}${window.location.hash}`);
   }
 
@@ -116,7 +129,8 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
   const vorhanden = useStandardImWarenkorb(artikel.id, variante?.id);
   const ablegen = useStandardHinzufuegen();
   const frei = Math.max(0, (variante?.maxQty ?? artikel.maxQty) - vorhanden);
-  const menge = Math.min(Math.max(1, wunsch), Math.max(1, frei));
+  const menge = Math.min(Math.max(1, stand.menge), Math.max(1, frei));
+  const amDeckel = vorhanden + menge >= artikel.maxQty;
   const ab = abPreisFuerWahl(artikel, wahl);
   const zusatzDaten = artikel.zusatzschluessel;
   const aufpreis = zusatzschluesselAufpreis(artikel, zusatz) ?? 0;
@@ -124,7 +138,6 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
   const bezeichnung = variante
     ? `${varianteBezeichnung(artikel.name, variante)}${zusatz > 0 ? ` + ${zusatzschluesselText(zusatz)} je Stück` : ''}`
     : artikel.name;
-  const moeglicheGefahr = gefahrFuer(artikel, wahl.groesse, wahl.schliessart);
   const bestellbar = Boolean(variante) && frei > 0;
 
   function hinzufuegen(): boolean {
@@ -146,6 +159,9 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
       menge,
       vorhanden,
     );
+    // Der gewählte Stand bleibt sichtbar, aber beim nächsten Besuch beginnt die Auswahl neu.
+    setGeaendert(stand);
+    removeStoredValue(PZ88_SPEICHER);
     setHinzugefuegt({ menge, bezeichnung });
     return true;
   }
@@ -160,6 +176,20 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
 
   const vorKnopf = (
     <div className="flex flex-col gap-5">
+      {/* Der Hinweis auf die wiederhergestellte Auswahl ersetzt den Satz in gleicher Höhe, nichts springt (REQ-35). */}
+      <p className="min-h-[3.25rem] xl:min-h-0 text-small leading-relaxed text-foreground-muted">
+        {geaendert === null && wiederhergestellt ? (
+          <>
+            Zuletzt gespeicherte Auswahl wiederhergestellt.{' '}
+            <button type="button" className={VERWEIS} onClick={() => aendern(startStand(artikel))}>
+              Neu wählen
+            </button>
+          </>
+        ) : (
+          'Wählen Sie Größe und Schließart passend zu Ihrer Tür.'
+        )}
+      </p>
+
       <Field
         label="1. Zylindergröße"
         hint="Außenmaß / Innenmaß in mm, gemessen von der Mitte der Befestigungsschraube. Wie das geht, steht unten unter „Größen richtig messen“."
@@ -172,7 +202,7 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
             aria-describedby={describedBy}
             invalid={invalid}
             value={wahl.groesse ?? ''}
-            onChange={(e) => aendern({ ...wahl, groesse: e.target.value || null })}
+            onChange={(e) => aendern({ wahl: { ...wahl, groesse: e.target.value || null } })}
           >
             <option value="">Bitte Größe wählen</option>
             {groessen(artikel).map((g) => (
@@ -190,7 +220,7 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
             id={id}
             aria-describedby={describedBy}
             value={wahl.schliessart}
-            onChange={(e) => aendern({ ...wahl, schliessart: e.target.value })}
+            onChange={(e) => aendern({ wahl: { ...wahl, schliessart: e.target.value } })}
           >
             {schliessarten(artikel).map((s) => (
               <option key={s} value={s}>
@@ -201,41 +231,28 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
         )}
       </Field>
 
-      <Field
-        label="3. Gefahrenfunktion"
-        hint={
-          moeglicheGefahr.length < gefahrenfunktionen(artikel).length
-            ? `${HILFE_GEFAHR[wahl.gefahr] ?? ''} Bei Größen mit 27 mm nur ohne Gefahrenfunktion.`.trim()
-            : HILFE_GEFAHR[wahl.gefahr]
-        }
-      >
-        {({ id, describedBy }) => (
-          <Select
-            id={id}
-            aria-describedby={describedBy}
-            value={wahl.gefahr}
-            onChange={(e) => aendern({ ...wahl, gefahr: e.target.value })}
-          >
-            {gefahrenfunktionen(artikel).map((g) => (
-              <option key={g} value={g} disabled={!moeglicheGefahr.includes(g)}>
-                {moeglicheGefahr.includes(g) ? g : `${g} (bei dieser Größe nicht erhältlich)`}
-              </option>
-            ))}
-          </Select>
-        )}
-      </Field>
+      {/* Keine Wahl mehr, sondern Zusage: BKS PZ88 immer mit Not- und Gefahrenfunktion (REQ-23). */}
+      <div className="flex flex-col gap-2 text-small leading-snug text-foreground-muted">
+        <p className="font-semibold text-foreground">Gefahrenfunktion: beidseitig, immer dabei</p>
+        <p>Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt.</p>
+        <p>
+          Außenseite nur 27 mm?{' '}
+          <Link href="/bks-pz-88/einzelschliessung" className={VERWEIS}>
+            Servicezylinder mit einseitiger Gefahrenfunktion
+          </Link>
+        </p>
+      </div>
 
       {zusatzDaten && (
-        <Field label="4. Zusatzschlüssel" hint={hilfeZusatz(wahl.schliessart, zusatzDaten.inklusive, zusatzDaten.priceCents)}>
+        <Field label="3. Zusatzschlüssel" hint={hilfeZusatz(wahl.schliessart, zusatzDaten.inklusive, zusatzDaten.priceCents)}>
           {({ id, describedBy }) => (
             <Select
               id={id}
               aria-describedby={describedBy}
               value={String(zusatz)}
-              onChange={(e) => {
-                setZusatz(Math.min(zusatzDaten.max, Math.max(0, Number.parseInt(e.target.value, 10) || 0)));
-                setHinzugefuegt(null);
-              }}
+              onChange={(e) =>
+                aendern({ zusatz: Math.min(zusatzDaten.max, Math.max(0, Number.parseInt(e.target.value, 10) || 0)) })
+              }
             >
               {Array.from({ length: zusatzDaten.max + 1 }, (_, n) => (
                 <option key={n} value={n}>
@@ -249,14 +266,6 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
           )}
         </Field>
       )}
-
-      <div aria-live="polite" className="empty:hidden">
-        {hinweis && (
-          <Alert tone="info" title="Auswahl angepasst">
-            <p>{hinweis}</p>
-          </Alert>
-        )}
-      </div>
 
       <p className="sr-only" aria-live="polite">
         {variante && stueckpreis !== null
@@ -281,6 +290,9 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
 
   const nachKnopf = (
     <>
+      <div aria-live="polite" className="empty:hidden">
+        {amDeckel && <MengenHinweis name={artikel.name} hoechstens={artikel.maxQty} kontakt={sonderanfrage} />}
+      </div>
       {variante && stueckpreis !== null && (
         <div className="border-t border-border pt-4">
           <dl className="space-y-2 text-small">
@@ -337,10 +349,7 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88Kau
           id: mengeId,
           bezeichnung: 'Stückzahl',
           beschreibtVon: mengeHinweisId,
-          beiAenderung: (next) => {
-            setWunsch(next);
-            setHinzugefuegt(null);
-          },
+          beiAenderung: (next) => aendern({ menge: next }),
         }}
         vorKnopf={vorKnopf}
         knopf={

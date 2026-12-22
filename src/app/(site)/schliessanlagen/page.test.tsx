@@ -192,27 +192,27 @@ describe('/schliessanlagen: Direkt bestellen mit ABUS Magtec (A-120)', () => {
     return html.slice(start, html.indexOf('</section>', start));
   };
 
-  it('die gleichschließende Gruppe von ABUS Magtec steht ohne Freigabe unter „Bald bestellbar“, ohne Betrag', async () => {
+  it('die Sperrschließung von ABUS Magtec steht ohne Freigabe unter „Bald bestellbar“, ohne Betrag', async () => {
     zustand.magtecGesperrt = true;
     const teil = kaufen(renderToStaticMarkup(await Seite()));
     const start = teil.indexOf('data-bald-bestellbar');
     expect(start).toBeGreaterThan(-1);
     const bald = teil.slice(start);
-    expect(bald).toContain('ABUS Magtec.1500 gleichschließend');
-    expect(bald).toContain('href="/abus-magtec/gleichschliessend"');
+    expect(bald).toContain('ABUS Magtec.1500 Sperrschließung');
+    expect(bald).toContain('href="/abus-magtec/sperrschliessung"');
     expect(bald).toContain('Preise in Abstimmung, Bestellung bald möglich.');
     expect(bald).not.toMatch(/\d,\d{2}/);
     // Die Einzelschließung passt nicht zur Anlage mit einem Schlüssel für mehrere Türen.
     expect(teil).not.toContain('ABUS Magtec.1500 Einzelschließung');
     // Die bestellbaren Wege stehen davor (Produkttitel halten „PZ 88“ mit geschütztem Leerzeichen zusammen, A-177).
-    expect(teil.slice(0, start).replaceAll('\u00a0', ' ')).toContain('BKS PZ 88 Sperrschließung');
+    expect(teil.slice(0, start).replaceAll('\u00a0', ' ')).toContain('BKS PZ 88 gleichschließend');
   });
 
   it('mit Freigabe (Daten seit A-121) wird daraus eine Kaufkarte mit Ab-Preis und Pflichtzusatz', async () => {
     expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
     const teil = kaufen(renderToStaticMarkup(await Seite()));
     expect(teil).not.toContain('data-bald-bestellbar');
-    const karte = teil.slice(teil.indexOf('ABUS Magtec.1500 gleichschließend'));
+    const karte = teil.slice(teil.indexOf('ABUS Magtec.1500 Sperrschließung'));
     expect(karte.slice(0, karte.indexOf('</article>'))).toMatch(/ab \d+,\d{2}/);
     expect(karte.slice(0, karte.indexOf('</article>'))).toContain('Alle Preise inkl.');
   });

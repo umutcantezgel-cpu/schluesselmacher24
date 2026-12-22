@@ -229,6 +229,17 @@ describe('vorgangsblattInhalt: Preis, Bestätigungen, Lieferung und ehrliche Vor
     expect(titel.indexOf('Lieferung und Versand')).toBeLessThan(titel.indexOf('Unterlagen'));
   });
 
+  it('zeigt die Antwort zur Prüfung der Maße, nur wenn sie gespeichert ist (REQ-34)', () => {
+    const zeilen = (payload: Record<string, unknown>) =>
+      vorgangsblattInhalt({ vorgang: vorgang({ kind: 'bestellung', payload }), jetzt: JETZT }).abschnitte.find((a) => a.titel === 'Bestätigungen des Kunden')?.zeilen;
+    expect(zeilen({ massePruefung: { entscheidung: 'sofort', am: '2026-12-21T10:00:00.000Z' } })).toEqual([{ name: 'Maße geprüft, sofort bearbeiten', wert: 'ja' }]);
+    expect(zeilen({ massePruefung: { entscheidung: 'abwarten', am: '2026-12-21T10:00:00.000Z' } })).toEqual([
+      { name: 'Maße geprüft, sofort bearbeiten', wert: 'nein, 48 Stunden Prüfzeit' },
+    ]);
+    expect(zeilen({})).toBeUndefined();
+    expect(zeilen({ massePruefung: 'sofort' })).toBeUndefined();
+  });
+
   it('zeigt die Datenschutz-Bestätigung der Partner-Bewerbung und lässt leere Lieferhinweise weg', () => {
     const blatt = vorgangsblattInhalt({ vorgang: vorgang({ kind: 'partner', payload: { datenschutz: true, deliveryNote: '' } }), jetzt: JETZT });
     const bestaetigungen = blatt.abschnitte.find((a) => a.titel === 'Bestätigungen des Kunden');

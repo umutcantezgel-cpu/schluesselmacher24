@@ -217,7 +217,7 @@ describe('FlowShell: Fokus nach dem Schrittwechsel (FA-QA-04E)', () => {
       wurzel = hydrateRoot(behaelter, <Formular />);
     });
     expect(titel().textContent).toBe('Dritter Schritt');
-    expect(behaelter.textContent).toContain('Ihr Zwischenstand von zuletzt wurde geladen.');
+    expect(behaelter.textContent).toContain('Zuletzt gespeicherter Stand wiederhergestellt.');
     expect(document.activeElement).toBe(document.body);
     // Ohne Fokus sagt die Live-Region den Schritt an, auf dem der Kunde nach dem Fortsetzen steht.
     expect(ansage().textContent).toBe('Schritt 3 von 3: C. Dritter Schritt');

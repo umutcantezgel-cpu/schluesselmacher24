@@ -1,69 +1,78 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getBksPz88, getCollection, getPageContent, getSettings } from '@/lib/data';
+import { getAbusMagtec, getCollection, getPageContent, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
+import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import { PROCESS_LABELS } from '@/lib/navigation';
+import { kontakt } from '@/lib/rechtliches/firma';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
-import { SperrKonfigurator } from '../konfigurator/sperr';
+import { MagtecGleichKonfigurator } from '../konfigurator/gleich';
 
-const ROUTE = 'bks-pz-88/sperrschliessung';
+const ROUTE = 'abus-magtec/sperrschliessung';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
   return {
-    title: page?.seo.title ?? 'BKS PZ 88 Sperrschließung bestellen',
+    title: page?.seo.title ?? 'ABUS Magtec.1500 Sperrschließung',
     description:
       page?.seo.description
-      ?? 'BKS PZ 88 mit gemeinsamem Schlüssel je Schließgruppe: Gruppen anlegen, Zylinder mit Maßen zuordnen, '
-        + 'Schlüssel je Gruppe wählen, Übersicht prüfen und bestellen.',
+      ?? 'ABUS Magtec.1500 als Sperrschließung mit Sicherungskarte: ein Schlüssel für mehrere Türen. Zylinder mit '
+        + 'Maßen anlegen, Übersicht prüfen, bestellen.',
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 
 const WEITERFUEHREND = [
-  { href: '/bks-pz-88#messen', label: 'Zylinder richtig ausmessen' },
-  { href: '/bks-pz-88#preise', label: 'So setzt sich der Preis zusammen' },
-  { href: '/bks-pz-88/einzelschliessung', label: 'Jede Tür mit eigenem Schlüssel: Einzelschließung' },
+  { href: '/abus-magtec#messen', label: 'Zylinder richtig ausmessen' },
+  { href: '/abus-magtec#preise', label: 'So setzt sich der Preis zusammen' },
+  { href: '/abus-magtec/einzelschliessung', label: 'Jede Tür mit eigenem Schlüssel: Einzelschließung' },
   { href: '/schliessanlagen', label: 'Größeres Vorhaben? Zu den Schließanlagen' },
   { href: '/service-und-termin/kontakt', label: 'Frage zur Zusammenstellung stellen' },
 ];
 
-export default async function Pz88SperrSeite() {
+export default async function MagtecSperrSeite() {
   const [page, daten, katalog, settings] = await Promise.all([
     getPageContent(ROUTE),
-    getBksPz88(),
+    getAbusMagtec(),
     getCollection('cylinderCatalog'),
     getSettings(),
   ]);
+  const bestaetigt = preiseBestaetigt(daten);
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
-    { href: '/bks-pz-88', label: 'BKS PZ 88' },
+    { href: '/abus-magtec', label: 'ABUS Magtec.1500' },
     { href: `/${ROUTE}`, label: 'Sperrschließung' },
   ];
 
   return (
     <>
-      <SeitenDaten pfad={`/${ROUTE}`} name={page?.headline ?? 'BKS PZ 88 Sperrschließung zusammenstellen'} crumbs={crumbs} />
+      <SeitenDaten pfad={`/${ROUTE}`} name={page?.headline ?? 'ABUS Magtec.1500 Sperrschließung zusammenstellen'} crumbs={crumbs} />
       <PageHeader
         art="arbeit"
-        eyebrow={PROCESS_LABELS.direktkauf.label}
-        title={page?.headline ?? 'BKS PZ 88 Sperrschließung zusammenstellen'}
+        eyebrow={bestaetigt ? PROCESS_LABELS.direktkauf.label : PROCESS_LABELS['gefuehrte-anfrage'].label}
+        title={page?.headline ?? 'ABUS Magtec.1500 Sperrschließung zusammenstellen'}
         lead={
           page?.subline
-          ?? 'Alle Zylinder einer Schließgruppe schließen mit demselben Schlüssel. Mehrere getrennte Gruppen sind möglich. '
-            + 'Am Ende sehen Sie die vollständige Übersicht und legen sie in den Warenkorb.'
+          ?? (bestaetigt
+            ? 'Alle Zylinder schließen mit demselben Schlüssel, je Zylinder sind drei enthalten. Dazu gehört eine Sicherungskarte. Am Ende sehen Sie die vollständige Übersicht und legen sie in den Warenkorb.'
+            : `Alle Zylinder schließen mit demselben Schlüssel, je Zylinder sind drei enthalten. Dazu gehört eine Sicherungskarte. Am Ende sehen Sie die vollständige Übersicht und schicken sie als kostenlose Anfrage. ${PREISE_IN_ABSTIMMUNG}.`)
         }
         crumbs={crumbs}
       />
 
       <Section tight>
-        <SperrKonfigurator daten={daten} messhilfe={katalog.measuringInfo} hilfe={hilfeAus(settings)} />
+        <MagtecGleichKonfigurator
+          daten={daten}
+          messhilfe={katalog.measuringInfo}
+          hilfe={hilfeAus(settings)}
+          sonderanfrage={{ email: kontakt(settings.company).email, whatsapp: settings.company.whatsapp }}
+        />
       </Section>
 
       {/* Zusatzabstand, damit die feste Ablauf-Navigation nichts verdeckt. */}

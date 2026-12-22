@@ -11,7 +11,8 @@ import { ladeAbusMagtec } from './laden';
  * Preisraster ABUS Magtec.1500 aus dem Briefing der Inhaberin vom 28.11.2026 (Paket B28-MAGTEC-01): Der
  * gemeinsame Fachkern rechnet aus den Regeln in content/abus-magtec.json jede Zelle der drei 9×9-Tabellen
  * (Doppelzylinder Standard, mit Not- und Gefahrenfunktion, Knaufzylinder) und der Halbzylinder-Zeile exakt
- * nach. Umgekehrt bietet der Kern keine Variante an, die nicht im Raster steht.
+ * nach. Umgekehrt bietet der Kern keine weitere Variante mit Preis an; dazu kommen nur die vier verkürzten Paare
+ * 28/32 bis 28/47 ohne Preis (REQ-24).
  */
 
 interface Prueflinie {
@@ -58,6 +59,15 @@ describe('Preisraster ABUS Magtec.1500: alle Zellen des Briefings', () => {
     });
     expect(angeboten).toHaveLength(252);
     expect(new Set(angeboten)).toEqual(new Set(erwartet));
+  });
+
+  it('dazu genau vier verkürzte Paare, nur mit Not- und Gefahrenfunktion und ohne erfundenen Preis (REQ-24)', () => {
+    const paare = daten.ausfuehrungen.flatMap((a) => (a.kurzmasse ?? []).map((k) => ({ a, k })));
+    expect(paare.map(({ a, k }) => `${a.id} ${k.aussenMm}/${k.innenMm}`)).toEqual(['doppel-ng 28/32', 'doppel-ng 28/37', 'doppel-ng 28/42', 'doppel-ng 28/47']);
+    for (const { a, k } of paare) {
+      expect(istAngeboten(a, k.aussenMm, k.innenMm)).toBe(true);
+      expect(stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm: k.aussenMm, innenMm: k.innenMm })).toBeNull();
+    }
   });
 
   it('Prüfwerte des Paketauftrags: 70/70 und 70/10', () => {

@@ -77,10 +77,13 @@ describe('Gedächtnis des Beraters (A-125)', () => {
   it('Versand und PZ88-Preise kommen aus den Daten', () => {
     expect(versandKarten(SETTINGS)[0].text.split('\n').length).toBe(SETTINGS.shipping.length + 1);
     const pz = pz88Karten(FESTARTIKEL);
-    // Übersicht, Schlüssel und Lieferzeit (A-129) und 29 Größen
-    expect(pz).toHaveLength(31);
+    // Übersicht, Schlüssel und Lieferzeit (A-129) und 23 Größen
+    expect(pz).toHaveLength(25);
     expect(pz.find((k) => k.id === 'daten/pz88-31-40')?.link).toBe('/bks-pz-88?groesse=31-40');
-    expect(pz.find((k) => k.id === 'daten/pz88-31-40')?.text).toContain('Verschiedenschließend, Ohne Gefahrenfunktion: 25,90');
+    expect(pz.find((k) => k.id === 'daten/pz88-31-40')?.text).toContain('Verschiedenschließend, Mit beidseitiger Gefahrenfunktion: 27,90');
+    // Ohne Gefahrenfunktion gibt es den PZ88 nicht mehr, auch nicht im Gedächtnis (REQ-23).
+    expect(pz.map((k) => k.text).join('\n')).not.toMatch(/ohne Gefahrenfunktion/i);
+    expect(pz.some((k) => k.id.startsWith('daten/pz88-27'))).toBe(false);
     const schluessel = pz.find((k) => k.id === 'daten/pz88-schluessel')!;
     expect(schluessel.text).toContain('3 passende Schlüssel je Zylinder');
     expect(schluessel.text).toContain('7,90');

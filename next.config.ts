@@ -223,6 +223,9 @@ const nextConfig: NextConfig = {
       // Kurze Adressen der Rechtstexte, wie Besucher und Prüfdienste sie eintippen. Die Namen
       // sind für eigene Seiten gesperrt (RESERVIERTE_NAMEN), die Texte selbst bleiben unverändert.
       ...KURZE_RECHTSADRESSEN.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Zylinder nach Maß (REQ-22): „Sperrschließung“ heißt nur noch das System mit Sicherungskarte.
+      { source: '/bks-pz-88/sperrschliessung', destination: '/bks-pz-88/gleichschliessend', permanent: true },
+      { source: '/abus-magtec/gleichschliessend', destination: '/abus-magtec/sperrschliessung', permanent: true },
     ];
   },
 };

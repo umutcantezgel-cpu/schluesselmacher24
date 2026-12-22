@@ -62,26 +62,27 @@ describe('DirektBestellen (A-110)', () => {
     expect(gesperrt).not.toContain('href="/abus-magtec/einzelschliessung"');
   });
 
-  it('ABUS Magtec führt mit freigegebenen Preisen direkt in die Einzelschließung, gleichschließend steht darunter (A-121)', () => {
+  it('ABUS Magtec führt mit freigegebenen Preisen direkt in die Einzelschließung, die Sperrschließung steht darunter (A-121, REQ-22)', () => {
     const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
     const einzel = html.indexOf('href="/abus-magtec/einzelschliessung"');
     expect(einzel).toBeGreaterThan(-1);
-    expect(html.indexOf('href="/abus-magtec/gleichschliessend"')).toBeGreaterThan(einzel);
+    expect(html.indexOf('href="/abus-magtec/sperrschliessung"')).toBeGreaterThan(einzel);
+    expect(html).toMatch(/href="\/abus-magtec\/sperrschliessung"[^>]*>Sperrschließung</);
   });
 
-  it('BKS PZ88 führt zuerst zur Größenwahl, Einzel- und Sperrschließung stehen darunter (A-124)', () => {
-    const html = renderToStaticMarkup(<DirektBestellen {...props({ bksAb: 1690 })} />);
+  it('BKS PZ88 führt zuerst zur Größenwahl, „Einzeln oder gleichschließend“ steht darunter (A-124, REQ-22)', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ bksAb: 2290 })} />);
     expect(html).toContain('BKS PZ88 Profilzylinder');
     expect(html).toMatch(/href="\/bks-pz-88"[^>]*>Größe wählen</);
-    expect(html).toContain('href="/bks-pz-88#weitere"');
-    expect(html).toContain(`ab ${formatCents(1690)}`);
+    expect(html).toMatch(/href="\/bks-pz-88#weitere"[^>]*>Einzeln oder gleichschließend</);
+    expect(html).toContain(`ab ${formatCents(2290)}`);
     // Ohne Ab-Preis der Seite und ohne Freigabe der Preisliste führt „Zusammenstellen“ zur Seite, ohne Direktweg und Betrag.
     const ohne = renderToStaticMarkup(
       <DirektBestellen {...props({ bks: { ...defaults.bksPz88(), preiseBestaetigt: false }, bksAb: null })} />,
     );
     expect(ohne).not.toContain('Größe wählen');
     expect(ohne).not.toContain('href="/bks-pz-88#weitere"');
-    expect(ohne).not.toContain(`ab ${formatCents(1690)}`);
+    expect(ohne).not.toContain(`ab ${formatCents(2290)}`);
   });
 
   it('der Konfigurator zeigt seinen Ab-Preis mit Pflichtzusatz nur, wenn einer übergeben wird (G9, R9)', () => {

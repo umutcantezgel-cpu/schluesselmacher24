@@ -88,11 +88,20 @@ export interface QuantityInputProps {
   max?: number;
   label: string;
   id?: string;
+  /**
+   * Meldet einen Wunsch über `max` (getippt oder mit Plus), statt ihn still zu kappen; der Wert bleibt dabei auf
+   * `max` (REQ-30). Ohne die Eigenschaft endet das Feld wie bisher bei `max`.
+   */
+  onUeberMax?: (wunsch: number) => void;
 }
 
 /** Stückzahl mit großen Schaltflächen — am Smartphone gut bedienbar. Nur ganze Zahlen: Aus 1,5 wird 1. */
-export function QuantityInput({ value, onChange, min = 1, max = 99, label, id }: QuantityInputProps) {
+export function QuantityInput({ value, onChange, min = 1, max = 99, label, id, onUeberMax }: QuantityInputProps) {
   const clamp = (next: number) => Math.min(max, Math.max(min, next));
+  const setze = (next: number) => {
+    onChange(clamp(next));
+    if (next > max) onUeberMax?.(next);
+  };
 
   return (
     <div className="inline-flex h-12 w-fit items-stretch overflow-hidden rounded-feld border border-input">
@@ -117,13 +126,15 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id }:
         min={min}
         max={max}
         aria-label={label}
-        onChange={(e) => onChange(clamp(Math.trunc(Number(e.target.value)) || min))}
+        // Beim Fokus markiert: Die neue Zahl ersetzt die alte, statt sich anzuhängen (aus 1 wird 10, nicht 110; REQ-27).
+        onFocus={(e) => e.target.select()}
+        onChange={(e) => setze(Math.trunc(Number(e.target.value)) || min)}
         className="zahl-ohne-pfeile w-16 border-x border-input bg-surface text-center text-eingabe font-semibold tabular-nums text-foreground"
       />
       <button
         type="button"
-        onClick={() => onChange(clamp(value + 1))}
-        disabled={value >= max}
+        onClick={() => setze(value + 1)}
+        disabled={value >= max && !onUeberMax}
         className={cn(
           'inline-flex min-h-touch min-w-touch w-12 items-center justify-center bg-surface-muted text-foreground-muted transition-colors duration-quick',
           'hover:bg-surface-sunken hover:text-foreground active:bg-surface-sunken',

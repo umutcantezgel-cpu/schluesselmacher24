@@ -1,11 +1,16 @@
 {
-  "_quelle": "Preisliste der Inhaberin „BKS_PZ88_Preisliste.xlsx“ vom 28.11.2026 (Reiter Zylinderpreise, Preisregeln, Schlüsselanzahl). Die Rohdatei liegt nur lokal unter _werkstatt/ausbau/daten/inhaberin-2026-11-28/. Alle 432 Preise der Datei folgen aus den Regeln unten; die Prüfung steht in src/lib/bks-pz88/preisliste.test.ts.",
+  "_quelle": "Preisliste der Inhaberin „BKS_PZ88_Preisliste.xlsx“ vom 28.11.2026 (Reiter Zylinderpreise, Preisregeln, Schlüsselanzahl). Die Rohdatei liegt nur lokal unter _werkstatt/ausbau/daten/inhaberin-2026-11-28/. Alle 432 Preise der Datei folgen aus den Regeln unten; die Prüfung steht in src/lib/bks-pz88/preisliste.test.ts. Meeting vom 21.12.2026 (REQ-23): Doppelzylinder gibt es nur noch mit Not- und Gefahrenfunktion, Servicetyp 8890 ohne diese Funktion (144 Preise) bieten wir nicht mehr an. Zusatzschlüssel 7,90 € nach der Preisliste vom 11.12.2026 (content/festartikel.json) und dem Meeting vom 21.12.2026 (REQ-26); Freigabe des Inhabers vor dem Livegang offen.",
   "id": "bks-pz88",
   "name": "BKS PZ 88",
-  "angebot": "Sperrschließung ohne Sicherungskarte, Ausführung Messing vernickelt",
+  "angebot": "Einzelschließung oder Gleichschließung ohne Sicherungskarte, Ausführung Messing vernickelt",
   "lieferumfang": "Servicezylinder. Die Typnummer bezeichnet die BKS-Servicebaureihe, keine maßbezogene Bestellnummer.",
   "technischeGrundlage": "BKS Leistungskatalog Schließzylinder 04/2025, Seiten 139 und 142 bis 143",
-  "preisstand": "2026-11-28",
+  "preisstand": "2026-12-21",
+  "kurzmassMm": 27,
+  "zubehoer": {
+    "stulpschraube": { "imLieferumfang": false, "empfehlungMm": 40 },
+    "vorhaengeschloss": { "halbzylinderAussenMm": 30 }
+  },
   "regeln": {
     "doppelzylinderCents": 2990,
     "gefahrenfunktionAufpreisCents": 500,
@@ -16,20 +21,20 @@
     "stufeMm": 5,
     "ersteStufeAbMm": 35,
     "schluesselInklusive": 3,
-    "schluesselCents": 1490,
+    "schluesselCents": 790,
     "schluesselMin": 1,
     "schluesselMax": 50
   },
   "ausfuehrungen": [
     {
-      "id": "doppel-standard",
-      "servicetyp": 8890,
+      "id": "doppel-gf-beidseitig",
+      "servicetyp": 8893,
       "bauform": "doppelzylinder",
-      "funktion": "standard",
+      "funktion": "gf-beidseitig",
       "label": "Doppelzylinder",
-      "funktionLabel": "Standard",
+      "funktionLabel": "Beidseitige Gefahrenfunktion",
+      "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite.",
       "aussenMm": [
-        27,
         31,
         35,
         40,
@@ -41,32 +46,6 @@
         70,
         75,
         80
-      ],
-      "innenMm": [
-        27,
-        31,
-        35,
-        40,
-        45,
-        50,
-        55,
-        60,
-        65,
-        70,
-        75,
-        80
-      ],
-      "gefahrenfunktionAufpreis": false
-    },
-    {
-      "id": "doppel-gf-einseitig",
-      "servicetyp": 8892,
-      "bauform": "doppelzylinder",
-      "funktion": "gf-einseitig-aussen",
-      "label": "Doppelzylinder",
-      "funktionLabel": "Einseitige Gefahrenfunktion außen",
-      "aussenMm": [
-        27
       ],
       "innenMm": [
         31,
@@ -84,24 +63,15 @@
       "gefahrenfunktionAufpreis": true
     },
     {
-      "id": "doppel-gf-beidseitig",
-      "servicetyp": 8893,
+      "id": "doppel-gf-einseitig",
+      "servicetyp": 8892,
       "bauform": "doppelzylinder",
-      "funktion": "gf-beidseitig",
+      "funktion": "gf-einseitig-aussen",
       "label": "Doppelzylinder",
-      "funktionLabel": "Beidseitige Gefahrenfunktion",
+      "funktionLabel": "Einseitige Gefahrenfunktion außen",
+      "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich.",
       "aussenMm": [
-        31,
-        35,
-        40,
-        45,
-        50,
-        55,
-        60,
-        65,
-        70,
-        75,
-        80
+        27
       ],
       "innenMm": [
         31,

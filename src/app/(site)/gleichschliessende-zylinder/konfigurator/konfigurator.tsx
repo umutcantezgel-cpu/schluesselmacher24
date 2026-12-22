@@ -16,8 +16,10 @@ import type {
 } from '@/lib/types';
 import {
   ERWEITERBAR_OPTION_ID,
+  KURZMASS_OHNE_GEFAHRENFUNKTION,
   aktiveHersteller,
   herstellerFuehrtBauform,
+  masseZurFunktion,
   measureOptions,
 } from '@/lib/cylinder-rules';
 import {
@@ -47,13 +49,13 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
+import { EntfernenKnopf } from '@/components/ui/entfernen-knopf';
 /* KompaktBild statt ImagePlaceholder compact: gleiche Ausgabe (Foto oder Fach-Icon), aber ohne das Register
    aller Zeichnungs-Generatoren im Bündel des Konfigurators (FA-SEO-03B). */
 import { KompaktBild } from '@/components/ui/bild-flaeche';
 import { InfoTip } from '@/components/ui/info-tip';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
-import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
 import { GlyphPlus } from '@/components/visual/glyphen/plus';
 import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
 import { ZylinderMassLive } from '@/components/visual/interaktiv/zylinder-mass-live';
@@ -180,6 +182,11 @@ function availableFunctions(catalog: CylinderCatalog, formId: CylinderFormOption
   return catalog.functions.filter((fn) => fn.active && fn.forms.includes(formId));
 }
 
+/** Wählbare Maße einer Position: mit Gefahrenfunktion ohne das verkürzte Maß 27 mm (REQ-23, gleiche Regel wie in der Kasse). */
+function masseDerPosition(catalog: CylinderCatalog, form: CylinderFormOption, functionId: string | undefined): number[] {
+  return masseZurFunktion(form, catalog.functions.find((fn) => fn.id === functionId));
+}
+
 /** Wählbare Bauformen: aktiv und — falls ein Hersteller gewählt ist — von ihm geführt. */
 function availableForms(catalog: CylinderCatalog, hersteller?: CylinderManufacturer): CylinderFormOption[] {
   return catalog.forms.filter((form) => form.active && herstellerFuehrtBauform(hersteller, form.id));
@@ -232,7 +239,7 @@ function isItemValid(catalog: CylinderCatalog, item: CylinderLineItem, herstelle
   const form = catalog.forms.find((f) => f.id === item.form && f.active);
   if (!form || !herstellerFuehrtBauform(hersteller, form.id)) return false;
 
-  const values = measureOptions(form);
+  const values = masseDerPosition(catalog, form, item.functionId);
   if (!values.includes(item.measureAMm)) return false;
 
   if (form.measures === 'beide') {
@@ -421,15 +428,16 @@ export function Konfigurator({
   /** Neue Bauform: wählbare Maße und eine passende Funktion bleiben stehen (E5-PROBENUTZER-01), sonst Vorbelegung. */
   function mitBauform(item: CylinderLineItem, form: CylinderFormOption): CylinderLineItem {
     const measures = defaultMeasures(form);
-    const werte = measureOptions(form);
-    const behalten = (wert: number | undefined, sonst: number | undefined) => (wert !== undefined && werte.includes(wert) ? wert : sonst);
     const funktionen = availableFunctions(catalog, form.id);
+    const functionId = funktionen.some((fn) => fn.id === item.functionId) ? item.functionId : funktionen[0]?.id;
+    const werte = masseDerPosition(catalog, form, functionId);
+    const behalten = (wert: number | undefined, sonst: number | undefined) => (wert !== undefined && werte.includes(wert) ? wert : sonst);
     return {
       ...item,
       form: form.id,
       measureAMm: behalten(item.measureAMm, measures.measureAMm) ?? measures.measureAMm,
       measureBMm: form.measures === 'beide' ? behalten(item.measureBMm, measures.measureBMm) : undefined,
-      functionId: funktionen.some((fn) => fn.id === item.functionId) ? item.functionId : funktionen[0]?.id,
+      functionId,
     };
   }
 
@@ -1212,13 +1220,27 @@ function PositionCard({
   onUpdate,
   onRemove,
 }: PositionCardProps) {
+  // Maß, das mit der Wahl der Gefahrenfunktion von 27 mm weggerückt ist: gesagt, nicht still geändert.
+  const [gerueckt, setGerueckt] = useState<number | null>(null);
   const form = catalog.forms.find((f) => f.id === item.form && f.active);
   const forms = availableForms(catalog, hersteller);
   const functions = catalog.functions.filter((fn) => fn.active);
 
   if (!form) return null;
 
-  const values = measureOptions(form);
+  const values = masseDerPosition(catalog, form, item.functionId);
+  const ohneKurzmass = values.length < measureOptions(form).length;
+  const bereich = `${formatMillimeter(values[0] ?? form.minMm)} bis ${formatMillimeter(form.maxMm)}`;
+
+  /** Funktion wählen; ein Maß, das es mit ihr nicht gibt, rückt auf das nächste wählbare. */
+  const waehleFunktion = (functionId: string) => {
+    const werte = masseDerPosition(catalog, form, functionId);
+    const passend = (mm: number) => (werte.includes(mm) ? mm : nearestOption(werte, mm));
+    const measureAMm = passend(item.measureAMm);
+    const measureBMm = item.measureBMm === undefined ? undefined : passend(item.measureBMm);
+    setGerueckt(measureAMm !== item.measureAMm ? measureAMm : measureBMm !== item.measureBMm ? (measureBMm ?? null) : null);
+    onUpdate({ functionId, measureAMm, ...(measureBMm === undefined ? {} : { measureBMm }) });
+  };
   const measureFigure = catalog.measuringInfo.figure ?? catalog.measuringFigure;
   const positionTotal = positionTotalCents(catalog, item, hersteller?.id ?? '');
   const positionPreisOffen = Boolean(hersteller?.priceUnconfirmed) || unbestaetigteInPosition(item, catalog).length > 0;
@@ -1234,13 +1256,7 @@ function PositionCard({
           <h3 className="text-body font-semibold text-foreground">Position {index + 1}</h3>
           <Badge tone="accent">{form.label}</Badge>
         </div>
-        {canRemove && (
-          <Button variant="ghost" size="md" onClick={onRemove}>
-            <GlyphPapierkorb size={16} />
-            Entfernen
-            <span className="sr-only"> — Position {index + 1}</span>
-          </Button>
-        )}
+        {canRemove && <EntfernenKnopf kompakt gegenstand={`Position ${index + 1}`} onClick={onRemove} />}
       </CardHeader>
 
       <CardBody className="space-y-6">
@@ -1292,7 +1308,7 @@ function PositionCard({
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
               <Field
                 label={form.measureLabels.a}
-                hint={`${formatMillimeter(form.minMm)} bis ${formatMillimeter(form.maxMm)}`}
+                hint={bereich}
                 required
               >
                 {({ id, describedBy }) => (
@@ -1302,7 +1318,10 @@ function PositionCard({
                     invalid={!hasA}
                     className="font-mono font-semibold tabular-nums text-foreground"
                     value={hasA ? item.measureAMm : ''}
-                    onChange={(event) => onUpdate({ measureAMm: Number(event.target.value) })}
+                    onChange={(event) => {
+                      setGerueckt(null);
+                      onUpdate({ measureAMm: Number(event.target.value) });
+                    }}
                   >
                     {!hasA && <option value="">Bitte wählen</option>}
                     {values.map((mm) => (
@@ -1317,7 +1336,7 @@ function PositionCard({
               {form.measures === 'beide' && (
                 <Field
                   label={form.measureLabels.b ?? 'Maß B (innen)'}
-                  hint={`${formatMillimeter(form.minMm)} bis ${formatMillimeter(form.maxMm)}`}
+                  hint={bereich}
                   required
                 >
                   {({ id, describedBy }) => (
@@ -1327,7 +1346,10 @@ function PositionCard({
                       invalid={!hasB}
                       className="font-mono font-semibold tabular-nums text-foreground"
                       value={hasB ? item.measureBMm : ''}
-                      onChange={(event) => onUpdate({ measureBMm: Number(event.target.value) })}
+                      onChange={(event) => {
+                        setGerueckt(null);
+                        onUpdate({ measureBMm: Number(event.target.value) });
+                      }}
                     >
                       {!hasB && <option value="">Bitte wählen</option>}
                       {values.map((mm) => (
@@ -1339,6 +1361,12 @@ function PositionCard({
                   )}
                 </Field>
               )}
+              <div role="status" className="text-small leading-relaxed text-foreground-muted empty:hidden sm:col-span-2 lg:col-span-1">
+                {ohneKurzmass && KURZMASS_OHNE_GEFAHRENFUNKTION}
+                {ohneKurzmass && gerueckt !== null && (
+                  <span className="block font-semibold text-foreground">Wir haben das Maß auf {formatMillimeter(gerueckt)} geändert.</span>
+                )}
+              </div>
             </div>
 
             {/* Foto vor Zeichnung (K-008): ohne Messfoto folgt die Maßzeichnung live den Maßen (B-17).
@@ -1388,7 +1416,7 @@ function PositionCard({
                     checked={fn.id === item.functionId}
                     disabled={!allowed}
                     onSelect={(value) => {
-                      if (allowed) onUpdate({ functionId: value });
+                      if (allowed) waehleFunktion(value);
                     }}
                     title={fn.label}
                     description={fn.description}

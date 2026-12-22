@@ -437,8 +437,8 @@ export const BKS_PZ88_HREF = '/bks-pz-88';
 export function kaufSpalte(kauf: MenueKaufwege | undefined): NavColumn | null {
   if (!kauf) return null;
   const links: NavLink[] = [
-    ...(kauf.bks ? [{ href: BKS_PZ88_HREF, label: 'BKS PZ 88', description: 'Einzel- oder Sperrschließung' }] : []),
-    ...(kauf.magtec ? [{ href: ABUS_MAGTEC_HREF, label: 'ABUS Magtec.1500', description: 'Einzeln oder gleichschließend' }] : []),
+    ...(kauf.bks ? [{ href: BKS_PZ88_HREF, label: 'BKS PZ 88', description: 'Einzeln oder gleichschließend' }] : []),
+    ...(kauf.magtec ? [{ href: ABUS_MAGTEC_HREF, label: 'ABUS Magtec.1500', description: 'Einzeln oder als Sperrschließung' }] : []),
   ];
   return links.length > 0 ? { title: 'Direkt bestellen', links } : null;
 }

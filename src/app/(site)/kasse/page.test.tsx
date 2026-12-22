@@ -20,7 +20,10 @@ vi.mock('next/navigation', () => ({
 }));
 
 // Server-Aktion: Die Kasse rendert nur; gesendet wird hier nichts.
-vi.mock('@/lib/actions/orders', () => ({ submitOrder: vi.fn() }));
+const submitOrder = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/actions/orders', () => ({ submitOrder }));
+// Ohne Startzeitpunkt wartet der Formularschutz beim Absenden nicht.
+vi.mock('@/lib/actions/formular', () => ({ formularStarten: async () => Promise.reject(new Error('Attrappe')) }));
 
 const zustand = vi.hoisted(() => ({ annehmen: true }));
 
@@ -70,9 +73,14 @@ afterEach(() => {
 /** Kasse mit einer Position BKS PZ 88 im Browser, wie nach dem Hydrieren. */
 function kasse(nimmtAn: boolean | undefined) {
   useCartStore.getState().addPz88(
-    { weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 31, innenMm: 31, menge: 1, schluessel: 3 }] },
-    2990,
+    { weg: 'einzel', zylinder: [{ uid: 'z', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, menge: 1, schluessel: 3 }] },
+    3490,
   );
+  return zeigen(nimmtAn);
+}
+
+/** Kasse mit dem aktuellen Korb. */
+function zeigen(nimmtAn?: boolean) {
   const settings = defaults.settings();
   act(() => {
     wurzel = createRoot(behaelter);
@@ -121,5 +129,69 @@ describe('/kasse: Hinweis vor dem Absenden (A-119, V-10)', () => {
     wurzel = null;
     useCartStore.getState().clear();
     expect(kasse(undefined)).toContain(ZAHLUNG_FEHLT);
+  });
+});
+
+/* Maße prüfen (REQ-34): freiwilliges Kästchen nur bei Zylindern nach Maß. Gesendet wird an eine Attrappe (G5). */
+describe('/kasse: Maße noch einmal prüfen', () => {
+  const kaestchen = () => {
+    const label = [...behaelter.querySelectorAll('label')].find((l) => l.textContent?.includes('Bitte sofort bearbeiten.'));
+    return label?.querySelector<HTMLInputElement>('input[type="checkbox"]') ?? null;
+  };
+  const feld = (name: string, wert: string) => {
+    const label = [...behaelter.querySelectorAll('label')].find((l) => l.textContent?.startsWith(name))!;
+    const eingabe = behaelter.querySelector<HTMLInputElement>(`#${CSS.escape(label.htmlFor)}`)!;
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(eingabe, wert);
+      eingabe.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  };
+  const senden = () =>
+    act(async () => {
+      behaelter.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    });
+  async function absenden() {
+    act(() => useCartStore.getState().setShipping('paket-versichert'));
+    for (const [name, wert] of [
+      ['Vorname', 'Erika'],
+      ['Nachname', 'Muster'],
+      ['E-Mail', 'erika@example.org'],
+      ['Telefon', '0301234567'],
+      ['Straße', 'Musterweg 1'],
+      ['Postleitzahl', '35576'],
+      ['Ort', 'Wetzlar'],
+    ]) feld(name, wert);
+    // Nur die Pflichtbestätigungen, nicht das freiwillige Kästchen.
+    act(() => {
+      for (const box of behaelter.querySelectorAll<HTMLInputElement>('[aria-describedby="bestaetigung-fehler"]')) box.click();
+    });
+    await senden();
+  }
+
+  beforeEach(() => {
+    submitOrder.mockReset().mockResolvedValue({ ok: false, error: 'Attrappe', notices: [] });
+  });
+
+  it('steht bei Zylindern nach Maß da, ist nicht vorausgewählt und nennt die 48 Stunden', () => {
+    const text = kasse(true).replace(/\u00a0/g, ' ');
+    expect(text).toContain('Maße noch einmal prüfen (freiwillig)');
+    expect(text).toContain('Bitte prüfen Sie Ihre Maße innerhalb von 48 Stunden, falls etwas zu ändern ist.');
+    expect(kaestchen()?.checked).toBe(false);
+  });
+
+  it('fehlt bei Lagerware nach Größe', () => {
+    useCartStore.getState().addStandard({ productId: 'lager', variantId: 'v', label: 'Testlagerware', shippingClass: 'zylinder', qty: 1, unitPriceCents: 2290 });
+    expect(zeigen(true)).not.toContain('Maße noch einmal prüfen');
+    expect(kaestchen()).toBeNull();
+  });
+
+  it('blockiert das Absenden nicht: ohne Häkchen geht „abwarten“ mit, mit Häkchen „sofort“', async () => {
+    kasse(true);
+    await absenden();
+    expect(submitOrder).toHaveBeenCalledTimes(1);
+    expect(submitOrder.mock.calls[0][0]).toMatchObject({ massePruefung: 'abwarten', acceptedTerms: true, acceptedCustomMade: true });
+    act(() => kaestchen()!.click());
+    await senden();
+    expect(submitOrder.mock.calls[1][0]).toMatchObject({ massePruefung: 'sofort' });
   });
 });

@@ -144,6 +144,21 @@ describe('StiftzuhaltungGrafik', () => {
     expect(zeichne({ zustand: 'abgebrochen' })).not.toContain('sm24-trenn-blitz');
   });
 
+  it('lässt mit trennlinie: false die gestrichelte Linie, ihr Wort und den Blitz weg, sonst nichts (REQ-33)', () => {
+    const mit = zeichne({});
+    const ohne = zeichne({ trennlinie: false });
+    pruefeVertrag(ohne);
+    expect(mit).toContain('stroke-dasharray');
+    expect(ohne).not.toMatch(/stroke-dasharray|Trennlinie|sm24-draw|sm24-trenn-blitz|<text/);
+    // Die Oberkante des Kerns ist dann Teil der durchgezogenen Kontur.
+    expect(mit).toContain('d="M150 118V204H430V118"');
+    expect(ohne).toContain('d="M150 118V204H430V118Z"');
+    expect(marken(ohne, 'stroke-success')).toHaveLength(5);
+    for (const element of ['<rect', '<circle']) expect(ohne.split(element)).toHaveLength(mit.split(element).length);
+    // Nur der Wert false schaltet ab.
+    for (const wert of [true, 'nein', 0, undefined]) expect(zeichne({ trennlinie: wert })).toBe(mit);
+  });
+
   it('zeigt die Szene nur mit szene: scroll und nur bei passt', () => {
     expect(zeichne({ szene: 'scroll' })).toMatch(/<svg[^>]*class="[^"]*\bsm24-szene\b/);
     expect(zeichne({})).not.toContain('sm24-szene');

@@ -6,7 +6,8 @@ import { IconProfilzylinder } from '@/components/visual/icons/profilzylinder';
  * Schema der zwei Bestellwege der Zylindersysteme (Pakete B28-PZ88-01, B28-MAGTEC-01) aus vorhandenen
  * Bausteinen: Fach-Icon Profilzylinder und Glyphe Schlüssel. Kein Foto und kein Fotoersatz (R7); die
  * Beispiele sind die des Briefings. Für Screenreader steht die Aussage als Bildbeschreibung, die Bausteine
- * sind verborgen. Der Name des Gruppenwegs folgt dem System (BKS PZ 88: Sperrschließung).
+ * sind verborgen. Der Name des Wegs mit gemeinsamem Schlüssel folgt dem System: BKS PZ 88 „Gleichschließung“, ABUS
+ * Magtec „Sperrschließung“ mit Sicherungskarte (REQ-22).
  */
 
 const PILLE =
@@ -40,13 +41,13 @@ function Einzel() {
   );
 }
 
-/** Gruppe: Haustür, Garage und Nebentür in einer Gruppe, ein gemeinsamer Schlüssel. */
+/** Haustür, Garage und Nebentür mit derselben Schließung, ein gemeinsamer Schlüssel. */
 function Sperr({ gruppenWort }: { gruppenWort: string }) {
   const tueren = ['Haustür', 'Garage', 'Nebentür'];
   return (
     <div
       role="img"
-      aria-label={`Schema ${gruppenWort}: Haustür, Garage und Nebentür bilden eine Schließgruppe. Ein gemeinsamer Schlüssel öffnet alle drei Türen.`}
+      aria-label={`Schema ${gruppenWort}: Haustür, Garage und Nebentür haben dieselbe Schließung. Ein gemeinsamer Schlüssel öffnet alle drei Türen.`}
     >
       <div aria-hidden>
         <ul className="grid grid-cols-3 gap-2">
@@ -57,7 +58,7 @@ function Sperr({ gruppenWort }: { gruppenWort: string }) {
             </li>
           ))}
         </ul>
-        {/* Klammer unter den drei Türen: eine Gruppe, ein Schlüssel */}
+        {/* Klammer unter den drei Türen: eine Schließung, ein Schlüssel */}
         <div className="mx-[16.5%] mt-2 h-4 rounded-b-feld border-x-2 border-b-2 border-border-strong" />
         <div className="mx-auto h-4 w-0.5 bg-border-strong" />
         <p className="flex justify-center">
@@ -73,11 +74,11 @@ function Sperr({ gruppenWort }: { gruppenWort: string }) {
 
 export function SchliessungSchema({
   art,
-  gruppenWort = 'Sperrschließung',
+  gruppenWort = 'Gleichschließung',
   className,
 }: {
   art: 'einzel' | 'sperr';
-  /** Name des Gruppenwegs in der Bildbeschreibung, etwa „gleichschließende Gruppe“. */
+  /** Name des Wegs mit gemeinsamem Schlüssel in der Bildbeschreibung, etwa „Gleichschließung“. */
   gruppenWort?: string;
   className?: string;
 }) {
@@ -85,7 +86,7 @@ export function SchliessungSchema({
     <figure className={cn('rounded-karte border border-border bg-surface p-4', className)}>
       {art === 'einzel' ? <Einzel /> : <Sperr gruppenWort={gruppenWort} />}
       <figcaption className="mt-3 text-caption font-semibold text-foreground-muted">
-        {art === 'einzel' ? 'Schema · je Tür ein eigener Schlüssel' : 'Schema · eine Gruppe, ein Schlüssel'}
+        {art === 'einzel' ? 'Schema · je Tür ein eigener Schlüssel' : 'Schema · ein Schlüssel für alle Türen'}
       </figcaption>
     </figure>
   );

@@ -11,6 +11,7 @@ import { istEinsendung } from '../einsenden/vorgang';
 import { KATEGORIE_LABEL, positionArt } from '../druckansichten';
 import { fahrzeugklasseText } from '../fahrzeuge/anfrage-klassen';
 import { formatCents, formatDate, formatDateTime, formatDuration } from '../format';
+import { massePruefungZeile } from '../kasse';
 import { ART_LABEL, BEREICH_LABEL, UMFANG_LABEL, ZAHLUNG_LABEL } from '../mail/vorlagen/gemeinsam';
 import { DIENSTLEISTER } from '../mail/vorlagen/status';
 import { vermittlungZeilen } from '../partner/vermittlung';
@@ -113,6 +114,9 @@ function bestaetigungenAbschnitt(vorgang: BusinessRecord): BlattAbschnitt | unde
     name,
     wert: 'ja',
   }));
+  // Prüfung der Maße aus der Kasse (REQ-34); nur bei Zylindern nach Maß gespeichert.
+  const masse = massePruefungZeile(vorgang.payload);
+  if (masse) angaben.push(masse);
   if (!zustimmungen.length && !angaben.length) return undefined;
   const zeilen: BlattZeile[] = [...zustimmungen];
   if (consents.at) zeilen.push({ name: 'Zeitpunkt', wert: uhr(consents.at) });

@@ -260,10 +260,11 @@
     },
     {
       "heading": "Gleich mit Not- und Gefahrenfunktion",
-      "text": "Bei der üblichen Ausführung lässt sich ein Doppelzylinder von außen nicht aufschließen, solange innen ein Schlüssel steckt. Mit Not- und Gefahrenfunktion geht das. Sinnvoll ist sie an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Nicht jede Funktion gibt es für jede Bauform. Bei einigen Zylindern im Shop wählen Sie sie als Ausführung, etwa beim BKS PZ 88.",
+      "text": "Bei der üblichen Ausführung lässt sich ein Doppelzylinder von außen nicht aufschließen, solange innen ein Schlüssel steckt. Mit Not- und Gefahrenfunktion geht das. Sinnvoll ist sie an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Nicht jede Funktion gibt es für jede Bauform. Bei einigen Zylindern im Shop wählen Sie sie als Ausführung, etwa bei ABUS Magtec. Beim Doppelzylinder BKS PZ 88 ist sie immer dabei.",
       "quelle": [
         "content/lexikon.json#not-und-gefahrenfunktion",
         "content/lexikon.json#doppelzylinder",
+        "content/abus-magtec.json",
         "content/bks-pz88.json"
       ]
     },

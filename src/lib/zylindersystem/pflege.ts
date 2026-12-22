@@ -187,7 +187,7 @@ export function masseFehler(text: unknown, regeln: Pick<SystemRegeln, 'grundMm' 
   return `${daneben} mm passt nicht in die Preisstufen: Ab ${ersteStufeAbMm} mm sind nur Maße im ${stufeMm}-mm-Raster möglich (${raster} …).`;
 }
 
-/** Bezeichnung einer Ausführung im Admin: „Doppelzylinder, Standard (BKS-Servicetyp 8890)“ oder „… (DZ)“. */
+/** Bezeichnung einer Ausführung im Admin: „Halbzylinder, Standard (BKS-Servicetyp 8891)“ oder „… (DZ)“. */
 export function pflegeBezeichnung(daten: Pick<PflegeDaten, 'profil'>, a: SystemAusfuehrung): string {
   const typ = a.servicetyp !== undefined
     ? `${daten.profil.typBezeichnung ?? 'Typ'} ${a.servicetyp}`
@@ -255,6 +255,30 @@ export function pflegeZuSystem(basis: PflegeDaten, block: SystemPflege): Record<
   if (mitFreigabe(basis)) roh.preiseBestaetigt = block.preiseBestaetigt === true;
   if (mitNachbestellung(basis)) roh.nachbestellungSchluesselCents = zuCent(block.nachbestellungSchluessel);
   return roh;
+}
+
+/* ---------- Startwert-Abgleich BKS PZ 88 (Seed, REQ-23 und REQ-26) ---------- */
+
+/** Früherer Startwert je Zusatzschlüssel (Preisliste vom 28.11.2026) in Euro; nur er folgt dem neuen Startwert. */
+const PZ88_SCHLUESSELPREIS_FRUEHER = 14.9;
+/** Ausführung ohne Gefahrenfunktion: Es gibt sie nicht mehr; ihre Zeile würde jedes Speichern im Admin sperren. */
+const PZ88_ENTFALLENE_AUSFUEHRUNG = 'doppel-standard';
+
+/**
+ * Was der Seed am gespeicherten Block von BKS PZ 88 nachzieht, oder `null`: die Zeile der entfallenen Ausführung
+ * immer, den Zusatzschlüsselpreis nur mit `preisFolgt` und nur, wenn noch genau der frühere Startwert steht. Ein vom
+ * Inhaber gesetzter Preis bleibt.
+ */
+export function pz88Abgleich(block: SystemPflege, start: Pick<SystemPflege, 'schluesselPreis'>, preisFolgt: boolean): Partial<SystemPflege> | null {
+  const aenderung: Partial<SystemPflege> = {};
+  if (preisFolgt && block.schluesselPreis === PZ88_SCHLUESSELPREIS_FRUEHER && start.schluesselPreis !== block.schluesselPreis) {
+    aenderung.schluesselPreis = start.schluesselPreis;
+  }
+  const zeilen = block.ausfuehrungen ?? [];
+  if (zeilen.some((z) => z.kennung === PZ88_ENTFALLENE_AUSFUEHRUNG)) {
+    aenderung.ausfuehrungen = zeilen.filter((z) => z.kennung !== PZ88_ENTFALLENE_AUSFUEHRUNG);
+  }
+  return Object.keys(aenderung).length ? aenderung : null;
 }
 
 /* ---------- Speicherprüfung ------------------------------------------------ */

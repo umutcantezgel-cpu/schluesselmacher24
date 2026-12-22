@@ -8,6 +8,7 @@ import {
   masseZuText,
   preisstandFehler,
   preisstandNachAenderung,
+  pz88Abgleich,
   schluesselSpanneFehler,
   type SystemPflege,
 } from './pflege';
@@ -108,5 +109,24 @@ describe('Preisstand', () => {
     expect(preisstandNachAenderung({ ...vorher, ausfuehrungen: [{ kennung: 'x', angeboten: false, aussenMm: '30' }] }, vorher, '2026-12-01')).toBe('2026-11-28');
     expect(preisstandNachAenderung(vorher, undefined, '2026-12-01')).toBe('2026-11-28');
     expect(preisstandNachAenderung(vorher, {}, '2026-12-01')).toBe('2026-11-28');
+  });
+});
+
+describe('Startwert-Abgleich BKS PZ 88 im Seed (REQ-23, REQ-26)', () => {
+  const zeilen = [
+    { id: 'a', kennung: 'doppel-standard', angeboten: true, aussenMm: '27, 31', innenMm: '27, 31' },
+    { id: 'b', kennung: 'knauf', angeboten: false, aussenMm: '27, 31', innenMm: '27, 31' },
+  ];
+  const start = { schluesselPreis: 7.9 };
+
+  it('ersetzt nur den früheren Startwert 14,90 € und nur, solange der Preis folgen darf', () => {
+    expect(pz88Abgleich({ schluesselPreis: 14.9, ausfuehrungen: [zeilen[1]] }, start, true)).toEqual({ schluesselPreis: 7.9 });
+    expect(pz88Abgleich({ schluesselPreis: 14.9, ausfuehrungen: [zeilen[1]] }, start, false)).toBeNull();
+    for (const schluesselPreis of [15.9, 7.9, 0, null]) expect(pz88Abgleich({ schluesselPreis, ausfuehrungen: [zeilen[1]] }, start, true)).toBeNull();
+  });
+
+  it('entfernt nur die entfallene Ausführung ohne Gefahrenfunktion, alles andere bleibt wie gepflegt', () => {
+    expect(pz88Abgleich({ schluesselPreis: 15.9, ausfuehrungen: zeilen }, start, true)).toEqual({ ausfuehrungen: [zeilen[1]] });
+    expect(pz88Abgleich({ schluesselPreis: 14.9, ausfuehrungen: zeilen }, start, true)).toEqual({ schluesselPreis: 7.9, ausfuehrungen: [zeilen[1]] });
   });
 });

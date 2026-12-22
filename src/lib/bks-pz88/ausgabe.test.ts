@@ -23,19 +23,23 @@ import type { Pz88Bestellung } from './typen';
 const daten = ladeBksPz88(roh);
 const JETZT = new Date('2026-11-28T10:00:00.000Z');
 
-/** Größte Sperrschließung: 10 Gruppen mit je drei verschiedenen Zylindern (erfundene Testdaten). */
+/** Größte Gleichschließung: 20 Zylinder in 20 Zeilen, jeder mit eigener Schraube (erfundene Testdaten). */
 const GROSS: Pz88Bestellung = {
   weg: 'sperr',
-  gruppen: Array.from({ length: 10 }, (_, g) => ({
-    uid: `g${g}`,
-    name: `Gebäude ${g + 1}`,
-    schluessel: 50,
-    zylinder: [
-      { uid: `g${g}-a`, ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 80, innenMm: 75, tuer: `Eingang ${g + 1} mit langer Bezeichnung`, menge: 10 },
-      { uid: `g${g}-b`, ausfuehrung: 'knauf', aussenMm: 27, innenMm: 80, tuer: `Büro ${g + 1}`, menge: 10 },
-      { uid: `g${g}-c`, ausfuehrung: 'halb', aussenMm: 55, menge: 10 },
-    ],
-  })),
+  gruppen: [
+    {
+      uid: 'g1',
+      name: 'Verwaltungsgebäude Nord',
+      schluessel: 50,
+      zylinder: Array.from({ length: 20 }, (_, i) => ({
+        uid: `z${i}`,
+        ...(i % 2 ? { ausfuehrung: 'knauf', aussenMm: 27, innenMm: 80 } : { ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 80, innenMm: 75 }),
+        tuer: `Eingang ${i + 1} mit langer Bezeichnung im Erdgeschoss`,
+        menge: 1,
+        stulpschraube: { laengeMm: i % 3 ? 60 : null },
+      })),
+    },
+  ],
 };
 
 function vorgang(): BusinessRecord {
@@ -77,10 +81,11 @@ describe('BKS PZ 88 in Mail, PDF und Druckansichten', () => {
   const zeile = v.lines![0];
   const zeilen = zeile.details.split('\n');
 
-  it('die Angaben sind vollständig: 10 Gruppen, je 3 Zylinder und Schlüssel', () => {
-    expect(zeilen.filter((z) => z.includes('· Schlüssel der Gruppe:'))).toHaveLength(10);
-    expect(zeilen.filter((z) => z.includes('BKS-Servicetyp'))).toHaveLength(30);
-    expect(zeile.details).toContain('Zylinder gesamt: 300 Stück');
+  it('die Angaben sind vollständig: 20 Zylinder, je eine Stulpschraube, eine Zeile Schlüssel', () => {
+    expect(zeilen.filter((z) => z.includes('· Schlüssel:'))).toHaveLength(1);
+    expect(zeilen.filter((z) => z.includes('BKS-Servicetyp'))).toHaveLength(20);
+    expect(zeilen.filter((z) => z.includes('· Stulpschraube: 1 × neu ·'))).toHaveLength(20);
+    expect(zeile.details).toContain('Zylinder gesamt: 20 Stück');
   });
 
   it('Druckansicht: jede Zeile der Angaben, eigene Art statt „Gleichschließende Zylinder“', () => {
@@ -93,7 +98,7 @@ describe('BKS PZ 88 in Mail, PDF und Druckansichten', () => {
 
   it('Produktionsliste: Position mit vollständigen Angaben', () => {
     const [p] = produktionsPositionen([v]);
-    expect(p).toMatchObject({ artikel: 'BKS PZ 88 Sperrschließung', angaben: zeile.details, artLabel: 'Schließzylinder BKS PZ 88 nach Maß' });
+    expect(p).toMatchObject({ artikel: 'BKS PZ 88 gleichschließend', angaben: zeile.details, artLabel: 'Schließzylinder BKS PZ 88 nach Maß' });
     const html = produktionslisteHtml({ vorgaenge: [v], nonce: 'n', jetzt: JETZT });
     for (const z of zeilen) expect(html).toContain(escapeHtml(z));
   });
@@ -101,9 +106,9 @@ describe('BKS PZ 88 in Mail, PDF und Druckansichten', () => {
   it('PDF: alle Angaben Zeile für Zeile in einem eigenen Abschnitt, auch bei der größten Zusammenstellung', async () => {
     const blatt = vorgangsblattInhalt({ vorgang: v, firma: echteEinstellungen().company, jetzt: JETZT });
     const positionen = blatt.abschnitte.find((a) => a.titel === 'Positionen');
-    expect(positionen?.tabelle?.zeilen[0][1]).toBe('BKS PZ 88 Sperrschließung\nSchließzylinder BKS PZ 88 nach Maß');
+    expect(positionen?.tabelle?.zeilen[0][1]).toBe('BKS PZ 88 gleichschließend\nSchließzylinder BKS PZ 88 nach Maß');
     expect(positionen?.tabelle?.zeilen[0][2]).toBe('Vollständig unter „Angaben zu Position 1“');
-    const angaben = blatt.abschnitte.find((a) => a.titel === 'Angaben zu Position 1: BKS PZ 88 Sperrschließung');
+    const angaben = blatt.abschnitte.find((a) => a.titel === 'Angaben zu Position 1: BKS PZ 88 gleichschließend');
     expect(angaben?.zeilen?.map((z) => (z.name ? `${z.name}: ${z.wert}` : z.wert))).toEqual(zeilen);
     const pdf = await erzeugePdf(blatt, { komprimieren: false });
     expect(pdf.subarray(0, 5).toString('latin1')).toBe('%PDF-');
@@ -116,7 +121,7 @@ describe('BKS PZ 88 in Mail, PDF und Druckansichten', () => {
   it('Vertragsbestätigung: Bezeichnung und Betrag, Hinweis auf die Anfertigung nach Kundenangaben', () => {
     const settings = echteEinstellungen();
     const mail = vertragsbestaetigung({ vorgang: v, kontext: { site: 'https://schluesselmacher24.de', firma: settings.company }, settings, zahlarten: null });
-    expect(mail.text).toContain(`1 × BKS PZ 88 Sperrschließung: ${formatCents(zeile.totalCents)}`);
-    expect(mail.text).toContain('Diese Positionen fertigen wir eigens nach Ihren Angaben: BKS PZ 88 Sperrschließung.');
+    expect(mail.text).toContain(`1 × BKS PZ 88 gleichschließend: ${formatCents(zeile.totalCents)}`);
+    expect(mail.text).toContain('Diese Positionen fertigen wir eigens nach Ihren Angaben: BKS PZ 88 gleichschließend.');
   });
 });

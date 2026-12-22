@@ -316,7 +316,7 @@
         },
         {
           "heading": "ABUS Magtec: Nachbestellung über die Anfrage",
-          "text": "Zu jeder eigenständigen Schließung oder Gruppe bei ABUS Magtec gehört eine Sicherungskarte. Dieses System ist keine elektronische Schließanlage, sondern ein mechanisches Profilschließsystem. Auf der Seite zu ABUS Magtec finden Sie den Weg Nachbestellung anfragen. Auch ein Einzelschlüssel für eine spätere berechtigte Nachbestellung läuft als Anfrage. In einer gleichschließenden Gruppe passen alle Schlüssel zu allen Zylindern der Gruppe. Bei der Einzelschließung hat dagegen jeder Zylinder seine eigene Schließung.",
+          "text": "Zu jeder eigenständigen Schließung oder Gruppe bei ABUS Magtec gehört eine Sicherungskarte. Dieses System ist keine elektronische Schließanlage, sondern ein mechanisches Profilschließsystem. Auf der Seite zu ABUS Magtec finden Sie den Weg Nachbestellung anfragen. Auch ein Einzelschlüssel für eine spätere berechtigte Nachbestellung läuft als Anfrage. In der Sperrschließung passen alle Schlüssel zu allen Zylindern. Bei der Einzelschließung hat dagegen jeder Zylinder seine eigene Schließung.",
           "quelle": [
             "content/abus-magtec.json",
             "src/app/(site)/abus-magtec/page.tsx",
@@ -326,7 +326,7 @@
         },
         {
           "heading": "BKS PZ 88: Warenkorb ohne Sicherungskarte",
-          "text": "Der BKS PZ 88 ist eine Sperrschließung ohne Sicherungskarte. Im Shop wählen Sie nacheinander die Zylindergröße, die Schließart, die Gefahrenfunktion und die Zusatzschlüssel. Der Preis je Stück steht nach jeder Auswahl neu da. Dann wählen Sie die Stückzahl und legen den Zylinder in den Warenkorb. Die Zylinder kommen ohne Sicherungskarte. Drei Schlüssel sind je Schließung enthalten. Für Knaufzylinder, Halbzylinder und Anlagen mit mehreren Schließgruppen gibt es eigene Wege. Für Nachschlüssel zu einer bestehenden Anlage gilt trotzdem die Prüfung Ihrer Berechtigung.",
+          "text": "Der BKS PZ 88 kommt ohne Sicherungskarte, als Einzelschließung oder gleichschließend. Im Shop wählen Sie nacheinander die Zylindergröße, die Schließart und die Zusatzschlüssel; die Not- und Gefahrenfunktion ist immer dabei. Der Preis je Stück steht nach jeder Auswahl neu da. Dann wählen Sie die Stückzahl und legen den Zylinder in den Warenkorb. Drei Schlüssel sind je Schließung enthalten. Für Knaufzylinder, Halbzylinder und Türen mit 27 mm Außenmaß gibt es eigene Wege. Für Nachschlüssel zu einer bestehenden Anlage gilt trotzdem die Prüfung Ihrer Berechtigung.",
           "quelle": [
             "content/bks-pz88.json",
             "content/berater/themen/bks-pz88.md",

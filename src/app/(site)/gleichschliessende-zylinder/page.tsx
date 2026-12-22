@@ -31,6 +31,7 @@ import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Pz88Wege } from '@/components/bks-pz88/wege';
 import { MagtecWege } from '@/components/abus-magtec/wege';
+import { SperrschliessungErklaerung } from '@/components/zylindersystem/wege';
 import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -200,9 +201,10 @@ export default async function CylinderOverviewPage() {
       <Section id="bks-pz-88" tone="muted" tight labelledBy="bks-pz-88-titel">
         <SectionHeading
           id="bks-pz-88-titel"
-          title="BKS PZ 88: zwei eigene Bestellwege"
-          lead="Schließzylinder BKS PZ 88 in Messing vernickelt, ohne Sicherungskarte, nach Ihren Maßen: als Einzelschließung mit eigenem Schlüssel je Zylinder oder als Sperrschließung mit einem Schlüssel je Gruppe."
+          title="BKS PZ 88: Einzelschließung / Gleichschließung"
+          lead="Ein oder mehrere Zylinder in Messing vernickelt, ohne Sicherungskarte, nach Ihren Maßen. Sie entscheiden nur eins: Soll jede Tür ihren eigenen Schlüssel haben oder ein Schlüssel für alle Türen passen?"
         />
+        <SperrschliessungErklaerung zusatz="BKS PZ 88 liefern wir ohne Sicherungskarte." className="mt-8" />
         <Pz88Wege
           className="mt-8"
           preis={
@@ -229,7 +231,7 @@ export default async function CylinderOverviewPage() {
           <SectionHeading
             id="abus-magtec-titel"
             title="ABUS Magtec.1500: eigener mechanischer Bereich"
-            lead="Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel, nach Ihren Maßen: als Einzelschließung oder als gleichschließende Gruppe. Keine elektronische Schließanlage."
+            lead="Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel, nach Ihren Maßen: als Einzelschließung oder als Sperrschließung mit Sicherungskarte. Keine elektronische Schließanlage."
           />
           {/* Wie auf /abus-magtec und im Shop: Solange der Inhaber die Preise nicht bestätigt hat, steht es hier (A-120, R9). */}
           {!preiseBestaetigt(magtec) && (

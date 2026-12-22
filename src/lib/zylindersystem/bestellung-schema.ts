@@ -15,6 +15,9 @@ export const systemZylinderSchema = z.object({
   innenMm: z.number().int().min(1).max(400).optional(),
   tuer: z.string().max(200).optional(),
   menge: z.number().int().min(1).max(999),
+  // Zubehör (REQ-31, REQ-32): Fehlt es hier, entfernt zod es still und der Vorgang verliert den Wunsch.
+  stulpschraube: z.object({ laengeMm: z.number().int().min(1).max(999).nullable() }).optional(),
+  vorhaengeschloss: z.boolean().optional(),
 });
 
 /**
@@ -44,5 +47,5 @@ export function systemBestellungSchema(gruppenSchluesselMax = 999) {
   ]);
 }
 
-/** Formgrenze der Gruppenschlüssel bei Systemen mit Schlüsseln je Zylinder (30 Zylinder × 50 Schlüssel). */
+/** Formgrenze der Gruppenschlüssel bei Systemen mit Schlüsseln je Zylinder (20 Zylinder × 50 Schlüssel). */
 export const GRUPPEN_SCHLUESSEL_JE_ZYLINDER_MAX = 9999;

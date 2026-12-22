@@ -769,7 +769,7 @@ export const MOTIVE: readonly MotivEintrag[] = [
     breite: 1600,
     hoehe: 1200,
     alt: 'Drei silberne Profilzylinder unterschiedlicher Länge liegen untereinander auf dunklem Schiefer, darunter ein Schlüssel.',
-    unterschrift: 'In einer gleichschließenden Gruppe schließen auch unterschiedlich lange Zylinder mit demselben Schlüssel.',
+    unterschrift: 'In einer Sperrschließung schließen auch unterschiedlich lange Zylinder mit demselben Schlüssel.',
     seite: '/abus-magtec',
   },
   {

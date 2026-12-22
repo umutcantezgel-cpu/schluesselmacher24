@@ -5,7 +5,8 @@ import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import type { StandardArticle } from '@/lib/types';
 
 /*
- * Seiten BKS PZ 88 (Paket B28-PZ88-01): Übersicht und beide Bestellwege, gerendert wie auf dem Server.
+ * Seiten BKS PZ 88 (Paket B28-PZ88-01): Übersicht und beide Bestellwege (Einzelschließung, Gleichschließung),
+ * gerendert wie auf dem Server.
  * Preise stehen nur so, wie die Formel sie aus der Preisliste rechnet; die Hinweise der Preisliste
  * erscheinen wortgleich; beide Wege nennen „ohne Sicherungskarte“ und die Berechtigungsprüfung.
  */
@@ -43,7 +44,7 @@ const { PZ88_NACHBESTELLUNG } = await import('@/lib/bks-pz88/kern');
 const { FESTARTIKEL } = await import('@/lib/festartikel');
 const { default: Uebersicht, generateMetadata } = await import('./page');
 const { default: Einzel, generateMetadata: einzelMetadaten } = await import('./einzelschliessung/page');
-const { default: Sperr, generateMetadata: sperrMetadaten } = await import('./sperrschliessung/page');
+const { default: Gleich, generateMetadata: gleichMetadaten } = await import('./gleichschliessend/page');
 
 /** Text ohne Tags, Leerraum vereinheitlicht (auch geschützte Leerzeichen der Beträge). */
 async function text(seite: () => Promise<React.ReactElement>): Promise<string> {
@@ -63,51 +64,89 @@ beforeEach(() => {
 describe('Produktseite /bks-pz-88 (Shopvorgabe 10.12.2026, A-124)', () => {
   const artikel = () => FESTARTIKEL.find((a) => a.id === 'bks-pz88-profilzylinder')!;
 
-  it('zeigt Titel, Untertitel, Preis ab dem kleinsten Variantenpreis und die drei Auswahlfelder in Reihenfolge', async () => {
+  it('zeigt Titel, Untertitel, Preis ab dem kleinsten Variantenpreis und die Auswahlfelder in Reihenfolge', async () => {
     const t = await text(Uebersicht);
     expect(t).toContain('BKS PZ88 Profilzylinder');
-    expect(t).toContain('Doppelzylinder · Original BKS');
-    expect(t).toContain(`ab ${euro(1690)}`);
-    const i1 = t.indexOf('1. Zylindergröße');
-    const i2 = t.indexOf('2. Schließart');
-    const i3 = t.indexOf('3. Gefahrenfunktion');
+    expect(t).toContain(`Doppelzylinder · Original BKS · 23 Größen ab ${euro(2290)}`);
+    const i1 = t.indexOf(' 1. Zylindergröße ');
+    const i2 = t.indexOf(' 2. Schließart ');
+    const i3 = t.indexOf(' 3. Zusatzschlüssel ');
     expect(i1).toBeGreaterThan(-1);
     expect(i2).toBeGreaterThan(i1);
     expect(i3).toBeGreaterThan(i2);
     expect(t).toContain('In den Warenkorb');
   });
 
-  it('bietet alle 29 Größen zur Wahl und erst nach der Größe einen Stückpreis', async () => {
+  it('nennt die Gefahrenfunktion als feste Zusage statt als Auswahl (REQ-23)', async () => {
+    const h = await html(Uebersicht);
+    const t = await text(Uebersicht);
+    expect(t).toContain('Gefahrenfunktion: beidseitig, immer dabei');
+    expect(h).not.toMatch(/<option[^>]*>[^<]*Gefahrenfunktion/);
+    expect(t).not.toMatch(/ohne Gefahrenfunktion/i);
+    expect(t).not.toContain('27/');
+  });
+
+  it('erklärt 27 mm Außenseite und führt zum Servicezylinder (REQ-23)', async () => {
+    const t = await text(Uebersicht);
+    expect(t).toContain('Bei 27 mm Außenseite ist die beidseitige Gefahrenfunktion technisch nicht möglich.');
+    expect(t).toContain('27 mm außen und 31 bis 80 mm innen');
+    expect(t).toContain('Servicezylinder mit 27 mm zusammenstellen');
+  });
+
+  it('bietet alle 23 Größen zur Wahl und erst nach der Größe einen Stückpreis', async () => {
     const h = await html(Uebersicht);
     for (const g of artikel().merkmale![0].werte) expect(h).toContain(`<option value="${g}">${g}</option>`);
-    expect(artikel().merkmale![0].werte).toHaveLength(29);
+    expect(artikel().merkmale![0].werte).toHaveLength(23);
     expect(h).toContain('Bitte Größe wählen');
   });
 
-  it('zeigt alle Preise der Preisliste in der Tabelle, 27er nur ohne Gefahrenfunktion', async () => {
+  it('zeigt alle Preise der Preisliste in der Tabelle, je Größe beide Schließarten', async () => {
     const t = await text(Uebersicht);
     for (const v of artikel().varianten!) expect(t).toContain(euro(v.priceCents));
     const h = await html(Uebersicht);
-    const zeile27 = h.match(/<tr[^>]*><th scope="row"[^>]*>27\/27<\/th>[\s\S]*?<\/tr>/)?.[0] ?? '';
-    expect(zeile27).toContain(euro(1690).replace(' ', '\u00a0'));
-    expect((zeile27.match(/nicht angeboten/g) ?? []).length).toBe(2);
+    const zeile = h.match(/<tr[^>]*><th scope="row"[^>]*>31\/40<\/th>[\s\S]*?<\/tr>/)?.[0] ?? '';
+    for (const cents of [2790, 3190]) expect(zeile).toContain(euro(cents).replace(' ', '\u00a0'));
+    expect(h).not.toContain('nicht angeboten');
+  });
+
+  it('nennt in Kopf, Suchbeschreibung und Beschreibung dieselben Größen wie die Daten', async () => {
+    const groessen = artikel().merkmale![0].werte;
+    expect((await generateMetadata()).description).toContain(`in ${groessen.length} Größen von 31/31 bis 50/50 mm`);
   });
 
   it('erklärt Schließart, Gefahrenfunktion und Messen mit dem Wortlaut der Vorgabe', async () => {
     const t = await text(Uebersicht);
     expect(t).toContain('Jeder Zylinder hat eigene Schlüssel. Andere Zylinder lassen sich damit normalerweise nicht öffnen.');
-    expect(t).toContain('Ein innen steckender Schlüssel kann das Aufschließen von außen verhindern.');
     expect(t).toContain('Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt.');
     expect(t).toContain('Beispiel 31/40 mm: Gesamtlänge 71 mm.');
     expect(t).toContain('Matt vernickelt, ohne Sicherungskarte.');
     expect(t).toContain(PZ88_NACHBESTELLUNG);
   });
 
-  it('führt Zusatzschlüssel als Feld 4 und nennt Schlüssel und Lieferzeit der Preisliste vom 11.12.2026 (A-129)', async () => {
+  it('zeigt die Schnittansicht statt der früheren Erklärgrafiken: zwei Bilder mit eigenem Alternativtext (REQ-33)', async () => {
+    const h = await html(Uebersicht);
+    expect(h).toContain('aria-label="Profilzylinder von der Seite, der Schlüssel steckt."');
+    expect(h).toContain('aria-label="Derselbe Profilzylinder im Schnitt: Fünf Stifte mit Federn, der passende Schlüssel hebt sie alle auf eine Höhe."');
+    expect(h).toContain('data-schnittansicht');
+    expect(h).not.toContain('Drei Zylinder');
+    // Die alte Trennlinie ist weg: weder gestrichelt noch als Wort, auch nicht in Unterschrift und Alternativtext.
+    const ansicht = h.match(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*data-schnittansicht[\s\S]*?<\/figure>/)?.[0] ?? '';
+    expect(ansicht).toContain('Schema, nicht maßstäblich.');
+    expect(ansicht).not.toContain('stroke-dasharray');
+    expect(h).not.toMatch(/Trennlinie/i);
+    // Die Messzeichnung zeigt das Beispiel 31/40 mm der Vorgabe.
+    expect(h).toContain('aria-label="Maßzeichnung Profilzylinder von der Seite: Von der Mitte der Befestigungsschraube 31 mm nach außen und 40 mm nach innen."');
+  });
+
+  it('nennt für mehr als 20 Stück E-Mail und WhatsApp erst, wenn die Menge erreicht ist (REQ-30)', async () => {
+    expect(await html(Uebersicht)).not.toContain('data-mengen-hinweis');
+  });
+
+  it('führt Zusatzschlüssel als Feld 3 und nennt Schlüssel und Lieferzeit der Preisliste vom 11.12.2026 (A-129)', async () => {
     const t = await text(Uebersicht);
     const h = await html(Uebersicht);
-    expect(h.indexOf('>4. Zusatzschlüssel<')).toBeGreaterThan(h.indexOf('>3. Gefahrenfunktion<'));
-    expect(h.indexOf('>3. Gefahrenfunktion<')).toBeGreaterThan(-1);
+    expect(h.indexOf('>3. Zusatzschlüssel<')).toBeGreaterThan(h.indexOf('>2. Schließart<'));
+    expect(h.indexOf('>2. Schließart<')).toBeGreaterThan(-1);
     expect(h).toContain('<option value="0" selected="">Keine (3 Schlüssel inkl.)</option>');
     expect(t).toContain(`2 Zusatzschlüssel (+${euro(1580)}) · 5 Schlüssel je Zylinder`);
     expect(h).toContain('<option value="10">');
@@ -128,16 +167,32 @@ describe('Produktseite /bks-pz-88 (Shopvorgabe 10.12.2026, A-124)', () => {
     }
     expect(h).toContain('"@type":"FAQPage"');
     expect(h).toContain('"@type":"AggregateOffer"');
-    expect(h).toContain('"lowPrice":"16.90"');
+    expect(h).toContain('"lowPrice":"22.90"');
     const meta = await generateMetadata();
     expect(meta.alternates?.canonical).toBe('/bks-pz-88');
   });
 
-  it('führt für Knauf-, Halbzylinder und Gruppen weiter zu den Servicezylinder-Wegen', async () => {
+  it('führt für Knauf-, Halbzylinder und 27 mm weiter zu den Servicezylinder-Wegen', async () => {
     const h = await html(Uebersicht);
     expect(h).toContain('href="/bks-pz-88/einzelschliessung"');
-    expect(h).toContain('href="/bks-pz-88/sperrschliessung"');
+    expect(h).toContain('href="/bks-pz-88/gleichschliessend"');
     expect(h).toContain('href="/schliessanlagen"');
+  });
+
+  it('erklärt die Sperrschließung mit Sicherungskarte vor den Wegen und nennt BKS PZ 88 nie so (REQ-22)', async () => {
+    const h = await html(Uebersicht);
+    const erklaerung = h.indexOf('Haben Sie eine Sperrschließung mit Sicherungskarte?');
+    expect(erklaerung).toBeGreaterThan(-1);
+    expect(erklaerung).toBeLessThan(h.indexOf('Einzelschließung zusammenstellen'));
+    const t = await text(Uebersicht);
+    expect(t).toContain('BKS PZ 88 liefern wir ohne Sicherungskarte.');
+    expect(t).toContain('Gleichschließung zusammenstellen');
+    // Der Weg zur vorhandenen Karte belegt keinen Hersteller vor: Die Karte kann von jedem sein.
+    expect(h).toContain('href="/service-und-termin/anfrage?thema=gleichschliessende-zylinder&amp;artikel=Schl%C3%BCssel%20zur%20Sicherungskarte"');
+    expect(h).not.toContain('artikel=ABUS');
+    // Das Wort steht nur in der Erklärung, nie als Name eines BKS-Wegs.
+    expect(t).not.toMatch(/Sperrschließung (zusammenstellen|bestellen)|als Sperrschließung/);
+    expect(h).not.toContain('/bks-pz-88/sperrschliessung');
   });
 
   it('liefert 404, wenn der Artikel fehlt', async () => {
@@ -147,37 +202,43 @@ describe('Produktseite /bks-pz-88 (Shopvorgabe 10.12.2026, A-124)', () => {
 });
 
 describe('Bestellwege', () => {
-  it('Einzelschließung: Bauform, Funktion, Maße, Schlüssel je Zylinder und Live-Preis', async () => {
+  it('Einzelschließung: Bauform, Funktion, Maße, zusätzliche Schlüssel und Live-Preis', async () => {
     const t = await text(Einzel);
-    for (const teil of ['Bauform', 'Doppelzylinder', 'Knaufzylinder', 'Halbzylinder', 'Funktion', 'Gefahrenfunktion heißt', 'Außenmaß A', 'Innenmaß B']) {
+    for (const teil of ['Bauform', 'Doppelzylinder', 'Knaufzylinder', 'Halbzylinder', 'Funktion', 'Not- und Gefahrenfunktion', 'Außenmaß A', 'Innenmaß B']) {
       expect(t).toContain(teil);
     }
-    expect(t).toContain('Schlüssel für diesen Zylinder');
-    expect(t).toContain(`3 sind enthalten, jeder weitere kostet ${euro(1490)}`);
+    // 0 zusätzliche Schlüssel sind möglich, jeder weitere kostet 7,90 € (REQ-26, REQ-27).
+    expect(t).toContain('bereits 3 Schlüssel inklusive');
+    expect(t).toContain(`0 ist möglich. Jeder weitere Schlüssel kostet ${euro(790)}`);
     expect(t).toContain('Tür (freiwillig)');
-    expect(t).toContain(euro(2990));
-    expect(t).toContain('BKS-Servicetyp 8890');
+    // Startzylinder 31/31 mit beidseitiger Gefahrenfunktion (REQ-23).
+    expect(t).toContain(euro(3490));
+    expect(t).toContain('BKS-Servicetyp 8893');
     expect((await einzelMetadaten()).alternates?.canonical).toBe('/bks-pz-88/einzelschliessung');
   });
 
-  it('Sperrschließung: Gruppe mit Name, Schlüssel je Gruppe und Live-Preis', async () => {
-    const t = await text(Sperr);
-    expect(t).toContain('Schließgruppe 1');
-    expect(t).toContain('Name der Gruppe (freiwillig)');
-    expect(t).toContain('Schlüssel für diese Gruppe');
-    expect(t).toContain('Jeder Schlüssel schließt alle Zylinder dieser Gruppe.');
-    expect(t).toContain('Weitere Schließgruppe anlegen');
-    expect(t).toContain('Summe der Gruppe');
-    expect(t).toContain(euro(2990));
-    expect((await sperrMetadaten()).alternates?.canonical).toBe('/bks-pz-88/sperrschliessung');
+  it('Gleichschließung: eine Schließung für alle Zylinder, zusätzliche Schlüssel und Live-Preis (REQ-22, REQ-29)', async () => {
+    const t = await text(Gleich);
+    expect(t).toContain('Alle Zylinder hier schließen mit demselben Schlüssel.');
+    expect(t).toContain('Name der Schließung (freiwillig)');
+    expect(t).toContain('passt zu allen Zylindern dieser Zusammenstellung');
+    expect(t).toContain('Weiteren Zylinder hinzufügen');
+    expect(t).not.toMatch(/Schließgruppe|Sperrschließung/);
+    expect(t).toContain(euro(3490));
+    expect((await gleichMetadaten()).alternates?.canonical).toBe('/bks-pz-88/gleichschliessend');
   });
 
-  it('bietet je Bauform nur die angebotenen Funktionen an', async () => {
+  it('bietet je Bauform nur die angebotenen Funktionen an, beim Doppelzylinder nie ohne Gefahrenfunktion (REQ-23)', async () => {
     const t = await text(Einzel);
-    // Vorbelegt ist der Doppelzylinder: seine drei Funktionen, nicht die des Knaufzylinders.
-    for (const f of ['Standard', 'Einseitige Gefahrenfunktion außen', 'Beidseitige Gefahrenfunktion']) expect(t).toContain(f);
+    // Vorbelegt ist der Doppelzylinder: seine zwei Funktionen, nicht die des Knaufzylinders.
+    for (const f of ['Einseitige Gefahrenfunktion außen', 'Beidseitige Gefahrenfunktion']) expect(t).toContain(f);
+    expect(t).not.toMatch(/Standard|ohne Gefahrenfunktion/i);
     expect(t).not.toContain('Einseitige Gefahrenfunktion inklusive');
     expect(t).not.toMatch(/Freilauf/);
+  });
+
+  it('nennt auf keiner PZ-88-Seite den Nachbestellpreis von ABUS Magtec (REQ-28)', async () => {
+    for (const seite of [Uebersicht, Einzel, Gleich]) expect(await text(seite)).not.toContain('ab dem 6. Monat');
   });
 });
 

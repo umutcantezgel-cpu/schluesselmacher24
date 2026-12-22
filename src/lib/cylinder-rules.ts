@@ -2,6 +2,7 @@ import type {
   CylinderCatalog,
   CylinderForm,
   CylinderFormOption,
+  CylinderFunctionOption,
   CylinderManufacturer,
   CylinderOrderDraft,
 } from '@/lib/types';
@@ -59,6 +60,27 @@ export function measureOptions(form: CylinderFormOption): number[] {
   return values;
 }
 
+/** Verkürztes Maß: Damit ist eine beidseitige Gefahrenfunktion technisch nicht möglich (REQ-23, Inhaber, 21.12.2026). */
+export const KURZMASS_MM = 27;
+
+/** Meldung und Hinweis zum verkürzten Maß, gleich in Konfigurator und Kasse. */
+export const KURZMASS_OHNE_GEFAHRENFUNKTION =
+  `Mit ${KURZMASS_MM} mm ist die Not- und Gefahrenfunktion hier nicht möglich. Bitte wählen Sie ein längeres Maß oder die Standardfunktion.`;
+
+/**
+ * Hat ein Doppelzylinder mit dieser Funktion eine Gefahrenfunktion? Der Katalog unterscheidet nicht zwischen ein- und
+ * beidseitig; darum gilt für ihn die strengere Regel. Beim Knaufzylinder gibt es sie nur einseitig.
+ */
+function mitGefahrenfunktion(form: CylinderForm, fn: Pick<CylinderFunctionOption, 'id' | 'label'> | undefined): boolean {
+  return form === 'doppelzylinder' && fn !== undefined && /gefahr/i.test(`${fn.id} ${fn.label}`);
+}
+
+/** Wählbare Maße einer Bauform zu einer Funktion: mit Gefahrenfunktion ohne das verkürzte Maß. */
+export function masseZurFunktion(form: CylinderFormOption, fn: Pick<CylinderFunctionOption, 'id' | 'label'> | undefined): number[] {
+  const werte = measureOptions(form);
+  return mitGefahrenfunktion(form.id, fn) ? werte.filter((mm) => mm > KURZMASS_MM) : werte;
+}
+
 /**
  * Prüft eine Zusammenstellung gegen den aktuellen Katalog.
  * Gibt eine verständliche Fehlermeldung zurück oder `null`, wenn alles passt.
@@ -85,6 +107,10 @@ export function validateCylinderDraft(draft: CylinderOrderDraft, catalog: Cylind
       const fn = catalog.functions.find((f) => f.id === item.functionId && f.active);
       if (!fn || !fn.forms.includes(item.form)) {
         return `Die gewählte Funktion ist für ${form.label} nicht verfügbar.`;
+      }
+      const masse = masseZurFunktion(form, fn);
+      if (!masse.includes(item.measureAMm) || (item.measureBMm !== undefined && !masse.includes(item.measureBMm))) {
+        return KURZMASS_OHNE_GEFAHRENFUNKTION;
       }
     }
 

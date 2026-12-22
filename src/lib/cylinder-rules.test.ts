@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import { defaults } from '@/lib/data/defaults';
-import { ERWEITERBAR_OPTION_ID, validateCylinderDraft, wirksameZusatzIds } from './cylinder-rules';
+import {
+  ERWEITERBAR_OPTION_ID,
+  KURZMASS_OHNE_GEFAHRENFUNKTION,
+  masseZurFunktion,
+  measureOptions,
+  validateCylinderDraft,
+  wirksameZusatzIds,
+} from './cylinder-rules';
 import type { CylinderCatalog, CylinderManufacturer, CylinderOrderDraft } from './types';
 
 const katalog = defaults.cylinderCatalog();
@@ -32,6 +39,33 @@ describe('wirksameZusatzIds', () => {
       ERWEITERBAR_OPTION_ID,
     ]);
     expect(wirksameZusatzIds({ extraIds: [ERWEITERBAR_OPTION_ID], expandable: false }, katalog)).toEqual([]);
+  });
+});
+
+describe('27 mm und Gefahrenfunktion (REQ-23)', () => {
+  const zylinder = (measureAMm: number, measureBMm: number, functionId: string): CylinderOrderDraft => ({
+    ...entwurf,
+    items: [{ uid: 'a', form: 'doppelzylinder', measureAMm, measureBMm, functionId, qty: 1 }],
+  });
+  const doppel = katalog.forms.find((f) => f.id === 'doppelzylinder')!;
+  const funktion = (id: string) => katalog.functions.find((f) => f.id === id);
+
+  it('die Kasse lehnt jede Kombination mit 27 mm und Gefahrenfunktion ab, außen wie innen', () => {
+    for (const mm of measureOptions(doppel)) {
+      expect(validateCylinderDraft(zylinder(27, mm, 'not-gefahr'), katalog), `27/${mm}`).toBe(KURZMASS_OHNE_GEFAHRENFUNKTION);
+      expect(validateCylinderDraft(zylinder(mm, 27, 'not-gefahr'), katalog), `${mm}/27`).toBe(KURZMASS_OHNE_GEFAHRENFUNKTION);
+    }
+    expect(validateCylinderDraft(zylinder(30, 30, 'not-gefahr'), katalog)).toBeNull();
+    expect(validateCylinderDraft(zylinder(27, 35, 'standard'), katalog)).toBeNull();
+  });
+
+  it('die Auswahl zeigt mit Gefahrenfunktion kein 27, sonst alle Maße des Katalogs', () => {
+    expect(masseZurFunktion(doppel, funktion('standard'))).toEqual(measureOptions(doppel));
+    expect(masseZurFunktion(doppel, undefined)).toEqual(measureOptions(doppel));
+    expect(masseZurFunktion(doppel, funktion('not-gefahr'))).toEqual(measureOptions(doppel).filter((mm) => mm !== 27));
+    // Beim Knaufzylinder ist die Gefahrenfunktion einseitig, 27 mm bleibt wählbar.
+    const knauf = katalog.forms.find((f) => f.id === 'knaufzylinder')!;
+    expect(masseZurFunktion(knauf, funktion('not-gefahr'))).toContain(27);
   });
 });
 

@@ -1,8 +1,12 @@
-import { Children, isValidElement, type ChangeEvent, type InputHTMLAttributes, type PropsWithChildren } from 'react';
+// @vitest-environment happy-dom
+import { act, Children, isValidElement, useState, type ChangeEvent, type InputHTMLAttributes, type PropsWithChildren } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { QuantityInput, Select, TextArea, TextInput } from './controls';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const klassen = (html: string) => /class="([^"]*)"/.exec(html)?.[1].split(' ') ?? [];
 
@@ -117,5 +121,66 @@ describe('QuantityInput', () => {
     if (!isValidElement<InputHTMLAttributes<HTMLInputElement>>(feld)) throw new Error('Eingabefeld fehlt');
     feld.props.onChange?.({ target: { value: eingabe } } as ChangeEvent<HTMLInputElement>);
     expect(wert).toBe(erwartet);
+  });
+});
+
+describe('QuantityInput: über der Höchstzahl (REQ-30) und Markieren beim Fokus (REQ-27)', () => {
+  let behaelter: HTMLDivElement;
+  let wurzel: Root;
+  const ueber = vi.fn<(wunsch: number) => void>();
+
+  beforeEach(() => {
+    ueber.mockClear();
+    behaelter = document.createElement('div');
+    document.body.appendChild(behaelter);
+    wurzel = createRoot(behaelter);
+  });
+  afterEach(() => {
+    act(() => wurzel.unmount());
+    behaelter.remove();
+  });
+
+  function Probe({ mitMeldung }: { mitMeldung: boolean }) {
+    const [menge, setMenge] = useState(1);
+    return <QuantityInput id="menge" label="Stückzahl" value={menge} max={20} onChange={setMenge} {...(mitMeldung ? { onUeberMax: ueber } : {})} />;
+  }
+  const rendern = (mitMeldung: boolean) => act(() => wurzel.render(<Probe mitMeldung={mitMeldung} />));
+  const feld = () => behaelter.querySelector('input')!;
+  const plus = () => behaelter.querySelectorAll('button')[1];
+  function tippen(wert: string) {
+    const setzen = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    act(() => {
+      setzen.call(feld(), wert);
+      feld().dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+
+  it('meldet den getippten Wunsch und bleibt auf der Höchstzahl', () => {
+    rendern(true);
+    tippen('20');
+    expect(ueber).not.toHaveBeenCalled();
+    tippen('200');
+    expect(ueber).toHaveBeenCalledExactlyOnceWith(200);
+    expect(feld().value).toBe('20');
+    expect(plus().disabled).toBe(false);
+    act(() => plus().click());
+    expect(ueber).toHaveBeenLastCalledWith(21);
+    expect(feld().value).toBe('20');
+  });
+
+  it('ohne Meldung bleibt alles wie bisher: Wert gekappt, Plus gesperrt', () => {
+    rendern(false);
+    tippen('200');
+    expect(feld().value).toBe('20');
+    expect(plus().disabled).toBe(true);
+    tippen('');
+    expect(feld().value).toBe('1');
+  });
+
+  it('markiert den Inhalt beim Fokus, damit eine neue Zahl die alte ersetzt', () => {
+    rendern(false);
+    const markieren = vi.spyOn(feld(), 'select');
+    act(() => feld().focus());
+    expect(markieren).toHaveBeenCalled();
   });
 });

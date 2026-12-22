@@ -188,7 +188,7 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
      4. Denselben Link noch einmal öffnen: Er zeigt „Ihr Termin ist gebucht“, eine zweite Buchung ist nicht möglich.
    - **Termin abbrechen**: Auf der Stripe-Seite zurück. Die Bestellseite zeigt „abgebrochen“ mit „Erneut bezahlen“. Nach 30 Minuten ist der Termin wieder frei; „Neu buchen“ führt zurück auf den Link der Freigabe.
    - **Shop mit Varianten**: Unter Shop → Artikel einen Testartikel mit zwei Merkmalen und Varianten anlegen und veröffentlichen, auf der Artikelseite eine Variante wählen, bestellen, bezahlen. Der Vorgang nennt die Variante (z. B. „DIN rechts, 55 mm“). Danach den Testartikel in den Papierkorb.
-   - **BKS PZ 88**: Einzel- und Sperrschließung je einmal bis zur Zahlung. **ABUS Magtec**: Einzelschließung und gleichschließende Gruppe je einmal bis zur Zahlung (bestellbar seit A-121); ohne den Haken „Preise bestätigt (bestellbar)“ unter Shop → Zylindersysteme endet Magtec als kostenlose Anfrage.
+   - **BKS PZ 88**: Einzelschließung und Gleichschließung je einmal bis zur Zahlung. **ABUS Magtec**: Einzelschließung und Sperrschließung je einmal bis zur Zahlung (bestellbar seit A-121); ohne den Haken „Preise bestätigt (bestellbar)“ unter Shop → Zylindersysteme endet Magtec als kostenlose Anfrage.
    - **Projektanfragen**: `/schliessanlagen/konfigurator` und `/elektronische-zutrittsloesungen/konfigurator` je einmal mit Testdaten absenden; Vorgang, PDF und Mails enthalten alle Angaben.
    - **Schlüssel nach Code bestellen**: Warenkorb → Kasse → Stripe → bezahlt.
    - **Foto hochladen** (Schlüssel nach Vorlage): Die Datei liegt danach in Supabase unter `sm24-dateien/kundendateien/`.
