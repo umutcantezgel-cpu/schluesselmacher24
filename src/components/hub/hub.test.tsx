@@ -176,7 +176,7 @@ describe('Intent-Hub', () => {
     expect(kurzImNamen('Schließanlage', 'Schließanlagen')).toBe(false);
     expect(kurzImNamen('Roller', 'Roller und Kleinstfahrzeuge')).toBe(true);
     expect(kurzImNamen('Nach Vorlage', 'Schlüssel nach Vorlage oder einschicken')).toBe(true);
-    expect(kurzImNamen('Zylinder', 'Sperrschließungen und gleichschließende Zylinder')).toBe(true);
+    expect(kurzImNamen('Zylinder', 'Gleichschließende Zylinder')).toBe(true);
     expect(kurzImNamen('E-Scooter', 'E-Scooter und ähnliche Elektrofahrzeuge')).toBe(true);
   });
 
@@ -191,7 +191,7 @@ describe('Intent-Hub', () => {
     }
   });
 
-  it('zeigt die Laienerklärung auf dem Telefon nur bei der Sperrschließung, sonst ab 768 px (G-09, Höhe)', () => {
+  it('zeigt die Laienerklärung auf dem Telefon nur bei den gleichschließenden Zylindern, sonst ab 768 px (G-09, Höhe)', () => {
     expect([...ZUSATZ_AUF_DEM_TELEFON]).toEqual(['sperrschliessung']);
     const html = renderToStaticMarkup(<IntentHub rubriken={live} />);
     for (const r of live.filter((x) => x.zusatz)) {
@@ -203,7 +203,7 @@ describe('Intent-Hub', () => {
     }
   });
 
-  it('trägt die Laienerklärung der Sperrschließung auf der Kachel (G-09)', () => {
+  it('trägt die Laienerklärung der gleichschließenden Zylinder auf der Kachel (G-09)', () => {
     const sperr = defaults.rubriken().find((r) => r.id === 'sperrschliessung')!;
     const html = renderToStaticMarkup(<IntentHub rubriken={[sperr]} />);
     expect(html).toContain(sperr.laienname);

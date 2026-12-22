@@ -28,7 +28,6 @@ export const regelnSchema = z
     schluesselCents: centSchema,
     schluesselMin: z.number().int().min(1),
     schluesselMax: z.number().int().min(1),
-    schluesselJe: z.enum(['schliessung', 'zylinder']).optional(),
   })
   .refine((r) => r.schluesselMin <= r.schluesselMax, { message: 'Schlüssel: Mindestzahl über der Höchstzahl.' });
 

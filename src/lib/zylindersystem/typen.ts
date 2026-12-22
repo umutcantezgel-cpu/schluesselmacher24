@@ -2,7 +2,7 @@
    Zylindersysteme nach Maß (Pakete B28-PZ88-01, B28-MAGTEC-01): gemeinsame Typen.
 
    BKS PZ 88 und ABUS Magtec.1500 teilen Prüfung, Preisaufstellung und Ausgabe. Was die Systeme
-   unterscheidet, steht in den Daten (Maßlisten, Grundpreise, Stufe, Schlüsselregel, Preis je
+   unterscheidet, steht in den Daten (Maßlisten, Grundpreise, Stufe, Schlüsselzahlen, Preis je
    weiterem Schlüssel, Sicherungskarte) und im Profil (Wortlaut, Kennungen, Bestellpositionen).
    Reine Typen, ohne Laufzeitcode: im Browser und auf dem Server nutzbar. Hier steht keine Zahl.
    ========================================================================== */
@@ -21,18 +21,13 @@ export interface SystemRegeln {
   grundMm: number;
   stufeMm: number;
   ersteStufeAbMm: number;
-  /** Enthaltene Schlüssel je Bezug (siehe `schluesselJe`). */
+  /** Enthaltene Schlüssel je Zylinder, auch bei gemeinsamer Schließung (E-01). */
   schluesselInklusive: number;
   /** Preis je weiterem Schlüssel. */
   schluesselCents: number;
-  /** Kleinste und größte Schlüsselzahl je Bezug. */
+  /** Kleinste und größte Schlüsselzahl je Zylinder. */
   schluesselMin: number;
   schluesselMax: number;
-  /**
-   * Bezug der Schlüsselzahlen: je Schließung (fehlt, BKS PZ 88: einmal je Gruppe) oder je Zylinder der
-   * Schließung (ABUS Magtec: in einer gleichschließenden Gruppe je bestelltem Zylinder).
-   */
-  schluesselJe?: 'schliessung' | 'zylinder';
 }
 
 /** Eine angebotene Ausführung mit ihren wählbaren Maßen. */
@@ -193,7 +188,7 @@ export interface SystemGruppe {
   uid: string;
   /** Freiwilliger Name, etwa „Haus“ oder „Gartenhaus“. Leer: „Ihre Schließung“. */
   name: string;
-  /** Alle Schlüssel der Schließung (enthaltene und zusätzliche), einmal über alle Zylinder. */
+  /** Alle Schlüssel der Schließung: die enthaltenen aller Zylinder und die zusätzlichen. */
   schluessel: number;
   zylinder: SystemZylinder[];
 }

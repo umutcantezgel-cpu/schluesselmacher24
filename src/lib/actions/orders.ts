@@ -5,7 +5,6 @@ import { z } from 'zod';
 import { UPLOAD_KATEGORIEN } from '@/lib/server/datei-pruefung';
 
 import { getAbusMagtec, getBksPz88, getCollection, getSettings } from '@/lib/data';
-import { MAGTEC_GRUPPEN_SCHLUESSEL_MAX } from '@/lib/abus-magtec/kern';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { systemBestellungSchema } from '@/lib/zylindersystem/bestellung-schema';
@@ -95,15 +94,6 @@ const uploadRefSchema = z.object({
   steckplatz: z.enum(UPLOAD_STECKPLAETZE).optional(),
 }).refine((ref) => steckplatzPasst(ref.category, ref.steckplatz), 'Steckplatz und Art der Datei passen nicht zusammen.');
 
-/**
- * BKS PZ 88 (Paket B28-PZ88-01) und ABUS Magtec (B28-MAGTEC-01): nur die Form (gemeinsames Schema der
- * Zylindersysteme). Ausführung, Maße, Stückzahlen, Schlüssel und Grenzen prüft der Fachkern mit
- * verständlichen Meldungen; die Obergrenzen hier liegen deshalb darüber. Bei Magtec gelten die Schlüssel einer
- * Gruppe je Zylinder, darum liegt dort die Formgrenze der Gruppenschlüssel höher.
- */
-const pz88BestellungSchema = systemBestellungSchema();
-const magtecBestellungSchema = systemBestellungSchema(MAGTEC_GRUPPEN_SCHLUESSEL_MAX);
-
 const cartItemSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('code-schluessel'),
@@ -147,10 +137,12 @@ const cartItemSchema = z.discriminatedUnion('kind', [
     qty: z.literal(1),
     note: z.string().max(1000).optional(),
   }),
+  // Zylindersysteme: Hier zählt nur die Form. Ausführung, Maße, Stückzahlen, Schlüssel und Grenzen prüft der Fachkern
+  // mit verständlichen Meldungen.
   z.object({
     kind: z.literal('bks-pz88'),
     uid: z.string().max(80),
-    bestellung: pz88BestellungSchema,
+    bestellung: systemBestellungSchema,
     unitPriceCents: z.number().int().min(0),
     qty: z.literal(1),
     note: z.string().max(1000).optional(),
@@ -158,7 +150,7 @@ const cartItemSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('abus-magtec'),
     uid: z.string().max(80),
-    bestellung: magtecBestellungSchema,
+    bestellung: systemBestellungSchema,
     unitPriceCents: z.number().int().min(0),
     qty: z.literal(1),
     note: z.string().max(1000).optional(),

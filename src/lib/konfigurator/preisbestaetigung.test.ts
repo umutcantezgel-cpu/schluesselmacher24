@@ -129,6 +129,6 @@ describe('Preis nicht bestätigt (FA-SHOP-04)', () => {
     expect(meldung).toContain('als Anfrage');
     expect(ohneSperreWeg(meldung)).toBe('Der Preis für „Halbzylinder“ ist noch nicht bestätigt.');
     // Andere Meldungen bleiben unverändert.
-    expect(ohneSperreWeg('Höchstens 30 Zylinder je Schließung.')).toBe('Höchstens 30 Zylinder je Schließung.');
+    expect(ohneSperreWeg('Bitte wählen Sie einen Hersteller.')).toBe('Bitte wählen Sie einen Hersteller.');
   });
 });

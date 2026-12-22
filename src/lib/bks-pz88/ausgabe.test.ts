@@ -30,7 +30,7 @@ const GROSS: Pz88Bestellung = {
     {
       uid: 'g1',
       name: 'Verwaltungsgebäude Nord',
-      schluessel: 50,
+      schluessel: 62,
       zylinder: Array.from({ length: 20 }, (_, i) => ({
         uid: `z${i}`,
         ...(i % 2 ? { ausfuehrung: 'knauf', aussenMm: 27, innenMm: 80 } : { ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 80, innenMm: 75 }),

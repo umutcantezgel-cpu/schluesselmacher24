@@ -144,7 +144,7 @@ describe('Änderungen im Global', () => {
     expect(neu.ausfuehrungen).toEqual(pz88.ausfuehrungen);
     const bestellung = {
       weg: 'sperr' as const,
-      gruppen: [{ uid: 'g', name: 'Haus', schluessel: 5, zylinder: [{ uid: 'z', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, menge: 2 }] }],
+      gruppen: [{ uid: 'g', name: 'Haus', schluessel: 8, zylinder: [{ uid: 'z', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, menge: 2 }] }],
     };
     expect(preisAufstellung(pz88, bestellung).summeCents).toBe(2 * 3490 + 2 * 790);
     expect(preisAufstellung(neu, bestellung).summeCents).toBe(2 * 3690 + 2 * 1550);

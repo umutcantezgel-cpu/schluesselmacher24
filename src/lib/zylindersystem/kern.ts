@@ -1,6 +1,6 @@
 import { formatCents, formatMillimeter } from '@/lib/format';
 
-import { SYSTEM_GRENZEN } from './grenzen';
+import { SYSTEM_GRENZEN, zuVieleZylinder } from './grenzen';
 import {
   aufzaehlung,
   ausfuehrungVon,
@@ -64,11 +64,10 @@ export { STULPSCHRAUBE_MM, vorhaengeschlossPasst, zubehoerProblem } from './zube
    Grundpreis: Doppelzylinder, mit Gefahrenfunktion zuzüglich Aufpreis; Knaufzylinder (Gefahrenfunktion
    ohne eigenen Aufpreis); Halbzylinder (nur ein wählbares Maß).
    Verkürzte Paare ohne eigenen Preis und Sondermaße haben keinen Stückpreis: Sie gehen nur als Anfrage.
-   Schlüssel: je Schließung frei wählbar, einige enthalten, jeder weitere einzeln. Einzelschließung:
-   jeder Zylinder ist eine eigene Schließung. Gleich- oder Sperrschließung (`sperr`): genau eine Schließung;
-   die enthaltenen Schlüssel und die Grenzen gelten je Schließung (PZ 88) oder je Zylinder (Magtec,
-   `schluesselJe`). Welche Maße es gibt, steht in `masse.ts`, die Schlüsselregel in `schluessel.ts`, das
-   Zubehör in `zubehoer.ts`.
+   Schlüssel: je Zylinder einige enthalten, jeder weitere einzeln. Einzelschließung: jeder Zylinder ist eine
+   eigene Schließung. Gleich- oder Sperrschließung (`sperr`): genau eine Schließung, die enthaltenen Schlüssel
+   aller Zylinder gehören ihr zusammen. Welche Maße es gibt, steht in `masse.ts`, die Schlüsselregel in
+   `schluessel.ts`, das Zubehör in `zubehoer.ts`.
    ========================================================================== */
 
 /** Bereich für Schließanlagen: Schlüssel, die nur einige Türen öffnen. */
@@ -211,11 +210,6 @@ export function gruppenTitel(g: Pick<SystemGruppe, 'name'>, index: number): stri
 }
 
 /* ---------- Prüfung -------------------------------------------------------- */
-
-/** Über der Stückzahl: Weg ins persönliche Angebot (REQ-30, dieselbe Meldung in Browser und Server). */
-function zuVieleZylinder(hoechstens: number): string {
-  return `Höchstens ${hoechstens} Zylinder je Zusammenstellung möglich. Für mehr als ${hoechstens} Zylinder schreiben Sie uns bitte per E-Mail oder WhatsApp. Wir erstellen ein individuelles Angebot.`;
-}
 
 /** Problem eines einzelnen Zylinders (Ausführung, Maße, Stückzahl, Tür, Zubehör) oder `null`. */
 export function zylinderProblem(daten: Pick<ZylinderSystemDaten, 'name' | 'ausfuehrungen' | 'zubehoer'>, z: SystemZylinder): string | null {
@@ -438,7 +432,7 @@ export function preisAufstellung(daten: ZylinderSystemDaten, b: SystemBestellung
           return block(z.uid, titel, [posten(daten, z, titel)], schluesselRechnung(z.schluessel, z.menge, r));
         })
       : b.gruppen.map((g, gi) => {
-          // Eine Schließung: Schlüssel einmal über alle Zylinder.
+          // Eine Schließung: enthalten sind die Schlüssel aller Zylinder zusammen.
           const liste = g.zylinder.map((z, zi) => posten(daten, z, zylinderInGruppe(z, zi)));
           const zylinder = liste.reduce((summe, p) => summe + p.menge, 0);
           return block(g.uid, gruppenTitel(g, gi), liste, schluesselRechnung(g.schluessel, 1, r, zylinder));

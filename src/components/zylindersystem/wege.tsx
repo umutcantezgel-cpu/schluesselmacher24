@@ -31,7 +31,7 @@ export const SICHERUNGSKARTE_ANFRAGE = artikelAnfragePfad(
 );
 
 /**
- * Erklärung für Laien vor den Bestellwegen (REQ-22): was eine Sperrschließung ist, wozu die Sicherungskarte dient und
+ * Erklärung für Laien vor den Bestellwegen (REQ-22, E-04): was eine Sperrschließung ist, wozu die Sicherungskarte dient und
  * welcher Weg mit und ohne Karte gilt. `zusatz` sagt, ob das System der Seite mit Karte kommt; `anfrage` ist der Weg
  * für vorhandene Karten, nur auf der Seite eines Systems mit Karte mit dessen Namen vorbelegt.
  */
@@ -48,9 +48,9 @@ export function SperrschliessungErklaerung({
     <div className={cn('max-w-[797px] border-l-2 border-accent pl-5', className)}>
       <h3 className="text-title-sm font-semibold text-foreground">Haben Sie eine Sperrschließung mit Sicherungskarte?</h3>
       <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-        Bei einer Sperrschließung öffnet ein Schlüssel mehrere Türen, und bei Systemen wie ABUS Magtec gehört eine
-        Sicherungskarte dazu. Mit der Karte weisen Sie bei einer Nachbestellung Ihre Berechtigung nach.
-        {zusatz ? ` ${zusatz}` : ''}
+        Sperrschließung heißt: Ein Schlüssel öffnet mehrere Türen, und zu den Zylindern gehört eine Sicherungskarte, etwa
+        bei ABUS Magtec. Mit der Karte weisen Sie bei einer Nachbestellung Ihre Berechtigung nach. Ohne Karte heißt das
+        Gleichschließung.{zusatz ? ` ${zusatz}` : ''}
       </p>
       <p className="mt-2 text-small leading-relaxed text-foreground-muted">
         Haben Sie schon eine Karte und brauchen weitere Schlüssel? Dann stellen Sie bitte eine Anfrage. Haben Sie keine

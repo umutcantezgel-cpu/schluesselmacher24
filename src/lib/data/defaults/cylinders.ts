@@ -9,7 +9,7 @@ export function cylinderCatalog(): CylinderCatalog {
     includedKeys: 3,
     keyPriceCents: 1490,
     maxKeys: 50,
-    maxCylinders: 30,
+    maxCylinders: 20,
     measuringInfo: {
       title: 'So messen Sie richtig',
       body:

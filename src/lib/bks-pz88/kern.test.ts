@@ -26,7 +26,8 @@ import type { Pz88Bestellung, Pz88EinzelZylinder, Pz88Gruppe, Pz88Zylinder } fro
 /*
  * Fachkern BKS PZ 88 (Paket B28-PZ88-01): Prüfung, Schlüsselrechnung, Grenzen und Aufstellung. Seit dem Meeting vom
  * 21.12.2026 immer mit Gefahrenfunktion, 27 mm nur einseitig, eine Schließung je Zusammenstellung, höchstens 20
- * Zylinder (REQ-23, REQ-27, REQ-29, REQ-30). Zubehör prüft src/lib/zylindersystem/zubehoer.test.ts.
+ * Zylinder (REQ-23, REQ-27, REQ-29, REQ-30). Seit E-01 drei Schlüssel je Zylinder, auch in der Gleichschließung.
+ * Zubehör prüft src/lib/zylindersystem/zubehoer.test.ts.
  */
 
 const daten = ladeBksPz88(roh);
@@ -146,8 +147,8 @@ describe('Ungültige Kombinationen sind nicht bestellbar', () => {
   it('20 Zylinder gehen, 21 nicht: beide Wege, mit dem Weg zum persönlichen Angebot (REQ-30)', () => {
     expect(PZ88_GRENZEN).toMatchObject({ einzelZylinder: 20, zylinderJeGruppe: 20, gruppen: 1 });
     const meldung = 'Für mehr als 20 Zylinder schreiben Sie uns bitte per E-Mail oder WhatsApp. Wir erstellen ein individuelles Angebot.';
-    expect(bestellungProblem(daten, sperr(gruppe({ zylinder: [doppel({ menge: 20 })] })))).toBeNull();
-    expect(bestellungProblem(daten, sperr(gruppe({ zylinder: [doppel({ menge: 20 }), doppel({ uid: 'z2', menge: 1 })] })))).toBe(
+    expect(bestellungProblem(daten, sperr(gruppe({ schluessel: 60, zylinder: [doppel({ menge: 20 })] })))).toBeNull();
+    expect(bestellungProblem(daten, sperr(gruppe({ schluessel: 63, zylinder: [doppel({ menge: 20 }), doppel({ uid: 'z2', menge: 1 })] })))).toBe(
       `Haus: Höchstens 20 Zylinder je Zusammenstellung möglich. ${meldung}`,
     );
     expect(bestellungProblem(daten, { weg: 'einzel', zylinder: [einzel({ menge: 20 })] })).toBeNull();
@@ -174,35 +175,37 @@ describe('Ungültige Kombinationen sind nicht bestellbar', () => {
 });
 
 describe('Schlüsselrechnung', () => {
-  it('Gleichschließung: 2 × Doppel 31/31 und 5 Schlüssel = 2 × Stückpreis + 2 × 7,90 € (REQ-26)', () => {
-    const a = preisAufstellung(daten, sperr(gruppe({ schluessel: 5, zylinder: [doppel({ menge: 2 })] })));
+  it('Gleichschließung: 2 × Doppel 31/31 und 8 Schlüssel = 2 × Stückpreis + 2 × 7,90 € (REQ-26, E-01)', () => {
+    const a = preisAufstellung(daten, sperr(gruppe({ schluessel: 8, zylinder: [doppel({ menge: 2 })] })));
     const stueck = stueckpreisCents(daten, doppel())!;
     expect(a.summeCents).toBe(2 * stueck + 2 * r.schluesselCents);
     expect(a.summeCents).toBe(2 * 3490 + 2 * 790);
-    expect(a.schluesselGesamt).toBe(5);
-    expect(a.schluesselEnthalten).toBe(3);
+    expect(a.schluesselGesamt).toBe(8);
+    expect(a.schluesselEnthalten).toBe(6);
     expect(a.schluesselZusaetzlich).toBe(2);
   });
 
-  it('Gleichschließung: Schlüssel einmal über alle Zylinder, auch über verschiedene', () => {
+  it('Gleichschließung: enthalten sind drei je bestelltem Zylinder, auch über verschiedene Zeilen (E-01)', () => {
     const a = preisAufstellung(
       daten,
-      sperr(gruppe({ schluessel: 4, zylinder: [doppel({ menge: 2 }), doppel({ uid: 'z2', ausfuehrung: 'halb', aussenMm: 31, innenMm: undefined })] })),
+      sperr(gruppe({ schluessel: 10, zylinder: [doppel({ menge: 2 }), doppel({ uid: 'z2', ausfuehrung: 'halb', aussenMm: 31, innenMm: undefined })] })),
     );
     expect(a.bloecke.map((b) => b.schluessel.zusaetzlich)).toEqual([1]);
-    expect(a.schluesselGesamt).toBe(4);
+    expect(a.schluesselGesamt).toBe(10);
     expect(a.summeCents).toBe(2 * 3490 + 1990 + 790);
   });
 
-  it('REQ-27: 0 zusätzliche Schlüssel sind bestellbar, von 1 auf 10 Zylinder springt nichts', () => {
+  it('REQ-27, E-01: 10 Zylinder haben 30 Schlüssel inklusive, 0 zusätzliche sind bestellbar', () => {
     expect(startSchluessel(r)).toBe(3);
     expect(zusatzSchluessel(r, 3)).toBe(0);
-    expect(mitZusatz(r, 0, 10)).toBe(3);
-    // Je Schließung: Die Zahl der Schlüssel folgt nicht der Zahl der Zylinder.
-    expect(schluesselNachZylinderwechsel(r, 3, 1, 10)).toBe(3);
-    const zehn = sperr(gruppe({ schluessel: 3, zylinder: [doppel({ menge: 10 })] }));
-    expect(bestellungProblem(daten, zehn)).toBeNull();
-    expect(preisAufstellung(daten, zehn)).toMatchObject({ schluesselGesamt: 3, schluesselZusaetzlich: 0, schluesselCents: 0, summeCents: 34_900 });
+    expect(mitZusatz(r, 0, 10)).toBe(30);
+    expect(schluesselNachZylinderwechsel(r, 3, 1, 10)).toBe(30);
+    // Zurück auf einen Zylinder: Die zwei zusätzlichen bleiben zwei.
+    expect(schluesselNachZylinderwechsel(r, 32, 10, 1)).toBe(5);
+    const zehn = (schluessel: number) => sperr(gruppe({ schluessel, zylinder: [doppel({ menge: 10 })] }));
+    expect(bestellungProblem(daten, zehn(30))).toBeNull();
+    expect(preisAufstellung(daten, zehn(30))).toMatchObject({ schluesselGesamt: 30, schluesselZusaetzlich: 0, schluesselCents: 0, summeCents: 34_900 });
+    expect(preisAufstellung(daten, zehn(32)).summeCents).toBe(34_900 + 2 * 790);
   });
 
   it('Einzelschließung: Schlüssel je Zylinder, jeder Zylinder eine eigene Schließung', () => {
@@ -223,7 +226,7 @@ describe('Aufstellung und festgeschriebene Angaben', () => {
   const bestellung = sperr(
     gruppe({
       name: ' Haus ',
-      schluessel: 5,
+      schluessel: 14,
       zylinder: [
         doppel({ tuer: 'Haustür', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 45, innenMm: 45 }),
         doppel({ uid: 'z2', tuer: '  ', ausfuehrung: 'halb', aussenMm: 31, innenMm: undefined, menge: 2 }),
@@ -242,8 +245,8 @@ describe('Aufstellung und festgeschriebene Angaben', () => {
     expect(details).toContain(`Haus · Zylinder 2: 2 × Halbzylinder, Standard · BKS-Servicetyp 8891 · 31 mm (Schlüsselseite) · je ${formatCents(1990)}`);
     expect(details).toContain('Haus · Büro: 1 × Knaufzylinder, Einseitige Gefahrenfunktion inklusive · BKS-Servicetyp 8896');
     expect(details).toContain('außen 31 mm / innen 45 mm (Knaufseite)');
-    expect(details).toContain(`Haus · Schlüssel: 5 für alle Zylinder: 3 enthalten, 2 zusätzlich (2 × ${formatCents(790)})`);
-    expect(details).toContain('Schlüssel gesamt: 5 Stück, davon 3 enthalten und 2 zusätzlich');
+    expect(details).toContain(`Haus · Schlüssel: 14 für alle Zylinder: 12 enthalten, 2 zusätzlich (2 × ${formatCents(790)})`);
+    expect(details).toContain('Schlüssel gesamt: 14 Stück, davon 12 enthalten und 2 zusätzlich');
     expect(details).toContain('Zylinder gesamt: 4 Stück');
   });
 

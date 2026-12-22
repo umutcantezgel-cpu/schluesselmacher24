@@ -65,7 +65,7 @@ describe('Hauptnavigation nach G-08', () => {
   const gruppen = navigationsGruppen(rubriken);
 
   it('hat genau die fünf Gruppen in der Reihenfolge von G-08', () => {
-    expect(gruppen.map((g) => g.label)).toEqual(['Autoschlüssel', 'Schlüssel nach Code', 'Sperrschließungen', 'Schließanlagen', 'Mehr']);
+    expect(gruppen.map((g) => g.label)).toEqual(['Autoschlüssel', 'Schlüssel nach Code', 'Gleichschließende Zylinder', 'Schließanlagen', 'Mehr']);
   });
 
   it('nimmt nur Rubriken mit Status live und keine doppelt', () => {
@@ -134,7 +134,7 @@ describe('Hauptnavigation nach G-08', () => {
     expect(rubrikAbschnitte([])).toEqual([]);
   });
 
-  it('trägt die Laienerklärung der Sperrschließung an der Gruppe (G-09)', () => {
+  it('trägt die Laienerklärung der gleichschließenden Zylinder an der Gruppe (G-09)', () => {
     expect(gruppen.find((g) => g.key === 'sperrschliessung')!.zusatz).toBe('ein Schlüssel für alle Türen');
   });
 
@@ -289,7 +289,7 @@ describe('Shop im Menü (A-110)', () => {
   });
 });
 
-/* Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 in der Gruppe „Sperrschließungen“, nur wenn das
+/* Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 in der Gruppe „Gleichschließende Zylinder“, nur wenn das
  * Layout sie als bestellbar meldet; die Grenze von zwei Spalten mit je vier Verweisen bleibt. */
 describe('Kaufwege im Menü (A-119)', () => {
   const rubriken = defaults.rubriken();
@@ -313,7 +313,7 @@ describe('Kaufwege im Menü (A-119)', () => {
     expect(alleHrefs).not.toContain(ABUS_MAGTEC_HREF);
   });
 
-  it('mit beiden Kaufwegen steht die Spalte „Direkt bestellen“ als zweite Spalte der Gruppe „Sperrschließungen“', () => {
+  it('mit beiden Kaufwegen steht die Spalte „Direkt bestellen“ als zweite Spalte der Gruppe „Gleichschließende Zylinder“', () => {
     const gruppe = sperr({ bks: true, magtec: true });
     expect(gruppe.spalten.map((s) => s.title)).toEqual(['Konfiguration', 'Direkt bestellen']);
     expect(gruppe.spalten[1].links.map((l) => l.label)).toEqual(['BKS PZ 88', 'ABUS Magtec.1500']);

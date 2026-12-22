@@ -148,10 +148,10 @@ export default async function CylinderOverviewPage() {
       <JsonLd
         data={pageGraphSchema({
           path: `/${ROUTE}`,
-          name: page?.headline ?? 'Gleichschließende Zylinder (Sperrschließung)',
-          service: { name: page?.headline ?? 'Gleichschließende Zylinder (Sperrschließung)', description: kurztext },
+          name: page?.headline ?? 'Gleichschließende Zylinder',
+          service: { name: page?.headline ?? 'Gleichschließende Zylinder', description: kurztext },
           description: page?.seo.description,
-          crumbs: [{ href: `/${ROUTE}`, label: 'Gleichschließende Zylinder (Sperrschließung)' }],
+          crumbs: [{ href: `/${ROUTE}`, label: 'Gleichschließende Zylinder' }],
           faq: faq,
         })}
       />
@@ -162,9 +162,9 @@ export default async function CylinderOverviewPage() {
         bildAuftritt="iris"
         rubrik={rubrik}
         eyebrow={PROCESS_LABELS.direktkauf.label}
-        title={page?.headline ?? 'Gleichschließende Zylinder (Sperrschließung)'}
+        title={page?.headline ?? 'Gleichschließende Zylinder'}
         lead={kurztext}
-        crumbs={[{ href: `/${ROUTE}`, label: 'Gleichschließende Zylinder (Sperrschließung)' }]}
+        crumbs={[{ href: `/${ROUTE}`, label: 'Gleichschließende Zylinder' }]}
         bereich={ROUTE}
         actions={
           <ButtonLink href={`/${ROUTE}/konfigurator`} size="lg" pfeil className="w-full sm:w-auto">
@@ -359,7 +359,7 @@ export default async function CylinderOverviewPage() {
         )}
       </Section>
 
-      {/* Hersteller früh auf der Seite (FA-INHALT-02): BKS und ABUS bei Sperrschließungen */}
+      {/* Hersteller früh auf der Seite (FA-INHALT-02): BKS und ABUS bei gleichschließenden Zylindern */}
       <HerstellerBereich hersteller={hersteller} bereich="sperrschliessung" tone="sunken" />
 
       {/* Bauformen: Stückliste mit Bild je Bauform */}

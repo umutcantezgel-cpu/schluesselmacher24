@@ -336,7 +336,7 @@ export default async function HomePage() {
           <Bildkarte
             bildId="C02"
             sizes={KLEINE_KARTE_VIER}
-            kicker="Sperrschließung"
+            kicker="Gleichschließung"
             titel="Gleichschließende Zylinder"
             href="/gleichschliessende-zylinder/konfigurator"
             text="Ein Schlüssel für mehrere Türen. Im Konfigurator wählen Sie Bauform, Maße und Zahl der Schlüssel und bestellen direkt."

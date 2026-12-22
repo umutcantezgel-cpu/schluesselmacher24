@@ -35,7 +35,7 @@ function mitLogo(h: ShopHersteller, freigabe: boolean): ShopHersteller {
   return herstellerZuSeite(doc as never);
 }
 
-/** Sperrschließung mit drei verschiedenen Maßen, ein Schlüssel für alle Türen. */
+/** Gleichschließung mit drei verschiedenen Maßen, ein Schlüssel für alle Türen. */
 function sperrPlan(system?: string): Schliessplan {
   return {
     version: 1,
@@ -51,7 +51,7 @@ function sperrPlan(system?: string): Schliessplan {
 }
 
 describe('Herstellerwahl im Konfigurator (FA-SHOP-04B, FA-15-01, FA-15-02)', () => {
-  it('zeigt BKS und ABUS aus dem Stamm als Systeme für Sperrschließungen, ohne BURG-WÄCHTER', () => {
+  it('zeigt BKS und ABUS aus dem Stamm als Systeme für gleichschließende Zylinder, ohne BURG-WÄCHTER', () => {
     expect(SYSTEME.map((s) => s.name)).toEqual(['BKS', 'ABUS']);
     expect(SYSTEME.every((s) => s.logo === undefined)).toBe(true);
   });

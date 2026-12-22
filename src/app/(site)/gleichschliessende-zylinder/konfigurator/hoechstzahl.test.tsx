@@ -21,7 +21,7 @@ const { VERSANDPARTNER_SATZ } = await import('@/lib/versand/versandpartner');
 const { Konfigurator } = await import('./konfigurator');
 const { auswahlZeilen } = await import('./kern');
 
-// Erfundene Kontaktdaten (G4); 12 statt der heutigen Zahl, damit eine feste 30 im Code auffiele.
+// Erfundene Kontaktdaten (G4); 12 statt der heutigen Zahl, damit eine feste 20 im Code auffiele.
 const KONTAKT = { email: 'werkstatt@example.org', whatsapp: '+49 151 2345 6789' };
 const KATALOG = { ...defaults.cylinderCatalog(), maxCylinders: 12 };
 

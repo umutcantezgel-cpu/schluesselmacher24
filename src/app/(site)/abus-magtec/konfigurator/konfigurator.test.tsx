@@ -149,7 +149,7 @@ describe('Preise in Abstimmung: Sperrschließung bis zur kostenlosen Anfrage', (
 
     // Zweiter Zylinder: Die enthaltenen Schlüssel steigen von 3 auf 6.
     klicken(knopf('Stückzahl Zylinder 1 erhöhen'));
-    expect(text()).toContain('Sie haben mit Ihren 2 Zylindern bereits 6 Schlüssel inklusive. Möchten Sie weitere bestellen?');
+    expect(text()).toContain('Mit Ihren 2 Zylindern sind bereits 6 Schlüssel inklusive. Möchten Sie weitere bestellen?');
     expect(text()).toContain('6 Schlüssel inklusive, keine zusätzlichen');
     expect(text()).toContain(euro(9980));
     klicken(knopf('Zusätzliche Schlüssel erhöhen'), 2);
@@ -313,11 +313,11 @@ describe('Hinweise und Zubehör', () => {
     rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
     tippen(feld('Zusätzliche Schlüssel'), '2');
     tippen(feld('Stückzahl'), '10');
-    expect(text()).toContain('Sie haben mit Ihren 10 Zylindern bereits 30 Schlüssel inklusive.');
+    expect(text()).toContain('Mit Ihren 10 Zylindern sind bereits 30 Schlüssel inklusive.');
     expect(feld('Zusätzliche Schlüssel').value).toBe('2');
     expect(text()).toContain(euro(49900 + 1980));
     tippen(feld('Stückzahl'), '110');
-    expect(text()).toContain('Sie haben mit Ihren 20 Zylindern bereits 60 Schlüssel inklusive.');
+    expect(text()).toContain('Mit Ihren 20 Zylindern sind bereits 60 Schlüssel inklusive.');
     expect(text()).not.toContain('90 Schlüssel');
     tippen(feld('Stückzahl'), '1');
     expect(text()).toContain('3 Schlüssel inklusive + 2 zusätzliche = 5 Schlüssel');

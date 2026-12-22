@@ -83,7 +83,7 @@ import {
   zusammenfassungBereit,
   type Zusammenstellung,
 } from './kern';
-import { AbusKurzmass, AbusKurzmassHinweis, AnfrageWeg, HerstellerAngabeWahl } from './teile';
+import { AbusKurzmass, AbusKurzmassHinweis, AnfrageWeg, BksPz88Verweis, HerstellerAngabeWahl } from './teile';
 
 const FLOW_ID = 'zylinder-konfigurator';
 
@@ -95,7 +95,7 @@ const PREIS_AUF_ANFRAGE = 'Preis auf Anfrage';
 
 const STEPS: FlowStep[] = [
   {
-    // Erscheint, wenn der Katalog Hersteller anbietet oder die Stammliste Systeme für Sperrschließungen führt.
+    // Erscheint, wenn der Katalog Hersteller anbietet oder die Stammliste Systeme für gleichschließende Zylinder führt.
     id: 'hersteller',
     short: 'Hersteller',
     title: 'Hersteller wählen',
@@ -290,6 +290,7 @@ export function Konfigurator({
   hilfe,
   sonderanfrage,
   systeme = KEINE_SYSTEME,
+  bksAbCents,
   tutorialHinweise,
 }: {
   catalog: CylinderCatalog;
@@ -298,8 +299,10 @@ export function Konfigurator({
   hilfe?: HilfeKontakt;
   /** E-Mail und WhatsApp für mehr als die Höchstzahl des Katalogs (REQ-30), aus den Einstellungen. */
   sonderanfrage?: Sonderanfrage;
-  /** Systeme der Stammliste für Sperrschließungen (FA-SHOP-04B); wählbar, solange der Katalog keine Hersteller anbietet. */
+  /** Systeme der Stammliste für gleichschließende Zylinder (FA-SHOP-04B); wählbar, solange der Katalog keine Hersteller anbietet. */
   systeme?: HerstellerSystem[];
+  /** Ab-Preis von BKS PZ 88 aus der gepflegten Preisliste für den Verweis nach der Wahl von BKS (E-03). */
+  bksAbCents?: number | null;
   /** Fertig gerenderte Tutorial-Hinweise der Seite beim Hilfeblock der Maße (FA-INHALT-01B, A-071). */
   tutorialHinweise?: { messen?: ReactNode; funktion?: ReactNode };
 }) {
@@ -652,14 +655,14 @@ export function Konfigurator({
         <div className="space-y-4">
           {/* Laienerklärung mit Beispiel (G-09) und der Weg zur Schließanlage */}
           <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
-            <p className="text-small font-semibold text-foreground">Sperrschließung: ein Schlüssel für alle Türen</p>
+            <p className="text-small font-semibold text-foreground">Gleichschließung: ein Schlüssel für alle Türen</p>
             <p className="mt-1 text-small leading-relaxed text-foreground-muted">
               Bei einer Schließanlage ist das anders. Dort öffnet der Schlüssel des Kindes etwa nur sein Zimmer und
               die Haustür, der Schlüssel der Eltern alle Türen.
             </p>
             {/* Privat oder Unternehmen (G-30) */}
             <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-              Für ein Haus oder ein kleines Team genügt meist die Sperrschließung. Für Firmen mit mehreren Bereichen
+              Für ein Haus oder ein kleines Team genügt meist die Gleichschließung. Für Firmen mit mehreren Bereichen
               empfehlen wir eine Schließanlage.
             </p>
             <Link
@@ -706,7 +709,7 @@ export function Konfigurator({
       <div className="space-y-6">
         {linkFehler && (
           <Alert tone="warning" title="Der Link ließ sich nicht öffnen">
-            Er enthält keine Sperrschließung, die sich hier bestellen lässt, oder ist unvollständig. Eine Anlage
+            Er enthält keine Gleichschließung, die sich hier bestellen lässt, oder ist unvollständig. Eine Anlage
             mit unterschiedlichen Schlüsseln planen Sie im{' '}
             <Link href="/schliessanlagen/konfigurator" className="font-semibold text-accent hover:underline">
               Konfigurator für Schließanlagen
@@ -844,9 +847,11 @@ export function Konfigurator({
           </div>
         )}
 
-        {/* Wechsel zu ABUS mit schon gewählten 27 mm (REQ-24): sagen, nicht still ändern */}
+        {/* BKS gewählt: Verweis auf den eigenen Konfigurator (E-03). Wechsel zu ABUS mit schon gewählten 27 mm
+            (REQ-24): sagen, nicht still ändern */}
         {flow.step?.id === 'hersteller' && (
           <div aria-live="polite" className="empty:hidden">
+            <BksPz88Verweis marke={marke} abCents={bksAbCents} />
             <AbusKurzmassHinweis positionen={data.items.flatMap((item, index) => (abusMitKurzmass(item, marke) ? [index + 1] : []))} />
           </div>
         )}

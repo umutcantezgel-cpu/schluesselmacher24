@@ -37,7 +37,7 @@ export interface Schliessplan {
   version: 1;
   /**
    * Name des Herstellers, den der Kunde im Konfigurator für gleichschließende Zylinder gewählt hat, etwa
-   * „BKS“ (FA-SHOP-04B); leer ohne Wahl. Bei einer Sperrschließung wird er zur `herstellerAngabe` der
+   * „BKS“ (FA-SHOP-04B); leer ohne Wahl. Bei einer Gleichschließung wird er zur `herstellerAngabe` der
    * Bestellung, die die Kasse gegen die Stammliste prüft.
    */
   system?: string;
@@ -73,7 +73,7 @@ export function ebene(plan: Schliessplan, schluesselId: string): Ebene {
   return zahl > 1 ? 'gruppenschluessel' : 'einzelschluessel';
 }
 
-/** Gleichschließung: jeder Schlüssel schließt jede Tür (Sperrschließung, G-28). */
+/** Gleichschließung: jeder Schlüssel schließt jede Tür (G-28). */
 export function istGleichschliessung(plan: Schliessplan): boolean {
   return plan.tueren.length > 0 && plan.schluessel.length > 0 && matrix(plan).every((zeile) => zeile.every(Boolean));
 }

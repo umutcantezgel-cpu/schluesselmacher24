@@ -9,9 +9,9 @@ import { Field } from '@/components/forms/field';
 import { QuantityInput } from '@/components/forms/controls';
 
 /*
- * Zusätzliche Schlüssel (REQ-27): Der Kunde zählt nur, was er über die enthaltenen hinaus möchte, ab 0. Gespeichert
- * wird weiter die Gesamtzahl der Schließung; wie viele enthalten sind, sagt allein die Regel des Systems. Darunter
- * steht immer die ganze Rechnung, damit nichts springt, ohne dass man sieht, warum.
+ * Zusätzliche Schlüssel (REQ-27, E-01): Enthalten sind die Schlüssel aller Zylinder, der Kunde zählt nur, was er
+ * darüber hinaus möchte, ab 0. Gespeichert wird weiter die Gesamtzahl der Schließung. Darunter steht immer die ganze
+ * Rechnung, damit nichts springt, ohne dass man sieht, warum.
  */
 
 export interface SchluesselFeldProps {
@@ -54,8 +54,7 @@ export function SchluesselFeld({ regeln, weg, schluessel, zylinder, titel, hinwe
   return (
     <div className="space-y-3">
       <p className="text-small leading-relaxed text-foreground">
-        Sie haben mit {womit} bereits{' '}
-        <strong className="font-semibold">{rechnung.enthalten} Schlüssel inklusive</strong>. Möchten Sie weitere bestellen?
+        Mit {womit} sind bereits <strong className="font-semibold">{rechnung.enthalten} Schlüssel inklusive</strong>. Möchten Sie weitere bestellen?
       </p>
       <Field label={label} hint={erklaerung}>
         {({ id, describedBy }) => (

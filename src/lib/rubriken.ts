@@ -47,7 +47,7 @@ export const RUBRIK_STATUS: ReadonlyArray<{ value: RubrikStatus; label: string }
 export const RUBRIK_NAVIGATION: ReadonlyArray<{ value: RubrikNavigation; label: string }> = [
   { value: 'autoschluessel', label: 'Autoschlüssel' },
   { value: 'code', label: 'Schlüssel nach Code' },
-  { value: 'sperrschliessung', label: 'Sperrschließungen' },
+  { value: 'sperrschliessung', label: 'Gleichschließende Zylinder' },
   { value: 'schliessanlagen', label: 'Schließanlagen' },
   { value: 'mehr', label: 'Mehr' },
 ];

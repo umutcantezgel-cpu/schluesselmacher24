@@ -92,7 +92,7 @@ describe('Vorhängeschloss (REQ-32)', () => {
 describe('Weg durch Schema und Anfrage', () => {
   it('das Schema lässt beide Felder durch, die Bereinigung entfernt ein abgewähltes Vorhängeschloss', () => {
     const b = sperr(halb(30, { vorhaengeschloss: true, stulpschraube: { laengeMm: null } }));
-    expect(systemBestellungSchema().parse(b)).toEqual(b);
+    expect(systemBestellungSchema.parse(b)).toEqual(b);
     const ab = bereinigteBestellung(sperr(halb(30, { vorhaengeschloss: false })));
     expect(ab.weg === 'sperr' && ab.gruppen[0].zylinder[0]).not.toHaveProperty('vorhaengeschloss');
   });

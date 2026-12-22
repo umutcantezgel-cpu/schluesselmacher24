@@ -57,12 +57,8 @@ function anzahl(name: keyof SystemPflege, label: string, min: number, max: numbe
   };
 }
 
-/** Bezug der Schlüsselzahlen im Wortlaut des Systems. */
-function schluesselBezug(basis: PflegeDaten): string {
-  return basis.regeln.schluesselJe === 'zylinder'
-    ? 'je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder)'
-    : 'je Schließung (bei der Gleichschließung einmal über alle Zylinder)';
-}
+/** Bezug der Schlüsselzahlen, bei beiden Systemen gleich (E-01). */
+const SCHLUESSEL_BEZUG = 'je bestelltem Zylinder, auch wenn alle Zylinder mit demselben Schlüssel schließen';
 
 function ausfuehrungenFeld(basis: PflegeDaten): ArrayField {
   const vonKennung = (kennung: unknown) => basis.ausfuehrungen.find((a) => a.id === kennung);
@@ -205,17 +201,17 @@ function systemReiter(name: ZylinderSystemName): Tab {
           'Schlüssel enthalten',
           0,
           PFLEGE_GRENZEN.inklusiveMax,
-          `Im Preis enthaltene Schlüssel ${schluesselBezug(basis)}. Die Texte der Seite nennen ${r.schluesselInklusive}; `
+          `Im Preis enthaltene Schlüssel ${SCHLUESSEL_BEZUG}. Die Texte der Seite nennen ${r.schluesselInklusive}; `
             + 'ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.',
         ),
         betrag('schluesselPreis', 'Preis je weiterem Schlüssel', '25%', 'Für jeden Schlüssel über die enthaltenen hinaus.'),
-        anzahl('schluesselMin', 'Schlüssel mindestens', 1, PFLEGE_GRENZEN.schluesselMax, `Kleinste wählbare Zahl ${schluesselBezug(basis)}.`),
+        anzahl('schluesselMin', 'Schlüssel mindestens', 1, PFLEGE_GRENZEN.schluesselMax, `Kleinste wählbare Zahl ${SCHLUESSEL_BEZUG}.`),
         anzahl(
           'schluesselMax',
           'Schlüssel höchstens',
           1,
           PFLEGE_GRENZEN.schluesselMax,
-          `Größte wählbare Zahl ${schluesselBezug(basis)}.`,
+          `Größte wählbare Zahl ${SCHLUESSEL_BEZUG}.`,
           (wert, zeile) => schluesselSpanneFehler(zeile.schluesselMin, wert),
         ),
       ],

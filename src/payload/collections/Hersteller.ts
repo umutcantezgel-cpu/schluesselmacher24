@@ -25,7 +25,7 @@ export const Hersteller: CollectionConfig = {
       'Liste der Hersteller. Bitte jeden Hersteller nur einmal anlegen, in seiner eigenen Schreibweise. '
       + 'Artikel wählen ihren Hersteller aus dieser Liste. '
       + 'Mit dem Haken „angeboten“ erscheint der Hersteller sofort auf der Startseite und auf den Seiten der Bereiche, '
-      + 'die Sie ihm unter „Bereiche“ zuordnen (Sperrschließungen, elektronischer Zutritt). Ein Logo erscheint nur mit Datei und Haken „Freigabe liegt vor“. '
+      + 'die Sie ihm unter „Bereiche“ zuordnen (gleichschließende Zylinder, elektronischer Zutritt). Ein Logo erscheint nur mit Datei und Haken „Freigabe liegt vor“. '
       + 'Bei Schlüssel nach Code bekommt ein Hersteller eine eigene Seite, sobald ihm mindestens ein veröffentlichter Artikel zugeordnet ist.',
     pagination: { defaultLimit: 50 },
   },
@@ -80,7 +80,7 @@ export const Hersteller: CollectionConfig = {
           label: 'Bereich',
           required: true,
           options: [
-            { label: 'Sperrschließungen', value: 'sperrschliessung' },
+            { label: 'Gleichschließende Zylinder', value: 'sperrschliessung' },
             { label: 'Elektronischer Zutritt', value: 'zutritt' },
           ],
         },

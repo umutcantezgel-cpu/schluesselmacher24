@@ -210,7 +210,7 @@ export function pages(): PageContent[] {
     },
     {
       route: 'gleichschliessende-zylinder',
-      headline: 'Gleichschließende Zylinder (Sperrschließung)',
+      headline: 'Gleichschließende Zylinder',
       subline:
         'Ein Schlüssel für mehrere Türen. Sie stellen die Zylinder selbst zusammen und bestellen direkt.',
       intro:

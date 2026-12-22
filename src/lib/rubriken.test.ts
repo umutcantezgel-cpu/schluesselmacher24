@@ -115,7 +115,7 @@ describe('Rubriken-Modell (G-03, G-11, KERN K-014)', () => {
     expect(name.get('e-scooter')).toBe('E-Scooter und ähnliche Elektrofahrzeuge');
     expect(name.get('seniorenmobile')).toBe('Seniorenmobile und vergleichbare Fahrzeuge');
     expect(name.get('fahrradschluessel')).toBe('Fahrradschlüssel');
-    expect(name.get('sperrschliessung')).toBe('Sperrschließungen und gleichschließende Zylinder');
+    expect(name.get('sperrschliessung')).toBe('Gleichschließende Zylinder');
     expect(name.get('elektronische-schliesssysteme')).toBe('Elektronische Zutrittslösungen');
     expect(name.get('schluesseldienst-vor-ort')).toBe('Service vor Ort nach Termin');
     expect(name.get('beratung')).toBe('Allgemeine Anfrage');
@@ -181,7 +181,7 @@ describe('Rubriken-Modell (G-03, G-11, KERN K-014)', () => {
     }
   });
 
-  it('Sperrschließung und Schließanlage tragen ihre Laienerklärung (G-09)', () => {
+  it('Gleichschließende Zylinder und Schließanlage tragen ihre Laienerklärung (G-09)', () => {
     const nach = new Map(ALLE.map((r) => [r.id, r]));
     expect(nach.get('sperrschliessung')?.zusatz).toBe('ein Schlüssel für alle Türen');
     expect(nach.get('schliessanlage')?.zusatz).toBeTruthy();
@@ -216,7 +216,7 @@ describe('Rubriken-Modell (G-03, G-11, KERN K-014)', () => {
 
   it('rubrikenNachGruppe folgt der Navigation aus G-08', () => {
     const gruppen = rubrikenNachGruppe(ALLE);
-    expect(gruppen.map((g) => g.label)).toEqual(['Autoschlüssel', 'Schlüssel nach Code', 'Sperrschließungen', 'Schließanlagen', 'Mehr']);
+    expect(gruppen.map((g) => g.label)).toEqual(['Autoschlüssel', 'Schlüssel nach Code', 'Gleichschließende Zylinder', 'Schließanlagen', 'Mehr']);
     expect(gruppen[0].rubriken.map((r) => r.id)).toContain('autoschluessel');
     expect(gruppen.flatMap((g) => g.rubriken).every((r) => r.status === 'live')).toBe(true);
   });

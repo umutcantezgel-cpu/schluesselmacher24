@@ -27,7 +27,7 @@ import {
 import type { SystemBestellung, SystemGruppe, SystemZylinder } from '@/lib/zylindersystem/typen';
 
 import { magtecFragen } from './fragen';
-import { MAGTEC_GRUPPEN_SCHLUESSEL_MAX, MAGTEC_POSITION } from './kern';
+import { MAGTEC_POSITION } from './kern';
 import { ladeAbusMagtec } from './laden';
 
 /*
@@ -52,7 +52,7 @@ describe('Daten', () => {
     expect(preiseBestaetigt(gesperrt)).toBe(false);
     expect(daten.nachbestellungSchluesselCents).toBe(2990);
     expect(r).toMatchObject({ doppelzylinderCents: 4990, gefahrenfunktionAufpreisCents: 500, knaufzylinderCents: 5490, halbzylinderCents: 3990 });
-    expect(r).toMatchObject({ verlaengerungJeStufeUndSeiteCents: 400, schluesselInklusive: 3, schluesselCents: 990, schluesselJe: 'zylinder' });
+    expect(r).toMatchObject({ verlaengerungJeStufeUndSeiteCents: 400, schluesselInklusive: 3, schluesselCents: 990 });
     expect(daten.ausfuehrungen.map((a) => a.id)).toEqual(['doppel-standard', 'doppel-ng', 'knauf', 'halb']);
   });
 
@@ -188,8 +188,8 @@ describe('Schlüssel: drei je Zylinder, auch in der Sperrschließung', () => {
     // 2 Zylinder, 8 Schlüssel (6 enthalten + 2) → 3 Zylinder: 11 (9 + 2) → 1 Zylinder: 5 (3 + 2).
     expect(schluesselNachZylinderwechsel(r, 8, 2, 3)).toBe(11);
     expect(schluesselNachZylinderwechsel(r, 11, 3, 1)).toBe(5);
-    // Bei BKS PZ 88 gelten die Schlüssel je Schließung: nichts ändert sich.
-    expect(schluesselNachZylinderwechsel(ladeBksPz88(pz88Roh).regeln, 5, 2, 7)).toBe(5);
+    // BKS PZ 88 rechnet genauso (E-01): 2 Zylinder, 7 Schlüssel (6 + 1) → 7 Zylinder: 22 (21 + 1).
+    expect(schluesselNachZylinderwechsel(ladeBksPz88(pz88Roh).regeln, 7, 2, 7)).toBe(22);
   });
 });
 
@@ -244,7 +244,7 @@ describe('Anfrage mit der vollständigen Zusammenstellung', () => {
   const bestellung = gleich(gruppe({ name: ' Haus ', schluessel: 8, zylinder: [doppel({ menge: 2, tuer: ' Haustür ' })] }));
 
   it('der Server baut Daten und Zusammenfassung neu, mit Summe laut Preisraster und Hinweis auf die Abstimmung', () => {
-    const vorgang = systemAnfrageVorgang({ bestellung, notiz: '  Bitte bis Ende Januar.  ', consent: true, summeCents: 1, fremd: 'weg' }, gesperrt, MAGTEC_GRUPPEN_SCHLUESSEL_MAX);
+    const vorgang = systemAnfrageVorgang({ bestellung, notiz: '  Bitte bis Ende Januar.  ', consent: true, summeCents: 1, fremd: 'weg' }, gesperrt);
     if (!vorgang.ok) throw new Error('Anfrage erwartet');
     expect(vorgang.payload).toMatchObject({
       quelle: SYSTEM_ANFRAGE_QUELLE,

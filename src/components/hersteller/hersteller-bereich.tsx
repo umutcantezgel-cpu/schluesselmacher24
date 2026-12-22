@@ -38,7 +38,7 @@ export function namensliste(namen: string[]): string {
 
 function einleitung(eintraege: HerstellerEintrag[], bereich?: HerstellerBereichArt): string {
   const namen = namensliste(eintraege.map((e) => e.name));
-  if (bereich === 'sperrschliessung') return `Für Sperrschließungen arbeiten wir mit Systemen von ${namen}.`;
+  if (bereich === 'sperrschliessung') return `Für gleichschließende Zylinder arbeiten wir mit Systemen von ${namen}.`;
   if (bereich === 'zutritt') return `Für elektronischen Zutritt arbeiten wir mit Systemen von ${namen}.`;
   return `Wir arbeiten mit Systemen von ${namen}. Auf den Karten steht, wofür ihre Systeme eingesetzt werden.`;
 }

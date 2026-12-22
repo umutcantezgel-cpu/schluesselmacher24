@@ -5,7 +5,7 @@
  * Zwei Fälle, ein Preispfad:
  * - Bietet der Zylinderkatalog Hersteller an, gilt seine Preisregel wie im Bestand (Aufpreis,
  *   Zusatzkomponenten, `manufacturerId`).
- * - Sonst sind die Hersteller der Stammliste mit dem Bereich „Sperrschließungen“ wählbar. Die Wahl ist
+ * - Sonst sind die Hersteller der Stammliste mit dem Bereich „Gleichschließende Zylinder“ wählbar. Die Wahl ist
  *   eine Angabe für die Werkstatt (`herstellerAngabe`), ohne Preiswirkung: `priceCylinderOrder` kennt
  *   sie nicht, der feste Preis bleibt fest und wird nicht still zum Angebot.
  *
@@ -16,7 +16,7 @@ import { freigegebenesLogo, herstellerFuerAnzeige } from '../../components/herst
 import { aktiveHersteller } from '../cylinder-rules';
 import type { CylinderCatalog, CylinderOrderDraft, MediaImage, ShopHersteller } from '../types';
 
-/** Ein wählbares System für die Sperrschließung aus der Stammliste. */
+/** Ein wählbares System für die Gleichschließung aus der Stammliste. */
 export interface HerstellerSystem {
   id: string;
   name: string;
@@ -30,7 +30,7 @@ export const KEINE_HERSTELLER_VORGABE = 'keine-vorgabe';
 /** Satz zur Wahl ohne Herstellerpreise. */
 export const HERSTELLER_ANGABE_SATZ = 'Ihre Wahl geben wir an die Werkstatt weiter. Sie ändert die Summe nicht.';
 
-/** Angebotene Hersteller der Stammliste mit dem Bereich „Sperrschließungen“, in ihrer Reihenfolge. */
+/** Angebotene Hersteller der Stammliste mit dem Bereich „Gleichschließende Zylinder“, in ihrer Reihenfolge. */
 export function systemeFuerSperrschliessung(stamm: ShopHersteller[]): HerstellerSystem[] {
   const logos = new Map(stamm.map((h) => [h.id, freigegebenesLogo(h.logo)]));
   return herstellerFuerAnzeige(stamm, 'sperrschliessung').map((eintrag) => {

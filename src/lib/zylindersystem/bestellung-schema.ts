@@ -21,32 +21,24 @@ export const systemZylinderSchema = z.object({
   vorhaengeschloss: z.boolean().optional(),
 });
 
-/**
- * Schema einer Bestellung. `gruppenSchluesselMax` ist die Formgrenze der Schlüssel einer Gruppe: 999 wie
- * bei BKS PZ 88 (Schlüssel je Schließung); bei Magtec gelten die Schlüssel je Zylinder, dort liegt die
- * fachliche Grenze einer vollen Gruppe darüber.
- */
-export function systemBestellungSchema(gruppenSchluesselMax = 999) {
-  return z.discriminatedUnion('weg', [
-    z.object({
-      weg: z.literal('einzel'),
-      zylinder: z.array(systemZylinderSchema.extend({ schluessel: z.number().int().min(0).max(999) })).max(100),
-    }),
-    z.object({
-      weg: z.literal('sperr'),
-      gruppen: z
-        .array(
-          z.object({
-            uid: z.string().max(80),
-            name: z.string().max(200),
-            schluessel: z.number().int().min(0).max(gruppenSchluesselMax),
-            zylinder: z.array(systemZylinderSchema).max(100),
-          }),
-        )
-        .max(50),
-    }),
-  ]);
-}
-
-/** Formgrenze der Gruppenschlüssel bei Systemen mit Schlüsseln je Zylinder (20 Zylinder × 50 Schlüssel). */
-export const GRUPPEN_SCHLUESSEL_JE_ZYLINDER_MAX = 9999;
+/** Schema einer Bestellung, für alle Zylindersysteme gleich. */
+export const systemBestellungSchema = z.discriminatedUnion('weg', [
+  z.object({
+    weg: z.literal('einzel'),
+    zylinder: z.array(systemZylinderSchema.extend({ schluessel: z.number().int().min(0).max(999) })).max(100),
+  }),
+  z.object({
+    weg: z.literal('sperr'),
+    gruppen: z
+      .array(
+        z.object({
+          uid: z.string().max(80),
+          name: z.string().max(200),
+          // Die Schlüssel gelten je Zylinder (E-01): Eine volle Gruppe darf 20 × 50 Schlüssel haben.
+          schluessel: z.number().int().min(0).max(9999),
+          zylinder: z.array(systemZylinderSchema).max(100),
+        }),
+      )
+      .max(50),
+  }),
+]);

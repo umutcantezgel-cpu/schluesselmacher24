@@ -222,7 +222,7 @@ export function baueIndex(quellen: SucheQuellen): SucheEintrag[] {
     eintraege.push(eintrag('BKS PZ 88', 'Produkte', '/bks-pz-88', zylinder, { typ: 'Kategorie' }));
     eintraege.push(eintrag(PZ88_POSITION.einzel.label, 'Produkte', PZ88_POSITION.einzel.konfigurator, [PZ88_POSITION.einzel.kurz, ...zylinder], { typ: 'Kategorie' }));
     eintraege.push(eintrag(PZ88_POSITION.sperr.label, 'Produkte', PZ88_POSITION.sperr.konfigurator, [PZ88_POSITION.sperr.kurz, 'Gleichschließend'], { typ: 'Kategorie' }));
-    eintraege.push(eintrag('ABUS Magtec.1500', 'Produkte', '/abus-magtec', [MAGTEC_POSITION.einzel.label, MAGTEC_POSITION.sperr.label], { typ: 'Kategorie' }));
+    eintraege.push(eintrag('ABUS Magtec.1500', 'Produkte', '/abus-magtec', [MAGTEC_POSITION.einzel.label, 'Sperrschließungen'], { typ: 'Kategorie' }));
   }
 
   // Produkte: öffentliche Standardartikel (A-110, P8). Beispiel-Artikel erscheinen nie. Suchtext: Name,

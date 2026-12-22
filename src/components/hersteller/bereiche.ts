@@ -23,7 +23,7 @@ export interface BereichInfo {
 }
 
 export const BEREICHE: Record<HerstellerBereichArt, BereichInfo> = {
-  sperrschliessung: { titel: 'Sperrschließungen', href: '/gleichschliessende-zylinder', verweis: 'Zu den Sperrschließungen' },
+  sperrschliessung: { titel: 'Gleichschließende Zylinder', href: '/gleichschliessende-zylinder', verweis: 'Zu den gleichschließenden Zylindern' },
   zutritt: { titel: 'Elektronischer Zutritt', href: '/elektronische-zutrittsloesungen', verweis: 'Zum elektronischen Zutritt' },
 };
 

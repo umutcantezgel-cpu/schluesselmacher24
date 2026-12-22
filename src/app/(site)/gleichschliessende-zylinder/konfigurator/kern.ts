@@ -24,7 +24,7 @@ import {
 import type { CylinderCatalog, CylinderComponentChoice, CylinderLineItem, CylinderOrderDraft } from '@/lib/types';
 import { mengenZeilen } from '@/lib/zylindersystem/mengen-nachricht';
 
-/** Übliche Größe einer Sperrschließung (G-28); bestellbar bleibt alles bis `maxCylinders` des Katalogs. */
+/** Übliche Größe einer Gleichschließung (G-28); bestellbar bleibt alles bis `maxCylinders` des Katalogs. */
 export const SET_UEBLICH = { von: 2, bis: 10 } as const;
 
 /** Der Zustand des Konfigurators, soweit ein Link ihn berührt (Form wie dort). */
@@ -193,7 +193,7 @@ export function zuEntwurf(z: Zusammenstellung, katalog: CylinderCatalog, systeme
   return entwurf;
 }
 
-/** Auswahl für die Nachricht nach dem Dialog „Mehr als 30 Stück?“ (REQ-30), aufgebaut wie bei den Zylindersystemen. */
+/** Auswahl für die Nachricht nach dem Dialog „Mehr als 20 Stück?“ (REQ-30, E-02), aufgebaut wie bei den Zylindersystemen. */
 export function auswahlZeilen(entwurf: CylinderOrderDraft, katalog: CylinderCatalog): string[] {
   const hersteller = herstellerName(entwurf, katalog);
   return [

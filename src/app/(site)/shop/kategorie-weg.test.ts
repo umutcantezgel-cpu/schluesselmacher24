@@ -33,7 +33,7 @@ describe('Weg einer Shop-Kategorie', () => {
       'Autoschlüsselgehäuse',
       'Gehäuseumbau und Reparaturservice',
       'Customizing und Modifikation',
-      'Gleichschließende Zylinder und Sperrschließungen',
+      'Gleichschließende Zylinder',
       'Schließtechnik und Zubehör',
       // Briefing der Inhaberin vom 28.11.2026 (B28-SHOP-01)
       'Elektronische Zutrittslösungen',

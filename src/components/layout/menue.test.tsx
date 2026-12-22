@@ -68,7 +68,7 @@ describe('Menübaum aus navigationsGruppen()', () => {
   });
 
   it('hat die fünf Bereiche von G-08 in ihrer Reihenfolge, als reinen Text ohne Icons', () => {
-    expect(baum.map((b) => b.label)).toEqual(['Autoschlüssel', 'Schlüssel nach Code', 'Sperrschließungen', 'Schließanlagen', 'Mehr']);
+    expect(baum.map((b) => b.label)).toEqual(['Autoschlüssel', 'Schlüssel nach Code', 'Gleichschließende Zylinder', 'Schließanlagen', 'Mehr']);
     expect(JSON.stringify(baum)).not.toMatch(/"icon"|"bereich"/);
   });
 
@@ -98,7 +98,7 @@ describe('Menübaum aus navigationsGruppen()', () => {
     expect(startAuswahl(baum, '/shop').bereich).toBe('mehr');
   });
 
-  it('zeigt die Kaufwege unter „Sperrschließungen“ als eigene Kategorie, nur wenn das Layout sie meldet (A-119)', () => {
+  it('zeigt die Kaufwege unter „Gleichschließende Zylinder“ als eigene Kategorie, nur wenn das Layout sie meldet (A-119)', () => {
     const mitKauf = menueBaum(navigationsGruppen(defaults.rubriken(), { bks: true, magtec: true }));
     const sperr = mitKauf.find((b) => b.key === 'sperrschliessung')!;
     expect(sperr.kategorien.map((k) => k.label)).toEqual(['Konfiguration', 'Direkt bestellen']);
@@ -106,7 +106,7 @@ describe('Menübaum aus navigationsGruppen()', () => {
       { href: '/bks-pz-88', label: 'BKS PZ 88' },
       { href: '/abus-magtec', label: 'ABUS Magtec.1500' },
     ]);
-    // Auf der Systemseite öffnet das Menü bei „Sperrschließungen“ in dieser Kategorie.
+    // Auf der Systemseite öffnet das Menü bei „Gleichschließende Zylinder“ in dieser Kategorie.
     expect(startAuswahl(mitKauf, '/bks-pz-88')).toMatchObject({ bereich: 'sperrschliessung', kategorie: sperr.kategorien[1].key });
     // Ohne Meldung bleibt der Baum wie bisher.
     expect(baum.find((b) => b.key === 'sperrschliessung')!.kategorien.map((k) => k.label)).toEqual(['Konfiguration']);

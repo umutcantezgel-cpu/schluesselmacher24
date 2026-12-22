@@ -7,6 +7,8 @@ import type { Pz88Bestellung } from '@/lib/bks-pz88/typen';
 import type { SystemBestellung } from '@/lib/zylindersystem/typen';
 import type { CartItem, CylinderOrderDraft, ProductClass, UploadRef } from '@/lib/types';
 
+import { korbUmstellen } from './korb-umstellung';
+
 type CodePosition = Extract<CartItem, { kind: 'code-schluessel' }>;
 
 interface CartState {
@@ -191,6 +193,6 @@ export const useCartStore = create<CartState>()(
 
       count: () => get().items.reduce((sum, i) => sum + i.qty, 0),
     }),
-    { name: 'sm24-warenkorb', version: 1 },
+    { name: 'sm24-warenkorb', version: 2, migrate: (stand, fassung) => korbUmstellen(stand, fassung) as CartState },
   ),
 );
