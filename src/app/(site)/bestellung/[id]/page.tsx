@@ -30,6 +30,7 @@ import { Badge } from '@/components/ui/badge';
 import { PageHeader } from '@/components/layout/page-header';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { Vorgangsnummer } from '@/components/weg/vorgangsnummer';
 
 import { VarianteBeschreibung } from '../../schluessel-einschicken/versand-variante';
 import { FotoErgebnis } from './foto-ergebnis';
@@ -321,15 +322,8 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
           <div className="space-y-12 lg:col-span-7">
             {/* Vorgangsnummer und Stand */}
             <section className="border-t border-border pt-8">
-              <p className="text-caption font-semibold text-foreground-muted">Bestätigung</p>
-              <h2 className="mt-1 text-title font-semibold text-foreground">Ihre Vorgangsnummer</h2>
-              <p className="mt-4 select-all break-all font-mono text-headline font-bold tabular-nums text-foreground">
-                {record.reference}
-              </p>
-              <p className="mt-3 text-small leading-relaxed text-foreground-muted">
-                Ein Klick auf die Nummer markiert sie ganz. Dann können Sie sie kopieren.
-                Eingegangen am {formatDateTime(record.createdAt)}.
-              </p>
+              <h2 className="mb-4 text-title font-semibold text-foreground">Bestätigung</h2>
+              <Vorgangsnummer reference={record.reference} hinweis={<>Eingegangen am {formatDateTime(record.createdAt)}.</>} />
 
               <div className="mt-4 flex flex-wrap gap-2">
                 <Badge tone={STATUS_TONE[record.status]}>

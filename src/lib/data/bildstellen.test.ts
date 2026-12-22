@@ -348,7 +348,7 @@ describe('Skript-Gewicht (A-071)', () => {
   });
 
   it('das vorrangige Laden steht nur im Kopfbild, das kein Client-Baustein lädt', () => {
-    // ImagePlaceholder und FotoFlaeche landen über InfoTip und photo-upload-voll.tsx auch im Browser.
+    // FotoFlaeche landet über InfoTip und das Upload-Feld auch im Browser; ImagePlaceholder setzt darauf auf.
     for (const datei of ['src/components/ui/image-placeholder.tsx', 'src/components/ui/bild-flaeche.tsx']) {
       expect(lesen(datei), datei).not.toMatch(/fetchPriority|loading=/);
     }

@@ -9,6 +9,7 @@
 
 import { nameMitAnrede } from '@/lib/anrede';
 import type { SummarySection } from '@/lib/types';
+import { kontaktVollstaendig } from '@/lib/kontaktangaben';
 
 export const ANLIEGEN = [
   'Aufmaß und Beratung',
@@ -22,13 +23,11 @@ export type Anliegen = (typeof ANLIEGEN)[number];
 export type Zeitraum = 'bald' | 'spaeter' | 'flexibel';
 export type EinsatzSchritt = 'anliegen' | 'kontakt' | 'absenden';
 
-export const BESCHREIBUNG_MINDESTENS = 10;
+/** Pflicht ohne Mindestlänge: Ein Wort genügt (REQ-09). */
 export const BESCHREIBUNG_HOECHSTENS = 2000;
-export const TELEFON_MINDESTENS_ZIFFERN = 6;
 export const POSTLEITZAHL_ZIFFERN = 5;
 export const ORT_MINDESTENS = 2;
 
-export const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const POSTLEITZAHL_MUSTER = /^\d{5}$/;
 
 export interface EinsatzDaten {
@@ -83,7 +82,7 @@ export function postleitzahlGueltig(wert: string): boolean {
 function anliegenGueltig(daten: EinsatzDaten): boolean {
   return (
     (ANLIEGEN as readonly string[]).includes(daten.anliegen)
-    && laenge(daten.beschreibung) >= BESCHREIBUNG_MINDESTENS
+    && laenge(daten.beschreibung) > 0
     && laenge(daten.beschreibung) <= BESCHREIBUNG_HOECHSTENS
     && postleitzahlGueltig(daten.postleitzahl)
     && laenge(daten.ort) >= ORT_MINDESTENS
@@ -94,9 +93,7 @@ function anliegenGueltig(daten: EinsatzDaten): boolean {
  * Name, Telefon, E-Mail, Wunschzeitraum und Berechtigung sind Pflicht. Straße ist frei.
  */
 function kontaktGueltig(daten: EinsatzDaten): boolean {
-  if (laenge(daten.vorname) < 2 || laenge(daten.nachname) < 2) return false;
-  if (!EMAIL_MUSTER.test(daten.email.trim())) return false;
-  if (daten.telefon.replace(/\D/g, '').length < TELEFON_MINDESTENS_ZIFFERN) return false;
+  if (!kontaktVollstaendig(daten)) return false;
   if (!(daten.zeitraum === 'bald' || daten.zeitraum === 'spaeter' || daten.zeitraum === 'flexibel')) return false;
   return daten.berechtigt === true;
 }

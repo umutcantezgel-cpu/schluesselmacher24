@@ -39,13 +39,14 @@ describe('schrittGueltig · anliegen', () => {
     expect(schrittGueltig(daten({ anliegen: 'Etwas Fremdes' as never }), 'anliegen')).toBe(false);
   });
 
-  it('verlangt mindestens 10 Zeichen in der Beschreibung', () => {
-    expect(schrittGueltig(daten({ beschreibung: 'a'.repeat(9) }), 'anliegen')).toBe(false);
-    expect(schrittGueltig(daten({ beschreibung: 'a'.repeat(10) }), 'anliegen')).toBe(true);
+  it('verlangt eine Beschreibung, ein Zeichen genügt (REQ-09)', () => {
+    expect(schrittGueltig(daten({ beschreibung: '' }), 'anliegen')).toBe(false);
+    expect(schrittGueltig(daten({ beschreibung: 'a' }), 'anliegen')).toBe(true);
   });
 
   it('zählt Leerzeichen am Rand nicht mit', () => {
-    expect(schrittGueltig(daten({ beschreibung: `   ${'a'.repeat(9)}   ` }), 'anliegen')).toBe(false);
+    expect(schrittGueltig(daten({ beschreibung: '      ' }), 'anliegen')).toBe(false);
+    expect(schrittGueltig(daten({ beschreibung: `   ${'a'.repeat(2000)}   ` }), 'anliegen')).toBe(true);
   });
 
   it('erlaubt höchstens 2000 Zeichen in der Beschreibung', () => {
@@ -94,9 +95,10 @@ describe('schrittGueltig · kontakt', () => {
     expect(schrittGueltig(daten({ email: 'erika@example' }), 'kontakt')).toBe(false);
   });
 
-  it('verlangt Vor- und Nachnamen', () => {
+  it('verlangt Vor- und Nachnamen, ein Zeichen genügt (REQ-08)', () => {
     expect(schrittGueltig(daten({ vorname: '' }), 'kontakt')).toBe(false);
-    expect(schrittGueltig(daten({ nachname: ' M ' }), 'kontakt')).toBe(false);
+    expect(schrittGueltig(daten({ nachname: '  ' }), 'kontakt')).toBe(false);
+    expect(schrittGueltig(daten({ vorname: 'X', nachname: ' M ' }), 'kontakt')).toBe(true);
   });
 
   it('verlangt einen Wunschzeitraum', () => {
@@ -126,7 +128,7 @@ describe('schrittGueltig · absenden', () => {
   });
 
   it('ist ungültig, sobald ein Schritt davor ungültig ist', () => {
-    expect(schrittGueltig(daten({ beschreibung: 'zu kurz' }), 'absenden')).toBe(false);
+    expect(schrittGueltig(daten({ beschreibung: ' ' }), 'absenden')).toBe(false);
     expect(schrittGueltig(daten({ vorname: '' }), 'absenden')).toBe(false);
     expect(schrittGueltig(daten({ postleitzahl: '' }), 'absenden')).toBe(false);
   });

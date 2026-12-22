@@ -42,7 +42,7 @@ export function schritteFuer(klasse: FormularKlasse): FlowStep[] {
       hint: 'Je Feld sehen Sie ein Beispiel und was darauf zu sehen sein muss. Unterlagen können Sie auch als PDF hochladen.',
       short: 'Unterlagen',
     },
-    { id: 'beschreibung', title: 'Ihr Anliegen in einem Satz', hint: 'Was ist passiert, und was brauchen Sie?', short: 'Beschreibung' },
+    { id: 'beschreibung', title: 'Ihr Anliegen in einem Satz', hint: 'Was ist passiert, und was brauchen Sie? Diese Angabe ist freiwillig.', short: 'Beschreibung' },
     { id: 'kontakt', title: 'Kontakt', hint: 'Hierhin schicken wir Ihre Rückmeldung.', short: 'Kontakt' },
     { id: 'absenden', title: 'Angaben prüfen und Anfrage absenden', hint: 'Nach dem Absenden erhalten Sie eine Bestätigung mit Ihrer Nummer.', short: 'Absenden' },
   ];

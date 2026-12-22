@@ -11,6 +11,7 @@ import { Card, CardBody } from '@/components/ui/card';
 import { SummaryList } from '@/components/layout/summary-list';
 import { CheckDraw } from '@/components/visual/motion/check-draw';
 import { GlyphKalender } from '@/components/visual/glyphen/kalender';
+import { Vorgangsnummer } from '@/components/weg/vorgangsnummer';
 
 export interface BestaetigungProps {
   reference: string;
@@ -61,16 +62,7 @@ export function Bestaetigung({
         </h2>
 
         <div className="mt-5 rounded-karte border border-border bg-surface p-5">
-          <p className="text-caption font-semibold text-foreground-muted">
-            Ihre Vorgangsnummer
-          </p>
-          <p className="mt-1 break-words font-mono text-headline tabular-nums text-foreground">
-            {reference}
-          </p>
-          <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-            Bitte heben Sie diese Nummer auf. Mit ihr und Ihrer E-Mail-Adresse sehen Sie jederzeit
-            den Stand nach.
-          </p>
+          <Vorgangsnummer reference={reference} />
         </div>
       </div>
 

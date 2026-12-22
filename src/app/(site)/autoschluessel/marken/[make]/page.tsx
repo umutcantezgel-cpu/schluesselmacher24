@@ -376,7 +376,7 @@ export default async function MakePage(props: PageProps) {
           telefon={kontakt(settings.company).telefon}
           erreichbarkeit={erreichbarkeit(settings)}
           href={anfrageHref({ marke: make.name })}
-          satz={`Die Liste zeigt nicht jede Baureihe und Ausstattung. Ist Ihr ${make.name} nicht dabei, senden Sie uns trotzdem eine Anfrage. Wir brauchen Fahrzeugdaten, Fahrzeugschein, drei Fotos Ihres Schlüssels und eine kurze Beschreibung. Sind alle Schlüssel verloren, entfallen die Fotos.`}
+          satz={`Die Liste zeigt nicht jede Baureihe und Ausstattung. Ist Ihr ${make.name} nicht dabei, senden Sie uns trotzdem eine Anfrage. Wir brauchen Fahrzeugdaten, Fahrzeugschein und drei Fotos Ihres Schlüssels, eine kurze Beschreibung ist freiwillig. Sind alle Schlüssel verloren, entfallen die Fotos.`}
           // Auf grauer Fläche wäre der graue Kasten unsichtbar und sein Innenabstand sähe wie ein verrutschter Rand aus.
           className={cn('mt-6', toneModelle === 'muted' && 'bg-surface')}
         />

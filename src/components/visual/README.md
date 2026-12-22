@@ -70,7 +70,7 @@ export function IconFahrzeugschluessel(props: IconProps) {
   `currentColor`, kein `<text>`, `id`, Verlauf, Maske, Filter, Muster, `url()`, keine Hex-, `rgb()`- oder
   `hsl()`-Werte. Pfadbefehle nur `M L H V A Z`; Punkte und Kreise liegen im Bereich 3–45.
 
-Alle 39 Glyphen-Dateien (Stand Quelltext):
+Glyphen-Dateien (Auswahl, vollständig im Ordner `glyphen/`):
 
 | Datei | Komponente | Datei | Komponente | Datei | Komponente |
 |---|---|---|---|---|---|
@@ -80,8 +80,8 @@ Alle 39 Glyphen-Dateien (Stand Quelltext):
 | `filter` | `GlyphFilter` | `minus` | `GlyphMinus` | `suche` | `GlyphSuche` |
 | `gebaeude` | `GlyphGebaeude` | `nachricht` | `GlyphNachricht` | `telefon` | `GlyphTelefon` |
 | `haken-kreis` | `GlyphHakenKreis` | `ort` | `GlyphOrt` | `uhr` | `GlyphUhr` |
-| `haken` | `GlyphHaken` | `papierkorb` | `GlyphPapierkorb` | `verbot` | `GlyphVerbot` |
-| `hilfe` | `GlyphHilfe` | `personen` | `GlyphPersonen` | `waage` | `GlyphWaage` |
+| `haken` | `GlyphHaken` | `paket` | `GlyphPaket` | `verbot` | `GlyphVerbot` |
+| `hilfe` | `GlyphHilfe` | `papierkorb` | `GlyphPapierkorb` | `waage` | `GlyphWaage` |
 | `info` | `GlyphInfo` | `pfeil-links` | `GlyphPfeilLinks` | `warenkorb` | `GlyphWarenkorb` |
 | `kalender` | `GlyphKalender` | `pfeil-rechts` | `GlyphPfeilRechts` | `warnung` | `GlyphWarnung` |
 | `kamera` | `GlyphKamera` | `plus` | `GlyphPlus` | `winkel-rechts` | `GlyphWinkelRechts` |

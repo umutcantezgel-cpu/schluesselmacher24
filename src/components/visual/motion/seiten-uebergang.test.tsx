@@ -7,6 +7,7 @@ import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
+import { wacheEinrichten, type WachFenster } from '@/lib/flow/verlassen-warnung';
 import { BLENDEN_ZEITEN, UEBERGAENGE } from '@/lib/uebergang';
 
 import { BLENDE_ZEICHNUNG } from './blende-zeichnungen';
@@ -139,6 +140,61 @@ describe('SeitenUebergang (A-176, A-187)', () => {
     delete html.dataset.bewegung;
     navigation.pfad = '/shop';
     behaelter.remove();
+    vi.useRealTimers();
+  });
+
+  it.each(['an', 'ruhig'])('lädt das Ziel bei gewählten Dateien neu, damit der Browser nachfragt (Bewegung „%s“)', (bewegung) => {
+    vi.useFakeTimers();
+    const { push } = navigation.router;
+    push.mockClear();
+    const laden = vi.spyOn(window.location, 'assign').mockImplementation(() => {});
+    window.history.replaceState(null, '', '/service-und-termin/kontakt');
+    const html = document.documentElement;
+    html.dataset.bewegung = bewegung;
+    const behaelter = document.createElement('div');
+    document.body.appendChild(behaelter);
+    const wurzel = createRoot(behaelter);
+    act(() => wurzel.render(createElement(SeitenUebergang)));
+    // Der Testbrowser soll nirgends hinladen; an der Blende vorbei, damit der Klick nicht als übernommen gilt
+    const halt = (e: Event) => Event.prototype.preventDefault.call(e);
+    window.addEventListener('click', halt);
+    // Meldet, ob das Ereignis beim Link schon abgewehrt war: Nur dann wechselt `<Link>` nicht selbst in der App.
+    const klick = (href: string, uebernehmen = false) => {
+      let abgewehrt = false;
+      const a = document.createElement('a');
+      a.setAttribute('href', href);
+      a.addEventListener('click', (e) => {
+        abgewehrt = e.defaultPrevented;
+        if (uebernehmen) e.preventDefault();
+      });
+      behaelter.appendChild(a);
+      act(() => a.click());
+      act(() => vi.advanceTimersByTime(BLENDEN_ZEITEN.kasse.zu));
+      return abgewehrt;
+    };
+
+    const aufheben = wacheEinrichten(window as unknown as WachFenster, undefined, { wache: false });
+    expect(klick('/beratung#rueckruf')).toBe(true);
+    expect(laden).toHaveBeenCalledExactlyOnceWith('/beratung#rueckruf');
+    expect(push).not.toHaveBeenCalled();
+    expect(behaelter.querySelector('.sm24-blende')).toBeNull();
+    // Übernimmt ein eigener Handler den Klick (Warenkorb-Schublade), bleibt die Seite stehen
+    klick('/warenkorb', true);
+    // Gleicher Pfad: Die Seite wird nicht verlassen
+    expect(klick('/service-und-termin/kontakt?thema=schluessel')).toBe(false);
+    expect(laden).toHaveBeenCalledTimes(1);
+
+    // Dateien entfernt oder abgesendet: wieder der gewohnte Wechsel
+    aufheben();
+    expect(klick('/shop')).toBe(bewegung === 'an');
+    expect(laden).toHaveBeenCalledTimes(1);
+    expect(push).toHaveBeenCalledTimes(bewegung === 'an' ? 1 : 0);
+
+    act(() => wurzel.unmount());
+    window.removeEventListener('click', halt);
+    delete html.dataset.bewegung;
+    behaelter.remove();
+    laden.mockRestore();
     vi.useRealTimers();
   });
 

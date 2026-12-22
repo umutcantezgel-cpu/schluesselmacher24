@@ -798,7 +798,7 @@
     "faq": [],
     "seo": {
       "title": "Rollerschlüssel und Mopedschlüssel",
-      "description": "Schlüssel für Roller, Mofa oder Moped anfragen: mit Fahrzeugschein oder Versicherungskennzeichen, drei Fotos des Schlüssels und kurzer Beschreibung.",
+      "description": "Schlüssel für Roller, Mofa oder Moped anfragen: mit Fahrzeugschein oder Versicherungskennzeichen und drei Fotos des Schlüssels.",
       "internalLinks": [
         {
           "href": "/autoschluessel",
@@ -976,13 +976,13 @@
   {
     "route": "autoschluessel/fahrzeug-nicht-gefunden",
     "headline": "Fahrzeug nicht gefunden? Anfrage stellen",
-    "subline": "Ihr Fahrzeug ist in unserer Suche nicht dabei? Senden Sie uns Fahrzeugdaten, Fahrzeugschein, drei Fotos des Schlüssels und eine kurze Beschreibung.",
+    "subline": "Ihr Fahrzeug ist in unserer Suche nicht dabei? Senden Sie uns Fahrzeugdaten, Fahrzeugschein und drei Fotos des Schlüssels. Eine kurze Beschreibung ist freiwillig.",
     "intro": "",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Fahrzeug nicht gefunden: Anfrage",
-      "description": "Ihr Fahrzeug ist nicht in unserer Suche? Senden Sie Marke, Modell, Baujahr, Fahrzeugschein, drei Fotos des Schlüssels und eine kurze Beschreibung.",
+      "description": "Ihr Fahrzeug ist nicht in unserer Suche? Senden Sie Marke, Modell, Baujahr, Fahrzeugschein und drei Fotos des Schlüssels. Wir prüfen es einzeln.",
       "internalLinks": [
         {
           "href": "/autoschluessel",

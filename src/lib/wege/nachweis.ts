@@ -121,19 +121,38 @@ export const STECKPLATZ_KATEGORIEN: Record<UploadSteckplatz, readonly UploadRef[
   sonstiges: 'alle',
 };
 
-/* ---------- Beschreibung des Anliegens (FA-KERN-02, A-048) ----------------
-   Reine Regel ohne Server-Bezug: Die Formulare im Browser laden sie von hier, nicht aus
-   lib/server/unterlagen-pflicht.ts (das sie weiterreicht), damit ein späterer 'server-only'-Schutz
-   unter lib/server den Build der Formulare nicht bricht. */
+/* ---------- Beschreibung des Anliegens (FA-KERN-02, A-048; REQ-09) ---------
+   Kein Weg hat eine Mindestlänge. In den Schlüsselwegen ist das Anliegen freiwillig; wo der Text selbst das
+   Anliegen ist (allgemeine Anfrage, Einsatz vor Ort, Beratung, Kontakt), bleibt er Pflicht, ein Wort genügt.
+   Reine Regeln ohne Server-Bezug: Formulare im Browser und records.ts prüfen mit denselben Funktionen. */
 
-/** Grenze des Bestands für Pflichttexte (Anfrage-Formular, Feld Beschreibung). */
-export const BESCHREIBUNG_MIN = 20;
 export const BESCHREIBUNG_MAX = 2000;
+/** Obergrenze im Formular „Allgemeine Anfrage“: die Länge einer Zeile der Zusammenfassung (record-schema.ts). */
+export const ALLGEMEINE_ANFRAGE_MAX = 4000;
 
-export function beschreibungGueltig(text: unknown): boolean {
-  if (typeof text !== 'string') return false;
-  const laenge = text.trim().length;
-  return laenge >= BESCHREIBUNG_MIN && laenge <= BESCHREIBUNG_MAX;
+/** Meldung, wenn ein Text zu lang ist, sonst `undefined`. Leer und kurz gelten immer. */
+export function textZuLang(text: unknown, max: number = BESCHREIBUNG_MAX): string | undefined {
+  const laenge = typeof text === 'string' ? text.trim().length : 0;
+  return laenge > max ? `Bitte kürzen Sie den Text auf höchstens ${max} Zeichen. Es sind ${laenge}.` : undefined;
+}
+
+/** Feld mit dem Pflichttext je Quelle; die allgemeine Anfrage hat ein Thema statt einer Quelle. */
+const PFLICHTTEXT_FELD: ReadonlyMap<unknown, string> = new Map([
+  [VOR_ORT_QUELLE, 'beschreibung'],
+  ['beratung', 'beschreibung'],
+  ['kontakt', 'nachricht'],
+]);
+
+export const PFLICHTTEXT_FEHLT = 'Bitte schreiben Sie kurz, worum es geht. Ein Wort genügt.';
+
+/** Anfragen, deren Text selbst das Anliegen ist: Meldung, wenn er fehlt oder zu lang ist, sonst `undefined`. */
+export function pflichttextFehler(payload: Record<string, unknown>): string | undefined {
+  const allgemein = payload.quelle === undefined && 'thema' in payload;
+  const feld = allgemein ? 'beschreibung' : PFLICHTTEXT_FELD.get(payload.quelle);
+  if (!feld) return undefined;
+  const text = payload[feld];
+  if (typeof text !== 'string' || !text.trim()) return PFLICHTTEXT_FEHLT;
+  return textZuLang(text, allgemein ? ALLGEMEINE_ANFRAGE_MAX : BESCHREIBUNG_MAX);
 }
 
 /** Passt der Steckplatz zur Kategorie? Ohne Steckplatz (ältere Formulare) immer ja. */

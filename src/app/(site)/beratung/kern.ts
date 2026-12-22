@@ -8,6 +8,7 @@
 
 import { nameMitAnrede } from '@/lib/anrede';
 import { BERATUNGSWEGE, type Beratungsweg } from '@/lib/beratung/wege';
+import { kontaktVollstaendig } from '@/lib/kontaktangaben';
 import type { SummarySection } from '@/lib/types';
 
 export const THEMEN = [
@@ -37,11 +38,8 @@ export function beratungsWunsch(wert: string) {
 export type Zeitfenster = 'vormittags' | 'nachmittags' | 'egal';
 export type BeratungSchritt = 'anliegen' | 'kontakt' | 'absenden';
 
-export const BESCHREIBUNG_MINDESTENS = 10;
+/** Pflicht ohne Mindestlänge: Ein Wort genügt (REQ-09). */
 export const BESCHREIBUNG_HOECHSTENS = 2000;
-export const TELEFON_MINDESTENS_ZIFFERN = 6;
-
-export const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export interface BeratungDaten {
   thema: Thema | '';
@@ -88,7 +86,7 @@ const laenge = (wert: string) => wert.trim().length;
 function anliegenGueltig(daten: BeratungDaten): boolean {
   return (
     (THEMEN as readonly string[]).includes(daten.thema)
-    && laenge(daten.beschreibung) >= BESCHREIBUNG_MINDESTENS
+    && laenge(daten.beschreibung) > 0
     && laenge(daten.beschreibung) <= BESCHREIBUNG_HOECHSTENS
   );
 }
@@ -97,9 +95,7 @@ function anliegenGueltig(daten: BeratungDaten): boolean {
  * Telefon und E-Mail sind Pflicht, das Zeitfenster ebenfalls. Postleitzahl und Ort sind frei.
  */
 function kontaktGueltig(daten: BeratungDaten): boolean {
-  if (laenge(daten.vorname) < 2 || laenge(daten.nachname) < 2) return false;
-  if (!EMAIL_MUSTER.test(daten.email.trim())) return false;
-  if (daten.telefon.replace(/\D/g, '').length < TELEFON_MINDESTENS_ZIFFERN) return false;
+  if (!kontaktVollstaendig(daten)) return false;
   return daten.zeitfenster === 'vormittags' || daten.zeitfenster === 'nachmittags' || daten.zeitfenster === 'egal';
 }
 

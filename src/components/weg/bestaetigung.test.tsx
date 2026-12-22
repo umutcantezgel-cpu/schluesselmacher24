@@ -29,6 +29,15 @@ describe('WegBestaetigung (G-38, E6-OPUS-01)', () => {
     expect(seite).toContain('SM24-A-2026-0042');
   });
 
+  it('macht die Nummer markierbar und kopierbar und sagt sie mit der Überschrift an (REQ-11)', () => {
+    for (const seite of [html(), html({ statusAbrufbar: false })]) {
+      expect(seite).toMatch(/<p class="[^"]*select-all[^"]*font-mono[^"]*">SM24-A-2026-0042<\/p>/);
+      expect(seite).toMatch(/<button [^>]*>Nummer kopieren<\/button>/);
+      const kennung = /<h2 tabindex="-1" aria-describedby="([^"]+)"/.exec(seite)?.[1];
+      expect(seite).toMatch(new RegExp(`<div id="${kennung}"><p[^>]*>Ihre Vorgangsnummer</p><p[^>]*>SM24-A-2026-0042</p></div>`));
+    }
+  });
+
   it('nennt die Schritte in Reihenfolge als Liste, dazu Hinweise und Angaben', () => {
     const seite = html();
     expect(seite).toContain('So geht es weiter');

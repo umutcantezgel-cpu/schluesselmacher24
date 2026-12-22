@@ -27,7 +27,7 @@ Die Preise gelten, wenn Sie noch einen funktionierenden Schlüssel haben. Wo es 
 
 ## Modell nicht in der Liste
 <!-- quelle: src/app/(site)/autoschluessel/marken/[make]/page.tsx -->
-Die Liste zeigt nicht jede Baureihe und Ausstattung. Ist Ihr Modell nicht dabei, senden Sie uns trotzdem eine Anfrage. Wir brauchen Fahrzeugdaten, Fahrzeugschein, drei Fotos Ihres Schlüssels und eine kurze Beschreibung. Sind alle Schlüssel verloren, entfallen die Fotos.
+Die Liste zeigt nicht jede Baureihe und Ausstattung. Ist Ihr Modell nicht dabei, senden Sie uns trotzdem eine Anfrage. Wir brauchen Fahrzeugdaten, Fahrzeugschein und drei Fotos Ihres Schlüssels, eine kurze Beschreibung ist freiwillig. Sind alle Schlüssel verloren, entfallen die Fotos.
 
 ## Was Sie zum Termin mitbringen
 <!-- quelle: src/app/(site)/autoschluessel/marken/[make]/[model]/page.tsx -->

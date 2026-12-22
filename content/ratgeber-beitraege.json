@@ -3562,8 +3562,8 @@
           ]
         },
         {
-          "heading": "Drei Fotos und eine kurze Beschreibung gehören dazu",
-          "text": "Die Anfrage zum Motorrad verlangt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Dazu kommt eine kurze Beschreibung Ihres Anliegens, und sie ist Pflicht. Ist kein Schlüssel mehr da, entfallen die Fotos des Schlüssels. Die übrigen Unterlagen bleiben nötig. Haben Sie noch einen, fotografieren Sie alle drei Seiten. Ein Schlüssel gilt auch dann als vorhanden, wenn er defekt ist. Ein Beispiel für die Beschreibung lautet: Zweitschlüssel gewünscht, der einzige Schlüssel ist abgebrochen. Die Anfrage hat für jede Seite einen eigenen Platz. Das Profil ist die Form im Querschnitt des Schlüssels. Welcher Rohling passt, ergibt sich unter anderem aus dem Profil.",
+          "heading": "Drei Fotos gehören dazu, eine Beschreibung ist freiwillig",
+          "text": "Die Anfrage zum Motorrad verlangt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Ihr Anliegen können Sie dazu kurz beschreiben, das ist freiwillig. Ist kein Schlüssel mehr da, entfallen die Fotos des Schlüssels. Die übrigen Unterlagen bleiben nötig. Haben Sie noch einen, fotografieren Sie alle drei Seiten. Ein Schlüssel gilt auch dann als vorhanden, wenn er defekt ist. Ein Beispiel für die Beschreibung lautet: Zweitschlüssel gewünscht, der einzige Schlüssel ist abgebrochen. Die Anfrage hat für jede Seite einen eigenen Platz. Das Profil ist die Form im Querschnitt des Schlüssels. Welcher Rohling passt, ergibt sich unter anderem aus dem Profil.",
           "quelle": [
             "src/components/fahrzeug-anfrage/pflicht.ts",
             "src/components/fahrzeug-anfrage/kern.ts",
@@ -3583,7 +3583,7 @@
         },
         {
           "heading": "Typische Fehler bei der Anfrage",
-          "text": "Ein Fehler ist, den Typ aus dem Gedächtnis einzutragen statt aus dem Fahrzeugschein. Ein zweiter Fehler ist, die Frage nach dem Chip offen zu lassen. Ein dritter Fehler ist, Fotos wegzulassen, obwohl noch ein Schlüssel vorhanden ist. Ein vierter Fehler ist, eine Anfrage ohne Beschreibung abzuschicken. Ein fünfter Fehler ist, die Angabe zum Baujahr zu überspringen, obwohl sie Pflicht ist. Prüfen Sie vor dem Absenden, ob Hersteller, Typ, Baujahr, Chipangabe und alle Fotos vollständig sind.",
+          "text": "Ein Fehler ist, den Typ aus dem Gedächtnis einzutragen statt aus dem Fahrzeugschein. Ein zweiter Fehler ist, die Frage nach dem Chip offen zu lassen. Ein dritter Fehler ist, Fotos wegzulassen, obwohl noch ein Schlüssel vorhanden ist. Ein vierter Fehler ist, die Angabe zum Baujahr zu überspringen, obwohl sie Pflicht ist. Prüfen Sie vor dem Absenden, ob Hersteller, Typ, Baujahr, Chipangabe und alle Fotos vollständig sind.",
           "quelle": [
             "src/lib/fahrzeuge/anfrage-klassen.ts",
             "src/app/(site)/motorradschluessel/page.tsx",
@@ -3618,7 +3618,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-13T00:00:00.000Z"
+      "updatedAt": "2026-12-22T00:00:00.000Z"
     },
     {
       "id": "fahrradschluessel-nachmachen",
@@ -3660,7 +3660,7 @@
         },
         {
           "heading": "Drei Fotos des Schlüssels",
-          "text": "Die Anfrage verlangt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Ob Sie noch einen Schlüssel haben, geben Sie in der Anfrage an. Fehlt der Schlüssel, entfallen die Fotos. Die übrigen Unterlagen bleiben nötig. Haben Sie einen, fotografieren Sie alle drei Seiten. Die Anfrage hat für jede Seite einen eigenen Platz. Das Profil ist die Form im Querschnitt des Schlüssels. Fehlt der Schlüssel, bleibt die Beschreibung trotzdem Pflicht. Auf den Fotos von Spitze und Profil ist dieses Profil zu sehen.",
+          "text": "Die Anfrage verlangt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Ob Sie noch einen Schlüssel haben, geben Sie in der Anfrage an. Fehlt der Schlüssel, entfallen die Fotos. Die übrigen Unterlagen bleiben nötig. Haben Sie einen, fotografieren Sie alle drei Seiten. Die Anfrage hat für jede Seite einen eigenen Platz. Das Profil ist die Form im Querschnitt des Schlüssels. Eine kurze Beschreibung Ihres Anliegens ist immer freiwillig. Auf den Fotos von Spitze und Profil ist dieses Profil zu sehen.",
           "quelle": [
             "src/components/fahrzeug-anfrage/pflicht.ts",
             "src/components/fahrzeug-anfrage/kern.ts",
@@ -3680,7 +3680,7 @@
         },
         {
           "heading": "Angaben vor dem Absenden prüfen",
-          "text": "Vor dem Absenden prüfen Sie Hersteller und Schlüsselnummer des Schlosses, Ihren Nachweis und alle drei Fotos. Die Anfrage verlangt außerdem eine kurze Beschreibung Ihres Anliegens, und sie ist Pflicht. Ein Beispiel dafür lautet: Zweitschlüssel für das Rahmenschloss gewünscht. Nach dem Absenden prüfen wir Ihre Angaben. Wir melden uns mit Preis und Termin oder mit einer Rückfrage. Mit der Anfrage entsteht noch kein Vertrag. Im Schritt Kontakt hinterlassen Sie Ihre Angaben, damit wir uns melden können. Eine Fortschrittsanzeige zeigt, in welchem Schritt Sie stehen.",
+          "text": "Vor dem Absenden prüfen Sie Hersteller und Schlüsselnummer des Schlosses, Ihren Nachweis und alle drei Fotos. Ihr Anliegen können Sie dazu kurz beschreiben, das ist freiwillig. Ein Beispiel dafür lautet: Zweitschlüssel für das Rahmenschloss gewünscht. Nach dem Absenden prüfen wir Ihre Angaben. Wir melden uns mit Preis und Termin oder mit einer Rückfrage. Mit der Anfrage entsteht noch kein Vertrag. Im Schritt Kontakt hinterlassen Sie Ihre Angaben, damit wir uns melden können. Eine Fortschrittsanzeige zeigt, in welchem Schritt Sie stehen.",
           "quelle": [
             "src/app/(site)/fahrradschluessel/page.tsx",
             "src/lib/fahrzeuge/anfrage-klassen.ts",
@@ -3700,7 +3700,7 @@
         },
         {
           "heading": "Typische Fehler bei der Anfrage",
-          "text": "Ein Fehler ist, das Fahrrad statt des Schlosses zu beschreiben. Ein zweiter Fehler ist die Suche nach einem Fahrzeugschein, denn beim Fahrrad gibt es keinen. Ein dritter ist, nur zwei Fotos zu schicken, weil die Anfrage drei verlangt. Ein vierter Fehler ist, den Kaufbeleg wegzulegen, weil das Fahrrad keinen Fahrzeugschein hat. Ein fünfter Fehler ist, eine Anfrage ohne Beschreibung abzuschicken, denn sie gehört zu den Pflichtangaben.",
+          "text": "Ein Fehler ist, das Fahrrad statt des Schlosses zu beschreiben. Ein zweiter Fehler ist die Suche nach einem Fahrzeugschein, denn beim Fahrrad gibt es keinen. Ein dritter ist, nur zwei Fotos zu schicken, weil die Anfrage drei verlangt. Ein vierter Fehler ist, den Kaufbeleg wegzulegen, weil das Fahrrad keinen Fahrzeugschein hat.",
           "quelle": [
             "src/app/(site)/fahrradschluessel/page.tsx",
             "content/berater/themen/fahrradschluessel.md",
@@ -3744,7 +3744,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-13T00:00:00.000Z"
+      "updatedAt": "2026-12-22T00:00:00.000Z"
     },
     {
       "id": "e-scooter-und-seniorenmobil-schluessel",
@@ -3785,7 +3785,7 @@
         },
         {
           "heading": "Drei Fotos nur bei vorhandenem Schlüssel",
-          "text": "Zur Anfrage gehören drei Fotos Ihres Schlüssels und eine kurze Beschreibung, wenn Sie noch einen Schlüssel haben. Die Beschreibung nennt das Schloss, für das Sie den Schlüssel brauchen. Haben Sie keinen mehr, entfallen die Fotos. Die Nachweise bleiben dann trotzdem wichtig. Die Angaben zum Schlüssel stehen im Schritt Schlüssel, die Nachweise im Schritt Unterlagen. Die Reihenfolge der Rubrik E-Scooter lautet: Fahrzeug angeben, Schlüssel angeben, dann Nachweis, Typenschild und drei Fotos hochladen. Zuletzt melden wir uns mit Preis und Termin oder einer Rückfrage.",
+          "text": "Zur Anfrage gehören drei Fotos Ihres Schlüssels, wenn Sie noch einen haben. Eine kurze Beschreibung ist freiwillig. Nennen Sie darin das Schloss, für das Sie den Schlüssel brauchen. Haben Sie keinen mehr, entfallen die Fotos. Die Nachweise bleiben dann trotzdem wichtig. Die Angaben zum Schlüssel stehen im Schritt Schlüssel, die Nachweise im Schritt Unterlagen. Die Reihenfolge der Rubrik E-Scooter lautet: Fahrzeug angeben, Schlüssel angeben, dann Nachweis, Typenschild und drei Fotos hochladen. Zuletzt melden wir uns mit Preis und Termin oder einer Rückfrage.",
           "quelle": [
             "content/rubriken.json#e-scooter",
             "content/lexikon.json#rollerschluessel",
@@ -3860,7 +3860,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-13T00:00:00.000Z"
+      "updatedAt": "2026-12-22T00:00:00.000Z"
     },
     {
       "id": "auto-zugefallen-schluessel-drin",

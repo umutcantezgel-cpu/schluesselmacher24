@@ -1,60 +1,20 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 
 import { ANFRAGE_KOSTENLOS, PREIS_AUF_ANFRAGE, PREIS_NACH_PRUEFUNG } from '@/lib/autoschluessel-anfrage';
 import { SCHRITTE_AUTOSCHLUESSEL_ANFRAGE } from '@/lib/wege/naechste-schritte-listen';
 import type { SummarySection } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
-import { Button, ButtonLink } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button';
 import { SummaryList } from '@/components/layout/summary-list';
 import { CheckDraw } from '@/components/visual/motion/check-draw';
+import { Vorgangsnummer } from '@/components/weg/vorgangsnummer';
 
 export interface AnfrageBestaetigungProps {
   reference: string;
   summary: SummarySection[];
   notices: string[];
-}
-
-const KOPIERT = 'Die Nummer ist kopiert.';
-const NICHT_KOPIERT = 'Kopieren hat nicht geklappt. Bitte markieren Sie die Nummer und kopieren Sie sie von Hand.';
-
-/** Vorgangsnummer groß, mit einem Klick markierbar und kopierbar, dazu der Weg zum Stand (REQ-11). */
-function Vorgangsnummer({ reference }: { reference: string }) {
-  const [meldung, setMeldung] = useState('');
-
-  async function kopieren() {
-    try {
-      await navigator.clipboard.writeText(reference);
-      setMeldung(KOPIERT);
-    } catch {
-      // Ohne Freigabe des Browsers oder ohne sichere Verbindung: sagen, wie es trotzdem geht.
-      setMeldung(NICHT_KOPIERT);
-    }
-  }
-
-  return (
-    <div className="mt-5 rounded-karte bg-surface-muted p-5 sm:p-6">
-      <p className="text-caption font-semibold text-foreground-muted">Ihre Vorgangsnummer</p>
-      <p className="mt-1 select-all break-words font-mono text-headline tabular-nums text-foreground">{reference}</p>
-      <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-        Bitte heben Sie diese Nummer auf. Mit ihr und Ihrer E-Mail-Adresse sehen Sie jederzeit
-        den Stand nach.
-      </p>
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-        <Button type="button" variant="outline" onClick={kopieren}>
-          Nummer kopieren
-        </Button>
-        <ButtonLink href="/service-und-termin/terminstatus" variant="ghost" pfeil>
-          Stand ansehen
-        </ButtonLink>
-      </div>
-      <p role="status" aria-live="polite" className="mt-3 min-h-6 text-small font-semibold text-foreground">
-        {meldung}
-      </p>
-    </div>
-  );
 }
 
 /**
@@ -72,7 +32,13 @@ export function AnfrageBestaetigung({ reference, summary, notices }: AnfrageBest
           {ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt.
         </p>
 
-        <Vorgangsnummer reference={reference} />
+        <div className="mt-5 rounded-karte bg-surface-muted p-5 sm:p-6">
+          <Vorgangsnummer reference={reference}>
+            <ButtonLink href="/service-und-termin/terminstatus" variant="ghost" pfeil>
+              Stand ansehen
+            </ButtonLink>
+          </Vorgangsnummer>
+        </div>
       </div>
 
       <section aria-labelledby="anfrage-weiter">

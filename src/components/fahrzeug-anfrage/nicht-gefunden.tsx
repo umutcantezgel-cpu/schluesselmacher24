@@ -9,9 +9,9 @@ import type { Erreichbarkeit } from '@/lib/types';
 /** Kennung des Blocks im HTML, für Tests und die Sichtprobe. */
 export const NICHT_GEFUNDEN_KENNUNG = 'fahrzeug-nicht-gefunden';
 
-/** Der Satz des Blocks, im Wortlaut der Vorgabe (FA Abschnitt 06, Fallback). */
+/** Der Satz des Blocks nach der Vorgabe (FA Abschnitt 06, Fallback); die Beschreibung ist seit REQ-09 freiwillig. */
 export const NICHT_GEFUNDEN_SATZ =
-  'Senden Sie uns trotzdem Ihre Anfrage: Fahrzeugdaten, Fahrzeugschein, drei Fotos Ihres Schlüssels und eine kurze Beschreibung. Wir prüfen Ihr Fahrzeug einzeln.';
+  'Senden Sie uns trotzdem Ihre Anfrage: Fahrzeugdaten, Fahrzeugschein, drei Fotos Ihres Schlüssels und, wenn Sie möchten, eine kurze Beschreibung. Wir prüfen Ihr Fahrzeug einzeln.';
 
 export interface FahrzeugNichtGefundenProps {
   /** Telefonnummer aus den Einstellungen (`kontakt(company).telefon`); ohne Nummer entfällt die Zeile. */

@@ -320,6 +320,10 @@ describe('Zutrittskonfigurator im Browser (B28-OBJEKT-01)', () => {
     expect(validate({ ...INITIAL, vorhandeneTechnik: ['unbekannt'], integration: 'unklar' }, 'integration')).toBe(true);
     expect(validate({ ...INITIAL, service: ['montage'], planungsstand: 'idee' }, 'service')).toBe(false);
     expect(validate({ ...INITIAL, berechtigungen: ['keine'], gaeste: '12a' }, 'berechtigungen')).toBe(false);
+    // Ein Zeichen genügt für jeden Namen, wie in den übrigen Anfragen (REQ-08).
+    const kontakt = { ...INITIAL, vorname: 'X', nachname: 'Ö', email: 'erika@example.org', telefon: '0641123456', strasse: 'Prüfweg 1', plz: '35576', ort: 'Wetzlar' };
+    expect(validate(kontakt, 'zusammenfassung')).toBe(true);
+    expect(validate({ ...kontakt, nachname: ' ' }, 'zusammenfassung')).toBe(false);
   });
 
   it('„Weiß ich nicht“, „Nichts davon“ und „Noch offen“ schließen andere Antworten aus', () => {

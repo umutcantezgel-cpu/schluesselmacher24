@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { nameMitAnrede } from '@/lib/anrede';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
+import { emailFehler } from '@/lib/kontaktangaben';
 import { submitRecord } from '@/lib/actions/records';
 import type { AreaKey, SummarySection } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
@@ -20,6 +21,7 @@ import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hi
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { LEERE_KARTENFOTOS, fehlendeKartenseiten, type KartenFotos } from '@/components/forms/karten-nachweis';
 import { OptionCard } from '@/components/forms/option-card';
+import { EmailFeld } from '@/components/forms/kontakt-felder';
 import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { aktuelleFelder, mitUploadHinweis, uploadGescheitert } from '@/components/forms/upload-stand';
 import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
@@ -44,13 +46,13 @@ import {
   SYSTEM_FELD,
   SYSTEM_HINWEIS,
 } from '@/lib/schluessel-hersteller';
-import type { KartenAntwort } from '@/lib/wege/nachweis';
+import { ALLGEMEINE_ANFRAGE_MAX, PFLICHTTEXT_FEHLT, textZuLang, type KartenAntwort } from '@/lib/wege/nachweis';
 import { CodeUnterlagen } from './code-unterlagen';
 
 /** Was im Schritt noch fehlt, in einem Satz (FA-QA-02); die Angaben, die die Prüfung verlangt. */
 const GESPERRT: Record<string, string> = {
   thema: 'Bitte wählen Sie ein Thema.',
-  anliegen: 'Bitte beschreiben Sie Ihr Anliegen mit mindestens 20 Zeichen.',
+  anliegen: PFLICHTTEXT_FEHLT,
   'anliegen-code': 'Bitte wählen Sie den Hersteller, tragen Sie den Code ein, wählen Sie die Stückzahl und bestätigen Sie Ihre Berechtigung.',
   kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus.',
 };
@@ -208,14 +210,16 @@ export function AllgemeineAnfrage({
     validate: (data, stepId) => {
       // Autoschlüssel und Vorlage: Hier geht es nur mit einer Frage weiter; Schlüssel über den geführten Weg.
       if (stepId === 'thema') return data.thema !== '' && (!SCHLUESSEL_THEMEN.has(data.thema) || data.anliegenArt === 'frage');
-      // Code anfragen: dieselbe Prüfung wie auf dem Server; die Beschreibung ist hier freiwillig.
-      if (stepId === 'anliegen' && data.thema === CODE_ANFRAGE_THEMA) return codeAnfragePruefen({ ...data }) !== null;
-      if (stepId === 'anliegen') return data.beschreibung.trim().length >= 20;
+      if (stepId === 'anliegen') {
+        if (textZuLang(data.beschreibung, ALLGEMEINE_ANFRAGE_MAX)) return false;
+        // Code anfragen: dieselbe Prüfung wie auf dem Server; die Beschreibung ist hier freiwillig. Sonst genügt ein Wort (REQ-09).
+        return data.thema === CODE_ANFRAGE_THEMA ? codeAnfragePruefen({ ...data }) !== null : data.beschreibung.trim() !== '';
+      }
       if (stepId === 'kontakt') {
         return (
           data.vorname.trim() !== '' &&
           data.nachname.trim() !== '' &&
-          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) &&
+          data.email.trim() !== '' && !emailFehler(data.email) &&
           data.telefon.trim() !== ''
         );
       }
@@ -253,6 +257,7 @@ export function AllgemeineAnfrage({
   const karteOffen = karteFehlt && (flow.step?.id === 'unterlagen' || flow.step?.id === 'pruefen')
     ? mitUploadHinweis(karteFehlt, uploadGescheitert(karte.vorderseite, karte.rueckseite))
     : undefined;
+  const textFehler = textZuLang(data.beschreibung, ALLGEMEINE_ANFRAGE_MAX);
   const shellFlow = { ...flow, canContinue: flow.canContinue && !karteOffen };
   const kartenDateien = mitKarte ? [...karte.vorderseite, ...karte.rueckseite] : [];
   const unterlagen = codeAnfrage ? [...Object.values(fotos).flat(), ...schloss, ...kartenDateien] : dateien;
@@ -268,7 +273,7 @@ export function AllgemeineAnfrage({
           label: 'Zeitlicher Rahmen',
           value: DRINGLICHKEIT.find((d) => d.id === data.dringlichkeit)?.label ?? '—',
         },
-        { label: 'Beschreibung', value: data.beschreibung || (codeAnfrage ? 'keine Angabe' : '—') },
+        { label: 'Beschreibung', value: data.beschreibung.trim() || (codeAnfrage ? 'keine Angabe' : '—') },
         ...(schluesselThema ? [{ label: 'Art des Anliegens', value: 'Frage' }] : []),
         ...(codeAnfrage ? [] : [{ label: 'Objekt oder Fahrzeug', value: data.objekt || 'keine Angabe' }]),
         { label: 'Unterlagen', value: unterlagen.length > 0 ? `${unterlagen.length} Datei(en)` : 'keine' },
@@ -385,7 +390,10 @@ export function AllgemeineAnfrage({
         blockedHint={
           flow.step?.id === 'thema' && schluesselThema && data.anliegenArt !== 'frage'
             ? 'Für einen Schlüssel nutzen Sie bitte einen der geführten Wege oben. Hier geht es mit einer Frage weiter.'
-            : karteOffen ?? GESPERRT[flow.step?.id === 'anliegen' && codeAnfrage ? 'anliegen-code' : (flow.step?.id ?? '')]
+            : karteOffen
+              ?? (flow.step?.id === 'anliegen' ? textFehler : undefined)
+              ?? (flow.step?.id === 'kontakt' ? emailFehler(data.email) : undefined)
+              ?? GESPERRT[flow.step?.id === 'anliegen' && codeAnfrage ? 'anliegen-code' : (flow.step?.id ?? '')]
         }
         ungesichert={unterlagen.length > 0}
         mitDateien
@@ -546,11 +554,12 @@ export function AllgemeineAnfrage({
               )}
             </Field>
 
-            <Field label="Was sollten wir noch wissen?" hint="Freiwillig. Zum Beispiel, wo der Code steht oder ob er zu Briefkasten, Möbel oder Tür gehört.">
-              {({ id, describedBy }) => (
+            <Field label="Was sollten wir noch wissen?" hint="Freiwillig. Zum Beispiel, wo der Code steht oder ob er zu Briefkasten, Möbel oder Tür gehört." error={textFehler}>
+              {({ id, describedBy, invalid }) => (
                 <TextArea
                   id={id}
                   aria-describedby={describedBy}
+                  invalid={invalid}
                   rows={4}
                   value={data.beschreibung}
                   onChange={(e) => flow.set('beschreibung', e.target.value)}
@@ -581,12 +590,14 @@ export function AllgemeineAnfrage({
             <Field
               label="Was sollen wir für Sie tun?"
               required
-              hint="Mindestens 20 Zeichen. Beschreiben Sie Ausgangslage, Ziel und was bisher passiert ist."
+              hint="Ein Wort genügt. Am besten nennen Sie Ausgangslage, Ziel und was bisher passiert ist."
+              error={textFehler}
             >
-              {({ id, describedBy }) => (
+              {({ id, describedBy, invalid }) => (
                 <TextArea
                   id={id}
                   aria-describedby={describedBy}
+                  invalid={invalid}
                   rows={7}
                   value={data.beschreibung}
                   onChange={(e) => flow.set('beschreibung', e.target.value)}
@@ -707,19 +718,7 @@ export function AllgemeineAnfrage({
               )}
             </Field>
 
-            <Field label="E-Mail-Adresse" required hint="Hierüber erhalten Sie unsere Rückmeldung.">
-              {({ id, describedBy }) => (
-                <TextInput
-                  id={id}
-                  aria-describedby={describedBy}
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  value={data.email}
-                  onChange={(e) => flow.set('email', e.target.value)}
-                />
-              )}
-            </Field>
+            <EmailFeld label="E-Mail-Adresse" hint="Hierüber erhalten Sie unsere Rückmeldung." wert={data.email} onAendern={(wert) => flow.set('email', wert)} />
 
             <Field label="Telefon" required hint="Für kurze Rückfragen.">
               {({ id, describedBy }) => (

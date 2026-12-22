@@ -1,4 +1,5 @@
 import { BAUJAHR_UNBEKANNT } from '@/lib/autoschluessel-anfrage';
+import { emailFehler, telefonFehler } from '@/lib/kontaktangaben';
 import { BESCHREIBUNG_MAX } from '@/lib/wege/nachweis';
 
 import { OTHER_MODEL, type AssistentData } from './schritte';
@@ -22,10 +23,7 @@ export interface SchrittFehler {
 }
 
 const VIN_PATTERN = /^[A-HJ-NPR-Z0-9]{17}$/i;
-/** Dieselbe Regel wie auf dem Server (record-schema.ts, `z.email()`), damit das Absenden nicht erst dort scheitert. */
-const EMAIL_PATTERN = /^(?:[A-Za-z0-9_'+-]+\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/;
 const POSTAL_PATTERN = /^\d{4,5}$/;
-const TELEFON_ZIFFERN_MIN = 6;
 
 /** Kontaktdaten: Ein Zeichen genügt für jeden Namen („Li“, „O'Neil“), das Anliegen ist freiwillig (REQ-09). */
 export function kontaktFehler(data: AssistentData): SchrittFehler[] {
@@ -36,15 +34,13 @@ export function kontaktFehler(data: AssistentData): SchrittFehler[] {
   };
   pflicht('vorname', data.firstName, 'Vorname', 'Bitte geben Sie Ihren Vornamen ein.');
   pflicht('nachname', data.lastName, 'Nachname', 'Bitte geben Sie Ihren Nachnamen ein.');
-  if (pflicht('email', data.email, 'E-Mail-Adresse', 'Bitte geben Sie Ihre E-Mail-Adresse ein.') && !EMAIL_PATTERN.test(data.email.trim())) {
-    fehler.push({ feld: 'email', name: 'E-Mail-Adresse', text: 'Bitte prüfen Sie die E-Mail-Adresse. Sie hat ein @ und endet zum Beispiel auf .de.', ungueltig: true });
-  }
-  if (
-    pflicht('telefon', data.phone, 'Telefonnummer', 'Bitte geben Sie Ihre Telefonnummer ein.')
-    && data.phone.replace(/\D/g, '').length < TELEFON_ZIFFERN_MIN
-  ) {
-    fehler.push({ feld: 'telefon', name: 'Telefonnummer', text: 'Bitte geben Sie die Telefonnummer vollständig mit Vorwahl ein.', ungueltig: true });
-  }
+  const ungueltig = (feld: string, name: string, text: string | undefined) => {
+    if (text) fehler.push({ feld, name, text, ungueltig: true });
+  };
+  pflicht('email', data.email, 'E-Mail-Adresse', 'Bitte geben Sie Ihre E-Mail-Adresse ein.');
+  ungueltig('email', 'E-Mail-Adresse', emailFehler(data.email));
+  pflicht('telefon', data.phone, 'Telefonnummer', 'Bitte geben Sie Ihre Telefonnummer ein.');
+  ungueltig('telefon', 'Telefonnummer', telefonFehler(data.phone));
   // Kurz: Das Feld ist am Telefon nur eine schmale Spalte.
   if (pflicht('plz', data.postalCode, 'Postleitzahl', 'Postleitzahl fehlt.') && !POSTAL_PATTERN.test(data.postalCode.trim())) {
     fehler.push({ feld: 'plz', name: 'Postleitzahl', text: 'Postleitzahl: vier oder fünf Ziffern.', ungueltig: true });

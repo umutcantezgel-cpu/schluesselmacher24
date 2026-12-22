@@ -36,7 +36,7 @@ import {
   unterlagenWeg,
   type UnterlagenWeg,
 } from '@/lib/server/unterlagen-pflicht';
-import { QUELLE_RUBRIK, fotoAnfrageVerlangtKarte, vorOrtOhneBerechtigung } from '@/lib/wege/nachweis';
+import { QUELLE_RUBRIK, fotoAnfrageVerlangtKarte, pflichttextFehler, textZuLang, vorOrtOhneBerechtigung } from '@/lib/wege/nachweis';
 import { FAHRZEUG_ANFRAGE_QUELLE, type AnfrageKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import { CODE_ANFRAGE_QUELLE, codeAnfragePruefen, mitGeprueftemCode } from '@/lib/wege/code-anfrage';
@@ -404,6 +404,18 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     if (typeof stueck !== 'number' || !Number.isInteger(stueck) || stueck < 1 || stueck > 20) {
       return { ok: false, notices: [], error: STUECKZAHL_UNGUELTIG };
     }
+  }
+
+  // Anliegen (REQ-09): in den Schlüsselwegen freiwillig; wo der Text selbst das Anliegen ist, genügt ein Wort.
+  // Eine Liste oder ein Objekt statt Text käme an der Obergrenze vorbei; das schickt kein Formular.
+  if (weg && [payload.beschreibung, payload.note].some((text) => text != null && typeof text !== 'string')) {
+    return { ok: false, notices: [], error: INVALID_INPUT };
+  }
+  const textFehler = weg
+    ? textZuLang(payload.beschreibung) ?? textZuLang(payload.note)
+    : data.kind === 'anfrage' && !codeAnfrage ? pflichttextFehler(payload) : undefined;
+  if (textFehler) {
+    return { ok: false, notices: [], error: textFehler };
   }
 
   // Pflichtunterlagen der Anfrage-Wege (FA-KERN-02): Motorrad, Gehäuse, Foto-Anfrage, gemeinsame Fahrzeug-Anfrage und

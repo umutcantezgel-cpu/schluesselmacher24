@@ -98,7 +98,8 @@ describe('schrittGueltig', () => {
 
   it('prüft den Kontakt: Namen, E-Mail, Telefon, Postleitzahl', () => {
     expect(schrittGueltig(GUELTIG, 'kontakt', JAHR)).toBe(true);
-    expect(schrittGueltig({ ...GUELTIG, vorname: 'A' }, 'kontakt', JAHR)).toBe(false);
+    expect(schrittGueltig({ ...GUELTIG, vorname: 'A' }, 'kontakt', JAHR)).toBe(true);
+    expect(schrittGueltig({ ...GUELTIG, vorname: ' ' }, 'kontakt', JAHR)).toBe(false);
     expect(schrittGueltig({ ...GUELTIG, nachname: '' }, 'kontakt', JAHR)).toBe(false);
     expect(schrittGueltig({ ...GUELTIG, email: 'anna@' }, 'kontakt', JAHR)).toBe(false);
     expect(schrittGueltig({ ...GUELTIG, telefon: '12' }, 'kontakt', JAHR)).toBe(false);
@@ -106,11 +107,15 @@ describe('schrittGueltig', () => {
     expect(schrittGueltig({ ...GUELTIG, plz: '', ort: '' }, 'kontakt', JAHR)).toBe(true);
   });
 
-  it('verlangt im Schritt Kontakt eine kurze Beschreibung des Anliegens (FA-KERN-02)', () => {
-    expect(schrittGueltig({ ...GUELTIG, beschreibung: '' }, 'kontakt', JAHR)).toBe(false);
-    expect(schrittGueltig({ ...GUELTIG, beschreibung: 'Zu kurz' }, 'kontakt', JAHR)).toBe(false);
-    expect(schrittGueltig({ ...GUELTIG, beschreibung: ' '.repeat(30) }, 'kontakt', JAHR)).toBe(false);
-    expect(schrittGueltig({ ...GUELTIG, beschreibung: 'x'.repeat(20) }, 'kontakt', JAHR)).toBe(true);
+  it('die Beschreibung ist freiwillig, nur die Obergrenze zählt (REQ-09)', () => {
+    for (const beschreibung of ['', ' '.repeat(30), 'x', 'x'.repeat(2000)]) {
+      expect(schrittGueltig({ ...GUELTIG, beschreibung }, 'kontakt', JAHR), `${beschreibung.length} Zeichen`).toBe(true);
+    }
+    expect(schrittGueltig({ ...GUELTIG, beschreibung: 'x'.repeat(2001) }, 'kontakt', JAHR)).toBe(false);
+    // Leer steht im Vorgang nie als leere Zeile.
+    const zeile = gehaeuseZusammenfassung({ ...GUELTIG, beschreibung: '  ' })[0].rows.find((z) => z.label === 'Ihr Anliegen');
+    expect(zeile?.value).toBe('kein Anliegen angegeben');
+    expect(payloadAus({ ...GUELTIG, beschreibung: '  ' }).beschreibung).toBe('');
   });
 });
 

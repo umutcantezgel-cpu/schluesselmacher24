@@ -10,6 +10,7 @@ import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { OptionCard } from '@/components/forms/option-card';
+import { EmailFeld, TelefonFeld } from '@/components/forms/kontakt-felder';
 import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { SummaryList } from '@/components/layout/summary-list';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
@@ -17,13 +18,13 @@ import { Alert } from '@/components/ui/alert';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
+import { kontaktMeldung } from '@/lib/kontaktangaben';
 import type { ContactDetails, ImageSlot } from '@/lib/types';
 import { SCHRITTE_NACH_ART } from '@/lib/wege/naechste-schritte-listen';
 
 import {
   ANLIEGEN,
   BESCHREIBUNG_HOECHSTENS,
-  BESCHREIBUNG_MINDESTENS,
   INITIAL,
   ZEITRAUM_LABEL,
   einsatzZusammenfassung,
@@ -138,8 +139,8 @@ export function EinsatzFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
   }
 
   const gesperrt: Record<string, string> = {
-    anliegen: `Bitte wählen Sie ein Anliegen, beschreiben Sie es (${BESCHREIBUNG_MINDESTENS} bis ${BESCHREIBUNG_HOECHSTENS} Zeichen) und geben Sie Postleitzahl und Ort an.`,
-    kontakt: 'Bitte füllen Sie Vor- und Nachname, E-Mail und Telefon aus, wählen Sie einen Wunschzeitraum und bestätigen Sie Ihre Berechtigung.',
+    anliegen: 'Bitte wählen Sie ein Anliegen, schreiben Sie kurz, was zu tun ist, und geben Sie Postleitzahl und Ort an.',
+    kontakt: kontaktMeldung(data) ?? 'Bitte füllen Sie Vor- und Nachname, E-Mail und Telefon aus, wählen Sie einen Wunschzeitraum und bestätigen Sie Ihre Berechtigung.',
   };
 
   return (
@@ -182,7 +183,7 @@ export function EinsatzFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
           <Field
             label="Was ist zu tun?"
             required
-            hint={`Mindestens ${BESCHREIBUNG_MINDESTENS} Zeichen, höchstens ${BESCHREIBUNG_HOECHSTENS}.`}
+            hint={`Ein Wort genügt, höchstens ${BESCHREIBUNG_HOECHSTENS} Zeichen.`}
           >
             {({ id, describedBy, invalid }) => (
               <TextArea
@@ -286,36 +287,10 @@ export function EinsatzFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
               )}
             </Field>
             <div className="sm:col-span-2">
-              <Field label="Telefon" required hint="Hierhin melden wir uns. Mindestens sechs Ziffern, mit Vorwahl.">
-                {({ id, describedBy, invalid }) => (
-                  <TextInput
-                    id={id}
-                    type="tel"
-                    inputMode="tel"
-                    aria-describedby={describedBy}
-                    invalid={invalid}
-                    autoComplete="tel"
-                    value={data.telefon}
-                    onChange={(e) => flow.set('telefon', e.target.value)}
-                  />
-                )}
-              </Field>
+              <TelefonFeld hint="Hierhin melden wir uns. Mindestens sechs Ziffern, mit Vorwahl." wert={data.telefon} onAendern={(wert) => flow.set('telefon', wert)} />
             </div>
             <div className="sm:col-span-2">
-              <Field label="E-Mail" required hint="Für die Bestätigung und den Vorgang.">
-                {({ id, describedBy, invalid }) => (
-                  <TextInput
-                    id={id}
-                    type="email"
-                    inputMode="email"
-                    aria-describedby={describedBy}
-                    invalid={invalid}
-                    autoComplete="email"
-                    value={data.email}
-                    onChange={(e) => flow.set('email', e.target.value)}
-                  />
-                )}
-              </Field>
+              <EmailFeld hint="Für die Bestätigung und den Vorgang." wert={data.email} onAendern={(wert) => flow.set('email', wert)} />
             </div>
           </div>
 

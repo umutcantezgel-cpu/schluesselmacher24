@@ -737,8 +737,8 @@ export function validate(data: ZutrittData, stepId: string): boolean {
       return data.service.length > 0 && (data.planungsstand ?? '') !== '' && (data.wunschzeitraum ?? '') !== '';
     case 'zusammenfassung':
       return (
-        data.vorname.trim().length > 1
-        && data.nachname.trim().length > 1
+        data.vorname.trim() !== ''
+        && data.nachname.trim() !== ''
         && isEmail(data.email)
         && data.telefon.trim().length > 4
         && (data.strasse ?? '').trim().length > 2

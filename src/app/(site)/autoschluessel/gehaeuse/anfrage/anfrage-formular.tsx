@@ -12,6 +12,7 @@ import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hi
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { OptionCard } from '@/components/forms/option-card';
+import { EmailFeld, TelefonFeld } from '@/components/forms/kontakt-felder';
 import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import {
   HINWEIS_UPLOAD_GESCHEITERT,
@@ -28,8 +29,10 @@ import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { reiheAusAdresse, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
+import { kontaktMeldung } from '@/lib/kontaktangaben';
 import type { ImageSlot } from '@/lib/types';
 import { naechsteSchritte } from '@/lib/wege/naechste-schritte';
+import { textZuLang } from '@/lib/wege/nachweis';
 import {
   LEERE_SCHLUESSELFOTOS,
   SchluesselFotoFelder,
@@ -39,7 +42,6 @@ import {
 } from '@/components/autoschluessel/schluessel-fotos';
 
 import {
-  BESCHREIBUNG_MIN,
   INITIAL,
   MAX_MARKE,
   MAX_MODELL,
@@ -107,9 +109,9 @@ function FormularMitAdresse({ hilfe }: { hilfe?: HilfeKontakt }) {
 }
 
 /**
- * Autoschlüssel-Gehäuse-Anfrage (G-20, E6-BAUMEISTER-02): fünf Schritte. Fahrzeugschein, die drei Schlüsselfotos
- * und eine kurze Beschreibung sind Pflicht (R13, FA-KERN-02); der Server prüft sie nach der Pflichtregel und
- * die Tastenzahl noch einmal. Die Zusammenfassung baut hier dieselbe Funktion wie die Vorschau.
+ * Autoschlüssel-Gehäuse-Anfrage (G-20, E6-BAUMEISTER-02): fünf Schritte. Fahrzeugschein und die drei Schlüsselfotos
+ * sind Pflicht (R13, FA-KERN-02), die Beschreibung ist freiwillig (REQ-09); der Server prüft die Unterlagen nach der
+ * Pflichtregel und die Tastenzahl noch einmal. Die Zusammenfassung baut hier dieselbe Funktion wie die Vorschau.
  */
 function GehaeuseFormular({ hilfe, vorbelegung, reihe }: { hilfe?: HilfeKontakt; vorbelegung: GehaeuseLeistungKennung | ''; reihe: string }) {
   const [fotos, setFotos] = useState<SchluesselFotos>(LEERE_SCHLUESSELFOTOS);
@@ -216,7 +218,7 @@ function GehaeuseFormular({ hilfe, vorbelegung, reihe }: { hilfe?: HilfeKontakt;
       'Bitte fügen Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels und ein Foto oder PDF Ihres Fahrzeugscheins hinzu.',
       uploadFehlgeschlagen,
     ),
-    kontakt: `Bitte beschreiben Sie Ihr Anliegen kurz (mindestens ${BESCHREIBUNG_MIN} Zeichen) und füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Die Postleitzahl hat fünf Ziffern, wenn Sie sie angeben.`,
+    kontakt: textZuLang(data.beschreibung) ?? kontaktMeldung(data) ?? 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Die Postleitzahl hat fünf Ziffern, wenn Sie sie angeben.',
     absenden: `Es fehlen Fotos oder der Fahrzeugschein. ${uploadFehlgeschlagen ? HINWEIS_UPLOAD_GESCHEITERT : 'Das passiert, wenn die Seite neu geladen wurde.'} Bitte gehen Sie zum Schritt Fotos zurück.`,
   };
 
@@ -364,9 +366,9 @@ function GehaeuseFormular({ hilfe, vorbelegung, reihe }: { hilfe?: HilfeKontakt;
       {flow.step?.id === 'kontakt' && (
         <div className="max-w-3xl space-y-5">
           <Field
-            label="Kurze Beschreibung Ihres Anliegens"
-            required
-            hint={`Ein Satz genügt, zum Beispiel: Gehäuse gebrochen, die Elektronik funktioniert noch. Mindestens ${BESCHREIBUNG_MIN} Zeichen.`}
+            label="Kurze Beschreibung (freiwillig)"
+            hint="Zum Beispiel: Gehäuse gebrochen, die Elektronik funktioniert noch."
+            error={textZuLang(data.beschreibung)}
           >
             {({ id, describedBy, invalid }) => (
               <TextArea id={id} aria-describedby={describedBy} invalid={invalid} rows={3} value={data.beschreibung} onChange={(e) => flow.set('beschreibung', e.target.value)} />
@@ -384,16 +386,8 @@ function GehaeuseFormular({ hilfe, vorbelegung, reihe }: { hilfe?: HilfeKontakt;
                 <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="family-name" value={data.nachname} onChange={(e) => flow.set('nachname', e.target.value)} />
               )}
             </Field>
-            <Field label="E-Mail" required hint="Hierhin schicken wir die Rückmeldung zu Ihrer Anfrage.">
-              {({ id, describedBy, invalid }) => (
-                <TextInput id={id} type="email" inputMode="email" aria-describedby={describedBy} invalid={invalid} autoComplete="email" value={data.email} onChange={(e) => flow.set('email', e.target.value)} />
-              )}
-            </Field>
-            <Field label="Telefon" required>
-              {({ id, describedBy, invalid }) => (
-                <TextInput id={id} type="tel" inputMode="tel" aria-describedby={describedBy} invalid={invalid} autoComplete="tel" value={data.telefon} onChange={(e) => flow.set('telefon', e.target.value)} />
-              )}
-            </Field>
+            <EmailFeld hint="Hierhin schicken wir die Rückmeldung zu Ihrer Anfrage." wert={data.email} onAendern={(wert) => flow.set('email', wert)} />
+            <TelefonFeld wert={data.telefon} onAendern={(wert) => flow.set('telefon', wert)} />
           </div>
           <div className="grid gap-5 border-t border-border pt-5 sm:grid-cols-6">
             <div className="sm:col-span-2">

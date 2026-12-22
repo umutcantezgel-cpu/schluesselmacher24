@@ -104,6 +104,8 @@ describe('Gemeinsame Bestätigung in allen Anfrage-Wegen (G-38)', () => {
     const seite = readFileSync('src/app/(site)/bestellung/[id]/page.tsx', 'utf8');
     expect(seite).toContain('naechsteSchritte(record)');
     expect(seite).not.toMatch(/const SCHRITTE\b/);
+    // Vorgangsnummer mit „Nummer kopieren“ wie auf jeder Bestätigung (REQ-11).
+    expect(seite).toContain('<Vorgangsnummer reference={record.reference}');
   });
 });
 

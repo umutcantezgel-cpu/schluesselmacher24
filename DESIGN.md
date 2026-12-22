@@ -99,7 +99,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Kalenderblatt, Wissen schlägt als Buchdeckel zu und auf, Kaufen steigt kurz auf und sinkt zurück, die Startseite
   und Ziele ohne eigenen Typ zeigen Schlüssel und Wortmarke. Neue Rubriken bekommen Typ, Zeichnung und Titel;
   Nebenseiten (Recht, Bestellung, Partner) nehmen den Typ ihres Handwerks. Übernimmt ein eigener Klick-Handler den
-  Link (Warenkorb-Schublade), bleibt die Blende weg. Leisten einzelner Seiten gehören zur Seite. Zurück und Vor
+  Link (Warenkorb-Schublade), bleibt die Blende weg. Gingen gewählte Dateien verloren, lädt jeder Link das Ziel neu,
+  auch aus dem KI-Berater: Nur dann fragt der Browser nach. Leisten einzelner Seiten gehören zur Seite. Zurück und Vor
   springen ohne Blende sofort an die alte Stelle (A-177); „ruhig“ wechselt sofort.
 - **Volle Navigation:** Verweise aus Formularen mit gewählten Dateien tragen `data-volle-navigation`. Sie laden die Seite
   neu, ohne Blende, damit die Rückfrage vor dem Verlassen kommt.
@@ -199,7 +200,9 @@ Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt;
   ab 768 px hält der ruhige Platzhalter die Karten im Raster bündig. Freisteller stehen ganz im Quadrat; Szenenfotos
   (`SZENENFOTOS` im Bildrahmen, Rand nicht weiß, per Test nachgemessen) füllen es ohne weiße Bänder.
 - Abschnitt (`layout/section.tsx`): wechselnde Flächen (`wechselndeFlaechen`), nie zwei gleiche nebeneinander.
-- Formulare: Beschriftung über dem Feld, Fehler unter dem Feld mit Text und Symbol, Pflicht ausgeschrieben.
+- Formulare: Beschriftung über dem Feld, Fehler unter dem Feld mit Text und Symbol, Pflicht ausgeschrieben. E-Mail und
+  Telefon (`forms/kontakt-felder.tsx`) melden eine ungültige Angabe beim Verlassen des Felds; der gesperrte Knopf nennt
+  sie, sobald sonst nichts fehlt.
 - Zustände: Hover, Fokus, Aktiv, Gesperrt, Laden, Leer und Fehler sind für jede Komponente gestaltet
   (`ui/leerzustand.tsx`, `ui/alert.tsx`).
 - Berechtigungsnachweis (R13) steht in jedem Schlüsselweg sichtbar in derselben Form (`nachweisInWorten`).

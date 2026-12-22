@@ -58,7 +58,7 @@ export function ausschnittStil(a: GrafikAusschnitt): AusschnittStil {
  * steht für die Redaktion in `docs/gestaltung/MENSCHEN.md` und in `docs/betrieb/fotoliste.md`.
  * Ohne Datenzugriff: Das Foto kommt immer mit der Bildstelle (FA-INHALT-04). Im Kopf der Seite lädt
  * `KopfBildstelle` (kopf-bildstelle.tsx) das Foto vorrangig; dieser Baustein bleibt dafür unverändert,
- * weil auch ein Client-Baustein ihn lädt (photo-upload-voll.tsx) und jedes Byte dort im Browser landet (A-071).
+ * weil seine Fotofläche (`FotoFlaeche`) über InfoTip und das Upload-Feld auch im Browser landet (A-071).
  */
 export function ImagePlaceholder({
   slot,

@@ -251,7 +251,7 @@ const zweiFotos = dreiFotos.slice(0, 2);
 /** Ersatznachweis für Kleinstfahrzeuge: kommt als Dokument mit eigenem Steckplatz. */
 const ersatznachweis = { fileName: 'kaufbeleg.pdf', sizeBytes: 90_000, mimeType: 'application/pdf', category: 'dokument' as const, steckplatz: 'ersatznachweis' as const };
 const typenschild = { fileName: 'typenschild.jpg', sizeBytes: 90_000, mimeType: 'image/jpeg', category: 'dokument' as const, steckplatz: 'typenschild' as const };
-/** Kurze Beschreibung des Anliegens (mindestens 20 Zeichen). */
+/** Kurze Beschreibung des Anliegens. */
 const BESCHREIBUNG = 'Zweitschlüssel gewünscht, bitte Rückmeldung.';
 
 beforeEach(() => {
@@ -380,7 +380,7 @@ describe('submitRecord', () => {
 
   it('verlangt bei der Foto-Anfrage mit Sicherungskarte ein Foto der Karte (R13, E6-OPUS-01)', async () => {
     const basis = { kind: 'anfrage' as const, area: 'schluessel-nach-vorlage' as const, process: 'gefuehrte-anfrage' as const, contact, summary: [] };
-    // Die drei Fotos, Stückzahl und Beschreibung verlangt die Pflichtregel (FA-KERN-02); hier geht es um die Karte.
+    // Die drei Fotos und die Stückzahl verlangt die Pflichtregel (FA-KERN-02); hier geht es um die Karte.
     const angaben = { quelle: 'foto-anfrage', stueckzahl: 1, beschreibung: BESCHREIBUNG };
     const karte = { ...schluesselfoto('sonstiges'), fileName: 'karte.jpg', category: 'sicherungskarte' as const, steckplatz: 'sicherungskarte' as const };
     const ohneKarte = await submitRecord({ ...basis, payload: { ...angaben, sicherungskarte: 'ja' }, uploads: dreiFotos });
@@ -404,7 +404,7 @@ describe('submitRecord', () => {
     expect((await submitRecord({ ...basis, payload: { ...angaben, berechtigt: false } })).ok).toBe(false);
     expect((await submitRecord({ ...basis, payload: { ...angaben, berechtigt: true } })).ok).toBe(true);
     // Andere Anfragen kennen die Frage nicht.
-    expect((await submitRecord({ ...basis, payload: { quelle: 'kontakt' } })).ok).toBe(true);
+    expect((await submitRecord({ ...basis, payload: { quelle: 'kontakt', nachricht: 'Rückfrage' } })).ok).toBe(true);
   });
 
   it('verlangt bei Motorrad und Gehäuse die Unterlagen der Rubrik (R13, E6)', async () => {
@@ -1170,7 +1170,7 @@ describe('submitRecord', () => {
       }
       const zuLang = await anfragen({ payload: { note: 'x'.repeat(2001) } });
       expect(zuLang.ok).toBe(false);
-      expect(zuLang.error).toContain('Beschreibung');
+      expect(zuLang.error).toBe('Bitte kürzen Sie den Text auf höchstens 2000 Zeichen. Es sind 2001.');
     });
 
     it('nimmt die Anfrage ohne Fahrzeugschein nur mit „ich reiche ihn nach“ an; gebucht wird ohne ihn nie (REQ-08, R13)', async () => {
@@ -1467,22 +1467,66 @@ describe('submitRecord: Pflichtunterlagen je Weg (FA-KERN-02, A-048)', () => {
     }
   });
 
-  it('verlangt in jedem Weg eine kurze Beschreibung des Anliegens', async () => {
-    for (const [name, weg, unterlagen] of [['motorrad', motorrad, [fahrzeugschein, ...dreiFotos]], ['gehaeuse', gehaeuse, [fahrzeugschein, ...dreiFotos]], ['vorlage', vorlage, dreiFotos], ['auto', fahrzeug('auto'), [fahrzeugschein, ...dreiFotos]]] as const) {
-      const result = await submitRecord({ ...weg, payload: { ...weg.payload, beschreibung: 'zu kurz' }, uploads: [...unterlagen] });
-      expect(result.ok, name).toBe(false);
-      expect(result.error, name).toContain('kurze Beschreibung');
+  it('nimmt in jedem Schlüsselweg ein leeres und ein kurzes Anliegen an; nur die Obergrenze bleibt (REQ-09)', async () => {
+    const mitSchein = [fahrzeugschein, ...dreiFotos];
+    for (const [name, weg, unterlagen] of [
+      ['motorrad', motorrad, mitSchein],
+      ['gehaeuse', gehaeuse, mitSchein],
+      ['vorlage', vorlage, dreiFotos],
+      ['auto', fahrzeug('auto'), mitSchein],
+      ['motorrad-klasse', fahrzeug('motorrad'), mitSchein],
+      ['roller', fahrzeug('roller', { roller: 'zulassung' }), mitSchein],
+      ['e-scooter', fahrzeug('e-scooter', { ersatznachweis: 'kaufbeleg', keinTypenschild: true }), [ersatznachweis, ...dreiFotos]],
+      ['seniorenmobil', fahrzeug('seniorenmobil', { ersatznachweis: 'kaufbeleg', keinTypenschild: true }), [ersatznachweis, ...dreiFotos]],
+      ['fahrrad', fahrzeug('fahrrad', { ersatznachweis: 'kaufbeleg', schlossHersteller: 'Testschloss', schluesselnummer: 'K 1' }), [ersatznachweis, ...dreiFotos]],
+      ['nicht-gefunden', fahrzeug('nicht-gefunden'), mitSchein],
+    ] as const) {
+      resetRateLimits();
+      const senden = (beschreibung: unknown, uploads: readonly object[] = unterlagen) =>
+        submitRecord({ ...weg, payload: { ...weg.payload, beschreibung }, uploads: [...uploads] } as RecordEingabe);
+      for (const text of [undefined, '', '   ', 'x', 'x'.repeat(2000)]) {
+        const result = await senden(text);
+        expect(result.ok, `${name} mit ${text?.length ?? 'keinem'} Zeichen: ${result.error}`).toBe(true);
+      }
+      const anzahl = stored.length;
+      const zuLang = await senden('x'.repeat(2001));
+      expect(zuLang.ok, name).toBe(false);
+      expect(zuLang.error, name).toBe('Bitte kürzen Sie den Text auf höchstens 2000 Zeichen. Es sind 2001.');
+      // Liste oder Objekt statt Text: Das zählt nicht als leer und umgeht die Obergrenze nicht.
+      for (const keinText of [['x'.repeat(2001)], { text: 'x' }, 7]) expect((await senden(keinText)).ok, name).toBe(false);
+      // Ohne Unterlagen kommt auch mit leerem Anliegen nichts durch (R13).
+      expect((await senden('', [])).ok, name).toBe(false);
+      expect(stored, name).toHaveLength(anzahl);
     }
+  });
+
+  it.each([
+    ['allgemeine Anfrage', { thema: 'service-und-termin' }, 'beschreibung', 4000],
+    ['Einsatz vor Ort', { quelle: 'vor-ort', anliegen: 'Etwas anderes', zeitraum: 'flexibel', berechtigt: true }, 'beschreibung', 2000],
+    ['Beratung', { quelle: 'beratung', thema: 'Etwas anderes', beratung: 'rueckruf', zeitfenster: 'egal' }, 'beschreibung', 2000],
+    ['Kontakt', { quelle: 'kontakt', anliegen: 'Etwas anderes', antwortweg: 'email' }, 'nachricht', 2000],
+  ] as const)('%s: Ein Wort genügt, leer und zu lang lehnt der Server ab (REQ-09)', async (_, angaben, feld, max) => {
+    const senden = (text: unknown) => {
+      const zeile = [{ title: 'Anliegen', rows: [{ label: 'Beschreibung', value: String(text ?? '') }] }];
+      return submitRecord({ ...anfrage, area: 'service-und-termin', payload: { ...angaben, [feld]: text }, summary: zeile, uploads: [] });
+    };
+    for (const text of [undefined, '', '   ']) {
+      const leer = await senden(text);
+      expect(leer.ok).toBe(false);
+      expect(leer.error).toBe('Bitte schreiben Sie kurz, worum es geht. Ein Wort genügt.');
+    }
+    expect((await senden('x'.repeat(max + 1))).ok).toBe(false);
     expect(stored).toHaveLength(0);
+    expect((await senden('x')).ok).toBe(true);
+    expect((await senden('x'.repeat(max))).ok).toBe(true);
   });
 
   it('nennt in der Meldung alles, was fehlt, und warum', async () => {
     const result = await submitRecord({ ...motorrad, payload: { quelle: 'motorrad' }, uploads: [] });
     expect(result.error).toBe(
       'Bitte ergänzen Sie noch den Fahrzeugschein (Zulassungsbescheinigung Teil I), das Foto der Vorderseite Ihres Schlüssels, '
-      + 'das Foto der Rückseite Ihres Schlüssels, das Foto der Spitze beziehungsweise des Profils von vorne und eine kurze '
-      + 'Beschreibung Ihres Anliegens (mindestens 20 Zeichen). Die Unterlagen schützen Sie vor Missbrauch: Wir fertigen '
-      + 'Schlüssel nur für Berechtigte.',
+      + 'das Foto der Rückseite Ihres Schlüssels und das Foto der Spitze beziehungsweise des Profils von vorne. '
+      + 'Die Unterlagen schützen Sie vor Missbrauch: Wir fertigen Schlüssel nur für Berechtigte.',
     );
   });
 
@@ -1696,7 +1740,7 @@ describe('submitRecord: gemeinsame Fahrzeugschlüssel-Anfrage aus dem Formular (
 
   it('„Fahrzeug nicht gefunden“ verlangt Fahrzeugschein und drei Fotos', async () => {
     const { pflicht } = ausFormular('nicht-gefunden');
-    expect(pflicht).toEqual(['fahrzeugschein', 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze', 'beschreibung']);
+    expect(pflicht).toEqual(['fahrzeugschein', 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze']);
     const ohneSchein = await submitRecord(ausFormular('nicht-gefunden', (d) => (d.fahrzeugschein = [])).eingabe);
     expect(ohneSchein.error).toContain('Fahrzeugschein');
     const zweiFotos = await submitRecord(ausFormular('nicht-gefunden', (d) => (d.fotos['schluessel-spitze'] = [])).eingabe);

@@ -5,6 +5,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 import { GlyphKreuz } from '@/components/visual/glyphen/kreuz';
 import { GlyphNachricht } from '@/components/visual/glyphen/nachricht';
+import { fragtVorVerlassen } from '@/components/visual/motion/uebergang-blende';
 import { cn } from '@/lib/cn';
 import { BERATER_FENSTER, navigationsZiel, useBeraterSchublade, willSchliessen } from '@/lib/store/berater';
 
@@ -68,7 +69,9 @@ export function BeraterSchublade({ ueberWhatsApp }: { ueberWhatsApp: boolean }) 
       if (ereignis.origin !== window.location.origin || ereignis.source !== rahmen.current?.contentWindow) return;
       const ziel = navigationsZiel(ereignis.data);
       if (ziel) {
-        router.push(ziel);
+        // Mit gewählten Dateien neu laden wie bei jedem Link der Seite: Nur dann fragt der Browser nach.
+        if (fragtVorVerlassen()) window.location.assign(ziel);
+        else router.push(ziel);
         return;
       }
       if (willSchliessen(ereignis.data)) zuRef.current();
