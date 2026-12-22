@@ -28,8 +28,8 @@ const AREA_LABEL = 'Tür- und Schließtechnik';
  * dem Backend kommen. Seiten ohne Eintrag bleiben ohne Kaufkarte (R3).
  */
 const KAUFWEGE: Partial<Record<string, readonly Zylinderkaufweg[]>> = {
-  // Spezialzylinder mit Not- und Gefahrenfunktion und die Schließanlage nach Plan sind Zylinder dieser Seite (A-120).
-  'profilzylinder-und-spezialzylinder': ['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion', 'schliessplan'],
+  // Spezialzylinder mit Not- und Gefahrenfunktion sind Zylinder dieser Seite (A-120).
+  'profilzylinder-und-spezialzylinder': ['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion'],
   'reparatur-und-austausch': ['bks-einzel', 'gz'],
   schutzbeschlaege: ['gz'],
   einsteckschloesser: ['bks-einzel'],

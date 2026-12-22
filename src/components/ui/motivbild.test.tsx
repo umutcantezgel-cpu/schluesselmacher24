@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { MOTIVE, motiveDerSeite, motivZuAnker } from '@/bilder/motive';
-import { SCHLIESSSYSTEM_KENNUNGEN } from '@/lib/data/systemerklaerungen';
+import { ZUTRITTSBAUSTEIN_KENNUNGEN } from '@/lib/data/systemerklaerungen';
 import { motivBildObjekt } from '@/lib/seo/motiv-schema';
 import { getSiteUrl } from '@/lib/site-url';
 
@@ -54,14 +54,14 @@ describe('Motivbild', () => {
     expect(renderToStaticMarkup(<SeitenMotiv seite={motiv.seite} index={motiveDerSeite(motiv.seite).length} />)).toBe('');
   });
 
-  it('MotivReihe zeigt die Motive der Schließsysteme in Systemreihenfolge, fehlende rücken zusammen', () => {
-    const erwartet = SCHLIESSSYSTEM_KENNUNGEN.flatMap((id) => motivZuAnker('/schliessanlagen', id) ?? []);
+  it('MotivReihe zeigt die Motive der Zutrittsbausteine in deren Reihenfolge, fehlende rücken zusammen', () => {
+    const erwartet = ZUTRITTSBAUSTEIN_KENNUNGEN.flatMap((id) => motivZuAnker('/elektronische-zutrittsloesungen', id) ?? []);
     expect(erwartet.length).toBeGreaterThan(0);
-    const reihe = renderToStaticMarkup(<MotivReihe seite="/schliessanlagen" anker={SCHLIESSSYSTEM_KENNUNGEN} />);
+    const reihe = renderToStaticMarkup(<MotivReihe seite="/elektronische-zutrittsloesungen" anker={ZUTRITTSBAUSTEIN_KENNUNGEN} />);
     expect([...reihe.matchAll(/data-motiv="([^"]+)"/g)].map((m) => m[1])).toEqual(erwartet.map((eintrag) => eintrag.id));
     expect(ldJson(reihe)).toHaveLength(erwartet.length);
     // Keine leere Spalte: unter vier Motiven drei Spalten am Desktop.
     expect(reihe).toContain(erwartet.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3');
-    expect(renderToStaticMarkup(<MotivReihe seite="/schliessanlagen" anker={['gibt-es-nicht']} />)).toBe('');
+    expect(renderToStaticMarkup(<MotivReihe seite="/elektronische-zutrittsloesungen" anker={['gibt-es-nicht']} />)).toBe('');
   });
 });

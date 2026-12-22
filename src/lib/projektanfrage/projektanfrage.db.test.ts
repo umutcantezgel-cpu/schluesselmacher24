@@ -58,8 +58,8 @@ describe('Projektanfragen in der Datenbank (B28-OBJEKT-01)', () => {
     }
     expect(vorgang!.payload.quelle).toBe(SCHLIESSANLAGE_QUELLE);
     const titel = vorgang!.summary.map((s) => s.title);
-    expect(titel).toContain('Schließmatrix: Türen und Gruppen');
-    expect(titel).toContain('10. Service');
+    expect(titel).toContain('Schließmatrix: Türen und Schlüssel');
+    expect(titel).toContain('8. Service');
     expect(vorgang!.uploads.map((u) => [u.category, u.fileName])).toEqual(SCHLIESSANLAGE_UPLOADS.map((u) => [u.category, u.fileName]));
   });
 

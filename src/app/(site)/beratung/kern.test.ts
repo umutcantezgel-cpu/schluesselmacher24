@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  BERATUNGS_WUENSCHE,
   THEMEN,
   INITIAL,
   beratungZusammenfassung,
@@ -24,6 +25,19 @@ function daten(aenderungen: Partial<BeratungDaten> = {}): BeratungDaten {
     ...aenderungen,
   };
 }
+
+describe('Auswahl (REQ-45)', () => {
+  it('führt Schließanlagen als Thema, „Etwas anderes“ bleibt am Ende', () => {
+    expect(THEMEN.slice(-2)).toEqual(['Schließanlagen', 'Etwas anderes']);
+  });
+
+  it('bietet Rückruf, Hauptstelle, vor Ort, Telefon und das kostenpflichtige Gespräch, jeden Weg mit Erklärung', () => {
+    expect(BERATUNGS_WUENSCHE.map((w) => w.wert)).toEqual(['rueckruf', 'werkstatt', 'vor-ort', 'telefon', 'ausfuehrlich']);
+    expect(INITIAL.beratung).toBe('rueckruf');
+    for (const w of BERATUNGS_WUENSCHE) expect(w.text, w.wert).toBeTruthy();
+    expect(BERATUNGS_WUENSCHE.find((w) => w.wert === 'telefon')?.text).toContain('keine ausführliche Planung');
+  });
+});
 
 describe('schrittGueltig · anliegen', () => {
   it('ist gültig mit Thema und Beschreibung', () => {
@@ -109,6 +123,15 @@ describe('beratungZusammenfassung', () => {
     expect(zeile('Beschreibung')).toBe(BESCHREIBUNG_OK);
     expect(zeile('Fotos')).toBe('keine');
     expect(beratungZusammenfassung(daten(), 2)[0].rows.find((r) => r.label === 'Fotos')?.value).toBe('2 Datei(en)');
+  });
+
+  it('nennt die gewünschte Beratung, ohne Wahl und bei unbekanntem Wert den Rückruf (REQ-45)', () => {
+    const wunsch = (aenderungen: Partial<BeratungDaten> = {}) =>
+      beratungZusammenfassung(daten(aenderungen))[0].rows.find((r) => r.label === 'Gewünschte Beratung')?.value;
+    expect(wunsch()).toBe('Rückruf zu meinem Anliegen');
+    expect(wunsch({ beratung: 'telefon' })).toBe('Telefonische Beratung zu den Systemen');
+    expect(wunsch({ beratung: 'ausfuehrlich' })).toBe('Ausführliches Beratungsgespräch, kostenpflichtig');
+    expect(wunsch({ beratung: 'gibt-es-nicht' as never })).toBe('Rückruf zu meinem Anliegen');
   });
 
   it('zeigt Telefon und Zeitfenster und kennt keinen Antwortweg', () => {

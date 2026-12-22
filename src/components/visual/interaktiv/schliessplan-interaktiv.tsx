@@ -1,12 +1,12 @@
 'use client';
 
-import { useId, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useMemo, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 
 import { SchliessplanGrafik, schliessplanSchluessel } from '@/components/visual/generators/schliessplan';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { cn } from '@/lib/cn';
 
-import { alleTueren, naechsterIndex, schliessBeschreibung, tuerBeschreibung, tuerName, type PlanSchluessel } from './auswahl';
+import { alleTueren, legende, naechsterIndex, schliessBeschreibung, tuerBeschreibung, tuerName } from './auswahl';
 
 export type SchliessSystem = 'gleichschliessung' | 'zentral' | 'haupt' | 'generalhaupt';
 
@@ -17,7 +17,7 @@ const SYSTEM_NAMEN: Record<SchliessSystem, string> = {
   generalhaupt: 'Generalhauptschlüsselanlage',
 };
 
-/* Reiter der Systeme: volle Bezeichnung, inhaltsbreit; mobil als Leiste mit Anschnitt, ab sm als 2×2-Feld. */
+/* Reiter der Systeme: volle Bezeichnung. Mobil als Leiste mit Anschnitt, zwei Systeme untereinander; ab sm zwei Spalten. */
 const segment =
   'inline-flex min-h-touch shrink-0 snap-start items-center justify-center whitespace-nowrap rounded-md border px-3 text-small font-semibold transition-colors duration-quick ease-standard';
 /* Wählknöpfe für Schlüssel und Tür: inhaltsbreit, Kürzel in Mono, rechteckig (K-005). */
@@ -25,6 +25,12 @@ const chip =
   'inline-flex min-h-touch min-w-touch items-center justify-center rounded-md border px-3 font-mono text-small font-semibold tabular-nums transition-colors duration-quick ease-standard';
 const chipAn = 'border-area bg-area-soft text-area-strong';
 const chipAus = 'border-border-strong bg-surface text-foreground-muted hover:border-area hover:text-foreground';
+
+/** Ein Schlüssel oder eine Tür im Plan. */
+interface Auswahl {
+  art: 'schluessel' | 'tuer';
+  kennung: string;
+}
 
 /** Reiterinhalt eines Systems unter dem Plan: Texte, keine Funktionen (reine Daten vom Server). */
 export interface SchliessDetail {
@@ -61,6 +67,7 @@ export interface SchliessplanInteraktivProps {
  * Großer Moment der Schließanlagen (B-14): Wer einen Schlüssel wählt, sieht alle
  * Türen, die er schließt; wer eine Tür wählt, sieht alle Schlüssel, die sie
  * öffnen. Dieselbe Aussage steht als Text für Screenreader in einer Live-Region.
+ * Mit der Maus genügt das Zeigen (Vorschau), Tippen und Tastatur wählen fest (REQ-41).
  */
 export function SchliessplanInteraktiv({
   systeme = ['gleichschliessung', 'zentral', 'haupt', 'generalhaupt'],
@@ -72,11 +79,14 @@ export function SchliessplanInteraktiv({
 }: SchliessplanInteraktivProps) {
   const id = useId();
   const [system, setSystem] = useState<SchliessSystem>(systeme.includes(anfang) ? anfang : systeme[0]);
-  const [auswahl, setAuswahl] = useState<{ art: 'schluessel' | 'tuer'; kennung: string } | null>(null);
+  const [gewaehlt, setGewaehlt] = useState<Auswahl | null>(null);
+  const [vorschau, setVorschau] = useState<Auswahl | null>(null);
+  const auswahl = vorschau ?? gewaehlt;
 
   const basis = useMemo(() => ({ system, tueren, gruppen }), [system, tueren, gruppen]);
   const schluessel = useMemo(() => schliessplanSchluessel(basis), [basis]);
   const tuerListe = useMemo(() => alleTueren(schluessel), [schluessel]);
+  const abkuerzungen = legende(schluessel);
 
   /* Türnummern stehen im Plan (für beide Fassungen). */
   const params = {
@@ -98,7 +108,8 @@ export function SchliessplanInteraktiv({
 
   const systemWaehlen = (neu: SchliessSystem) => {
     setSystem(neu);
-    setAuswahl(null);
+    setGewaehlt(null);
+    setVorschau(null);
   };
 
   const systemTaste = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -110,32 +121,19 @@ export function SchliessplanInteraktiv({
   };
 
   /* Wählknöpfe sind inhaltsbreit und bleiben in einer Reihe mit Umbruch; kein Raster, kein Einzelchip-Zwang. */
-  const schluesselChip = (s: PlanSchluessel) => {
-    const an = auswahl?.art === 'schluessel' && auswahl.kennung === s.kennung;
+  const wahlChip = (ziel: Auswahl, text: string) => {
+    const an = gewaehlt?.art === ziel.art && gewaehlt.kennung === ziel.kennung;
     return (
       <button
-        key={s.kennung}
+        key={ziel.kennung}
         type="button"
         aria-pressed={an}
-        onClick={() => setAuswahl(an ? null : { art: 'schluessel', kennung: s.kennung })}
+        onClick={() => setGewaehlt(an ? null : ziel)}
+        onPointerEnter={(event: PointerEvent) => event.pointerType === 'mouse' && setVorschau(ziel)}
+        onPointerLeave={() => setVorschau(null)}
         className={cn(chip, 'sm24-bestaetigen relative', an ? chipAn : chipAus)}
       >
-        {s.kuerzel}
-      </button>
-    );
-  };
-
-  const tuerChip = (t: string) => {
-    const an = auswahl?.art === 'tuer' && auswahl.kennung === t;
-    return (
-      <button
-        key={t}
-        type="button"
-        aria-pressed={an}
-        onClick={() => setAuswahl(an ? null : { art: 'tuer', kennung: t })}
-        className={cn(chip, 'sm24-bestaetigen relative', an ? chipAn : chipAus)}
-      >
-        {tuerName(t)}
+        {text}
       </button>
     );
   };
@@ -146,7 +144,12 @@ export function SchliessplanInteraktiv({
         <div
           role="tablist"
           aria-label="Art der Schließanlage"
-          className="-mx-rand flex gap-2 overflow-x-auto overscroll-x-contain px-rand py-1 scroll-px-rand sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 sm:scroll-px-0"
+          className={cn(
+            'gap-2 sm:grid-cols-2',
+            systeme.length <= 2
+              ? 'grid'
+              : '-mx-rand flex overflow-x-auto overscroll-x-contain px-rand py-1 scroll-px-rand sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:py-0 sm:scroll-px-0',
+          )}
         >
           {systeme.map((s, index) => (
             <button
@@ -190,19 +193,21 @@ export function SchliessplanInteraktiv({
           <fieldset className="min-w-0">
             <legend className="font-mono text-caption uppercase tracking-label text-foreground-muted">Schlüssel wählen</legend>
             <div className="mt-3 flex flex-wrap gap-2">
-              {schluessel.map((s) => schluesselChip(s))}
+              {schluessel.map((s) => wahlChip({ art: 'schluessel', kennung: s.kennung }, s.kuerzel))}
             </div>
+            {abkuerzungen && <p className="mt-3 text-small text-foreground-muted">{abkuerzungen}</p>}
           </fieldset>
 
           <fieldset className="min-w-0">
             <legend className="font-mono text-caption uppercase tracking-label text-foreground-muted">Tür wählen</legend>
             <div className="mt-3 flex flex-wrap gap-2">
-              {tuerListe.map((t) => tuerChip(t))}
+              {tuerListe.map((t) => wahlChip({ art: 'tuer', kennung: t }, tuerName(t)))}
             </div>
           </fieldset>
         </div>
 
-        <p aria-live="polite" className="min-h-touch border-l-2 border-area pl-4 text-body text-foreground">
+        {/* Platz für zwei Zeilen: Beim Zeigen mit der Maus springt der Inhalt darunter nicht. */}
+        <p aria-live="polite" className="min-h-14 border-l-2 border-area pl-4 text-body text-foreground">
           {ansage}
         </p>
 

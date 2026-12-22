@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { defaults } from '@/lib/data/defaults';
 import { erklaertexteMitStandard } from '@/lib/data/systemerklaerungen';
 
-import { ErweiterbareAnlage, LOCK_SYSTEMS, SystemVergleich, schliesssystemeMit, systemName, systemReiter } from './system-erklaerung';
+import { ErweiterbareAnlage, LOCK_SYSTEMS, SystemVergleich, gezeigteSysteme, schliesssystemeMit, systemName, systemReiter } from './system-erklaerung';
 
 /*
  * Schließsysteme auf /schliessanlagen (Paket FA-INHALT-06): Texte aus der Datenschicht, Kürzel und Zeichnungen
@@ -48,6 +48,23 @@ describe('Systeme aus Daten und Code', () => {
       expect(s.figure.visual?.generator, s.id).toBe('schliessplan');
       expect(s.info.figure?.motif, s.id).toMatch(/^Schemazeichnung/);
     }
+  });
+
+  it('die Seite zeigt nur HS, GHS und die erweiterbare Anlage; der Admin behält alle fünf Texte (REQ-41)', () => {
+    expect(LOCK_SYSTEMS.map((s) => s.id)).toEqual(['gleichschliessung', 'z', 'hs', 'ghs', 'erweiterbar']);
+    const gezeigt = gezeigteSysteme(LOCK_SYSTEMS);
+    expect(gezeigt.map((s) => s.id)).toEqual(['hs', 'ghs', 'erweiterbar']);
+    expect(Object.keys(systemReiter(gezeigt))).toEqual(['haupt', 'generalhaupt']);
+    const vergleich = renderToStaticMarkup(<SystemVergleich systeme={gezeigt} />);
+    expect(vergleich).not.toMatch(/Gleichschließung|Zentralschlossanlage/);
+    expect(text(vergleich)).toContain('Hauptschlüsselanlage, Generalhauptschlüsselanlage und erweiterbare Anlage im Vergleich');
+  });
+
+  it('die erweiterbare Anlage sagt überall denselben Satz zur späteren Erweiterung (REQ-43l)', () => {
+    const erweiterbar = LOCK_SYSTEMS.find((s) => s.id === 'erweiterbar')!;
+    expect(erweiterbar.explanation).toContain('Die Schließanlage kann immer nach System bis zu einem gewissen Grad erweitert werden.');
+    expect(erweiterbar.bullets).toContain('Am besten schon bei der Planung mitdenken');
+    expect(JSON.stringify(LOCK_SYSTEMS)).not.toMatch(/zu Beginn festgelegt|neu aufgebaut/);
   });
 
   it('ein gepflegter Name behält Kürzel und Zeichnung aus dem Code', () => {

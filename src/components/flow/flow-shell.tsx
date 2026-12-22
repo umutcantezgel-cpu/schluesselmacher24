@@ -21,6 +21,8 @@ export interface FlowShellProps<T extends object> {
   title: string;
   /** Beschriftung der Schaltfläche im letzten Schritt. */
   submitLabel?: string;
+  /** Beschriftung von „Weiter“ in diesem Schritt, etwa „Fertig, weiter“ nach einer Liste (REQ-43g). */
+  weiterLabel?: ReactNode;
   onSubmit?: () => void;
   submitting?: boolean;
   /** Hinweis, warum es gerade nicht weitergeht. */
@@ -176,6 +178,7 @@ export function FlowShell<T extends object>({
   flow,
   title,
   submitLabel = 'Absenden',
+  weiterLabel = 'Weiter',
   onSubmit,
   submitting = false,
   blockedHint,
@@ -562,7 +565,7 @@ export function FlowShell<T extends object>({
                   disabled={!weiterFrei}
                   aria-describedby={gesperrtHinweis ? hinweisId : undefined}
                 >
-                  Weiter
+                  {weiterLabel}
                   <GlyphPfeilRechts size={18} />
                 </Button>
               )}

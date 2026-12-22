@@ -7,7 +7,7 @@ import { formatCents } from '@/lib/format';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
-import { GZ_KONFIGURATOR_PFAD, SCHLIESSPLAN_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
+import { GZ_KONFIGURATOR_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
 import { abPreisJeSystem } from '../shop/kategorie-weg';
 
 /* Artikelübersicht (FA-INHALT-03I, L-17): Direktkauf in Kopfzeile, Unterzeile und Abschnitt nur mit
@@ -227,7 +227,6 @@ describe('Artikelübersicht', () => {
       'BKS PZ 88 mit Gefahrenfunktion',
       'Gleichschließende Zylinder',
       'Gleichschließende Zylinder mit Gefahrenfunktion',
-      'Schließplan selbst anlegen',
       MAGTEC_POSITION.einzel.label,
       MAGTEC_POSITION.sperr.label,
     ]) {
@@ -237,7 +236,6 @@ describe('Artikelübersicht', () => {
       PZ88_POSITION.einzel.konfigurator,
       PZ88_POSITION.sperr.konfigurator,
       GZ_KONFIGURATOR_PFAD,
-      SCHLIESSPLAN_PFAD,
       MAGTEC_POSITION.einzel.konfigurator,
       MAGTEC_POSITION.sperr.konfigurator,
     ]) {

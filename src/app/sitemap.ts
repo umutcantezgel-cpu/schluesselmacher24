@@ -99,7 +99,6 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   { path: '/abus-magtec/gleichschliessend', priority: 0.6 },
   { path: '/schliessanlagen', priority: 0.8 },
   { path: '/schliessanlagen/konfigurator', priority: 0.7 },
-  { path: '/schliessanlagen/konfigurator/schliessplan', priority: 0.7 },
   { path: '/elektronische-zutrittsloesungen', priority: 0.8 },
   // Objektseiten (B28-OBJEKT-02): Hotels, Klinik und Pflege, Behörden und Verwaltung, Gewerbe; Pfade aus den Seitendaten.
   ...ZUTRITT_OBJEKTE.map((objekt) => ({ path: objekt.href, priority: 0.7 })),

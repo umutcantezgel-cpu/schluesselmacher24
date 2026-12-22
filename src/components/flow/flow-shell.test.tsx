@@ -112,6 +112,15 @@ describe('FlowShell', () => {
     expect(fortschrittText({ steps, stepIndex: 2, stepCount: 3, step: steps[2] })).toBe('Schritt 2 von 2: Fotos');
   });
 
+  it('REQ-43g: „Weiter“ ist der Standard, ein Listenschritt darf ihn benennen', () => {
+    expect(rahmen()).toMatch(/>Weiter<svg/);
+    const html = rahmen({ weiterLabel: 'Fertig, weiter' });
+    expect(html).toMatch(/>Fertig, weiter<svg/);
+    expect(html).not.toMatch(/>Weiter</);
+    // Im letzten Schritt gilt weiter die Beschriftung zum Absenden.
+    expect(rahmen({ weiterLabel: 'Fertig, weiter' }, 2)).not.toContain('Fertig, weiter');
+  });
+
   it('der gesperrte Knopf nennt den Hinweis des Formulars und ist mit ihm verknüpft', () => {
     const html = rahmen({ blockedHint: 'Bitte tragen Sie die Marke ein.' }, 1, { canContinue: false });
     const id = html.match(/<p id="([^"]+)" data-gesperrt-hinweis="true"[^>]*>Bitte tragen Sie die Marke ein\.<\/p>/)?.[1];

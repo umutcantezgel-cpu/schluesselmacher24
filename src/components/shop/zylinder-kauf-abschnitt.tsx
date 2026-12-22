@@ -6,11 +6,10 @@ import { fotoDerStelle, mitFoto, type Bildstellenfotos } from '@/components/ui/b
 import { HINWEIS_ZYLINDER, abPreisJeSystem, abPreisKatalog, zeigtZylinderSysteme } from '@/app/(site)/shop/kategorie-weg';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
-import { aktiveHersteller } from '@/lib/cylinder-rules';
 import { getAbusMagtec, getBildstellen, getBksPz88, getCollection, getShopKategorien } from '@/lib/data';
 import { cn } from '@/lib/cn';
 import { formatCents } from '@/lib/format';
-import { SCHLIESSPLAN_HREF, type MenueKaufwege } from '@/lib/navigation';
+import type { MenueKaufwege } from '@/lib/navigation';
 import { SYSTEM_BILD, kategorieBildId } from '@/lib/shop/kategorie-bild';
 import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import type { CylinderCatalog } from '@/lib/types';
@@ -46,7 +45,6 @@ export type Zylinderkaufweg =
   | 'bks-gefahrenfunktion'
   | 'gz'
   | 'gz-gefahrenfunktion'
-  | 'schliessplan'
   | 'magtec-einzel'
   | 'magtec-gleich';
 
@@ -61,13 +59,10 @@ export const ARTIKEL_KAUFWEGE: readonly Zylinderkaufweg[] = [
   'bks-gefahrenfunktion',
   'gz',
   'gz-gefahrenfunktion',
-  'schliessplan',
   'magtec-einzel',
   'magtec-gleich',
 ];
 
-/** Ziel des Schließplan-Planers: Eine Sperrschließung geht dort mit Preis in den Warenkorb. */
-export const SCHLIESSPLAN_PFAD = SCHLIESSPLAN_HREF;
 /** Ziel des Konfigurators für gleichschließende Zylinder. */
 export const GZ_KONFIGURATOR_PFAD = '/gleichschliessende-zylinder/konfigurator';
 
@@ -83,11 +78,11 @@ export interface Kaufkarte {
   titel: string;
   href: string;
   text: string;
-  /** Ab-Preis in Cent; ohne Betrag (Schließplan, ABUS Magtec ohne Freigabe) steht keiner da. */
+  /** Ab-Preis in Cent; ohne Betrag (ABUS Magtec ohne Freigabe) steht keiner da. */
   ab: number | null;
-  /** Führt der Weg heute mit Preis in den Warenkorb (oder in den Plan, der es tut)? Falsch nur ohne freigegebene Preise. */
+  /** Führt der Weg heute mit Preis in den Warenkorb? Falsch nur ohne freigegebene Preise. */
   bestellbar: boolean;
-  /** Satz in der Kaufzone statt eines Betrags: solange der Weg nicht bestellbar ist oder (Schließplan) keinen Betrag hat. */
+  /** Satz in der Kaufzone statt eines Betrags, solange der Weg nicht bestellbar ist. */
   hinweis?: string;
   bildId?: string;
   handlung: string;
@@ -187,24 +182,6 @@ export function kaufkarten(
           },
         ];
       }
-      case 'schliessplan':
-        // Der Preis entsteht erst im Plan; ohne bestellbare Bauform gäbe es nur eine Anfrage, also keine Karte.
-        // Führt der Katalog Hersteller, macht der Planer aus jedem Plan ein Angebot (preisFuerPlan): keine Karte.
-        if (gzAb === null || aktiveHersteller(katalog).length > 0) return [];
-        return [
-          {
-            weg,
-            titel: 'Schließplan selbst anlegen',
-            href: SCHLIESSPLAN_PFAD,
-            text: 'Schließt jeder Schlüssel jede Tür, geht der Plan mit Preis in den Warenkorb.',
-            ab: null,
-            bestellbar: true,
-            // Die Anfrage-Bedingung steht sichtbar in der Kaufzone statt im Fließtext (A-164, Kaufweg SS-04).
-            hinweis: 'Eine Anlage mit Ebenen wird eine Anfrage.',
-            bildId: 'K08',
-            handlung: 'Plan anlegen',
-          },
-        ];
       case 'magtec-einzel':
       case 'magtec-gleich': {
         if (!magtec) return [];
@@ -253,14 +230,13 @@ export interface Kaufdaten {
 }
 
 /**
- * Kaufwege für das Menü (A-119, V-01): BKS PZ 88 und der Schließplan stehen dort nur, wenn ihre Kaufkarten
+ * Kaufwege für das Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 stehen dort nur, wenn ihre Kaufkarten
  * erscheinen würden, also bei sichtbarer Zylinder-Kategorie und unter den Regeln von `kaufkarten()`. Rein.
  */
 export function menueKaufwege(daten: Pick<Kaufdaten, 'zeigen' | 'bks' | 'katalog' | 'magtec'>): MenueKaufwege {
-  if (!daten.zeigen) return { bks: false, schliessplan: false, magtec: false };
+  if (!daten.zeigen) return { bks: false, magtec: false };
   return {
     bks: kaufkarten(['bks-einzel', 'bks-sperr'], daten).length > 0,
-    schliessplan: kaufkarten(['schliessplan'], daten).length > 0,
     // A-121: ABUS Magtec.1500 nur bestellbar, nie als Karte „Bald bestellbar“ im Menü.
     magtec: kaufkarten(['magtec-einzel', 'magtec-gleich'], daten).some((karte) => karte.bestellbar),
   };

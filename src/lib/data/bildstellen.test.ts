@@ -120,7 +120,10 @@ describe('Liste ↔ Code: keine verwaisten Schlüssel', () => {
 
   it('Client-Bausteine bekommen genau die Fotos ihrer Bildstellen (fotosFuer auf der Seite)', () => {
     const CLIENT: Array<{ datei: string; seite: string }> = [
-      { datei: 'src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx', seite: 'src/app/(site)/schliessanlagen/konfigurator/page.tsx' },
+      ...['kundentyp-objekt', 'bestand-erweiterung', 'berechtigungen'].map((schritt) => ({
+        datei: `src/app/(site)/schliessanlagen/konfigurator/schritte/${schritt}.tsx`,
+        seite: 'src/app/(site)/schliessanlagen/konfigurator/page.tsx',
+      })),
       { datei: 'src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx', seite: 'src/app/(site)/sicherheitstechnik/sicherheitscheck/page.tsx' },
       { datei: 'src/app/(site)/warenkorb/warenkorb-ansicht.tsx', seite: 'src/app/(site)/warenkorb/page.tsx' },
       { datei: 'src/app/(site)/autoschluessel/anfrage/assistent.tsx', seite: 'src/app/(site)/autoschluessel/anfrage/page.tsx' },

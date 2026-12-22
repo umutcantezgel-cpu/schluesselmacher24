@@ -209,7 +209,12 @@ export function baueIndex(quellen: SucheQuellen): SucheEintrag[] {
     eintraege.push(eintrag(kategorie.name, 'Produkte', href, [kategorie.beschreibung], { typ: 'Kategorie' }));
   }
 
-  // Produkte: die Zylindersysteme und der Schließplan (Plan „Direkt kaufen“ 12/2026), nur solange der Shop die
+  // Leistungen: Wer „Schließplan“ sucht, landet im Konfigurator für Schließanlagen (REQ-36), auch ohne Zylinder im Shop.
+  eintraege.push(
+    eintrag('Schließanlage konfigurieren', 'Leistungen', '/schliessanlagen/konfigurator', ['Schließplan', 'Hauptschlüsselanlage', 'Generalhauptschlüsselanlage'], { typ: 'Leistung' }),
+  );
+
+  // Produkte: die Zylindersysteme (Plan „Direkt kaufen“ 12/2026), nur solange der Shop die
   // Zylinder zeigt (sichtbare Konfigurator-Kategorie, wie `zeigtZylinderSysteme`). Wer „bks“, „abus“ oder
   // „profilzylinder“ sucht, landet so beim Kaufweg. Texte aus den Positionsdaten, keine Preise.
   if (sichtbar.some((k) => !k.eltern && k.art === 'konfigurator' && k.ziel.startsWith('/gleichschliessende-zylinder'))) {
@@ -218,7 +223,6 @@ export function baueIndex(quellen: SucheQuellen): SucheEintrag[] {
     eintraege.push(eintrag(PZ88_POSITION.einzel.label, 'Produkte', PZ88_POSITION.einzel.konfigurator, [PZ88_POSITION.einzel.kurz, ...zylinder], { typ: 'Kategorie' }));
     eintraege.push(eintrag(PZ88_POSITION.sperr.label, 'Produkte', PZ88_POSITION.sperr.konfigurator, [PZ88_POSITION.sperr.kurz, 'Gleichschließend'], { typ: 'Kategorie' }));
     eintraege.push(eintrag('ABUS Magtec.1500', 'Produkte', '/abus-magtec', [MAGTEC_POSITION.einzel.label, MAGTEC_POSITION.sperr.label], { typ: 'Kategorie' }));
-    eintraege.push(eintrag('Schließplan selbst anlegen', 'Produkte', '/schliessanlagen/konfigurator/schliessplan', ['Schließplan', 'Gleichschließung', 'Sperrschließung'], { typ: 'Kategorie' }));
   }
 
   // Produkte: öffentliche Standardartikel (A-110, P8). Beispiel-Artikel erscheinen nie. Suchtext: Name,

@@ -80,7 +80,7 @@ Setzen Sie ihn, solange ein Preis nicht geprüft ist. Dann:
 
 - lässt sich keine Zusammenstellung mit diesem Eintrag bestellen, auch nicht aus einem älteren Warenkorb; die Kasse nennt dann den Weg über den Konfigurator in die Anfrage;
 - zeigt die Seite `/gleichschliessende-zylinder` bei diesem Eintrag „Preis auf Anfrage“ statt eines Betrags;
-- zeigt der Konfigurator beim Eintrag „Preis auf Anfrage“ und in Summen „auf Anfrage“. Am Ende gibt es keinen Knopf „In den Warenkorb“, sondern den Knopf und den Link **Zusammenstellung als Anfrage schicken**. Beide führen in den Schließplan-Planer, mit Zylindern, Maßen, Schlüsseln, Ziehschutz, Erweiterung, den übrigen Optionen (etwa Sicherungskarte) und dem gewählten Hersteller. Dort schickt der Kunde seine Zylinder als Anfrage und bekommt von uns ein Angebot. Ist die Zusammenstellung zu groß für einen Link, führt er in die allgemeine Anfrage, und der Kunde nennt seine Angaben dort selbst;
+- zeigt der Konfigurator beim Eintrag „Preis auf Anfrage“ und in Summen „auf Anfrage“. Am Ende gibt es keinen Knopf „In den Warenkorb“, sondern den Knopf und den Link **Zusammenstellung als Anfrage schicken**. Beide führen in die allgemeine Anfrage (`/service-und-termin/anfrage`). Die Zusammenstellung geht nicht mit: Der Kunde nennt Bauform, Maße, Anzahl und Optionen dort selbst und bekommt von uns ein Angebot;
 - bleibt der eingetragene Preis unverändert stehen.
 
 Beim Schlüsselpreis greift der Haken nur, wenn der Kunde mehr Schlüssel wählt, als inklusive sind. Sobald der Preis bestätigt ist, Haken entfernen und speichern; danach ist alles wieder bestellbar.
@@ -95,7 +95,7 @@ Beim Schlüsselpreis greift der Haken nur, wenn der Kunde mehr Schlüssel wählt
 
 1. `/gleichschliessende-zylinder` öffnen: Stimmen die Hersteller im Bereich „Systeme, mit denen wir arbeiten“?
 2. Den Konfigurator durchgehen, mindestens zwei Positionen mit verschiedenen Maßen, und die Summe mit Ihrer Preisliste vergleichen.
-3. Bei gesetztem Haken **Preis nicht bestätigt**: Die Zusammenfassung zeigt „auf Anfrage“ und den Link **Zusammenstellung als Anfrage schicken**; statt „In den Warenkorb“ steht unten der Knopf **Zusammenstellung als Anfrage schicken**. Im Schließplan-Planer stehen danach dieselben Türen, Optionen und der Hersteller.
+3. Bei gesetztem Haken **Preis nicht bestätigt**: Die Zusammenfassung zeigt „auf Anfrage“ und den Link **Zusammenstellung als Anfrage schicken**; statt „In den Warenkorb“ steht unten der Knopf **Zusammenstellung als Anfrage schicken**. Beide führen in die allgemeine Anfrage; der Hinweis daneben bittet den Kunden, Bauform, Maße und Anzahl dort zu nennen.
 
 ## 8. So bedient der Kunde den Konfigurator
 

@@ -1,4 +1,5 @@
 import type { AccordionItem } from '@/components/ui/accordion';
+import { LIEFERZEIT_LANG } from '@/lib/projektanfrage/schliessanlage-daten';
 
 /**
  * Fragen der Seite /schliessanlagen; gilt, solange in der Datenschicht keine Fragen gepflegt sind.
@@ -7,7 +8,7 @@ import type { AccordionItem } from '@/components/ui/accordion';
  */
 export const SCHLIESSANLAGEN_FAQ: AccordionItem[] = [
   {
-    question: 'Muss ich die Abkürzungen Z, HS und GHS kennen, bevor ich anfrage?',
+    question: 'Muss ich Abkürzungen wie HS und GHS kennen, bevor ich anfrage?',
     answer:
       'Nein. Im Konfigurator beschreiben Sie Ihr Objekt und wer welche Tür öffnen soll. Daraus '
       + 'machen wir einen Vorschlag für das passende System und besprechen ihn mit Ihnen.',
@@ -22,23 +23,27 @@ export const SCHLIESSANLAGEN_FAQ: AccordionItem[] = [
   {
     question: 'Kann ich eine Anlage später erweitern?',
     answer:
-      'Das entscheidet sich bei der Planung. Sieht der Schließplan Reserven für weitere Türen und '
-      + 'Nutzer vor, lassen sich später Schließstellen ergänzen. Sagen Sie uns deshalb im '
-      + 'Konfigurator, was Sie in den nächsten Jahren vorhaben.',
+      'Ja. Die Schließanlage kann immer nach System bis zu einem gewissen Grad erweitert werden. '
+      + 'Sagen Sie uns im Konfigurator, was Sie in den nächsten Jahren vorhaben, dann planen wir '
+      + 'Reserven ein.',
   },
   {
     question: 'Ich habe schon eine Anlage. Können Sie sie ergänzen?',
     answer:
       'Das hängt vom vorhandenen System und vom Nachweis ab. Geben Sie im Konfigurator Hersteller, '
-      + 'System und Sicherungskarte an, soweit Sie sie kennen. Laden Sie vorhandene Pläne oder '
-      + 'Fotos hoch. Wir prüfen dann, was möglich ist.',
+      + 'System und Sicherungskarte an, soweit Sie sie kennen. Laden Sie Ihren alten Schließplan '
+      + 'hoch, wenn Sie ihn haben. Wir prüfen dann, was möglich ist.',
   },
   {
     question: 'Wie kommt der Preis zustande?',
     answer:
       'Eine Schließanlage wird nach Ihrem Schließplan gefertigt. Preis und Aufwand hängen von der '
       + 'Zahl der Schließstellen, Schlüssel und Ebenen ab. Deshalb nennen wir einen Betrag erst '
-      + 'nach der Erfassung und nicht vorab auf der Seite.',
+      + 'nach der Erfassung und nicht vorab auf der Seite. Die Sicherungskarte ist ohne Aufpreis dabei.',
+  },
+  {
+    question: 'Wie lange dauert es bis zur Lieferung?',
+    answer: LIEFERZEIT_LANG,
   },
   {
     question: 'Brauchen alle Türen denselben Zylinder?',

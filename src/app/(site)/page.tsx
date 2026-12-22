@@ -27,7 +27,6 @@ import { BandDunkel } from '@/components/layout/band-dunkel';
 import { LADEBEWEGUNG, StartHero } from '@/components/start/start-hero';
 import { EingangVorhang } from '@/components/start/eingang-vorhang';
 import { DirektBestellen } from '@/components/start/direkt-bestellen';
-import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { Bildkarte } from '@/components/ui/bildkarte';
@@ -248,7 +247,6 @@ export default async function HomePage() {
         codeAb={codeAb}
         artikel={sofortArtikel}
         gzAb={abPreisKatalog(zylinderKatalog)}
-        schliessplan={kaufkarten(['schliessplan'], { bks, katalog: zylinderKatalog })[0]}
       />
 
       {/* Autoschlüssel und Fahrzeugklassen mit Ablauf, Eckdaten und Nachweis (Dokument 08, Abschnitt 7) */}
@@ -435,6 +433,10 @@ export default async function HomePage() {
             <p className="mt-3 max-w-measure text-lead text-foreground-muted">
               Für Schließanlagen, elektronische Zutrittslösungen und Sicherheitstechnik fragen wir Ihren Bedarf Schritt für
               Schritt ab. Am Ende steht eine Zusammenfassung. Daraus erstellen wir Ihr Angebot.
+            </p>
+            {/* Aussage des Inhabers aus dem Meeting vom 21.12.2026 (REQ-46); nur Text, keine Strukturdaten. */}
+            <p className="mt-3 max-w-measure text-body text-foreground-muted">
+              Große Projekte planen wir auf Wunsch gemeinsam mit den Werken von BKS und ABUS.
             </p>
             <ul className="mt-6 space-y-3">
               {[

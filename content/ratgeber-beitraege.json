@@ -15,26 +15,26 @@
             "content/lexikon.json#schliessanlage",
             "content/ratgeber-vertiefung.json#welche-schliessanlage-passt",
             "content/berater/themen/schliessanlagen-konfigurator.md",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/berechtigungen.tsx"
           ]
         },
         {
           "heading": "Bereiche und Schließstellen vor dem Plan zählen",
           "text": "Der Konfigurator fragt nach Gebäuden, Liegenschaften und Bereichen. Ein Bereich ist ein Teil des Objekts, der zusammengehört, zum Beispiel Wohnung, Etage, Abteilung, Werkstatt, Lager oder Außenanlage. Bereiche helfen später beim Aufbau der Ebenen. Eine Liegenschaft ist ein Grundstück mit allem, was darauf steht. Ein Einfamilienhaus mit Garage ist eine Liegenschaft, zwei Häuser an verschiedenen Adressen sind zwei. Zählen Sie danach die Schließstellen. Eine Schließstelle ist jede Stelle, an der geschlossen wird, also ein Türzylinder, aber auch Briefkasten, Schrank oder Vorhangschloss. Eine Tür mit zwei Zylindern zählt doppelt. Eine Schätzung genügt, die genaue Liste entsteht im nächsten Schritt.",
           "quelle": [
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/kundentyp-objekt.tsx",
             "content/berater/themen/schliessanlagen-konfigurator.md",
             "content/lexikon.json#schliessanlage"
           ]
         },
         {
           "heading": "Berechtigungsgruppen ersetzen Namen im Schließplan",
-          "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Büro, Werkstatt oder Reinigung. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. Gruppen lassen sich in Ebenen ordnen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel.",
+          "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Büro, Werkstatt oder Reinigung. Namen von Personen brauchen wir für den Schließplan nicht. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. Gruppen lassen sich in Ebenen ordnen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel.",
           "quelle": [
             "content/lexikon.json#berechtigungsgruppe",
             "content/lexikon.json#hauptschluessel",
             "content/berater/themen/schliessanlagen-konfigurator.md",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/liste.ts"
           ]
         },
         {
@@ -48,20 +48,21 @@
         },
         {
           "heading": "Reserven für Türen und Nutzer gehören in den Plan",
-          "text": "Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben. Fehlen diese Reserven, muss eine Anlage später unter Umständen neu aufgebaut werden. Dazu gehört die Zahl der Türen und Schließungen, die später noch dazukommen können. Bei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist.",
+          "text": "Die Schließanlage kann immer nach System bis zu einem gewissen Grad erweitert werden. Am besten denken Sie schon beim Schließplan an Reserven. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben. Dazu gehört die Zahl der Türen und Schließungen, die später noch dazukommen können. Sagen Sie uns im Konfigurator, was Sie in den nächsten Jahren vorhaben. Dann planen wir passende Reserven ein. Bei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist.",
           "quelle": [
             "content/lexikon.json#erweiterbarkeit",
             "content/systemerklaerungen.json#schliesssysteme",
             "content/ratgeber-vertiefung.json#welche-schliessanlage-passt",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/bestand-erweiterung.tsx"
           ]
         },
         {
           "heading": "Schlüsselzahl und Unterlagen vor der Anfrage festlegen",
-          "text": "Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Rechnen Sie Ersatzschlüssel und Vertretungen ein. Eine spätere Nachbestellung ist möglich, aber aufwendiger als die Fertigung in einem Zug. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne. Eine Handskizze mit eingezeichneten Türen genügt. Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt unter „Schließplan selbst anlegen“ Türen und Schlüssel an und kreuzt an, wer welche Tür schließt. Geht bei einer rein mechanischen Anlage ein Hauptschlüssel verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden.",
+          "text": "Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Rechnen Sie Ersatzschlüssel und Vertretungen ein. Eine spätere Nachbestellung ist möglich, aber aufwendiger als die Fertigung in einem Zug. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und bestehende Schließpläne. Eine Handskizze mit eingezeichneten Türen genügt. Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer vorab planen möchte, füllt unseren Schließplan zum Ausdrucken aus und kreuzt an, wer welche Tür öffnet. Geht bei einer rein mechanischen Anlage ein Hauptschlüssel verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden.",
           "quelle": [
             "content/berater/themen/schliessanlagen-konfigurator.md",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/berechtigungen.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/unterlagen-service.tsx",
             "content/lexikon.json#hauptschluessel"
           ]
         },
@@ -76,12 +77,20 @@
           ]
         },
         {
-          "heading": "Der Projektkonfigurator führt in Blöcken zur Anfrage",
-          "text": "Der Projektkonfigurator führt in Frageblöcken durch das Projekt. Er fragt nach Auftraggeber, Objekt und Standort, Gebäuden, Bereichen, Nutzern und Rollen, bestehender Anlage, Türen und Schließstellen, Berechtigungen, Anzahl der Schlüssel, Unterlagen sowie Montage und Zeitraum. Grobe Zahlen genügen, Sie können später noch korrigieren. Ihr Zwischenstand bleibt in diesem Browser erhalten. Am Ende steht eine Zusammenfassung mit Kontakt, die wir als Projektbericht übernehmen. Der Preis folgt mit dem Angebot zu Ihrem Schließplan. Die Werkstatt prüft den Plan und fertigt die Anlage. Ein anderes System als ABUS oder BKS wählen Sie mit „Noch offen“ und nennen Ihren Wunsch in den Hinweisen zum Service.",
+          "heading": "Der Projektkonfigurator führt Schritt für Schritt zur Anfrage",
+          "text": "Der Projektkonfigurator führt Schritt für Schritt durch das Projekt. Er fragt nach Auftraggeber und gewünschter Marke, Objekt und Standort, Gebäuden, Bereichen, bestehender Anlage und Erweiterung. Danach tragen Sie die Türen mit Bauform und Maßen ein und legen fest, welcher Schlüssel welche Tür öffnet. Zum Schluss folgen Unterlagen, Montage und Zeitraum. Grobe Zahlen genügen, Sie können später noch korrigieren. Ihr Zwischenstand bleibt in diesem Browser erhalten. Am Ende steht eine Zusammenfassung mit Kontakt, die wir als Projektbericht übernehmen. Der Preis folgt mit dem Angebot zu Ihrem Schließplan. Die Werkstatt prüft den Plan und fertigt die Anlage. Ein anderes System als ABUS oder BKS wählen Sie mit „Noch offen“ und nennen Ihren Wunsch in den Hinweisen zum Service.",
           "quelle": [
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/liste.ts",
             "content/berater/themen/schliessanlagen-konfigurator.md",
             "content/branchen.json#wohnungswirtschaft"
+          ]
+        },
+        {
+          "heading": "Mit dieser Lieferzeit können Sie rechnen",
+          "text": "Die Lieferzeit liegt in der Regel bei 2 bis 4 Wochen. Sie hängt von System, Größe der Anlage, Saison und Auslastung ab. Verbindlich nennen wir sie Ihnen mit dem Angebot. Gefertigt wird erst, wenn Sie den Schließplan freigegeben haben. Fragen Sie deshalb früh an, wenn ein Umzug oder eine Übergabe feststeht. So bleibt Zeit, den Plan in Ruhe zu prüfen.",
+          "quelle": [
+            "src/lib/projektanfrage/schliessanlage-daten.ts",
+            "src/lib/wege/naechste-schritte-listen.ts"
           ]
         },
         {
@@ -92,7 +101,7 @@
             "content/lexikon.json#berechtigungsnachweis",
             "content/lexikon.json#nachbestellung",
             "content/lexikon.json#geschuetztes-profil",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/bestand-erweiterung.tsx"
           ]
         }
       ],
@@ -126,7 +135,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-13T00:00:00.000Z"
+      "updatedAt": "2026-12-21T00:00:00.000Z"
     },
     {
       "id": "schliessanlage-mehrfamilienhaus",
@@ -137,7 +146,7 @@
       "body": [
         {
           "heading": "Die Zentralschlossanlage gibt jeder Partei einen eigenen Schlüssel",
-          "text": "Für Mehrfamilienhäuser ist die Zentralschlossanlage typisch, kurz Z. Sie passt auch zu Wohnanlagen mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht, einen Hauptschlüssel ebenfalls nicht. Weitere Parteien lassen sich ergänzen, wenn der Schließplan Reserven vorsieht.",
+          "text": "Für Mehrfamilienhäuser ist die Zentralschlossanlage typisch, kurz Z. Sie passt auch zu Wohnanlagen mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht, einen Hauptschlüssel ebenfalls nicht. Weitere Parteien lassen sich nach System bis zu einem gewissen Grad ergänzen. Reserven im Schließplan helfen dabei.",
           "quelle": [
             "content/lexikon.json#zentralschloss",
             "content/systemerklaerungen.json#schliesssysteme",
@@ -180,12 +189,20 @@
           ]
         },
         {
-          "heading": "Unterlagen mit Liste, Fotos und Schließplan bereitlegen",
-          "text": "Bereiten Sie diese Unterlagen vor. Die Anlage umfasst Haus, Keller und Wohnungen, dafür passt eine Zentralschlossanlage oder eine Hauptschlüsselanlage mit Schließplan. Die Liste der Türen mit Lage gehört dazu, etwa Haustür, Keller, Müllraum, Technik und Wohnungen. Fotos der eingebauten Zylinder helfen ebenso wie Grundrisse mit eingezeichneten Türen. Gibt es schon eine Anlage, legen Sie den Schließplan oder die Sicherungskarte bei. Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen dann Türen, Nutzer und Bereiche ein. Eine Handskizze mit eingezeichneten Türen genügt. Grobe Zahlen genügen, Sie können später noch korrigieren. Alles ist freiwillig, jede Unterlage spart eine Rückfrage.",
+          "heading": "Unterlagen mit Türliste und Schließplan bereitlegen",
+          "text": "Bereiten Sie diese Unterlagen vor. Die Anlage umfasst Haus, Keller und Wohnungen, dafür passt eine Zentralschlossanlage oder eine Hauptschlüsselanlage mit Schließplan. Die Liste der Türen mit Lage gehört dazu, etwa Haustür, Keller, Müllraum, Technik und Wohnungen. Auch Grundrisse mit eingezeichneten Türen helfen. Gibt es schon eine Anlage, legen Sie den Schließplan oder die Sicherungskarte bei. Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen dann Türen, Schlüssel und Bereiche ein. Eine Handskizze mit eingezeichneten Türen genügt. Grobe Zahlen genügen, Sie können später noch korrigieren. Alles ist freiwillig, jede Unterlage spart eine Rückfrage.",
           "quelle": [
             "content/branchen.json#wohnungswirtschaft",
             "content/berater/themen/schliessanlagen-konfigurator.md",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/unterlagen-service.tsx"
+          ]
+        },
+        {
+          "heading": "Mit dieser Lieferzeit können Sie rechnen",
+          "text": "Die Lieferzeit liegt in der Regel bei 2 bis 4 Wochen. Sie hängt von System, Größe der Anlage, Saison und Auslastung ab. Verbindlich nennen wir sie Ihnen mit dem Angebot. Steht ein Bezug oder ein Wechsel mehrerer Mieter an, fragen Sie früh an. Zuerst stimmen wir den Schließplan mit Ihnen ab, erst nach Ihrer Freigabe wird die Anlage gefertigt.",
+          "quelle": [
+            "src/lib/projektanfrage/schliessanlage-daten.ts",
+            "src/lib/wege/naechste-schritte-listen.ts"
           ]
         },
         {
@@ -239,7 +256,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-13T00:00:00.000Z"
+      "updatedAt": "2026-12-21T00:00:00.000Z"
     },
     {
       "id": "schluessel-einer-schliessanlage-nachbestellen",
@@ -284,7 +301,7 @@
             "content/lexikon.json#nachbestellung",
             "content/berater/themen/bks-pz88.md",
             "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/bestand-erweiterung.tsx"
           ]
         },
         {
@@ -319,10 +336,11 @@
         },
         {
           "heading": "Was Sie für die Anfrage bereithalten",
-          "text": "Halten Sie die Sicherungskarte bereit, denn für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Karte zur Bestellung oder Anfrage. Auf ihr oder im Schließplan steht die Nummer, nach der Nachschlüssel gefertigt werden. Nennen Sie das System oder die Anlagennummer, die auf der Karte steht. Zu Zylindern mit geschütztem Profil gehört ebenfalls eine Sicherungskarte. Wenn es um einen Zylinder geht, messen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Maß A geht nach außen, Maß B nach innen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Fotos oder ein vorhandener Schließplan sind freiwillig.",
+          "text": "Halten Sie die Sicherungskarte bereit, denn für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Karte zur Bestellung oder Anfrage. Auf ihr oder im Schließplan steht die Nummer, nach der Nachschlüssel gefertigt werden. Nennen Sie das System oder die Anlagennummer, die auf der Karte steht. Zu Zylindern mit geschütztem Profil gehört ebenfalls eine Sicherungskarte. Wenn es um einen Zylinder geht, messen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Maß A geht nach außen, Maß B nach innen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Ein vorhandener Schließplan ist freiwillig.",
           "quelle": [
             "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/bestand-erweiterung.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/unterlagen-service.tsx",
             "content/lexikon.json#mass-a-und-b",
             "content/lexikon.json#schliessplan"
           ]
@@ -448,13 +466,13 @@
         },
         {
           "heading": "Was Sie bereithalten",
-          "text": "Halten Sie den Schließplan bereit, denn er zeigt, welche Türen der verlorene Schlüssel öffnet. Legen Sie die Sicherungskarte daneben, weil sie die Nummer trägt, nach der Nachschlüssel gefertigt werden. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Maß A geht nach außen, Maß B nach innen. Für Nachschlüssel gehört ein Foto der Sicherungskarte zur Anfrage. Fotos der Schlüssel und der Zylinder sind freiwillig. Ein Halbzylinder hat nur das Maß A, und ein zu kurzer Zylinder lässt sich nicht sicher bedienen.",
+          "text": "Halten Sie den Schließplan bereit, denn er zeigt, welche Türen der verlorene Schlüssel öffnet. Legen Sie die Sicherungskarte daneben, weil sie die Nummer trägt, nach der Nachschlüssel gefertigt werden. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Maß A geht nach außen, Maß B nach innen. Für Nachschlüssel gehört ein Foto der Sicherungskarte zur Anfrage. Den Schließplan legen Sie der Anfrage freiwillig bei. Ein Halbzylinder hat nur das Maß A, und ein zu kurzer Zylinder lässt sich nicht sicher bedienen.",
           "quelle": [
             "content/lexikon.json#schliessplan",
             "content/lexikon.json#sicherungskarte",
             "content/lexikon.json#mass-a-und-b",
             "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx",
-            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+            "src/app/(site)/schliessanlagen/konfigurator/schritte/unterlagen-service.tsx"
           ]
         }
       ],
@@ -2305,7 +2323,7 @@
       "body": [
         {
           "heading": "Zuerst Türen und Personen auflisten",
-          "text": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne. Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer selbst vorplant, legt im Schließplan Türen und Schlüssel an und kreuzt an, wer welche Tür schließt. Bei Arbeiten vor Ort kommen wir zu Ihnen ins Objekt. Bei Schließanlagen brauchen wir Zugang zu allen Türen der Anlage, eine verantwortliche Person vor Ort und den Schließplan. Bevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen.",
+          "text": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und bestehende Schließpläne. Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer selbst vorplant, füllt unseren Schließplan zum Ausdrucken aus und kreuzt an, wer welche Tür öffnet. Bei Arbeiten vor Ort kommen wir zu Ihnen ins Objekt. Bei Schließanlagen brauchen wir Zugang zu allen Türen der Anlage, eine verantwortliche Person vor Ort und den Schließplan. Bevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen.",
           "quelle": [
             "content/lexikon.json#tuerliste",
             "content/lexikon.json#arbeiten-vor-ort"
@@ -2313,7 +2331,7 @@
         },
         {
           "heading": "Gruppen statt Einzelrechte",
-          "text": "Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. Für den Schließplan sind Gruppen wichtiger als einzelne Namen. Namen brauchen wir erst bei der Ausgabe der Schlüssel. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden, nicht danach. Ein Bereich ist ein Teil des Objekts, der zusammengehört, etwa eine Etage, eine Abteilung oder ein Lager. Im Zutrittskonfigurator stehen Berechtigungsgruppen zur Auswahl. Dort pflegen Sie die Rechte an der Gruppe, nicht je Person.",
+          "text": "Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. Für den Schließplan sind Gruppen wichtiger als einzelne Namen. Namen von Personen brauchen wir für den Schließplan nicht. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden, nicht danach. Ein Bereich ist ein Teil des Objekts, der zusammengehört, etwa eine Etage, eine Abteilung oder ein Lager. Im Zutrittskonfigurator stehen Berechtigungsgruppen zur Auswahl. Dort pflegen Sie die Rechte an der Gruppe, nicht je Person.",
           "quelle": [
             "content/lexikon.json#berechtigungsgruppe",
             "content/berater/themen/schliessanlagen-konfigurator.md",

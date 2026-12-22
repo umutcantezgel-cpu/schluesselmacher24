@@ -12,7 +12,6 @@ import {
   preisFuerPlan,
   systemeFuerSperrschliessung,
   unbestaetigtePreise,
-  wuenscheAusLink,
 } from '@/lib/konfigurator';
 import { priceCylinderOrder } from '@/lib/pricing';
 import type { CylinderLineItem } from '@/lib/types';
@@ -22,7 +21,6 @@ import {
   ALLGEMEINE_ANFRAGE,
   abschlussAktion,
   abschlussKnopf,
-  anfrageZiel,
   ausLink,
   istStartzustand,
   masseRueckfragen,
@@ -62,7 +60,7 @@ describe('Bestandskonfigurator auf dem Konfigurator-Kern (E5-OPUS-02)', () => {
     expect(mit).toMatchObject({ extraIds: ['ziehschutz'], expandable: true, schutzTeilweise: false });
   });
 
-  it('nimmt aus dem Planer Ziehschutz an allen Türen und Vormerkung so, wie der Planer sie berechnet', () => {
+  it('nimmt aus einem Plan Ziehschutz an allen Türen und Vormerkung so, wie der Kern sie berechnet', () => {
     const planer = positionenZuPlan(POSITIONEN, 5, { extraIds: ['ziehschutz'], expandable: true });
     const inhalt = planZuPositionen(planer, KATALOG)!;
     const bestand = priceCylinderOrder({ items: inhalt.items, keyCount: inhalt.keyCount, extraIds: [...inhalt.extraIds, 'gleichschliessung-erweiterbar'], expandable: true }, KATALOG);
@@ -146,21 +144,6 @@ describe('Konfigurator gegen Abschnitt 15 (FA-SHOP-04B)', () => {
     expect(katalogEntwurf.herstellerAngabe).toBeUndefined();
   });
 
-  it('der Weg in die Anfrage trägt Zylinder, Maße, Schlüssel, Optionen und Hersteller', () => {
-    const ziel = anfrageZiel(DREI, 'BKS');
-    expect(ziel.mitPlan).toBe(true);
-    const adresse = new URL(ziel.href, 'https://beispiel.test');
-    expect(adresse.pathname).toBe('/schliessanlagen/konfigurator/schliessplan');
-    const plan = dekodiere(adresse.searchParams.get('plan'))!;
-    expect(plan.system).toBe('BKS');
-    expect(plan.tueren).toHaveLength(4);
-    expect(plan.tueren.every((t) => t.optionen?.includes('ziehschutz'))).toBe(true);
-    expect(plan.schluessel[0]).toMatchObject({ anzahl: 5, reserve: 1 });
-    expect(wuenscheAusLink(adresse.searchParams.get('wuensche'), KATALOG)).toEqual(['sicherungskarte']);
-    // Ohne Hersteller kein System im Plan.
-    expect(dekodiere(new URL(anfrageZiel(DREI).href, 'https://beispiel.test').searchParams.get('plan'))!.system).toBeUndefined();
-  });
-
   it('bei unbestätigtem Preis gibt es keinen Bestellknopf, sondern den Weg in die Anfrage', () => {
     const katalog = { ...KATALOG, extras: KATALOG.extras.map((e) => (e.id === 'sicherungskarte' ? { ...e, priceUnconfirmed: true } : e)) };
     const offen = unbestaetigtePreise(zuEntwurf(DREI, katalog, SYSTEME), katalog).length > 0;
@@ -169,17 +152,14 @@ describe('Konfigurator gegen Abschnitt 15 (FA-SHOP-04B)', () => {
     expect(abschlussKnopf(false)).toEqual({ label: 'In den Warenkorb', ziel: 'warenkorb' });
   });
 
-  it('der Knopf führt bei offenem Preis in den Planer statt in den Warenkorb; die Zusammenfassung sperrt nicht', () => {
+  it('der Knopf führt bei offenem Preis in die Anfrage statt in den Warenkorb; die Zusammenfassung sperrt nicht', () => {
     const katalog = { ...KATALOG, extras: KATALOG.extras.map((e) => (e.id === 'sicherungskarte' ? { ...e, priceUnconfirmed: true } : e)) };
     const offen = unbestaetigtePreise(zuEntwurf(DREI, katalog, SYSTEME), katalog).length > 0;
-    const ziel = anfrageZiel(DREI, 'BKS');
     // Vollständige Angaben: Die Schrittprüfung der Zusammenfassung lässt den Knopf trotz offenem Preis frei.
     expect(zusammenfassungBereit({ herstellerOk: true, cylindersOk: true, keysOk: true, erweiterungOk: true })).toBe(true);
     expect(zusammenfassungBereit({ herstellerOk: true, cylindersOk: true, keysOk: true, erweiterungOk: false })).toBe(false);
-    const aktion = abschlussAktion(offen, ziel.href);
-    expect(aktion).toEqual({ art: 'anfrage', href: ziel.href });
-    expect(new URL(ziel.href, 'https://beispiel.test').pathname).toBe('/schliessanlagen/konfigurator/schliessplan');
-    expect(abschlussAktion(false, ziel.href)).toEqual({ art: 'warenkorb' });
+    expect(abschlussAktion(offen, ALLGEMEINE_ANFRAGE)).toEqual({ art: 'anfrage', href: ALLGEMEINE_ANFRAGE });
+    expect(abschlussAktion(false, ALLGEMEINE_ANFRAGE)).toEqual({ art: 'warenkorb' });
   });
 
   it('der Knopf in handleSubmit entscheidet über abschlussAktion, bevor etwas in den Warenkorb geht', () => {
@@ -187,14 +167,16 @@ describe('Konfigurator gegen Abschnitt 15 (FA-SHOP-04B)', () => {
     const quelle = readFileSync(fileURLToPath(new URL('./konfigurator.tsx', import.meta.url)), 'utf8');
     const absenden = quelle.slice(quelle.indexOf('function handleSubmit'));
     const weiche = absenden.indexOf("if (aktion.art === 'anfrage')");
-    expect(absenden.indexOf('abschlussAktion(preisOffen, anfrage.href)')).toBeGreaterThan(-1);
+    expect(absenden.indexOf('abschlussAktion(preisOffen, ALLGEMEINE_ANFRAGE)')).toBeGreaterThan(-1);
     expect(weiche).toBeGreaterThan(-1);
     expect(weiche).toBeLessThan(absenden.indexOf('addCylinderOrder('));
     expect(quelle).toContain('return zusammenfassungBereit({ herstellerOk, cylindersOk, keysOk, erweiterungOk });');
   });
 
-  it('passt die Zusammenstellung nicht in einen Link, führt die Anfrage in denselben Fachbereich', () => {
-    expect(new URL(ALLGEMEINE_ANFRAGE, 'https://beispiel.test').searchParams.get('thema')).toBe('gleichschliessende-zylinder');
+  it('die Anfrage bei offenem Preis führt in denselben Fachbereich, nicht zu den Schließanlagen', () => {
+    const adresse = new URL(ALLGEMEINE_ANFRAGE, 'https://beispiel.test');
+    expect(adresse.pathname).toBe('/service-und-termin/anfrage');
+    expect(adresse.searchParams.get('thema')).toBe('gleichschliessende-zylinder');
   });
 
   it('eine fehlende Bauform führt in eine Anfrage mit vorbelegtem Thema', () => {

@@ -6,7 +6,7 @@ Diese Anleitung ist für das Team im Adminbereich unter `/admin`. Sie zeigt, wo 
 
 1. Links unter **Inhalte** auf **Erklärtexte Schließanlagen und Zutritt** klicken.
 2. Oben gibt es zwei Reiter:
-   - **Schließsysteme**: die fünf Systeme der Seite „Schließanlagen“ (`/schliessanlagen`), also Gleichschließung, Zentralschlossanlage, Hauptschlüsselanlage, Generalhauptschlüsselanlage und erweiterbare Anlage.
+   - **Schließsysteme**: fünf Einträge zu Gleichschließung, Zentralschlossanlage, Hauptschlüsselanlage, Generalhauptschlüsselanlage und erweiterbarer Anlage. Die Seite „Schließanlagen“ (`/schliessanlagen`) zeigt seit Dezember 2026 nur Hauptschlüsselanlage (HS), Generalhauptschlüsselanlage (GHS) und erweiterbare Anlage. Die Texte zu Gleichschließung und Zentralschlossanlage bleiben gespeichert, erscheinen dort aber nicht mehr.
    - **Zutrittsbausteine**: die elf Bausteine der Seite „Elektronische Zutrittslösungen“ (`/elektronische-zutrittsloesungen`).
 3. Jeder Eintrag beginnt mit dem Feld **System** oder **Baustein**. Es sagt, zu welchem Teil der Seite der Text gehört.
 
@@ -42,8 +42,8 @@ Spätere Verbesserungen am eingebauten Text erreichen nur Felder, die Sie nie ge
 ## 4. Was nicht pflegbar ist und warum
 
 - **Neue Systeme oder Bausteine** legt nur der Entwickler an. Die Auswahl im Feld **System** oder **Baustein** kennt nur die vorhandenen. Jedes System und jeden Baustein gibt es nur einmal; einen doppelten Eintrag lehnt die Seite beim Speichern mit einer Meldung ab.
-- **Reihenfolge, Abkürzungen (Z, HS, GHS), Zeichnungen und Symbole** stehen fest auf der Seite. Sie hängen an den Zeichnungen des Schließplans und am Konfigurator. Umsortieren im Admin hat deshalb keine Wirkung und ist ausgeschaltet.
-- **Die Beschriftung der Knöpfe über dem Schließplan** („Gleichschließung“, „Zentralschlossanlage“ und so weiter) gehört zur Zeichnung und bleibt, auch wenn Sie den Namen ändern.
+- **Reihenfolge, Auswahl der gezeigten Systeme, Abkürzungen (HS, GHS), Zeichnungen und Symbole** stehen fest auf der Seite. Sie hängen an den Zeichnungen des Schließplans und am Konfigurator. Umsortieren im Admin hat deshalb keine Wirkung und ist ausgeschaltet.
+- **Die Kürzel im Schließplan** (GHS, HGS, HS, ES) gehören zur Zeichnung und bleiben, auch wenn Sie den Namen ändern. Die zwei Knöpfe darüber übernehmen den gepflegten Namen.
 - **Andere Texte der beiden Seiten:** Überschrift, Einleitung und häufige Fragen stehen unter **Inhalte** → **Seitentexte**. Die Entscheidungshilfe „Mechanisch, elektronisch oder beides“, die Systeme von BKS mit ihren Herstellerangaben, die Objektseiten und der Hinweis zur Protokollierung bleiben im Code.
 - **Konfiguratoren:** Auswahl, Fragen und Hinweise der Konfiguratoren hängen an Preis- und Empfehlungslogik und sind hier nicht pflegbar.
 

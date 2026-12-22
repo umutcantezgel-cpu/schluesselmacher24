@@ -13,7 +13,7 @@ import { variantenAus } from '@/lib/versand/varianten';
 import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/formular-schutz';
 import { storageStatus } from '@/lib/integrations';
 import { PLANER_QUELLE, SCHNAPPSCHUSS_FELD, planerVorgang } from '@/lib/konfigurator/vorgang';
-import { SCHLIESSANLAGE_QUELLE, schliessanlageVorgang } from '@/lib/projektanfrage/schliessanlage';
+import { SCHLIESSANLAGE_QUELLE, bauformenAusKatalog, schliessanlageVorgang } from '@/lib/projektanfrage/schliessanlage';
 import { ZUTRITT_QUELLE, zutrittVorgang } from '@/lib/projektanfrage/zutritt';
 import { bewerbungPruefen, bewerbungZusammenfassung, type PartnerBewerbung } from '@/lib/partner/bewerbungsformular';
 import { RECHTSTEXTE_FASSUNG } from '@/lib/rechtliches/texte';
@@ -337,8 +337,8 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     }
     let vorgang: { ok: true; payload: Record<string, unknown>; summary: SummarySection[] } | { ok: false };
     if (data.area === 'schliessanlagen' && payload.quelle === SCHLIESSANLAGE_QUELLE) {
-      const katalog = await getCollection('cylinderCatalog');
-      const doorTypes = katalog.forms.filter((form) => form.active).map((form) => ({ id: form.id, label: form.label }));
+      // Bauformen mit denselben Maßlisten wie im Konfigurator: 30/32 lehnt auch der Server ab (REQ-43e).
+      const doorTypes = bauformenAusKatalog(await getCollection('cylinderCatalog'));
       vorgang = schliessanlageVorgang(payload, { contact: data.contact, doorTypes, uploads });
     } else if (data.area === 'elektronische-zutrittsloesungen' && payload.quelle === ZUTRITT_QUELLE) {
       vorgang = zutrittVorgang(payload, { contact: data.contact, uploads });

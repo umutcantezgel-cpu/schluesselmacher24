@@ -4,7 +4,6 @@ import { defaults } from '../data/defaults';
 import { priceCylinderOrder } from '../pricing';
 
 import {
-  VORLAGEN,
   UNTERSCHIED_RUECKFRAGE_MM,
   berechtigen,
   dekodiere,
@@ -36,6 +35,24 @@ function zweiTuerenEinSchluessel() {
   return plan;
 }
 
+/** Eigene Testpläne (erfunden, G4): eine Anlage mit mehreren Ebenen und eine mit einem übergeordneten Schlüssel. */
+function mehrfamilienhaus() {
+  let plan = ['Haustür', 'Keller', 'Wohnung 1', 'Wohnung 2'].reduce((p, name) => tuerHinzufuegen(p, doppel(name)), leererPlan());
+  plan = schluesselHinzufuegen(plan, { bezeichnung: 'Hausverwaltung', anzahl: 1 }, true);
+  for (const nummer of [1, 2]) {
+    plan = schluesselHinzufuegen(plan, { bezeichnung: `Wohnung ${nummer}`, anzahl: 2 });
+    for (const tuer of ['t1', 't2', `t${nummer + 2}`]) plan = berechtigen(plan, `s${nummer + 1}`, tuer, true);
+  }
+  return plan;
+}
+
+function buero() {
+  let plan = ['Eingang', 'Archiv'].reduce((p, name) => tuerHinzufuegen(p, doppel(name)), leererPlan());
+  plan = schluesselHinzufuegen(plan, { bezeichnung: 'Leitung', anzahl: 2 }, true);
+  plan = schluesselHinzufuegen(plan, { bezeichnung: 'Team', anzahl: 5 });
+  return berechtigen(plan, 's2', 't1', true);
+}
+
 describe('Schließplan und Matrix (G-27)', () => {
   it('legt Türen und Schlüssel mit eindeutigen Kennungen an und führt die Matrix', () => {
     let plan = zweiTuerenEinSchluessel();
@@ -58,7 +75,7 @@ describe('Schließplan und Matrix (G-27)', () => {
   });
 
   it('benennt Ebenen in Laiensprache und erkennt die Gleichschließung (G-28)', () => {
-    const plan = VORLAGEN.find((v) => v.id === 'mehrfamilienhaus')!.erzeuge();
+    const plan = mehrfamilienhaus();
     expect(ebene(plan, 's1')).toBe('generalhauptschluessel');
     expect(ebene(plan, 's2')).toBe('gruppenschluessel');
     expect(istGleichschliessung(plan)).toBe(false);
@@ -74,17 +91,6 @@ describe('Schließplan und Matrix (G-27)', () => {
     expect(pruefePlan(plan).some((b) => b.art === 'hinweis' && b.text.includes('„Ersatz“ schließt noch keine Tür'))).toBe(true);
     expect(pruefePlan(tuerHinzufuegen(leererPlan(), doppel(' '))).some((b) => b.text === 'Jede Tür braucht eine Bezeichnung.')).toBe(true);
     expect(pruefePlan(zweiTuerenEinSchluessel(), { hoechstensTueren: 1 }).some((b) => b.text.startsWith('Höchstens 1 Türen'))).toBe(true);
-  });
-});
-
-describe('Vorlagen', () => {
-  it('sind ohne Fehler und mit gültigen Maßen des Katalogs', () => {
-    for (const vorlage of VORLAGEN) {
-      const plan = vorlage.erzeuge();
-      expect(pruefePlan(plan).filter((b) => b.art === 'fehler'), vorlage.id).toEqual([]);
-      expect(pruefeMasse(plan, KATALOG).befunde.filter((b) => b.art === 'fehler'), vorlage.id).toEqual([]);
-      expect(vorlage.satz).not.toMatch(/[–—!?]/);
-    }
   });
 });
 
@@ -136,14 +142,16 @@ describe('Preis über die vorhandenen Preisregeln (G9)', () => {
   });
 
   it('nennt für Schließanlagen mit Ebenen keinen erfundenen Preis, sondern ein Angebot (R9)', () => {
-    const plan = VORLAGEN.find((v) => v.id === 'buero')!.erzeuge();
+    const plan = buero();
+    expect(pruefePlan(plan).filter((b) => b.art === 'fehler')).toEqual([]);
+    expect(pruefeMasse(plan, KATALOG).befunde.filter((b) => b.art === 'fehler')).toEqual([]);
     expect(preisFuerPlan(plan, KATALOG)).toEqual({ art: 'angebot', grund: expect.stringContaining('Angebot') });
   });
 });
 
 describe('Zwischenstand per Link', () => {
   it('kodiert und liest denselben Plan, auch mit Umlauten', () => {
-    const plan = VORLAGEN.find((v) => v.id === 'mehrfamilienhaus')!.erzeuge();
+    const plan = mehrfamilienhaus();
     const umlaute = { ...plan, tueren: plan.tueren.map((t, i) => (i === 0 ? { ...t, bezeichnung: 'Haustür Süd' } : t)) };
     const link = kodiere(umlaute);
     expect(link).toMatch(/^1\.[A-Za-z0-9_-]+$/);

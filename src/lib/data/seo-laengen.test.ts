@@ -531,7 +531,6 @@ const FESTE_METADATEN = [
   'service-und-termin/anfrage',
   'service-und-termin/terminstatus',
   'beratung',
-  'schliessanlagen/konfigurator/schliessplan',
   'rechtliches/versand-und-zahlung',
   'standorte',
   'ratgeber',

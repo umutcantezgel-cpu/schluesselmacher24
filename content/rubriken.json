@@ -411,23 +411,23 @@
     "name": "Schließanlagen",
     "laienname": "Schließanlage",
     "zusatz": "wer öffnet welche Tür",
-    "erklaerung": "Für Häuser und Firmen: Jeder Schlüssel öffnet nur die Türen, für die er gedacht ist, und Sie bestellen mit Preis oder fragen ein Angebot an.",
+    "erklaerung": "Für Häuser und Firmen: Jeder Schlüssel öffnet nur die Türen, für die er gedacht ist. Sie bekommen ein Angebot zu Ihrem Schließplan.",
     "icon": "schliessanlagen",
     "ziel": "/schliessanlagen",
     "ablauf": [
       {
-        "titel": "Türen und Schlüssel planen",
-        "text": "Zylinder je Tür und Schlüssel je Person anlegen.",
+        "titel": "Schließplan erstellen",
+        "text": "Sie tragen Ihre Türen ein und legen fest, wer welche Tür öffnet.",
         "icon": "schliessanlagen"
       },
       {
         "titel": "Schließplan prüfen",
-        "text": "Sie sehen, welcher Schlüssel welche Tür öffnet.",
+        "text": "Sie sehen, welcher Schlüssel welche Tür öffnet, auch als PDF.",
         "icon": "pruefung"
       },
       {
-        "titel": "Bestellen oder Angebot",
-        "text": "Mit Preis bestellen oder ein Angebot anfragen.",
+        "titel": "Angebot und Bestellung",
+        "text": "Sie bekommen ein Angebot. Erst mit Ihrer Bestellung wird es verbindlich.",
         "icon": "warenkorb"
       },
       {

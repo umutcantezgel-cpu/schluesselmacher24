@@ -50,15 +50,39 @@ describe('SchliessplanGrafik', () => {
     expect(html).toContain('pathLength="1"');
   });
 
-  it('zeigt bei der Generalhauptschlüsselanlage GHS, HGS und GS', () => {
+  it('zeigt bei der Generalhauptschlüsselanlage GHS und HGS, bei genug Türen auch GS', () => {
     const html = zeichne({ system: 'generalhaupt' });
     pruefeVertrag(html);
     const k = kuerzel(html);
     expect(anzahl(k, 'GHS')).toBe(1);
     expect(anzahl(k, 'HGS')).toBe(2);
-    expect(k).toContain('GS');
+    expect(anzahl(k, 'GS')).toBe(0);
     expect(anzahl(k, 'ES')).toBe(4);
     expect(tueren(html)).toBe(4);
+    const gross = kuerzel(zeichne({ system: 'generalhaupt', gruppen: 2, tueren: 8 }));
+    expect(anzahl(gross, 'HGS')).toBe(2);
+    expect(anzahl(gross, 'GS')).toBe(4);
+    expect(anzahl(gross, 'ES')).toBe(8);
+  });
+
+  it('jeder Haupt- und Gruppenschlüssel öffnet mindestens zwei Türen (REQ-41)', () => {
+    for (const gruppen of [1, 2, 3, 4]) {
+      for (const tuerZahl of [2, 3, 4, 5, 6, 7, 8]) {
+        const liste = schliessplanSchluessel({ system: 'generalhaupt', gruppen, tueren: tuerZahl });
+        for (const s of liste.filter((k) => !k.kuerzel.startsWith('ES '))) {
+          expect(s.tueren.length, `${gruppen} Gruppen, ${tuerZahl} Türen, ${s.kuerzel}`).toBeGreaterThanOrEqual(2);
+        }
+        // Keine Ebene doppelt: Kein Gruppenschlüssel öffnet dieselben Türen wie der Schlüssel darüber.
+        const gs = liste.filter((k) => k.kuerzel.startsWith('GS '));
+        for (const s of gs) {
+          const darueber = liste.find((k) => k.kennung === s.kennung.split('.')[0]);
+          expect(s.tueren.length).toBeLessThan(darueber?.tueren.length ?? 0);
+        }
+        expect(liste.filter((k) => k.kuerzel.startsWith('ES ')).map((k) => k.tueren)).toEqual(
+          Array.from({ length: tuerZahl }, (_, i) => [`t${i + 1}`]),
+        );
+      }
+    }
   });
 
   it('richtet sich nach gruppen und tueren', () => {
@@ -66,7 +90,7 @@ describe('SchliessplanGrafik', () => {
     expect(anzahl(k, 'HGS')).toBe(3);
     expect(anzahl(k, 'ES')).toBe(7);
     const wenige = kuerzel(zeichne({ system: 'generalhaupt', gruppen: 4, tueren: 2 }));
-    expect(anzahl(wenige, 'HGS')).toBe(2);
+    expect(anzahl(wenige, 'HGS')).toBe(1);
     expect(anzahl(wenige, 'ES')).toBe(2);
   });
 
@@ -181,7 +205,8 @@ describe('SchliessplanGrafik – Markierung', () => {
     const html = zeichne({ system: 'generalhaupt', gruppen: 2, tueren: 4, markiert: 'g1' });
     pruefeVertrag(html);
     expect(tuerenVonLinks(html)).toEqual([true, true, false, false]);
-    expect(hervorgehobeneKanten(html)).toBe(7);
+    // GHS–HGS 1, HGS 1 zu zwei ES, je ES zur Tür
+    expect(hervorgehobeneKanten(html)).toBe(5);
   });
 
   it('markiert bei einer Tür die Tür, ihre Schlüssel und die Kanten dazwischen', () => {
@@ -332,8 +357,12 @@ describe('SchliessplanGrafik – Reserve', () => {
     expect(gestrichelteRechtecke(html)).toHaveLength(4);
     const k = kuerzel(html);
     expect(anzahl(k, 'HGS')).toBe(2);
-    expect(anzahl(k, 'GS')).toBe(4);
+    expect(anzahl(k, 'GS')).toBe(0);
     expect(anzahl(k, 'ES')).toBe(6);
+    // Mit einer Ebene mehr hängt die Reserve am letzten Gruppenschlüssel.
+    const gross = zeichne({ system: 'generalhaupt', gruppen: 2, tueren: 8, reserve: 1 });
+    expect(anzahl(kuerzel(gross), 'GS')).toBe(4);
+    expect(tuerenNachFrei(gross)).toEqual([...Array.from({ length: 8 }, () => false), true]);
   });
 
   it('zählt Reserveplätze nicht als wählbar', () => {
@@ -343,7 +372,7 @@ describe('SchliessplanGrafik – Reserve', () => {
     expect(zeichne({ system: 'haupt', tueren: 4, reserve: 2, tuer: 'rt2', markiert: 'rt1' })).toBe(basis);
     // Markierung einer Hauptgruppe lässt die Reserve gedimmt und hebt nur echte Türen hervor
     const gruppe = zeichne({ system: 'generalhaupt', gruppen: 2, tueren: 6, reserve: 2, markiert: 'g2' });
-    expect(tuerenVonLinks(gruppe).filter(Boolean)).toHaveLength(2);
+    expect(tuerenVonLinks(gruppe).filter(Boolean)).toHaveLength(3);
     expect(tuerenVonLinks(gruppe)).toHaveLength(8);
     const wurzel = zeichne({ system: 'haupt', tueren: 4, reserve: 2, markiert: 'wurzel' });
     expect(tuerenVonLinks(wurzel).filter(Boolean)).toHaveLength(4);
@@ -383,7 +412,7 @@ describe('SchliessplanGrafik – schmales Format', () => {
     pruefeVertrag(zeichne({ system: 'gleichschliessung', tueren: 4, format: 'schmal' }), 360, 116);
     pruefeVertrag(zeichne({ system: 'zentral', tueren: 3, format: 'schmal' }), 360, 162);
     // Zwei Reservetüren enger als „frei“ breit: die rechte Beschriftung eine Zeile tiefer (+18).
-    pruefeVertrag(zeichne({ system: 'generalhaupt', gruppen: 2, tueren: 6, reserve: 2, format: 'schmal' }), 360, 272);
+    pruefeVertrag(zeichne({ system: 'generalhaupt', gruppen: 2, tueren: 6, reserve: 2, format: 'schmal' }), 360, 226);
   });
 
   it('zeigt alle Beschriftungen mindestens 11,5 px groß bei 358 px Darstellungsbreite', () => {
@@ -453,13 +482,13 @@ describe('SchliessplanGrafik – schmales Format', () => {
   it('lässt den Ausschnitt auch im schmalen Format die Reserve mit einschließen', () => {
     const a = schliessplanAusschnitt({ system: 'generalhaupt', gruppen: 2, tueren: 6, reserve: 2, format: 'schmal' });
     expect(a.vollBreite).toBe(360);
-    expect(a.vollHoehe).toBe(272);
+    expect(a.vollHoehe).toBe(226);
     expect(a.x).toBeGreaterThanOrEqual(0);
     expect(a.x + a.breite).toBeLessThanOrEqual(360);
-    expect(a.y + a.hoehe).toBeLessThanOrEqual(272);
-    // unterste Tür reicht bis 12 + 30 + 4 · 46 = 226; das tiefere „frei“ hat die Grundlinie
-    // 226 + 16 + 18 = 260, die Unterlänge reicht bis rund 264
-    expect(a.y + a.hoehe).toBeGreaterThanOrEqual(264);
+    expect(a.y + a.hoehe).toBeLessThanOrEqual(226);
+    // unterste Tür reicht bis 12 + 30 + 3 · 46 = 180; das tiefere „frei“ hat die Grundlinie
+    // 180 + 16 + 18 = 214, die Unterlänge reicht bis rund 218
+    expect(a.y + a.hoehe).toBeGreaterThanOrEqual(218);
   });
 
   it('fällt bei unbekanntem Format auf breit zurück und ist deterministisch', () => {
@@ -531,14 +560,14 @@ describe('SchliessplanGrafik – Türnummern (nummern)', () => {
   it('hält die Nummern in der Fläche und mobil bei mindestens 11,5 px', () => {
     const schmal = zeichne({ system: 'generalhaupt', gruppen: 2, tueren: 6, reserve: 2, format: 'schmal', nummern: true });
     const breit = zeichne({ system: 'generalhaupt', gruppen: 4, tueren: 8, reserve: 2, nummern: true });
-    pruefeVertrag(schmal, 360, 272);
+    pruefeVertrag(schmal, 360, 226);
     pruefeVertrag(breit);
     expect(nummernTexte(schmal)).toHaveLength(6);
     expect(nummernTexte(breit)).toHaveLength(8);
     for (const n of nummernTexte(schmal)) {
       expect(n.x).toBeGreaterThanOrEqual(0);
       expect(n.x).toBeLessThanOrEqual(360);
-      expect(n.y).toBeLessThanOrEqual(272);
+      expect(n.y).toBeLessThanOrEqual(226);
     }
     /* Die breite Fassung wird bei zehn Blättern verkleinert: gemessen wird die gezeichnete Position. */
     expect(breit).toMatch(/<g transform="translate\(/);
@@ -587,7 +616,7 @@ describe('SchliessplanGrafik – Schrift auf dem Bildschirm (FA-QA-04D)', () => 
     expect(bildschirmPx(SCHLIESSPLAN_SCHRIFT.schmal, 360, 360)).toBeGreaterThanOrEqual(14);
     // Projekt-Konfigurator auf dem Telefon: Der Kasten reicht bis an den Kartenrand (318 px) und hat links und
     // rechts keinen eigenen Innenabstand. Die Abnahme hat mit `px-2` 302 px und 13,4 px Schrift gemessen.
-    const konfigurator = readFileSync('src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx', 'utf8');
+    const konfigurator = readFileSync('src/app/(site)/schliessanlagen/konfigurator/schritte/abschluss.tsx', 'utf8');
     const kasten = /className="(-mx-rand bg-surface-muted[^"]*lg:col-span-5)"/.exec(konfigurator)?.[1] ?? '';
     expect(kasten).toContain('sm:p-5');
     expect(kasten.split(' ').filter((klasse) => /^p[xlr]?-/.test(klasse))).toEqual([]);

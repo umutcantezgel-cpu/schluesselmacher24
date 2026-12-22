@@ -246,7 +246,6 @@ const OHNE_SAMMLUNGS_SEO = [
   'informationsportal/schluesselarten-erkennen/page.tsx',
   'ratgeber/page.tsx',
   'rechtliches/versand-und-zahlung/page.tsx',
-  'schliessanlagen/konfigurator/schliessplan/page.tsx',
   'schluessel-nach-code/hersteller/[hersteller]/page.tsx',
   'service-und-termin/anfrage/page.tsx',
   'service-und-termin/kontakt/page.tsx',

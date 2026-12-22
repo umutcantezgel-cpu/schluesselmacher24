@@ -20,12 +20,14 @@ import type { ContactDetails, ImageSlot } from '@/lib/types';
 import { SCHRITTE_NACH_ART } from '@/lib/wege/naechste-schritte-listen';
 
 import {
+  BERATUNGS_WUENSCHE,
   BESCHREIBUNG_HOECHSTENS,
   BESCHREIBUNG_MINDESTENS,
   INITIAL,
   THEMEN,
   ZEITFENSTER_LABEL,
   beratungZusammenfassung,
+  beratungsWunsch,
   istSchritt,
   schrittGueltig,
   type BeratungDaten,
@@ -98,6 +100,7 @@ export function BeratungFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
         payload: {
           quelle: 'beratung',
           thema: data.thema,
+          beratung: beratungsWunsch(data.beratung).wert,
           beschreibung: data.beschreibung.trim(),
           zeitfenster: data.zeitfenster,
         },
@@ -170,6 +173,23 @@ export function BeratungFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
                 {THEMEN.map((thema) => (
                   <option key={thema} value={thema}>
                     {thema}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+
+          <Field label="Welche Beratung wünschen Sie?" hint={beratungsWunsch(data.beratung).text}>
+            {({ id, describedBy }) => (
+              <Select
+                id={id}
+                aria-describedby={describedBy}
+                value={beratungsWunsch(data.beratung).wert}
+                onChange={(e) => flow.set('beratung', e.target.value as BeratungDaten['beratung'])}
+              >
+                {BERATUNGS_WUENSCHE.map((wunsch) => (
+                  <option key={wunsch.wert} value={wunsch.wert}>
+                    {wunsch.titel}
                   </option>
                 ))}
               </Select>

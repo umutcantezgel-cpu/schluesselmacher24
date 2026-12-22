@@ -90,7 +90,7 @@ export interface QuantityInputProps {
   id?: string;
 }
 
-/** Stückzahl mit großen Schaltflächen — am Smartphone gut bedienbar. */
+/** Stückzahl mit großen Schaltflächen — am Smartphone gut bedienbar. Nur ganze Zahlen: Aus 1,5 wird 1. */
 export function QuantityInput({ value, onChange, min = 1, max = 99, label, id }: QuantityInputProps) {
   const clamp = (next: number) => Math.min(max, Math.max(min, next));
 
@@ -117,7 +117,7 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id }:
         min={min}
         max={max}
         aria-label={label}
-        onChange={(e) => onChange(clamp(Number(e.target.value) || min))}
+        onChange={(e) => onChange(clamp(Math.trunc(Number(e.target.value)) || min))}
         className="zahl-ohne-pfeile w-16 border-x border-input bg-surface text-center text-eingabe font-semibold tabular-nums text-foreground"
       />
       <button

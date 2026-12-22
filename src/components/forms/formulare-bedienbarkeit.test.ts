@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { gesperrtHinweis } from '@/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator';
+import { INITIAL, gesperrtHinweis } from '@/lib/projektanfrage/schliessanlage';
 
 /*
  * Sammeltest FA-QA-02 (Arbeitsanweisung Abschnitt 26, Bedienbarkeit auch für ältere Kunden): Jedes
@@ -33,7 +33,6 @@ const FORMULARE: Formular[] = [
   { name: 'Einsendung', datei: 'src/app/(site)/schluessel-einschicken/anmelden/einsende-formular.tsx', seite: 'src/app/(site)/schluessel-einschicken/anmelden/page.tsx', absenden: true, dateien: true },
   { name: 'Zylinder-Konfigurator', datei: 'src/app/(site)/gleichschliessende-zylinder/konfigurator/konfigurator.tsx', seite: 'src/app/(site)/gleichschliessende-zylinder/konfigurator/page.tsx', absenden: false, dateien: false },
   { name: 'Schließanlagen', datei: 'src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx', seite: 'src/app/(site)/schliessanlagen/konfigurator/page.tsx', absenden: true, dateien: true },
-  { name: 'Schließplan', datei: 'src/components/konfigurator/schliessplan-planer.tsx', seite: 'src/app/(site)/schliessanlagen/konfigurator/schliessplan/page.tsx', absenden: true, dateien: false },
   { name: 'Zutritt', datei: 'src/app/(site)/elektronische-zutrittsloesungen/konfigurator/zutritt-konfigurator.tsx', seite: 'src/app/(site)/elektronische-zutrittsloesungen/konfigurator/page.tsx', absenden: true, dateien: true },
   { name: 'Sicherheitscheck', datei: 'src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx', seite: 'src/app/(site)/sicherheitstechnik/sicherheitscheck/page.tsx', absenden: true, dateien: true },
   { name: 'Rückruf', datei: 'src/app/(site)/beratung/beratung-formular.tsx', seite: 'src/app/(site)/beratung/page.tsx', absenden: true, dateien: true },
@@ -153,7 +152,6 @@ describe('Bedienbarkeit aller mehrstufigen Formulare (FA-QA-02, FA Abschnitt 26)
   it('Maß unbekannt ist in den Zylinderwegen kein Ende des Wegs', () => {
     for (const datei of [
       'src/app/(site)/gleichschliessende-zylinder/konfigurator/konfigurator.tsx',
-      'src/components/konfigurator/schliessplan-planer.tsx',
       'src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx',
     ]) {
       expect(lies(datei)).toMatch(/<HilfeBlock[\s\S]{0,80}stelle="masse"[\s\S]{0,80}titel="Maß (?:unbekannt|oder Zylindertyp unbekannt)/);
@@ -165,16 +163,19 @@ describe('Bedienbarkeit aller mehrstufigen Formulare (FA-QA-02, FA Abschnitt 26)
     expect(lies('src/app/(site)/autoschluessel/anfrage/assistent.tsx')).toMatch(/flow\.step\.id === 'absenden' && \(\s*<HilfeBlock[\s\S]{0,60}stelle="preis"/);
     expect(lies('src/app/(site)/autoschluessel/termin-buchen/[id]/termin-buchung.tsx')).toMatch(/<HilfeBlock[\s\S]{0,60}stelle="preis"/);
     expect(lies('src/app/(site)/gleichschliessende-zylinder/konfigurator/konfigurator.tsx')).toContain('stelle="preis"');
-    expect(lies('src/components/konfigurator/schliessplan-planer.tsx')).toContain('stelle="preis"');
   });
 
   it('der Schließanlagen-Konfigurator nennt je Schritt, was fehlt', () => {
-    for (const schritt of ['kundentyp', 'objekt', 'nutzer', 'bestand', 'erweiterung', 'tueren', 'berechtigungen', 'schluessel', 'service', 'abschluss']) {
-      const satz = gesperrtHinweis({ customerType: '', hasExisting: '' } as Parameters<typeof gesperrtHinweis>[0], schritt);
+    for (const schritt of ['kundentyp', 'objekt', 'bestand', 'erweiterung', 'service', 'abschluss']) {
+      const satz = gesperrtHinweis(INITIAL, schritt);
       expect(satz, schritt).toMatch(/^Bitte .+\.$/);
       expect(satz, schritt).not.toMatch(/[–—]/);
     }
-    const mehrere = gesperrtHinweis({ customerType: 'mehrere-liegenschaften' } as Parameters<typeof gesperrtHinweis>[0], 'objekt');
+    // In Listen nennt der Hinweis die Zeile (REQ-43g).
+    expect(gesperrtHinweis(INITIAL, 'tueren')).toMatch(/^Tür 1 .+\.$/);
+    const ohneName = { ...INITIAL, groups: [...INITIAL.groups, { uid: 's2', name: '', schluessel: 1 }] };
+    expect(gesperrtHinweis(ohneName, 'berechtigungen')).toMatch(/^Schlüssel 2 .+ entfernen Sie die Zeile\.$/);
+    const mehrere = gesperrtHinweis({ ...INITIAL, customerType: 'mehrere-liegenschaften' }, 'objekt');
     expect(mehrere).toContain('mindestens zwei Liegenschaften');
   });
 });

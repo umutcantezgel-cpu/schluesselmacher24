@@ -23,8 +23,12 @@ vi.mock('@/lib/data', async () => {
 });
 
 vi.mock('./projekt-konfigurator', () => ({
-  ProjektKonfigurator: (props: { vorbelegung?: { objektart?: string } }) => (
-    <div data-vorbelegung={props.vorbelegung?.objektart ?? 'keine'} />
+  ProjektKonfigurator: (props: { vorbelegung?: { objektart?: string }; doorTypes: Array<{ id: string }>; anfahrt?: { href: string } }) => (
+    <div
+      data-vorbelegung={props.vorbelegung?.objektart ?? 'keine'}
+      data-bauformen={props.doorTypes.map((form) => form.id).join(' ')}
+      data-anfahrt={props.anfahrt?.href ?? 'keine'}
+    />
   ),
 }));
 
@@ -61,5 +65,25 @@ describe('Objektart aus der Adresse (Schließanlage, M4)', () => {
     expect(vorbelegung(ungueltig)).toBe('keine');
     const ohne = renderToStaticMarkup(await Seite({ searchParams: Promise.resolve({}) }));
     expect(vorbelegung(ohne)).toBe('keine');
+  });
+});
+
+describe('Seite des Projektkonfigurators (REQ-36 bis REQ-38, REQ-45)', () => {
+  it('führt nicht mehr zum alten Planer, bietet die Vorlage als PDF und zeigt das Beispiel zugeklappt über dem Ablauf', async () => {
+    const html = renderToStaticMarkup(await Seite({ searchParams: Promise.resolve({}) }));
+    expect(html).not.toMatch(/Schließplan selbst/);
+    expect(html).not.toContain('/konfigurator/schliessplan');
+    expect(html).toContain('href="/schliessanlagen/schliessplan-vorlage.pdf"');
+    expect(html).toMatch(/<details class="[^"]*"><summary/);
+    expect(html.indexOf('Beispiel ansehen: So sieht ein Schließplan aus')).toBeLessThan(html.indexOf('data-vorbelegung'));
+  });
+
+  it('gibt Bauformen mit Vorhangschloss mit und den Kartenlink nur bei veröffentlichten Firmendaten', async () => {
+    const html = renderToStaticMarkup(await Seite({ searchParams: Promise.resolve({}) }));
+    expect(html).toContain('data-bauformen="vorhangschloss"');
+    const { defaults } = await import('@/lib/data/defaults');
+    const { kartenLink } = await import('@/lib/kartenlink');
+    const erwartet = (kartenLink(defaults.settings().company) ?? 'keine').replaceAll('&', '&amp;');
+    expect(html).toContain(`data-anfahrt="${erwartet}"`);
   });
 });

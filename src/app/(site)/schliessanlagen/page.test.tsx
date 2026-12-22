@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { alleMotiveDerSeite } from '@/bilder/motive';
+import { GROSSPROJEKTE } from '@/components/schliessanlagen/grossprojekte';
+import { LIEFERZEIT_LANG } from '@/lib/projektanfrage/schliessanlage-daten';
 
 import type { Bildstellenfotos } from '@/components/ui/bildstelle';
 import type { Erklaertexte } from '@/lib/data/systemerklaerungen';
@@ -55,21 +57,38 @@ beforeEach(() => {
 });
 
 describe('/schliessanlagen: Erklärtexte aus der Datenschicht', () => {
-  it('zeigt ohne gepflegte Texte die Standardtexte aller fünf Systeme', async () => {
+  it('zeigt ohne gepflegte Texte die Standardtexte von HS, GHS und erweiterbarer Anlage, nicht mehr alle fünf (REQ-41)', async () => {
     const t = text(renderToStaticMarkup(await Seite()));
-    for (const s of defaults.systemerklaerungen().schliesssysteme) {
+    const standard = defaults.systemerklaerungen().schliesssysteme;
+    for (const s of standard.filter((eintrag) => ['hs', 'ghs', 'erweiterbar'].includes(eintrag.id))) {
       expect(t, s.id).toContain(s.opensWhat);
       expect(t, s.id).toContain(s.typicalFor);
     }
-    expect(t).toContain(defaults.systemerklaerungen().schliesssysteme[0].explanation);
+    expect(t).toContain(standard.find((s) => s.id === 'hs')!.explanation);
+    for (const s of standard.filter((eintrag) => ['gleichschliessung', 'z'].includes(eintrag.id))) {
+      expect(t, s.id).not.toContain(s.explanation);
+      expect(t, s.id).not.toContain(s.typicalFor);
+    }
+    expect(t).not.toMatch(/Zentralschlossanlage|fünf Systeme/);
+    expect(t).toContain('Schließanlagen in einfacher Sprache');
+  });
+
+  it('der bedienbare Plan folgt am Telefon gleich auf seinen Satz, die Zeichnung nach Rang danach (REQ-41)', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    // Im Plan selbst lässt sich nichts wählen, die Knöpfe stehen darunter.
+    expect(html).toContain('Wählen Sie unter dem Plan einen Schlüssel oder eine Tür, dann sehen Sie, was zusammengehört.');
+    expect(html).not.toContain('Wählen Sie im Bild');
+    const systeme = html.slice(html.indexOf('id="systeme"'));
+    expect(/<div class="([^"]*)"><div[^>]*data-ein-art="titel"/.exec(systeme)?.[1].split(' ')).toEqual(expect.arrayContaining(['contents', 'lg:block']));
+    expect(/<figure class="([^"]*)"/.exec(systeme)?.[1].split(' ')).toContain('order-last');
   });
 
   it('zeigt gepflegte Texte in Reiter, erweiterbarer Anlage und Vergleich; leere Felder zeigen den Standardtext', async () => {
     zustand.texte = erklaertexteMitStandard({
       schliesssysteme: [
-        { id: 'gleichschliessung', explanation: 'Erfundene Erklärung im ersten Reiter.', bullets: ['Erfundener Haken'] },
+        { id: 'hs', explanation: 'Erfundene Erklärung im ersten Reiter.', bullets: ['Erfundener Haken'] },
         { id: 'erweiterbar', explanation: 'Erfundene Erklärung der Reserve.', typicalFor: '' },
-        { id: 'z', label: 'Erfundene Zentralanlage', opensWhat: 'Erfundene Zeile im Vergleich.' },
+        { id: 'ghs', label: 'Erfundene Großanlage', opensWhat: 'Erfundene Zeile im Vergleich.' },
       ],
     });
     const t = text(renderToStaticMarkup(await Seite()));
@@ -77,9 +96,10 @@ describe('/schliessanlagen: Erklärtexte aus der Datenschicht', () => {
     expect(t).toContain('Erfundene Erklärung im ersten Reiter.');
     expect(t).toContain('Erfundener Haken');
     expect(t).toContain('Erfundene Erklärung der Reserve.');
-    expect(t).toContain('Erfundene Zentralanlage (Z)');
+    // Der Name steht auf dem Reiterknopf, mit Abkürzung im Vergleich.
+    expect(t).toMatch(/Erfundene Großanlage\s+\(GHS\)/);
     expect(t).toContain('Erfundene Zeile im Vergleich.');
-    expect(t).not.toContain(standard.find((s) => s.id === 'gleichschliessung')!.explanation);
+    expect(t).not.toContain(standard.find((s) => s.id === 'hs')!.explanation);
     expect(t).not.toContain(standard.find((s) => s.id === 'erweiterbar')!.explanation);
     expect(t).toContain(standard.find((s) => s.id === 'erweiterbar')!.typicalFor);
   });
@@ -117,6 +137,51 @@ describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04
     // Das Kopffoto liegt im dunklen Kopf der Themenwelt vor der H1.
     expect(html.indexOf('Erfundenes Testbild Kopf')).toBeLessThan(html.indexOf('<h1'));
     expect(html.slice(0, html.indexOf('Erfundenes Testbild Kopf'))).toContain('flaeche-dunkel');
+  });
+});
+
+describe('/schliessanlagen: Einstieg nach dem Meeting vom 21.12.2026', () => {
+  it('ein Hauptknopf „Schließanlage konfigurieren“, daneben der leere Schließplan als PDF (REQ-36, REQ-37)', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    const kopf = html.slice(html.indexOf('<h1'), html.indexOf('<section'));
+    expect(kopf.match(/<a [^>]*href="([^"]+)"/g)?.map((a) => /href="([^"]+)"/.exec(a)?.[1])).toEqual([
+      '/schliessanlagen/konfigurator',
+      '/schliessanlagen/schliessplan-vorlage.pdf',
+    ]);
+    expect(text(kopf)).toContain('Schließplan zum Ausfüllen (PDF)');
+    expect(html).not.toContain('Schließplan selbst anlegen');
+    expect(html).not.toContain('/schliessanlagen/konfigurator/schliessplan');
+  });
+
+  it('das Muster steht vor dem Ablauf und vor den Systemen (REQ-38)', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    const muster = html.indexOf('id="beispiel"');
+    expect(muster).toBeGreaterThan(html.indexOf('<h1'));
+    expect(muster).toBeLessThan(html.indexOf('id="einstieg-titel"'));
+    expect(muster).toBeLessThan(html.indexOf('id="systeme"'));
+  });
+
+  it('statt drei Fotos mit mehreren Schlüsseln: Muster, Zeichnung nach Rang und ein Foto (REQ-39)', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    expect([...html.matchAll(/data-motiv="([^"]+)"/g)].map((m) => m[1])).toEqual(['schliessplan-schluessel-zylinder-papier']);
+    expect(html).toContain('Schlüssel einer Anlage nach Rang');
+  });
+
+  it('nennt Lieferzeit, Sicherungskarte und spätere Erweiterung im verbindlichen Wortlaut (REQ-43l, 43n, 44)', async () => {
+    const t = text(renderToStaticMarkup(await Seite()));
+    // Einmal beim Ablauf, einmal als Antwort (sichtbar und in den Strukturdaten der Fragen).
+    expect(t.split(LIEFERZEIT_LANG).length - 1).toBeGreaterThanOrEqual(2);
+    expect(t).toContain('Wie lange dauert es bis zur Lieferung?');
+    expect(t).toContain('Die Sicherungskarte ist ohne Aufpreis dabei.');
+    expect(t).toContain('Die Schließanlage kann immer nach System bis zu einem gewissen Grad erweitert werden.');
+    expect(t).not.toMatch(/zu Beginn festgelegt|neu aufgebaut/);
+  });
+
+  it('Großprojekte stehen sichtbar auf der Seite, nicht in den Strukturdaten (REQ-46)', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    expect(text(html)).toContain(GROSSPROJEKTE.titel);
+    const daten = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('');
+    expect(daten).not.toMatch(/Werk(en|s)? von BKS|Großprojekt|gemeinsam mit Mitarbeitern/);
   });
 });
 

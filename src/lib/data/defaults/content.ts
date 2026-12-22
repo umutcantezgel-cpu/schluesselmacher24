@@ -227,14 +227,14 @@ export function pages(): PageContent[] {
       route: 'schliessanlagen',
       headline: 'Mechanische Schließanlagen',
       subline:
-        'Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur '
+        'Wir planen Ihre Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur '
         + 'Generalhauptschlüsselanlage.',
       intro:
         'Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Arten in '
         + 'einfacher Sprache. Ihre Anlage planen wir so, dass sie später erweitert werden kann.',
       title: 'Mechanische Schließanlagen planen',
       description:
-        'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur '
+        'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur '
         + 'Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.',
       links: [
         ['/schliessanlagen/konfigurator', 'Projekt erfassen'],
@@ -364,14 +364,14 @@ export function pages(): PageContent[] {
     {
       route: 'schliessanlagen/konfigurator',
       headline: 'Schließanlage: Projekt erfassen',
-      subline: 'Zehn Frageblöcke, aus denen ein belastbares Angebot entsteht.',
+      subline: 'Schritt für Schritt zum Angebot. Ihr Zwischenstand bleibt in diesem Browser erhalten.',
       intro:
         'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen. Am Ende sehen Sie eine '
         + 'Zusammenfassung, die wir als Projektbericht übernehmen. Ihre Eingaben werden im '
         + 'Browser zwischengespeichert.',
       title: 'Schließanlage: Projekt erfassen',
       description:
-        'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen in zehn Frageblöcken. Am Ende '
+        'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen Schritt für Schritt. Am Ende '
         + 'sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen.',
       links: [
         ['/schliessanlagen', 'Systeme im Vergleich'],
@@ -705,8 +705,9 @@ export function guides(): Guide[] {
         ],
         [
           'An später denken',
-          'Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von '
-            + 'Anfang an Reserve, lässt sie sich später ergänzen. Sie müssen dann nicht alles tauschen.',
+          'Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Die Schließanlage kann '
+            + 'immer nach System bis zu einem gewissen Grad erweitert werden. Reserven im Schließplan '
+            + 'machen das leichter.',
         ],
       ],
       next: ['/schliessanlagen/konfigurator', 'Projekt erfassen'],

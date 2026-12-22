@@ -365,13 +365,13 @@
   {
     "route": "schliessanlagen",
     "headline": "Mechanische Schließanlagen",
-    "subline": "Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage.",
+    "subline": "Wir planen Ihre Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur Generalhauptschlüsselanlage.",
     "intro": "Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Arten in einfacher Sprache. Ihre Anlage planen wir so, dass sie später erweitert werden kann.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Mechanische Schließanlagen planen",
-      "description": "Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.",
+      "description": "Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Hauptschlüsselanlage bis zur Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.",
       "internalLinks": [
         {
           "href": "/schliessanlagen/konfigurator",
@@ -581,13 +581,13 @@
   {
     "route": "schliessanlagen/konfigurator",
     "headline": "Schließanlage: Projekt erfassen",
-    "subline": "Zehn Frageblöcke, aus denen ein belastbares Angebot entsteht.",
+    "subline": "Schritt für Schritt zum Angebot. Ihr Zwischenstand bleibt in diesem Browser erhalten.",
     "intro": "Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen. Am Ende sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen. Ihre Eingaben werden im Browser zwischengespeichert.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Schließanlage: Projekt erfassen",
-      "description": "Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen in zehn Frageblöcken. Am Ende sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen.",
+      "description": "Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen Schritt für Schritt. Am Ende sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",

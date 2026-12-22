@@ -3,9 +3,11 @@ import { describe, expect, it } from 'vitest';
 import {
   alleTueren,
   aufzaehlung,
+  legende,
   naechsterIndex,
   oeffnendeSchluessel,
   schliessBeschreibung,
+  schluesselName,
   tuerBeschreibung,
   tuerName,
   type PlanSchluessel,
@@ -32,14 +34,27 @@ describe('Texte für Screenreader', () => {
   });
 
   it('beschreibt, was ein Schlüssel schließt', () => {
-    expect(schliessBeschreibung(plan[0])).toBe('HS schließt 3 Türen: Tür 1, Tür 2 und Tür 3.');
-    expect(schliessBeschreibung(plan[2])).toBe('ES 2 schließt 1 Tür: Tür 2.');
+    expect(schliessBeschreibung(plan[0])).toBe('Hauptschlüssel (HS) öffnet 3 Türen: Tür 1, Tür 2 und Tür 3.');
+    expect(schliessBeschreibung(plan[2])).toBe('Einzelschlüssel (ES 2) öffnet 1 Tür: Tür 2.');
   });
 
   it('beschreibt, welche Schlüssel eine Tür öffnen', () => {
     expect(oeffnendeSchluessel(plan, 't3').map((s) => s.kuerzel)).toEqual(['HS', 'ES 3']);
-    expect(tuerBeschreibung(plan, 't3')).toBe('Tür 3 öffnen: HS und ES 3.');
+    expect(tuerBeschreibung(plan, 't3')).toBe('Tür 3 öffnen: Hauptschlüssel (HS) und Einzelschlüssel (ES 3).');
     expect(tuerBeschreibung(plan, 't9')).toBe('Tür 9: kein Schlüssel im Plan.');
+  });
+
+  it('schreibt jede Abkürzung aus und lässt den Schlüssel ohne Abkürzung stehen (REQ-41)', () => {
+    expect(['GHS', 'HGS 1', 'GS 1.2', 'HS', 'ES 3', 'Schlüssel'].map(schluesselName)).toEqual([
+      'Generalhauptschlüssel (GHS)',
+      'Hauptgruppenschlüssel (HGS 1)',
+      'Gruppenschlüssel (GS 1.2)',
+      'Hauptschlüssel (HS)',
+      'Einzelschlüssel (ES 3)',
+      'Schlüssel',
+    ]);
+    expect(legende(plan)).toBe('HS heißt Hauptschlüssel, ES heißt Einzelschlüssel.');
+    expect(legende([{ kennung: 'wurzel', kuerzel: 'Schlüssel', tueren: ['t1'] }])).toBe('');
   });
 
   it('listet alle Türen, Zentraltüren zuerst', () => {

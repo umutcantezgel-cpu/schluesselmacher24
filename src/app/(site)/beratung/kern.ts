@@ -6,6 +6,7 @@
  * nicht (R4, R9). Das Zeitfenster ist ein Wunsch des Kunden. Reine Funktionen ohne React.
  */
 
+import { BERATUNGSWEGE, type Beratungsweg } from '@/lib/beratung/wege';
 import type { SummarySection } from '@/lib/types';
 
 export const THEMEN = [
@@ -13,10 +14,25 @@ export const THEMEN = [
   'Türen und Schließtechnik',
   'Sicherheitstechnik',
   'Schlüsselaufbewahrung',
+  'Schließanlagen',
   'Etwas anderes',
 ] as const;
 
 export type Thema = (typeof THEMEN)[number];
+
+/** Gewünschte Beratung (REQ-45): der Rückruf, sonst ein Weg im Wortlaut von `BERATUNGSWEGE`. */
+export type BeratungsWunsch = 'rueckruf' | Exclude<Beratungsweg, 'schriftlich'>;
+
+export const BERATUNGS_WUENSCHE: ReadonlyArray<{ wert: BeratungsWunsch; titel: string; text?: string }> = [
+  { wert: 'rueckruf', titel: 'Rückruf zu meinem Anliegen', text: 'Wir rufen Sie an und besprechen Ihr Anliegen.' },
+  ...BERATUNGSWEGE.flatMap((weg) => (weg.wert === 'schriftlich' ? [] : [{ ...weg, wert: weg.wert }])),
+];
+
+/** Der gewählte Wunsch; ein unbekannter Wert (älterer Zwischenstand) gilt als Rückruf. */
+export function beratungsWunsch(wert: string) {
+  return BERATUNGS_WUENSCHE.find((wunsch) => wunsch.wert === wert) ?? BERATUNGS_WUENSCHE[0];
+}
+
 export type Zeitfenster = 'vormittags' | 'nachmittags' | 'egal';
 export type BeratungSchritt = 'anliegen' | 'kontakt' | 'absenden';
 
@@ -28,6 +44,7 @@ export const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export interface BeratungDaten {
   thema: Thema | '';
+  beratung: BeratungsWunsch;
   beschreibung: string;
   anrede: string;
   vorname: string;
@@ -41,6 +58,7 @@ export interface BeratungDaten {
 
 export const INITIAL: BeratungDaten = {
   thema: '',
+  beratung: 'rueckruf',
   beschreibung: '',
   anrede: '',
   vorname: '',
@@ -101,6 +119,7 @@ export function beratungZusammenfassung(daten: BeratungDaten, anzahlFotos = 0): 
       title: 'Anliegen',
       rows: [
         { label: 'Thema', value: daten.thema || 'keine Angabe' },
+        { label: 'Gewünschte Beratung', value: beratungsWunsch(daten.beratung).titel },
         { label: 'Beschreibung', value: daten.beschreibung.trim() || 'keine Angabe' },
         { label: 'Fotos', value: anzahlFotos > 0 ? `${anzahlFotos} Datei(en)` : 'keine' },
       ],

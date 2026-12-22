@@ -217,6 +217,9 @@ const nextConfig: NextConfig = {
         destination: '/artikel/panikschloss-auf-anfrage',
         permanent: true,
       })),
+      // Der eigene Schließplan-Planer ist entfallen (REQ-36): Es gibt nur noch den Konfigurator für Schließanlagen.
+      { source: '/schliessanlagen/konfigurator/schliessplan', destination: '/schliessanlagen/konfigurator', permanent: true },
+      { source: '/schliessanlagen/konfigurator/schliessplan/pdf', destination: '/schliessanlagen/konfigurator', permanent: true },
       // Kurze Adressen der Rechtstexte, wie Besucher und Prüfdienste sie eintippen. Die Namen
       // sind für eigene Seiten gesperrt (RESERVIERTE_NAMEN), die Texte selbst bleiben unverändert.
       ...KURZE_RECHTSADRESSEN.map(([source, destination]) => ({ source, destination, permanent: true })),

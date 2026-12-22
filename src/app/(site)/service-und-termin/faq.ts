@@ -1,4 +1,5 @@
 import type { AccordionItem } from '@/components/ui/accordion';
+import { LIEFERZEIT_LANG } from '@/lib/projektanfrage/schliessanlage-daten';
 
 /**
  * Sichtbare Fragen der Seite /service-und-termin, auch Grundlage der strukturierten Daten und der Karten des
@@ -7,7 +8,8 @@ import type { AccordionItem } from '@/components/ui/accordion';
 export const SERVICE_FAQ: AccordionItem[] = [
   {
     question: 'Wie lange dauert es, bis eine große Schließanlage fertig ist?',
-    answer: 'Das hängt stark vom Umfang ab. Zuerst kommen die Bestandsaufnahme und Ihre Freigabe des Schließplans. Wie lange Fertigung und Lieferung danach dauern, hängt vom Hersteller und vom Umfang ab. Den verbindlichen Zeitplan nennen wir mit dem Angebot. Die Montage stimmen wir so ab, dass Ihr Betrieb möglichst wenig gestört wird. Elektronische Systeme brauchen oft zusätzliche Vorbereitung an Netz und IT.'
+    answer: 'Das hängt stark vom Umfang ab. Zuerst kommen die Bestandsaufnahme und Ihre Freigabe des Schließplans. '
+      + `${LIEFERZEIT_LANG} Die Montage stimmen wir so ab, dass Ihr Betrieb möglichst wenig gestört wird. Elektronische Systeme brauchen oft zusätzliche Vorbereitung an Netz und IT.`,
   },
   {
     question: 'Sind elektronische Zutrittssysteme sicher vor Hackern?',

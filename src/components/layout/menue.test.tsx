@@ -99,12 +99,12 @@ describe('Menübaum aus navigationsGruppen()', () => {
   });
 
   it('zeigt die Kaufwege unter „Sperrschließungen“ als eigene Kategorie, nur wenn das Layout sie meldet (A-119)', () => {
-    const mitKauf = menueBaum(navigationsGruppen(defaults.rubriken(), { bks: true, schliessplan: true }));
+    const mitKauf = menueBaum(navigationsGruppen(defaults.rubriken(), { bks: true, magtec: true }));
     const sperr = mitKauf.find((b) => b.key === 'sperrschliessung')!;
     expect(sperr.kategorien.map((k) => k.label)).toEqual(['Konfiguration', 'Direkt bestellen']);
     expect(sperr.kategorien[1].links).toEqual([
       { href: '/bks-pz-88', label: 'BKS PZ 88' },
-      { href: '/schliessanlagen/konfigurator/schliessplan', label: 'Schließplan selbst anlegen' },
+      { href: '/abus-magtec', label: 'ABUS Magtec.1500' },
     ]);
     // Auf der Systemseite öffnet das Menü bei „Sperrschließungen“ in dieser Kategorie.
     expect(startAuswahl(mitKauf, '/bks-pz-88')).toMatchObject({ bereich: 'sperrschliessung', kategorie: sperr.kategorien[1].key });

@@ -1,3 +1,4 @@
+import { Children, isValidElement, type ChangeEvent, type InputHTMLAttributes, type PropsWithChildren } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
@@ -97,5 +98,24 @@ describe('QuantityInput', () => {
     for (const knopf of knoepfe) {
       for (const klasse of ['inline-flex', 'items-center', 'justify-center', 'w-12', 'min-h-touch', 'min-w-touch']) expect(klassen(knopf)).toContain(klasse);
     }
+  });
+
+  it.each([
+    ['1.5', 1],
+    ['2.99', 2],
+    ['', 0],
+    ['-3', 0],
+    ['abc', 0],
+    ['7', 7],
+    ['1000', 500],
+  ])('übernimmt nur ganze Zahlen zwischen Mindest- und Höchstwert: „%s“ wird %i', (eingabe, erwartet) => {
+    let wert = -1;
+    const huelle = QuantityInput({ value: 5, onChange: (neu) => { wert = neu; }, min: 0, max: 500, label: 'Türen' });
+    const feld = Children.toArray((huelle.props as PropsWithChildren).children).find(
+      (kind) => isValidElement<InputHTMLAttributes<HTMLInputElement>>(kind) && kind.type === 'input',
+    );
+    if (!isValidElement<InputHTMLAttributes<HTMLInputElement>>(feld)) throw new Error('Eingabefeld fehlt');
+    feld.props.onChange?.({ target: { value: eingabe } } as ChangeEvent<HTMLInputElement>);
+    expect(wert).toBe(erwartet);
   });
 });

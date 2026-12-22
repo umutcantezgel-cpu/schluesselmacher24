@@ -760,8 +760,8 @@
       "Im Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie ihn wie die Sicherungskarte getrennt von den Schlüsseln auf."
     ],
     "mehr": {
-      "href": "/schliessanlagen/konfigurator/schliessplan",
-      "label": "Schließplan im Konfigurator"
+      "href": "/schliessanlagen/konfigurator",
+      "label": "Schließanlage konfigurieren"
     },
     "siehe": [
       "schliessanlage",
@@ -1345,7 +1345,7 @@
       "content/car-key-services.json",
       "content/seo.json",
       "content/guides.json",
-      "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+      "src/app/(site)/schliessanlagen/konfigurator/schritte/berechtigungen.tsx"
     ]
   },
   {
@@ -1945,7 +1945,7 @@
     "bereich": "schliessanlage",
     "text": [
       "Erweiterbarkeit heißt, dass eine Schließanlage später um Türen und Schließungen wachsen kann. Dafür bleiben im Schließplan Plätze frei.",
-      "Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später noch dazukommen können. Ohne diese Reserve muss eine Anlage später unter Umständen neu aufgebaut werden.",
+      "Die Schließanlage kann immer nach System bis zu einem gewissen Grad erweitert werden. Sagen Sie uns früh, was Sie vorhaben. Dann planen wir im Schließplan passende Reserven ein.",
       "Bei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist."
     ],
     "mehr": {
@@ -1961,7 +1961,7 @@
       "content/systemerklaerungen.json#schliesssysteme",
       "content/seo.json",
       "content/lexikon.json#gleichschliessend",
-      "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+      "src/app/(site)/schliessanlagen/konfigurator/schritte/bestand-erweiterung.tsx"
     ]
   },
   {
@@ -1969,8 +1969,8 @@
     "begriff": "Türliste",
     "bereich": "schliessanlage",
     "text": [
-      "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne.",
-      "Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt im Schließplan selbst Türen und Schlüssel an und kreuzt an, wer welche Tür schließt."
+      "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten und bestehende Schließpläne.",
+      "Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer vorab planen möchte, füllt unseren Schließplan zum Ausdrucken aus und kreuzt an, wer welche Tür öffnet."
     ],
     "mehr": {
       "href": "/schliessanlagen/konfigurator",
@@ -1982,7 +1982,7 @@
     ],
     "quelle": [
       "content/berater/themen/schliessanlagen-konfigurator.md",
-      "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+      "src/app/(site)/schliessanlagen/konfigurator/schritte/unterlagen-service.tsx"
     ]
   },
   {

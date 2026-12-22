@@ -31,9 +31,9 @@ Vier Fragen klären Internetanschluss, WLAN-Abdeckung, Steuerung per App und Pro
 <!-- quelle: src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx -->
 Für die rechtmäßige Nutzung einer Anlage ist die Betreiberin oder der Betreiber verantwortlich, also für Zweck, Umfang, Speicherdauer, Zugriff und Kennzeichnung. Kameras dürfen öffentliche Flächen und Nachbargrundstücke nicht erfassen. Blickfeld und Bildausschnitt planen wir entsprechend. Verdeckte Audioüberwachung bieten wir nicht als Standardprodukt an. Protokollfunktionen erfassen personenbezogene Daten. Wir beraten technisch und leisten keine Rechtsberatung.
 
-## Unterlagen, Rahmen und Termin vor Ort
+## Unterlagen und Termin vor Ort
 <!-- quelle: src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx -->
-Fotos vom Objekt sowie ein Grundriss oder Lageplan sind freiwillig, der Grundriss als Foto oder PDF. Ohne Unterlagen geht es weiter. Offene Punkte klären wir dann schriftlich oder bei einem Termin vor Ort. Der Budgetrahmen ist eine freiwillige Angabe und dient nur der Einordnung. Den Preis nennen wir erst nach der Prüfung. Viele Punkte lassen sich erst am Objekt beurteilen.
+Fotos vom Objekt sowie ein Grundriss oder Lageplan sind freiwillig, der Grundriss als Foto oder PDF. Ohne Unterlagen geht es weiter. Offene Punkte klären wir dann schriftlich oder bei einem Termin vor Ort. Den Preis nennen wir erst nach der Prüfung. Viele Punkte lassen sich erst am Objekt beurteilen.
 
 ## Kontakt und Rückmeldung
 <!-- quelle: src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx -->

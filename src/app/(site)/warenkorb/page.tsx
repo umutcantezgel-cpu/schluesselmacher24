@@ -5,7 +5,6 @@ import { getAbusMagtec, getBildstellen, getBksPz88, getCodeLines, getCollection,
 import { fotosFuer } from '@/components/ui/bildstelle';
 import { PageHeader } from '@/components/layout/page-header';
 import { OhneAnnahmeHinweis } from '@/components/shop/ohne-annahme-hinweis';
-import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -29,18 +28,9 @@ export const metadata: Metadata = {
 /**
  * „Passend dazu“ (Plan „Direkt kaufen“ 12/2026): zuerst die Wege, die sofort in den Warenkorb führen, dann Recht und
  * Kontakt. „Bestellen“ steht nur, wenn es bestellbare Codelinien gibt, sonst „anfragen“ wie auf der Startseite (R4,
- * A-046); BKS PZ 88 nur mit freigegebenen Preisen. Der Schließplan (A-119, L-05) nur, wenn er eine Kaufkarte ergibt:
- * mit bestellbarer Bauform und ohne Hersteller im Katalog, sonst macht der Planer ein Angebot.
+ * A-046); BKS PZ 88 nur mit freigegebenen Preisen.
  */
-function weitereSeiten({
-  codeBestellbar,
-  bksFrei,
-  schliessplan,
-}: {
-  codeBestellbar: boolean;
-  bksFrei: boolean;
-  schliessplan: { href: string; label: string } | null;
-}) {
+function weitereSeiten({ codeBestellbar, bksFrei }: { codeBestellbar: boolean; bksFrei: boolean }) {
   return [
     ...(bksFrei
       ? [
@@ -49,7 +39,6 @@ function weitereSeiten({
         ]
       : []),
     { href: '/gleichschliessende-zylinder/konfigurator', label: 'Gleichschließende Zylinder zusammenstellen' },
-    ...(schliessplan ? [schliessplan] : []),
     codeBestellbar
       ? { href: '/schluessel-nach-code', label: 'Schlüssel nach Code bestellen' }
       : { href: CODE_ANFRAGE_PFAD, label: 'Schlüssel nach Code anfragen' },
@@ -73,11 +62,9 @@ export default async function WarenkorbPage() {
   ]);
   // Nur die Fotos der Positionen ohne eigenes Produktbild (FA-INHALT-04), nicht alle Bildstellen.
   const fotos = fotosFuer(bildstellen, ['warenkorb-gleichschliessend', 'bks-pz-88-produkt', 'abus-magtec-produkt']);
-  const [plan] = kaufkarten(['schliessplan'], { bks: pz88, katalog: catalog });
   const links = weitereSeiten({
     codeBestellbar: oeffentlicheEintraege(codeLines).some((l) => l.active && istBestellbar(l)),
     bksFrei: preiseBestaetigt(pz88),
-    schliessplan: plan ? { href: plan.href, label: plan.titel } : null,
   });
   // Schaufenster und Vorschau mit Verwaltung lehnen jede Bestellung beim Absenden ab: das vorher sagen (A-119, V-10).
   const ohneAnnahme = !kundenvorgaengeAnnehmen();

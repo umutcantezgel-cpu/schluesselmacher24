@@ -59,11 +59,11 @@ import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
 import { ZylinderMassLive } from '@/components/visual/interaktiv/zylinder-mass-live';
 
 import {
+  ALLGEMEINE_ANFRAGE,
   ANDERE_BAUFORM_ANFRAGE,
   SET_UEBLICH,
   abschlussAktion,
   abschlussKnopf,
-  anfrageZiel,
   ausLink,
   gewaehltesSystem,
   istStartzustand,
@@ -189,7 +189,7 @@ function herstellerAusState(catalog: CylinderCatalog, manufacturerId: string): C
   return manufacturerId ? aktiveHersteller(catalog).find((h) => h.id === manufacturerId) : undefined;
 }
 
-/* Adresse als äußerer Zustand wie im Schließplan-Planer (E5-OPUS-02): auf dem Server leer, im
+/* Adresse als äußerer Zustand (E5-OPUS-02): auf dem Server leer, im
    Browser die Suche; nach dem Bereinigen meldet ein eigenes Ereignis die neue Adresse. */
 const ADRESSE_EREIGNIS = 'sm24-adresse';
 function abonniereAdresse(melden: () => void) {
@@ -350,7 +350,7 @@ export function Konfigurator({
 
   const { data } = flow;
 
-  // Zusammenstellung als Link (KE5) in derselben Form wie im Schließplan-Planer (E5-OPUS-02): Ein
+  // Zusammenstellung als Link (KE5) in der Form des Konfigurator-Kerns (E5-OPUS-02): Ein
   // unveränderter Start wird sofort ersetzt, eine eigene Zusammenstellung erst nach Rückfrage.
   const adresse = useSyncExternalStore(abonniereAdresse, () => window.location.search, () => '');
   const linkRoh = useMemo(() => new URLSearchParams(adresse).get('plan'), [adresse]);
@@ -392,9 +392,6 @@ export function Konfigurator({
   const unbestaetigt = useMemo(() => unbestaetigtePreise(draft, catalog), [draft, catalog]);
   const preisOffen = unbestaetigt.length > 0;
   const summeText = preisOffen ? 'auf Anfrage' : formatCents(breakdown.totalCents);
-  // Weg in die Anfrage: mit Link in den Schließplan-Planer (Zylinder, Optionen, Hersteller), sonst die allgemeine Anfrage.
-  const herstellerName = hersteller?.name ?? system?.name;
-  const anfrage = useMemo(() => anfrageZiel(data, herstellerName), [data, herstellerName]);
   const knopf = abschlussKnopf(preisOffen);
   const count = cylinderCount(data.items);
   const canAddPosition = count < catalog.maxCylinders && data.items.length < catalog.maxCylinders;
@@ -490,8 +487,8 @@ export function Konfigurator({
 
   function handleSubmit() {
     if (!flow.canContinue || submitting) return;
-    // Unbestätigter Preis: kein Warenkorb, sondern die Anfrage mit der ganzen Zusammenstellung.
-    const aktion = abschlussAktion(preisOffen, anfrage.href);
+    // Unbestätigter Preis: kein Warenkorb, sondern der Weg in die Anfrage.
+    const aktion = abschlussAktion(preisOffen, ALLGEMEINE_ANFRAGE);
     if (aktion.art === 'anfrage') {
       router.push(aktion.href);
       return;
@@ -638,10 +635,10 @@ export function Konfigurator({
               Unsicher? Wir beraten Sie
             </Link>
             <Link
-              href="/schliessanlagen/konfigurator/schliessplan"
+              href="/schliessanlagen/konfigurator"
               className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
             >
-              Schließanlage im Schließplan-Planer
+              Schließanlage konfigurieren
             </Link>
           </div>
           <Button variant="outline" size="md" onClick={linkKopieren}>
@@ -675,10 +672,10 @@ export function Konfigurator({
       <div className="space-y-6">
         {linkFehler && (
           <Alert tone="warning" title="Der Link ließ sich nicht öffnen">
-            Er enthält keine Sperrschließung, die sich hier bestellen lässt, oder ist unvollständig. Einen Plan
-            mit unterschiedlichen Schlüsseln öffnen Sie im{' '}
-            <Link href="/schliessanlagen/konfigurator/schliessplan" className="font-semibold text-accent hover:underline">
-              Schließplan-Planer
+            Er enthält keine Sperrschließung, die sich hier bestellen lässt, oder ist unvollständig. Eine Anlage
+            mit unterschiedlichen Schlüsseln planen Sie im{' '}
+            <Link href="/schliessanlagen/konfigurator" className="font-semibold text-accent hover:underline">
+              Konfigurator für Schließanlagen
             </Link>
             .
           </Alert>
@@ -693,8 +690,8 @@ export function Konfigurator({
             </p>
             {linkInhalt.schutzTeilweise && (
               <p className="mt-2">
-                Ziehschutz nur an einigen Türen lässt sich hier nicht bestellen; dafür gibt es im Schließplan-Planer ein
-                Angebot. Übernommen werden die Zylinder ohne Ziehschutz.
+                Ziehschutz nur an einigen Türen lässt sich hier nicht bestellen; dafür fragen Sie bitte ein Angebot
+                an. Übernommen werden die Zylinder ohne Ziehschutz.
               </p>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
@@ -1126,9 +1123,8 @@ export function Konfigurator({
             {preisOffen && (
               <AnfrageWeg
                 sperrText={preisSperreText(unbestaetigt)}
-                href={anfrage.href}
-                mitPlan={anfrage.mitPlan}
-                hersteller={herstellerName}
+                href={ALLGEMEINE_ANFRAGE}
+                hersteller={hersteller?.name ?? system?.name}
                 komponenten={(draft.components?.length ?? 0) > 0}
               />
             )}

@@ -87,7 +87,11 @@ export const SCHRITTE_SCHLIESSANLAGE: NaechsterSchritt[] = [
   { titel: 'Prüfung Ihrer Angaben', text: 'Wir prüfen Ihre Angaben und melden uns bei offenen Punkten.' },
   { titel: 'Abstimmung', text: 'Wir klären mit Ihnen, welches System zu Ihrem Gebäude passt.' },
   { titel: 'Entwurf des Schließplans', text: 'Sie erhalten einen Entwurf des Schließplans zur Abstimmung.' },
-  { titel: 'Fertigung nach Freigabe', text: 'Erst nach Ihrer Freigabe wird die Anlage gefertigt.' },
+  {
+    titel: 'Fertigung nach Freigabe',
+    // Wortlaut der Lieferzeit aus LIEFERZEIT_LANG (projektanfrage/schliessanlage-daten.ts); ein Test vergleicht beide.
+    text: 'Erst nach Ihrer Freigabe wird die Anlage gefertigt. Die Lieferzeit liegt in der Regel bei 2 bis 4 Wochen.',
+  },
 ];
 
 /** Projekt aus dem Schließplan-Planer: Der Plan liegt schon vor. */

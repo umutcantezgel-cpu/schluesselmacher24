@@ -15,15 +15,14 @@ import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import type { ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
-import type { Kaufkarte } from '@/components/shop/zylinder-kauf-abschnitt';
 
 /*
  * Abschnitt „Direkt bestellen“ der Startseite (A-110, Plan E1-12): direkt nach den Aufgaben-Kacheln. Karten für
  * die Kaufwege, dann bis zu vier Standardartikel. Alles aus den Daten: Preise mit Pflichtzusatz, Ab-Preise aus
  * der Preisliste, keine Strukturdaten, keine Bestseller. Desktop vier Spalten, mobil eine Wischleiste.
- * Schlüssel nach Code führen in die Liste (R13), nie direkt in den Warenkorb. Die gleichschließenden Systeme, der
- * Konfigurator und der Schließplan stehen nur da, wenn ihre Kategorie im Shop sichtbar ist (`zylinder`). Ohne Karte
- * entfällt der Abschnitt ganz.
+ * Schlüssel nach Code führen in die Liste (R13), nie direkt in den Warenkorb. Die gleichschließenden Systeme und der
+ * Konfigurator stehen nur da, wenn ihre Kategorie im Shop sichtbar ist (`zylinder`). Ohne Karte entfällt der
+ * Abschnitt ganz.
  */
 
 const SYSTEM_MOTIV = {
@@ -55,11 +54,6 @@ export interface DirektBestellenProps {
   artikel: ListenArtikel[];
   /** Ab-Preis des Konfigurators für gleichschließende Zylinder (`abPreisKatalog`); ohne Wert kein Betrag. */
   gzAb?: number | null;
-  /**
-   * Karte „Schließplan selbst anlegen“ aus `kaufkarten(['schliessplan'], …)` (A-119, V-03); ohne Karte (etwa mit
-   * Herstellern im Katalog, dann macht der Planer ein Angebot) entfällt sie. Sie trägt keinen Betrag.
-   */
-  schliessplan?: Kaufkarte;
 }
 
 /** Karte eines gleichschließenden Systems: Ab-Preis mit Pflichtzusatz, sonst der Satz „Preise in Abstimmung“. */
@@ -132,7 +126,7 @@ const MAGTEC_WEGE = [
   { href: MAGTEC_POSITION.sperr.konfigurator, label: 'Gleichschließend' },
 ] as const;
 
-export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, lead, bks, bksAb, abus, fotos, codeAb, artikel, gzAb, schliessplan }: DirektBestellenProps) {
+export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, lead, bks, bksAb, abus, fotos, codeAb, artikel, gzAb }: DirektBestellenProps) {
   const link: SektionsLink = { href: '/shop', label: 'Alle Kategorien im Shop', anzahl: anzahlKategorien };
   const bksFoto = fotoDerStelle(mitFoto({ stelle: 'bks-pz-88-produkt', motif: SYSTEM_MOTIV.bks, ratio: '4/3' }, fotos));
   const abusFoto = fotoDerStelle(mitFoto({ stelle: 'abus-magtec-produkt', motif: SYSTEM_MOTIV.abus, ratio: '4/3' }, fotos));
@@ -156,24 +150,6 @@ export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, 
               </ButtonLink>
             }
           />,
-          // Schließplan (A-119, V-03): eine Gleichschließung aus dem Plan, ohne Betrag, weil der Preis erst im Plan entsteht.
-          ...(schliessplan
-            ? [
-                <ProduktKarte
-                  key="schliessplan"
-                  titel={schliessplan.titel}
-                  href={schliessplan.href}
-                  text={schliessplan.text}
-                  preisErsatz={schliessplan.hinweis}
-                  bildId={schliessplan.bildId}
-                  handlung={
-                    <ButtonLink href={schliessplan.href} fullWidth prefetch={false}>
-                      {schliessplan.handlung}
-                    </ButtonLink>
-                  }
-                />,
-              ]
-            : []),
         ]
       : []),
     ...(codeAb === undefined

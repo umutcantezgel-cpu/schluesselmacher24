@@ -13,6 +13,8 @@ interface Beispiel {
   titel: string;
   lead: string;
   system: string;
+  /** Zusatz zur Bildzeile, wenn das Schema nicht alle genannten Türen zeigt. */
+  zusatz?: string;
   params: Record<string, string | number>;
   grafikTitel: string;
   punkte: string[];
@@ -22,13 +24,15 @@ const BEISPIELE: Beispiel[] = [
   {
     titel: 'Mehrfamilienhaus',
     lead: 'Haustür, Keller und die Wohnungstüren.',
-    system: 'Zentralschlossanlage (Z)',
-    params: { system: 'zentral', tueren: 4 },
-    grafikTitel: 'Schema Mehrfamilienhaus: jeder Wohnungsschlüssel öffnet die eigene Wohnung, Haustür und Keller',
+    system: 'Hauptschlüsselanlage (HS)',
+    zusatz: 'gezeichnet sind nur die vier Wohnungstüren',
+    params: { system: 'haupt', tueren: 4 },
+    grafikTitel: 'Schema Mehrfamilienhaus: vier Wohnungsschlüssel unter einem Hauptschlüssel, ohne Haustür und Keller',
+    // Der Hauptschlüssel ist im Konfigurator vorbelegt und abwählbar (REQ-43h).
     punkte: [
       'Jede Wohnung hat ihren eigenen Schlüssel.',
-      'Dieser Schlüssel öffnet auch Haustür und Keller.',
-      'Die Wohnungen bleiben untereinander getrennt: ein einfaches Gruppenschema.',
+      'Haustür und Keller öffnet jeder Wohnungsschlüssel zusätzlich.',
+      'Der Hauptschlüssel öffnet alle Türen. Wer ihn nicht möchte, wählt ihn im Konfigurator ab.',
     ],
   },
   {
@@ -87,6 +91,7 @@ export function AnlageBeispiele({ className }: { className?: string }) {
             </div>
             <p className="mt-2 text-caption font-semibold text-foreground-muted">
               Schema: {beispiel.system}
+              {beispiel.zusatz && `, ${beispiel.zusatz}`}
             </p>
 
             <ul className="mt-4 space-y-2">

@@ -76,13 +76,13 @@ describe('SchliessplanInteraktiv: Raster der Wählchips', () => {
     expect(tuerFeld.match(/<button[^>]*>([^<]*)<\/button>/)?.[1]).toBe('Tür 1');
   });
 
-  it('zeigt bei der Generalhauptschlüsselanlage alle 15 Chips ohne feste Spalten', () => {
+  it('zeigt bei der Generalhauptschlüsselanlage alle 11 Chips ohne feste Spalten', () => {
     const html = renderToStaticMarkup(
       <SchliessplanInteraktiv anfang="generalhaupt" tueren={4} gruppen={2} />,
     );
-    /* Elf Schlüssel und vier Türen: 15 Wählknöpfe mit aria-pressed. */
+    /* Sieben Schlüssel (GHS, zwei HGS, vier ES) und vier Türen: 11 Wählknöpfe mit aria-pressed. */
     expect(html).not.toContain('grid-template-columns');
-    expect(html.match(/aria-pressed=/g)).toHaveLength(15);
+    expect(html.match(/aria-pressed=/g)).toHaveLength(11);
   });
 
   it('setzt die Türnummern 1 bis 4 in den Plan, je einmal', () => {
@@ -90,6 +90,21 @@ describe('SchliessplanInteraktiv: Raster der Wählchips', () => {
     for (let nr = 1; nr <= 4; nr += 1) {
       expect(html).toContain(`>${nr}</text>`);
     }
+  });
+});
+
+describe('SchliessplanInteraktiv: zwei Systeme und Klartext (REQ-41)', () => {
+  const html = renderToStaticMarkup(<SchliessplanInteraktiv systeme={['haupt', 'generalhaupt']} anfang="generalhaupt" />);
+
+  it('zeigt nur die zwei Reiter, am Telefon untereinander statt als angeschnittene Leiste', () => {
+    const reiter = [...html.matchAll(/<button[^>]*role="tab"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1]);
+    expect(reiter).toEqual(['Hauptschlüsselanlage', 'Generalhauptschlüsselanlage']);
+    expect(html).toMatch(/role="tablist"[^>]*class="gap-2 sm:grid-cols-2 grid"/);
+  });
+
+  it('erklärt die Abkürzungen unter den Schlüsseln in einem Satz', () => {
+    expect(html).toContain('GHS heißt Generalhauptschlüssel, HGS heißt Hauptgruppenschlüssel, ES heißt Einzelschlüssel.');
+    expect(renderToStaticMarkup(<SchliessplanInteraktiv anfang="gleichschliessung" />)).not.toContain(' heißt ');
   });
 });
 

@@ -38,7 +38,7 @@ const KAUFWEGE_JE_RATGEBER: Partial<Record<string, { wege: readonly Zylinderkauf
     lead: 'Ein neuer Zylinder kommt mit neuen Schlüsseln. Gehört der Schlüssel zu einer Schließanlage, sagen Sie zuerst Ihrem Vermieter oder der Hausverwaltung Bescheid.',
   },
   'welche-schliessanlage-passt': {
-    wege: ['bks-sperr', 'gz', 'schliessplan'],
+    wege: ['bks-sperr', 'gz'],
     lead: 'Für eine Gleichschließung, bei der alle Zylinder mit demselben Schlüssel öffnen. Eine Anlage mit Ebenen planen wir mit Ihnen.',
   },
   'einbruchschutz-wo-anfangen': {

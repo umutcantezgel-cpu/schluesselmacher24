@@ -1,6 +1,7 @@
 import PDFDocument from 'pdfkit';
 
 import type { Blatt, BlattAbschnitt, BlattBild, BlattTabelle, BlattZeile } from './blatt';
+import { Formularfelder, KREUZ_KANTE } from './formularfelder';
 import { SCHRIFTEN, laeufe, schriftDaten, type Schnitt } from './schriften';
 
 /*
@@ -26,6 +27,8 @@ const INHALT = SEITE.breite - 2 * SEITE.rand;
 const ZEILENABSTAND = 1.6;
 /** Breite des Adressfelds (Begleitschein, zum Ausschneiden oder Abschreiben). */
 const ADRESSFELD_BREITE = 260;
+/** Höhe eines Textfelds in „Ihre Angaben“ (REQ-37). */
+const FELD_HOEHE = 18;
 
 type Dokument = InstanceType<typeof PDFDocument>;
 type Struktur = ReturnType<Dokument['struct']>;
@@ -134,6 +137,8 @@ interface Stil {
 }
 
 class Zeichner {
+  private formular?: Formularfelder;
+
   constructor(
     private readonly doc: Dokument,
     private readonly hat: (schrift: string, cp: number) => boolean,
@@ -200,6 +205,26 @@ class Zeichner {
     });
   }
 
+  /** Formularfelder des Blatts; entstehen erst mit dem ersten Feld, Blätter ohne Felder bleiben unverändert. */
+  private felder(): Formularfelder {
+    this.formular ??= new Formularfelder(this.doc);
+    return this.formular;
+  }
+
+  /** Textfeld mit heller Fläche und Schreiblinie, damit es auch gedruckt als Feld zu erkennen ist. */
+  private textfeld(name: string, x: number, y: number, breite: number, hoehe: number, eltern: Struktur): void {
+    this.artefakt(() => {
+      this.doc.rect(x, y, breite, hoehe).fillColor(PDF_FARBEN.flaeche).fill();
+      this.doc.moveTo(x, y + hoehe).lineTo(x + breite, y + hoehe).lineWidth(0.75).strokeColor(PDF_FARBEN.leise).stroke();
+    });
+    this.felder().text(name, x + 3, y, breite - 6, hoehe, eltern);
+  }
+
+  private kreuzfeld(name: string, x: number, y: number, eltern: Struktur): void {
+    this.artefakt(() => this.doc.rect(x, y, KREUZ_KANTE, KREUZ_KANTE).lineWidth(0.75).strokeColor(PDF_FARBEN.leise).stroke());
+    this.felder().ankreuzen(name, x, y, eltern);
+  }
+
   private linie(y: number, farbe: string = PDF_FARBEN.linie, staerke = 0.75): void {
     this.artefakt(() => this.doc.moveTo(SEITE.rand, y).lineTo(SEITE.rand + INHALT, y).lineWidth(staerke).strokeColor(farbe).stroke());
   }
@@ -226,7 +251,11 @@ class Zeichner {
   zeilen(zeilen: BlattZeile[], { breiteName = 0.32 }: { breiteName?: number } = {}): void {
     const nameBreite = INHALT * breiteName;
     const wertBreite = INHALT - nameBreite - 8;
-    for (const zeile of zeilen.filter((z) => z.wert !== '')) {
+    for (const zeile of zeilen.filter((z) => z.wert !== '' || z.feld)) {
+      if (zeile.feld) {
+        this.zeileMitFeld(zeile.name, zeile.feld, nameBreite, wertBreite);
+        continue;
+      }
       const schnitt: Schnitt = zeile.mono ? 'mono' : zeile.betont ? 'fett' : 'normal';
       const h = Math.max(this.hoehe(zeile.name, { groesse: 8.5, breite: nameBreite }), this.hoehe(zeile.wert, { schnitt, breite: wertBreite }));
       this.platz(h + 6);
@@ -241,14 +270,24 @@ class Zeichner {
     }
   }
 
+  private zeileMitFeld(beschriftung: string, name: string, nameBreite: number, wertBreite: number): void {
+    this.platz(FELD_HOEHE + 5);
+    const y = this.doc.y;
+    const absatz = this.gruppe('P');
+    this.tag('Span', () => this.schreibe(beschriftung, SEITE.rand, y + 4, { breite: nameBreite }), absatz);
+    this.textfeld(name, SEITE.rand + nameBreite + 8, y, wertBreite, FELD_HOEHE, absatz);
+    absatz.end();
+    this.doc.y = y + FELD_HOEHE + 5;
+  }
+
   /** Höhe des ersten Inhalts eines Abschnitts, damit die Überschrift nie allein am Seitenende steht. */
   private ersteHoehe(abschnitt: BlattAbschnitt): number {
     if (abschnitt.tabelle) {
       const t = abschnitt.tabelle;
       const erste = t.zeilen[0] ?? [];
-      return 18 + Math.max(16, ...erste.map((text, i) => this.hoehe(text, { breite: t.breiten[i] * INHALT - 6 }))) + 6;
+      return 18 + Math.max(16, t.zeilenHoehe ?? 0, ...erste.map((text, i) => this.hoehe(text, { breite: t.breiten[i] * INHALT - 6 }))) + 6;
     }
-    const zeile = abschnitt.zeilen?.find((z) => z.wert !== '');
+    const zeile = abschnitt.zeilen?.find((z) => z.wert !== '' || z.feld);
     if (zeile) return this.hoehe(zeile.wert, { breite: INHALT * 0.68 - 8 }) + 6;
     if (abschnitt.text) return this.hoehe(abschnitt.text) + 4;
     if (abschnitt.adressfeld) return this.adresszeilen(abschnitt.adressfeld).hoehe + 14;
@@ -269,6 +308,7 @@ class Zeichner {
     this.titel(abschnitt.titel, this.ersteHoehe(abschnitt));
     if (abschnitt.zeilen?.length) this.zeilen(abschnitt.zeilen);
     if (abschnitt.tabelle) this.tabelle(abschnitt.tabelle);
+    if (abschnitt.tabelle?.felder) this.doc.y += 3;
     if (abschnitt.text) {
       const h = this.hoehe(abschnitt.text);
       this.platz(h + 4);
@@ -314,26 +354,28 @@ class Zeichner {
     const xs = breiten.map((_, i) => SEITE.rand + breiten.slice(0, i).reduce((a, b) => a + b, 0));
     const zelle = (text: string, i: number, y: number, stil: Stil) =>
       this.schreibe(text, xs[i], y, { ...stil, breite: breiten[i] - 6, ausrichtung: t.rechts?.includes(i) ? 'right' : 'left' });
-    const ersteZeile = Math.max(16, ...(t.zeilen[0] ?? []).map((text, i) => this.hoehe(text, { breite: breiten[i] - 6 })));
+    const kopfStil: Stil = { schnitt: 'fett', groesse: 8.5, farbe: PDF_FARBEN.leise };
+    // Nur Blätter mit Feldern haben mehrzeilige Spaltenköpfe („Not- und Gefahrenfunktion“); sonst feste Höhe.
+    const kopfHoehe = t.felder ? Math.max(...t.kopf.map((text, i) => this.hoehe(text, { ...kopfStil, breite: breiten[i] - 6 }))) + 3 : 14;
+    const ersteZeile = Math.max(16, t.zeilenHoehe ?? 0, ...(t.zeilen[0] ?? []).map((text, i) => this.hoehe(text, { breite: breiten[i] - 6 })));
     const tabelle = this.gruppe('Table');
     /** Der Kopf steht einmal im Strukturbaum; auf Folgeseiten wiederholt er sich als Artefakt. */
     const kopf = (wiederholt = false) => {
-      this.platz(18 + ersteZeile + 6);
+      this.platz(kopfHoehe + 4 + ersteZeile + 6);
       const y = this.doc.y;
-      const kopfStil: Stil = { schnitt: 'fett', groesse: 8.5, farbe: PDF_FARBEN.leise };
       if (wiederholt) this.artefakt(() => t.kopf.forEach((text, i) => zelle(text, i, y, kopfStil)));
       else {
         const reihe = this.gruppe('TR', tabelle);
         t.kopf.forEach((text, i) => this.tag('TH', () => zelle(text, i, y, kopfStil), reihe));
         reihe.end();
       }
-      this.doc.y = y + 14;
+      this.doc.y = y + kopfHoehe;
       this.linie(this.doc.y);
       this.doc.y += 3;
     };
     kopf();
     for (const zeile of t.zeilen) {
-      const h = Math.max(...zeile.map((text, i) => this.hoehe(text, { breite: breiten[i] - 6 })));
+      const h = Math.max(t.zeilenHoehe ?? 0, ...zeile.map((text, i) => this.hoehe(text, { breite: breiten[i] - 6 })));
       if (this.doc.y + h + 6 > this.unten()) {
         this.doc.addPage();
         this.doc.y = SEITE.oben;
@@ -341,7 +383,18 @@ class Zeichner {
       }
       const y = this.doc.y;
       const reihe = this.gruppe('TR', tabelle);
-      zeile.forEach((text, i) => this.tag('TD', () => zelle(text, i, y, {}), reihe));
+      zeile.forEach((text, i) => {
+        const feld = t.felder?.[i];
+        if (!feld) {
+          this.tag('TD', () => zelle(text, i, y + (t.felder ? 3 : 0), {}), reihe);
+          return;
+        }
+        const name = `${t.kopf[0]} ${zeile[0]}, ${t.kopf[i]}`;
+        const td = this.gruppe('TD', reihe);
+        if (feld === 'text') this.textfeld(name, xs[i], y, breiten[i] - 6, h, td);
+        else this.kreuzfeld(name, xs[i], y + (h - KREUZ_KANTE) / 2, td);
+        td.end();
+      });
       reihe.end();
       this.doc.y = y + h + 3;
       this.linie(this.doc.y);

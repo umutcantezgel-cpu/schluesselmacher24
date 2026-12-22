@@ -4906,7 +4906,7 @@ export interface Richtwerte {
 export interface Systemerklaerungen {
   id: number;
   /**
-   * Ein Eintrag je System. Die Reihenfolge, die Abkürzungen (Z, HS, GHS) und die Zeichnungen stehen fest auf der Seite. Bitte kein System doppelt anlegen; ein neues System legt der Entwickler an.
+   * Ein Eintrag je System. Die Reihenfolge, die Abkürzungen (Z, HS, GHS) und die Zeichnungen stehen fest auf der Seite. Bitte kein System doppelt anlegen; ein neues System legt der Entwickler an. Gleichschließung und Zentralschlossanlage zeigt die Seite Schließanlagen seit Dezember 2026 nicht mehr.
    */
   schliesssysteme?:
     | {
@@ -5118,7 +5118,7 @@ export interface Einstellungen {
     whatsapp?: string | null;
     ustId?: string | null;
     /**
-     * intern, wird nicht veröffentlicht
+     * erscheint im Impressum
      */
     steuernummer?: string | null;
     registergericht?: string | null;

@@ -10,7 +10,20 @@ import { vorgangsblattInhalt } from '@/lib/pdf/vorgangsblatt';
 import { buildReference } from '@/lib/reference';
 import type { BusinessRecord } from '@/lib/types';
 
-import { FREIE_ANGABEN_HINWEIS, INITIAL, SCHLIESSANLAGE_QUELLE, buildPayloadBase, type ProjectData } from './schliessanlage';
+import { formatCents } from '@/lib/format';
+
+import {
+  FREIE_ANGABEN_HINWEIS,
+  HAUPTSCHLUESSEL,
+  INITIAL,
+  LIEFERZEIT_LANG,
+  PRUEFSCHRITTE,
+  SCHLIESSANLAGE_QUELLE,
+  buildPayloadBase,
+  tuerenFuerWohnungen,
+  type DoorEntry,
+  type ProjectData,
+} from './schliessanlage';
 import { FORM, SCHLIESSANLAGE_EINGABE as EINGABE, SCHLIESSANLAGE_KONTAKT as contact, SCHLIESSANLAGE_UPLOADS as UPLOADS } from '@/test/projektanfrage-eingaben';
 
 /*
@@ -94,8 +107,8 @@ interface Erwartung {
   frei?: { name: string; wert: string };
 }
 
-const POS1_PDF = `Position 1: Haustür Test · ${FORM.label} · 30 / 35 mm · 2 Stück · Panikfunktion Testtür`;
-const POS2_PDF = 'Position 2: Keller Test · Zylindertyp offen · Maß noch nicht gemessen · 1 Stück';
+const TUER1 = `${FORM.label} · 30 / 35 mm · mit Not- und Gefahrenfunktion · 2 Stück`;
+const TUER2 = 'Bauform offen · Maß noch nicht gemessen · vorgemerkt, noch nicht bestellt';
 
 const FELDER: Record<keyof ProjectData, Erwartung> = {
   customerType: { pdf: ['Art des Auftraggebers: Mehrere Liegenschaften'], mail: ['Art des Auftraggebers: Mehrere Liegenschaften'] },
@@ -113,50 +126,39 @@ const FELDER: Record<keyof ProjectData, Erwartung> = {
     pdf: ['Übergreifende Schlüssel: Ja, einzelne Schlüssel sollen mehrere Liegenschaften öffnen'],
     mail: ['Übergreifende Schlüssel: Ja, einzelne Schlüssel sollen mehrere Liegenschaften öffnen'],
   },
-  userCount: { pdf: ['Nutzer insgesamt: 17'], mail: ['Nutzer insgesamt: 17'] },
-  keyHolders: { pdf: ['Schlüsselinhaber: 19'], mail: ['Schlüsselinhaber: 19'] },
-  rolesNote: { pdf: ['Rollen und Abteilungen: Leitung und Hausmeister Testrolle'], frei: { name: 'Rollen und Abteilungen', wert: 'Hausmeister Testrolle' } },
-  differentRights: { pdf: ['Unterschiedliche Rechte: Ja, nicht jeder soll jede Tür öffnen'], mail: ['Unterschiedliche Rechte: Ja, nicht jeder soll jede Tür öffnen'] },
+  userCount: { pdf: ['Personen mit Schlüssel (geschätzt): 17'], mail: ['Personen mit Schlüssel (geschätzt): 17'] },
   hasExisting: { pdf: ['Anlage vorhanden: Ja, eine Anlage ist vorhanden'], mail: ['Bestehende Anlage: Ja, eine Anlage ist vorhanden'] },
   existingManufacturer: { pdf: ['Hersteller: Testhersteller Alpha'], frei: { name: 'Hersteller der bestehenden Anlage', wert: 'Testhersteller Alpha' } },
   existingSystem: { pdf: ['System oder Anlagennummer: Anlage T-4711'], frei: { name: 'System oder Anlagennummer', wert: 'T-4711' } },
-  securityCard: { pdf: ['Sicherungskarte: Nicht bekannt'], mail: ['Sicherungskarte: Nicht bekannt'] },
-  desiredSystem: { pdf: ['Gewünschtes System (neue Anlage): BKS'], mail: ['Gewünschtes System: BKS'] },
-  expandDoors: { pdf: ['Geplante Ergänzungen: weitere Türen, weitere Immobilien'], mail: ['Geplante Ergänzungen: weitere Türen, weitere Immobilien'] },
-  expandUsers: { pdf: ['Geplante Ergänzungen: weitere Türen, weitere Immobilien'], mail: ['Geplante Ergänzungen: weitere Türen, weitere Immobilien'] },
-  expandProperties: { pdf: ['Geplante Ergänzungen: weitere Türen, weitere Immobilien'], mail: ['Geplante Ergänzungen: weitere Türen, weitere Immobilien'] },
+  securityCard: { pdf: ['Vorhandene Sicherungskarte: Nicht bekannt'], mail: ['Vorhandene Sicherungskarte: Nicht bekannt'] },
+  desiredSystem: { pdf: ['Gewünschte Marke: BKS'], mail: ['Gewünschte Marke: BKS'] },
+  // Nur beim Mehrfamilienhaus, eigener Test unten (REQ-43a).
+  wohnungen: { pdf: [] },
+  expandDoors: { pdf: ['Geplante Ergänzungen: weitere Türen'], mail: ['Geplante Ergänzungen: weitere Türen'] },
+  expandUsers: { pdf: ['Geplante Ergänzungen: weitere Türen'], mail: ['Geplante Ergänzungen: weitere Türen'] },
   expansionHorizon: { pdf: ['Zeitliche Einschätzung: Erweiterung ist bereits absehbar'], mail: ['Zeitliche Einschätzung: Erweiterung ist bereits absehbar'] },
   expansionNote: { pdf: ['Hinweise zur Erweiterung: Dachgeschoss Testausbau'], frei: { name: 'Hinweise zur Erweiterung', wert: 'Dachgeschoss Testausbau' } },
   doors: {
-    pdf: [POS1_PDF, POS2_PDF],
-    mail: [`Tür, Position 1: ${FORM.label} · 30 / 35 mm · 2 Stück`, 'Tür, Position 2: Zylindertyp offen · Maß offen · 1 Stück'],
+    pdf: [`Tür 1: Haustür Test · ${TUER1} · Brandschutz Testtür`, `Tür 2: Keller Test · ${TUER2}`],
+    mail: [`Tür 1: ${TUER1}`, `Tür 2: ${TUER2}`],
     frei: { name: 'Bezeichnungen der Türen', wert: 'Haustür Test' },
   },
-  masterKeyWanted: { pdf: ['Übergeordneter Schlüssel: Noch nicht entschieden'], mail: ['Übergeordneter Schlüssel: Noch nicht entschieden'] },
   groups: {
     pdf: [
-      'Gruppe 1: Geschäftsführung Test · öffnet: Haustür Test, Keller Test · weitere: Briefkasten Test · 3 Personen',
-      'Gruppe 2: Reinigung Test · öffnet: Keller Test · 4 Personen',
+      'Schlüssel 1: Generalschlüssel Test · öffnet: Haustür Test, Keller Test · 5 Stück',
+      'Schlüssel 2: Reinigung Test · öffnet: Keller Test · 8 Stück',
+      'Schlüssel gesamt: 13',
     ],
-    mail: ['Gruppe 1: öffnet Position 1, 2 · 3 Personen', 'Gruppe 2: öffnet Position 2 · 4 Personen'],
-    frei: { name: 'Namen der Gruppen', wert: 'Geschäftsführung Test' },
+    mail: ['Schlüssel 1: öffnet Tür 1, 2 · 5 Stück', 'Schlüssel 2: öffnet Tür 2 · 8 Stück', 'Schlüssel gesamt: 13'],
+    frei: { name: 'Namen der Schlüssel', wert: 'Generalschlüssel Test' },
   },
   access: {
-    pdf: ['Schließmatrix: Türen und Gruppen', 'Haustür Test: Geschäftsführung Test', 'Keller Test: Geschäftsführung Test, Reinigung Test'],
-    mail: ['Gruppe 1: öffnet Position 1, 2', 'Gruppe 2: öffnet Position 2'],
+    pdf: ['Schließmatrix: Türen und Schlüssel', 'Haustür Test: Generalschlüssel Test', 'Keller Test: Generalschlüssel Test, Reinigung Test'],
+    mail: ['Schlüssel 1: öffnet Tür 1, 2', 'Schlüssel 2: öffnet Tür 2'],
   },
-  hierarchyNote: { pdf: ['Rangfolge und Hierarchie: Leitung über allen Testgruppen'], frei: { name: 'Rangfolge der Gruppen', wert: 'allen Testgruppen' } },
-  keys: {
-    pdf: ['Schlüssel 1: Hausmeister Test · 5 Stück', 'Schlüssel 2: Mieter Test · 8 Stück', 'Schlüssel gesamt (geplant): 13'],
-    mail: ['Schlüssel 1: 5 Stück', 'Schlüssel 2: 8 Stück', 'Schlüssel gesamt (geplant): 13'],
-    frei: { name: 'Empfänger der Schlüssel', wert: 'Mieter Test' },
-  },
-  keyNote: { pdf: ['Hinweise zu den Schlüsseln: Zwei Reserveschlüssel Test'], frei: { name: 'Hinweise zu den Schlüsseln', wert: 'Reserveschlüssel Test' } },
   installation: { pdf: ['Montage: Montage durch uns gewünscht'], mail: ['Montage: Montage durch uns gewünscht'] },
-  consultation: { pdf: ['Beratung: Beratungstermin im Objekt'], mail: ['Beratung: Beratungstermin im Objekt'] },
+  consultation: { pdf: ['Beratung: Beratungstermin vor Ort bei Ihnen'], mail: ['Beratung: Beratungstermin vor Ort bei Ihnen'] },
   timeframe: { pdf: ['Gewünschter Zeitraum: In den nächsten Monaten'], mail: ['Gewünschter Zeitraum: In den nächsten Monaten'] },
-  einbautermin: { pdf: ['Geplanter Einbautermin: vor dem Einzug am 1. Juni'], frei: { name: 'Geplanter Einbautermin', wert: 'Einzug am 1. Juni' } },
-  budget: { pdf: ['Budgetrahmen: bis 9.000 Euro Testrahmen'], frei: { name: 'Budgetrahmen', wert: '9.000 Euro Testrahmen' } },
   serviceNote: { pdf: ['Hinweise zum Service: Bitte vorher Testanruf'], frei: { name: 'Hinweise zum Service', wert: 'vorher Testanruf' } },
   contact: {
     pdf: ['Name: Frau Erika Muster · Testfirma Muster', 'E-Mail: erika@example.org', 'Telefon: 0301234567', 'Anschrift: Musterweg 1, 35576 Wetzlar, Deutschland'],
@@ -222,18 +224,22 @@ describe('Projektanfrage Schließanlage: nichts geht verloren (B28-OBJEKT-01)', 
         expect(pdf, `${feld} wörtlich im PDF`).toContain(erwartung.frei.wert);
       }
     }
+    // Feste Zeilen zur Lieferung (REQ-42, REQ-43n, REQ-44): Profil, Karte ohne Aufpreis, Lieferzeit.
+    for (const zeile of ['Schlüsselprofil: Werksprofil des Herstellers', `Sicherungskarte: inklusive, ${formatCents(0)}`, `Lieferzeit: ${LIEFERZEIT_LANG}`]) {
+      expect(pdf).toContain(zeile);
+      expect(kunde.text).toContain(zeile);
+      expect(betrieb.text).toContain(zeile);
+    }
+
     // Ein nicht gewählter Wunsch erscheint nirgends als gewählt.
     expect(pdf).not.toContain('weitere Nutzer');
 
     // Anhänge: im PDF mit Namen, in den Mails nach Art und Anzahl, nie mit Dateinamen.
     for (const datei of UPLOADS) expect(pdf).toContain(datei.fileName);
-    expect(pdf).toContain('Fotos und Schließplan: karte-test.jpg');
-    expect(pdf).toContain('Skizzen, Grundrisse und Türlisten: skizze-test.pdf');
-    expect(pdf).toContain('Fotos von Türen und Zylindern: tuer-test.jpg');
-    expect(kunde.text).toContain(
-      'Unterlagen: Skizzen, Grundrisse und Türlisten (1), Fotos von Türen und Zylindern (1), Fotos, Sicherungskarte oder Schließplan der bestehenden Anlage (1)',
-    );
-    expect(betrieb.text).toContain('Unterlagen: Dokument, Grundriss, Objektfoto');
+    expect(pdf).toContain('Schließplan oder Sicherungskarte: karte-test.jpg');
+    expect(pdf).toContain('Skizze, Grundriss oder Türliste: skizze-test.pdf');
+    expect(kunde.text).toContain('Unterlagen: Schließplan oder Sicherungskarte (1), Skizze, Grundriss oder Türliste (1)');
+    expect(betrieb.text).toContain('Unterlagen: Dokument, Grundriss');
     for (const datei of UPLOADS) {
       expect(kunde.text).not.toContain(datei.fileName);
       expect(betrieb.text).not.toContain(datei.fileName);
@@ -264,16 +270,18 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
       { standort: '  ' },
       { objektart: 'anderes', objektartAnders: '' },
       { customerType: '' },
-      { differentRights: '' },
       { desiredSystem: '' },
       { securityCard: '' },
       { expansionHorizon: '' },
-      { masterKeyWanted: '' },
       { installation: '' },
+      { consultation: '' },
+      { timeframe: '' },
       { consent: false },
       { doors: [{ ...EINGABE.doors[0], label: '' }] },
-      { groups: [{ ...EINGABE.groups[1], doors: '' }], access: {} },
-      { keys: [{ uid: 's-a', holder: '', count: 1 }] },
+      { groups: [EINGABE.groups[1]], access: {} },
+      { groups: [{ ...EINGABE.groups[1], name: ' ' }] },
+      // Mehrere Liegenschaften bleiben mindestens zwei (REQ-43b, sichtbar begründet).
+      { properties: 0 },
     ];
     for (const teil of fehlerhaft) {
       expect((await submitRecord(eingabe({ ...EINGABE, ...teil }))).ok, JSON.stringify(teil)).toBe(false);
@@ -285,7 +293,10 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
     const payload = eingabe().payload;
     expect((await submitRecord(eingabe(EINGABE, { payload: { ...payload, objektart: 'burg' } }))).ok).toBe(false);
     expect((await submitRecord(eingabe(EINGABE, { payload: { ...payload, doors: [{ ...EINGABE.doors[0], type: 'erfunden' }] } }))).ok).toBe(false);
-    expect((await submitRecord(eingabe(EINGABE, { payload: { ...payload, buildings: 0 } }))).ok).toBe(false);
+    // Zähler: 0 ist erlaubt (REQ-43b, Test unten), negativ und gebrochen nicht.
+    for (const buildings of [-1, 1.5]) {
+      expect((await submitRecord(eingabe(EINGABE, { payload: { ...payload, buildings } }))).ok, String(buildings)).toBe(false);
+    }
     const schein = { fileName: 'schein.jpg', sizeBytes: 1, mimeType: 'image/jpeg', category: 'fahrzeugschein' as const };
     expect((await submitRecord(eingabe(EINGABE, { uploads: [...UPLOADS, schein] }))).ok).toBe(false);
     expect(stored).toHaveLength(0);
@@ -296,13 +307,13 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
       ...eingabe().payload,
       betragCents: 1,
       empfehlung: 'Gleichschließung',
-      access: { 'g-a': ['t-a', 't-a', 'erfunden'], 'g-b': ['t-b'], 'g-x': ['t-a'] },
+      access: { [HAUPTSCHLUESSEL]: ['t-a', 't-a', 'erfunden'], 'g-b': ['t-b'], 'g-x': ['t-a'] },
     };
     const { antwort, vorgang } = await absenden(EINGABE, { payload });
     expect(antwort.ok).toBe(true);
     expect(vorgang.payload).not.toHaveProperty('betragCents');
     expect(vorgang.payload.empfehlung).toBe('Generalhauptschlüsselanlage (GHS)');
-    expect(vorgang.payload.access).toEqual({ 'g-a': ['t-a'], 'g-b': ['t-b'] });
+    expect(vorgang.payload.access).toEqual({ [HAUPTSCHLUESSEL]: ['t-a'], 'g-b': ['t-b'] });
   });
 
   it('verwirft Angaben zu Fragen, die nicht mehr gestellt werden', async () => {
@@ -310,5 +321,96 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
     expect(antwort.ok).toBe(true);
     expect(vorgang.payload).toMatchObject({ existingManufacturer: '', existingSystem: '', securityCard: '', objektartAnders: '', crossPropertyKeys: '' });
     expect(JSON.stringify(vorgang.summary)).not.toContain('Testhersteller Alpha');
+  });
+
+  it('REQ-43a: ein Mehrfamilienhaus mit Wohnungen kommt mit Türen, Schlüsseln und Anzahl an', async () => {
+    const { antwort, vorgang } = await absenden({ ...EINGABE, ...tuerenFuerWohnungen(3), objektart: 'mehrfamilienhaus', wohnungen: 3 });
+    expect(antwort.ok).toBe(true);
+    const zeilen = vorgang.summary.flatMap((s) => s.rows);
+    expect(zeilen).toContainEqual({ label: 'Wohnungen', value: '3' });
+    expect(zeilen).toContainEqual({ label: 'Wohnung 2', value: 'Hauptschlüssel, Wohnung 2' });
+    // Bei anderen Objekten fällt die Angabe weg.
+    stored.length = 0;
+    expect((await absenden({ ...EINGABE, wohnungen: 3 })).vorgang.payload.wohnungen).toBe(0);
+  });
+
+  it('REQ-43b: jeder Zähler darf 0 sein, auch Türen und Schlüssel (vorgemerkt)', async () => {
+    const { antwort, vorgang } = await absenden({
+      ...EINGABE,
+      customerType: 'privat',
+      buildings: 0,
+      properties: 0,
+      areas: 0,
+      doorCount: 0,
+      lockPoints: 0,
+      userCount: 0,
+      wohnungen: 0,
+      doors: EINGABE.doors.map((door) => ({ ...door, qty: 0 })),
+      groups: EINGABE.groups.map((group) => ({ ...group, schluessel: 0 })),
+    });
+    expect(antwort.ok).toBe(true);
+    expect(vorgang.summary.flatMap((s) => s.rows)).toContainEqual({ label: 'Schlüssel gesamt', value: '0' });
+  });
+
+  it('REQ-43e: Maße nur aus der Liste der Bauform, 30/32 lehnt der Server ab, das Vorhangschloss hat kein Maß', async () => {
+    const mitTuer = (teil: Partial<DoorEntry>) => ({ ...EINGABE, doors: [{ ...EINGABE.doors[0], ...teil }, EINGABE.doors[1]] });
+    const gueltig: Array<Partial<DoorEntry>> = [
+      { measureA: '30', measureB: '30' },
+      { measureA: '30', measureB: '35' },
+      { measureA: '27', measureB: '35' },
+      { measureA: '', measureB: '' },
+      { type: '', measureA: '30', measureB: '35' },
+      { type: 'halbzylinder', measureA: '30', measureB: '' },
+      { type: 'vorhangschloss', measureA: '', measureB: '' },
+    ];
+    const ungueltig: Array<Partial<DoorEntry>> = [
+      { measureA: '30', measureB: '32' },
+      { type: '', measureA: '30', measureB: '32' },
+      { measureA: '3e1', measureB: '30' },
+      { measureA: '30 ', measureB: '3' },
+      { type: 'halbzylinder', measureA: '30', measureB: '30' },
+      { type: 'halbzylinder', measureA: '80', measureB: '' },
+      { type: 'vorhangschloss', measureA: '30', measureB: '' },
+    ];
+    for (const teil of gueltig) {
+      resetRateLimits();
+      expect((await absenden(mitTuer(teil))).antwort.ok, JSON.stringify(teil)).toBe(true);
+    }
+    for (const teil of ungueltig) {
+      resetRateLimits();
+      expect((await absenden(mitTuer(teil))).antwort.ok, JSON.stringify(teil)).toBe(false);
+    }
+  });
+
+  it('REQ-43f: die Gefahrenfunktion bleibt nur beim Doppelzylinder', async () => {
+    const { vorgang } = await absenden({ ...EINGABE, doors: [{ ...EINGABE.doors[0], type: 'knaufzylinder' }, EINGABE.doors[1]] });
+    expect((vorgang.payload.doors as DoorEntry[])[0].gefahrenfunktion).toBe(false);
+    expect(JSON.stringify(vorgang.summary)).not.toContain('Gefahrenfunktion');
+  });
+
+  it('REQ-43j: Fotos von Türen und Zylindern nimmt dieser Weg nicht mehr an', async () => {
+    const foto = { fileName: 'tuer-test.jpg', sizeBytes: 1000, mimeType: 'image/jpeg', category: 'objektfoto' as const };
+    expect((await submitRecord(eingabe(EINGABE, { uploads: [...UPLOADS, foto] }))).ok).toBe(false);
+    expect(stored).toHaveLength(0);
+  });
+
+  it('REQ-43m: Zeitraum nur „zeitnah“ oder „in den nächsten Monaten“; Budget und Einbautermin fallen weg', async () => {
+    const payload = eingabe().payload;
+    for (const timeframe of ['laufendes-jahr', 'offen']) {
+      expect((await submitRecord(eingabe(EINGABE, { payload: { ...payload, timeframe } }))).ok, timeframe).toBe(false);
+    }
+    const { vorgang } = await absenden(EINGABE, { payload: { ...payload, budget: '9.000 Euro', einbautermin: 'im Juni' } });
+    expect(vorgang.payload).not.toHaveProperty('budget');
+    expect(vorgang.payload).not.toHaveProperty('einbautermin');
+  });
+
+  it('REQ-45: das ausführliche Gespräch ist wählbar und nennt keinen Betrag', async () => {
+    const { antwort, vorgang } = await absenden({ ...EINGABE, consultation: 'ausfuehrlich' });
+    expect(antwort.ok).toBe(true);
+    expect(vorgang.summary.flatMap((s) => s.rows)).toContainEqual({ label: 'Beratung', value: 'Ausführliches Beratungsgespräch, kostenpflichtig' });
+  });
+
+  it('REQ-43i: der Server prüft neun Schritte, „schluessel“ und „nutzer“ gibt es nicht mehr', () => {
+    expect(PRUEFSCHRITTE).toEqual(['kundentyp', 'objekt', 'bestand', 'erweiterung', 'tueren', 'berechtigungen', 'dokumente', 'service', 'abschluss']);
   });
 });

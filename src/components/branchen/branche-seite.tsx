@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { PageHeader } from '@/components/layout/page-header';
+import { Grossprojekte } from '@/components/schliessanlagen/grossprojekte';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { Accordion } from '@/components/ui/accordion';
@@ -22,6 +23,16 @@ import { PflichtenListe } from './pflichten';
  * mit vorbelegter Objektart. Strukturdaten nur für Sichtbares (R8): Seite, Leistung mit dem Kurztext, Brotkrumen
  * und die sichtbaren Fragen.
  */
+
+/** Branchen mit oft großen Anlagen: Hinweis auf die gemeinsame Planung mit den Werken (REQ-46). */
+export const GROSSPROJEKT_BRANCHEN: readonly string[] = [
+  'hotels-und-pensionen',
+  'kliniken',
+  'pflegeheime',
+  'schulen',
+  'bueros-und-verwaltungen',
+  'wohnungswirtschaft',
+];
 
 export const BRANCHEN_CRUMB = { href: BRANCHEN_PFAD, label: 'Branchen' };
 
@@ -116,6 +127,7 @@ export function BrancheSeite({ branche }: { branche: Branche }) {
       <Section id="ablauf" labelledBy="ablauf-titel">
         <SectionHeading id="ablauf-titel" title="So läuft Ihr Projekt ab" />
         <SchrittListe schritte={branche.ablauf} />
+        {GROSSPROJEKT_BRANCHEN.includes(branche.slug) && <Grossprojekte className="mt-10" />}
       </Section>
 
       <Section id="pruefliste" labelledBy="pruefliste-titel" tone="muted">

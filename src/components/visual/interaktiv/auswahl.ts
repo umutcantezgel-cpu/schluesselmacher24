@@ -22,11 +22,34 @@ export function aufzaehlung(teile: string[]): string {
   return `${teile.slice(0, -1).join(', ')} und ${teile[teile.length - 1]}`;
 }
 
-/** „HGS 1 schließt 2 Türen: Tür 1 und Tür 2.“ */
+/** Abkürzungen auf den Schlüsseln, ausgeschrieben für Laien (REQ-41). */
+const KLARTEXT: Record<string, string> = {
+  GHS: 'Generalhauptschlüssel',
+  HGS: 'Hauptgruppenschlüssel',
+  GS: 'Gruppenschlüssel',
+  HS: 'Hauptschlüssel',
+  ES: 'Einzelschlüssel',
+};
+
+const ebene = (kuerzel: string) => kuerzel.split(' ')[0];
+
+/** „HGS 1“ → „Hauptgruppenschlüssel (HGS 1)“; ein Schlüssel ohne Abkürzung bleibt „Schlüssel“. */
+export function schluesselName(kuerzel: string): string {
+  const name = KLARTEXT[ebene(kuerzel)];
+  return name ? `${name} (${kuerzel})` : kuerzel;
+}
+
+/** Abkürzungen eines Plans in einem Satz: „HS heißt Hauptschlüssel, ES heißt Einzelschlüssel.“ Ohne Abkürzung leer. */
+export function legende(alle: PlanSchluessel[]): string {
+  const ebenen = [...new Set(alle.map((s) => ebene(s.kuerzel)))].filter((kuerzel) => KLARTEXT[kuerzel]);
+  return ebenen.length ? `${ebenen.map((kuerzel) => `${kuerzel} heißt ${KLARTEXT[kuerzel]}`).join(', ')}.` : '';
+}
+
+/** „Hauptgruppenschlüssel (HGS 1) öffnet 2 Türen: Tür 1 und Tür 2.“ */
 export function schliessBeschreibung(schluessel: PlanSchluessel): string {
   const anzahl = schluessel.tueren.length;
   const namen = aufzaehlung(schluessel.tueren.map(tuerName));
-  return `${schluessel.kuerzel} schließt ${anzahl} ${anzahl === 1 ? 'Tür' : 'Türen'}: ${namen}.`;
+  return `${schluesselName(schluessel.kuerzel)} öffnet ${anzahl} ${anzahl === 1 ? 'Tür' : 'Türen'}: ${namen}.`;
 }
 
 /** Alle Schlüssel, die eine Tür öffnen. */
@@ -34,9 +57,9 @@ export function oeffnendeSchluessel(alle: PlanSchluessel[], tuer: string): PlanS
   return alle.filter((s) => s.tueren.includes(tuer));
 }
 
-/** „Tür 3 öffnen: HS und ES 3.“ */
+/** „Tür 3 öffnen: Hauptschlüssel (HS) und Einzelschlüssel (ES 3).“ */
 export function tuerBeschreibung(alle: PlanSchluessel[], tuer: string): string {
-  const schluessel = oeffnendeSchluessel(alle, tuer).map((s) => s.kuerzel);
+  const schluessel = oeffnendeSchluessel(alle, tuer).map((s) => schluesselName(s.kuerzel));
   if (schluessel.length === 0) return `${tuerName(tuer)}: kein Schlüssel im Plan.`;
   return `${tuerName(tuer)} öffnen: ${aufzaehlung(schluessel)}.`;
 }
