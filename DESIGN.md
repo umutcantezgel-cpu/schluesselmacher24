@@ -183,6 +183,8 @@ Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt;
 ## Komponenten
 - Knopf (`ui/button.tsx`): primary (Orange, einer je Gruppe), secondary, outline, ghost, danger; 40/44/48 px;
   Druck `scale 0.98`; Laden mit Spinner und gesperrtem Knopf; Fokusring immer sichtbar.
+- Entfernen-Knopf (`ui/entfernen-knopf.tsx`): Kontur mit Papierkorb und Text, 48 px hoch, am Telefon volle Breite,
+  `kompakt` 44 px; beim Zeigen rot. Nie nur ein Symbol. Der zugängliche Name nennt, was entfernt wird.
 - Karte (`ui/card.tsx`): default, muted, ink, outline; interaktive Karten heben sich durch Linie und Fläche, ohne
   Leuchten.
 - Produktkarte (`shop/produkt-karte.tsx`): ohne Foto und Registerbild am Telefon kein Bildfeld (einspaltige Liste; in der Wischleiste bleibt es für bündige Titel);

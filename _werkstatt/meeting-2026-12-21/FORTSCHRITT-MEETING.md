@@ -14,7 +14,7 @@ Stand-Werte: `offen` · `in Arbeit` · `erledigt` · `wartet-auf-inhaber` (gebau
 | M2 | Schlüssel nach Code | offen | | |
 | M3 | BKS PZ88, ABUS Magtec/Bravus | offen | | |
 | M4 | Schließanlagen | offen | | |
-| M5 | Panikschloss, Sicherheit, Shop, Warenkorb, DHL | offen | | |
+| M5 | Panikschloss, Sicherheit, Shop, Warenkorb, DHL | erledigt | 5b8756dc | tsc 0, ESLint 0, Vitest 8980 grün (Zeitüberschreitungen nur unter Last, einzeln grün), Build, 22 Ansichten und Klickweg bei 390/1440 px ohne Mangel, 7 Weiterleitungen 308 |
 | M6 | Hilfe-Box, E-Mails, Login-Konzept, Tracking, Anrede | offen | | |
 | M7 | Medien-Plätze | offen | | |
 | M8 | Wettbewerbs-Check | erledigt | dieser Commit | nur lesend, Grenzen im Dokument |
@@ -70,13 +70,13 @@ Stand-Werte: `offen` · `in Arbeit` · `erledigt` · `wartet-auf-inhaber` (gebau
 | REQ-44 | M4 | P0 Blocker | Sicherungskarte bei Schließanlage KOSTENLOS inklusive | offen | |
 | REQ-45 | M4 | P1 | Beratungsoptionen & kostenpflichtiges Gespräch | offen | |
 | REQ-46 | M4 | P1 | B2B / Großprojekte (Hotels, Kliniken, Pflege, Behörden, Gewerbe) | offen | |
-| REQ-47 | M5 | P1 | Button „Position entfernen / löschen“ vergrößern | offen | |
-| REQ-48 | M5 | P0 | Online-Shop vereinfacht „auf Anfrage“ | offen | |
-| REQ-49 | M5 | P1 | DHL als Vertrauenssignal | offen | |
-| REQ-50 | M5 | P2 | Stripe als Zahlungsabwickler | offen | |
-| REQ-51 | M5 | P2 | Elektronische Zusatzlösungen (auf Anfrage) | offen | |
-| REQ-52 | M5 | P1 | BKS Panikschloss vereinfachen + Funktionen E/B/D/C + SEO-Ratgeber | offen | |
-| REQ-53 | M5 | P0 Sicherheit | Elektriker-pflichtige Fluchttür-Elektrik ENTFERNEN (nicht alles Elektronische!) | offen | |
+| REQ-47 | M5 | P1 | Button „Position entfernen / löschen“ vergrößern | teilweise | Warenkorb und Schublade fertig (`ui/entfernen-knopf.tsx`), Konfiguratoren folgen mit M3/M4 |
+| REQ-48 | M5 | P0 | Online-Shop vereinfacht „auf Anfrage“ | erledigt | Test: jeder Artikel ohne bestätigten Preis führt in die Anfrage; nur BKS PZ 88 kaufbar |
+| REQ-49 | M5 | P1 | DHL als Vertrauenssignal | erledigt | Warenkorb, Kasse, Kundenservice, Artikel, Code, BKS PZ 88, Berater; Bestätigung siehe OFFEN |
+| REQ-50 | M5 | P2 | Stripe als Zahlungsabwickler | wartet-auf-inhaber | Zahlarten nur mit Stripe-Konfiguration (Tests); Live-Konto beim Inhaber |
+| REQ-51 | M5 | P2 | Elektronische Zusatzlösungen (auf Anfrage) | erledigt | HomeTec → ABUS, secuENTRY → BURG-WÄCHTER per Test; Überschrift „Produkte auf Anfrage“ |
+| REQ-52 | M5 | P1 | BKS Panikschloss vereinfachen + Funktionen E/B/D/C + SEO-Ratgeber | erledigt | `/artikel/panikschloss-auf-anfrage`, `/ratgeber/panikschloss-welche-funktion` |
+| REQ-53 | M5 | P0 Sicherheit | Elektriker-pflichtige Fluchttür-Elektrik ENTFERNEN (nicht alles Elektronische!) | erledigt | Drei Positionen entfernt, 7 Weiterleitungen; Behaltenes per Test gesichert |
 | REQ-54 | M6 | P1 | Wiederkehrende Hilfe-/Aufmaß-Box (Anfang, Mitte, Ende) | offen | |
 | REQ-55 | M6 | P1 | Alle E-Mail-Vorlagen neu gestalten | offen | |
 | REQ-56 | M6 | P1 | Kunden-Login & Dashboard („ganz, ganz wichtig“) | offen | |
