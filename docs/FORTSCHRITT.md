@@ -87,6 +87,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-22 · M-2112, Meeting mit Inhaber und Fachberater vom 21.12.: 56 von 65 Anforderungen umgesetzt, unter anderem
+  kostenlose Autoschlüssel-Anfrage ohne Preis, drei Schlüsselfotos, Sicherungskarte, BKS PZ 88 mit 7,90 € je Zusatzschlüssel,
+  Schließplan als PDF, Panikschloss auf Anfrage, DHL. Einzelheiten: `_werkstatt/meeting-2026-12-21/FORTSCHRITT-MEETING.md`.
+  Live seit Livegang 91 (main 7803c0c6). Die offenen Punkte folgen als M-2112b nach `ENTSCHEIDUNGEN-UMSETZUNG.md` dort.
 - 2026-12-21 · A-194 Welle Ü3: Prüftore nach dem Vorbild von ceoswoods und K-Aqua. CI prüft jetzt zusätzlich das
   JavaScript je Seite und doppelt erzeugte Adressen; `_werkstatt/ausbau/werkzeuge/tore.sh a` (vor jedem Commit) und
   `b` (vor jedem Livegang) bündeln alles Übrige. Gefunden und behoben: 404-Seiten verschoben sich beim Laden auf dem

@@ -3788,3 +3788,19 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Neu als Folgepaket gemessen: Von 1024 bis 1366 px Breite liegen die Schwebeknöpfe zeitweise auf Links, beim BKS PZ 88
   bis 1280 px auch auf „In den Warenkorb“; ab 1440 px ist alles frei.
 - Seit 23:56 läuft das Meeting-Paket des Nutzers (M-2112) auf `claude/meeting-paket-2026-12-21`, ohne Livegang.
+
+
+## Livegang 91: Meeting-Paket M-2112 auf main (2026-12-22 06:34 MEZ, Orchestrator)
+
+- Auftrag des Nutzers vom 22.12., 06:15: „Stell alles live.“ Damit ist auch die Stoppliste aus dem Meeting-Ordner freigegeben;
+  was der Nutzer dazu offenließ, entscheidet `_werkstatt/meeting-2026-12-21/ENTSCHEIDUNGEN-UMSETZUNG.md` (E-01 bis E-20).
+- Vor dem Push: Datenbank-Update vom Live-Stand auf den neuen Stand an einer lokalen Datenbank geprobt (Migration und Seed ohne
+  Fehler), tsc 0, 9.872 Tests grün; ein Bildtest lief unter paralleler Last in die Zeitgrenze und ist einzeln dreimal grün.
+  Die große Prüfung lief in der Nacht auf demselben Code.
+- main d1d3c386 → 7803c0c6 per Fast-Forward, ausgeliefert ab 06:39. Produktionsdatenbank danach: 40 Migrationen,
+  Zusatzschlüssel BKS PZ 88 7,90 €, Schlüsselprofil auf Werksprofil, beide Vorgänge unverändert.
+- Produktion gegen die Grundlinie: 241 Seiten Status 200, Sitemap 234 statt 238 Adressen (gewollt: Fluchttür-Elektrik und
+  Panikserien zusammengelegt), robots.txt gleich, fünf Nebendomains 308 auf www, alte Adressen 308 auf die neuen.
+- Browser gegen die Produktion: neun Seiten bei 390 und 1440 px ohne Konsolenfehler und ohne seitliches Scrollen. CI grün,
+  keine Laufzeitfehler.
+- Danach beginnt M-2112b: die offenen Punkte so weit wie möglich umsetzen (E-01 bis E-20), dann Livegang 92.
