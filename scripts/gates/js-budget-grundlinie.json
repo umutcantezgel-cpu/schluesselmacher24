@@ -1,121 +1,120 @@
 {
   "stand": "Build vom 21.12.2026, .next zu Commit 2db8b5a4 (Code bis HEAD unverändert in src und next.config.ts). Lokal gemessen; der CI-Build kann abweichen (siehe ci.yml-Kommentar und Akte A-194 Ü3).",
-  "zlib": "1.4-02826db",
+  "zlib": "1.3.1-e00f703",
   "routen": {
-    "/": 247137,
-    "/[...unbekannt]": 224894,
+    "/": 248679,
+    "/[...unbekannt]": 226436,
     "/_not-found": 138631,
-    "/abus-magtec": 228381,
-    "/abus-magtec/einzelschliessung": 300813,
-    "/abus-magtec/sperrschliessung": 301630,
-    "/artikel": 274812,
-    "/artikel/[slug]": 292714,
-    "/artikel/kategorie/[slug]": 274812,
-    "/auftrag-bestaetigen/[id]": 225932,
-    "/autoschluessel": 228724,
-    "/autoschluessel/anfrage": 295505,
-    "/autoschluessel/customizing": 247718,
-    "/autoschluessel/fahrzeug-nicht-gefunden": 300463,
-    "/autoschluessel/fahrzeugoeffnung": 225817,
-    "/autoschluessel/funkschluessel": 225817,
-    "/autoschluessel/gehaeuse": 228838,
-    "/autoschluessel/gehaeuse/anfrage": 293639,
-    "/autoschluessel/gehaeuse/teile": 243930,
-    "/autoschluessel/kopieren": 225817,
-    "/autoschluessel/marken": 241176,
-    "/autoschluessel/marken/[make]": 224894,
-    "/autoschluessel/marken/[make]/[model]": 225475,
-    "/autoschluessel/nachmachen": 225817,
-    "/autoschluessel/programmieren": 225817,
-    "/autoschluessel/schluesselbart-fraesen": 225817,
-    "/autoschluessel/schluesselverlust": 225817,
-    "/autoschluessel/smart-key": 225817,
-    "/autoschluessel/termin-buchen/[id]": 238259,
+    "/abus-magtec": 230484,
+    "/abus-magtec/einzelschliessung": 312875,
+    "/abus-magtec/sperrschliessung": 313195,
+    "/artikel": 276367,
+    "/artikel/[slug]": 298818,
+    "/artikel/kategorie/[slug]": 276367,
+    "/auftrag-bestaetigen/[id]": 227474,
+    "/autoschluessel": 230266,
+    "/autoschluessel/anfrage": 303596,
+    "/autoschluessel/customizing": 249390,
+    "/autoschluessel/fahrzeug-nicht-gefunden": 306581,
+    "/autoschluessel/fahrzeugoeffnung": 227359,
+    "/autoschluessel/funkschluessel": 227359,
+    "/autoschluessel/gehaeuse": 230380,
+    "/autoschluessel/gehaeuse/anfrage": 299643,
+    "/autoschluessel/gehaeuse/teile": 245589,
+    "/autoschluessel/kopieren": 227359,
+    "/autoschluessel/marken": 242962,
+    "/autoschluessel/marken/[make]": 226436,
+    "/autoschluessel/marken/[make]/[model]": 227017,
+    "/autoschluessel/nachmachen": 227359,
+    "/autoschluessel/programmieren": 227359,
+    "/autoschluessel/schluesselbart-fraesen": 227359,
+    "/autoschluessel/schluesselverlust": 227359,
+    "/autoschluessel/smart-key": 227359,
+    "/autoschluessel/termin-buchen/[id]": 240286,
     "/berater-fenster": 184559,
-    "/beratung": 271695,
-    "/bestellung/[id]": 227940,
-    "/bks-pz-88": 251265,
-    "/bks-pz-88/einzelschliessung": 300619,
-    "/bks-pz-88/gleichschliessend": 301441,
-    "/branchen": 227698,
-    "/branchen/[slug]": 225817,
-    "/e-scooter": 228724,
-    "/e-scooter/anfrage": 300463,
-    "/elektronische-zutrittsloesungen": 228724,
-    "/elektronische-zutrittsloesungen/behoerden-und-verwaltung": 225475,
-    "/elektronische-zutrittsloesungen/gewerbe-und-betriebe": 225475,
-    "/elektronische-zutrittsloesungen/hotels": 225475,
-    "/elektronische-zutrittsloesungen/klinik-und-pflege": 225475,
-    "/elektronische-zutrittsloesungen/konfigurator": 318767,
-    "/fahrradschluessel": 228724,
-    "/fahrradschluessel/anfrage": 300463,
-    "/gleichschliessende-zylinder": 229353,
-    "/gleichschliessende-zylinder/konfigurator": 267521,
-    "/informationsportal": 230595,
-    "/informationsportal/dokumente": 228724,
-    "/informationsportal/lexikon": 228724,
-    "/informationsportal/normen": 228724,
-    "/informationsportal/schluesselarten-erkennen": 231113,
-    "/informationsportal/selbst-gemacht": 228724,
-    "/kasse": 247676,
-    "/ki-berater": 249037,
-    "/kundenservice": 230595,
-    "/kundenservice/berechtigungsnachweis": 228724,
-    "/kundenservice/bestellung-und-lieferung": 228724,
-    "/kundenservice/formulare-und-anfragen": 228724,
-    "/kundenservice/haeufige-fragen": 228724,
-    "/kundenservice/reklamation-und-maengel": 228724,
-    "/kundenservice/unterlagen-und-datenschutz": 228724,
-    "/kundenservice/widerruf-und-ruecksendung": 228724,
-    "/kundenservice/zahlung": 228724,
-    "/motorradschluessel": 243626,
-    "/motorradschluessel/anfrage": 300463,
-    "/partner-werden": 278345,
-    "/partner-werden/auftraege-erhalten": 224894,
-    "/partner-werden/kfz-betriebe": 224894,
-    "/partner-werden/kooperation": 224894,
-    "/partner-werden/netzwerk-deutschland": 224894,
-    "/ratgeber": 227698,
-    "/ratgeber/[slug]": 224894,
-    "/rechtliches/agb": 222875,
-    "/rechtliches/cookie-einstellungen": 225587,
-    "/rechtliches/datenschutz": 222875,
-    "/rechtliches/impressum": 222875,
-    "/rechtliches/versand-und-zahlung": 222875,
-    "/rechtliches/widerruf": 222875,
-    "/rechtliches/widerruf/erklaeren": 227663,
-    "/roller-und-kleinstfahrzeuge": 228724,
-    "/roller-und-kleinstfahrzeuge/anfrage": 300463,
-    "/schliessanlagen": 235128,
-    "/schliessanlagen/konfigurator": 321430,
-    "/schliessanlagen/konfigurator/schliessplan": 268238,
-    "/schluessel-einschicken": 228381,
-    "/schluessel-einschicken/anmelden": 291967,
-    "/schluessel-nach-code": 280122,
-    "/schluessel-nach-code/[slug]": 323494,
-    "/schluessel-nach-code/hersteller/[hersteller]": 224894,
-    "/schluessel-nach-code/kategorie/[kategorie]": 224894,
-    "/schluessel-nach-vorlage": 228381,
-    "/schluessel-nach-vorlage/anfrage": 276843,
-    "/seniorenmobile": 228724,
-    "/seniorenmobile/anfrage": 300463,
-    "/service-und-termin": 232536,
-    "/service-und-termin/anfrage": 278654,
-    "/service-und-termin/kontakt": 271799,
-    "/service-und-termin/terminstatus": 230112,
-    "/service-und-termin/vor-ort": 275135,
-    "/shop": 228724,
-    "/sicherheitstechnik": 228147,
-    "/sicherheitstechnik/[slug]": 227809,
-    "/sicherheitstechnik/sicherheitscheck": 276909,
-    "/standorte": 228724,
-    "/standorte/[city]": 227809,
-    "/suche": 224894,
-    "/tuer-und-schliesstechnik": 231855,
-    "/tuer-und-schliesstechnik/[slug]": 227809,
-    "/tutorials": 227698,
-    "/tutorials/[slug]": 225817,
-    "/warenkorb": 321072
+    "/beratung": 275744,
+    "/bestellung/[id]": 229944,
+    "/bks-pz-88": 255151,
+    "/bks-pz-88/einzelschliessung": 312871,
+    "/bks-pz-88/gleichschliessend": 313178,
+    "/branchen": 229240,
+    "/branchen/[slug]": 227359,
+    "/e-scooter": 230266,
+    "/e-scooter/anfrage": 306581,
+    "/elektronische-zutrittsloesungen": 230266,
+    "/elektronische-zutrittsloesungen/behoerden-und-verwaltung": 227017,
+    "/elektronische-zutrittsloesungen/gewerbe-und-betriebe": 227017,
+    "/elektronische-zutrittsloesungen/hotels": 227017,
+    "/elektronische-zutrittsloesungen/klinik-und-pflege": 227017,
+    "/elektronische-zutrittsloesungen/konfigurator": 324245,
+    "/fahrradschluessel": 230266,
+    "/fahrradschluessel/anfrage": 306581,
+    "/gleichschliessende-zylinder": 230895,
+    "/gleichschliessende-zylinder/konfigurator": 307306,
+    "/informationsportal": 232137,
+    "/informationsportal/dokumente": 230266,
+    "/informationsportal/lexikon": 230266,
+    "/informationsportal/normen": 230266,
+    "/informationsportal/schluesselarten-erkennen": 232655,
+    "/informationsportal/selbst-gemacht": 230266,
+    "/kasse": 253427,
+    "/ki-berater": 250662,
+    "/kundenservice": 232137,
+    "/kundenservice/berechtigungsnachweis": 230266,
+    "/kundenservice/bestellung-und-lieferung": 230266,
+    "/kundenservice/formulare-und-anfragen": 230266,
+    "/kundenservice/haeufige-fragen": 230266,
+    "/kundenservice/reklamation-und-maengel": 230266,
+    "/kundenservice/unterlagen-und-datenschutz": 230266,
+    "/kundenservice/widerruf-und-ruecksendung": 230266,
+    "/kundenservice/zahlung": 230266,
+    "/motorradschluessel": 245280,
+    "/motorradschluessel/anfrage": 306581,
+    "/partner-werden": 281123,
+    "/partner-werden/auftraege-erhalten": 226436,
+    "/partner-werden/kfz-betriebe": 226436,
+    "/partner-werden/kooperation": 226436,
+    "/partner-werden/netzwerk-deutschland": 226436,
+    "/ratgeber": 229240,
+    "/ratgeber/[slug]": 226436,
+    "/rechtliches/agb": 224417,
+    "/rechtliches/cookie-einstellungen": 227066,
+    "/rechtliches/datenschutz": 224417,
+    "/rechtliches/impressum": 224417,
+    "/rechtliches/versand-und-zahlung": 224417,
+    "/rechtliches/widerruf": 224417,
+    "/rechtliches/widerruf/erklaeren": 229316,
+    "/roller-und-kleinstfahrzeuge": 230266,
+    "/roller-und-kleinstfahrzeuge/anfrage": 306581,
+    "/schliessanlagen": 236879,
+    "/schliessanlagen/konfigurator": 296195,
+    "/schluessel-einschicken": 229923,
+    "/schluessel-einschicken/anmelden": 294824,
+    "/schluessel-nach-code": 285242,
+    "/schluessel-nach-code/[slug]": 319943,
+    "/schluessel-nach-code/hersteller/[hersteller]": 226436,
+    "/schluessel-nach-code/kategorie/[kategorie]": 226436,
+    "/schluessel-nach-vorlage": 229923,
+    "/schluessel-nach-vorlage/anfrage": 280859,
+    "/seniorenmobile": 230266,
+    "/seniorenmobile/anfrage": 306581,
+    "/service-und-termin": 234165,
+    "/service-und-termin/anfrage": 292191,
+    "/service-und-termin/kontakt": 275290,
+    "/service-und-termin/terminstatus": 232040,
+    "/service-und-termin/vor-ort": 278801,
+    "/shop": 230266,
+    "/sicherheitstechnik": 229689,
+    "/sicherheitstechnik/[slug]": 229351,
+    "/sicherheitstechnik/sicherheitscheck": 279833,
+    "/standorte": 230266,
+    "/standorte/[city]": 229351,
+    "/suche": 226436,
+    "/tuer-und-schliesstechnik": 233397,
+    "/tuer-und-schliesstechnik/[slug]": 229351,
+    "/tutorials": 229240,
+    "/tutorials/[slug]": 227359,
+    "/warenkorb": 327506
   },
   "begruendungen": [
     {
@@ -130,6 +129,557 @@
         "auf": 36965
       },
       "anstiege": []
+    },
+    {
+      "datum": "2026-12-22",
+      "begruendung": "Meeting-Paket 21.12.2026: Herstellerauswahl, Foto-Station, Aufmaß-Hinweis, Mengen-Dialog, Schließplan im Ablauf, Schrittmessung nach Einwilligung und Rückfrage vor dem Verlassen mit gewählten Dateien",
+      "anstiege": [
+        {
+          "route": "/warenkorb",
+          "von": 321072,
+          "auf": 327506
+        },
+        {
+          "route": "/elektronische-zutrittsloesungen/konfigurator",
+          "von": 318767,
+          "auf": 324245
+        },
+        {
+          "route": "/abus-magtec/sperrschliessung",
+          "von": 301630,
+          "auf": 313195
+        },
+        {
+          "route": "/bks-pz-88/gleichschliessend",
+          "von": 301441,
+          "auf": 313178
+        },
+        {
+          "route": "/abus-magtec/einzelschliessung",
+          "von": 300813,
+          "auf": 312875
+        },
+        {
+          "route": "/bks-pz-88/einzelschliessung",
+          "von": 300619,
+          "auf": 312871
+        },
+        {
+          "route": "/gleichschliessende-zylinder/konfigurator",
+          "von": 267521,
+          "auf": 307306
+        },
+        {
+          "route": "/autoschluessel/fahrzeug-nicht-gefunden",
+          "von": 300463,
+          "auf": 306581
+        },
+        {
+          "route": "/e-scooter/anfrage",
+          "von": 300463,
+          "auf": 306581
+        },
+        {
+          "route": "/fahrradschluessel/anfrage",
+          "von": 300463,
+          "auf": 306581
+        },
+        {
+          "route": "/motorradschluessel/anfrage",
+          "von": 300463,
+          "auf": 306581
+        },
+        {
+          "route": "/roller-und-kleinstfahrzeuge/anfrage",
+          "von": 300463,
+          "auf": 306581
+        },
+        {
+          "route": "/seniorenmobile/anfrage",
+          "von": 300463,
+          "auf": 306581
+        },
+        {
+          "route": "/autoschluessel/anfrage",
+          "von": 295505,
+          "auf": 303596
+        },
+        {
+          "route": "/autoschluessel/gehaeuse/anfrage",
+          "von": 293639,
+          "auf": 299643
+        },
+        {
+          "route": "/artikel/[slug]",
+          "von": 292714,
+          "auf": 298818
+        },
+        {
+          "route": "/schluessel-einschicken/anmelden",
+          "von": 291967,
+          "auf": 294824
+        },
+        {
+          "route": "/service-und-termin/anfrage",
+          "von": 278654,
+          "auf": 292191
+        },
+        {
+          "route": "/schluessel-nach-code",
+          "von": 280122,
+          "auf": 285242
+        },
+        {
+          "route": "/partner-werden",
+          "von": 278345,
+          "auf": 281123
+        },
+        {
+          "route": "/schluessel-nach-vorlage/anfrage",
+          "von": 276843,
+          "auf": 280859
+        },
+        {
+          "route": "/sicherheitstechnik/sicherheitscheck",
+          "von": 276909,
+          "auf": 279833
+        },
+        {
+          "route": "/artikel",
+          "von": 274812,
+          "auf": 276367
+        },
+        {
+          "route": "/artikel/kategorie/[slug]",
+          "von": 274812,
+          "auf": 276367
+        },
+        {
+          "route": "/service-und-termin/vor-ort",
+          "von": 275135,
+          "auf": 278801
+        },
+        {
+          "route": "/beratung",
+          "von": 271695,
+          "auf": 275744
+        },
+        {
+          "route": "/service-und-termin/kontakt",
+          "von": 271799,
+          "auf": 275290
+        },
+        {
+          "route": "/kasse",
+          "von": 247676,
+          "auf": 253427
+        },
+        {
+          "route": "/bks-pz-88",
+          "von": 251265,
+          "auf": 255151
+        },
+        {
+          "route": "/autoschluessel/customizing",
+          "von": 247718,
+          "auf": 249390
+        },
+        {
+          "route": "/ki-berater",
+          "von": 249037,
+          "auf": 250662
+        },
+        {
+          "route": "/motorradschluessel",
+          "von": 243626,
+          "auf": 245280
+        },
+        {
+          "route": "/autoschluessel/gehaeuse/teile",
+          "von": 243930,
+          "auf": 245589
+        },
+        {
+          "route": "/",
+          "von": 247137,
+          "auf": 248679
+        },
+        {
+          "route": "/autoschluessel/marken",
+          "von": 241176,
+          "auf": 242962
+        },
+        {
+          "route": "/autoschluessel/termin-buchen/[id]",
+          "von": 238259,
+          "auf": 240286
+        },
+        {
+          "route": "/schliessanlagen",
+          "von": 235128,
+          "auf": 236879
+        },
+        {
+          "route": "/service-und-termin",
+          "von": 232536,
+          "auf": 234165
+        },
+        {
+          "route": "/tuer-und-schliesstechnik",
+          "von": 231855,
+          "auf": 233397
+        },
+        {
+          "route": "/service-und-termin/terminstatus",
+          "von": 230112,
+          "auf": 232040
+        },
+        {
+          "route": "/informationsportal/schluesselarten-erkennen",
+          "von": 231113,
+          "auf": 232655
+        },
+        {
+          "route": "/informationsportal",
+          "von": 230595,
+          "auf": 232137
+        },
+        {
+          "route": "/kundenservice",
+          "von": 230595,
+          "auf": 232137
+        },
+        {
+          "route": "/gleichschliessende-zylinder",
+          "von": 229353,
+          "auf": 230895
+        },
+        {
+          "route": "/abus-magtec",
+          "von": 228381,
+          "auf": 230484
+        },
+        {
+          "route": "/autoschluessel/gehaeuse",
+          "von": 228838,
+          "auf": 230380
+        },
+        {
+          "route": "/bestellung/[id]",
+          "von": 227940,
+          "auf": 229944
+        },
+        {
+          "route": "/autoschluessel",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/e-scooter",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/elektronische-zutrittsloesungen",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/fahrradschluessel",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/informationsportal/dokumente",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/informationsportal/lexikon",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/informationsportal/normen",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/informationsportal/selbst-gemacht",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/kundenservice/berechtigungsnachweis",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/kundenservice/bestellung-und-lieferung",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/kundenservice/formulare-und-anfragen",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/kundenservice/haeufige-fragen",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/kundenservice/reklamation-und-maengel",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/kundenservice/unterlagen-und-datenschutz",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/kundenservice/widerruf-und-ruecksendung",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/kundenservice/zahlung",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/roller-und-kleinstfahrzeuge",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/seniorenmobile",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/shop",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/standorte",
+          "von": 228724,
+          "auf": 230266
+        },
+        {
+          "route": "/schluessel-einschicken",
+          "von": 228381,
+          "auf": 229923
+        },
+        {
+          "route": "/schluessel-nach-vorlage",
+          "von": 228381,
+          "auf": 229923
+        },
+        {
+          "route": "/sicherheitstechnik",
+          "von": 228147,
+          "auf": 229689
+        },
+        {
+          "route": "/rechtliches/widerruf/erklaeren",
+          "von": 227663,
+          "auf": 229316
+        },
+        {
+          "route": "/sicherheitstechnik/[slug]",
+          "von": 227809,
+          "auf": 229351
+        },
+        {
+          "route": "/standorte/[city]",
+          "von": 227809,
+          "auf": 229351
+        },
+        {
+          "route": "/tuer-und-schliesstechnik/[slug]",
+          "von": 227809,
+          "auf": 229351
+        },
+        {
+          "route": "/branchen",
+          "von": 227698,
+          "auf": 229240
+        },
+        {
+          "route": "/ratgeber",
+          "von": 227698,
+          "auf": 229240
+        },
+        {
+          "route": "/tutorials",
+          "von": 227698,
+          "auf": 229240
+        },
+        {
+          "route": "/auftrag-bestaetigen/[id]",
+          "von": 225932,
+          "auf": 227474
+        },
+        {
+          "route": "/autoschluessel/fahrzeugoeffnung",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/autoschluessel/funkschluessel",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/autoschluessel/kopieren",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/autoschluessel/nachmachen",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/autoschluessel/programmieren",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/autoschluessel/schluesselbart-fraesen",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/autoschluessel/schluesselverlust",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/autoschluessel/smart-key",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/branchen/[slug]",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/tutorials/[slug]",
+          "von": 225817,
+          "auf": 227359
+        },
+        {
+          "route": "/rechtliches/cookie-einstellungen",
+          "von": 225587,
+          "auf": 227066
+        },
+        {
+          "route": "/autoschluessel/marken/[make]/[model]",
+          "von": 225475,
+          "auf": 227017
+        },
+        {
+          "route": "/elektronische-zutrittsloesungen/behoerden-und-verwaltung",
+          "von": 225475,
+          "auf": 227017
+        },
+        {
+          "route": "/elektronische-zutrittsloesungen/gewerbe-und-betriebe",
+          "von": 225475,
+          "auf": 227017
+        },
+        {
+          "route": "/elektronische-zutrittsloesungen/hotels",
+          "von": 225475,
+          "auf": 227017
+        },
+        {
+          "route": "/elektronische-zutrittsloesungen/klinik-und-pflege",
+          "von": 225475,
+          "auf": 227017
+        },
+        {
+          "route": "/[...unbekannt]",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/autoschluessel/marken/[make]",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/partner-werden/auftraege-erhalten",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/partner-werden/kfz-betriebe",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/partner-werden/kooperation",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/partner-werden/netzwerk-deutschland",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/ratgeber/[slug]",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/schluessel-nach-code/hersteller/[hersteller]",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/schluessel-nach-code/kategorie/[kategorie]",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/suche",
+          "von": 224894,
+          "auf": 226436
+        },
+        {
+          "route": "/rechtliches/agb",
+          "von": 222875,
+          "auf": 224417
+        },
+        {
+          "route": "/rechtliches/datenschutz",
+          "von": 222875,
+          "auf": 224417
+        },
+        {
+          "route": "/rechtliches/impressum",
+          "von": 222875,
+          "auf": 224417
+        },
+        {
+          "route": "/rechtliches/versand-und-zahlung",
+          "von": 222875,
+          "auf": 224417
+        },
+        {
+          "route": "/rechtliches/widerruf",
+          "von": 222875,
+          "auf": 224417
+        }
+      ]
     }
   ],
   "zlibFingerabdruck": 36965
