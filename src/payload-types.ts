@@ -1460,7 +1460,7 @@ export interface Medien {
   };
 }
 /**
- * Liste der Hersteller. Bitte jeden Hersteller nur einmal anlegen, in seiner eigenen Schreibweise. Artikel wählen ihren Hersteller aus dieser Liste. Mit dem Haken „angeboten“ erscheint der Hersteller sofort auf der Startseite und auf den Seiten der Bereiche, die Sie ihm unter „Bereiche“ zuordnen (Sperrschließungen, elektronischer Zutritt). Ein Logo erscheint nur mit Datei und Haken „Freigabe liegt vor“. Bei Schlüssel nach Code bekommt ein Hersteller eine eigene Seite, sobald ihm mindestens ein veröffentlichter Artikel zugeordnet ist.
+ * Liste der Hersteller. Bitte jeden Hersteller nur einmal anlegen, in seiner eigenen Schreibweise. Artikel wählen ihren Hersteller aus dieser Liste. Mit dem Haken „angeboten“ erscheint der Hersteller sofort auf der Startseite und auf den Seiten der Bereiche, die Sie ihm unter „Bereiche“ zuordnen (gleichschließende Zylinder, elektronischer Zutritt). Ein Logo erscheint nur mit Datei und Haken „Freigabe liegt vor“. Bei Schlüssel nach Code bekommt ein Hersteller eine eigene Seite, sobald ihm mindestens ein veröffentlichter Artikel zugeordnet ist.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "hersteller".
@@ -1911,7 +1911,7 @@ export interface Rubriken {
    */
   laienname: string;
   /**
-   * Etwa „ein Schlüssel für alle Türen“. Auf der Kachel ab Tablet, bei der Sperrschließung immer. Leer lassen, wenn der Name genügt.
+   * Etwa „ein Schlüssel für alle Türen“. Auf der Kachel ab Tablet, bei „Gleichschließende Zylinder“ immer. Leer lassen, wenn der Name genügt.
    */
   zusatz?: string | null;
   erklaerung: string;
@@ -4727,7 +4727,7 @@ export interface Zylindersysteme {
      */
     verlaengerungJeStufeUndSeite: number;
     /**
-     * Im Preis enthaltene Schlüssel je Schließung (bei der Gleichschließung einmal über alle Zylinder). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
+     * Im Preis enthaltene Schlüssel je bestelltem Zylinder, auch wenn alle Zylinder mit demselben Schlüssel schließen. Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
      */
     schluesselInklusive: number;
     /**
@@ -4735,11 +4735,11 @@ export interface Zylindersysteme {
      */
     schluesselPreis: number;
     /**
-     * Kleinste wählbare Zahl je Schließung (bei der Gleichschließung einmal über alle Zylinder).
+     * Kleinste wählbare Zahl je bestelltem Zylinder, auch wenn alle Zylinder mit demselben Schlüssel schließen.
      */
     schluesselMin: number;
     /**
-     * Größte wählbare Zahl je Schließung (bei der Gleichschließung einmal über alle Zylinder).
+     * Größte wählbare Zahl je bestelltem Zylinder, auch wenn alle Zylinder mit demselben Schlüssel schließen.
      */
     schluesselMax: number;
     /**
@@ -4801,7 +4801,7 @@ export interface Zylindersysteme {
      */
     verlaengerungJeStufeUndSeite: number;
     /**
-     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
+     * Im Preis enthaltene Schlüssel je bestelltem Zylinder, auch wenn alle Zylinder mit demselben Schlüssel schließen. Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
      */
     schluesselInklusive: number;
     /**
@@ -4809,11 +4809,11 @@ export interface Zylindersysteme {
      */
     schluesselPreis: number;
     /**
-     * Kleinste wählbare Zahl je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder).
+     * Kleinste wählbare Zahl je bestelltem Zylinder, auch wenn alle Zylinder mit demselben Schlüssel schließen.
      */
     schluesselMin: number;
     /**
-     * Größte wählbare Zahl je bestelltem Zylinder (in der Sperrschließung für jeden Zylinder).
+     * Größte wählbare Zahl je bestelltem Zylinder, auch wenn alle Zylinder mit demselben Schlüssel schließen.
      */
     schluesselMax: number;
     /**

@@ -243,7 +243,7 @@ describe('Artikel einlesen und prüfen', () => {
 
   it('nimmt nur sichtbare Artikel-Kategorien', () => {
     expect(lauf(tabelle(zeile({ kategorie: 'Schlüssel nach Code' }))).fehler[0]).toMatch(/keine Artikel-Kategorie/);
-    expect(lauf(tabelle(zeile({ kategorie: 'Gleichschließende Zylinder und Sperrschließungen' }))).fehler[0]).toMatch(/keine Artikel-Kategorie/);
+    expect(lauf(tabelle(zeile({ kategorie: 'Gleichschließende Zylinder' }))).fehler[0]).toMatch(/keine Artikel-Kategorie/);
     expect(lauf(tabelle(zeile({ kategorie: 'Gibt es nicht' }))).fehler[0]).toMatch(/steht nicht in den Shop-Kategorien/);
     expect(lauf(tabelle(zeile({ kategorie: 'Test verborgen' }))).fehler[0]).toMatch(/im Shop verborgen/);
     for (const kategorie of ['schliesstechnik-und-zubehoer', 'Panikschlösser', 'tuergarnituren', 'Sicherheitsbeschläge', 'Elektronische Zutrittslösungen']) {

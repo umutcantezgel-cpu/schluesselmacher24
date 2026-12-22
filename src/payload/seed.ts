@@ -31,7 +31,8 @@
  * (bestellbar)“ der Zylindersysteme, der einem neuen Startwert nur bei nie
  * gespeichertem, unberührtem Block folgt (A-122), siehe `freigabeAbgleichen`,
  * dazu bei BKS PZ 88 der Zusatzschlüsselpreis und die entfallene Ausführung ohne
- * Gefahrenfunktion (REQ-23, REQ-26), siehe `pz88Abgleichen`.
+ * Gefahrenfunktion (REQ-23, REQ-26), siehe `pz88Abgleichen`; die Höchstzahl des
+ * Zylinderkatalogs (E-02), siehe `hoechstzahlAbgleichen`.
  */
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -55,6 +56,7 @@ import { ladeBksPz88 } from '../lib/bks-pz88/laden';
 import { pz88Abgleich, systemZuPflege, type SystemPflege } from '../lib/zylindersystem/pflege';
 import { ortsstammUebernehmen, umfangAusUmgebung, type OrtsstammUmfang } from '../lib/orte/uebernahme';
 import { altAufpreis, istVariantenKennung } from '../lib/versand/varianten';
+import { hoechstzahlAbgleichen } from './hoechstzahl-abgleich';
 
 const context = { disableRevalidate: true };
 
@@ -720,6 +722,8 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       (d) => Boolean((d.bauformen as unknown[] | undefined)?.length),
       async () => m.zylinderkatalogZuPayload(await quelle.read('cylinderCatalog')) as unknown as Record<string, unknown>,
     );
+    // Allgemeiner Konfigurator: Höchstzahl 20 statt 30 Zylinder (E-02).
+    await hoechstzahlAbgleichen(payload, (await quelle.read('cylinderCatalog')).maxCylinders);
     // Preisregeln BKS PZ 88 und ABUS Magtec.1500 (B28-PZ88-02): Startwert exakt aus content/*.json, einmal;
     // danach gilt, was im Admin steht.
     await globalUebernehmen(

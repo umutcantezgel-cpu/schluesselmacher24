@@ -5,7 +5,7 @@ import { defaults } from '@/lib/data/defaults';
 import { KEINE_HERSTELLER_VORGABE, systemeFuerSperrschliessung } from '@/lib/konfigurator';
 
 import { ALLGEMEINE_ANFRAGE } from './kern';
-import { AnfrageWeg, HerstellerAngabeWahl } from './teile';
+import { AnfrageWeg, BksPz88Verweis, HerstellerAngabeWahl } from './teile';
 
 const SYSTEME = systemeFuerSperrschliessung(defaults.hersteller());
 const ohne = () => undefined;
@@ -32,6 +32,28 @@ describe('Konfigurator: Herstellerwahl ohne Herstellerpreise (FA-SHOP-04B)', () 
     expect(html).toContain('alt=""');
     expect(html).not.toContain('Logo BKS');
     expect(html.match(/BKS/g)).toHaveLength(1);
+  });
+});
+
+describe('Konfigurator: Verweis auf den Konfigurator für BKS PZ 88 (E-03)', () => {
+  const zeigen = (marke: string | undefined, abCents?: number | null) =>
+    renderToStaticMarkup(<BksPz88Verweis marke={marke} abCents={abCents} />).replace(/\s+/g, ' ');
+
+  it('erscheint nur bei BKS und führt mit einem Knopf zum eigenen Konfigurator', () => {
+    const html = zeigen('BKS', 4990);
+    expect(html).toContain('BKS PZ 88 hat einen eigenen Konfigurator');
+    expect(html).toContain('href="/bks-pz-88/gleichschliessend"');
+    expect(html).toContain('Zum Konfigurator für BKS PZ 88');
+    expect(html).toContain('Sie können auch hier mit BKS weitermachen.');
+    expect(html).not.toMatch(/[–—]/);
+    for (const marke of ['ABUS', undefined, '']) expect(zeigen(marke, 4990)).toBe('');
+  });
+
+  it('nennt den Preis nur aus den Daten, mit Steuer und Versand; ohne Freigabe keinen Betrag', () => {
+    expect(zeigen('BKS', 4990).replace(/<[^>]+>/g, '')).toContain('Ein Zylinder kostet ab 49,90 €.');
+    expect(zeigen('BKS', 4990)).toContain('Versandkosten');
+    expect(zeigen('BKS', null)).not.toMatch(/€|Versandkosten/);
+    expect(zeigen('BKS')).not.toMatch(/€|Versandkosten/);
   });
 });
 

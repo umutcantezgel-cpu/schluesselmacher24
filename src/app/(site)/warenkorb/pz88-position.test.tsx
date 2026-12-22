@@ -33,7 +33,7 @@ const SPERR: Bestellung = {
     {
       uid: 'g1',
       name: 'Haus',
-      schluessel: 5,
+      schluessel: 8,
       zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }],
     },
   ],
@@ -79,7 +79,7 @@ describe('Warenkorb mit BKS PZ 88', () => {
     useCartStore.getState().addPz88(SPERR, 1);
     rendern();
     expect(text()).toContain('BKS PZ 88 gleichschließend');
-    expect(text()).toContain('2 Zylinder · alle mit demselben Schlüssel · 5 Schlüssel');
+    expect(text()).toContain('2 Zylinder · alle mit demselben Schlüssel · 8 Schlüssel');
     expect(text()).toContain('Haus · Haustür');
     expect(text()).toContain('BKS-Servicetyp 8893');
     expect(text()).toContain('außen 31 mm / innen 31 mm');

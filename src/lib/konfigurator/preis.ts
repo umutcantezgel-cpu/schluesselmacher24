@@ -1,6 +1,6 @@
 /*
  * Preis eines Schließplans über die vorhandenen Preisregeln (G-27, G-28, G9: Preiswerte unverändert).
- * Eine Sperrschließung (jeder Schlüssel schließt jede Tür) kostet wie im Bestand über
+ * Eine Gleichschließung (jeder Schlüssel schließt jede Tür) kostet wie im Bestand über
  * priceCylinderOrder. Für einen Plan mit Ebenen führt der Katalog keine Preise: Dann gibt es keinen
  * Preis, und der Weg endet als Anfrage mit Angebot (R9, keine erfundenen Preise).
  *
@@ -87,7 +87,9 @@ export function preisFuerPlan(plan: Schliessplan, katalog: CylinderCatalog, extr
   if (entwurf.expandable && !erweiterbarAngeboten) {
     return { art: 'angebot', grund: 'Schlüssel für später vormerken bieten wir derzeit im Angebot an.' };
   }
-  const problem = validateCylinderDraft(entwurf, katalog);
+  // Die Meldung der Kasse schickt über der Höchstzahl zu E-Mail und WhatsApp; hier geht der Plan schon als Anfrage raus.
+  const zuViele = plan.tueren.length > katalog.maxCylinders;
+  const problem = zuViele ? `Höchstens ${katalog.maxCylinders} Zylinder sind direkt bestellbar.` : validateCylinderDraft(entwurf, katalog);
   if (problem) return { art: 'angebot', grund: `${ohneSperreWeg(problem)} Diese Schließung planen wir mit Ihnen und schicken Ihnen ein Angebot.` };
   return { art: 'preis', aufstellung: priceCylinderOrder(entwurf, katalog), entwurf };
 }

@@ -150,19 +150,19 @@ const optionen = (el: HTMLSelectElement) => [...el.options].map((o) => Number(o.
 const dialogOffen = () => behaelter.querySelector('dialog')?.hasAttribute('open') ?? false;
 
 describe('Gleichschließung', () => {
-  it('eine Schließung mit zwei Zylindern und fünf Schlüsseln, Übersicht, dann Warenkorb', () => {
+  it('drei Schlüssel je Zylinder und zwei zusätzliche, Übersicht, dann Warenkorb (E-01)', () => {
     rendern(<SperrKonfigurator daten={daten} messhilfe={messhilfe} />);
     // Der einzige Zylinder ist zum Bearbeiten offen.
     expect(text()).toContain('Maße dieses Zylinders');
-    expect(text()).toContain('Sie haben mit Ihrem Zylinder bereits 3 Schlüssel inklusive. Möchten Sie weitere bestellen?');
+    expect(text()).toContain('Mit Ihrem Zylinder sind bereits 3 Schlüssel inklusive. Möchten Sie weitere bestellen?');
     expect(text()).toContain(`${VERSANDPARTNER_SATZ} Die Versandart wählen Sie im Warenkorb.`);
     masseWaehlen('31', '31');
 
     klicken(knopf('Zusätzliche Schlüssel erhöhen'), 2);
     klicken(knopf('Stückzahl Zylinder 1 erhöhen'));
-    // Regel je Schließung (Preisliste): Die enthaltenen bleiben bei drei, auch mit zwei Zylindern.
-    expect(text()).toContain('Sie haben mit Ihren 2 Zylindern bereits 3 Schlüssel inklusive.');
-    expect(text()).toContain(`3 Schlüssel inklusive + 2 zusätzliche = 5 Schlüssel, zusätzlich ${euro(2 * SCHLUESSEL)}`);
+    // Die enthaltenen folgen der Zylinderzahl, die zusätzlichen bleiben.
+    expect(text()).toContain('Mit Ihren 2 Zylindern sind bereits 6 Schlüssel inklusive.');
+    expect(text()).toContain(`6 Schlüssel inklusive + 2 zusätzliche = 8 Schlüssel, zusätzlich ${euro(2 * SCHLUESSEL)}`);
     expect(text()).toContain(euro(2 * DOPPEL + 2 * SCHLUESSEL));
 
     klicken(knopf('Weiteren Zylinder hinzufügen'));
@@ -181,7 +181,7 @@ describe('Gleichschließung', () => {
     const [position] = useCartStore.getState().items;
     if (position?.kind !== 'bks-pz88' || position.bestellung.weg !== 'sperr') throw new Error('Position fehlt');
     expect(position.unitPriceCents).toBe(3 * DOPPEL + 2 * SCHLUESSEL);
-    expect(position.bestellung.gruppen.map((g) => [g.schluessel, g.zylinder.length])).toEqual([[5, 2]]);
+    expect(position.bestellung.gruppen.map((g) => [g.schluessel, g.zylinder.length])).toEqual([[11, 2]]);
     expect(push).toHaveBeenCalledWith('/warenkorb');
   });
 
@@ -338,7 +338,7 @@ describe('Sondermaß (REQ-25)', () => {
 });
 
 describe('Stückzahl und Schlüssel (REQ-27, REQ-30)', () => {
-  it('200 getippt: 20 Zylinder, Dialog mit beiden Wegen, enthaltene Schlüssel unverändert', () => {
+  it('200 getippt: 20 Zylinder, Dialog mit beiden Wegen, 60 Schlüssel inklusive', () => {
     rendern(<SperrKonfigurator daten={daten} messhilfe={messhilfe} sonderanfrage={sonderanfrage} />);
     masseWaehlen('31', '35');
     const menge = feld('Stückzahl');
@@ -366,8 +366,8 @@ describe('Stückzahl und Schlüssel (REQ-27, REQ-30)', () => {
     expect(dialogOffen()).toBe(false);
     expect(document.activeElement).toBe(menge);
     expect(behaelter.querySelector('[data-mengen-hinweis] a[href^="mailto:"]')).not.toBeNull();
-    expect(text()).toContain('Sie haben mit Ihren 20 Zylindern bereits 3 Schlüssel inklusive.');
-    expect(text()).toContain('3 Schlüssel inklusive, keine zusätzlichen');
+    expect(text()).toContain('Mit Ihren 20 Zylindern sind bereits 60 Schlüssel inklusive.');
+    expect(text()).toContain('60 Schlüssel inklusive, keine zusätzlichen');
   });
 
   it('genau 20 öffnet keinen Dialog; erst Plus und „Weiteren Zylinder hinzufügen“ darüber', () => {
@@ -405,7 +405,7 @@ describe('Stückzahl und Schlüssel (REQ-27, REQ-30)', () => {
     rendern(<EinzelKonfigurator daten={daten} messhilfe={messhilfe} />);
     tippen(feld('Stückzahl'), '10');
     tippen(feld('Zusätzliche Schlüssel je Zylinder'), '2');
-    expect(text()).toContain('Sie haben mit diesen 10 Zylindern bereits 30 Schlüssel inklusive.');
+    expect(text()).toContain('Mit diesen 10 Zylindern sind bereits 30 Schlüssel inklusive.');
     expect(text()).toContain(`30 Schlüssel inklusive + 20 zusätzliche (2 je Zylinder) = 50 Schlüssel, zusätzlich ${euro(20 * SCHLUESSEL)}`);
     expect(text()).toContain(euro(10 * DOPPEL + 20 * SCHLUESSEL));
     // Der Hinweis zur späteren Nachbestellung gehört nur zu ABUS Magtec (REQ-28).
@@ -465,6 +465,20 @@ describe('Zwischenspeicher (REQ-35)', () => {
     expect(text()).not.toContain('wiederhergestellt');
     expect(text()).toContain('Bisher 1 von höchstens 20 Zylindern');
     expect(knopf('Weiter').disabled).toBe(false);
+  });
+
+  it('ein Stand mit drei Schlüsseln für alle Zylinder läuft weiter, die enthaltenen kommen dazu (E-01)', () => {
+    const zylinder = [{ uid: 'zylinder-1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, menge: 10 }];
+    window.localStorage.setItem('sm24:flow:bks-pz88-sperr', JSON.stringify({ version: 2, stepId: 'zylinder', data: { gruppen: [{ uid: 'gruppe-1', name: 'Haus', schluessel: 3, zylinder }] } }));
+    rendern(<SperrKonfigurator daten={daten} messhilfe={messhilfe} />);
+    expect(text()).toContain('Zuletzt gespeicherter Stand wiederhergestellt.');
+    expect(text()).toContain('Mit Ihren 10 Zylindern sind bereits 30 Schlüssel inklusive.');
+    klicken(knopf('Weiter'));
+    klicken(knopf('In den Warenkorb'));
+    const [position] = useCartStore.getState().items;
+    if (position?.kind !== 'bks-pz88' || position.bestellung.weg !== 'sperr') throw new Error('Position fehlt');
+    expect(position.unitPriceCents).toBe(10 * DOPPEL);
+    expect(position.bestellung.gruppen[0].schluessel).toBe(30);
   });
 });
 

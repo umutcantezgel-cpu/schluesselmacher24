@@ -86,7 +86,8 @@ beforeEach(() => {
   useCartStore.getState().clear();
   // Fester Testkorb: eine Zusammenstellung BKS PZ 88 (Gleichschließung) mit festem Preis. Seit dem Meeting vom
   // 21.12.2026 mit Gefahrenfunktion (REQ-23, 34,90 € je Zylinder) und Zusatzschlüssel zu 7,90 € (REQ-26); darum ist
-  // „/warenkorb“ in der Datei bewusst geändert: 2 × 34,90 + 2 × 7,90 = 85,60 €.
+  // „/warenkorb“ in der Datei bewusst geändert: 2 × 34,90 + 2 × 7,90 = 85,60 €. Acht Schlüssel, davon sechs enthalten
+  // (drei je Zylinder, E-01).
   useCartStore.getState().addPz88(
     {
       weg: 'sperr',
@@ -94,7 +95,7 @@ beforeEach(() => {
         {
           uid: 'g1',
           name: 'Haus',
-          schluessel: 5,
+          schluessel: 8,
           zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }],
         },
       ],

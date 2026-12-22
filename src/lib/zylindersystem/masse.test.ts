@@ -182,7 +182,7 @@ describe('Summen und Anfrage mit offenem Preis', () => {
   });
 
   it('die Anfrage nimmt sie an, für Magtec wie für BKS PZ 88', () => {
-    const vorgang = systemAnfrageVorgang({ bestellung: b, consent: true }, magtec, 9999);
+    const vorgang = systemAnfrageVorgang({ bestellung: b, consent: true }, magtec);
     if (!vorgang.ok) throw new Error('Anfrage erwartet');
     expect(vorgang.payload).toMatchObject({ quelle: SYSTEM_ANFRAGE_QUELLE, system: 'abus-magtec', richtwertCents: 6970, preisAufAnfrage: 2, preiseBestaetigt: true });
     const preis = vorgang.summary.find((s) => s.title === 'Preis')!.rows.map((z) => text(`${z.label}: ${z.value}`));
@@ -262,10 +262,10 @@ describe('Leere Maße (0) sind keine Vorbelegung und nie bestellbar (Wettbewerbs
 
   it('der Server lehnt sie ab: Schema der Bestellung und Anfrage', () => {
     for (const z of [zylinder('doppel-gf-beidseitig', 0, 31), zylinder('doppel-gf-beidseitig', 31, 0), zylinder('halb', 0)]) {
-      expect(systemBestellungSchema().safeParse(einzel(z)).success).toBe(false);
+      expect(systemBestellungSchema.safeParse(einzel(z)).success).toBe(false);
       expect(systemAnfrageVorgang({ bestellung: einzel(z), consent: true }, pz88).ok).toBe(false);
       expect(bestellungProblem(pz88, einzel(z))).toContain('Bitte geben Sie');
     }
-    expect(systemBestellungSchema().safeParse(einzel(zylinder('doppel-gf-beidseitig', 31, 31))).success).toBe(true);
+    expect(systemBestellungSchema.safeParse(einzel(zylinder('doppel-gf-beidseitig', 31, 31))).success).toBe(true);
   });
 });

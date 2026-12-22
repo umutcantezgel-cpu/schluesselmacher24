@@ -4,19 +4,13 @@ import type { SystemRegeln } from './typen';
    Zylindersysteme: Schlüsselregel (REQ-27).
 
    Gespeichert wird immer die Gesamtzahl der Schlüssel einer Schließung; der Kunde wählt die zusätzlichen, ab 0.
-   Enthaltene Schlüssel und Grenzen gelten je Schließung (PZ 88) oder je Zylinder (Magtec, `schluesselJe`).
-   Alle Zahlen kommen aus den Regeln des Systems. Rein, ohne React und ohne Server.
+   Enthaltene Schlüssel und Grenzen gelten je Zylinder, auch wenn mehrere Zylinder eine Schließung teilen: bei ABUS
+   Magtec seit jeher, bei BKS PZ 88 seit der Entscheidung E-01 vom 22.12.2026. Alle Zahlen kommen aus den Regeln. Rein, ohne React und ohne Server.
    ========================================================================== */
-
-/** Bezugsgröße der Schlüsselzahlen einer Schließung: 1 je Schließung, sonst die Zylinder der Schließung. */
-function schluesselFaktor(regeln: SystemRegeln, zylinderJeSchliessung: number): number {
-  if (regeln.schluesselJe !== 'zylinder') return 1;
-  return Number.isFinite(zylinderJeSchliessung) && zylinderJeSchliessung > 1 ? Math.floor(zylinderJeSchliessung) : 1;
-}
 
 /** Enthaltene Schlüssel und erlaubter Bereich einer Schließung mit so vielen Zylindern. */
 export function schluesselRahmen(regeln: SystemRegeln, zylinderJeSchliessung = 1): { inklusive: number; min: number; max: number } {
-  const f = schluesselFaktor(regeln, zylinderJeSchliessung);
+  const f = Number.isFinite(zylinderJeSchliessung) && zylinderJeSchliessung > 1 ? Math.floor(zylinderJeSchliessung) : 1;
   return { inklusive: regeln.schluesselInklusive * f, min: regeln.schluesselMin * f, max: regeln.schluesselMax * f };
 }
 
@@ -43,14 +37,10 @@ export function mitZusatz(regeln: SystemRegeln, zusatz: number, zylinderJeSchlie
   return Math.min(max, Math.max(min, inklusive + Math.max(0, zusatz)));
 }
 
-/**
- * Schlüssel einer Gruppe, nachdem sich ihre Zylinderzahl geändert hat: Die zusätzlichen Schlüssel bleiben,
- * die enthaltenen folgen der Regel. Gilt die Regel je Schließung (PZ 88), bleibt die Zahl unverändert.
- */
+/** Schlüssel einer Gruppe, nachdem sich ihre Zylinderzahl geändert hat: Die zusätzlichen bleiben, die enthaltenen folgen. */
 export function schluesselNachZylinderwechsel(regeln: SystemRegeln, schluessel: number, vorher: number, nachher: number): number {
   const alt = schluesselRahmen(regeln, vorher);
   const neu = schluesselRahmen(regeln, nachher);
-  if (alt.inklusive === neu.inklusive && alt.min === neu.min && alt.max === neu.max) return schluessel;
   return Math.min(neu.max, Math.max(neu.min, schluessel + neu.inklusive - alt.inklusive));
 }
 

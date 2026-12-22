@@ -1,6 +1,6 @@
 # Zylinder pflegen: Hersteller, Bauformen, Maße, Preise und Optionen
 
-Diese Anleitung ist für das Team im Adminbereich unter `/admin`. Sie betrifft die Sperrschließungen (gleichschließende Zylinder) auf `/gleichschliessende-zylinder` und den Konfigurator. Alles hier geht ohne Entwickler.
+Diese Anleitung ist für das Team im Adminbereich unter `/admin`. Sie betrifft die gleichschließenden Zylinder auf `/gleichschliessende-zylinder` und den Konfigurator. Alles hier geht ohne Entwickler.
 
 Drei Stellen in der Gruppe **Shop**:
 
@@ -19,7 +19,7 @@ Ein Hersteller steht nur einmal in **Shop › Hersteller**, in seiner eigenen Sc
 1. Hersteller öffnen oder über **Neu erstellen** anlegen.
 2. **Wir bieten Produkte dieses Herstellers an**: Mit diesem Haken erscheint er sofort auf der Startseite im Bereich „Systeme, mit denen wir arbeiten“.
 3. **Bereiche**: Für jeden Bereich, in dem der Hersteller auf der Seite erscheinen soll, eine Zeile anlegen:
-   - **Bereich**: „Sperrschließungen“ (Seite `/gleichschliessende-zylinder`) oder „Elektronischer Zutritt“ (Seite `/elektronische-zutrittsloesungen`).
+   - **Bereich**: „Gleichschließende Zylinder“ (Seite `/gleichschliessende-zylinder`) oder „Elektronischer Zutritt“ (Seite `/elektronische-zutrittsloesungen`).
    - **Wofür die Systeme in diesem Bereich eingesetzt werden**: ein sachlicher Satz, höchstens 300 Zeichen. Nur, was Sie belegen können. Keine Preise und keine Produktreihen, die wir nicht verbauen.
    - Jeden Bereich nur einmal. Doppelte lehnt das Speichern ab.
 4. Ohne Bereich erscheint der Hersteller auf keiner der beiden Seiten. Die Startseite zeigt dann den Text aus **Wofür die Systeme eingesetzt werden**. Auf seiner Herstellerseite bei Schlüssel nach Code steht dieser Text immer, mit oder ohne Bereich.
@@ -40,7 +40,7 @@ Die Felder **Name** und **Kennung** sind nur lesbar. Sie kommen beim Speichern a
 
 Hinweis: Der Konfigurator zeigt die Herstellerwahl mit Preisregel, sobald ein Eintrag angeboten wird. Ohne hinterlegte Herstellerpreise rechnet er mit Aufpreis 0. Ob Sie das so wollen, entscheidet der Inhaber, bevor Sie den Haken **Angeboten** setzen.
 
-Ohne angebotenen Eintrag im Zylinderkatalog fragt der Konfigurator trotzdem nach dem Hersteller: Er zeigt alle Hersteller aus **Shop › Hersteller**, die angeboten sind und den Bereich „Sperrschließungen“ tragen (heute BKS und ABUS), dazu „Keine Vorgabe“. Diese Wahl ist eine Angabe für die Werkstatt ohne Preiswirkung; der Kunde liest „Ihre Wahl geben wir an die Werkstatt weiter. Sie ändert die Summe nicht.“ Sie steht in Zusammenfassung, Warenkorb, Kasse und in der Bestellposition („Hersteller (Ihre Wahl)“), damit auch im Vorgangsblatt der Mail an den Betrieb. Siehe Abschnitt 8.
+Ohne angebotenen Eintrag im Zylinderkatalog fragt der Konfigurator trotzdem nach dem Hersteller: Er zeigt alle Hersteller aus **Shop › Hersteller**, die angeboten sind und den Bereich „Gleichschließende Zylinder“ tragen (heute BKS und ABUS), dazu „Keine Vorgabe“. Diese Wahl ist eine Angabe für die Werkstatt ohne Preiswirkung; der Kunde liest „Ihre Wahl geben wir an die Werkstatt weiter. Sie ändert die Summe nicht.“ Sie steht in Zusammenfassung, Warenkorb, Kasse und in der Bestellposition („Hersteller (Ihre Wahl)“), damit auch im Vorgangsblatt der Mail an den Betrieb. Siehe Abschnitt 8.
 
 ## 3. Bauformen
 
@@ -64,7 +64,7 @@ Maßbereiche ändern Sie nur nach Rücksprache mit der Werkstatt. Bestellungen i
 
 Alle Beträge in Euro inklusive Umsatzsteuer, höchstens zwei Nachkommastellen.
 
-- **Grundwerte**: **Preis je weiterem Schlüssel**, **Schlüssel inklusive**, **Höchstens Schlüssel**, **Höchstens Zylinder**.
+- **Grundwerte**: **Preis je weiterem Schlüssel**, **Schlüssel inklusive**, **Höchstens Schlüssel**, **Höchstens Zylinder**. **Höchstens Zylinder** steht seit dem 22.12.2026 auf 20, wie bei BKS PZ 88 und ABUS Magtec. Darüber bittet der Konfigurator um eine Nachricht per E-Mail oder WhatsApp, und die Kasse nimmt die Zusammenstellung nicht an. Stand in der Datenbank noch der frühere Startwert 30, setzt ihn das nächste Update einmal auf 20. Eine andere Zahl und jede spätere Änderung bleiben.
 - **Bauformen**: **Grundpreis** und **Aufpreis je angefangene 5 mm** über der Grundlänge.
 - **Funktionen**: **Aufpreis** je Zylinder.
 - **Extras**: **Preis**, einmal je Bestellung oder je Zylinder.
@@ -101,7 +101,7 @@ Beim Schlüsselpreis greift der Haken nur, wenn der Kunde mehr Schlüssel wählt
 
 Der Konfigurator `/gleichschliessende-zylinder/konfigurator` fragt in dieser Reihenfolge. Was der Kunde wählt, steht in der Zusammenfassung, im Warenkorb, in der Kasse und in der Bestellposition.
 
-1. **Hersteller**: mit angebotenem Eintrag im Zylinderkatalog die Einträge dort mit ihrem Aufpreis (Abschnitt 2). Sonst die Hersteller aus **Shop › Hersteller** mit Bereich „Sperrschließungen“ und „Keine Vorgabe“, ohne Preiswirkung. Einen Hersteller bieten Sie an, indem Sie ihm in **Shop › Hersteller** den Bereich „Sperrschließungen“ geben und **Wir bieten Produkte dieses Herstellers an** setzen. Ein Logo erscheint nur mit Datei und **Freigabe liegt vor**, sonst der Name. Gibt es weder Katalogeintrag noch Hersteller mit diesem Bereich, entfällt der Schritt.
+1. **Hersteller**: mit angebotenem Eintrag im Zylinderkatalog die Einträge dort mit ihrem Aufpreis (Abschnitt 2). Sonst die Hersteller aus **Shop › Hersteller** mit Bereich „Gleichschließende Zylinder“ und „Keine Vorgabe“, ohne Preiswirkung. Einen Hersteller bieten Sie an, indem Sie ihm in **Shop › Hersteller** den Bereich „Gleichschließende Zylinder“ geben und **Wir bieten Produkte dieses Herstellers an** setzen. Ein Logo erscheint nur mit Datei und **Freigabe liegt vor**, sonst der Name. Gibt es weder Katalogeintrag noch Hersteller mit diesem Bereich, entfällt der Schritt. Wählt der Kunde BKS, steht darunter ein Hinweis mit dem Ab-Preis und einem Knopf zum eigenen Konfigurator für BKS PZ 88. Der Preis kommt aus **Zylindersysteme (PZ 88, Magtec)** (Abschnitt 9); die Wahl hier bleibt möglich.
 2. **Zylinder**: je Tür eine Position mit Bauform, Maß A und Maß B (beim Halbzylinder nur Maß A), Funktion (etwa Not- und Gefahrenfunktion) und Stückzahl. Positionen mit verschiedenen Maßen und Bauformen gehören zu derselben Schließung. Bauformen und Maße kommen aus den Abschnitten 3 und 4. Fehlt eine Bauform: **Andere Bauform anfragen**.
 3. **Schlüssel**: Zahl der gemeinsamen Schlüssel, zwischen 1 und **Höchstens Schlüssel**.
 4. **Optionen**: die angebotenen Extras, etwa **Sicherungskarte und geschütztes System** und **Aufbohr- und Ziehschutz**, dazu die Zusatzkomponenten des gewählten Katalog-Herstellers.
@@ -136,7 +136,7 @@ Speichern darf nur der Inhaber; das Team kann die Werte ansehen.
 | **Grundpreis Doppelzylinder**, **Knaufzylinder**, **Halbzylinder** | Preis je Zylinder bei Maßen ohne Zuschlag. |
 | **Aufpreis Gefahrenfunktion** (bei Magtec: **Not- und Gefahrenfunktion**) | Kommt beim Doppelzylinder mit dieser Funktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es keinen Aufpreis dafür. |
 | **Zuschlag je Stufe und Seite** | Ab 35 mm kommt je 5 mm über 30 mm eine Stufe hinzu, je verlängerter Seite. Beim Halbzylinder zählt nur die Schlüsselseite. |
-| **Schlüssel enthalten** | Im Preis enthaltene Schlüssel. BKS PZ 88: je Schließung (bei der Gleichschließung einmal über alle Zylinder). ABUS Magtec: je bestelltem Zylinder. |
+| **Schlüssel enthalten** | Im Preis enthaltene Schlüssel je bestelltem Zylinder, bei beiden Systemen und auch, wenn alle Zylinder mit demselben Schlüssel schließen. Beispiel: 10 gleichschließende Zylinder mit je 3 Schlüsseln bringen 30 Schlüssel mit. |
 | **Preis je weiterem Schlüssel** | Für jeden Schlüssel über die enthaltenen hinaus. |
 | **Schlüssel mindestens**, **Schlüssel höchstens** | Wählbarer Bereich, mit demselben Bezug wie „Schlüssel enthalten“. |
 | **Preise bestätigt (bestellbar)** (nur Magtec) | Ohne Haken steht auf der Seite „Preise in Abstimmung, Bestellung bald möglich“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist Magtec über Warenkorb und Kasse bestellbar. Im Bestand (`content/abus-magtec.json`) ist der Haken seit dem 09.12.2026 gesetzt (A-121). Eine schon befüllte Datenbank zieht ihn beim nächsten Update einmal nach, aber nur, wenn dort noch der alte Startwert „aus“ steht, alle übrigen Magtec-Werte dem Bestand gleichen und diese Seite seit ihrer Anlage nie gespeichert wurde (A-122). Haben Sie hier schon einmal gespeichert, bleibt Ihr Wert, und Sie setzen den Haken selbst. Sobald Sie diese Seite speichern, ändert kein Update den Haken mehr. Wer ihn entfernt, stellt Magtec wieder auf Anfrage. |

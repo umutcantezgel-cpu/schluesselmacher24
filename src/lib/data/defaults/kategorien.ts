@@ -94,7 +94,7 @@ export function kategorien(): ShopKategorie[] {
       ...basis,
       id: 'gleichschliessende-zylinder',
       slug: 'gleichschliessende-zylinder',
-      name: 'Gleichschließende Zylinder und Sperrschließungen',
+      name: 'Gleichschließende Zylinder',
       beschreibung: 'Mehrere Zylinder, die alle mit demselben Schlüssel schließen. Sie stellen sie im Konfigurator zusammen.',
       reihenfolge: 70,
       art: 'konfigurator',

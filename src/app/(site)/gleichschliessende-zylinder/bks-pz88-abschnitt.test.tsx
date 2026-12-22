@@ -66,8 +66,11 @@ describe('Rubrikseite Gleichschließende Zylinder: Abschnitt BKS PZ 88', () => {
     expect(erklaerung).toBeGreaterThan(-1);
     expect(erklaerung).toBeLessThan(wege);
     expect(bks.slice(wege)).not.toContain('Sperrschließung');
-    // Die Seite selbst nennt auch Zylinder ohne Karte „Sperrschließung“: Die Karte gehört zu Systemen, nicht zum Wort.
-    expect(bks.slice(erklaerung, wege).replace(/\s+/g, ' ')).toContain('bei Systemen wie ABUS Magtec gehört eine Sicherungskarte dazu.');
+    // „Sperrschließung“ gibt es nur mit Sicherungskarte (E-04); die Seite selbst heißt darum nicht mehr so.
+    expect(bks.slice(erklaerung, wege).replace(/\s+/g, ' ')).toContain('zu den Zylindern gehört eine Sicherungskarte, etwa bei ABUS Magtec.');
+    expect(bks.slice(erklaerung, wege).replace(/\s+/g, ' ')).toContain('Ohne Karte heißt das Gleichschließung.');
+    expect(html.slice(html.indexOf('<h1'), html.indexOf('</h1>')).replaceAll('\u00ad', '')).toMatch(/Gleichschließende Zylinder$/);
+    expect(html.slice(0, html.indexOf('id="bks-pz-88"'))).not.toContain('Sperrschließung');
     expect(bks.slice(erklaerung, wege)).toContain('artikel=Schl%C3%BCssel%20zur%20Sicherungskarte');
     expect(bks).not.toContain('artikel=ABUS');
     expect(magtec).toContain('Sperrschließung zusammenstellen');

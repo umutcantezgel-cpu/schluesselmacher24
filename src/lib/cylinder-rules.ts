@@ -8,6 +8,7 @@ import type {
   CylinderOrderDraft,
 } from '@/lib/types';
 import { preisSperre } from '@/lib/konfigurator/preisbestaetigung';
+import { zuVieleZylinder } from '@/lib/zylindersystem/grenzen';
 
 /**
  * Regeln für gleichschließende Zylinder — gemeinsam für Konfigurator (Browser)
@@ -144,9 +145,7 @@ export function validateCylinderDraft(draft: CylinderOrderDraft, catalog: Cylind
     cylinders += item.qty;
   }
 
-  if (cylinders > catalog.maxCylinders) {
-    return `Höchstens ${catalog.maxCylinders} Zylinder je Schließung.`;
-  }
+  if (cylinders > catalog.maxCylinders) return zuVieleZylinder(catalog.maxCylinders);
   if (!Number.isInteger(draft.keyCount) || draft.keyCount < 1 || draft.keyCount > catalog.maxKeys) {
     return `Die Schlüsselanzahl muss zwischen 1 und ${catalog.maxKeys} liegen.`;
   }

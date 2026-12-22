@@ -83,10 +83,10 @@ const contact = {
   country: 'Deutschland',
 };
 
-/** „Haus“ mit zwei Doppelzylindern 31/31 und 5 Schlüsseln. */
+/** „Haus“ mit zwei Doppelzylindern 31/31 und 8 Schlüsseln, davon 6 enthalten (3 je Zylinder, E-01). */
 const SPERR: SystemBestellung = {
   weg: 'sperr',
-  gruppen: [{ uid: 'g1', name: 'Haus', schluessel: 5, zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }] }],
+  gruppen: [{ uid: 'g1', name: 'Haus', schluessel: 8, zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2 }] }],
 };
 /** Magtec Sperrschließung: zwei Doppelzylinder 30/30, 6 Schlüssel enthalten. */
 const GLEICH: SystemBestellung = {

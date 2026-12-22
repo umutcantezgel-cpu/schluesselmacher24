@@ -3,7 +3,6 @@
 import { AUFTRAGSWEG_DATEN, type Terminstandort } from '@/lib/auftragsweg';
 import { baujahrGueltig, istAutoschluesselAnfrage } from '@/lib/autoschluessel-anfrage';
 import { getAbusMagtec, getBksPz88, getCollection, getRecordByReference, getRubrik, getSettings, vorgangAendern } from '@/lib/data';
-import { MAGTEC_GRUPPEN_SCHLUESSEL_MAX } from '@/lib/abus-magtec/kern';
 import { SYSTEM_ANFRAGE_QUELLE, systemAnfrageVorgang } from '@/lib/zylindersystem/anfrage';
 import { folgeterminErlaubt, vorherAusAdresse } from '@/lib/zahlung/neu-buchen';
 import { defaults } from '@/lib/data/defaults';
@@ -363,9 +362,7 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     if (data.kind !== 'anfrage' || data.area !== 'gleichschliessende-zylinder' || (!magtec && payload.system !== 'bks-pz88')) {
       return { ok: false, notices: [], error: INVALID_INPUT };
     }
-    const vorgang = magtec
-      ? systemAnfrageVorgang(payload, await getAbusMagtec(), MAGTEC_GRUPPEN_SCHLUESSEL_MAX)
-      : systemAnfrageVorgang(payload, await getBksPz88());
+    const vorgang = systemAnfrageVorgang(payload, await (magtec ? getAbusMagtec() : getBksPz88()));
     if (!vorgang.ok) {
       return { ok: false, notices: [], error: vorgang.fehler ?? INVALID_INPUT };
     }

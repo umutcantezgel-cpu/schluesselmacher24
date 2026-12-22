@@ -23,4 +23,4 @@ Schutz und Optionen sind freiwillig, Sie können auch ohne Zusatzoption bestelle
 
 ## Hersteller und Verweise
 <!-- quelle: src/app/(site)/gleichschliessende-zylinder/konfigurator/page.tsx -->
-Für Sperrschließungen stehen BKS, ABUS und weitere Systeme zur Auswahl, die im Bereich Sperrschließungen geführt werden. Für ein größeres Vorhaben verweist die Seite auf die Schließanlagen. Wer vorab nachlesen möchte, findet das Ausmessen der Zylinder und die Bauformen im Vergleich.
+Für die Gleichschließung stehen BKS, ABUS und weitere Systeme zur Auswahl. Für BKS PZ 88 gibt es einen eigenen Konfigurator mit eigenen Preisen; darauf weist die Seite hin, sobald Sie BKS wählen. Für ein größeres Vorhaben verweist die Seite auf die Schließanlagen. Wer vorab nachlesen möchte, findet das Ausmessen der Zylinder und die Bauformen im Vergleich.

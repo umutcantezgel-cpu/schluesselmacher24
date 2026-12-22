@@ -369,7 +369,7 @@
   },
   {
     "id": "sperrschliessung",
-    "name": "Sperrschließungen und gleichschließende Zylinder",
+    "name": "Gleichschließende Zylinder",
     "laienname": "Zylinder",
     "zusatz": "ein Schlüssel für alle Türen",
     "erklaerung": "Mehrere gleichschließende Zylinder, ein Schlüssel öffnet alle Türen, und Sie sehen den Gesamtpreis vor dem Bezahlen.",

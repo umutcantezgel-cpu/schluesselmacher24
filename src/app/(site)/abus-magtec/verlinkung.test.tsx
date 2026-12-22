@@ -5,7 +5,7 @@ import { WEICHER_TRENNSTRICH } from '@/lib/wortfugen';
 
 /*
  * Verlinkung ABUS Magtec.1500 (Paket B28-MAGTEC-01): auf der Rubrikseite der gleichschließenden Zylinder neben
- * BKS PZ 88, in der Shop-Kategorie „Gleichschließende Zylinder und Sperrschließungen“ als eigene Einstiege und
+ * BKS PZ 88, in der Shop-Kategorie „Gleichschließende Zylinder“ als eigene Einstiege und
  * in der Sitemap. Die Abschnitte kommen ohne Daten und ohne Preise aus; Startseiten-Kacheln bleiben unberührt.
  * Seit dem Shop-Umbau (A-110) stehen die Einstiege als eigene Kacheln direkt nach der Kategorie; die Shop-Seite
  * liest dafür die Daten beider Systeme (Ab-Preis, Freigabe).
@@ -68,9 +68,11 @@ describe('Verlinkung ABUS Magtec.1500', () => {
   it('Shop: eigene Einstiege in der Kategorie der gleichschließenden Zylinder', async () => {
     // Kacheltitel tragen weiche Trennstriche an der Wortfuge (A-177); verglichen wird der sichtbare Text.
     const html = renderToStaticMarkup(await Shop()).replaceAll(WEICHER_TRENNSTRICH, '');
-    const start = html.indexOf('Gleichschließende Zylinder und Sperrschließungen');
+    const magtec = html.indexOf('href="/abus-magtec/sperrschliessung"');
+    // Der Name steht auch an anderen Stellen des Shops; gemeint ist der Titel dieser Kategorie, der letzte vor dem Einstieg.
+    const start = html.lastIndexOf('Gleichschließende Zylinder', html.indexOf('href="/bks-pz-88/einzelschliessung"'));
     expect(start).toBeGreaterThan(-1);
-    const zeile = html.slice(start, html.indexOf('</li></ul>', html.indexOf('href="/abus-magtec/sperrschliessung"')));
+    const zeile = html.slice(start, html.indexOf('</li></ul>', magtec));
     for (const href of ['/bks-pz-88/einzelschliessung', '/bks-pz-88/gleichschliessend', '/abus-magtec/einzelschliessung', '/abus-magtec/sperrschliessung']) {
       expect(zeile).toContain(`href="${href}"`);
     }

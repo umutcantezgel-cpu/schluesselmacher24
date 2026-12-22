@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import Link from 'next/link';
 
 import {
@@ -26,8 +26,8 @@ import { ZylinderListe } from './zylinder-liste';
  * Konfigurator mit gemeinsamem Schlüssel (Pakete B28-PZ88-01, B28-MAGTEC-01; bei BKS PZ 88 „Gleichschließung“, bei ABUS
  * Magtec „Sperrschließung“): Alle Zylinder schließen mit denselben Schlüsseln. Es gibt genau eine Schließung je
  * Zusammenstellung (REQ-29); Schlüssel, die nur einige Türen öffnen, gehören in eine Schließanlage. Die Daten tragen
- * weiter eine Liste `gruppen`, damit Warenkörbe und Vorgänge lesbar bleiben. Gelten die enthaltenen Schlüssel je
- * Zylinder (Magtec), folgen sie der Zylinderzahl; die zusätzlichen bleiben.
+ * weiter eine Liste `gruppen`, damit Warenkörbe und Vorgänge lesbar bleiben. Die enthaltenen Schlüssel folgen der
+ * Zylinderzahl, die zusätzlichen bleiben.
  */
 
 const SCHRITTE = systemSchritte({
@@ -42,18 +42,25 @@ interface GruppenStand {
   anfrage?: SystemAnfrageDaten;
 }
 
-const zuBestellung = (stand: GruppenStand): SystemBestellung => ({ weg: 'sperr', gruppen: stand.gruppen });
-
 export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, sonderanfrage, ansicht, abschluss }: SystemKonfiguratorProps) {
   const r = daten.regeln;
   const initial = useMemo<GruppenStand>(
     () => ({ gruppen: [{ uid: 'gruppe-1', name: '', schluessel: startSchluessel(daten.regeln), zylinder: [neuerZylinder(daten, 'zylinder-1')] }] }),
     [daten],
   );
+  // Die enthaltenen Schlüssel sind immer dabei: Ein Zwischenstand von vor dem 22.12.2026 zählt bei BKS PZ 88 noch drei für
+  // alle Zylinder zusammen (E-01) und ließe sich sonst nicht abschicken.
+  const zuBestellung = useCallback(
+    (stand: GruppenStand): SystemBestellung & { weg: 'sperr' } => ({
+      weg: 'sperr',
+      gruppen: stand.gruppen.map((g) => ({ ...g, schluessel: Math.max(g.schluessel, startSchluessel(r, zylinderAnzahl(g.zylinder))) })),
+    }),
+    [r],
+  );
   const flow = useSystemFlow<GruppenStand>({ daten, flowId: ansicht.flowId, schritte: SCHRITTE, initial, zuBestellung });
   const { gruppen } = flow.data;
-  const bestellung = useMemo(() => zuBestellung({ gruppen }), [gruppen]);
-  const [gruppe] = gruppen;
+  const bestellung = useMemo(() => zuBestellung({ gruppen }), [gruppen, zuBestellung]);
+  const [gruppe] = bestellung.gruppen;
   const anzahl = zylinderAnzahl(gruppe.zylinder);
 
   const setze = (patch: Partial<SystemGruppe>) => flow.set('gruppen', [{ ...gruppe, ...patch }]);

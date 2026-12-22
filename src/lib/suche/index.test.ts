@@ -180,6 +180,13 @@ describe('istSchluesselCode und codeVorschlag', () => {
 });
 
 describe('sucheGruppen', () => {
+  it('„Sperrschließung“ führt nur zu ABUS Magtec mit Sicherungskarte, „gleichschließend“ zur Rubrik (E-04)', () => {
+    const ziele = (eingabe: string) => sucheGruppen(index(), eingabe, 50).filter((g) => g.bereich !== 'Ratgeber').flatMap((g) => g.treffer.map((t) => t.href));
+    expect(ziele('Sperrschließung')).toEqual(['/abus-magtec']);
+    expect(ziele('Sperrschließungen')).toEqual(['/abus-magtec']);
+    expect(ziele('gleichschließend')).toContain('/gleichschliessende-zylinder');
+  });
+
   const testIndex: SucheEintrag[] = [
     { titel: 'Autoschlüssel nachmachen', bereich: 'Leistungen', href: '/a', suchtext: normalisiere('Autoschlüssel nachmachen') },
     { titel: 'Zylinder tauschen', bereich: 'Leistungen', href: '/b', suchtext: normalisiere('Zylinder tauschen') },

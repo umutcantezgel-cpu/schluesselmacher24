@@ -2,15 +2,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { OptionCard } from '@/components/forms/option-card';
+import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { Alert } from '@/components/ui/alert';
+import { ButtonLink } from '@/components/ui/button';
 import { ABUS_OHNE_KURZMASS, KURZMASS_MM } from '@/lib/cylinder-rules';
 import { MAGTEC_PFAD } from '@/lib/abus-magtec/kern';
+import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
+import { formatCents } from '@/lib/format';
 import { HERSTELLER_ANGABE_SATZ, KEINE_HERSTELLER_VORGABE, type HerstellerSystem } from '@/lib/konfigurator';
 
 /*
  * Bausteine des Konfigurators für gleichschließende Zylinder ohne eigenen Zustand (FA-SHOP-04B), damit
  * sie sich ohne Browser prüfen lassen: die Herstellerwahl ohne Herstellerpreise und der Weg in die Anfrage
- * bei unbestätigtem Preis. Kurze Sätze, keine Beträge.
+ * bei unbestätigtem Preis. Kurze Sätze, keine Beträge außer dem Ab-Preis am Verweis zu BKS PZ 88.
  */
 
 /**
@@ -38,7 +42,7 @@ export interface HerstellerAngabeWahlProps {
 
 /**
  * Herstellerwahl, solange der Zylinderkatalog keinen Hersteller mit Preisen führt: BKS, ABUS und weitere
- * Systeme aus der Stammliste mit dem Bereich „Sperrschließungen“. Die Wahl ist eine Angabe für die Werkstatt.
+ * Systeme aus der Stammliste mit dem Bereich „Gleichschließende Zylinder“. Die Wahl ist eine Angabe für die Werkstatt.
  */
 export function HerstellerAngabeWahl({ systeme, wert, onWahl }: HerstellerAngabeWahlProps) {
   return (
@@ -103,6 +107,32 @@ export function AbusKurzmassHinweis({ positionen }: { positionen: number[] }) {
       <p className="mt-2">
         <AbusKurzmass />
       </p>
+    </Alert>
+  );
+}
+
+/**
+ * Verweis nach der Wahl von BKS (E-03): BKS PZ 88 hat einen eigenen Konfigurator mit eigenen Preisen. Die Wahl hier
+ * bleibt möglich. `abCents` ist der Ab-Preis aus der gepflegten Preisliste, ohne Freigabe `null` (dann kein Betrag).
+ */
+export function BksPz88Verweis({ marke, abCents = null }: { marke: string | undefined; abCents?: number | null }) {
+  if (!/^bks\b/i.test(marke?.trim() ?? '')) return null;
+  return (
+    <Alert tone="info" title="BKS PZ 88 hat einen eigenen Konfigurator">
+      <p>
+        Dort gelten eigene Preise für BKS PZ 88.
+        {abCents !== null && (
+          <>
+            {' '}
+            Ein Zylinder kostet ab <span className="font-bold tabular-nums">{formatCents(abCents)}</span>.
+          </>
+        )}{' '}
+        Sie können auch hier mit BKS weitermachen. Dann gilt die Summe auf dieser Seite.
+      </p>
+      {abCents !== null && <PreisHinweis className="mt-1" />}
+      <ButtonLink href={PZ88_POSITION.sperr.konfigurator} variant="outline" size="lg" pfeil className="mt-4 max-w-full">
+        Zum Konfigurator für BKS PZ 88
+      </ButtonLink>
     </Alert>
   );
 }

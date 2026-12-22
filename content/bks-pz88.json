@@ -1,5 +1,5 @@
 {
-  "_quelle": "Preisliste der Inhaberin „BKS_PZ88_Preisliste.xlsx“ vom 28.11.2026 (Reiter Zylinderpreise, Preisregeln, Schlüsselanzahl). Die Rohdatei liegt nur lokal unter _werkstatt/ausbau/daten/inhaberin-2026-11-28/. Alle 432 Preise der Datei folgen aus den Regeln unten; die Prüfung steht in src/lib/bks-pz88/preisliste.test.ts. Meeting vom 21.12.2026 (REQ-23): Doppelzylinder gibt es nur noch mit Not- und Gefahrenfunktion, Servicetyp 8890 ohne diese Funktion (144 Preise) bieten wir nicht mehr an. Zusatzschlüssel 7,90 € nach der Preisliste vom 11.12.2026 (content/festartikel.json) und dem Meeting vom 21.12.2026 (REQ-26); Freigabe des Inhabers vor dem Livegang offen.",
+  "_quelle": "Preisliste der Inhaberin „BKS_PZ88_Preisliste.xlsx“ vom 28.11.2026 (Reiter Zylinderpreise, Preisregeln, Schlüsselanzahl). Die Rohdatei liegt nur lokal unter _werkstatt/ausbau/daten/inhaberin-2026-11-28/. Alle 432 Preise der Datei folgen aus den Regeln unten; die Prüfung steht in src/lib/bks-pz88/preisliste.test.ts. Meeting vom 21.12.2026 (REQ-23): Doppelzylinder gibt es nur noch mit Not- und Gefahrenfunktion, Servicetyp 8890 ohne diese Funktion (144 Preise) bieten wir nicht mehr an. Zusatzschlüssel 7,90 € nach der Preisliste vom 11.12.2026 (content/festartikel.json) und dem Meeting vom 21.12.2026 (REQ-26); Freigabe des Inhabers vor dem Livegang offen. Drei Schlüssel je Zylinder, auch bei Gleichschließung: Entscheidung E-01 vom 22.12.2026.",
   "id": "bks-pz88",
   "name": "BKS PZ 88",
   "angebot": "Einzelschließung oder Gleichschließung ohne Sicherungskarte, Ausführung Messing vernickelt",
@@ -152,7 +152,7 @@
     "halb": "Bestellmaß ist die Länge der Schlüsselseite.",
     "gfEinseitig": "Das Außenmaß bezeichnet die Seite mit Gefahrenfunktion; diese Ausführung gibt es mit 27 mm außen.",
     "verlaengerung": "27 und 31 mm ohne Zuschlag. Ab 35 mm eine Stufe, danach alle 5 mm eine weitere, je Seite.",
-    "schluessel": "Drei Schlüssel sind je Schließung enthalten, einmal über alle zugehörigen Zylinder hinweg. Ein bis drei Schlüssel kosten dasselbe.",
+    "schluessel": "Je bestelltem Zylinder sind drei Schlüssel im Preis enthalten. In der Gleichschließung passen alle Schlüssel zu allen Zylindern.",
     "freilauf": "Für die angebotenen PZ-88-Servicebaureihen ist keine Freilauf-Variante ausgewiesen."
   }
 }

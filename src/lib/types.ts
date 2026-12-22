@@ -886,7 +886,7 @@ export interface CylinderOrderDraft {
   components?: CylinderComponentChoice[];
   /**
    * Gewählter Hersteller als Angabe ohne Preiswirkung (FA-SHOP-04B): Name eines Herstellers aus der
-   * Stammliste mit dem Bereich „Sperrschließungen“, nur solange der Zylinderkatalog keinen Hersteller
+   * Stammliste mit dem Bereich „Gleichschließende Zylinder“, nur solange der Zylinderkatalog keinen Hersteller
    * anbietet. Die Kasse prüft den Namen gegen die Stammliste; der Preis rechnet ohne ihn.
    */
   herstellerAngabe?: string;

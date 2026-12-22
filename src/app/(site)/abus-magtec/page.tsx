@@ -505,7 +505,7 @@ export default async function AbusMagtecSeite() {
         <SectionHeading id="weiter-titel" title="Passende Bereiche" />
         <ul className="mt-8 border-t border-border">
           {[
-            { href: '/gleichschliessende-zylinder', label: 'Gleichschließende Zylinder und Sperrschließungen' },
+            { href: '/gleichschliessende-zylinder', label: 'Gleichschließende Zylinder' },
             { href: '/bks-pz-88', label: 'BKS PZ 88 nach Maß' },
             { href: '/schliessanlagen', label: 'Schließanlage planen' },
             { href: '/elektronische-zutrittsloesungen', label: 'Elektronische Zutrittslösungen' },

@@ -372,7 +372,7 @@ export function rubriken(): Rubrik[] {
     },
     {
       id: "sperrschliessung",
-      name: "Sperrschließungen und gleichschließende Zylinder",
+      name: "Gleichschließende Zylinder",
       laienname: "Zylinder",
       zusatz: "ein Schlüssel für alle Türen",
       erklaerung:

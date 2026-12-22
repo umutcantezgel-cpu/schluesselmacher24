@@ -90,8 +90,8 @@ export function anfrageZusammenfassung(daten: ZylinderSystemDaten, b: SystemBest
  * nach Schema und ohne Befund des Fachkerns, Texte bereinigt, Notiz gekürzt, Aufstellung und Angaben vom
  * Server. Felder aus dem Browser, die der Konfigurator nicht schickt, fallen weg.
  */
-export function systemAnfrageVorgang(payload: Record<string, unknown>, daten: ZylinderSystemDaten, gruppenSchluesselMax?: number): SystemAnfrageVorgang {
-  const form = systemBestellungSchema(gruppenSchluesselMax).safeParse(payload.bestellung);
+export function systemAnfrageVorgang(payload: Record<string, unknown>, daten: ZylinderSystemDaten): SystemAnfrageVorgang {
+  const form = systemBestellungSchema.safeParse(payload.bestellung);
   if (!form.success) return { ok: false };
   const bestellung = bereinigteBestellung(form.data);
   const position = daten.profil.position[bestellung.weg];

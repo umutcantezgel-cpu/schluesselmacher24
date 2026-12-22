@@ -10,7 +10,7 @@ export { rubrikUebergang };
 
 /**
  * Rubriken, deren Laienerklärung auch auf dem Telefon sichtbar auf der Kachel steht: Die
- * Sperrschließung trägt sie überall (G-09). Die übrigen Erklärungen erscheinen ab 768 px, damit die
+ * Rubrik „Gleichschließende Zylinder“ trägt sie überall (G-09). Die übrigen Erklärungen erscheinen ab 768 px, damit die
  * Kacheln auf dem Telefon flach bleiben.
  */
 export const ZUSATZ_AUF_DEM_TELEFON: ReadonlySet<string> = new Set(['sperrschliessung']);
@@ -37,7 +37,7 @@ export function kurzImNamen(kurz: string, name: string): boolean {
  * Zwei Namen (FA-03, A-052): Auf dem Telefon steht der kurze Kachelname (`laienname`, ein bis zwei
  * Zeilen in 15 px), damit 15 Kacheln (fünf Reihen) und Anrufen in den ersten Bildschirm passen. Den vollen Namen
  * des Inhabers (`name`) und die Laienerklärung (`zusatz`, G-09) hören Screenreader immer; sichtbar
- * sind beide ab 768 px, die Erklärung der Sperrschließung schon auf dem Telefon
+ * sind beide ab 768 px, die Erklärung der gleichschließenden Zylinder schon auf dem Telefon
  * (`ZUSATZ_AUF_DEM_TELEFON`). Name im Namen (WCAG 2.5.3): Steht der kurze Name als ganzes Wort im
  * vollen, bleibt er für Screenreader verborgen; sonst („Auto“ zu „Autoschlüssel“) beginnt der
  * zugängliche Name auf dem Telefon mit ihm („Auto, Autoschlüssel“). Ab 768 px ist der kurze Name
@@ -46,7 +46,7 @@ export function kurzImNamen(kurz: string, name: string): boolean {
  * Trennung (E5-OPUS-05 nach E4-JURY-02): Auf dem Telefon trennt der Browser an der Wortfuge
  * („Sicherheits-technik“). Ab 768 px wird nicht getrennt: Titel bis 1023 px in 15 px, darüber
  * größer; ab 1280 px stehen vier Kacheln neben der Bühne, dort wieder 15 px mit kleinerem Symbol
- * (32 px) und knapperem Innenabstand, damit lange Wörter wie „Sperrschließungen“ in die Kachel passen
+ * (32 px) und knapperem Innenabstand, damit lange Wörter wie „Gleichschließende“ in die Kachel passen
  * und bei 1440 × 900 alle vier Reihen im ersten Bildschirm stehen (Rechnung im Bericht FA-SOFORT-05).
  */
 export function HubKachel({ rubrik }: { rubrik: Rubrik }) {

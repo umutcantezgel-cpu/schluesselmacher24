@@ -2,7 +2,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCollection, getHersteller, getPageContent, getSettings } from '@/lib/data';
+import { abPreisJeSystem } from '@/app/(site)/shop/kategorie-weg';
+import { getBksPz88, getCollection, getHersteller, getPageContent, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweis } from '@/components/tutorial/tutorial-hinweis';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -44,15 +45,16 @@ const RELATED_LINKS = [
 ];
 
 export default async function CylinderConfiguratorPage() {
-  const [page, catalog, hersteller, settings, tutorialsSchritt] = await Promise.all([
+  const [page, catalog, hersteller, settings, bks, tutorialsSchritt] = await Promise.all([
     getPageContent(ROUTE),
     getCollection('cylinderCatalog'),
     getHersteller(),
     getSettings(),
+    getBksPz88(),
     // Maße und Funktion wählt man im selben Schritt: ein Block mit einer Überschrift, jedes Tutorial nur einmal.
     tutorialVerweiseFuer('gleichschliessende-zylinder-messen', 'gleichschliessende-zylinder-funktion'),
   ]);
-  // BKS, ABUS und weitere Systeme mit dem Bereich „Sperrschließungen“ (FA-SHOP-04B); Logos nur mit Freigabe (R12).
+  // BKS, ABUS und weitere Systeme mit dem Bereich „Gleichschließende Zylinder“ (FA-SHOP-04B); Logos nur mit Freigabe (R12).
   const systeme = systemeFuerSperrschliessung(hersteller);
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
@@ -83,6 +85,7 @@ export default async function CylinderConfiguratorPage() {
           catalog={catalog}
           formBilder={formBilder()}
           systeme={systeme}
+          bksAbCents={abPreisJeSystem(bks)}
           tutorialHinweise={{
             messen:
               tutorialsSchritt.length > 0 ? (

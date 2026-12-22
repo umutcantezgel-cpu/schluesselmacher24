@@ -87,14 +87,14 @@ const contact = {
   country: 'Deutschland',
 };
 
-/** Gleichschließung „Haus“: Haustür, Garage und Gartenhaus mit demselben Schlüssel, 5 Schlüssel. */
+/** Gleichschließung „Haus“: vier Zylinder an Haustür, Garage und Gartenhaus, 14 Schlüssel (12 enthalten, E-01). */
 const SPERR: Pz88Bestellung = {
   weg: 'sperr',
   gruppen: [
     {
       uid: 'gruppe-1',
       name: 'Haus',
-      schluessel: 5,
+      schluessel: 14,
       zylinder: [
         { uid: 'zylinder-1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, tuer: 'Haustür', menge: 2, stulpschraube: { laengeMm: 60 } },
         { uid: 'zylinder-2', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 45, innenMm: 45, tuer: 'Garage', menge: 1 },
@@ -162,8 +162,8 @@ describe('submitOrder mit BKS PZ 88', () => {
     expect(JSON.stringify(vorgang.payload.items)).toContain('"stulpschraube":{"laengeMm":60}');
     expect(zeile.details).toContain('Haus · Garage: 1 × Doppelzylinder, Beidseitige Gefahrenfunktion · BKS-Servicetyp 8893 · außen 45 mm / innen 45 mm');
     expect(zeile.details).toContain('Haus · Gartenhaus: 1 × Halbzylinder, Standard · BKS-Servicetyp 8891 · 31 mm (Schlüsselseite)');
-    expect(zeile.details).toContain('Haus · Schlüssel: 5 für alle Zylinder: 3 enthalten, 2 zusätzlich');
-    expect(zeile.details).toContain('Schlüssel gesamt: 5 Stück, davon 3 enthalten und 2 zusätzlich');
+    expect(zeile.details).toContain('Haus · Schlüssel: 14 für alle Zylinder: 12 enthalten, 2 zusätzlich');
+    expect(zeile.details).toContain('Schlüssel gesamt: 14 Stück, davon 12 enthalten und 2 zusätzlich');
     expect(vorgang.totals?.totalCents).toBe(summe + versand.priceCents);
     expect(vorgang.payment?.amountCents).toBe(summe + versand.priceCents);
     // Der gespeicherte Warenkorb trägt den Serverpreis, nicht den Wert aus dem Browser.
@@ -232,12 +232,12 @@ describe('submitOrder mit BKS PZ 88', () => {
     expect(stored).toHaveLength(0);
   });
 
-  it('lehnt 51 Schlüssel, 21 Zylinder und zwei Gruppen ab, 20 Zylinder nimmt er an', async () => {
+  it('lehnt mehr als 50 Schlüssel je Zylinder, 21 Zylinder und zwei Gruppen ab, 20 Zylinder nimmt er an', async () => {
     const gruppe = SPERR.weg === 'sperr' ? SPERR.gruppen[0] : null;
     if (!gruppe) throw new Error('Gleichschließung erwartet');
     const faelle: Array<[Pz88Bestellung, string]> = [
-      [{ weg: 'sperr', gruppen: [{ ...gruppe, schluessel: 51 }] }, 'zwischen 1 und 50 Schlüssel'],
-      [{ weg: 'sperr', gruppen: [{ ...gruppe, zylinder: [{ ...gruppe.zylinder[0], menge: 21 }] }] }, 'Für mehr als 20 Zylinder schreiben Sie uns bitte per E-Mail oder WhatsApp'],
+      [{ weg: 'sperr', gruppen: [{ ...gruppe, schluessel: 201 }] }, 'zwischen 4 und 200 Schlüssel'],
+      [{ weg: 'sperr', gruppen: [{ ...gruppe, schluessel: 63, zylinder: [{ ...gruppe.zylinder[0], menge: 21 }] }] }, 'Für mehr als 20 Zylinder schreiben Sie uns bitte per E-Mail oder WhatsApp'],
       [{ weg: 'einzel', zylinder: [{ ...gruppe.zylinder[0], menge: 21, schluessel: 3 }] }, 'Höchstens 20 Zylinder je Zusammenstellung'],
       [{ weg: 'sperr', gruppen: [gruppe, { ...gruppe, uid: 'g2' }] }, 'Eine Zusammenstellung hat immer genau eine Schließung'],
     ];
@@ -248,11 +248,21 @@ describe('submitOrder mit BKS PZ 88', () => {
     }
     expect(stored).toHaveLength(0);
 
-    // 20 Zylinder ohne zusätzliche Schlüssel (REQ-27): 20 × 34,90.
-    const voll: Pz88Bestellung = { weg: 'sperr', gruppen: [{ ...gruppe, schluessel: 3, zylinder: [{ ...gruppe.zylinder[0], menge: 20 }] }] };
+    // 20 Zylinder ohne zusätzliche Schlüssel (REQ-27, E-01): 60 Schlüssel enthalten, 20 × 34,90.
+    const voll: Pz88Bestellung = { weg: 'sperr', gruppen: [{ ...gruppe, schluessel: 60, zylinder: [{ ...gruppe.zylinder[0], menge: 20 }] }] };
     const ergebnis = await bestellen([position(voll)], 20 * 3490 + versand.priceCents);
     expect(ergebnis.ok).toBe(true);
     expect(stored[0].lines![0].totalCents).toBe(69_800);
+    expect(stored[0].lines![0].details).toContain('Schlüssel gesamt: 60 Stück, davon 60 enthalten und 0 zusätzlich');
+  });
+
+  it('nimmt auch 20 Zylinder mit den meisten Schlüsseln an: 1.000 Stück, 940 davon bezahlt (E-01)', async () => {
+    const gruppe = SPERR.weg === 'sperr' ? SPERR.gruppen[0] : null;
+    if (!gruppe) throw new Error('Gleichschließung erwartet');
+    const viele: Pz88Bestellung = { weg: 'sperr', gruppen: [{ ...gruppe, schluessel: 1000, zylinder: [{ ...gruppe.zylinder[0], menge: 20 }] }] };
+    const ergebnis = await bestellen([position(viele)], 20 * 3490 + 940 * 790 + versand.priceCents);
+    expect(ergebnis.error).toBeUndefined();
+    expect(stored[0].lines![0].totalCents).toBe(20 * 3490 + 940 * 790);
   });
 
   it('speichert die Antwort zur Prüfung der Maße, ohne Angabe „abwarten“ (REQ-34)', async () => {

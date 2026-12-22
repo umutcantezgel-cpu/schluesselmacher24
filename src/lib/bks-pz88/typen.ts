@@ -21,7 +21,7 @@ import type {
 
 export type Pz88Bauform = SystemBauform;
 
-/** Preisregeln und Schlüsselregeln der Preisliste (Schlüssel je Schließung). */
+/** Preisregeln und Schlüsselregeln der Preisliste (Schlüssel je Zylinder, E-01). */
 export type Pz88Regeln = SystemRegeln;
 
 /** Eine angebotene Ausführung (BKS-Servicebaureihe) mit ihren wählbaren Maßen. */

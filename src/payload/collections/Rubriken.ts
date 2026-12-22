@@ -63,7 +63,7 @@ export const Rubriken: CollectionConfig = {
           maxLength: 48,
           admin: {
             width: '33%',
-            description: 'Etwa „ein Schlüssel für alle Türen“. Auf der Kachel ab Tablet, bei der Sperrschließung immer. Leer lassen, wenn der Name genügt.',
+            description: 'Etwa „ein Schlüssel für alle Türen“. Auf der Kachel ab Tablet, bei „Gleichschließende Zylinder“ immer. Leer lassen, wenn der Name genügt.',
           },
         },
       ],

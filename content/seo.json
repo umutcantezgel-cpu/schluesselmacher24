@@ -337,7 +337,7 @@
   },
   {
     "route": "gleichschliessende-zylinder",
-    "headline": "Gleichschließende Zylinder (Sperrschließung)",
+    "headline": "Gleichschließende Zylinder",
     "subline": "Ein Schlüssel für mehrere Türen. Sie stellen die Zylinder selbst zusammen und bestellen direkt.",
     "intro": "Sie wählen für jede Tür den passenden Zylinder und seine Maße. Alle Zylinder bekommen dieselbe Schließung. Jeder gemeinsame Schlüssel sperrt dann jede dieser Türen.",
     "sections": [],
@@ -356,7 +356,7 @@
         }
       ],
       "socialImage": {
-        "motif": "Vorschaubild für soziale Netzwerke: Gleichschließende Zylinder (Sperrschließung)",
+        "motif": "Vorschaubild für soziale Netzwerke: Gleichschließende Zylinder",
         "ratio": "16/9"
       }
     },

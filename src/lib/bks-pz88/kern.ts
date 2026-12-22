@@ -23,8 +23,7 @@ import { PZ88_PROFIL } from './profil';
 
    Preisformel der Preisliste: Stufen(x) = 0 unter `ersteStufeAbMm`, sonst (x − grundMm) / stufeMm.
    Stückpreis = Grundpreis + Zuschlag je Stufe und Seite × (Stufen(außen) + Stufen(innen)).
-   Schlüssel: je Schließung frei wählbar, einige enthalten, jeder weitere einzeln. Einzelschließung:
-   jeder Zylinder ist eine eigene Schließung. Gleichschließung: einmal über alle Zylinder.
+   Schlüssel: je Zylinder drei enthalten, jeder weitere einzeln, auch in der Gleichschließung (E-01).
    ========================================================================== */
 
 export {

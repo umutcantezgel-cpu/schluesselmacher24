@@ -25,8 +25,7 @@
     "schluesselInklusive": 3,
     "schluesselCents": 990,
     "schluesselMin": 3,
-    "schluesselMax": 50,
-    "schluesselJe": "zylinder"
+    "schluesselMax": 50
   },
   "ausfuehrungen": [
     {

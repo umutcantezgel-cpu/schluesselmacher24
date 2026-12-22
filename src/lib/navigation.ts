@@ -122,7 +122,7 @@ export const NAV_AREAS: NavArea[] = [
   },
   {
     key: 'gleichschliessende-zylinder',
-    label: 'Gleichschließende Zylinder (Sperrschließung)',
+    label: 'Gleichschließende Zylinder',
     navLabel: 'Zylinder',
     href: '/gleichschliessende-zylinder',
     summary: 'Mehrere Türen, ein Schlüssel: direkt konfigurierbar.',
@@ -272,7 +272,7 @@ export const NAV_AREAS: NavArea[] = [
 
 /* ==========================================================================
    Hauptnavigation nach G-08, aus den Rubriken (G-11, E4-OPUS-03)
-   Fünf Gruppen: Autoschlüssel · Schlüssel nach Code · Sperrschließungen ·
+   Fünf Gruppen: Autoschlüssel · Schlüssel nach Code · Gleichschließende Zylinder ·
    Schließanlagen · Mehr. Die Einträge jeder Gruppe sind ihre Rubriken mit
    Status „live“; die Spalten des bisherigen Bereichs hängen darunter, damit
    kein Link des Bestands verloren geht.
@@ -403,8 +403,9 @@ const GRUPPEN_AUFBAU: ReadonlyArray<{
   { key: 'code', label: 'Schlüssel nach Code', kurz: 'Nach Code', href: '/schluessel-nach-code', bereich: 'schluessel-nach-code' },
   {
     key: 'sperrschliessung',
-    label: 'Sperrschließungen',
-    kurz: 'Sperrschließungen',
+    // „Sperrschließung“ heißt nur das System mit Sicherungskarte (E-04); der Schlüssel der Gruppe bleibt für alte Daten.
+    label: 'Gleichschließende Zylinder',
+    kurz: 'Zylinder',
     href: '/gleichschliessende-zylinder',
     bereich: 'gleichschliessende-zylinder',
   },
@@ -413,7 +414,7 @@ const GRUPPEN_AUFBAU: ReadonlyArray<{
 ];
 
 /* ==========================================================================
-   Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 stehen in der Gruppe „Sperrschließungen“
+   Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 stehen in der Gruppe „Gleichschließende Zylinder“
    nur, wenn sie gerade als Kaufkarte erscheinen. Die Bedingungen prüft `menueKaufwege()` im Kaufabschnitt
    (src/components/shop/zylinder-kauf-abschnitt.tsx); das Layout reicht das Ergebnis hierher. Ohne Angabe
    bleibt das Menü wie bisher (kein Versprechen ohne Kaufkarte, R4).
@@ -433,7 +434,7 @@ export const ABUS_MAGTEC_HREF = '/abus-magtec';
 /** Systemseite BKS PZ 88 mit Einzel- und Gleichschließung (ohne Sicherungskarte, REQ-22). */
 export const BKS_PZ88_HREF = '/bks-pz-88';
 
-/** Spalte „Direkt bestellen“ der Gruppe „Sperrschließungen“; ohne freien Kaufweg keine Spalte. */
+/** Spalte „Direkt bestellen“ der Gruppe „Gleichschließende Zylinder“; ohne freien Kaufweg keine Spalte. */
 export function kaufSpalte(kauf: MenueKaufwege | undefined): NavColumn | null {
   if (!kauf) return null;
   const links: NavLink[] = [
@@ -444,8 +445,8 @@ export function kaufSpalte(kauf: MenueKaufwege | undefined): NavColumn | null {
 }
 
 /**
- * Spalten einer Gruppe: die des Bereichs (dieselbe Liste wie in NAV_AREAS), bei „Sperrschließungen“ dazu die
- * Kaufwege als neue Liste, solange MENUE_GRENZE Platz lässt. NAV_AREAS bleibt unverändert.
+ * Spalten einer Gruppe: die des Bereichs (dieselbe Liste wie in NAV_AREAS), bei „Gleichschließende Zylinder“ dazu
+ * die Kaufwege als neue Liste, solange MENUE_GRENZE Platz lässt. NAV_AREAS bleibt unverändert.
  */
 function gruppenSpalten(key: RubrikNavigation, spalten: NavColumn[], kauf: MenueKaufwege | undefined): NavColumn[] {
   const zusatz = key === 'sperrschliessung' ? kaufSpalte(kauf) : null;

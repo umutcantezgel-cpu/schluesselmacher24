@@ -107,7 +107,7 @@ describe('Maßprüfung (G-29)', () => {
 });
 
 describe('Preis über die vorhandenen Preisregeln (G9)', () => {
-  it('berechnet die Sperrschließung genau wie der Bestand', () => {
+  it('berechnet die Gleichschließung genau wie der Bestand', () => {
     const plan = zweiTuerenEinSchluessel();
     const preis = preisFuerPlan(plan, KATALOG);
     expect(preis.art).toBe('preis');

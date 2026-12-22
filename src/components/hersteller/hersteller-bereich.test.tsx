@@ -29,13 +29,15 @@ function mitLogoDatei(h: ShopHersteller, freigabe: boolean): ShopHersteller {
 }
 
 describe('HerstellerBereich: Daten', () => {
-  it('Sperrschließungen zeigen genau BKS und ABUS', () => {
+  it('Gleichschließende Zylinder zeigen genau BKS und ABUS, ohne das Wort „Sperrschließung“ (E-04)', () => {
     expect(herstellerFuerAnzeige(startbestand(), 'sperrschliessung').map((e) => e.name)).toEqual(['BKS', 'ABUS']);
     const html = zeichne(startbestand(), 'sperrschliessung');
     expect(html.match(/data-hersteller="/g)).toHaveLength(2);
     expect(html).toContain('data-hersteller="bks"');
     expect(html).toContain('data-hersteller="abus"');
     expect(html).not.toContain('BURG-WÄCHTER');
+    expect(html).toContain('Für gleichschließende Zylinder arbeiten wir mit Systemen von BKS und ABUS.');
+    expect(html).not.toContain('Sperrschließung');
   });
 
   it('Elektronischer Zutritt zeigt BKS, ABUS und BURG-WÄCHTER', () => {

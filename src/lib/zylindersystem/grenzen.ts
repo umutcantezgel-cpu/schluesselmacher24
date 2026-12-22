@@ -17,3 +17,8 @@ export const SYSTEM_GRENZEN = {
   /** Länge des Namens einer Schließung in Zeichen. */
   gruppenZeichen: 40,
 } as const;
+
+/** Über der Stückzahl: Weg ins persönliche Angebot (REQ-30), dieselbe Meldung in Browser und Server, für alle Konfiguratoren. */
+export function zuVieleZylinder(hoechstens: number): string {
+  return `Höchstens ${hoechstens} Zylinder je Zusammenstellung möglich. Für mehr als ${hoechstens} Zylinder schreiben Sie uns bitte per E-Mail oder WhatsApp. Wir erstellen ein individuelles Angebot.`;
+}

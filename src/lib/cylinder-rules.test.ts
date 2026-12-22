@@ -43,6 +43,26 @@ describe('wirksameZusatzIds', () => {
   });
 });
 
+describe('Höchstzahl der Zylinder (E-02)', () => {
+  const mit = (...mengen: number[]): CylinderOrderDraft => ({ ...entwurf, items: mengen.map((qty, i) => ({ ...entwurf.items[0], uid: `p${i}`, qty })) });
+
+  it('die Kasse nimmt 20 Zylinder an und nennt darüber den Weg per E-Mail oder WhatsApp', () => {
+    expect(validateCylinderDraft(mit(20), katalog)).toBeNull();
+    expect(validateCylinderDraft(mit(12, 8), katalog)).toBeNull();
+    // Auch ältere Warenkörbe mit bisher erlaubten 21 bis 30 Zylindern bekommen diese Meldung.
+    for (const mengen of [[21], [12, 9], [30]]) {
+      expect(validateCylinderDraft(mit(...mengen), katalog)).toBe(
+        'Höchstens 20 Zylinder je Zusammenstellung möglich. Für mehr als 20 Zylinder schreiben Sie uns bitte per E-Mail oder WhatsApp. Wir erstellen ein individuelles Angebot.',
+      );
+    }
+  });
+
+  it('rechnet mit der Zahl aus dem Katalog', () => {
+    expect(validateCylinderDraft(mit(26), { ...katalog, maxCylinders: 25 })).toContain('Höchstens 25 Zylinder');
+    expect(validateCylinderDraft(mit(25), { ...katalog, maxCylinders: 25 })).toBeNull();
+  });
+});
+
 describe('27 mm und Gefahrenfunktion (REQ-23)', () => {
   const zylinder = (measureAMm: number, measureBMm: number, functionId: string): CylinderOrderDraft => ({
     ...entwurf,
