@@ -1,0 +1,261 @@
+{
+"01-autoschluessel-verloren": {
+"art": "f",
+"quelle": "autoschluessel-stahlbart-verloren",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"02-kopie-startet-nicht": {
+"art": "f",
+"quelle": "klappschluessel-kopie-ohne-tasten",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"03-zweitschluessel": {
+"art": "f",
+"quelle": "autoschluessel-klappschluessel-zwei-haende",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"04-gehaeuse-kaputt": {
+"art": "f",
+"quelle": "gehaeuseumbau-platine-schluesselgehaeuse",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"05-notschluessel": {
+"art": "f",
+"quelle": "smart-key-notschluessel",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"06-zylinder-messen": {
+"art": "f",
+"quelle": "profilzylinder-messing-laenge-messen",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"07-ein-schluessel": {
+"art": "f",
+"quelle": "gleichschliessend-zylinder-unterschiedliche-laengen",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"08-schluessel-steckt-innen": {
+"art": "f",
+"quelle": "profilzylinder-pflegen-rosette-schluessel",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"09-schluessel-nach-code": {
+"art": "3",
+"quelle": "s08",
+"zusatz": [
+"0.0",
+"1"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"10-schluessel-einschicken": {
+"art": "f",
+"quelle": "schluessel-einschicken-tuch-verpacken",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"11-schluessel-fotografieren": {
+"art": "f",
+"quelle": "schluesselprofil-schluessel-filz",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"12-sicherungskarte": {
+"art": "f",
+"quelle": "sicherungskarte-nachschluessel",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"13-wohnungsschluessel-verloren": {
+"art": "f",
+"quelle": "schliessanlagenschluessel-verloren-schluesselbund",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"14-schliessanlage": {
+"art": "3",
+"quelle": "s09",
+"zusatz": [
+"1.6",
+"1"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"15-karte-verloren": {
+"art": "f",
+"quelle": "zutrittskarte-wandleser-hand",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"16-mechanisch-oder-elektronisch": {
+"art": "f",
+"quelle": "zylinder-karte-mechanisch-elektronisch",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"17-panikschloss": {
+"art": "f",
+"quelle": "fluchttuer-querstange-stahl",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"18-einbruchschutz": {
+"art": "f",
+"quelle": "schutzbeschlag-langschild-tuer",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"19-schluessel-geht-schwer": {
+"art": "f",
+"quelle": "schluessel-oelschale-zylinderpflege",
+"zusatz": [
+"rein"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"20-so-entsteht-ein-schluessel": {
+"art": "3",
+"quelle": "s08b",
+"zusatz": [
+"1.6",
+"1"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"trailer": {
+"art": "3",
+"quelle": "s02",
+"zusatz": [
+"0.1",
+"0.02"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"launch-teaser": {
+"art": "3",
+"quelle": "s01",
+"zusatz": [
+"1.8",
+"1"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+},
+"trailer-quer": {
+"art": "3",
+"quelle": "s02",
+"zusatz": [
+"0.1",
+"0.02"
+],
+"li": false,
+"satz": 0,
+"t0": 0,
+"t1": 2.4
+}
+}

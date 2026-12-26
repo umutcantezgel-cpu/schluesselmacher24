@@ -1,0 +1,4 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: 'de-DE', reducedMotion: 'reduce' }); const p = await c.newPage(); await p.goto('https://www.schluesselmacher24.de/', { waitUntil: 'load' }); await p.waitForTimeout(2500);
+ const k = p.getByRole('button', { name: /Nur notwendige|Ablehnen/i }).first(); if (await k.count()) await k.click({ timeout: 2000 }).catch(() => {}); await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(600);
+ const x = p.getByRole('button', { name: /Berater/i }); console.log(await x.count()); for (let i = 0; i < await x.count(); i++) if (await x.nth(i).isVisible()) { await x.nth(i).click(); break; } await p.waitForTimeout(1800); await p.screenshot({ path: __dirname + '/s-berater.jpg', type: 'jpeg', quality: 90 }); await b.close(); })();
