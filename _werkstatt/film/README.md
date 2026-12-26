@@ -14,6 +14,7 @@ Baut aus einem Drehbuch fertige Videos mit Sprecherstimme: 20 Reels (1080 × 192
 | `film.py`, `zeichnen.py` | Bild: Kamerafahrten mit Tiefe, 3D-Szenen, Handy, Grafiken, Schrift, Untertitel, Titelbild. |
 | `ton.py`, `klang.py`, `master.sh` | Musik und Klänge aus Formeln, Stimme, Mischung, −14 LUFS. |
 | `ein.sh <name>` | Ein Video vollständig rechnen (Bild, Ton, Titelbild, fertige Datei). |
+| `nurton.sh <name>` | Nur den Ton neu mischen, Bild unverändert übernehmen. |
 | `texte.py` | Beitragstexte für Instagram, Facebook, TikTok und YouTube. |
 | `szenen3d/` | Blender-Szenen (bpy) der 3D-Bildfolgen. |
 

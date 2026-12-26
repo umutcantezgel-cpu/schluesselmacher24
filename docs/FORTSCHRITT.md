@@ -87,6 +87,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-26 · A-195 Filmpaket: 20 Reels, Launch-Trailer (hochkant und quer), Teaser, Titelbilder und Beitragstexte mit
+  Sprecherstimme erstellt und übergeben. Quelltexte und Anleitung: `_werkstatt/film/README.md`. Die Videos selbst liegen nicht im
+  Repo. Hochladen und KI-Hinweis auf den Plattformen macht der Inhaber.
 - 2026-12-22 · M-2112, Meeting mit Inhaber und Fachberater vom 21.12.: 56 von 65 Anforderungen umgesetzt, unter anderem
   kostenlose Autoschlüssel-Anfrage ohne Preis, drei Schlüsselfotos, Sicherungskarte, BKS PZ 88 mit 7,90 € je Zusatzschlüssel,
   Schließplan als PDF, Panikschloss auf Anfrage, DHL. Einzelheiten: `_werkstatt/meeting-2026-12-21/FORTSCHRITT-MEETING.md`.

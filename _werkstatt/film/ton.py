@@ -105,7 +105,7 @@ for s in p['saetze']:
     x, sr = sf.read(f"{H}/tts/fertig/{s['ton']}.wav"); x = hoch(x, 80); x += band(x, 2600, 5200, 1) * .16; x -= band(x, 240, 420, 1) * .12; e = np.sqrt(tief(x ** 2, 14, 1).clip(1e-9)); x = x * (np.maximum(e, .03) / .12) ** -.36; ss = band(x, 5600, 9500); es = np.sqrt(tief(ss ** 2, 40, 1).clip(1e-12)); x = x - ss * np.clip(1 - .030 / (es + 1e-6), 0, .55); x = x / (np.sqrt((x[np.abs(x) > .02] ** 2).mean()) + 1e-9) * .155
     x = saum(x, .004, .03); rein(st, np.stack([x, x], 1), s['t0']); i, j = int((s['t0'] - .10) * SR), int((s['t0'] + len(x) / SR + .04) * SR); duck[max(0, i):j] = 0
 duck = 1 - .52 * (1 - sg.sosfiltfilt(sg.butter(1, 3.0, fs=SR, output='sos'), duck)); st = hall(st, .45, .045)
-mix = musik * (.52 if ST != 9 else .66) * duck[:, None] + klang_ * .60 * (1 - (1 - duck) * .6)[:, None] + st * 1.12
+mix = musik * (.52 if ST != 9 else .46) * duck[:, None] + klang_ * .60 * (1 - (1 - duck) * .6)[:, None] + st * 1.12
 mix = hoch(mix[:N], 28); mix = np.tanh(mix * 1.1) / 1.02; e = np.ones(N); m = int(.35 * SR); e[-m:] = np.linspace(1, 0, m) ** 1.4; mix *= e[:, None]
 os.makedirs(H + '/ton', exist_ok=True); sf.write(f'{H}/ton/{name}-roh.wav', mix.clip(-1, 1), SR, subtype='PCM_16')
-spr = np.concatenate([np.arange(int(s['t0'] * SR), int(s['t1'] * SR)) for s in SA]); spr = spr[spr < N]; ra = (musik * (.52 if ST != 9 else .66) * duck[:, None] + klang_ * .6 * (1 - (1 - duck) * .6)[:, None])[spr]; print('TON', name, round(D, 1), 's, Stimme über Musik', round(float(20 * np.log10(np.sqrt((st[spr] ** 2).mean()) * 1.12 / np.sqrt((ra ** 2).mean()))), 1), 'dB')
+spr = np.concatenate([np.arange(int(s['t0'] * SR), int(s['t1'] * SR)) for s in SA]); spr = spr[spr < N]; ra = (musik * (.52 if ST != 9 else .46) * duck[:, None] + klang_ * .6 * (1 - (1 - duck) * .6)[:, None])[spr]; print('TON', name, round(D, 1), 's, Stimme über Musik', round(float(20 * np.log10(np.sqrt((st[spr] ** 2).mean()) * 1.12 / np.sqrt((ra ** 2).mean()))), 1), 'dB')

@@ -3842,3 +3842,15 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - `funktionsliste.mjs` (F-01 bis F-19) nach dem Meeting-Paket nachgeholt: zuerst 16 von 19. Die drei Abweichungen waren veraltete
   Erwartungen des Werkzeugs (Maß ist jetzt Pflicht ohne Vorgabe, Knopf „Fertig, weiter …“, Satz „Ihr Warenkorb ist leer“ zusätzlich
   als Ansage). Werkzeug nachgezogen, ohne eine Prüfung zu lockern; danach 19 von 19, auch nur mit der Tastatur.
+
+## A-195 Filmpaket: 20 Reels und Launch-Trailer (2026-12-26, Orchestrator)
+- Auftrag des Nutzers: 20 Reels und ein großer Trailer mit Sprecherstimme, fertig zum Hochladen durch den Inhaber.
+- Geliefert: 20 Reels (1080 × 1920, 20 bis 25 s), Trailer hochkant und quer (53 s), Teaser (14 s), 23 Titelbilder, Beitragstexte.
+  Die Dateien gingen direkt an den Nutzer; im Repo liegen nur die Quelltexte unter `_werkstatt/film/`.
+- Stimme: sechs Katalogstimmen aus dem Repo `sprache-und-wort`, dort nur gelesen. Jeder der 126 Sätze automatisch gegen das Drehbuch
+  geprüft, drei neu aufgenommen.
+- Inhalt: nur belegte Aussagen der Website, keine Preise, keine Kundenstimmen. Kennzeichnung „Stimme, Bilder und 3D
+  computergeneriert“ im Schlussbild und in den Dateiangaben (R7).
+- Nicht veröffentlicht: Hochladen und KI-Hinweis der Plattformen liegen beim Inhaber. Ton nur gemessen, nicht von einem Menschen
+  gegengehört.
+- Beim Push übernommen: Commit 4a56588b, der die Vercel-Deploys sperrt (`vercel.json`).
