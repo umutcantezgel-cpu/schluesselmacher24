@@ -97,7 +97,7 @@ export function TuerenWahl() {
               setWahl(i);
             }}
             className={cn(
-              'inline-flex min-h-touch items-center rounded-knopf border px-5 text-body font-semibold transition-colors duration-quick focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
+              'inline-flex min-h-touch items-center rounded-knopf border px-3 text-small font-semibold md:px-5 md:text-body transition-colors duration-quick focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
               wahl === i ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground zeiger:hover:border-foreground',
             )}
           >

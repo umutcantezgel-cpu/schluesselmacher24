@@ -16,6 +16,11 @@ export function stationAn(wo: number, beginn: readonly number[]): number {
   return station;
 }
 
+/** Füllt der Halt den Bildschirm? Der Weg hat oben begonnen und reicht unten noch fast bis zum Rand. */
+export function haeltAn(oben: number, unten: number, hoehe: number): boolean {
+  return oben < 0 && unten > hoehe * 0.95;
+}
+
 export interface ScrollWegProps {
   /** Film, der dem Blättern folgt. */
   handRef: RefObject<FilmHand | null>;
@@ -30,11 +35,13 @@ export interface ScrollWegProps {
 /**
  * B-73 · Weg zum Film (A-197): Bei Bewegung „an“ bleibt der Halt stehen, während man durch die Länge des Weges blättert;
  * die Stelle geht weich an den Film. Bei „ruhig“ und ohne JavaScript ist es ein gewöhnlicher Abschnitt: Standbild und
- * alle Texte untereinander (schau.css).
+ * alle Texte untereinander (schau.css). `data-haelt` steht, solange der Halt den Bildschirm füllt: Dann treten die
+ * Schwebeknöpfe auf Telefon und Tablet zurück (E-18, globals.css).
  */
 export function ScrollWeg({ handRef, stationen, laenge = 4, className, children }: ScrollWegProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [station, setStation] = useState(0);
+  const [haelt, setHaelt] = useState(false);
   const bewegung = useBewegung();
 
   useEffect(() => {
@@ -44,6 +51,7 @@ export function ScrollWeg({ handRef, stationen, laenge = 4, className, children 
     let stelle = -1;
     const ziel = () => {
       const { top, height } = weg.getBoundingClientRect();
+      setHaelt(haeltAn(top, top + height, window.innerHeight));
       return Math.min(1, Math.max(0, -top / Math.max(1, height - window.innerHeight)));
     };
     const folge = () => {
@@ -65,12 +73,13 @@ export function ScrollWeg({ handRef, stationen, laenge = 4, className, children 
       cancelAnimationFrame(bild);
       window.removeEventListener('scroll', wecke);
       window.removeEventListener('resize', wecke);
+      setHaelt(false);
     };
   }, [bewegung, handRef, stationen]);
 
   return (
     <div ref={ref} data-motion="B-73" className={cn('sm24-weg', className)} style={{ '--weg': laenge } as CSSProperties}>
-      <div className="sm24-halt" data-station={station}>
+      <div className="sm24-halt" data-station={station} data-haelt={haelt || undefined}>
         {children}
       </div>
     </div>

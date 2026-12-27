@@ -1,4 +1,6 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -11,7 +13,7 @@ import { AutoFilm } from './auto-film';
 import { FraesWerkbank } from './fraes-werkbank';
 import { SchlossFilm } from './schloss-film';
 import { Schluesselbrett } from './schluesselbrett';
-import { stationAn } from './scroll-weg';
+import { haeltAn, stationAn } from './scroll-weg';
 import { TuerenWahl } from './tueren-wahl';
 
 /*
@@ -76,6 +78,11 @@ describe('Schlüsselbrett (Auftakt)', () => {
 describe('Filme auf dem Weg', () => {
   it('ordnet jeder Stelle ihre Station zu', () => {
     expect([0, 0.16, 0.17, 0.5, 0.75, 1].map((wo) => stationAn(wo, [0, 0.17, 0.5, 0.76]))).toEqual([0, 0, 1, 2, 2, 3]);
+  });
+
+  it('hält, solange die Bühne den Bildschirm füllt, und gibt die Schwebeknöpfe danach frei (E-18)', () => {
+    expect([haeltAn(40, 3000, 844), haeltAn(-1, 3000, 844), haeltAn(-2300, 844, 844), haeltAn(-2400, 780, 844)]).toEqual([false, true, true, false]);
+    expect(readFileSync('src/app/(site)/globals.css', 'utf8')).toMatch(/body:has\(\.sm24-halt\[data-haelt\]\) \.sm24-schwebend/);
   });
 
   it('Zylinderfilm: vier Aussagen und der Weg weiter stehen im HTML, dazu ein Standbild', () => {
