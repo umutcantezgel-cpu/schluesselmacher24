@@ -117,6 +117,8 @@ export default async function ServiceUndTerminPage() {
         title={page?.headline ?? 'Service und Termin'}
         lead={ohnePlatzhalter(page?.subline)}
         crumbs={[{ href: '/service-und-termin', label: 'Service und Termin' }]}
+        bild={{ bildId: 'DE-H7' }}
+        bildAuftritt="iris"
       >
         <dl className="grid grid-cols-2 border-y border-border">
           <div className="py-4">

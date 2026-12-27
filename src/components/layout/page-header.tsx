@@ -15,8 +15,8 @@ import { Breadcrumbs, type Crumb } from './breadcrumbs';
  * Seitenkopf des Fusionslaufs (Dokument 09, Abschnitt 2.3; Fusionsauftrag T2 und T3).
  * - `erzaehl` (Leistungsseite): links Themenzeile, H1, Lead, bis drei Haken, ein Hauptknopf und ein
  *   Textlink; rechts das Kopfbild (609 / 503 px). Mobil: Brotkrumen, Bild, Text. Ohne Bild bis 797 px.
- * - `themenwelt`: dunkler Kopf mit Negativraum wie der Hero der Startseite; das Bild der Hero-Familie
- *   (DE-H1 bis DE-H5) liegt als Fläche dahinter. Ohne freigegebenes Bild bleibt die dunkle Fläche.
+ * - `themenwelt`: dunkler Kopf mit Negativraum; das Bild der Hero-Familie (DE-H2 bis DE-H7) liegt ab 768 px als
+ *   Fläche dahinter, am Telefon als Streifen darunter. Ohne freigegebenes Bild bleibt die dunkle Fläche.
  * - `arbeit`: ruhig und kompakt für Abläufe, Warenkorb, Kasse und Rechtstexte, ohne Bild.
  * Kein Fach-Icon, keine Profillinie, keine Mono-Augenbraue, keine Einblendung, kein Rand.
  */
@@ -171,35 +171,42 @@ export function PageHeader({
   );
 
   if (art === 'themenwelt') {
+    // Ab 768 px liegt das Bild als Fläche hinter dem Text und hält die linke Seite frei. Am Telefon ist dafür kein Platz:
+    // Dort steht es als eigener Streifen unter dem Text und wächst weich aus dem dunklen Grund, nichts liegt darüber.
+    const registerbild = bild?.bildId ? bildAusRegister(bild.bildId) : undefined;
+    const mitFlaeche = Boolean(bild?.foto ?? registerbild);
     return (
-      <header className="flaeche-dunkel relative isolate overflow-hidden">
-        {/* Ein Foto der Bildstelle (vom Betrieb hochgeladen) geht dem Bild der Hero-Familie vor, wie beim Kopfbild
-            der Leistungsseite. Es trägt keinen geplanten Negativraum, darum dunkelt ein Verlauf die Textseite ab. */}
-        {bild?.foto ? (
-          <div className="absolute inset-0 -z-10">
-            <Image
-              src={bild.foto.url}
-              alt={bild.foto.alt}
-              fill
-              sizes="100vw"
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover object-[right_center]"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/20" />
-          </div>
-        ) : bild?.bildId ? (
-          <div className="absolute inset-0 -z-10">
-            {bildAuftritt === 'iris' && bildAusRegister(bild.bildId) ? (
+      <header className="flaeche-dunkel relative isolate flex flex-col overflow-hidden">
+        {mitFlaeche ? (
+          <div className="relative order-last aspect-[3/2] w-full max-md:[mask-image:linear-gradient(transparent,black_38.2%)] md:absolute md:inset-0 md:-z-10 md:aspect-auto">
+            {bild?.foto ? (
+              // Ein Foto der Bildstelle (vom Betrieb hochgeladen) geht dem Bild der Hero-Familie vor, wie beim Kopfbild
+              // der Leistungsseite. Es trägt keinen geplanten Negativraum, darum dunkelt ein Verlauf die Textseite ab.
+              <>
+                <Image
+                  src={bild.foto.url}
+                  alt={bild.foto.alt}
+                  fill
+                  sizes="100vw"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="object-cover object-[right_center]"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/20 max-md:hidden" />
+              </>
+            ) : bild?.bildId && bildAuftritt === 'iris' ? (
               <IrisReveal sofort className="absolute inset-0">
                 <HeroBild bildId={bild.bildId} />
               </IrisReveal>
-            ) : (
+            ) : bild?.bildId ? (
               <HeroBild bildId={bild.bildId} />
-            )}
+            ) : null}
+            {!bild?.foto && registerbild?.symbolbild ? (
+              <p className="absolute bottom-3 right-rand text-caption text-foreground-muted">Symbolbild</p>
+            ) : null}
           </div>
         ) : null}
-        <div className="shell pb-12 pt-2 lg:min-h-[520px] lg:pb-20">
+        <div className={cn('shell pt-2 lg:min-h-[520px] lg:pb-20', mitFlaeche ? 'pb-2 md:pb-12' : 'pb-12')}>
           {crumbs && crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} className="mb-2 md:mb-6 lg:mb-12" />}
           <div className="max-w-[695px]">{text}</div>
         </div>

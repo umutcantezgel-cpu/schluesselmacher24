@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 
 import { useBewegung } from '@/components/visual/motion/use-bewegung';
 import { cn } from '@/lib/cn';
-import { film, type Film } from '@/lib/schau/film';
+import type { film as baueFilm, Film } from '@/lib/schau/film';
 import { bildAdresse, FOLGEN, SCHAU_QUER, type Folge, type FolgenName, type SchauFormat } from '@/lib/schau/folgen';
 
 /** Stellt den Film auf eine Stelle zwischen 0 und 1; vor dem Laden merkt sich die Leinwand die Stelle. */
@@ -26,7 +26,8 @@ const datenSparen = () => Boolean((navigator as Navigator & { connection?: { sav
 /**
  * B-65 · Film an der Hand (A-197): Das Standbild steht im HTML, die Leinwand liegt darüber und übernimmt mit dem ersten
  * geladenen Bild. Geladen wird erst eine Bildschirmhöhe vorher, auf hochkant stehenden Bildschirmen ein eigener Ausschnitt mit weniger Bildern. Mit
- * „Daten sparen“ bleibt das Standbild, außer der Mensch führt den Film selbst.
+ * „Daten sparen“ bleibt das Standbild, außer der Mensch führt den Film selbst. Auch der Filmspieler kommt erst nach dem
+ * Start der Seite (JS-Budget); kommt er nicht, bleibt das Standbild.
  */
 export function FilmLeinwand({ folge, handRef, standbild = 0, selbstGefuehrt = false, className }: FilmLeinwandProps) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -40,13 +41,16 @@ export function FilmLeinwand({ folge, handRef, standbild = 0, selbstGefuehrt = f
     const leinwand = ref.current;
     if (!leinwand || (!selbstGefuehrt && (bewegung !== 'an' || datenSparen()))) return undefined;
     const breit = window.matchMedia(SCHAU_QUER);
+    let baue: typeof baueFilm | null = null;
     let spieler: Film | null = null;
     let stelle = standbild;
+    let vorbei = false;
     const starte = () => {
+      if (!baue) return;
       spieler?.ende();
       setLaeuft(false);
       const format = breit.matches ? 'quer' : hochkant;
-      spieler = film(leinwand, {
+      spieler = baue(leinwand, {
         anzahl: (angaben[format] ?? angaben.quer)[0],
         frei: angaben.frei,
         hole: (i) =>
@@ -62,9 +66,17 @@ export function FilmLeinwand({ folge, handRef, standbild = 0, selbstGefuehrt = f
       stelle = wo;
       spieler?.zeige(wo);
     };
-    starte();
+    import('@/lib/schau/film').then(
+      (m) => {
+        if (vorbei) return;
+        baue = m.film;
+        starte();
+      },
+      () => undefined,
+    );
     breit.addEventListener('change', starte);
     return () => {
+      vorbei = true;
       breit.removeEventListener('change', starte);
       handRef.current = null;
       spieler?.ende();

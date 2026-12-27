@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties } from 'react';
 
-import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-aufbau';
+import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-teile';
 import ANKER from '@/lib/schau/anker.json';
 
 import { FilmLeinwand, type FilmHand } from './film-leinwand';

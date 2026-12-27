@@ -2,7 +2,7 @@
   "stand": "Build vom 21.12.2026, .next zu Commit 2db8b5a4 (Code bis HEAD unverändert in src und next.config.ts). Lokal gemessen; der CI-Build kann abweichen (siehe ci.yml-Kommentar und Akte A-194 Ü3).",
   "zlib": "1.3.1-e00f703",
   "routen": {
-    "/": 248679,
+    "/": 251996,
     "/[...unbekannt]": 226436,
     "/_not-found": 138631,
     "/abus-magtec": 230484,
@@ -12,7 +12,7 @@
     "/artikel/[slug]": 262007,
     "/artikel/kategorie/[slug]": 239554,
     "/auftrag-bestaetigen/[id]": 227474,
-    "/autoschluessel": 230266,
+    "/autoschluessel": 231619,
     "/autoschluessel/anfrage": 305708,
     "/autoschluessel/customizing": 249390,
     "/autoschluessel/fahrzeug-nicht-gefunden": 308078,
@@ -90,7 +90,7 @@
     "/rechtliches/widerruf/erklaeren": 229316,
     "/roller-und-kleinstfahrzeuge": 230266,
     "/roller-und-kleinstfahrzeuge/anfrage": 308078,
-    "/schliessanlagen": 236879,
+    "/schliessanlagen": 238042,
     "/schliessanlagen/konfigurator": 298675,
     "/schluessel-einschicken": 229923,
     "/schluessel-einschicken/anmelden": 294824,
@@ -788,6 +788,27 @@
           "route": "/artikel/kategorie/[slug]",
           "von": 276367,
           "auf": 280988
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-27",
+      "begruendung": "A-197: Bühnen auf Startseite, Schließanlagen und Autoschlüssel (Scroll-Weg, Schlüsselbrett, Werkbank); Filmspieler lädt erst bei Bedarf",
+      "anstiege": [
+        {
+          "route": "/",
+          "von": 248679,
+          "auf": 251996
+        },
+        {
+          "route": "/schliessanlagen",
+          "von": 236879,
+          "auf": 238042
+        },
+        {
+          "route": "/autoschluessel",
+          "von": 230266,
+          "auf": 231619
         }
       ]
     }

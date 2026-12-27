@@ -17,6 +17,7 @@ import szenen, foto
 from foto import studio, softbox, flach, hinten
 from brett import STUECKE, funk
 from tueren import TUEREN
+from koepfe import KOEPFE
 
 
 def einmessen(cam, g, linse, breite=.86, hoehe=.84):
@@ -248,7 +249,7 @@ def fraesen(M, hoch):
     return dict(pose=pose, unschaerfe=True, mass=dict(quer=(1920, 820), hoch=(880, 1100)))
 
 
-ALLE = dict(dreh=schluesseldreh, zylinder=zylinderfahrt, auto=autoschluessel, fraesen=fraesen, **TUEREN, **STUECKE)
+ALLE = dict(dreh=schluesseldreh, zylinder=zylinderfahrt, auto=autoschluessel, fraesen=fraesen, **TUEREN, **STUECKE, **KOEPFE)
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()

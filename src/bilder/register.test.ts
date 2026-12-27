@@ -36,8 +36,8 @@ describe('Bildregister', () => {
     },
   );
 
-  it.each(eintraege)('Eintrag %s: Symbolbild genau bei Familie K', (schluessel, eintrag) => {
-    expect(eintrag.symbolbild).toBe(schluessel.startsWith('K'));
+  it.each(eintraege)('Eintrag %s: Symbolbild genau bei Familie K und den eigenen 3D-Studiobildern (E-19)', (schluessel, eintrag) => {
+    expect(eintrag.symbolbild).toBe(schluessel.startsWith('K') || ['DE-H6', 'DE-H7'].includes(schluessel));
   });
 
   it('bildAusRegister liefert für eine ID genau den Registereintrag oder undefined', () => {

@@ -3879,6 +3879,11 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   gleiche Bildqualität auf jedem Gerät, Laden erst kurz vor dem Abschnitt, Standbild ohne Bewegung und ohne JavaScript.
 - Memo gewahrt: „Leistungen und Produkte“ vor „Direkt bestellen“ (REQ-01), Schließanlagen-Seite weiter mit einem Hauptknopf und dem
   Musterplan zuerst (REQ-36, REQ-38), Bild zur Fundstelle und Briefkasten-Hinweis unverändert (REQ-20, REQ-21).
+- Dunkle Seitenköpfe: Ab 768 px liegt das Bild hinter dem Text und lässt die linke Hälfte frei. Am Telefon lief der Text über das
+  Motiv; dort steht das Bild jetzt als eigener Streifen darunter. `/sicherheitstechnik` und `/service-und-termin` hatten leere
+  Köpfe und bekommen eigene Studiobilder (DE-H6 Querriegelschloss, DE-H7 Tischglocke), am Bild steht „Symbolbild“.
+- Schwebeknöpfe treten unter 1024 px zurück, solange eine Bühne den Bildschirm füllt (E-18).
+- JS-Budget: Filmspieler und Teilenamen laden getrennt.
 - Entfernt: Auftakt mit Foto und Aufgaben-Kacheln samt Neigung, drei Dauerbewegungen dazu. Kennungen neu vergeben: B-48, B-65, B-73.
 - Stand der Bilder: Die Endfassungen rechnen über Nacht; bis dahin liegt ein vorläufiger Satz in kleinerer Auflösung im Repo.
 - Kein Livegang: Der Stand liegt nur auf dem Arbeitsbranch, die Freigabe gibt der Nutzer.

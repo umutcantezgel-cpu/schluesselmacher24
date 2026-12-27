@@ -24,7 +24,7 @@ def tuer(art):
         studio('studio_small_09', 0, .42); softbox((-9, -11, 9), (0, 0, 0), 1500, 8, 9, verlauf='schraeg'); softbox((7, -10, -4), (0, 0, 0), 150, 2, 9, farbe=(1, .84, .64))
         edel, dunkel = M['stahl'], M['kunststoff']
         edel = foto.metall('edel', (.66, .66, .655), .27, schliff='X', fein=5.0, kante=.008, finger=.12, kratzer=.12)
-        holz = dict(buero=lambda: foto.scanstoff('eiche', 'Wood049', (.10, .10, .10), hell=.95, tiefe=.25, abstand=.01, dreh=(0, math.pi / 2, 0), rau=.8),
+        holz = dict(buero=lambda: foto.scanstoff('eiche', 'Wood049', (.21, .21, .13), hell=.95, tiefe=.16, abstand=.01, dreh=(0, math.pi / 2, 0), rau=.8),
                     haustuer=lambda: foto.lack('nacht', (.010, .024, .078), .34, welle=.05, kante=.012, klar=.35),
                     werkstatt=lambda: foto.scanstoff('zink', 'Metal061B', .22, hell=.62, tiefe=.25, abstand=.01),
                     lager=lambda: foto.lack('grau', (.200, .225, .245), .42, welle=.16, kante=.012, klar=.1),

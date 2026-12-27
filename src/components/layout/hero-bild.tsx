@@ -23,7 +23,7 @@ export function HeroBild({ bildId }: { bildId: string }) {
         loading="eager"
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-[center_bottom] md:object-[right_center]"
+        className="absolute inset-0 h-full w-full object-cover object-[right_center]"
       />
     </picture>
   );

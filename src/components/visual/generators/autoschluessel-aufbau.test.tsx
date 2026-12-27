@@ -3,7 +3,8 @@ import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { AUFBAU_GROESSE, AUFBAU_TEILE, AutoschluesselAufbau, BART, POSITION_RADIUS, POSITION_SCHRIFT, POSITIONEN } from './autoschluessel-aufbau';
+import { AUFBAU_GROESSE, AutoschluesselAufbau, BART, POSITION_RADIUS, POSITION_SCHRIFT, POSITIONEN } from './autoschluessel-aufbau';
+import { AUFBAU_TEILE } from './autoschluessel-teile';
 
 describe('Aufbauzeichnung Autoschlüssel (A-025)', () => {
   const html = renderToStaticMarkup(<AutoschluesselAufbau />);

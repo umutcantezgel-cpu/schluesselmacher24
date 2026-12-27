@@ -15,6 +15,8 @@ import { BrettSchwung } from './brett-schwung';
  * Bilder aus der eigenen 3D-Werkstatt (`_werkstatt/film/szenen3d/brett.py`), schmückend und deshalb ohne
  * Alternativtext; Name und Satz stehen darunter. Ohne JavaScript und bei „ruhig“ hängen sie still; mit Bewegung
  * pendeln sie (`BrettSchwung`, B-48). Am Telefon stehen Frage und alle sechs Dinge im ersten Bildschirm.
+ * Jedes Bild steht in `<picture>`: Sonst schickt React für jedes `<img>` einen Vorlade-Hinweis, und zwar auch beim
+ * Vorausladen der Startseite von jeder anderen Seite aus.
  */
 
 /** Dateiname des Studiobildes je Aufgabe. */
@@ -53,10 +55,12 @@ export function Schluesselbrett({ titel, titelId = 'start-titel', aufgaben, lead
               <li key={a.id} data-haengt className="sm24-wand-ding">
                 <div className="sm24-kachel-ein" style={motionStyle(0.2 + i * 0.07)}>
                   <span aria-hidden="true" className="sm24-wand-bild">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- fertig gepackte AVIF-Studiobilder, fester Ausschnitt */}
-                    <img src={studioBild(DINGE[a.id])} alt="" width={720} height={1080} data-pendel fetchPriority={i === 0 ? 'high' : undefined} className="sm24-wand-stueck" />
-                    {/* eslint-disable-next-line @next/next/no-img-element -- wie oben */}
-                    <img src={studioBild('haken')} alt="" width={320} height={480} className="sm24-wand-haken" />
+                    <picture className="contents">
+                      <img src={studioBild(DINGE[a.id])} alt="" width={720} height={1080} data-pendel fetchPriority={i === 0 ? 'high' : undefined} className="sm24-wand-stueck" />
+                    </picture>
+                    <picture className="contents">
+                      <img src={studioBild('haken')} alt="" width={320} height={480} className="sm24-wand-haken" />
+                    </picture>
                   </span>
                   <h2 className="sm24-wand-name font-bold text-foreground">
                     <Link href={a.href} className="after:absolute after:inset-0 after:rounded-karte focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-ring">

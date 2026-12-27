@@ -232,6 +232,8 @@ Studioaufnahmen aus der eigenen 3D-Werkstatt (`_werkstatt/film/szenen3d`), als E
   „Startseite › Ebene darüber“ (Muster „collapse on mobile“): die aktuelle Seite nennt die Überschrift darunter und
   steht nur dort in der Zeile, wo es keine Ebene darüber gibt. Nie mehrere 44-px-Zeilen über der Überschrift, nie
   ein Wort am Rand angeschnitten; ein langer Name endet mit Auslassungspunkten. Zwischenebenen bleiben im HTML.
+- Dunkler Seitenkopf mit Bild (`art="themenwelt"`): ab 768 px Bild als Fläche, linke Hälfte frei für den Text; am Telefon steht
+  es als Streifen 3:2 unter dem Text und wächst weich aus dem Grund. Nie Text auf dem Motiv.
 - Seitenkopf mit Bild (`layout/page-header.tsx`): am Telefon steht das Kopfbild 2:1, damit Überschrift, Einleitung und
   Hauptknopf in den ersten Bildschirm über der Aktionsleiste passen, bei langem Kopf (Titel und Einleitung ab 175
   Zeichen) 3:1; ab 768 px im Format der Bildstelle. Telefon quer (640 bis 1023 px breit, höchstens 500 px hoch): Bild

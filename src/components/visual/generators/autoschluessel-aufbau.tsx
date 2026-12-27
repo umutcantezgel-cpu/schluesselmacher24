@@ -6,24 +6,10 @@ import { GrafikRahmen, HILFSLINIE, KONTUR, LINIE, Raster, r, titel } from './gra
  * Aufbauzeichnung eines Funk-Klappschlüssels (A-025, E4-OPUS-07): Gehäuse und Tasten oben, darunter
  * die Platine mit Sender und die Batterie, der Transponder und unten die Schale mit dem Bart. Die
  * Teile liegen auseinandergezogen auf Montageachsen; Positionsnummern 1 bis 5 verweisen auf die
- * Leistungen daneben (`AUFBAU_TEILE`). Schematisch, nicht maßstäblich; Farben nur über
+ * Leistungen daneben (`AUFBAU_TEILE` in `autoschluessel-teile.ts`). Schematisch, nicht maßstäblich; Farben nur über
  * `currentColor` und die Bereichstokens.
  */
 export const AUFBAU_GROESSE = { breite: 560, hoehe: 320 } as const;
-
-export interface AufbauTeil {
-  nr: 1 | 2 | 3 | 4 | 5;
-  name: string;
-}
-
-/** Reihenfolge der Positionsnummern: vom Bart (Mechanik) zur Hülle. */
-export const AUFBAU_TEILE: readonly AufbauTeil[] = [
-  { nr: 1, name: 'Schlüsselbart' },
-  { nr: 2, name: 'Transponder' },
-  { nr: 3, name: 'Platine mit Sender' },
-  { nr: 4, name: 'Batterie' },
-  { nr: 5, name: 'Gehäuse und Tasten' },
-];
 
 /** Bart: 290 lang und 22 hoch, mit Spurfräsung als Wellenlinie und abgeschrägter Spitze. */
 export const BART = { x: 214, y: 249, laenge: 290, hoehe: 22 } as const;

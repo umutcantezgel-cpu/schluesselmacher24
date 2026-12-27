@@ -6,7 +6,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-aufbau';
+import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-teile';
 import { AUFGABEN } from '@/lib/start/aufgaben';
 
 import { AutoFilm } from './auto-film';
@@ -71,6 +71,8 @@ describe('Schlüsselbrett (Auftakt)', () => {
     pruefeBilder(html);
     const dinge = [...html.matchAll(/\/(brett-[a-z]+)\.avif/g)].map((t) => t[1]);
     expect(new Set(dinge).size).toBe(6);
+    // Bilder außerhalb von `<picture>` lüde jede Seite mit einem Link zur Startseite schon vor.
+    expect(html).not.toContain('rel="preload"');
     expect(html).toContain('Symbolbilder');
   });
 });

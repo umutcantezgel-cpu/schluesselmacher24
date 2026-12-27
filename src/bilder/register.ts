@@ -29,6 +29,8 @@ import bildDeH2 from './kopf/sm24-deh2-gleichschliessend.webp';
 import bildDeH3 from './kopf/sm24-deh3-schliessanlagen.webp';
 import bildDeH4 from './kopf/sm24-deh4-zutritt.webp';
 import bildDeH5 from './kopf/sm24-deh5-tuer.webp';
+import bildDeH6 from './kopf/sm24-deh6-querriegel.webp';
+import bildDeH7 from './kopf/sm24-deh7-empfang.webp';
 import bildE01 from './beispiele/sm24-e01-schluessel-schritt2.webp';
 import bildE02 from './beispiele/sm24-e02-schluessel-schritt3.webp';
 import bildE03 from './beispiele/sm24-e03-schluessel-schritt4.webp';
@@ -205,7 +207,7 @@ export interface BildEintrag {
   hoehe: number;
   /** Alt-Text aus auftraege.csv, nur das Bild beschrieben, ohne Zusatz in Klammern (Fusionslauf). */
   alt: string;
-  /** Produkt-Symbolbild: In Kaufwegen steht darunter die Zeile „Symbolbild“ (Fusionslauf). */
+  /** Produkt-Symbolbild (Familie K) oder eigenes 3D-Studiobild (DE-H6, DE-H7; E-19): Am Bild steht „Symbolbild“. */
   symbolbild: boolean;
 }
 
@@ -480,6 +482,24 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     hoehe: 960,
     alt: 'Massive Holztür mit Edelstahldrücker und Langschild, einen Spalt geöffnet',
     symbolbild: false,
+  },
+  'DE-H6': {
+    id: 'DE-H6',
+    datei: bildDeH6,
+    pfad: 'src/bilder/kopf/sm24-deh6-querriegel.webp',
+    breite: 2560,
+    hoehe: 960,
+    alt: 'Querriegelschloss auf einer dunkelblauen Tür, Schlüssel im Zylinder, der Riegel greift in den Schließkasten',
+    symbolbild: true,
+  },
+  'DE-H7': {
+    id: 'DE-H7',
+    datei: bildDeH7,
+    pfad: 'src/bilder/kopf/sm24-deh7-empfang.webp',
+    breite: 2560,
+    hoehe: 960,
+    alt: 'Tischglocke auf einem Holztresen, daneben ein Schlüssel mit Papieranhänger',
+    symbolbild: true,
   },
   E01: {
     id: 'E01',

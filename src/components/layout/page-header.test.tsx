@@ -167,8 +167,10 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     const html = renderToStaticMarkup(
       <PageHeader art="themenwelt" title="Autoschlüssel" lead="Einleitung" bild={{ bildId: 'DE-H1' }} crumbs={[{ href: '/autoschluessel', label: 'Autoschlüssel' }]} />,
     );
-    expect(html).toMatch(/^<header class="flaeche-dunkel relative isolate overflow-hidden">/);
-    expect(html).toContain('<div class="absolute inset-0 -z-10"><picture>');
+    expect(html).toMatch(/^<header class="flaeche-dunkel relative isolate flex flex-col overflow-hidden">/);
+    // Am Telefon steht das Bild als Streifen unter dem Text (order-last, 3:2), ab 768 px als Fläche dahinter: nie Text auf dem Motiv.
+    const flaeche = html.match(/<div class="([^"]*)"><picture>/)?.[1].split(' ') ?? [];
+    expect(flaeche).toEqual(expect.arrayContaining(['relative', 'order-last', 'aspect-[3/2]', 'md:absolute', 'md:inset-0', 'md:-z-10', 'md:aspect-auto']));
     expect(html).toMatch(/<source media="\(min-width: 768px\)" srcSet="[^"]*kopf-de-h1\.webp[^"]*" sizes="100vw"\/>/);
     const img = html.match(/<img [^>]*>/g) ?? [];
     expect(img).toHaveLength(1);
@@ -182,7 +184,7 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
 
   it('öffnet das Themenwelt-Bild mit bildAuftritt „iris“ sofort als Blende (Motion-Paket M6), sonst unverändert', () => {
     const mitIris = renderToStaticMarkup(<PageHeader art="themenwelt" title="Autoschlüssel" bild={{ bildId: 'DE-H1' }} bildAuftritt="iris" />);
-    expect(mitIris).toContain('<div class="absolute inset-0 -z-10"><div data-ein-art="iris" data-motion="B-49" class="sm24-iris absolute inset-0"><picture>');
+    expect(mitIris).toMatch(/<div class="relative order-last [^"]*"><div data-ein-art="iris" data-motion="B-49" class="sm24-iris absolute inset-0"><picture>/);
     // `sofort`: über dem Falz wartet die Blende nicht auf den EinBeobachter.
     expect(mitIris).not.toContain('data-ein="wait"');
     expect(mitIris.match(/<img [^>]*>/g)).toHaveLength(1);
@@ -190,7 +192,7 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     expect(ohneIris).not.toContain('sm24-iris');
     // Ohne freigegebenes Bild keine leere Blende: die ruhige dunkle Fläche bleibt.
     const ohneBild = renderToStaticMarkup(<PageHeader art="themenwelt" title="Schließanlagen" bild={{ bildId: 'DE-H3' }} bildAuftritt="iris" />);
-    expect(ohneBild).not.toMatch(/sm24-iris|data-ein-art|<img|<picture/);
+    expect(ohneBild).not.toMatch(/sm24-iris|data-ein-art|<img|<picture|aspect-/);
   });
 
   it('bleibt in der Themenwelt ohne freigegebenes Bild eine ruhige dunkle Fläche: kein Platzhalter, kein Verlauf', () => {

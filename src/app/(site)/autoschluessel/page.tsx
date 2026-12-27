@@ -28,7 +28,7 @@ import { KEY_KIND_HINT, ON_SITE_HINT, keyKindDescription, keyKindLabel } from '@
 import { SCHLUESSELARTEN_REIHE } from '@/components/autoschluessel/schluesselarten-reihe';
 import { anfrageHref } from '@/components/autoschluessel/fahrzeug-ziel';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
-import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-aufbau';
+import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-teile';
 import { standort } from '@/lib/rechtliches/firma';
 import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { PasstDazu } from '@/components/seo/passt-dazu';

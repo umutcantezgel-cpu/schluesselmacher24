@@ -150,6 +150,8 @@ export default async function SicherheitstechnikPage() {
         title={page?.headline ?? 'Sicherheitstechnik'}
         lead={page?.subline}
         crumbs={[{ href: `/${ROUTE}`, label: 'Sicherheitstechnik' }]}
+        bild={{ bildId: 'DE-H6' }}
+        bildAuftritt="iris"
         actions={
           <ButtonLink href={`/${ROUTE}/sicherheitscheck`} size="lg" pfeil className="w-full sm:w-auto">
             Sicherheitscheck starten
