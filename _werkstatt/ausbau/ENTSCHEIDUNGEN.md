@@ -3854,3 +3854,14 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Nicht veröffentlicht: Hochladen und KI-Hinweis der Plattformen liegen beim Inhaber. Ton nur gemessen, nicht von einem Menschen
   gegengehört.
 - Beim Push übernommen: Commit 4a56588b, der die Vercel-Deploys sperrt (`vercel.json`).
+
+## A-196 Benachrichtigungen des Betriebs zusätzlich an ein zweites Postfach (2026-12-27 17:03 MEZ, Orchestrator)
+- Anlass: Prüfung der Live-Seite vor dem Kundentermin. Mails an info@schluesselmacher24.de landen im Empfang von Resend (MX-Eintrag),
+  dort liest sie niemand. Benachrichtigungen über neue Anfragen kamen beim Betrieb deshalb nicht an; die Vorgänge selbst sind gespeichert.
+- Mit Freigabe des Nutzers: `MAIL_TEAM_ADDRESS` in Vercel (nur Produktion) um ein zweites Postfach des Betriebs ergänzt, die bisherige
+  Adresse bleibt. Es liegt außerhalb der eigenen Domain; die Livegang-Prüfung meldet das als Hinweis (FA-24). Überbrückung, bis das
+  Postfach info@ eingerichtet ist (MA-32), danach zurückstellen.
+- Derselbe Stand c70268ee neu gebaut (dpl_F7wvMe8muyAQiH4YaX71HzjC96PW), ausgeliefert ab 17:03. Vorher 19 von 19 Kundenwegen live
+  bestanden (F-08 von Hand, weil das Werkzeug die Abfrage gegen die Produktion abfängt), 16 Browseransichten ohne Mangel. Danach:
+  234 Seiten und 353 weitere interne Links Status 200, F-01, F-02, F-04, F-06 und F-08 bestanden, keine Laufzeitfehler.
+- Nicht geprüft: Zustellung an das zweite Postfach; der Beleg ist die nächste echte Anfrage oder eine Testanfrage des Nutzers.
