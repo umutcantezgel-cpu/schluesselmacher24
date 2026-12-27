@@ -189,10 +189,10 @@ describe('Schrift des Profilschnitts (FA-QA-04D)', () => {
     }
   });
 
-  it('die Startseite zeigt den Profilschnitt nicht mehr: ihr Kopf ist der Hero mit Foto (Fusionslauf, Dokument 08, Abschnitt 4)', () => {
+  it('die Startseite zeigt den Profilschnitt nicht mehr: ihr Kopf ist das Schlüsselbrett (A-197)', () => {
     const start = readFileSync(join(process.cwd(), 'src/app/(site)/page.tsx'), 'utf8');
     expect(start).not.toMatch(/profilschnitt|KOPF_AUSSCHNITT_MOBIL|KopfBildstelle|FraesbahnBewegung/i);
-    expect(start).toMatch(/<StartHero\b/);
+    expect(start).toMatch(/<Schluesselbrett\b/);
   });
 
   it('ist in jedem Telefon-Ausschnitt einer Seite (320 px) und in voller Fläche ab 383 px mindestens 14 px groß', () => {

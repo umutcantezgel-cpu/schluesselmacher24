@@ -47,7 +47,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 
 ## Raster, Abstände, Radien
 - Shell 1280 px (Shop 1440 px), Rand 28 px (`--rand-seite`, Tailwind `px-rand`; Randläufer wie Wischleisten mit
-  `-mx-rand px-rand`); Abschnitte `--space-section` 72→80 px oben, 48→56 px unten; Kacheln am Telefon `gap-kachel`
+  `-mx-rand px-rand`); Abschnitte `--space-section` 78→110 px oben, 48→68 px unten,
+  dichte Abschnitte 42→68 px (A-197, Reihe des Goldenen Schnitts); Kacheln am Telefon `gap-kachel`
   (18 px), ebenso Karten in Wischleisten; ab lg meist `gap-6`. Mobil mehr Luft (A-171, A-174).
 - Abstandsstufen 4/8/16/24/32/48; Kopf zu Inhalt 32 px; Textbreite höchstens 68ch. Steht der Sektionskopf in
   einer Rasterzelle (Kopf links, Inhalt rechts ab 1024 px), gilt am Telefon nur der Rasterabstand, nie beide.
@@ -78,8 +79,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 ## Bewegung
 - Dauern 120/200/300/400/600/900 ms; Kurven standard `cubic-bezier(0.2,0,0,1)`, enter `(0.16,1,0.3,1)`,
   draw `(0.65,0,0.35,1)`.
-- **Ladebewegung (eine, inszeniert):** Im ersten Bildschirm der Startseite zeichnet sich das Schlüsselprofil als
-  Linie nach, danach erscheinen die Aufgaben-Kacheln. Sonst gibt es keine Bühnenbewegung beim Laden.
+- **Ladebewegung (eine, inszeniert):** Im ersten Bildschirm der Startseite kommen die sechs Dinge ans Schlüsselbrett
+  und pendeln am Haken aus (B-52, B-48). Sonst gibt es keine Bühnenbewegung beim Laden.
 - **Eingangsvorhang (A-176, A-187):** Nur beim Aufruf der Startseite von außen: Auf der dunklen Fläche zeichnet sich
   ein Profilzylinder im Schnitt, der Schlüssel fährt ein und hebt die Stifte gestaffelt auf die Trennlinie, die Linie
   blitzt orange, die Wortmarke steigt aus der Maske; dann öffnet sich der Vorhang genau an der Trennlinie (obere
@@ -183,6 +184,25 @@ Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt;
   Dieselbe Information steht immer als Liste darunter; am Telefon nur die Liste.
 - **Detail-Lupe** (`bild/detail-lupe.tsx`): Nur auf echten Produktfotos und nur bei feinem Zeiger: 2× Ausschnitt um
   den Zeiger, sichtbar erst, wenn das große Bild geladen ist. Symbolbilder und Zeichnungen bekommen keine Lupe.
+
+## Schau (A-197)
+Studioaufnahmen aus der eigenen 3D-Werkstatt (`_werkstatt/film/szenen3d`), als Einzelbilder vorgerechnet. Bausteine in
+`src/components/schau`, Maße in `src/app/(site)/schau.css`, Bilder in `public/schau/<Fassung>` (`src/lib/schau/folgen.ts`).
+- **Goldener Schnitt:** Abstände in der Reihe 1 · 1,618 · 2,618 · 4,236 · 6,854 rem (`--g0` bis `--g4`); eine Bühne teilt
+  sich 61,8 zu 38,2 (Film und Aussage, Bildfeld und Textfeld), die fünf Türen 1 : 1 : 1,618 : 1 : 1. Alles steht auf der
+  Mittelachse (`.sm24-mitte`); die eine Zeile, die den Bildschirm trägt, ist das Plakat (`.sm24-plakat`).
+- **Nichts wird verdeckt:** Kein Text liegt auf einem Motiv. Der Halt rechnet Seitenkopf und Aktionsleiste ab (`--frei`),
+  die Filme laufen in die Fläche aus und bleiben ganz im Bild.
+- **Je Seite eine Bühne, nie zweimal dieselbe:** Startseite Schlüsselbrett, Schloss, Autoschlüssel, Türen und Werkbank;
+  Schlüssel nach Code das Schloss; Autoschlüssel der Aufbau; Schließanlagen die Türen; Schlüssel nach Vorlage die
+  Werkbank. Jede bewegt sich anders: pendeln, blättern, wählen, ziehen.
+- **Aufnahme:** Studiolicht mit großer Verlaufsleuchte und warmer Kante von rechts, Werkstoffe aus Materialscans mit
+  Fertigungsspuren, dunkler Grund in Markenblau oder freigestellt auf Weiß. Keine Leuchtkugeln, kein Glas, kein Text im Bild
+  außer Prägungen. Neutral, ohne Herstellerzeichen (R12).
+- **Kennzeichnung:** „Symbolbild“ steht ruhig unter jeder Bühne (E-19). Bilder sind Schmuck (`alt=""`); jede Aussage, jeder
+  Name und jeder Zustand steht als Text daneben.
+- **Ohne Bewegung** (`prefers-reduced-motion`, Schalter, ohne JavaScript) steht das Endbild mit allen Texten untereinander.
+  Mit „Daten sparen“ lädt kein Film von selbst.
 
 ## Komponenten
 - Knopf (`ui/button.tsx`): primary (Orange, einer je Gruppe), secondary, outline, ghost, danger; 40/44/48 px;

@@ -12,6 +12,7 @@
 @import './eingang.css';
 @import './uebergaenge.css';
 @import './massleiste.css';
+@import './schau.css';
 
 /* Klassen nur aus dem Quelltext unter src/ (wie bisher `content` der Tailwind-Konfiguration) */
 @source '../../**/*.{ts,tsx}';
@@ -256,13 +257,13 @@ header a[aria-label$='Startseite'] > span {
     --text-seitentitel: clamp(2rem, 1.629rem + 1.524vw, 3rem);
     --text-display: clamp(2.375rem, 1.771rem + 2.476vw, 4rem);
 
-    /* Abstände der Abschnitte: oben 72 px mobil bis 80 px Desktop, unten 48 bis 56 px.
-       Mobil mehr Luft (A-171); 1440 px unverändert. */
-    --space-section: clamp(4.5rem, 4.314rem + 0.762vw, 5rem);
-    --space-section-unten: clamp(3rem, 2.814rem + 0.762vw, 3.5rem);
+    /* Abstände der Abschnitte im Goldenen Schnitt (A-197): oben 78 px mobil bis 110 px Desktop, unten 48 bis 68 px;
+       oben zu unten steht 1,618 zu 1. */
+    --space-section: clamp(4.854rem, 4.111rem + 3.048vw, 6.854rem);
+    --space-section-unten: clamp(3rem, 2.541rem + 1.883vw, 4.236rem);
     /* Seitenrand der Shell und aller Randläufer (Wischleisten, Klebeleisten), 28 px (A-171) */
     --rand-seite: 1.75rem;
-    --space-section-tight: clamp(2.5rem, 2rem + 2vw, 4rem);
+    --space-section-tight: clamp(2.618rem, 2.017rem + 2.466vw, 4.236rem);
     --space-gutter: clamp(1.25rem, 0.95rem + 1.25vw, 2rem);
 
     /* Bewegung — Dauern und Kurven (KERN K-007) */
@@ -540,6 +541,20 @@ header a[aria-label$='Startseite'] > span {
     .shell-shop,
     .shell-wide {
       padding-right: calc(var(--rand-seite) + 2.25rem);
+    }
+  }
+
+  /* Sobald neben dem Inhalt ohnehin genug Platz für die Schwebeknöpfe bleibt (64 px), steht er genau in der Mitte (A-197). */
+  @media (min-width: 1368px) {
+    .shell {
+      padding-right: var(--rand-seite);
+    }
+  }
+
+  @media (min-width: 1528px) {
+    .shell-shop,
+    .shell-wide {
+      padding-right: var(--rand-seite);
     }
   }
 
@@ -1297,17 +1312,6 @@ header a[aria-label$='Startseite'] > span {
 
 /* Eingangsvorhang der Startseite: eingang.css (A-187). */
 
-/* Hinweis auf die Kacheln am Fuß des Telefon-Heros (A-176): der Winkel wippt zweimal, dann ruht er. */
-/* B-73: Hinweispfeil wippt zweimal */
-@keyframes sm24-weiter-wippen {
-  0%, 40%, 100% { transform: none; }
-  20% { transform: translate3d(0, 4px, 0); }
-}
-
-:where(:root[data-bewegung='an']) .sm24-weiter-pfeil {
-  animation: sm24-weiter-wippen 1.6s var(--kurve-standard) 2.4s 2;
-}
-
 /* Bewegungsschalter (A-007, B-36): Angabe aus html[data-bewegung], ohne JavaScript ausgeblendet. */
 :root:not([data-bewegung]) .sm24-bewegung-schalter {
   display: none;
@@ -1443,39 +1447,6 @@ header a[aria-label$='Startseite'] > span {
 
 :where(:root[data-bewegung='an']) .sm24-kachel-ein {
   animation: sm24-kachel-ein var(--sm24-duration, 700ms) var(--kurve-enter) var(--sm24-delay, 0s) both;
-}
-
-/* Startbühne (M1, B-48): Ringdrehung und Schweben als CSS statt framer-Schleife. Läuft im Compositor,
-   ruht bei verborgenem Hero (display: none) und kostet beim Scrollen keinen Hauptthread. Beide sind
-   Dauerschleifen: Sie halten an der Stelle an, an der sie stehen, solange `useDauerschleife` die Hülle auf
-   `data-schleife="aus"` setzt (außerhalb des Bildes, verborgener Tab, Pause-Knopf, K-007). */
-/* B-48: Ring dreht über 50 s */
-@keyframes sm24-dreh-langsam {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* B-48: Schlüssel schwebt, 5,5 s */
-@keyframes sm24-schweben {
-  from {
-    transform: translate3d(0, -4px, 0);
-  }
-  to {
-    transform: translate3d(0, 4px, 0);
-  }
-}
-
-:where(:root[data-bewegung='an']) .sm24-dreh-langsam {
-  animation: sm24-dreh-langsam 50s linear infinite;
-}
-
-:where(:root[data-bewegung='an']) .sm24-schweben {
-  animation: sm24-schweben 5.5s ease-in-out infinite alternate;
-}
-
-:where(:root[data-bewegung='an']) [data-schleife='aus'] :is(.sm24-dreh-langsam, .sm24-schweben) {
-  animation-play-state: paused;
 }
 
 /* Motion-Paket M2: Einblendungen über den EinBeobachter (data-ein="wait" → "play").

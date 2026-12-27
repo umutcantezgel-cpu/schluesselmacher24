@@ -26,6 +26,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
+import { FraesWerkbank } from '@/components/schau/fraes-werkbank';
 
 const ROUTE = 'schluessel-nach-vorlage';
 
@@ -328,6 +329,20 @@ export default async function SchluesselNachVorlagePage() {
           {rubrik && <RubrikAblauf rubrik={rubrik} className="lg:col-span-7" />}
         </div>
       </Section>
+
+      {/* Werkbank: Der Regler führt den Fräser über den Rohling (A-197) */}
+      <section aria-labelledby="werkbank-titel">
+        <FraesWerkbank
+          titelId="werkbank-titel"
+          titel="Fräsen Sie selbst."
+          text="Ein Rohling hat schon Kopf und Profil, aber noch keine Einschnitte. Die Tiefe jedes Einschnitts entscheidet, ob der Schlüssel passt."
+          aktionen={
+            <ButtonLink href="/schluessel-nach-vorlage/anfrage" size="lg" pfeil className="w-full sm:w-auto">
+              Schlüssel prüfen lassen
+            </ButtonLink>
+          }
+        />
+      </section>
 
       {/* Die drei Aufnahmen als Fotoblätter mit Haarlinien */}
       <Section tone="muted" id="fotos" labelledBy="fotos-titel">

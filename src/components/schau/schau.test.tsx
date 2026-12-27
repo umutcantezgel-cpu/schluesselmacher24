@@ -1,0 +1,121 @@
+// @vitest-environment happy-dom
+import { act, type ReactNode } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-aufbau';
+import { AUFGABEN } from '@/lib/start/aufgaben';
+
+import { AutoFilm } from './auto-film';
+import { FraesWerkbank } from './fraes-werkbank';
+import { SchlossFilm } from './schloss-film';
+import { Schluesselbrett } from './schluesselbrett';
+import { stationAn } from './scroll-weg';
+import { TuerenWahl } from './tueren-wahl';
+
+/*
+ * Schau der Startseite (A-197). Geprüft wird, was ohne Film gilt: Alles Wichtige steht als Text und Link im HTML, die
+ * Bilder sind Schmuck (ohne Alternativtext, mit „Symbolbild“ gekennzeichnet), Regler und Schlüsselwahl tragen ihren
+ * Zustand als Text.
+ */
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
+/** Jedes Bild der Schau ist schmückend und hat feste Maße (kein Springen beim Laden). */
+function pruefeBilder(html: string) {
+  const bilder = html.match(/<img [^>]*>/g) ?? [];
+  expect(bilder.length).toBeGreaterThan(0);
+  for (const bild of bilder) {
+    expect(bild).toContain('alt=""');
+    expect(bild).toMatch(/width="\d+"/);
+    expect(bild).toMatch(/height="\d+"/);
+  }
+}
+
+let wurzel: Root | null = null;
+let behaelter: HTMLDivElement;
+async function zeige(knoten: ReactNode) {
+  behaelter = document.createElement('div');
+  document.body.append(behaelter);
+  wurzel = createRoot(behaelter);
+  await act(async () => wurzel!.render(knoten));
+}
+
+beforeEach(() => {
+  document.documentElement.setAttribute('data-bewegung', 'ruhig');
+  vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} });
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+});
+afterEach(async () => {
+  await act(async () => wurzel?.unmount());
+  wurzel = null;
+  document.body.innerHTML = '';
+  document.documentElement.removeAttribute('data-bewegung');
+  vi.unstubAllGlobals();
+});
+
+describe('Schlüsselbrett (Auftakt)', () => {
+  const html = renderToStaticMarkup(<Schluesselbrett titel="Wobei können wir Ihnen helfen?" aufgaben={AUFGABEN} lead="Kurz gesagt." />);
+
+  it('beantwortet die Frage mit sechs Links in der Reihenfolge der Aufgaben', () => {
+    expect(text(html.match(/<h1[^>]*>.*?<\/h1>/)![0])).toBe('Wobei können wir Ihnen helfen?');
+    expect([...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((t) => t[1])).toEqual(AUFGABEN.map((a) => a.href));
+    for (const a of AUFGABEN) expect(text(html)).toContain(a.satz);
+  });
+
+  it('zeigt zu jeder Aufgabe ihr eigenes Studiobild und kennzeichnet sie', () => {
+    pruefeBilder(html);
+    const dinge = [...html.matchAll(/\/(brett-[a-z]+)\.avif/g)].map((t) => t[1]);
+    expect(new Set(dinge).size).toBe(6);
+    expect(html).toContain('Symbolbilder');
+  });
+});
+
+describe('Filme auf dem Weg', () => {
+  it('ordnet jeder Stelle ihre Station zu', () => {
+    expect([0, 0.16, 0.17, 0.5, 0.75, 1].map((wo) => stationAn(wo, [0, 0.17, 0.5, 0.76]))).toEqual([0, 0, 1, 2, 2, 3]);
+  });
+
+  it('Zylinderfilm: vier Aussagen und der Weg weiter stehen im HTML, dazu ein Standbild', () => {
+    const html = renderToStaticMarkup(<SchlossFilm aktionen={<button type="button">Schlüssel nach Code anfragen</button>} />);
+    for (const zeile of ['Passt. Oder passt nicht.', 'Jeder Einschnitt hebt einen Stift.', 'Alle auf gleicher Höhe.', 'Erst dann dreht er sich.']) expect(text(html)).toContain(zeile);
+    expect(html).toContain('Schlüssel nach Code anfragen</button>');
+    // Vor dem ersten Filmbild ist die Leinwand schwarz und muss unsichtbar sein.
+    expect(html).toMatch(/<canvas class="[^"]*\bopacity-0\b/);
+    expect(html).toContain('>Symbolbild<');
+    pruefeBilder(html);
+  });
+
+  it('Autoschlüssel: jedes Teil der Aufbauzeichnung hat in beiden Formaten seinen Namen', () => {
+    const html = renderToStaticMarkup(<AutoFilm titelId="t" titel="Autoschlüssel nachmachen" lead="Satz." />);
+    for (const teil of AUFBAU_TEILE) expect(html.split(`<span>${teil.name}</span>`)).toHaveLength(3);
+    expect(html).toContain('>Symbolbild<');
+  });
+});
+
+describe('Türen und Werkbank', () => {
+  it('sagt zu jeder Tür, ob der gewählte Schlüssel sie öffnet', async () => {
+    await zeige(<TuerenWahl />);
+    const stand = () => [...behaelter.querySelectorAll('.sm24-tuer p')].map((p) => text(p.innerHTML));
+    expect(stand()).toEqual(['Büro geht auf', 'Werkstatt geht auf', 'Haustür geht auf', 'Lager geht auf', 'Keller geht auf']);
+    const buero = [...behaelter.querySelectorAll('button')].find((b) => b.textContent === 'Büro')!;
+    await act(async () => buero.click());
+    expect(buero.getAttribute('aria-pressed')).toBe('true');
+    expect(stand()).toEqual(['Büro geht auf', 'Werkstatt bleibt zu', 'Haustür geht auf', 'Lager bleibt zu', 'Keller bleibt zu']);
+  });
+
+  it('führt die Fräse über einen gewöhnlichen Regler und meldet, wenn der Schlüssel fertig ist', async () => {
+    await zeige(<FraesWerkbank titelId="w" titel="Fräsen Sie selbst." text="Satz." aktionen={null} />);
+    const regler = behaelter.querySelector<HTMLInputElement>('input[type="range"]')!;
+    expect(regler.closest('label')!.textContent).toContain('Fräser ziehen');
+    expect(regler.getAttribute('aria-valuetext')).toBe('0 Prozent gefräst');
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(regler, '100');
+      regler.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(regler.getAttribute('aria-valuetext')).toBe('Schlüssel fertig gefräst');
+    expect(regler.closest('label')!.textContent).toContain('Der Rohling ist ein Schlüssel.');
+  });
+});

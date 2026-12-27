@@ -26,18 +26,13 @@ const PRIMARY_KLASSE = /(?<![\w-])(?:[a-z-]+:)*(text|bg|border|ring|decoration|f
 
 /**
  * Erlaubnisliste: Datei → Grund. Sie wird nur kürzer; eine neue Handlungsfläche nutzt `Button`.
- * Kachelpfeil und Kaufleiste kommen mit ihren Bausteinen hinzu (F3).
  */
 const ERLAUBT: Record<string, string> = {
   'src/components/ui/button.tsx': 'Hauptknopf (Variante primary)',
   'src/components/forms/photo-upload.tsx': 'Hauptknopf „Foto aufnehmen“',
   'src/app/(site)/layout.tsx': 'Sprunglink „Zum Inhalt“',
   'src/components/ui/zahlkreis.tsx': 'Zahlkreis der Schrittpillen und nummerierten Listen (F3, B1; F4)',
-  'src/components/start/aufgaben-kacheln.tsx': 'Kachelpfeil der Aufgaben-Kacheln (F3, B2; D-FARBE)',
 };
-
-/** Die einzige Stelle, an der Schrift in Handlungsfarbe stehen darf: der Pfeil der Aufgaben-Kachel. */
-const KACHELPFEIL = 'src/components/start/aufgaben-kacheln.tsx';
 
 function funde(): Map<string, string[]> {
   const jeDatei = new Map<string, string[]>();
@@ -74,19 +69,10 @@ describe('Farbrollen: Marke ≠ Handlung (Dokument 06, 13 Schritt 2)', () => {
         // erlaubt: Fläche bg-primary(-hover) und Schrift darauf text-primary-foreground; Ränder in Handlungsfarbe gibt es nicht
         if (/^bg-primary(?:-hover)?$/.test(ohneVariante)) continue;
         if (ohneVariante === 'text-primary-foreground') continue;
-        // Kachelpfeil: genau eine Glyphe in der Aufgaben-Kachel (eigene Prüfung unten)
-        if (ohneVariante === 'text-primary' && datei === KACHELPFEIL) continue;
         verboten.push(`${datei}: ${k}`);
       }
     }
     expect(verboten).toEqual([]);
-  });
-
-  it('Schrift in Handlungsfarbe gibt es nur einmal: am Pfeil der Aufgaben-Kachel', () => {
-    const text = readFileSync(path.join(WURZEL, KACHELPFEIL), 'utf8');
-    expect(alle.get(KACHELPFEIL)).toEqual(['text-primary']);
-    // die Klasse sitzt auf der Pfeil-Glyphe, nicht auf Titel, Satz oder Fläche
-    expect(text).toMatch(/<GlyphPfeilRechts\b[^>]*?className="[^"]*(?<![\w-])text-primary(?![\w-])[^"]*"/);
   });
 
   it('die Auswahlkarte zeigt die Wahl in accent, nicht in der Handlungsfarbe', () => {

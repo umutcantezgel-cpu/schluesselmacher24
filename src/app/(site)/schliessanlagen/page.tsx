@@ -42,6 +42,7 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { SchliessplanInteraktiv } from '@/components/visual/interaktiv/schliessplan-interaktiv';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { gegenrichtung } from '@/components/seo/verweise';
+import { TuerenWahl } from '@/components/schau/tueren-wahl';
 import { SCHLIESSANLAGEN_FAQ } from './faq';
 
 const ROUTE = 'schliessanlagen';
@@ -283,6 +284,19 @@ export default async function SchliessanlagenPage() {
         <SectionHeading id="beispiel-titel" title={MUSTER_TITEL} lead={MUSTER_TEXT} />
         <MusterAnlage />
       </Section>
+
+      {/* Dasselbe zum Ausprobieren: Schlüssel wählen, Türen öffnen sich (A-197). Ohne Knopf, der Hauptknopf steht im Kopf (REQ-36) */}
+      <section aria-labelledby="tueren-titel" className="flaeche-dunkel section">
+        <div className="shell">
+          <div className="sm24-mitte">
+            <h2 id="tueren-titel" className="sm24-plakat">
+              Ein Schlüssel. Die richtigen Türen.
+            </h2>
+            <p>In einer Schließanlage legen Sie fest, welcher Schlüssel welche Tür öffnet. Probieren Sie es aus.</p>
+          </div>
+          <TuerenWahl />
+        </div>
+      </section>
 
       {/* Einstieg: Text und Ablauf links, Begriffe als Haarlinienliste rechts */}
       <Section tight labelledBy="einstieg-titel">

@@ -37,6 +37,8 @@ export interface SectionProps {
    * `SectionHeading` denselben Link neben die Überschrift (Prop `link` dort).
    */
   link?: SektionsLink;
+  /** Abschnitt auf der Mittelachse (A-197): Der Sektionslink steht auf allen Breiten mittig unter dem Inhalt. */
+  mittig?: boolean;
 }
 
 /**
@@ -61,7 +63,7 @@ export function wechselndeFlaechen(
  * `InView`: Einstiegsbewegungen darin (`sm24-*`) starten erst, wenn der Abschnitt
  * ins Bild kommt (KERN K-007).
  */
-export function Section({ children, className, tone = 'default', tight, breite = 'standard', id, labelledBy, link }: SectionProps) {
+export function Section({ children, className, tone = 'default', tight, breite = 'standard', id, labelledBy, link, mittig }: SectionProps) {
   return (
     <section
       id={id}
@@ -81,7 +83,7 @@ export function Section({ children, className, tone = 'default', tight, breite =
       <InView className={breite === 'shop' ? 'shell-shop' : 'shell'}>
         {children}
         {link && (
-          <div className="mt-8 md:hidden">
+          <div className={mittig ? 'mt-[2.618rem] text-center' : 'mt-8 md:hidden'}>
             <PfeilLink href={link.href} variante="sektion">{sektionsLinkText(link)}</PfeilLink>
           </div>
         )}
@@ -134,7 +136,7 @@ export function SectionHeading({ title, lead, align = 'left', className, id, lin
       className={cn(
         'mb-8 [.grid>&]:mb-0 [.grid>*>&:last-child]:mb-0',
         link ? 'md:flex md:items-end md:justify-between md:gap-8' : 'max-w-2xl',
-        align === 'center' && 'mx-auto text-center',
+        align === 'center' && 'mx-auto text-balance text-center lg:mb-[2.618rem]',
         className,
       )}
     >

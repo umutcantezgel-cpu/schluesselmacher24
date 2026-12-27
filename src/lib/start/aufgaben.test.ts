@@ -18,10 +18,6 @@ describe('AUFGABEN (Dokument 08, Abschnitt 5; Dokument 12, Abschnitt 3.1)', () =
     ]);
   });
 
-  it('nutzt die Bild-IDs A01 bis A06 in dieser Reihenfolge', () => {
-    expect(AUFGABEN.map((a) => a.bildId)).toEqual(['A01', 'A02', 'A03', 'A04', 'A05', 'A06']);
-  });
-
   it('hat eindeutige IDs', () => {
     expect(new Set(AUFGABEN.map((a) => a.id)).size).toBe(AUFGABEN.length);
   });

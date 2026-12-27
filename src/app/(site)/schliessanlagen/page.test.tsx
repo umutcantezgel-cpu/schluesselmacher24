@@ -133,7 +133,13 @@ describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04
     // Die Motivbilder (A-186) stehen als eigene Abbildungen daneben und ersetzen keine Zeichnung.
     const motive = ohneSignatur.match(/<figure[^>]*data-motiv="[^"]+"[\s\S]*?<\/figure>/g) ?? [];
     expect(motive).toHaveLength(alleMotiveDerSeite('/schliessanlagen').length);
-    const ohneMotive = motive.reduce((rest, motiv) => rest.replace(motiv, ''), ohneSignatur);
+    const ohneMotive = motive
+      .reduce((rest, motiv) => rest.replace(motiv, ''), ohneSignatur)
+      // Die fünf Türen zum Ausprobieren (A-197) sind Schmuck und ersetzen ebenfalls keine Zeichnung.
+      .replace(/<section aria-labelledby="tueren-titel"[\s\S]*?<\/section>/, (tueren) => {
+        expect(tueren.match(/<img [^>]*alt=""/g)).toHaveLength(5);
+        return '';
+      });
     // Ebenso die Plätze des Medien-Pakets (REQ-64): der Rohling neben den Begriffen, nach der Lieferung die Schlüssel nach Rang.
     const plaetze = ohneMotive.match(/<figure[^>]*data-medienplatz="[^"]+"[\s\S]*?<\/figure>/g) ?? [];
     expect(plaetze.map((platz) => /data-medienplatz="([^"]+)"/.exec(platz)![1])).toEqual(['Z03', ...(gelieferteBildId('Z04') ? ['Z04'] : [])]);

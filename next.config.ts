@@ -205,6 +205,8 @@ const nextConfig: NextConfig = {
       ...SEITEN_MIT_SCHLUESSEL.map((source) => ({ source, headers: [{ key: 'Referrer-Policy', value: 'strict-origin' }] })),
       // Kundenkonto (E-14): nirgends zwischengespeichert. Das noindex steht in den Metadaten jeder Seite.
       { source: '/konto/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
+      // Bildfolgen der Schau (A-197): Der Ordner trägt seine Fassung, die Dateien ändern sich nie.
+      { source: '/schau/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       ...suchmaschinenKopfzeilen(),
     ];
   },

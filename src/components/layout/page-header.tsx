@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { bildAusRegister } from '@/bilder/register';
 import { RubrikAnkunft } from '@/components/rubrik/rubrik-ankunft';
-import { HeroBild } from '@/components/start/start-hero';
+import { HeroBild } from '@/components/layout/hero-bild';
 import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
 import { IrisReveal } from '@/components/visual/motion/iris-reveal';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';

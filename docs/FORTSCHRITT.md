@@ -87,6 +87,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-27 · A-197 Schau: Startseite und vier Rubrikseiten mit eigenen, fotorealistischen Studioaufnahmen, die sich beim Blättern,
+  Ziehen und Wählen bewegen; Abstände im Goldenen Schnitt. Regeln in `DESIGN.md`, Abschnitt „Schau“. Noch nicht live.
 - 2026-12-27 · A-196: Benachrichtigungen über neue Anfragen gehen zusätzlich an ein zweites Postfach des Betriebs, weil info@ noch
   kein gelesenes Postfach hat. Stand c70268ee neu gebaut, live geprüft. Zurückstellen, sobald info@ eingerichtet ist.
 - 2026-12-26 · A-195 Filmpaket: 20 Reels, Launch-Trailer (hochkant und quer), Teaser, Titelbilder und Beitragstexte mit

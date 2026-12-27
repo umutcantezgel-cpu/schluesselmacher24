@@ -25,6 +25,7 @@ import { HerstellerKacheln } from './hersteller-kacheln';
 import { ShopListe } from './shop-liste';
 import { shopDaten } from './shop-daten';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
+import { SchlossFilm } from '@/components/schau/schloss-film';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
 import { CodeAnfrageKnopf } from './code-anfrage-knopf';
@@ -244,6 +245,21 @@ export default async function SchluesselNachCodePage() {
 
       {/* Fundstelle des Codes mit dem Hinweis zu Briefkästen (REQ-20, REQ-21); die Flächen danach wechseln (K-006) */}
       <CodeFundstelleAbschnitt tone="muted" />
+
+      {/* Der Schlüssel im Schloss: aufgeschnittener Zylinder, der dem Blättern folgt (A-197) */}
+      <SchlossFilm
+        aktionen={
+          direktkauf ? (
+            <ButtonLink href="#codelinien" size="lg" pfeil>
+              Schlüssel finden
+            </ButtonLink>
+          ) : (
+            <CodeAnfrageKnopf size="lg" pfeil>
+              Code anfragen
+            </CodeAnfrageKnopf>
+          )
+        }
+      />
 
       {/* Ablauf aus den Rubrikdaten (G-10, G-11); ohne Direktkauf die Schritte der Anfrage (FA-INHALT-03I).
           Als Fräs-Szene: je Schritt eine Zeichnung, der Nachweis beim Auftrag (R13). */}

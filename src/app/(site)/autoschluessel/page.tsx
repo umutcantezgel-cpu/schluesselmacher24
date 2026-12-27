@@ -32,6 +32,7 @@ import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-aufb
 import { standort } from '@/lib/rechtliches/firma';
 import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { PasstDazu } from '@/components/seo/passt-dazu';
+import { AutoFilm } from '@/components/schau/auto-film';
 import { bildAusRegister } from '@/bilder/register';
 import { AUTOSCHLUESSEL_FAQ } from './faq';
 
@@ -447,13 +448,16 @@ export default async function AutoschluesselHubPage() {
         )}
       </Section>
 
-      {/* Aufbau eines Funkschlüssels: Bild L05 links, die Teile als Liste rechts (Dokument 09, Abschnitt 3.1) */}
-      <Section id="aufbau" labelledBy="aufbau-titel">
-        <SectionHeading
-          id="aufbau-titel"
-          title="Was in Ihrem Autoschlüssel steckt"
+      {/* Aufbau eines Funkschlüssels: Der Schlüssel zerlegt sich beim Blättern (A-197), darunter Bild L05 links und die
+          Teile als Liste rechts (Dokument 09, Abschnitt 3.1) */}
+      <div id="aufbau" className="scroll-mt-0 bg-surface">
+        <AutoFilm
+          titelId="aufbau-titel"
+          titel="Was in Ihrem Autoschlüssel steckt"
           lead="Ein Autoschlüssel hat zwei Teile, den Bart aus Metall und die Elektronik. Wir betrachten beide getrennt. Davon hängen Aufwand, Termin und Preis ab."
         />
+      </div>
+      <Section tight labelledBy="aufbau-titel">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,609px)_minmax(0,1fr)] lg:items-start lg:gap-12">
           <Bildrahmen bildId="L05" foto={aufbauFoto} ratio="3/2" sizes="(min-width: 1024px) 609px, 100vw" />
           <ol className="space-y-5">

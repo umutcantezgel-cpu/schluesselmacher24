@@ -17,10 +17,11 @@ function daempfungBlock(): string {
 }
 
 describe('Kachel-Dämpfung: Klassen am Raster', () => {
-  it('trägt die Startseite beide Kachelraster (Leistungen, Fahrzeuge)', () => {
+  it('trägt die Startseite das Kachelraster der Fahrzeuge; die Leistungen stehen als Verzeichnis (A-197)', () => {
     const seite = lesen('src/app/(site)/page.tsx');
     const raster = seite.match(/<ul className="kachel-raster [^"]*">/g) ?? [];
-    expect(raster).toHaveLength(2);
+    expect(raster).toHaveLength(1);
+    expect(seite).toMatch(/<Verzeichnis\b/);
   });
 
   it('trägt die Artikelansicht das Unterkategorien-Raster', () => {

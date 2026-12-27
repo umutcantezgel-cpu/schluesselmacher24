@@ -3865,3 +3865,20 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   bestanden (F-08 von Hand, weil das Werkzeug die Abfrage gegen die Produktion abfängt), 16 Browseransichten ohne Mangel. Danach:
   234 Seiten und 353 weitere interne Links Status 200, F-01, F-02, F-04, F-06 und F-08 bestanden, keine Laufzeitfehler.
 - Nicht geprüft: Zustellung an das zweite Postfach; der Beleg ist die nächste echte Anfrage oder eine Testanfrage des Nutzers.
+
+## A-197 Schau: Startseite und Rubrikseiten mit eigenen Studioaufnahmen (2026-12-27, Orchestrator)
+- Auftrag des Nutzers: Gestaltung deutlich aufwerten, zügig und ohne Vergleichsentwürfe; Goldener Schnitt, Symmetrie, nichts
+  verdeckt, genug Abstand, fotorealistisch statt nach KI aussehend, Punkte aus der Besprechung vom 21.12. unangetastet.
+- Richtung: „das eine Ding“. Jeder Bildschirm trägt ein Plakat und ein echtes Stück aus der Werkstatt, das man bewegen kann.
+  Startseite: Schlüsselbrett (sechs Wege an Haken), Schloss im Schnitt, zerlegter Autoschlüssel, Türen, Fräs-Werkbank; die
+  Leistungen als großes Verzeichnis. Rubrikseiten: je eine Bühne dazu, der Bestand bleibt (REQ-65).
+- Bilder: eigene 3D-Modelle, Licht aus einer gemeinfreien Studioaufnahme, Werkstoffe aus gemeinfreien Scans (CC0), gerechnet mit
+  Blender in der Werkstatt `_werkstatt/film/szenen3d`. Kein Bildgenerator, keine fremden Fotos, keine Herstellerzeichen (R11, R12).
+  Kennzeichnung „Symbolbild“ unter jeder Bühne (E-19).
+- Technik: vorgerechnete Einzelbilder auf einer Leinwand statt 3D-Bibliothek im Browser. Grund: keine neue Laufzeitbibliothek (G7),
+  gleiche Bildqualität auf jedem Gerät, Laden erst kurz vor dem Abschnitt, Standbild ohne Bewegung und ohne JavaScript.
+- Memo gewahrt: „Leistungen und Produkte“ vor „Direkt bestellen“ (REQ-01), Schließanlagen-Seite weiter mit einem Hauptknopf und dem
+  Musterplan zuerst (REQ-36, REQ-38), Bild zur Fundstelle und Briefkasten-Hinweis unverändert (REQ-20, REQ-21).
+- Entfernt: Auftakt mit Foto und Aufgaben-Kacheln samt Neigung, drei Dauerbewegungen dazu. Kennungen neu vergeben: B-48, B-65, B-73.
+- Stand der Bilder: Die Endfassungen rechnen über Nacht; bis dahin liegt ein vorläufiger Satz in kleinerer Auflösung im Repo.
+- Kein Livegang: Der Stand liegt nur auf dem Arbeitsbranch, die Freigabe gibt der Nutzer.

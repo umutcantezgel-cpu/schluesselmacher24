@@ -1,0 +1,746 @@
+/* ==========================================================================
+   Schau (A-197): Schlüsselbrett, Filme an der Hand, Türen und Werkbank. DESIGN.md, Abschnitt „Schau“.
+   Maß ist der Goldene Schnitt: Abstände in der Reihe 1 · 1,618 · 2,618 · 4,236 · 6,854 rem, Bühnen teilen sich
+   61,8 zu 38,2. Alles steht auf der Mittelachse, kein Text liegt auf einem Bild.
+   Bewegt werden nur transform und opacity; ohne html[data-bewegung="an"] steht das Endbild.
+   ========================================================================== */
+:root {
+  --g-1: 0.618rem;
+  --g0: 1rem;
+  --g1: 1.618rem;
+  --g2: 2.618rem;
+  --g3: 4.236rem;
+  --g4: 6.854rem;
+}
+
+/* Plakat: die Zeile, die einen Bildschirm trägt */
+.sm24-plakat {
+  font-size: clamp(2.058rem, 1.32rem + 3.1vw, 4.236rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+  color: oklch(var(--foreground));
+}
+
+.sm24-mitte {
+  margin-inline: auto;
+  max-width: 62rem;
+  text-align: center;
+}
+
+.sm24-mitte p:not(.sm24-plakat) {
+  margin: var(--g0) auto 0;
+  max-width: 38rem;
+  font-size: var(--text-lead);
+  line-height: 1.618;
+  text-wrap: balance;
+  color: oklch(var(--foreground-muted));
+}
+
+/* Schlüsselbrett: Frage, Leiste mit sechs Haken, Wege. --stueck ist die Breite eines Dings samt Schatten */
+.sm24-wand-rand {
+  margin-inline: auto;
+  max-width: var(--shell-max);
+  padding: var(--g1) var(--rand-seite) calc(var(--g3) + 5rem);
+}
+
+.sm24-wand-reihe {
+  --stueck: min(30vw, 11rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: var(--g-1);
+  margin-top: var(--g1);
+}
+
+.sm24-wand-ding {
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--stueck) * 0.246);
+  text-align: center;
+}
+
+/* Die Leiste läuft über alle Haken einer Reihe: Jedes Ding trägt sein Stück davon */
+.sm24-wand-ding::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(var(--stueck) * 0.46);
+  background:
+    linear-gradient(oklch(1 0 0 / 0.14), oklch(1 0 0 / 0) 2px, oklch(0 0 0 / 0) 88%, oklch(0 0 0 / 0.42)),
+    url('/schau/v1/leiste.avif') calc(var(--platz) * 50%) 50% / 300% 100%;
+}
+
+/* Schlagschatten der Leiste auf dem Putz */
+.sm24-wand-ding::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: calc(var(--stueck) * 0.46) 0 auto;
+  height: calc(var(--stueck) * 0.17);
+  background: linear-gradient(oklch(0.08 0.02 265 / 0.6), oklch(0.08 0.02 265 / 0));
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--von, 1)), #000 24%, #000 76%, rgb(0 0 0 / var(--bis, 1)));
+}
+
+.sm24-wand-ding:nth-child(3n + 1) {
+  --platz: 0;
+  --von: 0;
+}
+
+.sm24-wand-ding:nth-child(3n + 2) {
+  --platz: 1;
+}
+
+.sm24-wand-ding:nth-child(3n) {
+  --platz: 2;
+  --bis: 0;
+}
+
+.sm24-wand-bild {
+  position: relative;
+  display: block;
+  left: 50%;
+  width: var(--stueck);
+  height: calc(var(--stueck) * 1.43);
+  margin-left: calc(var(--stueck) / -2);
+}
+
+/* Die Dinge der zweiten Reihe sind kürzer: am Telefon rückt der Name nach */
+.sm24-wand-ding:nth-child(n + 4) .sm24-wand-bild {
+  height: calc(var(--stueck) * 1.3);
+}
+
+/* Ding und Haken haben denselben Maßstab; die Rinne des Hakens trifft den Ring bei 9,63 % der Bildhöhe */
+.sm24-wand-stueck,
+.sm24-wand-haken {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.sm24-wand-stueck {
+  inset: 0 auto auto 0;
+  width: 100%;
+  transform-origin: 50% 9.63%;
+  will-change: transform;
+}
+
+.sm24-wand-haken {
+  top: calc(var(--stueck) * -0.3042);
+  left: 27.78%;
+  width: 44.44%;
+}
+
+.sm24-wand-name {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  hyphens: manual;
+}
+
+.sm24-wand-name a {
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sm24-wand-ding:hover .sm24-wand-name a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: oklch(var(--primary));
+  }
+}
+
+@media (min-width: 768px) {
+  .sm24-wand-rand {
+    padding-block: var(--g2) var(--g3);
+  }
+  .sm24-wand-reihe {
+    --stueck: min(26vw, 30svh, 14rem);
+    row-gap: var(--g1);
+  }
+  .sm24-wand-ding .sm24-wand-bild,
+  .sm24-wand-ding:nth-child(n + 4) .sm24-wand-bild {
+    height: calc(var(--stueck) * 1.5);
+  }
+  .sm24-wand-name {
+    font-size: var(--text-title);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sm24-wand-reihe {
+    /* Die Höhe des Fensters zählt mit: Frage, Dinge und Wege stehen im ersten Bildschirm */
+    --stueck: min(14.6vw, 25svh, 13.2rem);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .sm24-wand-ding::before {
+    background-position: 0 0, calc(var(--platz) * 20%) 50%;
+    background-size: auto, 600% 100%;
+  }
+  .sm24-wand-ding:nth-child(3) {
+    --bis: 1;
+  }
+  .sm24-wand-ding:nth-child(4) {
+    --platz: 3;
+    --von: 1;
+  }
+  .sm24-wand-ding:nth-child(5) {
+    --platz: 4;
+  }
+  .sm24-wand-ding:nth-child(6) {
+    --platz: 5;
+  }
+}
+
+/* Weg und Halt: ohne Bewegung ein gewöhnlicher Abschnitt mit Standbild und allen Texten */
+.sm24-weg {
+  position: relative;
+}
+
+.sm24-halt {
+  position: relative;
+  overflow: clip;
+  padding-block: var(--space-section);
+}
+
+:where(:root[data-bewegung='an']) .sm24-weg {
+  height: calc(var(--weg) * 100svh);
+}
+
+:where(:root[data-bewegung='an']) .sm24-halt {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  /* Oben kehrt beim Zurückblättern der Kopf der Seite wieder, unten sitzt am Telefon die Aktionsleiste: Beide verdecken nichts */
+  --unten: calc(5rem + env(safe-area-inset-bottom));
+  --frei: calc(100svh - var(--kopf-kompakt) - var(--unten));
+  padding-block: var(--kopf-kompakt) var(--unten);
+}
+
+/* Kennzeichnung der Studiobilder (E-19): ruhig unter der Bühne, nie auf dem Bild */
+.sm24-symbolbild {
+  margin-top: var(--g1);
+  font-size: var(--text-caption);
+  line-height: 1.618;
+  text-align: center;
+  color: oklch(var(--foreground-muted));
+}
+
+:where(:root[data-bewegung='an']) .sm24-halt > .sm24-symbolbild {
+  position: absolute;
+  inset: auto 0 calc(var(--unten) + 0.618rem);
+  margin: 0;
+}
+
+/* Film oben (61,8 %), Aussage darunter (38,2 %); die Ränder laufen in die Fläche aus */
+.sm24-halt-bild {
+  height: min(112.5vw, var(--frei, 100svh) * 0.618);
+  mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent);
+}
+
+.sm24-halt-texte {
+  display: grid;
+  gap: var(--g2);
+  margin-top: var(--g1);
+  padding-inline: var(--rand-seite);
+}
+
+:where(:root[data-bewegung='an']) .sm24-halt-texte {
+  position: relative;
+  display: block;
+  height: 15.5rem;
+}
+
+:where(:root[data-bewegung='an']) .sm24-halt-texte > * {
+  position: absolute;
+  inset: 0 var(--rand-seite) auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 1.618rem, 0);
+  transition:
+    opacity var(--dauer-quick) var(--kurve-exit),
+    transform var(--dauer-base) var(--kurve-enter),
+    visibility 0s linear var(--dauer-quick);
+}
+
+:where(:root[data-bewegung='an']) .sm24-halt[data-station='0'] .sm24-halt-texte > :nth-child(1),
+:where(:root[data-bewegung='an']) .sm24-halt[data-station='1'] .sm24-halt-texte > :nth-child(2),
+:where(:root[data-bewegung='an']) .sm24-halt[data-station='2'] .sm24-halt-texte > :nth-child(3),
+:where(:root[data-bewegung='an']) .sm24-halt[data-station='3'] .sm24-halt-texte > :nth-child(4) {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--dauer-base) var(--kurve-enter) 120ms,
+    transform var(--dauer-slow) var(--kurve-enter) 120ms,
+    visibility 0s;
+}
+
+@media (min-width: 768px) {
+  :where(:root[data-bewegung='an']) .sm24-halt {
+    --unten: 0rem;
+  }
+}
+
+@media (min-width: 768px) and (orientation: landscape) {
+  .sm24-halt-bild {
+    height: min(39.6vw, var(--frei, 100svh) * 0.618);
+  }
+}
+
+/* Autoschlüssel: die Zeile oben, darunter zerlegt sich der Schlüssel; Hinweislinien führen zu den Teilen */
+.sm24-auto-kopf {
+  padding: var(--g1) var(--rand-seite) 0;
+}
+
+.sm24-auto-platz {
+  margin-top: var(--g1);
+}
+
+.sm24-auto-feld {
+  position: relative;
+  margin-inline: auto;
+  width: min(100%, 26rem);
+  aspect-ratio: 4 / 5;
+}
+
+:where(:root[data-bewegung='an']) .sm24-weg-auto .sm24-auto-platz {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: var(--g2);
+  container-type: size;
+}
+
+:where(:root[data-bewegung='an']) .sm24-weg-auto .sm24-auto-feld {
+  width: min(100cqw, 80cqh);
+}
+
+.sm24-marken li {
+  position: absolute;
+  color: oklch(var(--foreground));
+}
+
+.sm24-marken li::before {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+/* Punkt am Teil */
+.sm24-marken li::after {
+  content: '';
+  position: absolute;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background: oklch(var(--primary));
+}
+
+.sm24-marken span {
+  position: absolute;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Am Telefon: waagerechte Linien abwechselnd vom linken und vom rechten Rand */
+.sm24-marken-hoch li {
+  /* Ist das Bild schmaler als der Bildschirm, beginnen die Linien weiter außen, 16 px vor dem Rand */
+  --aus: max(0px, (min(100cqw, 30rem) - 100%) / 2 - 1rem);
+  top: calc(var(--y) * 100%);
+  left: calc(-1 * var(--aus));
+  width: calc(var(--x) * 100% + var(--aus));
+  height: 0;
+}
+
+.sm24-marken-hoch li[data-seite='b'] {
+  left: calc(var(--x) * 100%);
+  width: calc((1 - var(--x)) * 100% + var(--aus));
+}
+
+.sm24-marken-hoch li::before {
+  inset: 0 0 auto;
+  height: 1px;
+}
+
+.sm24-marken-hoch li::after {
+  top: -0.1875rem;
+  right: -0.1875rem;
+}
+
+.sm24-marken-hoch li[data-seite='b']::after {
+  right: auto;
+  left: -0.1875rem;
+}
+
+.sm24-marken-hoch span {
+  bottom: 0.25rem;
+  left: 0;
+  width: max-content;
+  /* so breit wie die Linie, längere Namen brechen um */
+  max-width: 100%;
+  white-space: normal;
+}
+
+.sm24-marken-hoch li[data-unten] span {
+  top: 0.375rem;
+  bottom: auto;
+}
+
+/* Niedrige Telefone: Text eine Stufe kleiner und dichter, damit das Bild groß genug bleibt; alle Namen über der Linie */
+@media (max-width: 767px) and (max-height: 700px) {
+  :where(:root[data-bewegung='an']) .sm24-auto-kopf .sm24-mitte p {
+    margin-top: 0.618rem;
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-weg-auto .sm24-auto-platz {
+    margin-block: 0.618rem 1.618rem;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-marken-hoch li[data-unten] span {
+    top: auto;
+    bottom: 0.375rem;
+  }
+}
+
+.sm24-marken-hoch li[data-seite='b'] span {
+  right: 0;
+  left: auto;
+  text-align: right;
+}
+
+/* Quer: senkrechte Linien zu einer gemeinsamen Zeile unter dem Bild, der Bart nach oben */
+.sm24-marken-quer {
+  display: none;
+}
+
+.sm24-marken-quer li {
+  top: calc(var(--y) * 100%);
+  bottom: 0;
+  left: calc(var(--x) * 100%);
+  width: 0;
+}
+
+.sm24-marken-quer li[data-seite='b'] {
+  top: 0;
+  bottom: calc((1 - var(--y)) * 100%);
+}
+
+.sm24-marken-quer li[data-hoeher] {
+  bottom: 1.618rem;
+}
+
+.sm24-marken-quer li::before {
+  inset: 0 auto 0 0;
+  width: 1px;
+}
+
+.sm24-marken-quer li::after {
+  top: 0;
+  left: -0.1875rem;
+}
+
+.sm24-marken-quer li[data-seite='b']::after {
+  top: auto;
+  bottom: 0;
+}
+
+.sm24-marken-quer span {
+  top: calc(100% + 0.375rem);
+  left: 0;
+  transform: translateX(-50%);
+}
+
+.sm24-marken-quer li[data-seite='b'] span {
+  top: auto;
+  bottom: calc(100% + 0.375rem);
+}
+
+@media (min-width: 768px) and (orientation: landscape) {
+  .sm24-marken-quer {
+    display: block;
+  }
+  .sm24-marken-hoch {
+    display: none;
+  }
+  .sm24-marken span {
+    font-size: var(--text-small);
+  }
+  .sm24-auto-platz,
+  :where(:root[data-bewegung='an']) .sm24-weg-auto .sm24-auto-platz {
+    /* unten: Zeile der Namen, darunter „Symbolbild“ */
+    margin-block: var(--g2) var(--g3);
+  }
+  .sm24-auto-feld {
+    width: min(100%, 70rem);
+    aspect-ratio: 2 / 1;
+  }
+  :where(:root[data-bewegung='an']) .sm24-weg-auto .sm24-auto-feld {
+    width: min(94cqw, 200cqh);
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-weg .sm24-marken li {
+  opacity: 0;
+  transition: opacity var(--dauer-slow) var(--kurve-enter);
+}
+
+:where(:root[data-bewegung='an']) .sm24-halt[data-station='2'] .sm24-marken li {
+  opacity: 1;
+}
+
+/* Türen: fünf Nahaufnahmen im Verhältnis 1 : 1 : 1,618 : 1 : 1, die Haustür in der Mitte */
+.sm24-tueren {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--g1) var(--g0);
+  margin-top: var(--g2);
+}
+
+.sm24-tuer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-1);
+  text-align: center;
+}
+
+.sm24-tuer-bild {
+  aspect-ratio: 1 / 1.618;
+  overflow: hidden;
+  border-radius: var(--radius-karte);
+}
+
+.sm24-tuer[data-mitte] {
+  grid-column: 1 / -1;
+  order: -1;
+}
+
+.sm24-tuer[data-mitte] .sm24-tuer-bild {
+  aspect-ratio: 1.618 / 1;
+}
+
+@media (min-width: 768px) {
+  .sm24-tueren {
+    grid-template-columns: 1fr 1fr 1.618fr 1fr 1fr;
+    gap: var(--g0);
+  }
+  .sm24-tuer[data-mitte] {
+    grid-column: auto;
+    order: 0;
+  }
+  .sm24-tuer-bild {
+    aspect-ratio: auto;
+    height: clamp(20rem, 44vw, 34rem);
+  }
+  .sm24-tuer[data-mitte] .sm24-tuer-bild {
+    aspect-ratio: auto;
+  }
+}
+
+/* Werkbank: Text links im dunklen Feld (38,2 %), Fräse rechts (61,8 %), darunter der Regler */
+.sm24-werkbank {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-section);
+}
+
+.sm24-werkbank-bild {
+  height: min(125vw, 61.8svh);
+  margin-top: var(--g1);
+  mask-image: linear-gradient(transparent, #000 14%, #000 88%, transparent);
+}
+
+.sm24-werkbank-hand {
+  display: grid;
+  gap: var(--g1);
+  margin-top: var(--g1);
+}
+
+@media (min-width: 1024px) and (orientation: landscape) {
+  .sm24-werkbank {
+    padding-top: 0;
+  }
+  .sm24-werkbank-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: max(42.7vw, 32rem);
+  }
+  .sm24-werkbank-text > * {
+    max-width: 36%;
+  }
+  .sm24-werkbank-bild {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: max(42.7vw, 32rem);
+    margin-top: 0;
+    mask-image: linear-gradient(#000 84%, transparent);
+  }
+  .sm24-werkbank-hand {
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--g3);
+  }
+}
+
+.sm24-regler {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.sm24-regler:active {
+  cursor: grabbing;
+}
+
+.sm24-regler::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: oklch(var(--foreground) / 0.35);
+}
+
+.sm24-regler::-moz-range-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: oklch(var(--foreground) / 0.35);
+}
+
+.sm24-regler::-webkit-slider-thumb {
+  appearance: none;
+  width: 3rem;
+  height: 3rem;
+  margin-top: -1.3125rem;
+  border: 0.375rem solid oklch(var(--background));
+  border-radius: 999px;
+  background: oklch(var(--primary));
+}
+
+.sm24-regler::-moz-range-thumb {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0.375rem solid oklch(var(--background));
+  border-radius: 999px;
+  background: oklch(var(--primary));
+}
+
+.sm24-regler:focus-visible {
+  outline: 2px solid oklch(var(--ring));
+  outline-offset: 2px;
+  border-radius: var(--radius-feld);
+}
+
+/* Verzeichnis: zwölf Zeilen (61,8 %), das Bild der gewählten Zeile steht groß daneben (38,2 %) */
+.sm24-verzeichnis {
+  position: relative;
+  margin-top: var(--g2);
+  border-top: 1px solid oklch(var(--border));
+}
+
+.sm24-verzeichnis li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.236rem auto minmax(1.75rem, 1fr);
+  align-items: center;
+  column-gap: var(--g0);
+  min-height: 5.25rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid oklch(var(--border));
+}
+
+.sm24-verzeichnis-bild {
+  display: block;
+  grid-row: 1 / span 2;
+}
+
+.sm24-verzeichnis-name {
+  grid-column: 2;
+  font-size: 1.1875rem;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.sm24-verzeichnis li:not(:has(.sm24-verzeichnis-hinweis)) .sm24-verzeichnis-name {
+  grid-row: 1 / span 2;
+}
+
+.sm24-verzeichnis-hinweis {
+  grid-column: 2 / -1;
+  align-self: start;
+}
+
+.sm24-verzeichnis-pfeil {
+  grid-column: 3;
+}
+
+.sm24-verzeichnis li:not(:has(.sm24-verzeichnis-hinweis)) .sm24-verzeichnis-pfeil {
+  grid-row: 1 / span 2;
+}
+
+@media (min-width: 1024px) {
+  .sm24-verzeichnis {
+    padding-right: calc(38.2% + var(--g2));
+  }
+  .sm24-verzeichnis li {
+    position: static;
+    display: flex;
+    gap: var(--g0);
+    min-height: 0;
+    padding-block: 0.5rem;
+  }
+  .sm24-verzeichnis-name {
+    position: relative;
+    flex: 1;
+    font-size: 1.618rem;
+    line-height: 1.35;
+    transition: transform var(--dauer-base) var(--kurve-enter);
+  }
+  .sm24-verzeichnis-hinweis {
+    align-self: center;
+  }
+  .sm24-verzeichnis-pfeil {
+    opacity: 0;
+    transition: opacity var(--dauer-quick) var(--kurve-enter);
+  }
+  .sm24-verzeichnis-bild {
+    position: absolute;
+    inset: var(--g1) 0 auto auto;
+    display: grid;
+    place-items: center;
+    width: 38.2%;
+    height: calc(100% - var(--g1));
+    padding: var(--g2);
+    border-radius: var(--radius-karte);
+    background: oklch(var(--surface-muted));
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity var(--dauer-base) var(--kurve-enter),
+      transform var(--dauer-slow) var(--kurve-enter);
+    pointer-events: none;
+  }
+  .sm24-verzeichnis:not(:has(li:hover, li:focus-within)) li:first-child .sm24-verzeichnis-bild,
+  .sm24-verzeichnis li:hover .sm24-verzeichnis-bild,
+  .sm24-verzeichnis:not(:has(li:hover)) li:focus-within .sm24-verzeichnis-bild {
+    opacity: 1;
+    transform: none;
+  }
+  .sm24-verzeichnis li:hover .sm24-verzeichnis-pfeil,
+  .sm24-verzeichnis li:focus-within .sm24-verzeichnis-pfeil {
+    opacity: 1;
+  }
+  :where(:root[data-bewegung='an']) .sm24-verzeichnis li:hover .sm24-verzeichnis-name {
+    transform: translate3d(0.618rem, 0, 0);
+  }
+}

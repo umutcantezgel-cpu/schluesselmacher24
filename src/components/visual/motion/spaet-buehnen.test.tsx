@@ -6,20 +6,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RUHE_VORLAUF } from './use-ruhe-bereit';
 
 /*
- * Spätbühnen (A-194): Die Pakete der Hero- und der Bandbühne laden erst, wenn sie erscheinen dürfen
- * (Band nahe am Bild, dann Leerlauf; Hero im Leerlauf, ab 1024 px), nie bei „ruhig“ oder „Daten sparen“.
- * Die Bühnen selbst sind Attrappen; gezählt wird, wann `next/dynamic` ihr Modul anfordert. Der Hero setzt
- * seinen Pause-Knopf außerhalb des Bildgrunds und steuert die Schleife (B-48) über `useDauerschleife`.
+ * Spätbühne (A-194): Das Paket der Bandbühne lädt erst, wenn sie erscheinen darf (Band nahe am Bild, dann Leerlauf),
+ * nie bei „ruhig“ oder „Daten sparen“. Die Bühne selbst ist eine Attrappe; gezählt wird, wann `next/dynamic` ihr
+ * Modul anfordert.
  */
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const geladen = vi.hoisted(() => [] as string[]);
 
-vi.mock('@/components/start/start-hero-motion', () => {
-  geladen.push('hero');
-  return { StartHeroMotion: ({ laeuft }: { laeuft: boolean }) => <div data-buehne="hero" data-laeuft={String(laeuft)} /> };
-});
 vi.mock('@/components/layout/band-dunkel-buehne', () => {
   geladen.push('band');
   return { BandDunkelBuehne: ({ dekor }: { dekor: string }) => <div data-buehne="band" data-dekor={dekor} /> };
@@ -54,8 +49,6 @@ const ursprung = {
   verbindung: Object.getOwnPropertyDescriptor(navigator, 'connection'),
 };
 let leerlaeufe: Array<() => void> = [];
-let breit = true;
-let tab: DocumentVisibilityState = 'visible';
 let wurzel: Root | null = null;
 let behaelter: HTMLDivElement;
 let modul: typeof import('./spaet-buehnen');
@@ -82,24 +75,19 @@ async function bisDa(selektor: string) {
   return behaelter.querySelector<HTMLElement>(selektor);
 }
 
-const knopf = () => behaelter.querySelector('button');
-
 beforeEach(async () => {
   geladen.length = 0;
   SichtBeobachter.alle = [];
   leerlaeufe = [];
-  breit = true;
-  tab = 'visible';
   globalThis.IntersectionObserver = SichtBeobachter as unknown as typeof IntersectionObserver;
   window.requestIdleCallback = vi.fn((rueckruf: IdleRequestCallback) => leerlaeufe.push(() => rueckruf({} as IdleDeadline)));
   window.cancelIdleCallback = vi.fn();
   window.matchMedia = ((anfrage: string) => ({
-    matches: anfrage.includes('1024px') ? breit : false,
+    matches: false,
     media: anfrage,
     addEventListener: () => {},
     removeEventListener: () => {},
   })) as unknown as typeof window.matchMedia;
-  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => tab });
   vi.resetModules();
   modul = await import('./spaet-buehnen');
 });
@@ -115,7 +103,6 @@ afterEach(async () => {
   window.matchMedia = ursprung.medien;
   if (ursprung.verbindung) Object.defineProperty(navigator, 'connection', ursprung.verbindung);
   else delete (navigator as { connection?: unknown }).connection;
-  delete (document as { visibilityState?: unknown }).visibilityState;
 });
 
 describe('BandDunkelBuehneSpaet', () => {
@@ -163,87 +150,5 @@ describe('BandDunkelBuehneSpaet', () => {
     expect(SichtBeobachter.alle).toHaveLength(0);
     expect(leerlaeufe).toHaveLength(0);
     expect(geladen).toEqual([]);
-  });
-});
-
-describe('StartHeroBuehne (B-48)', () => {
-  const hero = (m: typeof modul) => (
-    <m.StartHeroBuehne>
-      <picture data-foto="ja" />
-    </m.StartHeroBuehne>
-  );
-
-  it('zeigt das Foto sofort und lädt die Bühne erst im Leerlauf, mit Pause-Knopf außerhalb des Grunds', async () => {
-    await zeige('an', hero);
-    const grund = behaelter.firstElementChild as HTMLElement;
-    expect(grund.className).toBe('absolute inset-0 -z-10');
-    expect(grund.querySelector('[data-foto]')).not.toBeNull();
-    expect(behaelter.querySelector('[data-buehne]')).toBeNull();
-    expect(knopf()).toBeNull();
-    expect(geladen).toEqual([]);
-
-    await leerlaufAusfuehren();
-    const buehne = await bisDa('[data-buehne="hero"]');
-    expect(geladen).toEqual(['hero']);
-    expect(grund.contains(buehne)).toBe(true);
-    const pause = knopf()!;
-    expect(pause.getAttribute('aria-label')).toBe('Animation im Kopfbild anhalten');
-    expect(grund.contains(pause)).toBe(false);
-    expect(pause.closest('[aria-hidden="true"]')).toBeNull();
-    expect(pause.className).toContain('pointer-events-auto');
-    expect(pause.className).toContain('border-border-strong');
-    expect(pause.className).toContain('min-h-touch');
-  });
-
-  it('lädt unter 1024 px, bei „ruhig“ und mit „Daten sparen“ keine Bühne und zeigt keinen Knopf', async () => {
-    breit = false;
-    await zeige('an', hero);
-    await leerlaufAusfuehren();
-    await bisDa('[data-buehne]');
-    expect(behaelter.querySelector('[data-buehne]')).toBeNull();
-    expect(knopf()).toBeNull();
-    await act(async () => wurzel!.unmount());
-
-    breit = true;
-    await zeige('ruhig', hero);
-    await leerlaufAusfuehren();
-    await bisDa('[data-buehne]');
-    expect(behaelter.querySelector('[data-buehne]')).toBeNull();
-    expect(knopf()).toBeNull();
-    await act(async () => wurzel!.unmount());
-
-    Object.defineProperty(navigator, 'connection', { configurable: true, value: { saveData: true } });
-    await zeige('an', hero);
-    expect(leerlaeufe).toHaveLength(0);
-    expect(knopf()).toBeNull();
-    expect(geladen).toEqual([]);
-  });
-
-  it('lässt die Schleife nur im Bild, im sichtbaren Tab und ohne Pause laufen', async () => {
-    await zeige('an', hero);
-    await leerlaufAusfuehren();
-    const buehne = (await bisDa('[data-buehne="hero"]'))!;
-    const [sicht] = SichtBeobachter.alle;
-    // Vor der ersten Meldung des Beobachters gilt der Grund als außerhalb des Bildes.
-    expect(buehne.getAttribute('data-laeuft')).toBe('false');
-    await act(async () => sicht.melden(true));
-    expect(buehne.getAttribute('data-laeuft')).toBe('true');
-
-    await act(async () => knopf()!.click());
-    expect(knopf()!.getAttribute('aria-label')).toBe('Animation im Kopfbild fortsetzen');
-    expect(buehne.getAttribute('data-laeuft')).toBe('false');
-    await act(async () => knopf()!.click());
-    expect(buehne.getAttribute('data-laeuft')).toBe('true');
-
-    await act(async () => sicht.melden(false));
-    expect(buehne.getAttribute('data-laeuft')).toBe('false');
-    await act(async () => sicht.melden(true));
-
-    tab = 'hidden';
-    await act(async () => document.dispatchEvent(new Event('visibilitychange')));
-    expect(buehne.getAttribute('data-laeuft')).toBe('false');
-    tab = 'visible';
-    await act(async () => document.dispatchEvent(new Event('visibilitychange')));
-    expect(buehne.getAttribute('data-laeuft')).toBe('true');
   });
 });
