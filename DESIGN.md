@@ -197,7 +197,7 @@ Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt;
 
 ## Schau (A-197)
 Studioaufnahmen aus der eigenen 3D-Werkstatt (`_werkstatt/film/szenen3d`), vorgerechnet. Bausteine in `src/components/schau`,
-Maße in `src/app/(site)/schau.css`. Gespielt werden Filme aus `public/schau/spule-2` (Verpackung: `packen_spule.py`); Standbilder und
+Maße in `src/app/(site)/schau.css`. Gespielt werden Filme aus `public/schau/spule-2` (gerechnet mit `folgen.sh`, verpackt mit `packen_spule.py`); Standbilder und
 Ersatz sind die Einzelbilder in `public/schau/v1` (`src/lib/schau/folgen.ts`).
 - **Goldener Schnitt:** Abstände in der Reihe 1 · 1,618 · 2,618 · 4,236 · 6,854 rem (`--g0` bis `--g4`); eine Bühne teilt
   sich 61,8 zu 38,2 (Film und Aussage, Bildfeld und Textfeld), die fünf Türen 1 : 1 : 1,618 : 1 : 1. Alles steht auf der

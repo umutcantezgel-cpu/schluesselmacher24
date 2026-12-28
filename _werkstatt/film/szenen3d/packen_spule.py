@@ -6,7 +6,7 @@ kodierten Bilder hintereinander. Alle GRUPPE Bilder steht ein Vollbild, damit de
 erreicht und auch rückwärts läuft. Freigestellte Folgen: oben die Farbe mit Deckung verrechnet, unten die Deckung in halber
 Höhe. Die Maße der Dateien stehen danach in src/lib/schau/spulen.json.
 
-Feiner werden die Folgen vorher mit verdoppeln.py."""
+Gerechnet und mit verdoppeln.py verfeinert werden die Folgen von folgen.sh; dessen Ordner <…>/fein ist hier der Arbeitsordner."""
 import glob, json, os, struct, sys, tempfile
 import cv2
 import numpy as np

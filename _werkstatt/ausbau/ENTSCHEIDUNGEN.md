@@ -3972,3 +3972,8 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   sechsfach gebremst): Schloss und Autoschlüssel je 59,8 Bilder je Sekunde, kein Bild über 50 ms.
 - Feinere Bildfolgen: Die Rechnung lief nur im Container und ging bei dessen Neustart am 28.12. verloren, ebenso Rechenumgebung und
   Szenen-Zutaten. Im Repo gesichert sind Spieler, `verdoppeln.py` und `web.py`. Bei einer neuen Rechnung Zwischenstände laufend sichern.
+- Neue Rechnung (2026-12-28, 19:13, Auftrag des Nutzers): Umgebung mit den Fassungen des Film-Repos und `quellen.sh` neu eingerichtet,
+  Probebild gleicht dem Bild der Produktion. `folgen.sh` hält Liste und Ablauf jetzt im Repo fest, darf jederzeit abbrechen und setzt
+  beim nächsten Start fort. Jede fertige Folge wird sofort verpackt und auf dem Arbeitsbranch gesichert.
+- `Permissions-Policy` ohne `interest-cohort` und `browsing-topics`: Beide Funktionen sind aus Chromium entfernt; Fassung 159 meldet
+  sie bei jedem Aufruf als unbekannt in der Konsole. Alle übrigen Sperren bleiben.

@@ -122,7 +122,7 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   // camera=() blockiert nur getUserMedia; die Kameraaufnahme über
   // <input capture> bleibt davon unberührt.
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
   // Fremde Fenster bekommen keinen Zugriff auf diese Seite (Schutz gegen Tabnabbing und seitenübergreifende Lecks);
   // der Checkout ist eine Weiterleitung, kein Popup, und bleibt davon unberührt (A-125).
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
