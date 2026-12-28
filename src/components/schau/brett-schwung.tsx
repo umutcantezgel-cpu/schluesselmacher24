@@ -3,12 +3,14 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 import { useBewegung } from '@/components/visual/motion/use-bewegung';
-import { pendle, stoss, type Pendel } from '@/lib/schau/pendel';
+import { INTRO_KLASSE } from '@/lib/bewegung';
+import { luftzug, pendle, stoss, type Pendel } from '@/lib/schau/pendel';
 
 /**
- * B-48 · Schwung am Schlüsselbrett (A-197): Alles, was `data-pendel` trägt, hängt an seinem Haken. Es schwingt beim
- * Laden aus, weicht dem Zeiger aus und wippt beim Blättern nach. Gerechnet wird nur, solange sich etwas bewegt, und
- * nur `transform` ändert sich. Bei „ruhig“ und ohne JavaScript hängen die Dinge still.
+ * B-48 · Schwung am Schlüsselbrett (A-197): Alles, was `data-pendel` trägt, hängt an seinem Haken. Es schwingt nach dem
+ * Laden aus der Ruhe sanft an; beim Einstieg erst im Luftzug der aufgehenden Türen (A-198). Es weicht dem Zeiger aus
+ * und wippt beim Blättern nach. Gerechnet wird nur, solange sich etwas bewegt, und nur `transform` ändert sich. Bei
+ * „ruhig“ und ohne JavaScript hängen die Dinge still.
  */
 export function BrettSchwung({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -18,7 +20,7 @@ export function BrettSchwung({ children, className }: { children: ReactNode; cla
     const flaeche = ref.current;
     if (!flaeche || bewegung !== 'an') return undefined;
     const dinge = [...flaeche.querySelectorAll<HTMLElement>('[data-pendel]')];
-    const pendel: Pendel[] = dinge.map((_, i) => ({ winkel: (i % 2 ? -1 : 1) * (9 - i * 0.6), tempo: 0 }));
+    const pendel: Pendel[] = dinge.map(() => ({ winkel: 0, tempo: 0 }));
     let bild = 0;
     let zuletzt = 0;
     const laufe = (jetzt: number) => {
@@ -35,6 +37,30 @@ export function BrettSchwung({ children, className }: { children: ReactNode; cla
     const wecke = () => {
       bild ||= requestAnimationFrame(laufe);
     };
+
+    const anschwingen = () => {
+      const { left, width } = flaeche.getBoundingClientRect();
+      pendel.forEach((p, i) => {
+        const r = dinge[i].getBoundingClientRect();
+        luftzug(p, ((r.left + r.width / 2 - left) / width) * 2 - 1, i % 2 === 0);
+      });
+      wecke();
+    };
+    // Der Vorhang verschwindet mit `sm24-vorhang-weg`; eine Berührung bricht die Animation ab.
+    const offen = (e: AnimationEvent) => {
+      if (e.animationName !== 'sm24-vorhang-weg') return;
+      nichtMehrWarten();
+      anschwingen();
+    };
+    const nichtMehrWarten = () => {
+      document.removeEventListener('animationstart', offen);
+      document.removeEventListener('animationcancel', offen);
+    };
+    const vorhang = document.documentElement.classList.contains(INTRO_KLASSE) && document.querySelector('.sm24-vorhang');
+    if (vorhang && getComputedStyle(vorhang).visibility !== 'hidden') {
+      document.addEventListener('animationstart', offen);
+      document.addEventListener('animationcancel', offen);
+    } else anschwingen();
 
     let letzterZeiger: { x: number; zeit: number } | null = null;
     const zeigt = (e: PointerEvent) => {
@@ -65,9 +91,9 @@ export function BrettSchwung({ children, className }: { children: ReactNode; cla
     flaeche.addEventListener('pointermove', zeigt);
     flaeche.addEventListener('focusin', fokus);
     window.addEventListener('scroll', blaettert, { passive: true });
-    wecke();
     return () => {
       cancelAnimationFrame(bild);
+      nichtMehrWarten();
       flaeche.removeEventListener('pointermove', zeigt);
       flaeche.removeEventListener('focusin', fokus);
       window.removeEventListener('scroll', blaettert);

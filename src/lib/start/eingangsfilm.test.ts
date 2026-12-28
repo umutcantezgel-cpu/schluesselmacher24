@@ -3,9 +3,9 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { INTRO_KLASSE, INTRO_ZEITLIMIT_MS } from '@/lib/bewegung';
+import { AUF_KLASSE, INTRO_KLASSE, INTRO_ZEITLIMIT_MS } from '@/lib/bewegung';
 
-import { FILM_FRIST_MS, FILM_FRUEHESTENS_MS, FILM_KLASSE, FILM_OEFFNET_S, FILM_ORDNER, FILM_QUER, FILMSKRIPT } from './eingangsfilm';
+import { EINGANGSKRIPT, FILM_FRIST_MS, FILM_FRUEHESTENS_MS, FILM_ORDNER, FILM_QUER, TUER_FRIST_MS, TUER_FRUEHESTENS_MS } from './eingangsfilm';
 
 const WURZEL = join(__dirname, '..', '..', '..');
 const ORDNER = join(WURZEL, 'public', FILM_ORDNER);
@@ -35,6 +35,7 @@ function lauf({ klasse = true, dekodierer = true, verbindung, verborgen = false,
   const attribute = new Map<string, string>();
   const leinwand = {
     className: '',
+    style: {} as Record<string, string>,
     weg: false,
     setAttribute: (n: string, w: string) => attribute.set(n, w),
     transferControlToOffscreen: () => 'flaeche',
@@ -61,8 +62,18 @@ function lauf({ klasse = true, dekodierer = true, verbindung, verborgen = false,
     style: { setProperty: (n: string, w: string) => stil.set(n, w) },
     appendChild: (e: object) => angehaengt.push(e),
   };
-  new Function('document', 'self', 'navigator', 'performance', 'HTMLCanvasElement', 'Worker', 'MutationObserver', 'setTimeout', 'matchMedia', FILMSKRIPT)(
-    { documentElement: html, hidden: verborgen, createElement: () => leinwand },
+  let geparst = () => {};
+  const bilder: (() => void)[] = [];
+  const bild = () => ({ decode: () => new Promise<void>((fertig) => bilder.push(fertig)) });
+  new Function('document', 'self', 'navigator', 'performance', 'HTMLCanvasElement', 'Worker', 'MutationObserver', 'setTimeout', 'matchMedia', EINGANGSKRIPT)(
+    {
+      documentElement: html,
+      hidden: verborgen,
+      createElement: () => leinwand,
+      addEventListener: (_: string, fn: () => void) => (geparst = fn),
+      querySelectorAll: () => [bild(), bild()],
+      fonts: { ready: Promise.resolve() },
+    },
     { VideoDecoder: dekodierer ? class {} : undefined, Worker },
     { connection: verbindung },
     { now: () => jetzt },
@@ -78,10 +89,66 @@ function lauf({ klasse = true, dekodierer = true, verbindung, verborgen = false,
     (fn: () => void, ms: number) => zeitgeber.push({ fn, ms }),
     (anfrage: string) => ({ matches: anfrage === FILM_QUER && quer }),
   );
-  return { klassen, zeitgeber, angehaengt, stil, attribute, leinwand, spieler, vor: (ms: number) => (jetzt = 100 + ms), klasseWeg: () => (klassen.delete(INTRO_KLASSE), beobachter()) };
+  return {
+    klassen,
+    zeitgeber,
+    angehaengt,
+    stil,
+    attribute,
+    leinwand,
+    spieler,
+    vor: (ms: number) => (jetzt = 100 + ms),
+    klasseWeg: () => (klassen.delete(INTRO_KLASSE), beobachter()),
+    /** Hero fertig: HTML gelesen, alle Bilder dekodiert. */
+    heroDa: async () => {
+      geparst();
+      bilder.forEach((fertig) => fertig());
+      await new Promise((f) => setTimeout(f));
+    },
+    tueren: () => [stil.get('--vorhang-loesen'), stil.get('--vorhang-heben')],
+  };
 }
 
-describe('FILMSKRIPT (A-198)', () => {
+const zeiten = (ms: number) => [`${ms}ms`, `${ms + 350}ms`];
+
+describe('EINGANGSKRIPT: Türen warten auf den Hero (A-198)', () => {
+  it('ohne Vorhang rührt es nichts an', () => {
+    expect(lauf({ klasse: false }).stil.size).toBe(0);
+  });
+
+  it('öffnet zuerst nur zur spätesten Zeit, mit fertigem Hero sofort, aber nie vor dem Ende der Zeichnung', async () => {
+    const schnell = lauf({ dekodierer: false });
+    expect(schnell.tueren()).toEqual(zeiten(TUER_FRIST_MS));
+    schnell.vor(300);
+    await schnell.heroDa();
+    expect(schnell.tueren()).toEqual(zeiten(TUER_FRUEHESTENS_MS));
+    const langsam = lauf({ dekodierer: false });
+    langsam.vor(2100);
+    await langsam.heroDa();
+    expect(langsam.tueren()).toEqual(zeiten(2160));
+  });
+
+  it('kommt der Hero erst kurz vor oder nach der Frist, bleibt es bei ihr', async () => {
+    const l = lauf({ dekodierer: false });
+    l.vor(TUER_FRIST_MS + 200);
+    await l.heroDa();
+    expect(l.tueren()).toEqual(zeiten(TUER_FRIST_MS));
+  });
+
+  it('wartet auf den Film und öffnet selbst, sobald er ausfällt; danach übernimmt kein Film mehr', async () => {
+    const l = lauf();
+    await l.heroDa();
+    expect(l.tueren()).toEqual(zeiten(TUER_FRIST_MS));
+    l.vor(1300);
+    l.spieler[0].onmessage?.({ data: 'aus' });
+    expect(l.tueren()).toEqual(zeiten(1360));
+    l.spieler[0].onmessage?.({ data: 'bereit' });
+    l.zeitgeber.at(-1)!.fn();
+    expect(l.angehaengt).toEqual([]);
+  });
+});
+
+describe('EINGANGSKRIPT: Film (A-198)', () => {
   it('lädt den Film nur mit Vorhang, Dekodierer, sichtbarer Seite und guter Leitung', () => {
     expect(lauf().spieler.map((s) => s.adresse)).toEqual([`${FILM_ORDNER}film.js`]);
     expect(lauf({ verbindung: { effectiveType: '4g', downlink: 10 } }).spieler).toHaveLength(1);
@@ -113,10 +180,18 @@ describe('FILMSKRIPT (A-198)', () => {
     l.vor(FILM_FRUEHESTENS_MS);
     start.fn();
     expect(l.angehaengt).toEqual([l.leinwand]);
-    expect(l.klassen.has(FILM_KLASSE)).toBe(true);
     expect(l.spieler[0].nachrichten.at(-1)).toBe('los');
-    // Die Ladebewegung darunter beginnt, wenn die Seite im Türspalt erscheint
-    expect(l.stil.get('--vorhang-verzug')).toBe(`${(FILM_FRUEHESTENS_MS / 1000 + FILM_OEFFNET_S).toFixed(2)}s`);
+    // Die Zeichnung verschwindet unter dem Metall (640 ms) und vor den Türen im Film (240 ms + 2,36 s nach dem Start)
+    const weg = Number(l.stil.get('--vorhang-heben')!.replace('ms', '')) + 750 - FILM_FRUEHESTENS_MS;
+    expect(weg).toBeGreaterThan(640);
+    expect(weg).toBeLessThan(2600);
+    expect(l.stil.get('--vorhang-loesen')).toBe('9000ms');
+    // Tipper fängt die Leinwand ab, bis der Hero im Spalt zu sehen ist
+    expect(l.leinwand.style.pointerEvents).toBeUndefined();
+    const frei = l.zeitgeber.at(-1)!;
+    expect(frei.ms).toBeGreaterThan(2600);
+    frei.fn();
+    expect(l.leinwand.style.pointerEvents).toBe('none');
     expect(l.attribute.get('aria-hidden')).toBe('true');
     l.spieler[0].onmessage?.({ data: 'ende' });
     expect(l.leinwand.weg).toBe(true);
@@ -136,27 +211,31 @@ describe('FILMSKRIPT (A-198)', () => {
     const kaputt = lauf();
     kaputt.spieler[0].onmessage?.({ data: 'aus' });
     expect(kaputt.spieler[0].beendet).toBe(true);
-    expect(kaputt.klassen.has(FILM_KLASSE)).toBe(false);
+    expect(kaputt.angehaengt).toEqual([]);
   });
 
-  it('eine Berührung (Klasse weg) blendet den Film kurz aus und beendet ihn', () => {
+  it('nach einer Berührung beginnt kein Film mehr; ist der Vorhang ausgeblendet, endet er', () => {
+    const vorher = lauf();
+    vorher.klassen.add(AUF_KLASSE);
+    vorher.vor(800);
+    vorher.spieler[0].onmessage?.({ data: 'bereit' });
+    vorher.zeitgeber.at(-1)!.fn();
+    expect(vorher.angehaengt).toEqual([]);
     const l = lauf();
     l.vor(800);
     l.spieler[0].onmessage?.({ data: 'bereit' });
     l.zeitgeber.at(-1)!.fn();
+    l.klassen.add(AUF_KLASSE);
+    expect(l.leinwand.weg).toBe(false);
     l.klasseWeg();
-    expect(l.attribute.has('data-weg')).toBe(true);
-    const ende = l.zeitgeber.at(-1)!;
-    expect(ende.ms).toBe(200);
-    ende.fn();
     expect(l.leinwand.weg).toBe(true);
     expect(l.spieler[0].beendet).toBe(true);
   });
 
   it('speichert nichts im Gerät und fragt keinen Zwischenspeicher ab', () => {
-    expect(FILMSKRIPT).not.toMatch(/Storage|cookie|caches|indexedDB/);
+    expect(EINGANGSKRIPT).not.toMatch(/Storage|cookie|caches|indexedDB/);
     expect(readFileSync(join(ORDNER, 'film.js'), 'utf8')).not.toMatch(/Storage|cookie|caches|indexedDB/);
-    expect(FILMSKRIPT).not.toContain('</');
+    expect(EINGANGSKRIPT).not.toContain('</');
   });
 });
 
@@ -177,7 +256,7 @@ describe('Eingangsfilm: Dateien', () => {
         expect(spieler).toContain(`['${art}', '${k.codec}']`);
         expect(spieler).toContain(`${format}: [${breite}, ${hoehe}]`);
         expect(statSync(join(ORDNER, datei)).size).toBeLessThan(art === 'av1' ? 1_500_000 : 2_600_000);
-        // Zeichnung, Film und Ladebewegung passen in das Zeitlimit des Vorhangs
+        // Zeichnung, Film und Ausklang passen in das Zeitlimit des Vorhangs
         expect(FILM_FRIST_MS + (k.stuecke.length * 1000) / k.takt + 800).toBeLessThan(INTRO_ZEITLIMIT_MS);
       });
     }

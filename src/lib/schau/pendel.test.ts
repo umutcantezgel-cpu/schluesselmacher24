@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { GRENZE, pendle, stoss, type Pendel } from './pendel';
+import { GRENZE, luftzug, pendle, stoss, type Pendel } from './pendel';
 
 /** Rechnet bis zur Ruhe, höchstens `sekunden`; meldet Dauer und größten Ausschlag. */
 function schwinge(p: Pendel, sekunden = 10) {
@@ -31,5 +31,23 @@ describe('Pendel am Schlüsselbrett (B-48)', () => {
     stoss(p, 1);
     pendle(p, 0.016);
     expect(p.winkel).toBeLessThan(0);
+  });
+
+  it('der Luftzug der Türen beginnt in der Ruhe und schiebt spiegelbildlich nach außen, ohne anzustoßen', () => {
+    const ausschlag = (lage: number, gerade: boolean) => {
+      const p: Pendel = { winkel: 0, tempo: 0 };
+      luftzug(p, lage, gerade);
+      pendle(p, 1 / 60);
+      const richtung = Math.sign(p.winkel);
+      return { richtung, erster: Math.abs(p.winkel), ...schwinge(p) };
+    };
+    const [links, mitte, rechts] = [ausschlag(-0.7, true), ausschlag(0, false), ausschlag(0.7, true)];
+    expect([links.richtung, rechts.richtung]).toEqual([1, -1]);
+    for (const a of [links, mitte, rechts]) {
+      expect(a.erster).toBeLessThan(1);
+      expect(a.weitester).toBeGreaterThan(0.8);
+      expect(a.weitester).toBeLessThan(6);
+      expect(a.dauer).toBeLessThan(6);
+    }
   });
 });

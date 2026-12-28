@@ -149,14 +149,32 @@ describe('Kopfzeilen aus next.config.ts', () => {
   });
 
   /*
-   * Turbopack startet jeden Worker über denselben Einstieg; die Regel oben gilt damit für jeden Worker. Kommt ein
-   * zweiter hinzu, muss diese Entscheidung neu getroffen werden (eigene Richtlinie statt der des Beraters).
+   * Turbopack startet jeden Worker über denselben Einstieg; die Regel oben gilt damit für jeden Worker aus dem Build.
+   * Kommt einer hinzu, muss diese Entscheidung neu getroffen werden (eigene Richtlinie statt der des Beraters).
+   * Neu getroffen für den Eingangsfilm (A-198): Er läuft nicht über Turbopack, sondern aus einer eigenen Datei, und
+   * bekommt deshalb die strenge allgemeine Richtlinie: kein WebAssembly, keine fremden Hosts.
    */
-  it('kennt genau einen Worker in der Website: den des KI-Beraters', () => {
+  it('kennt genau zwei Worker in der Website: KI-Berater aus dem Build, Eingangsfilm mit der strengen Richtlinie', async () => {
     const quellen = readdirSync(path.join(process.cwd(), 'src'), { recursive: true, encoding: 'utf8' })
       .filter((datei) => /\.(ts|tsx)$/.test(datei) && !/\.test\.tsx?$/.test(datei))
       .filter((datei) => /new (Shared)?Worker\(/.test(readFileSync(path.join(process.cwd(), 'src', datei), 'utf8')));
-    expect(quellen.map((datei) => datei.split(path.sep).join('/'))).toEqual(['components/berater/berater.tsx']);
+    expect(quellen.map((datei) => datei.split(path.sep).join('/')).sort()).toEqual(['components/berater/berater.tsx', 'lib/start/eingangsfilm.ts']);
+
+    const { EINGANGSKRIPT } = await import('@/lib/start/eingangsfilm');
+    const adressen = [...EINGANGSKRIPT.matchAll(/new Worker\(([^)]*)\)/g)].map((m) => m[1]);
+    expect(adressen).toEqual(['"/schau/eingang-1/film.js"']);
+    const film = JSON.parse(adressen[0]) as string;
+
+    // Er bekommt genau eine Richtlinie, die allgemeine; keine Regel für den Berater greift bei ihm.
+    const liste = await regeln();
+    const trifft = (source: string) => pathToRegexp(source, [], { strict: true, sensitive: false, delimiter: '/' }).test(film);
+    const csp = liste.filter((r) => trifft(r.source)).flatMap((r) => r.headers.filter((h) => h.key === 'Content-Security-Policy').map((h) => ({ regel: r.source, wert: h.value })));
+    expect(csp.map((r) => r.regel)).toEqual(['/(.*)']);
+    expect(csp[0].wert).not.toMatch(/wasm-unsafe-eval|'unsafe-eval'|huggingface|githubusercontent/);
+
+    // Die Datei selbst holt nur ihre Filme aus dem eigenen Ordner: kein nachgeladener Code, keine fremde Adresse.
+    const quelle = readFileSync(path.join(process.cwd(), 'public', film), 'utf8');
+    expect(quelle).not.toMatch(/importScripts|\bimport\b|\beval\(|new Function|WebAssembly|https?:|["'`]\/\//);
   });
 
   it('nennt von Seiten mit Zugangsschlüssel nur die Domain, nie die Adresse mit dem Schlüssel (A-169, M-2112b)', async () => {

@@ -80,7 +80,8 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Dauern 120/200/300/400/600/900 ms; Kurven standard `cubic-bezier(0.2,0,0,1)`, enter `(0.16,1,0.3,1)`,
   draw `(0.65,0,0.35,1)`.
 - **Ladebewegung (eine, inszeniert):** Im ersten Bildschirm der Startseite kommen die sechs Dinge ans Schlüsselbrett
-  und pendeln am Haken aus (B-52, B-48). Sonst gibt es keine Bühnenbewegung beim Laden.
+  und schwingen am Haken sanft an (B-52, B-48). Beim Einstieg durch den Eingangsvorhang hängen sie schon da und
+  bewegen sich nur im Luftzug der Türen. Sonst gibt es keine Bühnenbewegung beim Laden.
 - **Eingangsvorhang (A-176, A-187, A-198):** Nur beim Aufruf der Startseite von außen steht vor dem Schlüsselbrett der
   Schlüsselschrank. Seine Front zeichnet sich in Linien, dann läuft vom Schloss aus eine glühende Kante darüber und
   macht aus der Zeichnung Metall. Der Schlüssel fährt ein und dreht, der Kurvenring zieht acht Riegel zurück, durch
@@ -88,11 +89,14 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
   Blender gerechnet (`_werkstatt/film/szenen3d/eingang.py`) und wird in einem eigenen Rechenfaden gespielt
   (`public/schau/eingang-1/film.js`); Zeichnung und Film haben dieselben Maße, das Metall liegt
   deckungsgleich auf den Linien. Ohne Film (Gerät dekodiert ihn nicht, „Daten sparen“, langsame Leitung, zu spät)
-  öffnet die Zeichnung selbst: Kern und Ring drehen, die Fuge glüht, die Türen schwingen auf (gut 2 s, `eingang.css`).
-  Kein Speicher im Gerät, jede Berührung beendet ihn, bei „ruhig“ und ohne JavaScript fehlt er. Kein Ladebildschirm:
-  Auf den Film wird höchstens 1,15 s gewartet, und solange zeichnet sich der Schrank. Die Fläche deckt ab dem ersten
-  Bild, auch bevor das Element im HTML ankommt (`body::before` links, `body::after` rechts, A-177). Neuer Film heißt
-  neuer Ordner (`eingang-2`), weil die Dateien dauerhaft zwischengespeichert werden.
+  öffnet die Zeichnung selbst: Kern und Ring drehen, die Fuge glüht, die Türen schwingen auf (`eingang.css`).
+  **Ruhiger Einstieg:** Nichts darf den Besucher überraschen. Die Wortmarke steht ab dem ersten Bild. Die Türen öffnen
+  erst, wenn Bilder und Schriften des ersten Bildschirms fertig sind (höchstens 3,2 s), und er steht dann vollständig
+  da, samt Aktionsleiste; danach baut sich nichts mehr auf. Eine Berührung blendet den Vorhang weich aus (320 ms) und
+  löst keinen Verweis aus, den man noch nicht sieht. Auf den Film wird höchstens 1,6 s gewartet, und solange zeichnet
+  sich der Schrank. Kein Speicher im Gerät; bei „ruhig“ und ohne JavaScript fehlt der Vorhang. Die Fläche deckt ab dem
+  ersten Bild, auch bevor das Element im HTML ankommt (`body::before` links, `body::after` rechts, A-177). Neuer Film
+  heißt neuer Ordner (`eingang-2`), weil die Dateien dauerhaft zwischengespeichert werden.
 - **Seitenwechsel (A-176, A-187):** Jeder Wechsel per Link läuft durch die Übergangsblende seiner Zielrubrik
   (`UebergangsBlende`, `src/lib/uebergang.ts`, `uebergaenge.css`, Zeichnungen in `blende-zeichnungen.tsx`): Eine
   dunkle Fläche mit Punktraster schließt sich über der Seite, darauf zeichnet sich das Handwerk der Rubrik zwischen

@@ -6,6 +6,9 @@ import { join } from 'node:path';
 
 import {
   BEWEGUNG_SCHLUESSEL,
+  AUF_KLASSE,
+  EINSTIEG_KLASSE,
+  INTRO_ABBRUCH_MS,
   INTRO_KLASSE,
   INTRO_ZEITLIMIT_MS,
   INTROSKRIPT,
@@ -143,12 +146,15 @@ function intro({
   fehler = false,
 }: { bewegung?: string; pfad?: string; art?: string | null; herkunft?: string; fehler?: boolean } = {}) {
   const klassen = new Set<string>();
-  const hoerer = new Map<string, () => void>();
+  const hoerer = new Map<string, (e: object) => void>();
   const zeitgeber: Array<{ fn: () => void; ms: number }> = [];
   const dokument = {
     documentElement: {
       getAttribute: (n: string) => (n === 'data-bewegung' ? bewegung : null),
-      classList: { add: (k: string) => klassen.add(k), remove: (k: string) => klassen.delete(k) },
+      classList: {
+        add: (...k: string[]) => k.forEach((x) => klassen.add(x)),
+        remove: (...k: string[]) => k.forEach((x) => klassen.delete(x)),
+      },
     },
     referrer: herkunft,
   };
@@ -162,7 +168,7 @@ function intro({
     dokument,
     { pathname: pfad, origin: 'https://www.schluesselmacher24.de' },
     leistung,
-    (typ: string, fn: () => void) => hoerer.set(typ, fn),
+    (typ: string, fn: (e: object) => void) => hoerer.set(typ, fn),
     (typ: string) => hoerer.delete(typ),
     (fn: () => void, ms: number) => zeitgeber.push({ fn, ms }),
   );
@@ -185,16 +191,51 @@ describe('INTROSKRIPT (A-176)', () => {
     expect(intro({ fehler: true }).klassen.size).toBe(0);
   });
 
-  it('jede Berührung, Taste oder Scrollbewegung nimmt den Vorhang weg, sonst das Zeitlimit', () => {
+  it('jede Berührung, Taste oder Scrollbewegung blendet den Vorhang weich aus (A-198)', () => {
     const lauf = intro();
     expect([...lauf.hoerer.keys()].sort()).toEqual(['keydown', 'pointerdown', 'touchstart', 'wheel']);
-    lauf.hoerer.get('touchstart')?.();
-    expect(lauf.klassen.has(INTRO_KLASSE)).toBe(false);
+    lauf.hoerer.get('wheel')?.({ type: 'wheel', target: {} });
     expect(lauf.hoerer.size).toBe(0);
+    expect([...lauf.klassen].sort()).toEqual([AUF_KLASSE, EINSTIEG_KLASSE, INTRO_KLASSE].sort());
+    const ende = lauf.zeitgeber.at(-1)!;
+    expect(ende.ms).toBe(INTRO_ABBRUCH_MS);
+    ende.fn();
+    // Der Hero bleibt bis zum Zeitlimit „fertig“, sonst liefe seine Ladebewegung mitten im Blick von vorn
+    expect([...lauf.klassen]).toEqual([EINSTIEG_KLASSE]);
+    lauf.zeitgeber[0].fn();
+    expect(lauf.klassen.size).toBe(0);
+  });
+
+  it('Antippen des Vorhangs löst keinen Verweis darunter aus; das nächste Antippen wirkt (A-198)', () => {
+    const vorhang = { closest: (s: string) => (s.includes('.sm24-vorhang') && s.includes('.sm24-film-leinwand') ? {} : null) };
+    const klick = () => {
+      const e = { type: 'click', verhindert: 0, preventDefault: () => (e.verhindert += 1), stopPropagation: () => (e.verhindert += 1) };
+      return e;
+    };
+    const lauf = intro();
+    lauf.hoerer.get('pointerdown')?.({ type: 'pointerdown', target: vorhang });
+    expect([...lauf.hoerer.keys()].sort()).toEqual(['click', 'keydown', 'pointerdown']);
+    const erster = klick();
+    lauf.hoerer.get('click')?.(erster);
+    expect(erster.verhindert).toBe(2);
+    expect(lauf.hoerer.size).toBe(0);
+    // Wischen statt Tippen: kein Klick; die nächste Berührung hebt die Sperre auf
+    const gewischt = intro();
+    gewischt.hoerer.get('pointerdown')?.({ type: 'pointerdown', target: vorhang });
+    gewischt.hoerer.get('pointerdown')?.({ type: 'pointerdown', target: {} });
+    expect(gewischt.hoerer.size).toBe(0);
+    // Türen schon offen: Das Antippen trifft die Seite selbst und wirkt sofort
+    const offen = intro();
+    offen.hoerer.get('pointerdown')?.({ type: 'pointerdown', target: { closest: () => null } });
+    expect(offen.hoerer.size).toBe(0);
+  });
+
+  it('endet ohne Berührung nach dem Zeitlimit', () => {
     const still = intro();
     expect(still.zeitgeber).toEqual([{ fn: expect.any(Function), ms: INTRO_ZEITLIMIT_MS }]);
     still.zeitgeber[0].fn();
-    expect(still.klassen.has(INTRO_KLASSE)).toBe(false);
+    expect(still.klassen.size).toBe(0);
+    expect(still.hoerer.size).toBe(0);
   });
 
   it('speichert nichts im Gerät', () => {

@@ -87,6 +87,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-28 · A-198 Eingang: Beim Aufruf von außen steht vor der Startseite ein gerechneter Schlüsselschrank. Die Zeichnung wird
+  Metall, der Schlüssel dreht, die Türen öffnen auf die fertige Seite. Der erste Bildschirm selbst ist unverändert; er steht vom
+  ersten Türspalt an vollständig da, auch auf langsamen Telefonen, und Antippen überspringt nur. Regeln in `DESIGN.md`.
 - 2026-12-27 · A-197 Schau: Startseite und vier Rubrikseiten mit eigenen, fotorealistischen Studioaufnahmen, die sich beim Blättern,
   Ziehen und Wählen bewegen; Abstände im Goldenen Schnitt. Regeln in `DESIGN.md`, Abschnitt „Schau“.
   Live seit Livegang 94 (28.12.2026, main 1f4497b7), Produktion geprüft.

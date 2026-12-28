@@ -1,18 +1,18 @@
 import type { CSSProperties } from 'react';
 
-import { FILMSKRIPT } from '@/lib/start/eingangsfilm';
+import { EINGANGSKRIPT } from '@/lib/start/eingangsfilm';
 
 /*
  * Eingangsvorhang der Startseite (A-176, A-187, neu gefasst in A-198): Vor dem Schlüsselbrett steht der Schlüsselschrank.
- * Bei jedem Einstieg von außen zeichnet sich seine Front in Linien; dann wird die Zeichnung zu Metall, der Schlüssel
- * fährt ein und dreht, acht Riegel ziehen zurück, und beide Türen schwingen auf die echte Seite auf (Film, `FILMSKRIPT`
- * und `public/schau/eingang-1/film.js`). Kommt der Film nicht rechtzeitig oder kann das Gerät ihn nicht zeigen, öffnet
- * die Zeichnung selbst: Kurvenring dreht, Riegel ziehen zurück, die Fuge glüht, die Türen schwingen auf (gut 2 s).
+ * Bei jedem Einstieg von außen steht die Wortmarke da, und die Front zeichnet sich in Linien; dann wird die Zeichnung zu
+ * Metall, der Schlüssel fährt ein und dreht, acht Riegel ziehen zurück, und beide Türen schwingen auf die echte Seite auf
+ * (Film, `EINGANGSKRIPT` und `public/schau/eingang-1/film.js`). Kommt der Film nicht rechtzeitig oder kann das Gerät ihn
+ * nicht zeigen, öffnet die Zeichnung selbst, sobald der erste Bildschirm darunter fertig ist.
  * Die Zeichnung hat dieselben Maße wie das 3D-Modell (`_werkstatt/film/szenen3d/eingang.py`): das Bildfeld in Millimetern,
  * die Teile darin wie im Modell in Zentimetern (`scale(10)`). eingang.css wählt den Maßstab so, dass sie genau auf dem ersten Filmbild liegt.
  * Gesteuert über CSS und die Klasse `sm24-intro`, die `INTROSKRIPT` vor dem ersten Rendern setzt: ohne Klasse (Neu
  * laden, Zurück, Sprung von einer eigenen Seite, „ruhig“, ohne JavaScript) bleibt er unsichtbar und lädt nichts. Eine
- * Berührung, eine Taste oder Scrollen nimmt ihn weg. Rein dekorativ: `aria-hidden`, keine Links, kein Fokus; der
+ * Berührung, eine Taste oder Scrollen blendet ihn aus. Rein dekorativ: `aria-hidden`, keine Links, kein Fokus; der
  * Inhalt darunter steht vollständig im HTML und wird nicht verzögert geladen.
  */
 
@@ -78,7 +78,7 @@ function Szene({ seite }: { seite: 1 | -1 }) {
               <circle cx={7.98} r={0.2} className="sm24-auftakt-ein" style={verzug(480 + i * 40)} />
             </g>
           ))}
-          <circle r={5.96} strokeWidth={1.08} className="sm24-auftakt-ein sm24-auftakt-rand" style={verzug(60)} />
+          <circle r={5.96} strokeWidth={1.08} className="sm24-auftakt-rand" />
           <Kreis r={6.5} ms={80} />
           <Kreis r={5.42} ms={140} />
           <circle r={6.12} strokeWidth={0.24} strokeDasharray="0.03 0.3705" className="sm24-auftakt-ein" opacity={0.7} style={verzug(420)} />
@@ -109,9 +109,8 @@ function Szene({ seite }: { seite: 1 | -1 }) {
         textAnchor={seite < 0 ? 'end' : 'start'}
         textLength={seite < 0 ? 78.9 : 79.5}
         lengthAdjust="spacingAndGlyphs"
-        className="sm24-auftakt-ein font-display font-bold"
+        className="font-display font-bold"
         fill="currentColor"
-        style={verzug(360)}
       >
         {seite < 0 ? (
           'SCHLÜSSEL'
@@ -139,7 +138,7 @@ export function EingangVorhang() {
         </div>
       </div>
       {/* Läuft beim Einlesen des HTML, sonst nie: beim Wechsel innerhalb der Website gibt es keinen Vorhang. */}
-      <script dangerouslySetInnerHTML={{ __html: FILMSKRIPT }} />
+      <script dangerouslySetInnerHTML={{ __html: EINGANGSKRIPT }} />
     </>
   );
 }

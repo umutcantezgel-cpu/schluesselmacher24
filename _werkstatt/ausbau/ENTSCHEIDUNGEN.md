@@ -3906,10 +3906,24 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Durchsicht spielt nicht jeder Browser, und im eigenen Faden ruckelt der Film nicht, während die Seite startet. Keine neue
   Laufzeitbibliothek (G7), keine Änderung an der Sicherheitsrichtlinie, kein Speicher im Gerät (G9).
 - Tempo vor Schau: Der Film lädt mit niedrigem Vorrang und nur, wenn weder „Daten sparen“ noch eine langsame Leitung gemeldet
-  ist. Steht er nach 1,15 s nicht bereit, bricht das Laden ab und die Zeichnung öffnet selbst (gut 2 s). Berührung, Taste oder
-  Scrollen beenden beides sofort; bei „ruhig“ und ohne JavaScript gibt es keinen Eingang.
-- Zeitlimit der Startklasse 4 s → 6,5 s, weil Zeichnung und Film zusammen 4,7 s dauern und die Ladebewegung im Hero danach ausläuft.
+  ist. Steht er nach 1,6 s nicht bereit, bricht das Laden ab und die Zeichnung öffnet selbst. Berührung, Taste oder
+  Scrollen beenden beides; bei „ruhig“ und ohne JavaScript gibt es keinen Eingang.
+- Zeitlimit der Startklasse 4 s → 6,5 s, weil Zeichnung und Film zusammen bis zu 5,5 s dauern.
 - Geändert gegenüber A-187: Türen links und rechts statt Hälften oben und unten; der Profilzylinder im Schnitt entfällt hier (er
   steht weiter unten auf der Startseite als eigene Bühne).
-- Stand 28.12.2026, 08:00: Der Film im Repo ist eine Vorschau in geringer Auflösung (rund 0,4 MB je Datei); die Endfassung
-  rechnet noch und ersetzt sie im selben Ordner. Vorher nicht live stellen: `/schau/*` wird dauerhaft zwischengespeichert.
+- Film in Endfassung (108 Bilder je Format, 30 Bilder je Sekunde): quer 1520 × 800, hoch 720 × 1560; AV1 je rund 1,2 MB, H.264 je
+  rund 1,8 MB, geladen wird nur eine Datei. Gemessen (gedrosselt, 390 × 844): halbe Rechenleistung mit 10 Mbit zeigt den Film
+  (bereit nach 1,5 s); bei einem Viertel der Leistung öffnet die Zeichnung, der erste Bildschirm steht dabei vollständig da.
+- Zweiter Worker (Sicherheitsprüfung in `src/app/kopfzeilen.test.ts`): Der Film läuft aus einer eigenen Datei und bekommt die strenge
+  allgemeine Richtlinie, nicht die erweiterte des KI-Beraters (am Server gemessen). Der Test nennt jetzt genau diese zwei Worker und
+  prüft zusätzlich Adresse, Richtlinie und dass die Datei weder Code nachlädt noch fremde Adressen kennt.
+- Ruhiger Einstieg (Nachtrag 28.12., Wunsch des Nutzers: „wir wollen nicht, dass er sich erschreckt, dass sich auf einmal die
+  Hero-Sektion geändert hat, vor allem an Mobilen“). Drei Funde am gedrosselten Telefon, alle behoben:
+  1. Wer die Animation antippte, landete auf dem Verweis, der unsichtbar darunter lag. Der Klick dieser Berührung verfällt jetzt
+     (auch bei langem Druck), der Vorhang blendet in 320 ms aus; das nächste Antippen wirkt wie immer.
+  2. Die Türen gingen auf, bevor der Hero fertig war: Dinge, Knöpfe und Aktionsleiste kamen einzeln nach. Jetzt warten die Türen
+     auf Bilder und Schriften (höchstens 3,2 s), und der Hero steht vom ersten Spalt an vollständig da.
+  3. Die ersten Zehntelsekunden waren leer und dunkel. Jetzt steht die Wortmarke im ersten Bild.
+- Der Hero selbst ist unverändert: Bildvergleich gegen die Live-Seite bei 390 × 844 und 1440 × 900 ohne einen abweichenden Bildpunkt.
+- Die Dinge am Brett beginnen ihr Pendeln überall aus der Ruhe (vorher sprangen sie beim Start des JavaScripts auf 9 Grad); beim
+  Einstieg schwingen sie im Luftzug der Türen spiegelbildlich nach außen.

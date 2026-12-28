@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { FILMSKRIPT } from '@/lib/start/eingangsfilm';
+import { INTRO_ABBRUCH_MS } from '@/lib/bewegung';
+import { EINGANGSKRIPT } from '@/lib/start/eingangsfilm';
 
 import { EingangVorhang } from './eingang-vorhang';
 
@@ -30,7 +31,7 @@ describe('EingangVorhang (A-176, A-187, A-198)', () => {
     expect(vorhang).toMatch(/^<div aria-hidden="true" class="sm24-vorhang">/);
     expect(vorhang).not.toMatch(/<a |<button|tabindex|<title/);
     expect(vorhang.replace(/<[^>]+>/g, '')).toBe('SCHLÜSSELMACHER24');
-    expect(skript).toBe(`${FILMSKRIPT}</script>`);
+    expect(skript).toBe(`${EINGANGSKRIPT}</script>`);
   });
 
   it('zwei Türen, jede mit ihrer Hälfte der Front; die Mitte der Zeichnung liegt auf der Fuge', () => {
@@ -109,18 +110,28 @@ describe('EingangVorhang (A-176, A-187, A-198)', () => {
     }
   });
 
-  it('der Film liegt über der Zeichnung und gibt darunter die Seite frei (A-198)', () => {
+  it('der Film liegt über der Zeichnung (A-198)', () => {
     const leinwand = css.match(/\n {2}\.sm24-film-leinwand \{[^}]*\}/)?.[0];
-    for (const regel of ['position: fixed;', 'inset: 0;', 'z-index: 81;', 'object-fit: cover;', 'pointer-events: none;']) expect(leinwand).toContain(regel);
-    // Zeichnung und Deckung verschwinden, nachdem das Metall sie zudeckt, und bevor sich die Türen im Film öffnen
-    expect(css).toMatch(/:root\.sm24-film \{\n {4}--vorhang-loesen: 9s;\n {4}--vorhang-heben: 2\.4s;\n {2}\}/);
-    expect(css).toMatch(/\.sm24-film-leinwand\[data-weg\] \{\n {4}opacity: 0;/);
+    for (const regel of ['position: fixed;', 'inset: 0;', 'z-index: 81;', 'object-fit: cover;']) expect(leinwand).toContain(regel);
   });
 
-  it('verschiebt die Ladebewegung von Hero und Kacheln, solange der Vorhang läuft', () => {
-    expect(css).toContain(
-      ":root.sm24-intro[data-bewegung='an'] .sm24-nach-vorhang :is(.sm24-reveal, .sm24-maske-wort, .sm24-draw, .sm24-kachel-ein) {",
+  it('die Wortmarke steht ab dem ersten Bild, sie blendet nicht ein (A-198)', () => {
+    for (const text of vorhang.match(/<text [^>]*>/g) ?? []) expect(text).not.toMatch(/sm24-auftakt-ein|style=/);
+  });
+
+  it('eine Berührung blendet Vorhang, Film und Deckung zusammen aus (A-198)', () => {
+    const blende = css.match(/\n {2}:root\.sm24-auf[^{]*\{\n {4}opacity: 0;/)?.[0];
+    for (const teil of ['.sm24-vorhang', '.sm24-film-leinwand', 'body::before', 'body::after']) expect(blende).toContain(teil);
+    const dauern = [...css.matchAll(/transition: opacity (\d+)ms/g)].map((m) => Number(m[1]));
+    expect(dauern).toEqual([320, 320, 320]);
+    // Er geht erst weg, wenn nichts mehr von ihm zu sehen ist
+    expect(INTRO_ABBRUCH_MS).toBeGreaterThan(320);
+  });
+
+  it('der Hero steht beim Einstieg fertig hinter den Türen, auch nach einer Berührung und nach dem Zeitlimit (A-198)', () => {
+    expect(css).toMatch(
+      /:root\.sm24-einstieg\[data-bewegung='an'\] :is\(\.sm24-nach-vorhang :is\(\.sm24-reveal, \.sm24-maske-wort, \.sm24-draw, \.sm24-kachel-ein\), \.sm24-leiste-ein\) \{\n {4}animation-delay: -9s;/,
     );
-    expect(css).toContain('animation-delay: calc(var(--sm24-delay, 0s) + var(--vorhang-verzug));');
+    expect(css).not.toContain('--vorhang-verzug');
   });
 });

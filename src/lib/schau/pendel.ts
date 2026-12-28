@@ -33,3 +33,11 @@ export function pendle(p: Pendel, dt: number): boolean {
 export function stoss(p: Pendel, pxJeMs: number): void {
   p.tempo -= Math.max(-150, Math.min(150, pxJeMs * 62));
 }
+
+/**
+ * Luftzug vor dem Brett: Alles hängt still und schwingt sanft nach außen an, die linke Seite nach links, die rechte nach
+ * rechts. `lage` läuft von -1 (ganz links) bis 1 (ganz rechts); in der Mitte entscheidet `gerade` über die Richtung.
+ */
+export function luftzug(p: Pendel, lage: number, gerade: boolean): void {
+  p.tempo -= 30 * lage + (gerade ? 7 : -7);
+}

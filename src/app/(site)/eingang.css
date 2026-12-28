@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Eingangsvorhang der Startseite (A-176, A-187, neu gefasst in A-198; `EingangVorhang`, `INTROSKRIPT`, `FILMSKRIPT`).
+   Eingangsvorhang der Startseite (A-176, A-187, neu gefasst in A-198; `EingangVorhang`, `INTROSKRIPT`, `EINGANGSKRIPT`).
    Ablauf mit Film: Die Front des Schlüsselschranks zeichnet sich (0–0,75 s), dann legt sich der Film deckungsgleich
-   darüber (`sm24-film`, 3,8 s): Metall, Schlüssel, Drehung, Riegel, Türen. Ohne Film öffnet die Zeichnung selbst: Kern,
-   Kurvenring und Riegel (1,2–1,55 s), die Fuge glüht, ab 1,55 s schwingen beide Türen nach vorn auf (750 ms).
-   Die Ladebewegung im Hero und in den Kacheln (`.sm24-nach-vorhang`) und die Aktionsleiste warten so lange; mit Film
-   setzt das Skript `--vorhang-verzug` auf den Augenblick, in dem die Seite im Türspalt erscheint.
-   Ohne `html.sm24-intro` ist der Vorhang nicht da; jede Berührung nimmt die Klasse und damit den Vorhang sofort weg.
+   darüber (3,8 s): Metall, Schlüssel, Drehung, Riegel, Türen. Ohne Film öffnet die Zeichnung selbst: Kern,
+   Kurvenring und Riegel (ab 1,2 s), die Fuge glüht, dann schwingen beide Türen nach vorn auf (750 ms).
+   Ruhiger Einstieg: Die Wortmarke steht ab dem ersten Bild, die Türen warten, bis der Hero dahinter fertig ist (Bilder
+   und Schriften, höchstens 3,2 s), und er steht dann vollständig da, ohne eigene Ladebewegung (`sm24-einstieg`).
+   Ohne `html.sm24-intro` ist der Vorhang nicht da; jede Berührung blendet ihn weich aus (`sm24-auf`).
    Compositor zuerst (A-177): Die Türen bewegen sich nur per transform; `visibility` folgt als eigene Stufe am Ende.
    Die Zeichnung selbst ist ein Signaturmoment (Linien zeichnen sich per stroke-dashoffset).
    ========================================================================== */
@@ -14,7 +14,6 @@
     --vorhang-loesen: 1.2s;
     --vorhang-heben: 1.55s;
     --vorhang-dauer: 750ms;
-    --vorhang-verzug: 1.7s;
   }
 
   .sm24-vorhang {
@@ -28,6 +27,7 @@
     z-index: 80;
     container-type: size;
     animation: sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;
+    transition: opacity 320ms var(--kurve-standard);
   }
 
   /* Zwei Türen, die Fuge genau in der Mitte. Nur sie sind dunkle Fläche (`flaeche-dunkel`); der Vorhang selbst ist
@@ -72,6 +72,14 @@
     bottom: 0;
     z-index: 79;
     background-color: oklch(var(--surface-ink));
+    transition: opacity 320ms var(--kurve-standard);
+  }
+
+  /* Berührung: Alles blendet zusammen aus, darunter steht der fertige Hero (INTROSKRIPT) */
+  :root.sm24-auf :is(.sm24-vorhang, .sm24-film-leinwand),
+  :root.sm24-auf body::before,
+  :root.sm24-auf body::after {
+    opacity: 0;
   }
 
   :where(:root.sm24-intro[data-bewegung='an']) body::before {
@@ -93,14 +101,8 @@
   }
 
   /* Film: Die Leinwand liegt über der Zeichnung; der Spieler zieht das Metall vom Schloss aus über die Linien. Die
-     Zeichnung bleibt dabei stehen und verschwindet mit der Deckung unter dem Film, gut eine halbe Sekunde, bevor sich
-     dessen Türen öffnen (3,15 s gegen frühestens 0,75 + 0,24 + 2,36 s). Beide Zeiten zählen ab dem Beginn der Seite:
-     Eine geänderte Verzögerung verschiebt laufende Animationen, sie beginnen nicht neu. */
-  :root.sm24-film {
-    --vorhang-loesen: 9s;
-    --vorhang-heben: 2.4s;
-  }
-
+     Zeichnung bleibt dabei stehen und verschwindet mit der Deckung unter dem Film, bevor sich dessen Türen öffnen
+     (EINGANGSKRIPT setzt die Zeiten). Eine geänderte Verzögerung verschiebt laufende Animationen, sie beginnen nicht neu. */
   .sm24-film-leinwand {
     position: fixed;
     inset: 0;
@@ -108,12 +110,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    pointer-events: none;
-    transition: opacity 180ms linear;
-  }
-
-  .sm24-film-leinwand[data-weg] {
-    opacity: 0;
+    transition: opacity 320ms var(--kurve-standard);
   }
 
   /* Der Fluchtpunkt liegt in der Bildmitte (Versatz um die eigene Breite), sonst schöbe sich jede Tür zuerst über die
@@ -268,12 +265,10 @@
     to { transform: scaleY(1); opacity: 1; }
   }
 
-  /* Ladebewegung darunter wartet, bis der Vorhang aufgeht */
-  :root.sm24-intro[data-bewegung='an'] .sm24-nach-vorhang :is(.sm24-reveal, .sm24-maske-wort, .sm24-draw, .sm24-kachel-ein) {
-    animation-delay: calc(var(--sm24-delay, 0s) + var(--vorhang-verzug));
-  }
-
-  :root.sm24-intro[data-bewegung='an'] .sm24-leiste-ein {
-    animation-delay: calc(250ms + var(--vorhang-verzug));
+  /* Der Hero steht beim Einstieg fertig hinter den Türen: Seine Ladebewegung gilt als längst abgelaufen. Die Klasse
+     bleibt nach einer Berührung bis zum Zeitlimit; danach sind auch die gewöhnlichen Verzögerungen vorbei, es beginnt
+     nichts von vorn. */
+  :root.sm24-einstieg[data-bewegung='an'] :is(.sm24-nach-vorhang :is(.sm24-reveal, .sm24-maske-wort, .sm24-draw, .sm24-kachel-ein), .sm24-leiste-ein) {
+    animation-delay: -9s;
   }
 }
