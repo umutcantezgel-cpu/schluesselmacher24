@@ -23,12 +23,12 @@ def tuer(art):
         breit = art == 'haustuer'
         studio('studio_small_09', 0, .42); softbox((-9, -11, 9), (0, 0, 0), 1500, 8, 9, verlauf='schraeg'); softbox((7, -10, -4), (0, 0, 0), 150, 2, 9, farbe=(1, .84, .64))
         edel, dunkel = M['stahl'], M['kunststoff']
-        edel = foto.metall('edel', (.66, .66, .655), .27, schliff='X', fein=5.0, kante=.008, finger=.12, kratzer=.12)
+        edel = foto.metall('edel', (.80, .575, .285) if art == 'keller' else (.66, .66, .655), .27, schliff='X', fein=5.0, kante=.008, finger=.12, kratzer=.12)
         holz = dict(buero=lambda: foto.scanstoff('eiche', 'Wood049', (.21, .21, .13), hell=.95, tiefe=.16, abstand=.01, dreh=(0, math.pi / 2, 0), rau=.8),
                     haustuer=lambda: foto.lack('nacht', (.010, .024, .078), .34, welle=.05, kante=.012, klar=.35),
                     werkstatt=lambda: foto.scanstoff('zink', 'Metal061B', .22, hell=.62, tiefe=.25, abstand=.01),
                     lager=lambda: foto.lack('grau', (.200, .225, .245), .42, welle=.16, kante=.012, klar=.1),
-                    keller=lambda: foto.scanstoff('weiss', 'PaintedPlaster017', .16, hell=1.25, tiefe=.35, abstand=.02))[art]()
+                    keller=lambda: foto.lack('weiss', (.60, .59, .55), .46, welle=.30, kante=.012, klar=.08))[art]()
         zarge = {'buero': holz, 'keller': holz}.get(art) or foto.lack('zarge', {'haustuer': (.010, .024, .078), 'werkstatt': (.13, .14, .15), 'lager': (.085, .095, .11)}[art], .42, kante=.012, klar=.1)
         teile = []
         blatt = quader('blatt', -8, KANTE, 0, .45, -9, 9, holz, .018)
@@ -46,8 +46,8 @@ def tuer(art):
             if art in ('werkstatt', 'lager'): schild = flach('schild', rund(.46, 2.55, .10 if art == 'lager' else .23, 0, -.32, 20).difference(lochform()), -.09, 0, dunkel if art == 'werkstatt' else edel, .03, 4); teile.append(schild)
             else:
                 teile.append(flach('ros1', Point(0, 0).buffer(.27, quad_segs=40), -.09, 0, edel, .025, 4)); teile.append(flach('ros2', rund(.54, .66, .27, 0, -.78, 24).difference(lochform()), -.09, 0, edel, .025, 4))
-            mat = dunkel if art == 'werkstatt' else M['messing'] if art == 'keller' else edel
-            griff = rohr('griff', [(0, 0, 0), (0, -.50, 0), (0, -.60, 0), (-.12, -.60, 0), (-1.18, -.60, 0), (-1.24, -.60, 0), (-1.24, -.50, 0), (-1.24, -.36, 0)][: 8 if art != 'keller' else 5], .100, mat); teile.append(griff)
+            mat = dunkel if art == 'werkstatt' else edel
+            griff = rohr('griff', [(0, 0, 0), (0, -.50, 0), (0, -.60, 0), (-.12, -.60, 0), (-1.18, -.60, 0), (-1.24, -.60, 0), (-1.24, -.50, 0), (-1.24, -.36, 0)], .100, mat); teile.append(griff)
         # Zylinder und Schlüssel im Maßstab 1:10 (Modelle sind in cm gebaut)
         z = gruppe('zyl', *[o for o in bau.halbzylinder('zz', {**M, 'nickel_glatt': M['nickel_rein']}, 3.1, -1)]); s = foto.schluessel('key', M); dreher = gruppe('dreher', s, z.children[1]); dreher.parent = z
         z.scale = (.1,) * 3; z.rotation_euler = (0, 0, math.pi / 2); z.location = (0, .31 - .13, -.72); teile.append(z)
