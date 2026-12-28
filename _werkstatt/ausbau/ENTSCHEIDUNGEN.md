@@ -3977,3 +3977,8 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   beim nächsten Start fort. Jede fertige Folge wird sofort verpackt und auf dem Arbeitsbranch gesichert.
 - `Permissions-Policy` ohne `interest-cohort` und `browsing-topics`: Beide Funktionen sind aus Chromium entfernt; Fassung 159 meldet
   sie bei jedem Aufruf als unbekannt in der Konsole. Alle übrigen Sperren bleiben.
+- Beim Ansehen gefunden und behoben: Auf niedrigen Telefonen (bis etwa 700 px) lag „Symbolbild“ auf dem Link „Zylinder nach Maß“, weil
+  das Textfeld der Schloss-Bühne mitschrumpfte. Es behält jetzt seine Höhe, den Rest bekommt der Film. Auf niedrigen Laptop-Fenstern (bis
+  760 px) steht die Überschrift über dem Autoschlüssel in einer Zeile; der Film ist dort rund 300 statt 197 px hoch, und „Transponder“ und
+  „Platine mit Sender“ überdecken sich nicht mehr. Geprüft in acht Bildschirmgrößen an je zehn Stellen: nichts überdeckt.
+- Erste fertige Folge: Schloss am Telefon mit 151 statt 28 Bildern in 1080 statt 800 px Breite (AV1 1.089 KB, H.264 1.690 KB).

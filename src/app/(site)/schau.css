@@ -315,7 +315,10 @@
 :where(:root[data-bewegung='an']) .sm24-halt-texte {
   position: relative;
   display: block;
+  /* Vier Zeilen Aussage und Wege, darunter die Zeile „Symbolbild“: Das Textfeld schrumpft nie, den Rest bekommt der Film */
+  flex: none;
   height: 15.5rem;
+  margin-top: var(--g0);
 }
 
 :where(:root[data-bewegung='an']) .sm24-halt-texte > * {
@@ -346,6 +349,22 @@
 @media (min-width: 768px) {
   :where(:root[data-bewegung='an']) .sm24-halt {
     --unten: 0rem;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-halt-texte {
+    flex: 0 1 auto;
+    margin-top: var(--g1);
+  }
+}
+
+/* Sehr niedrige Telefone: kleinere Zeile, damit der Film groß bleibt */
+@media (max-width: 767.98px) and (max-height: 600px) {
+  :where(:root[data-bewegung='an']) .sm24-halt-texte {
+    height: 11.75rem;
+  }
+
+  .sm24-halt-texte .sm24-plakat {
+    font-size: 1.625rem;
   }
 }
 
@@ -547,6 +566,19 @@
   }
   :where(:root[data-bewegung='an']) .sm24-weg-auto .sm24-auto-feld {
     width: min(94cqw, 200cqh);
+  }
+}
+
+/* Niedrige Fenster, etwa am Laptop: Überschrift in einer Zeile, damit der Schlüssel groß bleibt und die Namen Platz haben */
+@media (min-width: 1024px) and (max-height: 760px) and (orientation: landscape) {
+  :where(:root[data-bewegung='an']) .sm24-weg-auto .sm24-auto-kopf {
+    padding-top: var(--g0);
+  }
+  :where(:root[data-bewegung='an']) .sm24-auto-kopf .sm24-plakat {
+    font-size: 2.618rem;
+  }
+  :where(:root[data-bewegung='an']) .sm24-auto-kopf .sm24-mitte p {
+    margin-top: 0.618rem;
   }
 }
 
