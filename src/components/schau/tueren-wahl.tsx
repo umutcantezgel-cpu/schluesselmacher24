@@ -108,7 +108,7 @@ export function TuerenWahl() {
       <ul ref={ref} aria-live="polite" className="sm24-tueren">
         {TUEREN.map((t, i) => (
           <li key={t.name} data-mitte={t.name === 'Haustür' || undefined} className="sm24-tuer">
-            <FilmLeinwand folge={t.folge} handRef={haende[i]} standbild={1} selbstGefuehrt className="sm24-tuer-bild" />
+            <FilmLeinwand folge={t.folge} handRef={haende[i]} standbild={1} selbstGefuehrt weich={false} className="sm24-tuer-bild" />
             <p className="text-body text-foreground">
               <span className="font-bold">{t.name}</span> <span className="block text-small text-foreground-muted">{offen(t.name) ? 'geht auf' : 'bleibt zu'}</span>
             </p>

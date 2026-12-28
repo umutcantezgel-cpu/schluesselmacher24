@@ -77,10 +77,18 @@ export function BrettSchwung({ children, className }: { children: ReactNode; cla
     const blaettert = () => {
       const weg = window.scrollY - hoehe;
       hoehe = window.scrollY;
-      if (flaeche.getBoundingClientRect().bottom < 0 || Math.abs(weg) < 2) return;
+      if (Math.abs(weg) < 2) return;
       pendel.forEach((p, i) => stoss(p, (weg / 90) * (i % 2 ? 1 : -1) * 0.5));
       wecke();
     };
+    // Nur solange das Brett im Bild ist: Weiter unten kostet es beim Blättern nichts (A-200).
+    const sicht = new IntersectionObserver(([e]) => {
+      window.removeEventListener('scroll', blaettert);
+      if (!e.isIntersecting) return;
+      hoehe = window.scrollY;
+      window.addEventListener('scroll', blaettert, { passive: true });
+    });
+    sicht.observe(flaeche);
     const fokus = (e: FocusEvent) => {
       const ziel = (e.target as Element).closest<HTMLElement>('[data-haengt]');
       const i = dinge.findIndex((d) => ziel?.contains(d));
@@ -90,10 +98,10 @@ export function BrettSchwung({ children, className }: { children: ReactNode; cla
     };
     flaeche.addEventListener('pointermove', zeigt);
     flaeche.addEventListener('focusin', fokus);
-    window.addEventListener('scroll', blaettert, { passive: true });
     return () => {
       cancelAnimationFrame(bild);
       nichtMehrWarten();
+      sicht.disconnect();
       flaeche.removeEventListener('pointermove', zeigt);
       flaeche.removeEventListener('focusin', fokus);
       window.removeEventListener('scroll', blaettert);

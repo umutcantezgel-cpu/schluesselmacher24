@@ -29,14 +29,15 @@ def bild(pfad):
     return (np.clip(np.concatenate([rgb, np.repeat(maske[..., None], 3, 2)]), 0, 1) * 255 + .5).astype(np.uint8)
 
 
-def kodiere(roh, b, h, art, guete, ordner):
+def kodiere(roh, b, h, art, guete, ordner, gruppe=999):
+    """Kodiert die Rohbilder; alle `gruppe` Bilder steht ein Vollbild, mit dem ein Spieler neu beginnen kann."""
     ein = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{b}x{h}', '-r', str(TAKT), '-i', roh, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', *FARBRAUM]
     if art == 'av1':
-        aus = os.path.join(ordner, 'x.ivf'); subprocess.run([*ein, '-c:v', 'libsvtav1', '-preset', os.environ.get('SVT', '3'), '-crf', str(guete), '-g', '999', '-svtav1-params', 'tune=0:film-grain=0:enable-qm=1:qm-min=0:scd=0', aus], check=True, stderr=subprocess.DEVNULL)
+        aus = os.path.join(ordner, 'x.ivf'); subprocess.run([*ein, '-c:v', 'libsvtav1', '-preset', os.environ.get('SVT', '3'), '-crf', str(guete), '-g', str(gruppe), '-svtav1-params', 'tune=0:film-grain=0:enable-qm=1:qm-min=0:scd=0' + (':irefresh-type=2' if gruppe < 999 else ''), aus], check=True, stderr=subprocess.DEVNULL)
         d = open(aus, 'rb').read(); i, t = struct.unpack('<H', d[6:8])[0], []
         while i < len(d): n = struct.unpack('<I', d[i:i + 4])[0]; t.append(d[i + 12:i + 12 + n]); i += 12 + n
         return t, 'av01.0.12M.08'
-    aus = os.path.join(ordner, 'x.264'); subprocess.run([*ein, '-c:v', 'libx264', '-preset', 'veryslow', '-crf', str(guete), '-profile:v', 'high', '-level', '4.2', '-bf', '0', '-refs', '4', '-g', '999', '-sc_threshold', '0', '-x264-params', 'aud=1:aq-mode=3', aus], check=True)
+    aus = os.path.join(ordner, 'x.264'); subprocess.run([*ein, '-c:v', 'libx264', '-preset', 'veryslow', '-crf', str(guete), '-profile:v', 'high', '-level', '4.2', '-bf', '0', '-refs', '4', '-g', str(gruppe), '-sc_threshold', '0', '-x264-params', 'aud=1:aq-mode=3', aus], check=True)
     d = open(aus, 'rb').read(); s = [m.start() for m in re.finditer(b'\x00\x00\x00\x01\x09', d)]
     return [d[x:y] for x, y in zip(s, s[1:] + [len(d)])], 'avc1.64002A'
 

@@ -10,16 +10,18 @@ export function schwebeWarten(breite: number, hoehe: number, y: number, seitenho
 }
 
 /**
- * Liegt ein schwebender Knopf auf einem Knopf der Seite? Geprüft an beiden Kanten, oben, mittig und unten; das trifft
- * jeden Knopf ab 44 px Höhe. Der WhatsApp-Knopf lässt sich verschieben, darum zählt seine wirkliche Lage (A-197).
+ * Liegt ein schwebender Knopf auf einem Knopf der Seite? Der WhatsApp-Knopf lässt sich verschieben, darum zählt seine
+ * wirkliche Lage (A-197). Verglichen werden nur Rechtecke: Das läuft beim Blättern mit, und die Suche nach allem, was
+ * unter einem Punkt liegt (`elementsFromPoint`), brauchte dort am Telefon über ein Drittel der Zeit (A-200).
  */
 export function schwebeVerdecktKnopf(): boolean {
-  return [...document.querySelectorAll('[data-schwebend]')].some((knopf) => {
-    const r = knopf.getBoundingClientRect();
-    return [r.left + 1, r.right - 1].some((x) =>
-      [r.top + 1, (r.top + r.bottom) / 2, r.bottom - 1].some((y) =>
-        document.elementsFromPoint(x, y).some((e) => e.closest('main :is(a, button).rounded-knopf')),
-      ),
+  const schwebend = [...document.querySelectorAll('[data-schwebend]')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
+  if (!schwebend.length) return false;
+  return [...document.querySelectorAll('main :is(a, button).rounded-knopf')].some((knopf) => {
+    const k = knopf.getBoundingClientRect();
+    return (
+      schwebend.some((r) => k.left < r.right && k.right > r.left && k.top < r.bottom && k.bottom > r.top) &&
+      (knopf.checkVisibility?.({ visibilityProperty: true }) ?? true)
     );
   });
 }

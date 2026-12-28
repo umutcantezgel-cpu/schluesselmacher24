@@ -66,13 +66,19 @@ function useErsterBildschirm(pfad: string) {
   useLayoutEffect(() => {
     const html = document.documentElement;
     let bild = 0;
+    let uhr = 0;
+    /** Zehnmal je Sekunde genügt; in jedem Bild kostete es beim Blättern spürbar Zeit (A-200). */
+    const weiche = () => {
+      uhr = 0;
+      html.toggleAttribute('data-schwebe-weicht', window.innerWidth < SCHWEBE_GRENZE_PX && schwebeVerdecktKnopf());
+    };
     const pruefen = (y: number) => {
       bild = 0;
       html.toggleAttribute(
         'data-schwebe-warten',
         schwebeWarten(window.innerWidth, window.innerHeight, y, html.scrollHeight),
       );
-      html.toggleAttribute('data-schwebe-weicht', window.innerWidth < SCHWEBE_GRENZE_PX && schwebeVerdecktKnopf());
+      uhr ||= window.setTimeout(weiche, 100);
     };
     const planen = () => {
       if (!bild) bild = requestAnimationFrame(() => pruefen(window.scrollY));
@@ -84,6 +90,7 @@ function useErsterBildschirm(pfad: string) {
     window.addEventListener('resize', planen);
     return () => {
       cancelAnimationFrame(bild);
+      clearTimeout(uhr);
       window.removeEventListener('scroll', planen);
       window.removeEventListener('resize', planen);
       html.removeAttribute('data-schwebe-warten');

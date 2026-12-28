@@ -196,13 +196,20 @@ Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt;
   den Zeiger, sichtbar erst, wenn das große Bild geladen ist. Symbolbilder und Zeichnungen bekommen keine Lupe.
 
 ## Schau (A-197)
-Studioaufnahmen aus der eigenen 3D-Werkstatt (`_werkstatt/film/szenen3d`), als Einzelbilder vorgerechnet. Bausteine in
-`src/components/schau`, Maße in `src/app/(site)/schau.css`, Bilder in `public/schau/<Fassung>` (`src/lib/schau/folgen.ts`).
+Studioaufnahmen aus der eigenen 3D-Werkstatt (`_werkstatt/film/szenen3d`), vorgerechnet. Bausteine in `src/components/schau`,
+Maße in `src/app/(site)/schau.css`. Gespielt werden Filme aus `public/schau/spule-1` (Verpackung: `packen_spule.py`); Standbilder und
+Ersatz sind die Einzelbilder in `public/schau/v1` (`src/lib/schau/folgen.ts`).
 - **Goldener Schnitt:** Abstände in der Reihe 1 · 1,618 · 2,618 · 4,236 · 6,854 rem (`--g0` bis `--g4`); eine Bühne teilt
   sich 61,8 zu 38,2 (Film und Aussage, Bildfeld und Textfeld), die fünf Türen 1 : 1 : 1,618 : 1 : 1. Alles steht auf der
   Mittelachse (`.sm24-mitte`); die eine Zeile, die den Bildschirm trägt, ist das Plakat (`.sm24-plakat`).
 - **Nichts wird verdeckt:** Kein Text liegt auf einem Motiv. Der Halt rechnet Seitenkopf und Aktionsleiste ab (`--frei`),
   die Filme laufen in die Fläche aus und bleiben ganz im Bild.
+- **Erster Bildschirm (A-199):** Am Telefon stehen alle sechs Wege mit Namen über der Aktionsleiste. Die Dinge richten sich nach der
+  freien Höhe (`--stueck`), der Name ist ein helles Schild von mindestens 44 px, ein Satz sagt, was zu tun ist. Geprüft wird bei
+  echten Browserhöhen (402 × 730, 390 × 664, 375 × 553), nicht bei der Gerätehöhe.
+- **Flüssig auf schwachen Geräten (A-200):** Dekodiert und gemalt wird im eigenen Rechenfaden (`spule.ts`); der Hauptfaden schickt nur
+  die Stelle. Beim Blättern rechnet nichts in jedem Bild, was auch seltener geht: keine Maske über bewegten Flächen (Verlauf in der
+  Flächenfarbe), kein `elementsFromPoint`, React nur bei einem Stationswechsel. Neue Filme heißen neuer Ordner (`spule-2`).
 - **Je Seite eine Bühne, nie zweimal dieselbe:** Startseite Schlüsselbrett, Schloss, Autoschlüssel, Türen und Werkbank;
   Schlüssel nach Code das Schloss; Autoschlüssel der Aufbau; Schließanlagen die Türen; Schlüssel nach Vorlage die
   Werkbank. Jede bewegt sich anders: pendeln, blättern, wählen, ziehen.

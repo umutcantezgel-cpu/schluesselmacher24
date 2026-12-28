@@ -3927,3 +3927,34 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Der Hero selbst ist unverändert: Bildvergleich gegen die Live-Seite bei 390 × 844 und 1440 × 900 ohne einen abweichenden Bildpunkt.
 - Die Dinge am Brett beginnen ihr Pendeln überall aus der Ruhe (vorher sprangen sie beim Start des JavaScripts auf 9 Grad); beim
   Einstieg schwingen sie im Luftzug der Türen spiegelbildlich nach außen.
+- Livegang 95 (2026-12-28, 11:06): Freigabe des Nutzers im Chat mit dem vorgeschriebenen Satz, genau ein Deployment von main f9340cf8.
+  Produktion: Sitemap 234 Pfade, 241 Seiten und 1.083 Beträge unverändert, robots.txt gleich, CI grün, keine Laufzeitfehler,
+  Kundenwege bestanden (F-08 wie bei Livegang 94 im direkten Test). Der Eingangsfilm startet ab 30 Mbit in 9 von 9 Läufen.
+
+## A-199 Erster Bildschirm am Telefon: alles auf einen Blick (2026-12-28, Orchestrator)
+- Anlass: Foto des Nutzers vom iPhone (Safari, 402 Punkte breit): Die zweite Reihe am Schlüsselbrett lag unter der Aktionsleiste, die
+  Namen fehlten, „man weiß gar nicht, was man hier soll“. Ursache: Größen aus der Breite gerechnet und nur bei 390 × 844 geprüft; mit
+  den Leisten des Browsers bleiben am selben Telefon rund 730 Punkte Höhe.
+- Lösung: Die Dinge richten sich nach der freien Höhe (`--stueck` in `schau.css`). Alle sechs Wege mit Namen stehen über der
+  Aktionsleiste. Der Name ist am Telefon ein helles Schild von 44 px Höhe, darüber steht „Tippen Sie auf das, was Sie brauchen.“
+- Gemessen in zwölf Größen von 320 × 568 bis 1440 × 900: letztes Schild 11 bis 14 px über der Aktionsleiste, nichts abgeschnitten,
+  Überschrift einzeilig, kein seitliches Scrollen. Am Tablet hochkant stehen jetzt ebenfalls alle sechs Namen im ersten Bildschirm.
+  Am Rechner unverändert.
+- Künftig gilt für den ersten Bildschirm: immer bei echten Browserhöhen prüfen (402 × 730, 390 × 664, 375 × 553), nicht nur bei der
+  Höhe des Geräts.
+
+## A-200 Bühnen beim Blättern: eigener Rechenfaden, echte Filme (2026-12-28, Orchestrator)
+- Auftrag des Nutzers: „optimiere maximal die Performance der Scroll-Animation der 3D-Objekte … auf einem Toaster laufen können, aber
+  noch mit besserer Qualität“ und „keine Ruckler“.
+- Ursachen, gemessen bei sechsfach gebremstem Prozessor: (1) Die Schwebeknöpfe suchten in jedem Bild mit `elementsFromPoint` nach
+  Knöpfen darunter, am Telefon über ein Drittel der Zeit. (2) Einzelbilder wurden auf dem Hauptfaden entpackt und gemalt. (3) Eine
+  CSS-Maske über der bewegten Leinwand musste in jedem Bild neu gerechnet werden.
+- Lösung: Die Bühnen sind jetzt Filme mit einem Vollbild je fünf Bilder. Ein gemeinsamer Rechenfaden (`public/schau/spule-1/spule.js`)
+  lädt, dekodiert über den Videobaustein des Geräts und malt; er hält höchstens acht fertige Bilder und läuft dem Finger weich nach. Der
+  Hauptfaden schickt nur noch die Stelle. Die Schwebeknöpfe vergleichen Rechtecke, zehnmal je Sekunde. Verläufe statt Masken.
+- Ohne WebCodecs oder bei einem Fehler laufen die bisherigen Einzelbilder weiter (`film.ts`), ohne JavaScript steht das Standbild.
+- Gemessen am gebauten Stand, 390 × 664, sechsfach gebremst: Schloss 24–26 → 56–57 Bilder je Sekunde, Autoschlüssel 21–23 → 57–59,
+  Ruckler beim Autoschlüssel 34–42 → 0–1. Am Rechner (1440 × 900) 25–41 → 55–59. Vor- und rückwärts wird jedes Filmbild gemalt.
+- Dritter Worker (`src/app/kopfzeilen.test.ts`): eigene Datei, dieselbe strenge Richtlinie wie der Eingangsfilm, kein nachgeladener
+  Code, keine fremde Adresse. Der Test nennt jetzt genau diese drei und prüft beide Dateien.
+- Keine neue Laufzeitbibliothek (G7), kein Speicher im Gerät (G9), Sicherheitsrichtlinie unverändert.

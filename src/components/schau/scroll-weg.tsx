@@ -34,7 +34,7 @@ export interface ScrollWegProps {
 
 /**
  * B-73 · Weg zum Film (A-197): Bei Bewegung „an“ bleibt der Halt stehen, während man durch die Länge des Weges blättert;
- * die Stelle geht weich an den Film. Bei „ruhig“ und ohne JavaScript ist es ein gewöhnlicher Abschnitt: Standbild und
+ * die Stelle geht an den Film, der ihr weich nachläuft (`spule.js`, A-200). Bei „ruhig“ und ohne JavaScript ist es ein gewöhnlicher Abschnitt: Standbild und
  * alle Texte untereinander (schau.css). `data-haelt` steht, solange der Halt den Bildschirm füllt: Dann treten die
  * Schwebeknöpfe auf Telefon und Tablet zurück (E-18, globals.css).
  */
@@ -48,20 +48,20 @@ export function ScrollWeg({ handRef, stationen, laenge = 4, className, children 
     const weg = ref.current;
     if (!weg || bewegung !== 'an') return undefined;
     let bild = 0;
-    let stelle = -1;
-    const ziel = () => {
-      const { top, height } = weg.getBoundingClientRect();
-      setHaelt(haeltAn(top, top + height, window.innerHeight));
-      return Math.min(1, Math.max(0, -top / Math.max(1, height - window.innerHeight)));
-    };
+    let vorher = '';
     const folge = () => {
       bild = 0;
-      const soll = ziel();
-      stelle = stelle < 0 ? soll : stelle + (soll - stelle) * 0.22;
-      if (Math.abs(soll - stelle) < 0.0015) stelle = soll;
+      const { top, height } = weg.getBoundingClientRect();
+      const stelle = Math.min(1, Math.max(0, -top / Math.max(1, height - window.innerHeight)));
       handRef.current?.(stelle);
-      setStation(stationAn(stelle, stationen));
-      if (stelle !== soll) bild = requestAnimationFrame(folge);
+      // React rechnet nur, wenn eine Station wechselt oder die Bühne ein- und ausrastet, nicht in jedem Bild.
+      const nummer = stationAn(stelle, stationen);
+      const steht = haeltAn(top, top + height, window.innerHeight);
+      const stand = `${nummer} ${steht}`;
+      if (stand === vorher) return;
+      vorher = stand;
+      setStation(nummer);
+      setHaelt(steht);
     };
     const wecke = () => {
       bild ||= requestAnimationFrame(folge);

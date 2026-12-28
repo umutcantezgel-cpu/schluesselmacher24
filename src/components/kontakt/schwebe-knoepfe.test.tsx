@@ -66,16 +66,20 @@ describe('Schwebeknöpfe: Wartezustand im ersten Bildschirm (A-177)', () => {
     expect(wartet()).toBe(false);
   });
 
-  it('weichen nur einem Knopf der Seite aus, nicht Text, Karten oder sich selbst (A-197)', () => {
+  it('weichen nur einem sichtbaren Knopf der Seite aus, nicht Text, Karten oder sich selbst (A-197, A-200)', () => {
     document.body.innerHTML =
-      '<main><a class="karte"><p id="text">Text</p></a><a class="rounded-knopf"><span id="kauf">Bestellen</span></a></main><a data-schwebend="whatsapp" class="rounded-knopf" id="selbst"></a>';
-    const element = (id: string) => document.getElementById(id) as HTMLElement;
-    const unterDemZeiger = vi.fn((): Element[] => []);
-    Object.defineProperty(document, 'elementsFromPoint', { value: unterDemZeiger, configurable: true });
-    unterDemZeiger.mockReturnValue([element('selbst'), element('text')]);
+      '<main><a class="karte" id="karte">Text</a><a class="rounded-knopf" id="kauf">Bestellen</a></main><a data-schwebend="whatsapp" class="rounded-knopf" id="selbst"></a>';
+    const lege = (id: string, x: number, y: number, breite: number, hoehe: number) => {
+      document.getElementById(id)!.getBoundingClientRect = () => new DOMRect(x, y, breite, hoehe);
+    };
+    lege('selbst', 330, 600, 48, 48);
+    lege('karte', 0, 500, 390, 300);
+    lege('kauf', 40, 400, 310, 48);
     expect(schwebeVerdecktKnopf()).toBe(false);
-    unterDemZeiger.mockReturnValue([element('selbst'), element('kauf')]);
+    lege('kauf', 40, 560, 310, 48);
     expect(schwebeVerdecktKnopf()).toBe(true);
+    document.getElementById('kauf')!.checkVisibility = () => false;
+    expect(schwebeVerdecktKnopf()).toBe(false);
     document.body.innerHTML = '';
     expect(schwebeVerdecktKnopf()).toBe(false);
   });

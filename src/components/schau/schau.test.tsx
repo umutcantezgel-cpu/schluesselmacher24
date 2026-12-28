@@ -77,6 +77,24 @@ describe('Schlüsselbrett (Auftakt)', () => {
   });
 });
 
+describe('Schlüsselbrett am Telefon (A-199)', () => {
+  const css = readFileSync('src/app/(site)/schau.css', 'utf8');
+
+  it('sagt in einer Zeile, was zu tun ist, und beschriftet jedes Ding mit seinem ganzen Namen', () => {
+    const html = renderToStaticMarkup(<Schluesselbrett titel="Wobei können wir Ihnen helfen?" aufgaben={AUFGABEN} />);
+    expect(text(html)).toContain('Tippen Sie auf das, was Sie brauchen.');
+    const namen = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((t) => text(t[1]).replaceAll('\u00ad', ''));
+    expect(namen).toEqual(AUFGABEN.map((a) => a.titel));
+  });
+
+  it('misst die Dinge an der wirklich sichtbaren Höhe, damit keines unter der Aktionsleiste liegt', () => {
+    expect(css).toMatch(/--stueck: clamp\(3rem, \(100svh - var\(--fest\)\) \/ 3\.292, 30vw\)/);
+    // Eine Höhenabfrage spränge um, sobald der Browser am Telefon seine Leisten einklappt.
+    const brett = css.slice(css.indexOf('.sm24-wand-rand'), css.indexOf('.sm24-weg'));
+    expect(brett).not.toMatch(/@media[^{]*-height/);
+  });
+});
+
 describe('Filme auf dem Weg', () => {
   it('ordnet jeder Stelle ihre Station zu', () => {
     expect([0, 0.16, 0.17, 0.5, 0.75, 1].map((wo) => stationAn(wo, [0, 0.17, 0.5, 0.76]))).toEqual([0, 0, 1, 2, 2, 3]);
@@ -91,8 +109,9 @@ describe('Filme auf dem Weg', () => {
     const html = renderToStaticMarkup(<SchlossFilm aktionen={<button type="button">Schlüssel nach Code anfragen</button>} />);
     for (const zeile of ['Passt. Oder passt nicht.', 'Jeder Einschnitt hebt einen Stift.', 'Alle auf gleicher Höhe.', 'Erst dann dreht er sich.']) expect(text(html)).toContain(zeile);
     expect(html).toContain('Schlüssel nach Code anfragen</button>');
-    // Vor dem ersten Filmbild ist die Leinwand schwarz und muss unsichtbar sein.
-    expect(html).toMatch(/<canvas class="[^"]*\bopacity-0\b/);
+    // Eine deckende Leinwand ist schwarz, bis das erste Bild steht: Sie kommt erst mit dem Film und beginnt unsichtbar.
+    expect(html).not.toContain('<canvas');
+    expect(readFileSync('src/components/schau/film-leinwand.tsx', 'utf8')).toMatch(/neu\.className = cn\('[^']*\bopacity-0\b/);
     expect(html).toContain('>Symbolbild<');
     pruefeBilder(html);
   });

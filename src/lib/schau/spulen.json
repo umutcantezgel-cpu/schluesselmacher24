@@ -1,0 +1,46 @@
+{
+ "zylinder-quer": [
+  1600,
+  552
+ ],
+ "zylinder-hoch": [
+  800,
+  900
+ ],
+ "auto-quer": [
+  1600,
+  1200
+ ],
+ "auto-hoch": [
+  800,
+  1500
+ ],
+ "fraesen-quer": [
+  1600,
+  682
+ ],
+ "fraesen-hoch": [
+  800,
+  1000
+ ],
+ "tuer-haustuer-quer": [
+  720,
+  1164
+ ],
+ "tuer-buero-quer": [
+  450,
+  1178
+ ],
+ "tuer-werkstatt-quer": [
+  450,
+  1178
+ ],
+ "tuer-lager-quer": [
+  450,
+  1178
+ ],
+ "tuer-keller-quer": [
+  450,
+  1178
+ ]
+}

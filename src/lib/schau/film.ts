@@ -1,5 +1,6 @@
 /**
- * Film aus Einzelbildern, der an der Hand hängt statt an der Uhr: am Blättern oder an einem Regler (A-197).
+ * Film aus Einzelbildern, der an der Hand hängt statt an der Uhr: am Blättern oder an einem Regler (A-197). Seit A-200
+ * nur noch der Ersatz für Browser, die Filme nicht im eigenen Rechenfaden dekodieren (`spule.ts`).
  * Zuerst laden wenige Bilder quer durch den ganzen Film, dann die Lücken; er ist sofort bis zum Ende benutzbar und
  * wird mit der Zeit feiner. Heruntergeladen bleibt alles liegen, entpackt sind nur die Bilder rund um die Stelle, an
  * der man gerade ist. Ein fehlendes Bild hält den Film nicht auf: Dann steht dort das Nachbarbild.
@@ -46,6 +47,8 @@ export interface FilmWunsch {
   zugleich?: number;
   /** So viele Bilder links und rechts der Hand bleiben entpackt. */
   umkreis?: number;
+  /** Dem Finger weich nachlaufen; sonst gilt jede Stelle sofort. */
+  weich?: boolean;
   /** Beim ersten gemalten Bild: Das Standbild darunter darf gehen. */
   aufErstesBild?(): void;
 }
@@ -53,7 +56,7 @@ export interface FilmWunsch {
 /** Höchste Dichte der Leinwand: schärfer sieht man es nicht, kostet aber Speicher. */
 const DICHTE = 1.5;
 
-export function film(leinwand: HTMLCanvasElement, { anzahl, hole, frei = false, zugleich = 4, umkreis = 7, aufErstesBild }: FilmWunsch): Film | null {
+export function film(leinwand: HTMLCanvasElement, { anzahl, hole, frei = false, zugleich = 4, umkreis = 7, weich = false, aufErstesBild }: FilmWunsch): Film | null {
   const stift = leinwand.getContext('2d', { alpha: frei });
   if (!stift || typeof createImageBitmap !== 'function') return null;
   const pakete = new Map<number, Blob>();
@@ -62,6 +65,8 @@ export function film(leinwand: HTMLCanvasElement, { anzahl, hole, frei = false, 
   const entpackt = new Set<number>();
   const kaputt = new Set<number>();
   let hand = 0;
+  let soll = 0;
+  let ist = 0;
   let gemalt = -1;
   let bild = 0;
   let laufen = 0;
@@ -121,6 +126,9 @@ export function film(leinwand: HTMLCanvasElement, { anzahl, hole, frei = false, 
   function male() {
     bild = 0;
     if (vorbei || !nah) return;
+    ist = weich && Math.abs(soll - ist) > 0.0015 ? ist + (soll - ist) * 0.22 : soll;
+    hand = Math.round(ist * (anzahl - 1));
+    if (ist !== soll) wecke();
     entpacke(naechstes(anzahl, hand, (i) => pakete.has(i)));
     for (let d = 1; d <= umkreis; d++) for (const i of [hand + d, hand - d]) if (pakete.has(i)) entpacke(i);
     const i = naechstes(anzahl, hand, (k) => offen.has(k));
@@ -161,9 +169,7 @@ export function film(leinwand: HTMLCanvasElement, { anzahl, hole, frei = false, 
 
   return {
     zeige(wo) {
-      const neu = Math.round(Math.min(1, Math.max(0, wo)) * (anzahl - 1));
-      if (neu === hand) return;
-      hand = neu;
+      soll = Math.min(1, Math.max(0, wo));
       wecke();
     },
     ende() {
