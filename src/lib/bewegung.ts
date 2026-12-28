@@ -47,7 +47,7 @@ export const STARTSKRIPT = `(function(){var d=document.documentElement,w="ruhig"
 export const INTRO_KLASSE = 'sm24-intro';
 
 /** Spätestens dann ist der Vorhang weg und jede verschobene Einblendung durch (A-176). */
-export const INTRO_ZEITLIMIT_MS = 4000;
+export const INTRO_ZEITLIMIT_MS = 6500;
 
 const INTRO_ABBRUCH = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
 

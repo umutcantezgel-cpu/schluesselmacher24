@@ -1,21 +1,20 @@
 /* ==========================================================================
-   Eingangsvorhang der Startseite (A-176, neu gefasst in A-187; `EingangVorhang`, `INTROSKRIPT`).
-   Ablauf: Gehäuse, Kern und Kammern zeichnen sich (0–0,7 s), Federn und Stifte erscheinen, der Schlüssel fährt ein
-   (0,42–0,9 s), die Stifte heben sich gestaffelt auf die Trennlinie (0,82–1,28 s), die Trennlinie blitzt orange
-   (1,15 s) und läuft als Kante über die ganze Breite, die Wortmarke steigt aus der Maske. Ab 1,4 s öffnet sich der
-   Vorhang an der Trennlinie: obere Hälfte nach oben, untere nach unten (650 ms). Die Ladebewegung im Hero und in
-   den Kacheln (`.sm24-nach-vorhang`) und die Aktionsleiste warten so lange.
+   Eingangsvorhang der Startseite (A-176, A-187, neu gefasst in A-198; `EingangVorhang`, `INTROSKRIPT`, `FILMSKRIPT`).
+   Ablauf mit Film: Die Front des Schlüsselschranks zeichnet sich (0–0,75 s), dann legt sich der Film deckungsgleich
+   darüber (`sm24-film`, 3,8 s): Metall, Schlüssel, Drehung, Riegel, Türen. Ohne Film öffnet die Zeichnung selbst: Kern,
+   Kurvenring und Riegel (1,2–1,55 s), die Fuge glüht, ab 1,55 s schwingen beide Türen nach vorn auf (750 ms).
+   Die Ladebewegung im Hero und in den Kacheln (`.sm24-nach-vorhang`) und die Aktionsleiste warten so lange; mit Film
+   setzt das Skript `--vorhang-verzug` auf den Augenblick, in dem die Seite im Türspalt erscheint.
    Ohne `html.sm24-intro` ist der Vorhang nicht da; jede Berührung nimmt die Klasse und damit den Vorhang sofort weg.
-   Compositor zuerst (A-177): Die Hälften bewegen sich nur per transform; `visibility` folgt als eigene Stufe am Ende.
+   Compositor zuerst (A-177): Die Türen bewegen sich nur per transform; `visibility` folgt als eigene Stufe am Ende.
    Die Zeichnung selbst ist ein Signaturmoment (Linien zeichnen sich per stroke-dashoffset).
    ========================================================================== */
 @layer utilities {
   :root {
-    --vorhang-heben: 1.4s;
-    --vorhang-dauer: 650ms;
-    --vorhang-verzug: 1.5s;
-    /* Breite der Zeichnung; auch quer gehaltene Telefone zeigen sie mit der Wortmarke ganz */
-    --auftakt-breite: min(84vw, 36rem, 100svh);
+    --vorhang-loesen: 1.2s;
+    --vorhang-heben: 1.55s;
+    --vorhang-dauer: 750ms;
+    --vorhang-verzug: 1.7s;
   }
 
   .sm24-vorhang {
@@ -27,76 +26,108 @@
     position: fixed;
     inset: 0;
     z-index: 80;
+    container-type: size;
     animation: sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;
   }
 
-  /* Zwei Hälften mit derselben Zeichnung: oben bis zur Trennlinie, unten ab ihr (die Mitte des Bildschirms).
-     Nur sie sind dunkle Fläche (`flaeche-dunkel`); der Vorhang selbst ist durchsichtig, damit die Seite in der
-     Lücke erscheint, sobald sie sich öffnen. */
+  /* Zwei Türen, die Fuge genau in der Mitte. Nur sie sind dunkle Fläche (`flaeche-dunkel`); der Vorhang selbst ist
+     durchsichtig, damit die Seite in der Lücke erscheint, sobald sie sich öffnen. */
   .sm24-vorhang-haelfte {
     position: absolute;
-    left: 0;
-    right: 0;
+    top: 0;
+    bottom: 0;
     overflow: hidden;
   }
 
-  .sm24-vorhang-haelfte[data-haelfte='oben'] {
-    top: 0;
-    bottom: 50%;
+  .sm24-vorhang-haelfte[data-haelfte='links'] {
+    left: 0;
+    right: 50%;
+    transform-origin: 0 50%;
   }
 
-  .sm24-vorhang-haelfte[data-haelfte='unten'] {
-    top: 50%;
-    bottom: 0;
+  .sm24-vorhang-haelfte[data-haelfte='rechts'] {
+    left: 50%;
+    right: 0;
+    transform-origin: 100% 50%;
   }
 
-  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-haelfte[data-haelfte='oben'] {
-    animation: sm24-vorhang-oben var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-haelfte[data-haelfte='links'] {
+    animation: sm24-vorhang-links var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;
   }
 
-  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-haelfte[data-haelfte='unten'] {
-    animation: sm24-vorhang-unten var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-haelfte[data-haelfte='rechts'] {
+    animation: sm24-vorhang-rechts var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both;
   }
 
   /* Deckung ab dem ersten Bild (A-177): Der Vorhang steht im HTML erst nach Topbar und Kopf; gedrosselt malte das
-     Telefon diese sonst kurz auf Weiß. Dieselben zwei Hälften öffnen sich mit denselben Zeiten und liegen danach
-     ganz unter dem Vorhang. Das gilt, solange er binnen 1,4 s nach dem Body ankommt: Layout und Startseite gehen in
-     einem Zug hinaus (kein Suspense, keine loading.tsx). Das Verbergen am Ende steht in eigener Stufe. Eine Ebene
-     unter dem Vorhang: `body::after` folgt im Malablauf auf ihn und deckte ihn sonst zu. */
+     Telefon diese sonst kurz auf Weiß. Dieselben zwei Türen öffnen sich mit denselben Zeiten und liegen ganz unter
+     dem Vorhang. Das gilt, solange er binnen 1,55 s nach dem Body ankommt: Layout und Startseite gehen in einem Zug
+     hinaus (kein Suspense, keine loading.tsx). Das Verbergen am Ende steht in eigener Stufe. Eine Ebene unter dem
+     Vorhang: `body::after` folgt im Malablauf auf ihn und deckte ihn sonst zu. */
   :where(:root.sm24-intro[data-bewegung='an']) body::before,
   :where(:root.sm24-intro[data-bewegung='an']) body::after {
     content: '';
     position: fixed;
-    left: 0;
-    right: 0;
+    top: 0;
+    bottom: 0;
     z-index: 79;
     background-color: oklch(var(--surface-ink));
   }
 
   :where(:root.sm24-intro[data-bewegung='an']) body::before {
-    top: 0;
-    bottom: 50%;
+    left: 0;
+    right: 50%;
+    transform-origin: 0 50%;
     animation:
-      sm24-vorhang-oben var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both,
+      sm24-vorhang-links var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both,
       sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;
   }
 
   :where(:root.sm24-intro[data-bewegung='an']) body::after {
-    top: 50%;
-    bottom: 0;
+    left: 50%;
+    right: 0;
+    transform-origin: 100% 50%;
     animation:
-      sm24-vorhang-unten var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both,
+      sm24-vorhang-rechts var(--vorhang-dauer) var(--kurve-draw) var(--vorhang-heben) both,
       sm24-vorhang-weg 1ms linear calc(var(--vorhang-heben) + var(--vorhang-dauer)) forwards;
   }
 
-  /* B-54: Obere Vorhanghälfte öffnet */
-  @keyframes sm24-vorhang-oben {
-    to { transform: translate3d(0, -100%, 0); }
+  /* Film: Die Leinwand liegt über der Zeichnung; der Spieler zieht das Metall vom Schloss aus über die Linien. Die
+     Zeichnung bleibt dabei stehen und verschwindet mit der Deckung unter dem Film, gut eine halbe Sekunde, bevor sich
+     dessen Türen öffnen (3,15 s gegen frühestens 0,75 + 0,24 + 2,36 s). Beide Zeiten zählen ab dem Beginn der Seite:
+     Eine geänderte Verzögerung verschiebt laufende Animationen, sie beginnen nicht neu. */
+  :root.sm24-film {
+    --vorhang-loesen: 9s;
+    --vorhang-heben: 2.4s;
   }
 
-  /* B-54: Untere Vorhanghälfte öffnet */
-  @keyframes sm24-vorhang-unten {
-    to { transform: translate3d(0, 100%, 0); }
+  .sm24-film-leinwand {
+    position: fixed;
+    inset: 0;
+    z-index: 81;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: opacity 180ms linear;
+  }
+
+  .sm24-film-leinwand[data-weg] {
+    opacity: 0;
+  }
+
+  /* Der Fluchtpunkt liegt in der Bildmitte (Versatz um die eigene Breite), sonst schöbe sich jede Tür zuerst über die
+     Fuge. Bei 76° steht die Tür schon ganz außerhalb des Bildes. */
+  /* B-54: Linke Schranktür schwingt nach vorn auf */
+  @keyframes sm24-vorhang-links {
+    from { transform: translateX(100%) perspective(130vw) translateX(-100%) rotateY(0deg); }
+    to { transform: translateX(100%) perspective(130vw) translateX(-100%) rotateY(-76deg); }
+  }
+
+  /* B-54: Rechte Schranktür schwingt nach vorn auf */
+  @keyframes sm24-vorhang-rechts {
+    from { transform: translateX(-100%) perspective(130vw) translateX(100%) rotateY(0deg); }
+    to { transform: translateX(-100%) perspective(130vw) translateX(100%) rotateY(76deg); }
   }
 
   /* Verborgen an beiden Enden, nur vorwärts gefüllt: Chromium rechnet die Verzögerung als calc() mit Rundungsrest,
@@ -107,115 +138,107 @@
     from, to { visibility: hidden; }
   }
 
-  /* Zeichnung: Ihre Mitte (die Trennlinie, y 100 von 200) liegt genau auf der Kante zwischen den Hälften */
+  /* Maßstab wie im ersten Filmbild, auf die Fläche gelegt wie `object-fit: cover`: Das Hochformat zeigt 18,35 × 39,77 cm,
+     das Querformat 47,46 × 24,98 cm der Schrankfront. Die Grenze ist FILM_QUER. */
+  .sm24-vorhang-haelfte {
+    --cm: max(100cqw / 18.35, 100cqh / 39.77);
+  }
+
+  @media (min-aspect-ratio: 4/5) {
+    .sm24-vorhang-haelfte {
+      --cm: max(100cqw / 47.46, 100cqh / 24.98);
+    }
+  }
+
+  /* Die Mitte der Zeichnung liegt genau auf der Fuge */
   .sm24-auftakt-szene {
     position: absolute;
-    left: 50%;
-    width: var(--auftakt-breite);
-    height: auto;
-    aspect-ratio: 8 / 5;
+    top: 50%;
+    width: calc(var(--cm) * 120);
+    height: calc(var(--cm) * 80);
+    max-width: none;
     overflow: visible;
+  }
+
+  [data-haelfte='links'] > .sm24-auftakt-szene {
+    left: 100%;
     transform: translate(-50%, -50%);
   }
 
-  [data-haelfte='oben'] > .sm24-auftakt-szene {
-    top: 100%;
+  [data-haelfte='rechts'] > .sm24-auftakt-szene {
+    left: 0;
+    transform: translate(-50%, -50%);
   }
 
-  [data-haelfte='unten'] > .sm24-auftakt-szene {
-    top: 0;
-  }
-
-  .sm24-auftakt-gehaeusestift,
-  .sm24-auftakt-kernstift {
-    fill: oklch(var(--accent) / 0.22);
-  }
-
-  /* Der Bart ist gefüllt wie die Fläche: Er deckt die Spitzen der ruhenden Kernstifte ab */
-  .sm24-auftakt-bart {
+  /* Rand und Schließstücke decken die Riegel dahinter ab */
+  .sm24-auftakt-flaeche {
     fill: oklch(var(--background));
   }
 
-  /* Kante: die Trennlinie über die ganze Breite, an der sich der Vorhang öffnet */
-  .sm24-auftakt-kante {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background-color: oklch(var(--primary));
-    opacity: 0;
-  }
-
-  [data-haelfte='oben'] > .sm24-auftakt-kante {
-    bottom: 0;
-  }
-
-  [data-haelfte='unten'] > .sm24-auftakt-kante {
-    top: 0;
+  .sm24-auftakt-rand {
+    stroke: oklch(var(--background));
   }
 
   .sm24-auftakt-marke {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--auftakt-breite) * 0.3125 + 1.5rem);
-    transform: translateX(-50%);
+    fill: oklch(var(--primary));
   }
 
-  .sm24-vorhang-marke {
-    font-size: clamp(1.5rem, 7vw, 2.5rem);
-    line-height: 1.1;
+  /* Fuge: das warme Licht aus dem Schrank, kurz bevor die Türen aufgehen */
+  .sm24-auftakt-fuge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: oklch(var(--primary));
+    box-shadow: 0 0 28px 6px oklch(var(--primary) / 0.55);
+    opacity: 0;
+  }
+
+  [data-haelfte='links'] > .sm24-auftakt-fuge {
+    right: 0;
+  }
+
+  [data-haelfte='rechts'] > .sm24-auftakt-fuge {
+    left: 0;
   }
 
   /* Bewegung nur mit `sm24-intro` (ohne die Klasse ist der Vorhang ohnehin nicht da) */
   :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-linie {
-    stroke-dasharray: 1;
-    animation: sm24-auftakt-linie 600ms var(--kurve-draw) var(--auftakt-verzug, 0ms) both;
+    stroke-dasharray: 1.1 1.5;
+    animation: sm24-auftakt-linie 420ms var(--kurve-draw) var(--auftakt-verzug, 0ms) both;
   }
 
   :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-ein {
     animation: sm24-auftakt-ein 300ms var(--kurve-enter) var(--auftakt-verzug, 0ms) both;
   }
 
-  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-feder {
-    transform-box: fill-box;
-    transform-origin: 50% 0;
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-kurve {
+    animation: sm24-auftakt-kurve 340ms var(--kurve-standard) var(--vorhang-loesen) both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-kern {
+    animation: sm24-auftakt-kern 260ms var(--kurve-standard) var(--vorhang-loesen) both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) g.sm24-auftakt-riegel {
+    animation: sm24-auftakt-riegel 340ms var(--kurve-standard) var(--vorhang-loesen) both;
+  }
+
+  :where(:root.sm24-intro[data-bewegung='an']) circle.sm24-auftakt-riegel {
     animation:
-      sm24-auftakt-ein 300ms var(--kurve-enter) 350ms both,
-      sm24-auftakt-feder 220ms var(--kurve-standard) var(--auftakt-verzug, 0ms) both;
+      sm24-auftakt-ein 300ms var(--kurve-enter) var(--auftakt-verzug, 0ms) both,
+      sm24-auftakt-riegel 340ms var(--kurve-standard) var(--vorhang-loesen) both;
   }
 
-  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-stift {
-    animation:
-      sm24-auftakt-ein 300ms var(--kurve-enter) 350ms both,
-      sm24-auftakt-heben 220ms var(--kurve-standard) var(--auftakt-verzug, 0ms) both;
+  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-fuge {
+    animation: sm24-auftakt-fuge 200ms var(--kurve-enter) calc(var(--vorhang-heben) - 80ms) both;
   }
 
-  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-schluessel {
-    animation: sm24-auftakt-schluessel 480ms var(--kurve-enter) 420ms both;
-  }
-
-  /* Signalorange der dunklen Fläche wie die Kante der Übergangsblende */
-  .sm24-auftakt-blitz {
-    color: oklch(var(--primary));
-  }
-
-  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-blitz {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    animation: sm24-auftakt-blitz 260ms var(--kurve-enter) 1150ms both;
-  }
-
-  :where(:root.sm24-intro[data-bewegung='an']) .sm24-auftakt-kante {
-    animation: sm24-auftakt-blitz 260ms var(--kurve-enter) 1220ms both;
-  }
-
-  :where(:root.sm24-intro[data-bewegung='an']) .sm24-vorhang-marke {
-    animation: sm24-maske 700ms var(--kurve-enter) 620ms both;
-  }
-
+  /* Strich und Lücke sind länger als der Weg (1): Kleine Kreise misst der Browser ungenau, es bliebe sonst ein Punkt
+     am Anfang und eine Lücke am Ende. */
   /* B-54: Zeichnung: Linie zieht sich */
   @keyframes sm24-auftakt-linie {
-    from { stroke-dashoffset: 1; }
+    from { stroke-dashoffset: 1.3; }
     to { stroke-dashoffset: 0; }
   }
 
@@ -224,25 +247,25 @@
     from { opacity: 0; }
   }
 
-  /* B-54: Zeichnung: Feder staucht */
-  @keyframes sm24-auftakt-feder {
-    to { transform: scaleY(0.786); }
+  /* B-54: Zeichnung: Kurvenring dreht */
+  @keyframes sm24-auftakt-kurve {
+    to { transform: rotate(-50deg); }
   }
 
-  /* B-54: Zeichnung: Stift hebt sich */
-  @keyframes sm24-auftakt-heben {
-    from { transform: translateY(12px); }
+  /* B-54: Zeichnung: Schließkern dreht */
+  @keyframes sm24-auftakt-kern {
+    to { transform: rotate(-90deg); }
   }
 
-  /* B-54: Zeichnung: Schlüssel fährt ein */
-  @keyframes sm24-auftakt-schluessel {
-    from { transform: translateX(-180px); opacity: 0; }
+  /* B-54: Zeichnung: Riegel zieht zurück */
+  @keyframes sm24-auftakt-riegel {
+    to { transform: translateX(-1.35px); }
   }
 
-  /* B-54: Zeichnung: Trennlinie blitzt */
-  @keyframes sm24-auftakt-blitz {
-    from { transform: scaleX(0); opacity: 0; }
-    to { transform: scaleX(1); opacity: 1; }
+  /* B-54: Zeichnung: Fuge glüht auf */
+  @keyframes sm24-auftakt-fuge {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
   }
 
   /* Ladebewegung darunter wartet, bis der Vorhang aufgeht */

@@ -3894,3 +3894,22 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   1f4497b7. Vorher Stufe B komplett grün (12 Schritte). Produktion: 241 Seiten Status 200, Beträge und robots.txt unverändert,
   Abweichungen nur auf den umgebauten Seiten, CI grün, keine Laufzeitfehler. Kundenwege 19 von 19; F-08 meldet das Werkzeug live
   als Fehler, weil es die Abfrage selbst abfängt, der direkte Test im Browser besteht (Anleitung: `livegang/LIESMICH.md`).
+
+## A-198 Eingang der Startseite: gerechneter Film statt Strichzeichnung allein (2026-12-28, Orchestrator)
+- Auftrag des Nutzers: „Passe die Eingangsanimation so maximal an wie nur theoretisch möglich.“
+- Bild: Vor dem Schlüsselbrett steht der nachtblaue Schlüsselschrank. Seine Front zeichnet sich in Linien, vom Schloss aus läuft
+  eine glühende Kante darüber und macht daraus Metall; Schlüssel, Kurvenring, acht Riegel, warmes Licht in der Fuge, beide Türen
+  schwingen auf die echte Seite auf. Eigenes 3D-Modell (`_werkstatt/film/szenen3d/eingang.py`), kein Herstellerzeichen (R11, R12).
+- Zeichnung und Film haben dieselben Maße in Zentimetern; das Metall liegt deckungsgleich auf den Linien (gemessen, höchstens
+  2 Bildpunkte Abweichung bei 1440 px).
+- Technik: eigener Rechenfaden mit WebCodecs (AV1, sonst H.264) und WebGL auf einer durchsichtigen Leinwand. Grund: Ein Video mit
+  Durchsicht spielt nicht jeder Browser, und im eigenen Faden ruckelt der Film nicht, während die Seite startet. Keine neue
+  Laufzeitbibliothek (G7), keine Änderung an der Sicherheitsrichtlinie, kein Speicher im Gerät (G9).
+- Tempo vor Schau: Der Film lädt mit niedrigem Vorrang und nur, wenn weder „Daten sparen“ noch eine langsame Leitung gemeldet
+  ist. Steht er nach 1,15 s nicht bereit, bricht das Laden ab und die Zeichnung öffnet selbst (gut 2 s). Berührung, Taste oder
+  Scrollen beenden beides sofort; bei „ruhig“ und ohne JavaScript gibt es keinen Eingang.
+- Zeitlimit der Startklasse 4 s → 6,5 s, weil Zeichnung und Film zusammen 4,7 s dauern und die Ladebewegung im Hero danach ausläuft.
+- Geändert gegenüber A-187: Türen links und rechts statt Hälften oben und unten; der Profilzylinder im Schnitt entfällt hier (er
+  steht weiter unten auf der Startseite als eigene Bühne).
+- Stand 28.12.2026, 08:00: Der Film im Repo ist eine Vorschau in geringer Auflösung (rund 0,4 MB je Datei); die Endfassung
+  rechnet noch und ersetzt sie im selben Ordner. Vorher nicht live stellen: `/schau/*` wird dauerhaft zwischengespeichert.
