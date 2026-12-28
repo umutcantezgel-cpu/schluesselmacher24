@@ -3957,6 +3957,10 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Gemessen am gebauten Stand, 390 × 664, sechsfach gebremst: Schloss 24–26 → 58 Bilder je Sekunde, Autoschlüssel 21–23 → 60, Ruckler
   beim Autoschlüssel 34–42 → 0. Am Rechner (1440 × 900) 25–41 → 55–59. Bei zwölffacher Bremse Schloss 33–36, Autoschlüssel 48–50. Vor-
   und rückwärts wird jedes Filmbild gemalt.
+- Feinere Folgen: `verdoppeln.py` setzt zwischen je zwei gerechnete Bilder eines aus dem Bewegungsfluss und lässt die Stellen frei, an
+  denen der Fluss reißt; nur diese rechnet `web.py` nach. Bei schnellem Wischen holt der Spieler nur noch Vollbilder. Probe mit 151
+  statt 28 Bildern am Schloss, 390 × 664, sechsfach gebremst: alle 20 ms ein neues Filmbild statt alle 130 ms, Seite 55–56 Bilder je
+  Sekunde. Die Filme liegen dafür in einem neuen Ordner (`spule-2`), weil der alte unbegrenzt zwischengespeichert wird.
 - JS-Budget: Der Startcode der Filme (`buehne.ts`) lädt erst nach dem Start der Seite; keine Route liegt über der erlaubten Grenze.
 - Dritter Worker (`src/app/kopfzeilen.test.ts`): eigene Datei, dieselbe strenge Richtlinie wie der Eingangsfilm, kein nachgeladener
   Code, keine fremde Adresse. Der Test nennt jetzt genau diese drei und prüft beide Dateien.

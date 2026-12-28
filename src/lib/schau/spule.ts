@@ -2,11 +2,11 @@ import type { FolgenName, SchauFormat } from './folgen';
 import MASSE from './spulen.json';
 
 /**
- * Filme an der Hand aus dem eigenen Rechenfaden (A-200): `public/schau/spule-1/spule.js` lädt, dekodiert und malt, hier
+ * Filme an der Hand aus dem eigenen Rechenfaden (A-200): `public/schau/spule-2/spule.js` lädt, dekodiert und malt, hier
  * gehen nur die Stelle und die Nähe zum Bildschirm hinein. Ein Faden bedient alle Filme der Seite. Fehlt dem Browser
  * etwas dafür oder scheitert der Film, meldet `aufAus` es, und die Einzelbilder (`film.ts`) übernehmen.
  */
-const ORDNER = '/schau/spule-1';
+const ORDNER = '/schau/spule-2';
 
 /** Laden ab anderthalb Bildschirmhöhen vorher: Der Film steht bereit, bevor die Bühne kommt. */
 const VORLAUF = '150% 0px';
@@ -51,7 +51,7 @@ export function spuleMoeglich(folge: FolgenName, format: SchauFormat): boolean {
 
 function holeFaden(): Worker {
   if (faden) return faden;
-  faden = new Worker('/schau/spule-1/spule.js');
+  faden = new Worker('/schau/spule-2/spule.js');
   faden.onmessage = ({ data }: MessageEvent<Meldung>) => hoerer.get(data.id)?.(data.was);
   // Lädt der Faden selbst nicht, springen alle Filme auf die Einzelbilder um.
   faden.onerror = () => [...hoerer.values()].forEach((melde) => melde('aus'));

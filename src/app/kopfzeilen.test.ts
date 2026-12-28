@@ -164,7 +164,7 @@ describe('Kopfzeilen aus next.config.ts', () => {
     const { EINGANGSKRIPT } = await import('@/lib/start/eingangsfilm');
     const spule = readFileSync(path.join(process.cwd(), 'src/lib/schau/spule.ts'), 'utf8');
     const adressen = [EINGANGSKRIPT, spule].flatMap((text) => [...text.matchAll(/new Worker\(["']([^"']*)["']\)/g)].map((m) => m[1]));
-    expect(adressen).toEqual(['/schau/eingang-1/film.js', '/schau/spule-1/spule.js']);
+    expect(adressen).toEqual(['/schau/eingang-1/film.js', '/schau/spule-2/spule.js']);
     expect((EINGANGSKRIPT + spule).match(/new Worker\(/g)).toHaveLength(2);
 
     const liste = await regeln();

@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FOLGEN, type Folge } from './folgen';
 import MASSE from './spulen.json';
 
-const ORDNER = path.join(process.cwd(), 'public/schau/spule-1');
+const ORDNER = path.join(process.cwd(), 'public/schau/spule-2');
 const QUELLE = readFileSync(path.join(ORDNER, 'spule.js'), 'utf8');
 
 /** Kopf und Daten einer Filmdatei (Aufbau: packen_spule.py). */
@@ -52,7 +52,7 @@ function buehne({ anzahl = 30, gruppe = 5, av1 = true, h264 = true, sparsam = tr
   const laenge = Buffer.alloc(4);
   laenge.writeUInt32LE(kopf.length);
   const datei = new Uint8Array(Buffer.concat([laenge, kopf, Buffer.alloc(anzahl * 4)]));
-  const stand = { gemalt: [] as number[], bekommen: [] as string[], geladen: [] as string[], offen: 0, hoechstens: 0, jetzt: 0, dekodierer: 0 };
+  const stand = { gemalt: [] as number[], dekodiert: [] as number[], bekommen: [] as string[], geladen: [] as string[], offen: 0, hoechstens: 0, jetzt: 0, dekodierer: 0 };
   let takte: (() => void)[] = [];
   class VideoDecoder {
     static isConfigSupported = async ({ codec }: { codec: string }) => ({ supported: codec.startsWith('av01') ? av1 : h264 });
@@ -72,6 +72,7 @@ function buehne({ anzahl = 30, gruppe = 5, av1 = true, h264 = true, sparsam = tr
       if (type !== 'key' && (this.braucht || i !== this.naechstes)) throw new Error(`Bild ${i} ohne Vorgänger`);
       this.braucht = false;
       this.naechstes = i + 1;
+      stand.dekodiert.push(i);
       stand.offen += 1;
       stand.hoechstens = Math.max(stand.hoechstens, stand.offen);
       this.ruf.output({ timestamp, close: () => (stand.offen -= 1) });
@@ -153,6 +154,28 @@ describe('Spieler im eigenen Rechenfaden (A-200)', () => {
     expect(b.stand.bekommen).toEqual(['bild']);
     await b.laufe(10);
     expect(b.takte()).toBe(0);
+  });
+
+  it('holt bei schnellem Wischen nur Vollbilder und danach wieder jedes Bild', async () => {
+    const b = buehne({ anzahl: 151 });
+    b.beginne();
+    b.sende({ nah: true });
+    await b.laufe(8);
+    b.stand.dekodiert.length = 0;
+    for (let i = 5; i <= 125; i += 5) {
+      b.sende({ wo: (i + 2) / 150 });
+      await b.laufe(1);
+    }
+    expect(b.stand.dekodiert.length).toBeGreaterThan(15);
+    expect(b.stand.dekodiert.filter((i) => i % 5)).toEqual([]);
+    await b.laufe(6);
+    expect(b.stand.gemalt.at(-1)).toBe(127);
+    for (let i = 128; i <= 140; i++) {
+      b.sende({ wo: i / 150 });
+      await b.laufe(1);
+    }
+    await b.laufe(4);
+    expect(b.stand.gemalt.slice(-13)).toEqual(Array.from({ length: 13 }, (_, k) => 128 + k));
   });
 
   it('läuft dem Finger weich nach, statt zu springen', async () => {

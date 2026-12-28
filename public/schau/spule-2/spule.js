@@ -13,6 +13,8 @@ const TRAEGE = 67;
 const VORRAT = 8;
 /** So viele Bilder holt die Spule in Laufrichtung voraus. */
 const VORAUS = 3;
+/** Eilt die Hand um mehr als so viele Bilder je Takt, holt die Spule nur Vollbilder: Dazwischen sieht ohnehin niemand hin. */
+const EILE = 2;
 /** Hält der Dekodierer ein Bild so lange zurück (ms), wird er geleert; danach gehen die wartenden Bilder zurück. */
 const GEDULD = 90;
 
@@ -93,6 +95,7 @@ class Spule {
     Object.assign(this, { id, leinwand, adresse, arten, frei, weich, soll: wo, ist: wo });
     this.hand = -1;
     this.richtung = 1;
+    this.eilt = false;
     this.gemalt = -1;
     this.zuletzt = 0;
     this.nah = false;
@@ -190,6 +193,7 @@ class Spule {
     this.ist = !this.weich || Math.abs(rest) < 0.0006 ? this.soll : this.ist + rest * (1 - Math.exp(-vergangen / TRAEGE));
     if (!this.bis) return this.ist !== this.soll;
     const hand = Math.min(this.bis - 1, Math.round(this.ist * (this.anzahl - 1)));
+    this.eilt = this.hand >= 0 && Math.abs(hand - this.hand) > EILE;
     if (hand !== this.hand) {
       this.richtung = hand < this.hand ? -1 : 1;
       this.hand = hand;
@@ -221,9 +225,11 @@ class Spule {
     }
     this.gedulde(jetzt);
     if (this.dekodierer.decodeQueueSize > VORAUS) return;
-    // Gebraucht wird die Stelle der Hand, danach die nächsten in Laufrichtung.
+    // Gebraucht wird die Stelle der Hand, danach die nächsten in Laufrichtung; in Eile geht es von Vollbild zu Vollbild.
+    const weite = this.eilt ? this.gruppe : 1;
+    const start = Math.round(this.hand / weite) * weite;
     for (let weit = 0; weit <= VORAUS; weit++) {
-      const i = this.hand + weit * this.richtung;
+      const i = start + weit * weite * this.richtung;
       if (i < 0 || i >= this.bis) return;
       if (this.offen.has(i) || this.unterwegs.has(i)) continue;
       const voll = i - (i % this.gruppe);
