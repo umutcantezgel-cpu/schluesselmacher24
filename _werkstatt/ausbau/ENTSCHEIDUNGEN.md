@@ -3965,3 +3965,10 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Dritter Worker (`src/app/kopfzeilen.test.ts`): eigene Datei, dieselbe strenge Richtlinie wie der Eingangsfilm, kein nachgeladener
   Code, keine fremde Adresse. Der Test nennt jetzt genau diese drei und prüft beide Dateien.
 - Keine neue Laufzeitbibliothek (G7), kein Speicher im Gerät (G9), Sicherheitsrichtlinie unverändert.
+- Livegang 96 (2026-12-28, 17:03): Freigabe des Nutzers im Chat mit dem vorgeschriebenen Satz, genau ein Deployment von main 8d2ae647
+  (A-199 und A-200 mit den bisherigen Bildfolgen). Produktion: Sitemap 234 Pfade, 241 Seiten und 1.083 Beträge unverändert, robots.txt
+  gleich, fünf Nebendomains leiten mit 308 weiter, CI grün, keine Laufzeitfehler, Kundenwege 18 von 18, F-08 im direkten Test bestanden.
+  Erster Bildschirm bei 402 × 730, 390 × 664 und 375 × 553 mit allen sechs Wegen. Bühnen an der Produktion gemessen (390 × 664,
+  sechsfach gebremst): Schloss und Autoschlüssel je 59,8 Bilder je Sekunde, kein Bild über 50 ms.
+- Feinere Bildfolgen: Die Rechnung lief nur im Container und ging bei dessen Neustart am 28.12. verloren, ebenso Rechenumgebung und
+  Szenen-Zutaten. Im Repo gesichert sind Spieler, `verdoppeln.py` und `web.py`. Bei einer neuen Rechnung Zwischenstände laufend sichern.
