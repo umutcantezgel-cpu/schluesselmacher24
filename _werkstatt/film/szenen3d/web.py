@@ -18,6 +18,7 @@ from foto import studio, softbox, flach, hinten
 from brett import STUECKE, funk
 from tueren import TUEREN
 from koepfe import KOEPFE
+from eingang import EINGANG
 
 
 def einmessen(cam, g, linse, breite=.86, hoehe=.84):
@@ -249,7 +250,7 @@ def fraesen(M, hoch):
     return dict(pose=pose, unschaerfe=True, mass=dict(quer=(1920, 820), hoch=(880, 1100)))
 
 
-ALLE = dict(dreh=schluesseldreh, zylinder=zylinderfahrt, auto=autoschluessel, fraesen=fraesen, **TUEREN, **STUECKE, **KOEPFE)
+ALLE = dict(dreh=schluesseldreh, zylinder=zylinderfahrt, auto=autoschluessel, fraesen=fraesen, **TUEREN, **STUECKE, **KOEPFE, **EINGANG)
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
@@ -263,6 +264,8 @@ if __name__ == '__main__':
     B, H = sz.get('mass', {}).get(a.format, (720, 1280) if hoch else (1600, 900))
     if a.breite: B, H = a.breite, round(a.breite * H / B)
     s = foto.einrichten(B, H, a.proben, sz.get('alpha', False), sz.get('unschaerfe', False), a.schwelle)
+    for k, v in sz.get('wege', {}).items(): setattr(s.cycles, k, v)
+    s.render.use_persistent_data = 'wege' in sz; s.view_settings.exposure = sz.get('belichtung', 0)
     if a.faeden: s.render.threads_mode = 'FIXED'; s.render.threads = a.faeden
     os.makedirs(a.ziel, exist_ok=True)
     qs = [(float(x), f'p{float(x):.3f}.png') for x in a.probe.split(',')] if a.probe else [(q, f'{i:03d}.png') for i, q in enumerate(sz['folge'](a.bilder) if 'folge' in sz else [i / (a.bilder - 1) for i in range(a.bilder)]) if i % a.schritt == a.rest]
