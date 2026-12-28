@@ -1,9 +1,9 @@
 """Macht eine Bildfolge doppelt so fein (A-200): verdoppeln.py <quelle> <ziel>
 
 Aus n Bildern werden 2n-1: Bild i der Quelle steht im Ziel als 2i (Verweis). Dazwischen kommt ein Bild aus dem
-Bewegungsfluss, sofern sich beide Nachbarn über seinen Inhalt einig sind. Wo etwas verdeckt wird, sich wegdreht oder ein
-Licht springt, reißt der Fluss; diese Nummern bleiben frei, und `web.py <bühne> … --ziel <ziel> --bilder 2n-1` rechnet
-genau sie nach. Ausgabe: Zahl der Bilder und der freien Nummern."""
+Bewegungsfluss, sofern sich beide Nachbarn über seinen Inhalt einig sind und keine Kante ausfranst. Wo etwas verdeckt
+wird, sich wegdreht oder ein Licht springt, reißt der Fluss; diese Nummern bleiben frei, und `web.py <bühne> … --ziel
+<ziel> --bilder 2n-1` rechnet genau sie nach. Ausgabe: Zahl der Bilder und der freien Nummern."""
 import glob, os, sys
 from concurrent.futures import ThreadPoolExecutor
 import cv2
@@ -11,6 +11,8 @@ import numpy as np
 
 KACHEL = 20
 RISS = 30    # größte erlaubte Uneinigkeit der Nachbarn in einer Kachel, 0…255; darüber verwischen Kanten und kleine, schnelle Teile
+
+FRANSE = 6   # größte erlaubte Abweichung von allem, was beide Nachbarn in der Nähe zeigen, 0…255; darüber stehen Doppelkanten
 
 
 def lies(pfad):
@@ -29,6 +31,14 @@ def mitte(a, b):
     return np.clip((x + y) / 2, 0, 1), cv2.resize(streit, (streit.shape[1] // KACHEL, streit.shape[0] // KACHEL), interpolation=cv2.INTER_AREA).max()
 
 
+def franse(a, x, b, r=4, kachel=8):
+    """Stärkster Inhalt in x, den es im Umkreis von r Bildpunkten weder in a noch in b gibt."""
+    kern = np.ones((2 * r + 1,) * 2, np.uint8)
+    zuviel = np.maximum(x - np.maximum(cv2.dilate(a, kern), cv2.dilate(b, kern)), np.minimum(cv2.erode(a, kern), cv2.erode(b, kern)) - x)
+    fremd = np.maximum(zuviel, 0).max(2) * 255
+    return cv2.resize(fremd, (fremd.shape[1] // kachel, fremd.shape[0] // kachel), interpolation=cv2.INTER_AREA).max()
+
+
 def schreibe(pfad, x):
     if x.shape[2] == 4: x = np.dstack([x[..., :3] / np.maximum(x[..., 3:], 1e-4), x[..., 3:]])
     cv2.imwrite(pfad, (np.clip(x, 0, 1) * 255 + .5).astype(np.uint8))
@@ -39,7 +49,7 @@ if __name__ == '__main__':
     pfade = sorted(glob.glob(os.path.join(quelle, '[0-9][0-9][0-9].png')))
 
     def paar(i):
-        x, riss = mitte(lies(pfade[i]), lies(pfade[i + 1])); frei = riss >= RISS
+        a, b = lies(pfade[i]), lies(pfade[i + 1]); x, riss = mitte(a, b); frei = riss >= RISS or franse(a, x, b) >= FRANSE
         if not frei: schreibe(os.path.join(ziel, f'{2 * i + 1:03d}.png'), x)
         return 2 * i + 1 if frei else None
 
