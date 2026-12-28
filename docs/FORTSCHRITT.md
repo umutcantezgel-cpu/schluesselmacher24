@@ -88,7 +88,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Logbuch
 - 2026-12-27 · A-197 Schau: Startseite und vier Rubrikseiten mit eigenen, fotorealistischen Studioaufnahmen, die sich beim Blättern,
-  Ziehen und Wählen bewegen; Abstände im Goldenen Schnitt. Regeln in `DESIGN.md`, Abschnitt „Schau“. Noch nicht live.
+  Ziehen und Wählen bewegen; Abstände im Goldenen Schnitt. Regeln in `DESIGN.md`, Abschnitt „Schau“.
+  Live seit Livegang 94 (28.12.2026, main 1f4497b7), Produktion geprüft.
 - 2026-12-27 · A-196: Benachrichtigungen über neue Anfragen gehen zusätzlich an ein zweites Postfach des Betriebs, weil info@ noch
   kein gelesenes Postfach hat. Stand c70268ee neu gebaut, live geprüft. Zurückstellen, sobald info@ eingerichtet ist.
 - 2026-12-26 · A-195 Filmpaket: 20 Reels, Launch-Trailer (hochkant und quer), Teaser, Titelbilder und Beitragstexte mit

@@ -20,6 +20,10 @@ Prüft die Produktion nach einem Fast-Forward von main, nur lesend und mit höch
    - HTML nach dem Ersetzen der Deployment-Kennung bytegleich. Wo nicht, unterscheiden sich nur Reihenfolge und Stückelung der RSC-Nutzlast; Markup, sichtbarer Text, Skriptdateien und RSC-Zeilen sind dann gleich.
 6. Bei Vercel die Laufzeitfehler seit dem Push ansehen, nur lesend. Das Ergebnis trägst du in ENTSCHEIDUNGEN (A-Eintrag des Livegangs) und STATUS ein.
 
+Kundenwege live: `SM24_BASIS_URL=https://www.schluesselmacher24.de node _werkstatt/ausbau/werkzeuge/funktionsliste.mjs`, in Gruppen mit
+`--nur` parallel. F-08 (Terminstatus) fällt dabei immer durch: Das Werkzeug kennt nur die Kennungen des lokalen Baus und fängt die
+lesende Abfrage deshalb ab. Den Weg dann ohne Attrappen im Browser prüfen (erfundene Nummer, Erwartung „Nichts gefunden“).
+
 `werkzeuge/workflows/lg19-gegenpruefung.js` ist das Muster für die unabhängige Gegenprüfung durch zwei Prüfer.
 
 `einwilligung.cjs` prüft den Cookie-Hinweis von Google Analytics im Browser bei 390 und 1440 px: lokal mit erfundener

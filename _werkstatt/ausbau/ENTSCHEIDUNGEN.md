@@ -3890,4 +3890,7 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Entfernt: Auftakt mit Foto und Aufgaben-Kacheln samt Neigung, drei Dauerbewegungen dazu. Kennungen neu vergeben: B-48, B-65, B-73.
 - Stand der Bilder: Alle Endfassungen liegen im Repo (250 Bilder, zusammen 3,9 MB AVIF). Ein Besuch lädt nur
   das Format des Geräts, und die Filmbilder erst, wenn die Bühne in die Nähe rückt.
-- Kein Livegang: Der Stand liegt nur auf dem Arbeitsbranch, die Freigabe gibt der Nutzer.
+- Livegang 94 (2026-12-28, 06:05): Freigabe des Nutzers im Chat mit dem vorgeschriebenen Satz, genau ein Deployment von main
+  1f4497b7. Vorher Stufe B komplett grün (12 Schritte). Produktion: 241 Seiten Status 200, Beträge und robots.txt unverändert,
+  Abweichungen nur auf den umgebauten Seiten, CI grün, keine Laufzeitfehler. Kundenwege 19 von 19; F-08 meldet das Werkzeug live
+  als Fehler, weil es die Abfrage selbst abfängt, der direkte Test im Browser besteht (Anleitung: `livegang/LIESMICH.md`).
