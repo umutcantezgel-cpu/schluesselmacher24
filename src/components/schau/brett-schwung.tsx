@@ -81,12 +81,20 @@ export function BrettSchwung({ children, className }: { children: ReactNode; cla
       pendel.forEach((p, i) => stoss(p, (weg / 90) * (i % 2 ? 1 : -1) * 0.5));
       wecke();
     };
-    // Nur solange das Brett im Bild ist: Weiter unten kostet es beim Blättern nichts (A-200).
+    // Nur solange das Brett im Bild ist; weiter unten hängt alles still und kostet beim Blättern nichts (A-200).
     const sicht = new IntersectionObserver(([e]) => {
       window.removeEventListener('scroll', blaettert);
-      if (!e.isIntersecting) return;
-      hoehe = window.scrollY;
-      window.addEventListener('scroll', blaettert, { passive: true });
+      if (e.isIntersecting) {
+        hoehe = window.scrollY;
+        window.addEventListener('scroll', blaettert, { passive: true });
+        return;
+      }
+      cancelAnimationFrame(bild);
+      bild = zuletzt = 0;
+      pendel.forEach((p, i) => {
+        p.winkel = p.tempo = 0;
+        dinge[i].style.transform = '';
+      });
     });
     sicht.observe(flaeche);
     const fokus = (e: FocusEvent) => {

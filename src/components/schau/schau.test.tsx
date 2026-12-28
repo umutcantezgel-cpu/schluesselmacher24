@@ -111,7 +111,7 @@ describe('Filme auf dem Weg', () => {
     expect(html).toContain('Schlüssel nach Code anfragen</button>');
     // Eine deckende Leinwand ist schwarz, bis das erste Bild steht: Sie kommt erst mit dem Film und beginnt unsichtbar.
     expect(html).not.toContain('<canvas');
-    expect(readFileSync('src/components/schau/film-leinwand.tsx', 'utf8')).toMatch(/neu\.className = cn\('[^']*\bopacity-0\b/);
+    expect(readFileSync('src/lib/schau/buehne.ts', 'utf8')).toMatch(/neu\.className = `[^`]*\bopacity-0`/);
     expect(html).toContain('>Symbolbild<');
     pruefeBilder(html);
   });

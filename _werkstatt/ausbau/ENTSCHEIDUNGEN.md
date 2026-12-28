@@ -3951,10 +3951,13 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   CSS-Maske über der bewegten Leinwand musste in jedem Bild neu gerechnet werden.
 - Lösung: Die Bühnen sind jetzt Filme mit einem Vollbild je fünf Bilder. Ein gemeinsamer Rechenfaden (`public/schau/spule-1/spule.js`)
   lädt, dekodiert über den Videobaustein des Geräts und malt; er hält höchstens acht fertige Bilder und läuft dem Finger weich nach. Der
-  Hauptfaden schickt nur noch die Stelle. Die Schwebeknöpfe vergleichen Rechtecke, zehnmal je Sekunde. Verläufe statt Masken.
+  Hauptfaden schickt nur noch die Stelle. Die Schwebeknöpfe vergleichen Rechtecke, zehnmal je Sekunde, und treten jetzt auch vor den
+  Türen zurück. Verläufe statt Masken. Die Dinge am Schlüsselbrett pendeln nur, solange man sie sieht.
 - Ohne WebCodecs oder bei einem Fehler laufen die bisherigen Einzelbilder weiter (`film.ts`), ohne JavaScript steht das Standbild.
-- Gemessen am gebauten Stand, 390 × 664, sechsfach gebremst: Schloss 24–26 → 56–57 Bilder je Sekunde, Autoschlüssel 21–23 → 57–59,
-  Ruckler beim Autoschlüssel 34–42 → 0–1. Am Rechner (1440 × 900) 25–41 → 55–59. Vor- und rückwärts wird jedes Filmbild gemalt.
+- Gemessen am gebauten Stand, 390 × 664, sechsfach gebremst: Schloss 24–26 → 58 Bilder je Sekunde, Autoschlüssel 21–23 → 60, Ruckler
+  beim Autoschlüssel 34–42 → 0. Am Rechner (1440 × 900) 25–41 → 55–59. Bei zwölffacher Bremse Schloss 33–36, Autoschlüssel 48–50. Vor-
+  und rückwärts wird jedes Filmbild gemalt.
+- JS-Budget: Der Startcode der Filme (`buehne.ts`) lädt erst nach dem Start der Seite; keine Route liegt über der erlaubten Grenze.
 - Dritter Worker (`src/app/kopfzeilen.test.ts`): eigene Datei, dieselbe strenge Richtlinie wie der Eingangsfilm, kein nachgeladener
   Code, keine fremde Adresse. Der Test nennt jetzt genau diese drei und prüft beide Dateien.
 - Keine neue Laufzeitbibliothek (G7), kein Speicher im Gerät (G9), Sicherheitsrichtlinie unverändert.

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useBewegung } from '@/components/visual/motion/use-bewegung';
 import { cn } from '@/lib/cn';
 import { bildAdresse, FOLGEN, SCHAU_QUER, type Folge, type FolgenName, type SchauFormat } from '@/lib/schau/folgen';
+import type { Hand } from '@/lib/schau/spule';
 
 /** Stellt den Film auf eine Stelle zwischen 0 und 1; vor dem Laden merkt sich die Leinwand die Stelle. */
 export type FilmHand = (wo: number) => void;
@@ -27,7 +28,7 @@ const datenSparen = () => Boolean((navigator as Navigator & { connection?: { sav
 /**
  * B-65 · Film an der Hand (A-197): Das Standbild steht im HTML, die Leinwand liegt darüber und übernimmt mit dem ersten
  * Bild. Dekodiert und gemalt wird in einem eigenen Rechenfaden (`spule.ts`, A-200): Das Blättern bleibt flüssig, auch auf
- * schwachen Geräten. Kann der Browser das nicht oder scheitert der Film, laufen die Einzelbilder (`film.ts`). Geladen wird
+ * schwachen Geräten. Kann der Browser das nicht oder scheitert der Film, laufen die Einzelbilder (`buehne.ts`). Geladen wird
  * erst kurz vorher, auf hochkant stehenden Bildschirmen ein eigener Ausschnitt. Mit „Daten sparen“ bleibt das Standbild,
  * außer der Mensch führt den Film selbst. Auch der Spieler kommt erst nach dem Start der Seite (JS-Budget); kommt er
  * nicht, bleibt das Standbild.
@@ -39,72 +40,33 @@ export function FilmLeinwand({ folge, handRef, standbild = 0, selbstGefuehrt = f
   const angaben: Folge = FOLGEN[folge];
   const hochkant: SchauFormat = angaben.hoch ? 'hoch' : 'quer';
   const stehend = (format: SchauFormat) => bildAdresse(folge, format, Math.round(standbild * ((angaben[format] ?? angaben.quer)[0] - 1)));
+  const passt = angaben.frei ? 'object-contain' : 'object-cover';
 
   useEffect(() => {
     const feld = ref.current;
     if (!feld || (!selbstGefuehrt && (bewegung !== 'an' || datenSparen()))) return undefined;
-    const breit = window.matchMedia(SCHAU_QUER);
-    const { frei = false } = angaben;
-    let leinwand: HTMLCanvasElement | null = null;
-    let spieler: { zeige(wo: number): void; ende(): void } | null = null;
+    let film: Hand | null = null;
+    let vorbei = false;
     let stelle = standbild;
-    let lauf = 0;
-    const halt = () => {
-      lauf += 1;
-      spieler?.ende();
-      spieler = null;
-      leinwand?.remove();
-      leinwand = null;
-      setLaeuft(false);
-    };
-    /** Jeder Lauf bekommt seine eigene Leinwand: Einmal an den Rechenfaden gegeben, kommt sie nicht zurück. */
-    const starte = async (einzelbilder = false) => {
-      halt();
-      const nummer = lauf;
-      const format = breit.matches ? 'quer' : hochkant;
-      const { spule, spuleMoeglich } = await import('@/lib/schau/spule');
-      const film = !einzelbilder && spuleMoeglich(folge, format) ? null : (await import('@/lib/schau/film')).film;
-      if (nummer !== lauf) return;
-      const neu = document.createElement('canvas');
-      neu.className = cn('absolute inset-0 h-full w-full opacity-0', frei ? 'object-contain' : 'object-cover');
-      feld.append(neu);
-      leinwand = neu;
-      const aufErstesBild = () => {
-        neu.classList.remove('opacity-0');
-        setLaeuft(true);
-      };
-      spieler = film
-        ? film(neu, {
-            anzahl: (angaben[format] ?? angaben.quer)[0],
-            frei,
-            weich,
-            hole: (i) =>
-              fetch(bildAdresse(folge, format, i)).then((r) => {
-                if (!r.ok) throw new Error(String(r.status));
-                return r.blob();
-              }),
-            aufErstesBild,
-          })
-        : spule(neu, { folge, format, frei, weich, wo: stelle, aufErstesBild, aufAus: () => starten(true) });
-      spieler?.zeige(stelle);
-    };
-    // Kommt der Spieler nicht, bleibt das Standbild.
-    const starten = (einzelbilder?: boolean) => void starte(einzelbilder).catch(() => undefined);
-    const neuesFormat = () => starten();
     handRef.current = (wo) => {
       stelle = wo;
-      spieler?.zeige(wo);
+      film?.zeige(wo);
     };
-    starten();
-    breit.addEventListener('change', neuesFormat);
+    // Kommt der Spieler nicht, bleibt das Standbild.
+    import('@/lib/schau/buehne').then(
+      ({ setzeFilm }) => {
+        if (vorbei) return;
+        film = setzeFilm(feld, { folge, weich, wo: stelle, klassen: `absolute inset-0 h-full w-full ${passt}`, aufLauf: setLaeuft });
+      },
+      () => undefined,
+    );
     return () => {
-      breit.removeEventListener('change', neuesFormat);
+      vorbei = true;
       handRef.current = null;
-      halt();
+      film?.ende();
     };
-  }, [angaben, bewegung, folge, handRef, selbstGefuehrt, standbild, hochkant, weich]);
+  }, [bewegung, folge, handRef, passt, selbstGefuehrt, standbild, weich]);
 
-  const passt = angaben.frei ? 'object-contain' : 'object-cover';
   const [, b, h] = angaben[hochkant] ?? angaben.quer;
   return (
     <div ref={ref} data-motion="B-65" aria-hidden="true" className={cn('relative h-full w-full', className)}>

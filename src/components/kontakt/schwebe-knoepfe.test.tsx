@@ -66,9 +66,9 @@ describe('Schwebeknöpfe: Wartezustand im ersten Bildschirm (A-177)', () => {
     expect(wartet()).toBe(false);
   });
 
-  it('weichen nur einem sichtbaren Knopf der Seite aus, nicht Text, Karten oder sich selbst (A-197, A-200)', () => {
+  it('weichen nur einem sichtbaren Knopf der Seite und den Türen aus, nicht Text, Karten oder sich selbst (A-197, A-200)', () => {
     document.body.innerHTML =
-      '<main><a class="karte" id="karte">Text</a><a class="rounded-knopf" id="kauf">Bestellen</a></main><a data-schwebend="whatsapp" class="rounded-knopf" id="selbst"></a>';
+      '<main><a class="karte" id="karte">Text</a><a class="rounded-knopf" id="kauf">Bestellen</a><ul class="sm24-tueren" id="tueren"></ul></main><a data-schwebend="whatsapp" class="rounded-knopf" id="selbst"></a>';
     const lege = (id: string, x: number, y: number, breite: number, hoehe: number) => {
       document.getElementById(id)!.getBoundingClientRect = () => new DOMRect(x, y, breite, hoehe);
     };
@@ -80,6 +80,9 @@ describe('Schwebeknöpfe: Wartezustand im ersten Bildschirm (A-177)', () => {
     expect(schwebeVerdecktKnopf()).toBe(true);
     document.getElementById('kauf')!.checkVisibility = () => false;
     expect(schwebeVerdecktKnopf()).toBe(false);
+    // Auch die Türen bleiben frei: Unter jeder steht, ob der Schlüssel sie öffnet.
+    lege('tueren', 20, 300, 350, 900);
+    expect(schwebeVerdecktKnopf()).toBe(true);
     document.body.innerHTML = '';
     expect(schwebeVerdecktKnopf()).toBe(false);
   });

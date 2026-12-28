@@ -10,14 +10,14 @@ export function schwebeWarten(breite: number, hoehe: number, y: number, seitenho
 }
 
 /**
- * Liegt ein schwebender Knopf auf einem Knopf der Seite? Der WhatsApp-Knopf lässt sich verschieben, darum zählt seine
+ * Liegt ein schwebender Knopf auf einem Knopf der Seite oder auf den Türen (`tueren-wahl.tsx`)? Der WhatsApp-Knopf lässt sich verschieben, darum zählt seine
  * wirkliche Lage (A-197). Verglichen werden nur Rechtecke: Das läuft beim Blättern mit, und die Suche nach allem, was
  * unter einem Punkt liegt (`elementsFromPoint`), brauchte dort am Telefon über ein Drittel der Zeit (A-200).
  */
 export function schwebeVerdecktKnopf(): boolean {
   const schwebend = [...document.querySelectorAll('[data-schwebend]')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
   if (!schwebend.length) return false;
-  return [...document.querySelectorAll('main :is(a, button).rounded-knopf')].some((knopf) => {
+  return [...document.querySelectorAll('main :is(a, button).rounded-knopf, main .sm24-tueren')].some((knopf) => {
     const k = knopf.getBoundingClientRect();
     return (
       schwebend.some((r) => k.left < r.right && k.right > r.left && k.top < r.bottom && k.bottom > r.top) &&
