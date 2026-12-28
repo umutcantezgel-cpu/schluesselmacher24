@@ -3,7 +3,7 @@ Maß hier: 1 Einheit = 10 cm. Jede Tür ist eine eigene kurze Bildfolge, 0 = zu,
 import math
 import bpy
 import bau, foto
-from bau import abzug, gruppe, quader, zyl, kamera, blick, misch, anteil, aus, einaus
+from bau import abzug, gruppe, quader, zyl, kamera, blick, anteil, weich, einaus
 from foto import studio, softbox, flach, rund, Point, unary_union, box
 
 KANTE = .75         # Türkante rechts vom Dornmaß
@@ -16,6 +16,15 @@ def rohr(name, punkte, r, mat):
 
 
 def lochform(x=0, z=-.72): return unary_union([Point(x, z).buffer(.090, quad_segs=24), box(x - .054, z - .245, x + .054, z), Point(x, z - .245).buffer(.054, quad_segs=16)])
+
+
+def durchsicht(ding):
+    """Eigene Stoffe für das Ding, damit es weich erscheinen kann; liefert ihre Deckkraft-Eingänge."""
+    neu = {}
+    for f in (f for o in ding.children_recursive for f in o.material_slots if f.material):
+        if f.material.name not in neu: neu[f.material.name] = f.material.copy()
+        f.material = neu[f.material.name]
+    return [m.node_tree.nodes['Principled BSDF'].inputs['Alpha'] for m in neu.values()]
 
 
 def tuer(art):
@@ -49,7 +58,7 @@ def tuer(art):
             mat = dunkel if art == 'werkstatt' else edel
             griff = rohr('griff', [(0, 0, 0), (0, -.50, 0), (0, -.60, 0), (-.12, -.60, 0), (-1.18, -.60, 0), (-1.24, -.60, 0), (-1.24, -.50, 0), (-1.24, -.36, 0)], .100, mat); teile.append(griff)
         # Zylinder und Schlüssel im Maßstab 1:10 (Modelle sind in cm gebaut)
-        z = gruppe('zyl', *[o for o in bau.halbzylinder('zz', {**M, 'nickel_glatt': M['nickel_rein']}, 3.1, -1)]); s = foto.schluessel('key', M); dreher = gruppe('dreher', s, z.children[1]); dreher.parent = z
+        z = gruppe('zyl', *[o for o in bau.halbzylinder('zz', {**M, 'nickel_glatt': M['nickel_rein']}, 3.1, -1)]); s = foto.schluessel('key', M); deckung = durchsicht(s); dreher = gruppe('dreher', s, z.children[1]); dreher.parent = z
         z.scale = (.1,) * 3; z.rotation_euler = (0, 0, math.pi / 2); z.location = (0, .31 - .13, -.72); teile.append(z)
         # Falle und Riegel an der Kante
         teile.append(quader('stulp', KANTE - .004, KANTE + .004, .10, .32, -1.6, .8, edel, .002)); riegel = quader('riegel', KANTE, KANTE + .20, .14, .27, -.95, -.55, edel, .01); riegel.parent = blatt.parent
@@ -64,11 +73,12 @@ def tuer(art):
         sperre = quader('sperre', -12, KANTE + .3, .47, .50, -9, 9, M['schacht'])
         cam = kamera(100); H = 6.8
 
-        def pose(q):      # 0–.35 Schlüssel fährt ein · .35–.6 schließt · .55–.75 Drücker · .65–1 Tür geht auf
+        def pose(q):      # 0–.35 Schlüssel fährt ein · .35–.6 schließt · .50–.73 Drücker · .65–1 Tür geht auf
             weg = einaus(anteil(q, 0, .35), 2.2); s.location = (-3.12 - 3.6 * (1 - weg), 0, 0); s.hide_render = q <= 0
             for k in s.children: k.hide_render = q <= 0
+            for d in deckung: d.default_value = weich(anteil(q, 0, .11))      # erscheint weich statt schlagartig
             dreher.rotation_euler.x = math.tau * einaus(anteil(q, .35, .62), 2); riegel.location.x = -.20 * anteil(q, .40, .60)
-            if griff: griff.rotation_euler.y = -math.radians(34) * einaus(anteil(q, .55, .70), 2) * (1 - .8 * aus(anteil(q, .82, 1)))
+            if griff: griff.rotation_euler.y = -math.radians(34) * weich(anteil(q, .50, .73)) * (1 - .8 * weich(anteil(q, .76, 1)))
             w = einaus(anteil(q, .66, 1), 2.2); schar.rotation_euler.z = math.radians(13.5) * w; sperre.hide_render = q > .66
             blick(cam, (-1.0 if breit else -.25, -19, .9), (-.62 if breit else -.22, 0, -.32))
         return dict(pose=pose, mass=dict(quer=(720, 1165) if breit else (450, 1178), hoch=(720, 1165) if breit else (450, 1178)))

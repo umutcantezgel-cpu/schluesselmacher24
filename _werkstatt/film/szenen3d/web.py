@@ -46,6 +46,26 @@ def schluesseldreh(M, hoch):
 
 
 # ---------------------------------------------------------------- Der Schlüssel im aufgeschnittenen Zylinder
+def nur_fuer(leuchte, ding, ja):
+    """Die Leuchte trifft nur dieses Ding (ja) oder alles außer ihm (nein)."""
+    c = bpy.data.collections.new('licht'); leuchte.light_linking.receiver_collection = c
+    for o in (ding, *ding.children_recursive):
+        if o.type != 'MESH': continue
+        c.objects.link(o); c.collection_objects[-1].light_linking.link_state = 'INCLUDE' if ja else 'EXCLUDE'
+
+
+def politur(ding):
+    """Gibt dem Ding eigene Stoffe mit einem Regler, der auf ihre Rauheit aufschlägt; liefert die Regler."""
+    neu, regler = {}, []
+    for f in (f for o in ding.children_recursive for f in o.material_slots if f.material):
+        if f.material.name not in neu:
+            m = neu[f.material.name] = f.material.copy(); r = m.node_tree.nodes['Principled BSDF'].inputs['Roughness']; a = m.node_tree.nodes.new('ShaderNodeMath')
+            a.inputs[1].default_value = 0; m.node_tree.links.new(r.links[0].from_socket, a.inputs[0]) if r.is_linked else setattr(a.inputs[0], 'default_value', r.default_value)
+            m.node_tree.links.new(a.outputs[0], r); regler.append(a.inputs[1])
+        f.material = neu[f.material.name]
+    return regler
+
+
 def zylinderfahrt(M, hoch):
     studio('studio_small_09', 25, .30); hinten((.020, .034, .085), 15, (-14, 7, 3), 1500); M = {**M, 'schnitt': M['messing_flach'], 'nickel_glatt': M['nickel_rein'], 'messing_glatt': M['messing_dreh'], 'stahl': M['stahl_dreh']}
     A = 3.1
@@ -81,18 +101,23 @@ def zylinderfahrt(M, hoch):
         d = dreh(f'geh{i}', [(0, 0), (.122, 0), (.135, -.013), (.135, -.20), (.105, -.22), (.105, -.34), (.135, -.36), (.135, -.507), (.122, -.52), (0, -.52)], M['stahl'])
         d.location = (-A + p, 0, 0); geh.append(d)
         f = feder(f'fed{i}', M, r=.108, h=1.0, w=8.5, d=.019); f.location = (-A + p, 0, TIEF + .13); fed.append(f)
-    s = foto.schluessel('key', M); s.scale = (1, .93, 1)
+    s = foto.schluessel('key', M); s.scale = (1, .93, 1); matt = politur(s)
     # Kern, Kernstifte und Schlüssel drehen gemeinsam
     dreher = gruppe('dreher', s, k, vk, *[o for o, _ in kern_])
     linie = quader('linie', 0, A - .42, -.146, -.002, -.0065, .0065, M['linie']); linie.location = (-A, 0, -RK - .004)
     ls = bpy.data.materials['linie'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
-    softbox((-9, -8, 7), (-2, 0, -.5), 620, 7, 6, verlauf='schraeg'); softbox((9, -6, 3), (-1, 0, -.5), 150, 2, 7, farbe=(1, .80, .58)); softbox((-2, -19, 5), (-2, 0, 0), 1500, 15, 10, verlauf='schraeg')
-    glanz = softbox((7.5, -11, .5), (-1, 0, -.5), 1, 7, 8, verlauf='schraeg').data      # Verlauf auf der Flanke, sobald das Schloss zu ist
+    seite = ((-9, -8, 7), (-2, 0, -.5), 620, 7, 6); front = ((-2, -19, 5), (-2, 0, 0), 1500, 15, 10); haupt = [softbox(*x, verlauf='schraeg') for x in (seite, front)]
+    softbox((9, -6, 3), (-1, 0, -.5), 150, 2, 7, farbe=(1, .80, .58))
+    glanz_o = softbox((7.5, -11, .5), (-1, 0, -.5), 1, 7, 8, verlauf='schraeg'); glanz = glanz_o.data      # Verlauf auf der Flanke, sobald das Schloss zu ist
+    # Der blanke Schlüsselkopf würde beim Drehen aufblitzen: Er bekommt drei Leuchten für sich; vor der Drehung werden sie schwächer und er matter
+    eigen = [softbox(*x, verlauf='schraeg') for x in (seite, front, ((7.5, -11, .5), (-1, 0, -.5), 1, 13, 13))]
+    for o in (*haupt, glanz_o): nur_fuer(o, s, False)
+    for o in eigen: nur_fuer(o, s, True)
     cam = kamera(50 if hoch else 62, 7)
     RUHE = .06
 
     def pose(q):
-        # 0–.5 einstecken · .5–.62 Trennlinie · .66–.78 schließen · .8–1 drehen
+        # 0–.5 einstecken · .5–.62 Trennlinie · .62–.80 schließen · .8–1 drehen
         x = fahrt(q, (0, -3.35), (.5, 0), kurve=lambda v: v * v * (3 - 2 * v) * .35 + v * .65)
         s.location = (-A - .02 + x, 0, 0)
         for (o, L), d, f, p in zip(kern_, geh, fed, STIFTE):
@@ -100,11 +125,16 @@ def zylinderfahrt(M, hoch):
             if 0 <= u <= LANG: z = min(RUHE, min(bart(u + du) + abs(du) * .95 for du in (-.08, -.04, 0, .04, .08)))
             o.location.z = z; zb = z - L - .010; d.location.z = zb
             f.scale.z = (zb - .52 + .16 - (TIEF + .13)) / 1.0
-        b = anteil(q, .51, .57); linie.scale.x = max(.001, aus(b)); linie.hide_render = b <= 0 or q > .70
-        ls.default_value = 24 * (1 - .6 * aus(anteil(q, .57, .64))) * (1 - anteil(q, .65, .70)) if b > 0 else 0
-        zu = einaus(anteil(q, .64, .78), 2.4)
-        deckel.location = (0, misch(-13, 0, zu), 0); vk.location = (0, misch(-13, 0, zu), 0); vk2.location = (0, misch(-13, 0, zu), 0)
-        w = math.radians(360) * einaus(anteil(q, .80, 1), 2.0); glanz.energy = misch(1, 950, einaus(anteil(q, .62, .84), 2))
+        b = anteil(q, .51, .57); weg = 1 - anteil(q, .62, .71); linie.scale = (max(.001, aus(b)), 1, max(.001, weich(weg))); linie.hide_render = b <= 0 or weg <= 0
+        ls.default_value = 24 * (1 - .6 * aus(anteil(q, .57, .64))) * weg ** 3 if b > 0 else 0
+        # Die vordere Hälfte gleitet entlang der Achse von rechts auf: immer im Blick, nie an der Kamera vorbei
+        zu = misch(8.4, 0, einaus(anteil(q, .62, .80), 2))
+        for o in (deckel, vk, vk2): o.location = (zu, 0, 0)
+        # Halbe Drehung: Beide Seiten des Kopfes sind gleich, und je Bild wandert das Licht nur wenige Grad
+        w = math.pi * einaus(anteil(q, .80, 1), 2.0); glanz.energy = misch(1, 950, einaus(anteil(q, .62, .84), 2))
+        ruhig = weich(anteil(q, .62, .80))
+        for o, e in zip(eigen, (misch(620, 130, ruhig), misch(1500, 430, ruhig), glanz.energy * .62)): o.data.energy = e
+        for r in matt: r.default_value = .17 * ruhig
         dreher.rotation_euler.x = -w; ring.rotation_euler.x = 0
         if hoch:
             zx = fahrt(q, (0, -2.9), (.34, -1.7), (.62, -1.45), (.82, -1.5), (1, -1.4)); zz = fahrt(q, (0, -.95), (.4, -.85), (.62, -.85), (.82, -.6), (1, -.55))
@@ -239,10 +269,13 @@ def fraesen(M, hoch):
         p = [(x, z if z > bau.UNTEN + .004 else bau.UNTEN - .2) for x, z in p]; blank.data = roh.copy()
         weg = flach('weg', foto.Polygon([(0, -2)] + p + [(bau.LANG + .4, p[-1][1]), (bau.LANG + .4, -2)]).buffer(0), -1, 1, M['schnitt']); weg.parent = s
         bpy.context.view_layer.update(); abzug(blank, weg)
-        tief = -bau.bart(u) if u < bau.LANG else .62
-        # Das Rad steht auf jedem Bild im Lauf: kurze Drehung um die Bildmitte, Bewegungsunschärfe zeigt den Schwung
+        # Vor dem ersten Schnitt senkt sich das Rad weich über die Spitze, erst an ihrem Ende setzt es auf
+        ab = bau.LANG - .34; tief = -bau.bart(u) if u < ab else misch(-bau.bart(ab), .62, weich((u - ab) / (bau.LANG + .25 - ab)))
+        # Das Rad läuft auf jedem Bild: Bei offener Blende dreht es genau eine Seite der Sechskantmutter weiter. So sieht jedes
+        # Bild gleich verwischt aus, und beim Blättern flimmert nichts.
         if r.animation_data: r.animation_data_clear()
-        for f, d in ((9.5, -.07), (10, 0), (10.5, .07)): r.rotation_euler.x = -q * 40 + d; r.keyframe_insert('rotation_euler', frame=f)
+        lauf = math.pi / 3 / bpy.context.scene.render.motion_blur_shutter
+        for f in (9, 10, 11): r.rotation_euler.x = (f - 10) * lauf; r.keyframe_insert('rotation_euler', frame=f)
         bpy.context.scene.frame_set(10); r.location = (u, 0, tief + 2.30)
         for i, o in enumerate(spaene): o.hide_render = i / len(spaene) > q + .08
         if hoch: blick(cam, (misch(3.0, .6, q), -13.5, 3.4), (misch(.95, .35, q), 0, .1), 0, (u, -.1, .4))

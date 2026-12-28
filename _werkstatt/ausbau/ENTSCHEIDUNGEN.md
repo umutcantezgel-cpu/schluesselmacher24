@@ -3984,3 +3984,11 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Erste fertige Folge: Schloss am Telefon mit 151 statt 28 Bildern in 1080 statt 800 px Breite (AV1 1.089 KB, H.264 1.690 KB).
 - Zweite fertige Folge: Autoschlüssel am Telefon mit 119 Bildern in 1024 statt 800 px Breite (AV1 647 KB, H.264 1.027 KB). Dazu am Telefon
   „Gehäuse und Tasten“ mit Abstand zum Rahmen und auf niedrigen Laptop-Fenstern kleinere Namen und ein breiterer Satz über dem Film.
+- Ruckler im Bildinhalt: Jede fertige Folge wird Schritt für Schritt vermessen (Bewegungsfluss je Bildpaar), offene Szenen vorab an ihren
+  Bewegungsdaten. Gefunden, auch in der Fassung von Livegang 96, und an der Quelle in `web.py` und `tueren.py` behoben: (1) Fräse: Die
+  Scheibe sprang beim Aufsetzen, und die Sechskantmutter stand auf jedem Bild anders; die Scheibe senkt sich jetzt weich, und die
+  Belichtung umfasst genau eine Seite der Mutter. (2) Schloss: Die Trennlinie ging schlagartig aus, die vordere Hälfte schoss an der
+  Kamera vorbei, der Schlüsselkopf blitzte beim Drehen weiß auf; die Linie verglimmt, die Hälfte gleitet von rechts auf, der Schlüssel hat
+  eigene, gedämpfte Leuchten und wird vor der Drehung matter. (3) Türen: Die Klinke lief in fünf Bildern durch (10,6 % der Bildbreite in
+  einem Schritt, jetzt höchstens 5,7 %), der Schlüssel war schlagartig da und erscheint nun über drei Bilder. Die betroffenen Bilder
+  werden neu gerechnet; die Schloss-Folge am Telefon wird deshalb ab der Mitte noch einmal ersetzt.
