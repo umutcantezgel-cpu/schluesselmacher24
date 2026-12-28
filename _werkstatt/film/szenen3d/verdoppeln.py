@@ -9,8 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
 
-RISS = 40    # größte erlaubte Uneinigkeit der Nachbarn in einer Kachel, 0…255; darüber sieht man den Riss
-KACHEL = 40
+KACHEL = 20
+RISS = 45    # größte erlaubte Uneinigkeit der Nachbarn in einer Kachel, 0…255; darüber verwischen Kanten und Spitzen
 
 
 def lies(pfad):
