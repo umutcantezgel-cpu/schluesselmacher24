@@ -576,6 +576,11 @@
   .sm24-werkbank-text > * {
     max-width: 36%;
   }
+  /* Der Schraubstock beginnt bei 37,7 % der Bildbreite: Der Text endet 3rem davor, unter 1280 px ab dem Seitenrand
+     gerechnet, darüber ab der zentrierten Seite (80rem). */
+  .sm24-werkbank-text > p {
+    max-width: max(15rem, min(37.7vw - 4.75rem, 35.25rem - 12.3vw));
+  }
   .sm24-werkbank-bild {
     position: absolute;
     z-index: -1;
