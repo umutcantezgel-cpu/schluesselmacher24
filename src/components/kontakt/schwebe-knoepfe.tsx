@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 
 import { BeraterSchublade } from '@/components/berater/berater-schublade';
-import { schwebeWarten } from '@/components/kontakt/schwebe-start';
+import { SCHWEBE_GRENZE_PX, schwebeVerdecktKnopf, schwebeWarten } from '@/components/kontakt/schwebe-start';
 import { WhatsAppKnopf } from '@/components/kontakt/whatsapp-knopf';
 import { useBeraterSchublade } from '@/lib/store/berater';
 
@@ -59,6 +59,7 @@ function useUntereLeiste(pfad: string) {
  * Kurze Seiten zeigen sie sofort. Beim ersten Laden entscheidet das Startskript vor den Knöpfen, bei Seitenwechseln
  * der Layout-Effekt, beide vor dem ersten Bild (A-177): Die neue Seite gilt dort als oben (Next scrollt erst danach),
  * das nächste Bild prüft mit der echten Lage, etwa nach Zurück.
+ * Danach weichen sie jedem Knopf der Seite aus, der unter ihnen liegt (`data-schwebe-weicht`, A-197).
  */
 function useErsterBildschirm(pfad: string) {
   const geladen = useRef(false);
@@ -71,6 +72,7 @@ function useErsterBildschirm(pfad: string) {
         'data-schwebe-warten',
         schwebeWarten(window.innerWidth, window.innerHeight, y, html.scrollHeight),
       );
+      html.toggleAttribute('data-schwebe-weicht', window.innerWidth < SCHWEBE_GRENZE_PX && schwebeVerdecktKnopf());
     };
     const planen = () => {
       if (!bild) bild = requestAnimationFrame(() => pruefen(window.scrollY));
@@ -85,6 +87,7 @@ function useErsterBildschirm(pfad: string) {
       window.removeEventListener('scroll', planen);
       window.removeEventListener('resize', planen);
       html.removeAttribute('data-schwebe-warten');
+      html.removeAttribute('data-schwebe-weicht');
     };
   }, [pfad]);
 }

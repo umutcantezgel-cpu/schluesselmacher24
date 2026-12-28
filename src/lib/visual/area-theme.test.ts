@@ -356,7 +356,7 @@ describe('Helle Seite: Die dunkle Fläche steht nur an dunklen Bändern (A-078, 
     expect(kopf.match(/\bbuehne(?:-licht)?\b/g)).toBeNull();
     const themenwelt = kopf.indexOf("if (art === 'themenwelt') {");
     const hell = kopf.indexOf('<header className="bg-surface">');
-    const dunkel = kopf.indexOf('<header className="flaeche-dunkel relative isolate overflow-hidden">');
+    const dunkel = kopf.indexOf('<header className="flaeche-dunkel relative isolate flex flex-col overflow-hidden">');
     expect(themenwelt).toBeGreaterThan(0);
     expect(dunkel).toBeGreaterThan(themenwelt);
     expect(hell).toBeGreaterThan(dunkel);

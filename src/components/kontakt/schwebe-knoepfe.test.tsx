@@ -4,7 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SchwebeKnoepfe } from './schwebe-knoepfe';
-import { SCHWEBE_GRENZE_PX, SCHWEBE_STARTSKRIPT, schwebeWarten } from './schwebe-start';
+import { SCHWEBE_GRENZE_PX, SCHWEBE_STARTSKRIPT, schwebeVerdecktKnopf, schwebeWarten } from './schwebe-start';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -64,6 +64,20 @@ describe('Schwebeknöpfe: Wartezustand im ersten Bildschirm (A-177)', () => {
     fenster(390, 0);
     window.dispatchEvent(new Event('scroll'));
     expect(wartet()).toBe(false);
+  });
+
+  it('weichen nur einem Knopf der Seite aus, nicht Text, Karten oder sich selbst (A-197)', () => {
+    document.body.innerHTML =
+      '<main><a class="karte"><p id="text">Text</p></a><a class="rounded-knopf"><span id="kauf">Bestellen</span></a></main><a data-schwebend="whatsapp" class="rounded-knopf" id="selbst"></a>';
+    const element = (id: string) => document.getElementById(id) as HTMLElement;
+    const unterDemZeiger = vi.fn((): Element[] => []);
+    Object.defineProperty(document, 'elementsFromPoint', { value: unterDemZeiger, configurable: true });
+    unterDemZeiger.mockReturnValue([element('selbst'), element('text')]);
+    expect(schwebeVerdecktKnopf()).toBe(false);
+    unterDemZeiger.mockReturnValue([element('selbst'), element('kauf')]);
+    expect(schwebeVerdecktKnopf()).toBe(true);
+    document.body.innerHTML = '';
+    expect(schwebeVerdecktKnopf()).toBe(false);
   });
 
   describe('beim Seitenwechsel', () => {

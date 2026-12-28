@@ -3882,8 +3882,12 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Dunkle Seitenköpfe: Ab 768 px liegt das Bild hinter dem Text und lässt die linke Hälfte frei. Am Telefon lief der Text über das
   Motiv; dort steht das Bild jetzt als eigener Streifen darunter. `/sicherheitstechnik` und `/service-und-termin` hatten leere
   Köpfe und bekommen eigene Studiobilder (DE-H6 Querriegelschloss, DE-H7 Tischglocke), am Bild steht „Symbolbild“.
-- Schwebeknöpfe treten unter 1024 px zurück, solange eine Bühne den Bildschirm füllt (E-18).
+- Schwebeknöpfe treten unter 1024 px zurück, solange eine Bühne den Bildschirm füllt (E-18) und solange einer von ihnen auf
+  einem Knopf der Seite läge (`data-schwebe-weicht`); vorher lagen sie beim Hochscrollen auf „Zusammenstellen“ und „Anfragen“.
+- „Direkt bestellen“: Auch „Gleichschließende Zylinder“ hat einen zweiten Weg („Bauformen ansehen“). So stehen Preise und Knöpfe
+  aller drei Karten auf einer Höhe.
 - JS-Budget: Filmspieler und Teilenamen laden getrennt.
 - Entfernt: Auftakt mit Foto und Aufgaben-Kacheln samt Neigung, drei Dauerbewegungen dazu. Kennungen neu vergeben: B-48, B-65, B-73.
-- Stand der Bilder: Die Endfassungen rechnen über Nacht; bis dahin liegt ein vorläufiger Satz in kleinerer Auflösung im Repo.
+- Stand der Bilder: Alle Endfassungen liegen im Repo (250 Bilder, zusammen 3,9 MB AVIF). Ein Besuch lädt nur
+  das Format des Geräts, und die Filmbilder erst, wenn die Bühne in die Nähe rückt.
 - Kein Livegang: Der Stand liegt nur auf dem Arbeitsbranch, die Freigabe gibt der Nutzer.

@@ -2028,10 +2028,12 @@ body {
    Solange ein Feld im Inhalt den Fokus hat (Eingabe, Auswahl, Fehlerhinweis nach „In den Warenkorb“), treten sie
    ebenfalls zurück: Sie lägen sonst auf dem rechten Rand des Feldes (A-177). Quer (844 px) und auf dem Tablet
    lagen sie sonst auf dem Hero-Text und auf Fließtext (A-177). Ebenso, solange eine Bühne den Bildschirm füllt
-   (`data-haelt`, scroll-weg.tsx, A-197): Dort stehen Knöpfe und Beschriftungen bis zum Rand. */
+   (`data-haelt`, scroll-weg.tsx, A-197): Dort stehen Knöpfe und Beschriftungen bis zum Rand; und solange einer von
+   ihnen auf einem Knopf der Seite läge (`data-schwebe-weicht`, A-197). */
 @media (max-width: 1023.98px) {
   html[data-schwebe-warten] .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet']),
   body:has([data-kopf='weg']) .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet'], :focus-visible),
+  html[data-schwebe-weicht] .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet'], :focus-visible),
   body:has(.sm24-ablauf:not([data-eingebettet])) .sm24-schwebend,
   body:has(.sm24-halt[data-haelt]) .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet'], :focus-visible),
   body:has(main :is(input, select, textarea):focus) .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet']) {

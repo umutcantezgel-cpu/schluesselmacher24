@@ -10,6 +10,21 @@ export function schwebeWarten(breite: number, hoehe: number, y: number, seitenho
 }
 
 /**
+ * Liegt ein schwebender Knopf auf einem Knopf der Seite? Geprüft an beiden Kanten, oben, mittig und unten; das trifft
+ * jeden Knopf ab 44 px Höhe. Der WhatsApp-Knopf lässt sich verschieben, darum zählt seine wirkliche Lage (A-197).
+ */
+export function schwebeVerdecktKnopf(): boolean {
+  return [...document.querySelectorAll('[data-schwebend]')].some((knopf) => {
+    const r = knopf.getBoundingClientRect();
+    return [r.left + 1, r.right - 1].some((x) =>
+      [r.top + 1, (r.top + r.bottom) / 2, r.bottom - 1].some((y) =>
+        document.elementsFromPoint(x, y).some((e) => e.closest('main :is(a, button).rounded-knopf')),
+      ),
+    );
+  });
+}
+
+/**
  * Startskript direkt vor den Knöpfen im HTML (A-177): Es läuft, bevor der Browser sie zum ersten Mal malen kann, und
  * kennt die Seite darüber schon; so blinken die Knöpfe weder auf langen Seiten auf noch erscheinen sie auf kurzen erst
  * nach dem Hydrieren. Dieselbe Regel wie `schwebeWarten`; der eigene Scroll-Hörer zeigt sie auch dann, wenn das

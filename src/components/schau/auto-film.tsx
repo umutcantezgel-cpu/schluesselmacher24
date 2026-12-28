@@ -19,8 +19,8 @@ const ANDERE_SEITE = { hoch: [1, 4], quer: [1] } as const satisfies Record<strin
 /** Quer stehen die Namen unter dem Bild abwechselnd tief und hoch, damit Nachbarn sich nie berühren. */
 const HOEHER: readonly number[] = [4, 5];
 
-/** Am Telefon steht dieser Name unter seiner Linie, darüber liegt das Gehäuse. */
-const UNTER_DER_LINIE = 2;
+/** Am Telefon stehen diese Namen unter ihrer Linie: Darüber liegen der schräge Bart und das Gehäuse. */
+const UNTER_DER_LINIE: readonly number[] = [1, 2];
 
 function Marken({ format }: { format: 'quer' | 'hoch' }) {
   const punkte = ANKER[`auto-${format}`];
@@ -34,7 +34,7 @@ function Marken({ format }: { format: 'quer' | 'hoch' }) {
             key={teil.nr}
             data-seite={andere.includes(teil.nr) ? 'b' : 'a'}
             data-hoeher={HOEHER.includes(teil.nr) || undefined}
-            data-unten={teil.nr === UNTER_DER_LINIE || undefined}
+            data-unten={UNTER_DER_LINIE.includes(teil.nr) || undefined}
             style={{ '--x': x, '--y': y } as CSSProperties}
           >
             <span>{teil.name}</span>

@@ -57,6 +57,15 @@ export interface DirektBestellenProps {
   gzAb?: number | null;
 }
 
+/** Zweiter Weg als Textlink unter dem Knopf; jede Karte hat einen, damit Preise und Knöpfe auf einer Höhe stehen (A-197). */
+function ZweiterWeg({ href, label }: { href: string; label: string }) {
+  return (
+    <Link href={href} prefetch={false} className="mt-2 flex min-h-touch items-center justify-center text-center text-small font-semibold text-accent hover:underline">
+      {label}
+    </Link>
+  );
+}
+
 /** Karte eines gleichschließenden Systems: Ab-Preis mit Pflichtzusatz, sonst der Satz „Preise in Abstimmung“. */
 function SystemKarte({
   titel,
@@ -98,15 +107,7 @@ function SystemKarte({
           <ButtonLink href={direkt ? direkt[0].href : href} fullWidth prefetch={false}>
             {direkt ? direkt[0].label : 'Zusammenstellen'}
           </ButtonLink>
-          {direkt && (
-            <Link
-              href={direkt[1].href}
-              prefetch={false}
-              className="mt-2 flex min-h-touch items-center justify-center text-small font-semibold text-accent hover:underline"
-            >
-              {direkt[1].label}
-            </Link>
-          )}
+          {direkt && <ZweiterWeg {...direkt[1]} />}
         </>
       }
     />
@@ -148,9 +149,12 @@ export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, 
             preis={gzAb == null ? undefined : `ab ${formatCents(gzAb)}`}
             preisHinweis={gzAb == null ? undefined : <div className="relative z-10"><PreisHinweis alle /></div>}
             handlung={
-              <ButtonLink href="/gleichschliessende-zylinder/konfigurator" fullWidth prefetch={false}>
-                Zusammenstellen
-              </ButtonLink>
+              <>
+                <ButtonLink href="/gleichschliessende-zylinder/konfigurator" fullWidth prefetch={false}>
+                  Zusammenstellen
+                </ButtonLink>
+                <ZweiterWeg href="/gleichschliessende-zylinder#bauformen" label="Bauformen ansehen" />
+              </>
             }
           />,
         ]

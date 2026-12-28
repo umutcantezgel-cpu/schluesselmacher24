@@ -55,6 +55,8 @@ describe('DirektBestellen (A-110)', () => {
     expect(html).toContain('href="/bks-pz-88"');
     expect(html).toContain('href="/abus-magtec"');
     expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
+    // Auch die dritte Karte hat einen zweiten Weg: Preise und Knöpfe stehen so auf einer Höhe (A-197).
+    expect(html).toMatch(/href="\/gleichschliessende-zylinder#bauformen"[^>]*>Bauformen ansehen</);
     // Gesperrt (Schalter aus, nur im Test): Satz statt Betrag, kein Direktweg.
     const gesperrt = renderToStaticMarkup(<DirektBestellen {...props({ abus: { ...defaults.abusMagtec(), preiseBestaetigt: false } })} />);
     expect(gesperrt).toContain(PREISE_IN_ABSTIMMUNG);
