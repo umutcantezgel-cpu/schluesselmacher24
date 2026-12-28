@@ -3998,5 +3998,7 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Folge Bürotür: 37 statt 10 Bilder in 450 px Breite (AV1 187 KB, H.264 195 KB), gemessen und angesehen, keine Sprünge.
 - Folge Werkstatttür: 37 Bilder, AV1 46 KB, H.264 99 KB; Bilder 25 und 33 sowie Bild 33 der Bürotür echt nachgerechnet, weil die
   Zwischenbilder dort Fransen hatten.
+- Folge Autoschlüssel am Telefon, Nachtrag: Bilder 11, 13, 15, 35 bis 43 (ungerade), 83 und 85 echt gerechnet, AV1 651 KB, H.264 1.035 KB,
+  keine Doppelkanten mehr.
 - Folge-Regel: verdoppeln.py verwirft Zwischenbilder mit Doppelkanten (Inhalt, den im Umkreis von 4 Bildpunkten kein Nachbarbild zeigt,
   Schwelle 6 von 255) von selbst; Autoschlüssel und Schloss am Telefon werden danach noch einmal nachgebessert.

@@ -1,5 +1,5 @@
 # HERZSCHLAG
-Zeit: 28.12.2026 23:43
+Zeit: 28.12.2026 23:59
 Sitzung: baa008e3 (Branch claude/charming-heisenberg-q4ocfc), Nachfolge von 47fcf878
 Zustand: Livegang 96 ist geprüft (main 8d2ae647: A-199, A-200); A-200 feinere Bildfolgen: Rechnung läuft neu (folgen.sh, je Folge gesichert), danach Tor b und Freigabesatz abwarten; dazu Angaben des Inhabers (OFFEN-FUER-INHABER.md)
 Stand Livegang: main auf c89d12e8 (A-187), Livegang 80 grün. Schaufenster bleibt an (MA-23).
