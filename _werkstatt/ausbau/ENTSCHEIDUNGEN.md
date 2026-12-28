@@ -3995,3 +3995,4 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Dritte fertige Folge: Haustür mit 37 statt 10 Bildern in 720 px Breite (AV1 63 KB, H.264 103 KB). Beim Drehen des Schlüssels waren drei
   Zwischenbilder leicht doppelt; sie sind echt gerechnet, und `verdoppeln.py` rechnet kleine, schnelle Teile jetzt früher nach (Schwelle
   30 statt 45).
+- Folge Bürotür: 37 statt 10 Bilder in 450 px Breite (AV1 187 KB, H.264 195 KB), gemessen und angesehen, keine Sprünge.
