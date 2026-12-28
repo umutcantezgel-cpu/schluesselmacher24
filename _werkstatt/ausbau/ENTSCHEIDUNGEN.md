@@ -4000,5 +4000,6 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Zwischenbilder dort Fransen hatten.
 - Folge Autoschlüssel am Telefon, Nachtrag: Bilder 11, 13, 15, 35 bis 43 (ungerade), 83 und 85 echt gerechnet, AV1 651 KB, H.264 1.035 KB,
   keine Doppelkanten mehr.
+- Folge Lagertür: 37 Bilder, AV1 44 KB, H.264 77 KB, keine Sprünge, keine Doppelkanten.
 - Folge-Regel: verdoppeln.py verwirft Zwischenbilder mit Doppelkanten (Inhalt, den im Umkreis von 4 Bildpunkten kein Nachbarbild zeigt,
   Schwelle 6 von 255) von selbst; Autoschlüssel und Schloss am Telefon werden danach noch einmal nachgebessert.
