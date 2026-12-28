@@ -469,6 +469,11 @@
   white-space: normal;
 }
 
+/* „Gehäuse und Tasten“ steht auf Höhe des Rahmens: etwas schmaler als die Linie, damit der Name ihn nicht berührt */
+.sm24-marken-hoch li[data-hoeher][data-seite='a'] span {
+  max-width: calc(100% - 0.75rem);
+}
+
 .sm24-marken-hoch li[data-unten] span {
   top: 0.375rem;
   bottom: auto;
@@ -579,6 +584,10 @@
   }
   :where(:root[data-bewegung='an']) .sm24-auto-kopf .sm24-mitte p {
     margin-top: 0.618rem;
+    max-width: 52rem;
+  }
+  :where(:root[data-bewegung='an']) .sm24-weg-auto .sm24-marken span {
+    font-size: var(--text-caption);
   }
 }
 
