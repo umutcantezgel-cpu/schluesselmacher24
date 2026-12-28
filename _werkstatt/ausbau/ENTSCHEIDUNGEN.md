@@ -3992,3 +3992,6 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   eigene, gedämpfte Leuchten und wird vor der Drehung matter. (3) Türen: Die Klinke lief in fünf Bildern durch (10,6 % der Bildbreite in
   einem Schritt, jetzt höchstens 5,7 %), der Schlüssel war schlagartig da und erscheint nun über drei Bilder. Die betroffenen Bilder
   werden neu gerechnet; die Schloss-Folge am Telefon wird deshalb ab der Mitte noch einmal ersetzt.
+- Dritte fertige Folge: Haustür mit 37 statt 10 Bildern in 720 px Breite (AV1 63 KB, H.264 103 KB). Beim Drehen des Schlüssels waren drei
+  Zwischenbilder leicht doppelt; sie sind echt gerechnet, und `verdoppeln.py` rechnet kleine, schnelle Teile jetzt früher nach (Schwelle
+  30 statt 45).

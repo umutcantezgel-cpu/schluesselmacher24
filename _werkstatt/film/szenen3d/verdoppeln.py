@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 KACHEL = 20
-RISS = 45    # größte erlaubte Uneinigkeit der Nachbarn in einer Kachel, 0…255; darüber verwischen Kanten und Spitzen
+RISS = 30    # größte erlaubte Uneinigkeit der Nachbarn in einer Kachel, 0…255; darüber verwischen Kanten und kleine, schnelle Teile
 
 
 def lies(pfad):
