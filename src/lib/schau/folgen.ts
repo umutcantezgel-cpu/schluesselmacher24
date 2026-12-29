@@ -1,9 +1,12 @@
 /**
  * Bildfolgen der Schau (A-197): vorgerechnete 3D-Filme aus Einzelbildern unter `public/schau/`. Gerechnet mit
- * `_werkstatt/film/szenen3d/web.py`, verpackt mit `packen.py` daneben. Der Ordner trägt eine Fassung (`FASSUNG`):
- * Die Dateien liegen dauerhaft im Zwischenspeicher (next.config.ts), neue Bilder brauchen also eine neue Fassung.
+ * `_werkstatt/film/szenen3d/web.py`, verpackt mit `packen.py` daneben. Die Ordner tragen eine Fassung: Die Dateien
+ * liegen dauerhaft im Zwischenspeicher (next.config.ts), neue Bilder brauchen also eine neue Fassung.
  */
+/** Einzelne Studiobilder (Wand, Leiste, Haken, Dinge am Brett). */
 export const FASSUNG = 'v1';
+/** Bildfolgen: Standbilder und Ersatz für Browser ohne Videotechnik, aus denselben Bildern wie die Filme. */
+const FOLGEN_FASSUNG = 'v2';
 
 export type SchauFormat = 'quer' | 'hoch';
 
@@ -34,18 +37,13 @@ export type FolgenName = keyof typeof FOLGEN;
 /** Breite, querliegende Fenster zeigen das Querformat; Telefon und Tablet hochkant das Hochformat (wie in schau.css). */
 export const SCHAU_QUER = '(min-width: 768px) and (orientation: landscape)';
 
-const basis = `/schau/${FASSUNG}`;
-
-/** Nach der Fassung neu gerechnete Folgen liegen in einem neuen Ordner; `packen.py` kennt dieselbe Liste. */
-const NEUER_ORDNER: Readonly<Record<string, string>> = { 'auto-quer': 'auto-quer-2' };
 
 /** Adresse eines Einzelbildes; `index` zählt die gerechneten Bilder ab 0. */
 export function bildAdresse(name: FolgenName, format: SchauFormat, index: number): string {
-  const folge = `${name}-${format}`;
-  return `${basis}/${NEUER_ORDNER[folge] ?? folge}/${String(index).padStart(3, '0')}.avif`;
+  return `/schau/${FOLGEN_FASSUNG}/${name}-${format}/${String(index).padStart(3, '0')}.avif`;
 }
 
 /** Adresse eines einzelnen Studiobildes (Wand, Leiste, Haken, Dinge am Brett). */
 export function studioBild(name: string): string {
-  return `${basis}/${name}.avif`;
+  return `/schau/${FASSUNG}/${name}.avif`;
 }

@@ -4011,5 +4011,7 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Folge Autoschlüssel quer, neuer Anfang: Bilder 0 bis 46 neu gerechnet, AV1 745 KB, H.264 1222 KB; Bart immer ganz im Bild, schnellster
   Schritt 4,7 statt 7,7 Prozent. Ersatzbilder in v1/auto-quer-2.
 - Folge Fräsen quer: 117 statt 30 Bilder, AV1 449 KB, H.264 726 KB; schnellster Schritt 0,7 Prozent, keine Ausreißer.
+- Folge-Regel Ersatzbilder: Standbilder und Einzelbilder für Browser ohne Videotechnik kommen gleichmäßig verteilt aus den fertigen
+  Filmbildern (packen.py) und liegen unter schau/v2; Studiobilder bleiben unter v1.
 - Folge-Regel: verdoppeln.py verwirft Zwischenbilder mit Doppelkanten (Inhalt, den im Umkreis von 4 Bildpunkten kein Nachbarbild zeigt,
   Schwelle 6 von 255) von selbst; Autoschlüssel und Schloss am Telefon werden danach noch einmal nachgebessert.
