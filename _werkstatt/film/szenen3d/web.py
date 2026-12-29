@@ -21,10 +21,14 @@ from koepfe import KOEPFE
 from eingang import EINGANG
 
 
-def einmessen(cam, g, linse, breite=.86, hoehe=.84):
-    """Alles unter g mittig ins Bild setzen: Der Ausschnitt richtet sich nach den Teilen, nichts wird angeschnitten."""
-    s = bpy.context.scene; asp = s.render.resolution_x / s.render.resolution_y; cam.data.lens = linse; cam.data.shift_x = cam.data.shift_y = 0; bpy.context.view_layer.update()
-    p = [world_to_camera_view(s, cam, o.matrix_world @ Vector(c)) for o in g.children_recursive if o.type in ('MESH', 'CURVE') for c in o.bound_box]
+def einmessen(cam, g, linse, breite=.86, hoehe=.84, stellungen=(None,)):
+    """Alles unter g mittig ins Bild setzen: Der Ausschnitt richtet sich nach den Teilen, nichts wird angeschnitten.
+    stellungen: Funktionen, die bewegliche Teile an ihre äußeren Lagen setzen; der Ausschnitt fasst sie alle."""
+    s = bpy.context.scene; asp = s.render.resolution_x / s.render.resolution_y; cam.data.lens = linse; cam.data.shift_x = cam.data.shift_y = 0; p = []
+    for stelle in stellungen:
+        if stelle: stelle()
+        bpy.context.view_layer.update()
+        p += [world_to_camera_view(s, cam, o.matrix_world @ Vector(c)) for o in g.children_recursive if o.type in ('MESH', 'CURVE') for c in o.bound_box]
     x0, x1, y0, y1 = min(v.x for v in p), max(v.x for v in p), min(v.y for v in p), max(v.y for v in p); m = min(breite / (x1 - x0), hoehe / (y1 - y0))
     cam.data.lens = linse * m; cam.data.shift_x = ((x0 + x1) / 2 - .5) * m * asp; cam.data.shift_y = ((y0 + y1) / 2 - .5) * m
 
@@ -215,7 +219,8 @@ def autoschluessel(M, hoch):
     cam = kamera(70)
 
     def pose(q):
-        offen = math.pi / 2 if hoch else 0; w = fahrt(q, (.02, math.pi), (.20, offen), kurve=lambda v: feder_(v, .42, 1.3))
+        offen = math.pi / 2 if hoch else 0
+        w = fahrt(q, (.02, math.pi), (.20, offen), kurve=lambda v: feder_(v, .42, 1.3)) if hoch else fahrt(q, (.01, math.pi), (.295, offen), kurve=lambda v: feder_(v ** 1.5, .38, .9))
         knopf.location.y = grund[knopf].y + .10 * (1 - abs(2 * anteil(q, 0, .06) - 1))
         for i, (o, (y, x, z)) in enumerate(ziel.items()):
             e = einaus(anteil(q, .24 + min(i, 5) * .018, .82 + min(i, 5) * .018), 2.4)
@@ -224,8 +229,13 @@ def autoschluessel(M, hoch):
         if hoch:
             g.rotation_euler = (misch(.18, 1.02, e), misch(-1.05, .06, e), misch(.20, .34, e)); ab = misch(21, 33, e)
         else:
-            g.rotation_euler = (misch(.12, .30, e), misch(-.22, -.05, e), misch(.34, .95, e)); ab = misch(16, 26.0, e)
-        blick(cam, (0, -ab, 0), (0, 0, 0)); arm.rotation_euler.y = -offen; einmessen(cam, g, 70); arm.rotation_euler.y = -w
+            nahe = weich(anteil(q, .10, .30)); g.rotation_euler = (misch(.12, .30, e), misch(-.22, -.05, e) * nahe, misch(.34, .95, e)); ab = misch(16, 26.0, e)
+        blick(cam, (0, -ab, 0), (0, 0, 0)); bart = lambda winkel: (lambda: setattr(arm.rotation_euler, 'y', -winkel)); d = cam.data
+        einmessen(cam, g, 70, stellungen=(bart(offen),)); nah = d.lens, d.shift_x, d.shift_y
+        if not hoch and nahe < 1:      # quer schwenkt der Bart über den Kopf: Er bekommt Platz, danach hebt sich der Schlüssel und die Kamera fährt heran
+            einmessen(cam, g, 70, hoehe=.92, stellungen=(bart(offen), bart(math.pi / 2)))
+            d.lens, d.shift_x, d.shift_y = misch((d.lens, d.shift_x, d.shift_y), nah, nahe)
+        arm.rotation_euler.y = -w
 
     def anker(q):
         bpy.context.view_layer.update(); p = lambda o, *v: tuple(o.matrix_world @ Vector(v))
