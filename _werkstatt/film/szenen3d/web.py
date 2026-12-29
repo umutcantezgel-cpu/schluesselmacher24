@@ -85,13 +85,16 @@ def zylinderfahrt(M, hoch):
         abzug(k, *wz, weg('h')); return k
     g = gehaeuse('g', -A, -.5, halb); k = kern('kern', -A - .02, -.45, halb)
     g2 = gehaeuse('g2', .5, A, halb); k2 = kern('kern2', .45, A, halb)
-    ring = zyl('ring', RG - .004, -.497, .497, M['dunkel'], fase=.0); abzug(ring, halb('h'))
-    steg = quader('steg', -.52, .52, 0, STEG, TIEF, -RG + .012, M['schnitt'])
+    # Ring und Steg stecken in Kern und Gehäuse. Ihre Schnittflächen liegen einen Hauch dahinter: Genau aufeinander liegende
+    # Flächen werfen auf jedem Bild andere Schatten und flimmern beim Blättern.
+    luft = lambda h: setattr(h.location, 'y', .004) or h
+    ring = zyl('ring', RG - .004, -.497, .497, M['dunkel'], fase=.0); abzug(ring, luft(halb('h')))
+    steg = quader('steg', -.52, .52, .006, STEG, TIEF, -RG + .012, M['schnitt'])
     # Die vordere Hälfte kommt am Ende dazu und schließt den Zylinder
     vg, vk = gehaeuse('vg', -A, -.5, vorn), kern('vkern', -A - .02, -.45, vorn)
     vg2, vk2 = gehaeuse('vg2', .5, A, vorn), kern('vkern2', .45, A, vorn)
-    vring = zyl('vring', RG - .004, -.497, .497, M['dunkel']); abzug(vring, vorn('h'))
-    vsteg = quader('vsteg', -.52, .52, -STEG, 0, TIEF, -RG + .012, M['nickel'])
+    vring = zyl('vring', RG - .004, -.497, .497, M['dunkel']); abzug(vring, luft(vorn('h')))
+    vsteg = quader('vsteg', -.52, .52, -STEG, .006, TIEF, -RG + .012, M['nickel'])
     deckel = gruppe('deckel', vg, vg2, vring, vsteg)
     kern_, geh, fed = [], [], []
     for i, (p, t) in enumerate(zip(STIFTE, TIEFEN)):
