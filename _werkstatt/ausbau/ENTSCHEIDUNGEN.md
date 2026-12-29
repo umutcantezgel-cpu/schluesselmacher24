@@ -4005,5 +4005,6 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   aufeinander); web.py trennt sie, der Telefon-Film bekommt dort neu gerechnete Ausschnitte und einen weichen Übergang zwischen alter und
   neuer Lichtfassung (Bilder 77 bis 93).
 - Folge Fräsen hoch: 77 Bilder neu gerechnet, AV1 310 KB, H.264 449 KB, keine Sprünge, keine Doppelkanten.
+- Folge Schloss hoch: 151 Bilder, AV1 1089 KB, H.264 1700 KB, weicher Lichtübergang (Bilder 77 bis 93), Kerben am Mittelring ruhig.
 - Folge-Regel: verdoppeln.py verwirft Zwischenbilder mit Doppelkanten (Inhalt, den im Umkreis von 4 Bildpunkten kein Nachbarbild zeigt,
   Schwelle 6 von 255) von selbst; Autoschlüssel und Schloss am Telefon werden danach noch einmal nachgebessert.
