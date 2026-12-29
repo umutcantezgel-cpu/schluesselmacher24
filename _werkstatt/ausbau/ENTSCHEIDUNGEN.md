@@ -4013,6 +4013,9 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Folge Fräsen quer: 117 statt 30 Bilder, AV1 449 KB, H.264 726 KB; schnellster Schritt 0,7 Prozent, keine Ausreißer.
 - Folge Schloss quer: 189 statt 48 Bilder in 1920 px Breite, AV1 1057 KB, H.264 1711 KB; schnellster Schritt 3,9 Prozent. Die vordere
   Gehäusehälfte stand vorher angeschnitten am rechten Rand und wartet jetzt außerhalb. Alle elf Folgen sind erneuert.
+- Livegang 97 (2026-12-29, 06:43): Freigabe des Nutzers im Chat mit dem vorgeschriebenen Satz, genau ein Deployment von main 7db4199b.
+  Alle 241 Seiten Status 200, 1.083 Beträge, robots.txt und Sitemap unverändert, Kundenwege 18 von 18 und F-08 direkt, Bühnen live 60
+  Bilder je Sekunde bei sechsfacher Bremse. Die Freigabe ist verbraucht.
 - Gesamtprüfung vor Livegang 97 (2026-12-29): Tor b mit Datenbanktests grün, Bühnen auf Telefon und Rechner 59 bis 60 Bilder je Sekunde
   bei sechsfacher Bremse, auf vier Bildschirmgrößen nichts überdeckt.
 - Folge-Regel Ersatzbilder: Standbilder und Einzelbilder für Browser ohne Videotechnik kommen gleichmäßig verteilt aus den fertigen

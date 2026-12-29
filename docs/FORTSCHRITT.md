@@ -89,7 +89,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 ## Logbuch
 - 2026-12-29 · A-200 Feinere Filme: Alle elf Bühnen-Filme sind neu gerechnet, mit bis zu viermal so vielen Bildern (Schloss am Rechner 189
   statt 48). Abgeschnittener Bart, Aufblitzen des Schlüsselkopfs, Sprünge an Klinke und Fräse und die angeschnittene Gehäusehälfte sind weg.
-  Volle Prüfung grün, 59 bis 60 Bilder je Sekunde bei sechsfacher Bremse. Nur Arbeitsbranch, nicht live; Livegang 97 braucht die Freigabe.
+  Volle Prüfung grün, 59 bis 60 Bilder je Sekunde bei sechsfacher Bremse. Live seit Livegang 97 (29.12.2026, main 7db4199b), Produktion geprüft.
 - 2026-12-28 · A-200 Bühnen: Schloss, Autoschlüssel, Türen und Werkbank laufen als Filme in einem eigenen Rechenfaden. Auf einem sechsfach
   gebremsten Telefon 56 bis 59 statt 21 bis 26 Bilder je Sekunde.
   Live seit Livegang 96 (28.12.2026, main 8d2ae647), Produktion geprüft.
