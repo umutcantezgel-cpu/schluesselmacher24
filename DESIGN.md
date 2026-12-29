@@ -198,7 +198,8 @@ Aus ceoswoods und K-Aqua übernommen und in die technische Zeichnung übersetzt;
 ## Schau (A-197)
 Studioaufnahmen aus der eigenen 3D-Werkstatt (`_werkstatt/film/szenen3d`), vorgerechnet. Bausteine in `src/components/schau`,
 Maße in `src/app/(site)/schau.css`. Gespielt werden Filme aus `public/schau/spule-2` (gerechnet mit `folgen.sh`, verpackt mit `packen_spule.py`); Standbilder und
-Ersatz sind die Einzelbilder in `public/schau/v1` (`src/lib/schau/folgen.ts`).
+Ersatz ohne Videotechnik sind Einzelbilder aus denselben Filmen in `public/schau/v2` (`packen.py`, `src/lib/schau/folgen.ts`); die Studiobilder
+des Schlüsselbretts bleiben in `public/schau/v1`.
 - **Goldener Schnitt:** Abstände in der Reihe 1 · 1,618 · 2,618 · 4,236 · 6,854 rem (`--g0` bis `--g4`); eine Bühne teilt
   sich 61,8 zu 38,2 (Film und Aussage, Bildfeld und Textfeld), die fünf Türen 1 : 1 : 1,618 : 1 : 1. Alles steht auf der
   Mittelachse (`.sm24-mitte`); die eine Zeile, die den Bildschirm trägt, ist das Plakat (`.sm24-plakat`).
@@ -209,7 +210,8 @@ Ersatz sind die Einzelbilder in `public/schau/v1` (`src/lib/schau/folgen.ts`).
   echten Browserhöhen (402 × 730, 390 × 664, 375 × 553), nicht bei der Gerätehöhe.
 - **Flüssig auf schwachen Geräten (A-200):** Dekodiert und gemalt wird im eigenen Rechenfaden (`spule.ts`); der Hauptfaden schickt nur
   die Stelle. Beim Blättern rechnet nichts in jedem Bild, was auch seltener geht: keine Maske über bewegten Flächen (Verlauf in der
-  Flächenfarbe), kein `elementsFromPoint`, React nur bei einem Stationswechsel. Neue Filme heißen neuer Ordner (`spule-2`).
+  Flächenfarbe), kein `elementsFromPoint`, React nur bei einem Stationswechsel. Neue Filme heißen neuer Ordner (`spule-2`). Jede neue Folge wird
+  gemessen (größter Schritt je Bild, Doppelkanten) und angesehen: Nichts springt, nichts blitzt auf, kein bewegtes Teil verlässt das Bild.
 - **Je Seite eine Bühne, nie zweimal dieselbe:** Startseite Schlüsselbrett, Schloss, Autoschlüssel, Türen und Werkbank;
   Schlüssel nach Code das Schloss; Autoschlüssel der Aufbau; Schließanlagen die Türen; Schlüssel nach Vorlage die
   Werkbank. Jede bewegt sich anders: pendeln, blättern, wählen, ziehen.
