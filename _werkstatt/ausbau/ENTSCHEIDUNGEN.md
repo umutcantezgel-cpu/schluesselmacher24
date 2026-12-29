@@ -4038,3 +4038,10 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   hielten die Türen sonst bis zur Höchstzeit auf.
 - Folge-Regel JavaScript-Budget: Die Bühne des Startbereichs hat eine eigene Datei (`start/start-hero-buehne.tsx`), sonst lädt jede Seite mit
   dunklem Band ihren Code mit. Der Schwung des Bretts (`lib/schau/brett.ts`) lädt erst kurz vor dem Brett. Grundlinie unverändert.
+- Livegang 98 (2026-12-29, 14:07): Freigabe des Nutzers im Chat mit dem vorgeschriebenen Satz, genau ein Deployment von main 692c740c.
+  Produktion: 241 Seiten mit Status 200, 1.083 Beträge, robots.txt und 234 Adressen der Sitemap unverändert, Text nur auf der Startseite
+  geändert, fünf Nebendomains leiten mit 308 weiter, Kundenwege 18 von 18 und F-08 im direkten Test, CI grün, keine Laufzeitfehler,
+  Bühnen 59 bis 60 Bilder je Sekunde bei sechsfacher Bremse.
+- Folge-Regel Messung des Eingangsfilms: Der Prüfbrowser im Container spricht mit der Live-Seite nur HTTP/1.1; dort steht der Film beim
+  Erstbesuch hinter rund 40 Dateien an und die Zeichnung übernimmt. Maßgeblich ist die Messung über eine lokale HTTP/2-Brücke: Film in 12
+  von 12 Erstbesuchen (12 und 30 Mbit, Telefon und Rechner), Beginn nach 0,8 bis 0,9 Sekunden.
