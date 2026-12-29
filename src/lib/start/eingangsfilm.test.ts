@@ -64,14 +64,16 @@ function lauf({ klasse = true, dekodierer = true, verbindung, verborgen = false,
   };
   let geparst = () => {};
   const bilder: (() => void)[] = [];
-  const bild = () => ({ decode: () => new Promise<void>((fertig) => bilder.push(fertig)) });
-  new Function('document', 'self', 'navigator', 'performance', 'HTMLCanvasElement', 'Worker', 'MutationObserver', 'setTimeout', 'matchMedia', EINGANGSKRIPT)(
+  const bild = () => ({ getBoundingClientRect: () => ({ top: 200 }), decode: () => new Promise<void>((fertig) => bilder.push(fertig)) });
+  /** Kachelbild unter dem ersten Bildschirm: Es lädt erst beim Blättern und darf die Türen nicht aufhalten (A-201). */
+  const spaetesBild = { getBoundingClientRect: () => ({ top: 900 }), decode: () => new Promise<void>(() => {}) };
+  new Function('document', 'self', 'navigator', 'performance', 'HTMLCanvasElement', 'Worker', 'MutationObserver', 'setTimeout', 'matchMedia', 'innerHeight', EINGANGSKRIPT)(
     {
       documentElement: html,
       hidden: verborgen,
       createElement: () => leinwand,
       addEventListener: (_: string, fn: () => void) => (geparst = fn),
-      querySelectorAll: () => [bild(), bild()],
+      querySelectorAll: () => [bild(), bild(), spaetesBild],
       fonts: { ready: Promise.resolve() },
     },
     { VideoDecoder: dekodierer ? class {} : undefined, Worker },
@@ -88,6 +90,7 @@ function lauf({ klasse = true, dekodierer = true, verbindung, verborgen = false,
     },
     (fn: () => void, ms: number) => zeitgeber.push({ fn, ms }),
     (anfrage: string) => ({ matches: anfrage === FILM_QUER && quer }),
+    800,
   );
   return {
     klassen,

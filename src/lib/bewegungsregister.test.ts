@@ -21,8 +21,8 @@ import { describe, expect, it } from 'vitest';
 const WURZEL = process.cwd();
 const KERN = readFileSync(path.join(WURZEL, '_werkstatt/ausbau/KERN.md'), 'utf8');
 
-/** Anzahl der Keyframes im Quelltext (A-194 Ü3: 69; ohne die drei des alten Startseiten-Heros, A-197: 66); fällt die Suche dahinter zurück, schlägt der Test an. */
-const KEYFRAME_MINDESTANZAHL = 66;
+/** Mindestanzahl der Keyframes im Quelltext (Bestandsaufnahme A-194 Ü3); fällt die Suche dahinter zurück, schlägt der Test an. */
+const KEYFRAME_MINDESTANZAHL = 69;
 
 /** Kennung als ganzes Wort: nicht Teil einer Befundnummer wie `E4-B-09` und nicht Teil von `DB-123`. */
 const KENNUNG = /(?<![\w-])B-\d{2}a?(?![\w-])/g;

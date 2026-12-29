@@ -79,10 +79,10 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 ## Bewegung
 - Dauern 120/200/300/400/600/900 ms; Kurven standard `cubic-bezier(0.2,0,0,1)`, enter `(0.16,1,0.3,1)`,
   draw `(0.65,0,0.35,1)`.
-- **Ladebewegung (eine, inszeniert):** Im ersten Bildschirm der Startseite kommen die sechs Dinge ans Schlüsselbrett
-  und schwingen am Haken sanft an (B-52, B-48). Beim Einstieg durch den Eingangsvorhang hängen sie schon da und
-  bewegen sich nur im Luftzug der Türen. Sonst gibt es keine Bühnenbewegung beim Laden.
-- **Eingangsvorhang (A-176, A-187, A-198):** Nur beim Aufruf der Startseite von außen steht vor dem Schlüsselbrett der
+- **Ladebewegung (eine, inszeniert):** Im ersten Bildschirm der Startseite zeichnet sich das Schlüsselprofil als
+  Linie nach, danach erscheinen die Aufgaben-Kacheln. Beim Einstieg durch den Eingangsvorhang steht beides schon da.
+  Sonst gibt es keine Bühnenbewegung beim Laden.
+- **Eingangsvorhang (A-176, A-187, A-198):** Nur beim Aufruf der Startseite von außen steht vor dem ersten Bildschirm der
   Schlüsselschrank. Seine Front zeichnet sich in Linien, dann läuft vom Schloss aus eine glühende Kante darüber und
   macht aus der Zeichnung Metall. Der Schlüssel fährt ein und dreht, der Kurvenring zieht acht Riegel zurück, durch
   die Fuge kommt warmes Licht, und beide Türen schwingen auf die echte Seite auf (4,7 s). Der Film ist mit
@@ -205,9 +205,13 @@ des Schlüsselbretts bleiben in `public/schau/v1`.
   Mittelachse (`.sm24-mitte`); die eine Zeile, die den Bildschirm trägt, ist das Plakat (`.sm24-plakat`).
 - **Nichts wird verdeckt:** Kein Text liegt auf einem Motiv. Der Halt rechnet Seitenkopf und Aktionsleiste ab (`--frei`),
   die Filme laufen in die Fläche aus und bleiben ganz im Bild.
-- **Erster Bildschirm (A-199):** Am Telefon stehen alle sechs Wege mit Namen über der Aktionsleiste. Die Dinge richten sich nach der
-  freien Höhe (`--stueck`), der Name ist ein helles Schild von mindestens 44 px, ein Satz sagt, was zu tun ist. Geprüft wird bei
-  echten Browserhöhen (402 × 730, 390 × 664, 375 × 553), nicht bei der Gerätehöhe.
+- **Erster Bildschirm (A-199, A-201):** Oben steht der vertraute Startbereich: Haustür bei Nacht, die Frage, zwei Knöpfe, ab 1024 px der
+  schwebende Autoschlüssel, darunter die sechs Aufgaben-Kacheln. Am Telefon liegen beide Knöpfe und „Alle Anliegen ansehen“ über der
+  Aktionsleiste. Geprüft wird bei echten Browserhöhen (402 × 730, 390 × 664, 375 × 553), nicht bei der Gerätehöhe. Auf dem kleinsten
+  davon reicht der Platz bis zum Hauptknopf, dafür bleibt die Schrift groß.
+- **Schlüsselbrett als eigener Abschnitt (A-201):** „Sechs Haken, sechs Wege.“ steht nach „Direkt bestellen“ und führt in das dunkle
+  Kapitel mit den Bühnen. Seine Wand läuft unten in dessen Fläche aus. Am Telefon passen beide Reihen samt Schildern zwischen Kopf und
+  Aktionsleiste (`--stueck`), jeder Name ist ein helles Schild von mindestens 44 px. Die Dinge schwingen einmal an, wenn man ankommt.
 - **Flüssig auf schwachen Geräten (A-200):** Dekodiert und gemalt wird im eigenen Rechenfaden (`spule.ts`); der Hauptfaden schickt nur
   die Stelle. Beim Blättern rechnet nichts in jedem Bild, was auch seltener geht: keine Maske über bewegten Flächen (Verlauf in der
   Flächenfarbe), kein `elementsFromPoint`, React nur bei einem Stationswechsel. Neue Filme heißen neuer Ordner (`spule-2`). Jede neue Folge wird

@@ -4022,3 +4022,19 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Filmbildern (packen.py) und liegen unter schau/v2; Studiobilder bleiben unter v1.
 - Folge-Regel: verdoppeln.py verwirft Zwischenbilder mit Doppelkanten (Inhalt, den im Umkreis von 4 Bildpunkten kein Nachbarbild zeigt,
   Schwelle 6 von 255) von selbst; Autoschlüssel und Schloss am Telefon werden danach noch einmal nachgebessert.
+
+## A-201 Früherer Startbereich wieder oben, Schlüsselbrett weiter unten (2026-12-29, Orchestrator)
+
+- Anlass: Rückmeldung des Inhabers über den Nutzer. Das Schlüsselbrett im ersten Bildschirm war eine zu große Änderung; es soll bleiben,
+  aber weiter unten stehen. Nichts geht verloren.
+- Entscheidung: Startbereich und Aufgaben-Kacheln aus dem Stand vor A-197 (c70268ee) wiederhergestellt, mit denselben Texten und Zielen.
+  Der Eingangsfilm (A-198) bleibt und öffnet auf diesen Bereich.
+- Platz des Bretts: nach „Direkt bestellen“, vor dem Schloss-Film. So rutscht der Kaufweg nicht nach unten (REQ-01), und das Brett leitet
+  das dunkle Kapitel ein. Direkt unter den Kacheln stünden dieselben sechs Wege zweimal hintereinander.
+- Verbessert gegenüber dem früheren Stand: Am Telefon liegt „Alle Anliegen ansehen“ über der Aktionsleiste, Schwebeknöpfe weichen den
+  Kacheln aus, der Hauptknopf bleibt auch bei 375 px einzeilig, in der schmalen Sechserreihe (1024 bis 1279 px) steht der Pfeil neben dem
+  Bild statt darauf.
+- Folge-Regel: Die Türen des Eingangsfilms warten nur auf Bilder, die im Fenster liegen. Bilder darunter laden erst beim Blättern und
+  hielten die Türen sonst bis zur Höchstzeit auf.
+- Folge-Regel JavaScript-Budget: Die Bühne des Startbereichs hat eine eigene Datei (`start/start-hero-buehne.tsx`), sonst lädt jede Seite mit
+  dunklem Band ihren Code mit. Der Schwung des Bretts (`lib/schau/brett.ts`) lädt erst kurz vor dem Brett. Grundlinie unverändert.

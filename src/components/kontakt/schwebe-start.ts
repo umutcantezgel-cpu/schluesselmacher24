@@ -17,7 +17,7 @@ export function schwebeWarten(breite: number, hoehe: number, y: number, seitenho
 export function schwebeVerdecktKnopf(): boolean {
   const schwebend = [...document.querySelectorAll('[data-schwebend]')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
   if (!schwebend.length) return false;
-  return [...document.querySelectorAll('main :is(a, button).rounded-knopf, main .sm24-tueren')].some((knopf) => {
+  return [...document.querySelectorAll('main :is(a, button).rounded-knopf, main :is(.sm24-tueren, .sm24-aufgaben, .sm24-wand-reihe)')].some((knopf) => {
     const k = knopf.getBoundingClientRect();
     return (
       schwebend.some((r) => k.left < r.right && k.right > r.left && k.top < r.bottom && k.bottom > r.top) &&

@@ -1312,6 +1312,17 @@ header a[aria-label$='Startseite'] > span {
 
 /* Eingangsvorhang der Startseite: eingang.css (A-187). */
 
+/* Hinweis auf die Kacheln am Fuß des Telefon-Heros (A-176): der Winkel wippt zweimal, dann ruht er. */
+/* B-80: Hinweispfeil wippt zweimal */
+@keyframes sm24-weiter-wippen {
+  0%, 40%, 100% { transform: none; }
+  20% { transform: translate3d(0, 4px, 0); }
+}
+
+:where(:root[data-bewegung='an']) .sm24-weiter-pfeil {
+  animation: sm24-weiter-wippen 1.6s var(--kurve-standard) 2.4s 2;
+}
+
 /* Bewegungsschalter (A-007, B-36): Angabe aus html[data-bewegung], ohne JavaScript ausgeblendet. */
 :root:not([data-bewegung]) .sm24-bewegung-schalter {
   display: none;
@@ -1447,6 +1458,39 @@ header a[aria-label$='Startseite'] > span {
 
 :where(:root[data-bewegung='an']) .sm24-kachel-ein {
   animation: sm24-kachel-ein var(--sm24-duration, 700ms) var(--kurve-enter) var(--sm24-delay, 0s) both;
+}
+
+/* Startbühne (M1, B-78): Ringdrehung und Schweben als CSS statt framer-Schleife. Läuft im Compositor,
+   ruht bei verborgenem Hero (display: none) und kostet beim Scrollen keinen Hauptthread. Beide sind
+   Dauerschleifen: Sie halten an der Stelle an, an der sie stehen, solange `useDauerschleife` die Hülle auf
+   `data-schleife="aus"` setzt (außerhalb des Bildes, verborgener Tab, Pause-Knopf, K-007). */
+/* B-78: Ring dreht über 50 s */
+@keyframes sm24-dreh-langsam {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* B-78: Schlüssel schwebt, 5,5 s */
+@keyframes sm24-schweben {
+  from {
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-dreh-langsam {
+  animation: sm24-dreh-langsam 50s linear infinite;
+}
+
+:where(:root[data-bewegung='an']) .sm24-schweben {
+  animation: sm24-schweben 5.5s ease-in-out infinite alternate;
+}
+
+:where(:root[data-bewegung='an']) [data-schleife='aus'] :is(.sm24-dreh-langsam, .sm24-schweben) {
+  animation-play-state: paused;
 }
 
 /* Motion-Paket M2: Einblendungen über den EinBeobachter (data-ein="wait" → "play").

@@ -58,11 +58,12 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
-describe('Schlüsselbrett (Auftakt)', () => {
-  const html = renderToStaticMarkup(<Schluesselbrett titel="Wobei können wir Ihnen helfen?" aufgaben={AUFGABEN} lead="Kurz gesagt." />);
+describe('Schlüsselbrett', () => {
+  const html = renderToStaticMarkup(<Schluesselbrett titel="Sechs Haken, sechs Wege." text="Tippen Sie auf das, was Sie brauchen." aufgaben={AUFGABEN} />);
 
-  it('beantwortet die Frage mit sechs Links in der Reihenfolge der Aufgaben', () => {
-    expect(text(html.match(/<h1[^>]*>.*?<\/h1>/)![0])).toBe('Wobei können wir Ihnen helfen?');
+  it('ist ein Abschnitt unter dem Hero (keine zweite H1) mit sechs Links in der Reihenfolge der Aufgaben', () => {
+    expect(html).not.toContain('<h1');
+    expect(text(html.match(/<h2[^>]*>.*?<\/h2>/)![0])).toBe('Sechs Haken, sechs Wege.');
     expect([...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((t) => t[1])).toEqual(AUFGABEN.map((a) => a.href));
     for (const a of AUFGABEN) expect(text(html)).toContain(a.satz);
   });
@@ -71,8 +72,9 @@ describe('Schlüsselbrett (Auftakt)', () => {
     pruefeBilder(html);
     const dinge = [...html.matchAll(/\/(brett-[a-z]+)\.avif/g)].map((t) => t[1]);
     expect(new Set(dinge).size).toBe(6);
-    // Bilder außerhalb von `<picture>` lüde jede Seite mit einem Link zur Startseite schon vor.
+    // Es steht unter dem ersten Bildschirm: Kein Bild lädt vorab, weder hier noch auf Seiten mit einem Link zur Startseite.
     expect(html).not.toContain('rel="preload"');
+    for (const bild of html.match(/<img [^>]*>/g) ?? []) expect(bild).toContain('loading="lazy"');
     expect(html).toContain('Symbolbilder');
   });
 });
@@ -80,17 +82,17 @@ describe('Schlüsselbrett (Auftakt)', () => {
 describe('Schlüsselbrett am Telefon (A-199)', () => {
   const css = readFileSync('src/app/(site)/schau.css', 'utf8');
 
-  it('sagt in einer Zeile, was zu tun ist, und beschriftet jedes Ding mit seinem ganzen Namen', () => {
-    const html = renderToStaticMarkup(<Schluesselbrett titel="Wobei können wir Ihnen helfen?" aufgaben={AUFGABEN} />);
+  it('sagt, was zu tun ist, und beschriftet jedes Ding mit seinem ganzen Namen', () => {
+    const html = renderToStaticMarkup(<Schluesselbrett titel="T" text="Tippen Sie auf das, was Sie brauchen." aufgaben={AUFGABEN} />);
     expect(text(html)).toContain('Tippen Sie auf das, was Sie brauchen.');
-    const namen = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((t) => text(t[1]).replaceAll('\u00ad', ''));
+    const namen = [...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map((t) => text(t[1]).replaceAll('\u00ad', ''));
     expect(namen).toEqual(AUFGABEN.map((a) => a.titel));
   });
 
   it('misst die Dinge an der wirklich sichtbaren Höhe, damit keines unter der Aktionsleiste liegt', () => {
     expect(css).toMatch(/--stueck: clamp\(3rem, \(100svh - var\(--fest\)\) \/ 3\.292, 30vw\)/);
     // Eine Höhenabfrage spränge um, sobald der Browser am Telefon seine Leisten einklappt.
-    const brett = css.slice(css.indexOf('.sm24-wand-rand'), css.indexOf('.sm24-weg'));
+    const brett = css.slice(css.indexOf('.sm24-wand-reihe'), css.indexOf('.sm24-weg'));
     expect(brett).not.toMatch(/@media[^{]*-height/);
   });
 });

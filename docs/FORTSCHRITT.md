@@ -87,6 +87,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-29 · A-201 Startbereich: Der frühere erste Bildschirm (Haustür, Frage, zwei Knöpfe, schwebender Autoschlüssel, sechs Kacheln)
+  steht wieder oben, weil das Schlüsselbrett dort dem Inhaber eine zu große Änderung war. Das Brett bleibt als eigener Abschnitt
+  „Sechs Haken, sechs Wege.“ nach „Direkt bestellen“. Nur Arbeitsbranch, noch nicht live.
 - 2026-12-29 · A-200 Feinere Filme: Alle elf Bühnen-Filme sind neu gerechnet, mit bis zu viermal so vielen Bildern (Schloss am Rechner 189
   statt 48). Abgeschnittener Bart, Aufblitzen des Schlüsselkopfs, Sprünge an Klinke und Fräse und die angeschnittene Gehäusehälfte sind weg.
   Volle Prüfung grün, 59 bis 60 Bilder je Sekunde bei sechsfacher Bremse. Live seit Livegang 97 (29.12.2026, main 7db4199b), Produktion geprüft.

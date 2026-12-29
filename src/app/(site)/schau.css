@@ -38,51 +38,22 @@
   color: oklch(var(--foreground-muted));
 }
 
-/* Schlüsselbrett: Frage, Leiste mit sechs Haken, Wege. --stueck ist die Breite eines Dings samt Schatten */
-.sm24-wand-rand {
-  margin-inline: auto;
-  max-width: var(--shell-max);
-  padding: var(--g1) var(--rand-seite) calc(var(--g3) + 5rem);
+/* Schlüsselbrett: Unten läuft die Wand in die dunkle Fläche des nächsten Abschnitts aus */
+.sm24-wand {
+  mask-image: linear-gradient(#000 calc(100% - 14rem), transparent);
 }
 
-/* Telefon (A-199): Kopf, Frage, Hinweis, Schilder und Aktionsleiste sind zusammen --fest hoch, den Rest der wirklich
-   sichtbaren Höhe (svh, mit den Leisten des Browsers) teilen sich die beiden Reihen. So liegt nie etwas unter der
-   Aktionsleiste. Alles hängt an svh statt an einer Höhenabfrage: Klappt die Browserleiste ein, springt nichts. */
-@media (max-width: 767px) {
-  .sm24-wand-rand {
-    --luft: clamp(0.5rem, (100svh - 36rem) * 0.1, 1.618rem);
-    --hinweis: clamp(0rem, (100svh - 37rem) * 99, 1.75rem);
-    --fest: calc(21.75rem + 7.8vw + var(--luft) * 2 + var(--hinweis) + env(safe-area-inset-bottom));
-    padding-top: var(--luft);
-  }
-  .sm24-wand-rand .sm24-plakat {
-    /* Die Frage ist 14,3-mal so breit wie ihre Schrift hoch: Sie füllt genau eine Zeile */
-    font-size: min((100vw - 2 * var(--rand-seite)) / 14.5, 2.058rem);
-    line-height: 1.3;
-    white-space: nowrap;
-  }
-  .sm24-mitte p.sm24-wand-hinweis {
-    height: var(--hinweis);
-    margin: 0;
-    overflow: hidden;
-    font-size: var(--text-body);
-    line-height: 1.75rem;
-  }
-}
-
-/* Auf sehr schmalen Telefonen ist die Aktionsleiste zweizeilig */
-@media (max-width: 345px) {
-  .sm24-wand-rand {
-    --fest: calc(23rem + 7.8vw + var(--luft) * 2 + var(--hinweis) + env(safe-area-inset-bottom));
-  }
-}
-
+/* Leiste mit sechs Haken. --stueck ist die Breite eines Dings samt Schatten.
+   Telefon (A-199, A-201): Kopfzeile, Schilder und Aktionsleiste sind zusammen --fest hoch, den Rest der wirklich
+   sichtbaren Höhe (svh, mit den Leisten des Browsers) teilen sich die beiden Reihen. So sieht man beim Blättern alle
+   sechs Dinge auf einmal. Alles hängt an svh statt an einer Höhenabfrage: Klappt die Browserleiste ein, springt nichts. */
 .sm24-wand-reihe {
+  --fest: calc(14.75rem + env(safe-area-inset-bottom));
   --stueck: clamp(3rem, (100svh - var(--fest)) / 3.292, 30vw);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   row-gap: var(--g-1);
-  margin: var(--luft) -1rem 0;
+  margin: var(--g1) -1rem 0;
 }
 
 .sm24-wand-ding {
@@ -192,9 +163,6 @@
 }
 
 @media (min-width: 768px) {
-  .sm24-wand-rand {
-    padding-block: var(--g2) var(--g3);
-  }
   .sm24-wand-reihe {
     /* Beide Reihen samt Namen passen in den ersten Bildschirm */
     --stueck: clamp(7rem, (100svh - 30rem) / 3.492, min(26vw, 14rem));

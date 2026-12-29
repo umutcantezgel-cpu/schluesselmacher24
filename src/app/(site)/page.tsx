@@ -33,7 +33,9 @@ import { Schluesselbrett } from '@/components/schau/schluesselbrett';
 import { TuerenWahl } from '@/components/schau/tueren-wahl';
 import { Verzeichnis } from '@/components/schau/verzeichnis';
 import { EingangVorhang } from '@/components/start/eingang-vorhang';
+import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
 import { DirektBestellen } from '@/components/start/direkt-bestellen';
+import { LADEBEWEGUNG, StartHero } from '@/components/start/start-hero';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { Bildkarte } from '@/components/ui/bildkarte';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
@@ -191,20 +193,21 @@ export default async function HomePage() {
       {/* Der Betrieb (Organisation, Website, Locksmith) steht im Root-Layout auf jeder Seite (FA-SEO-01C). */}
       <JsonLd data={pageGraphSchema({ path: '/', name: settings.company.brandName })} />
 
-      {/* Erster Bildschirm: Frage, Satz, die sechs Wege am Schlüsselbrett, Hauptknopf und Textlink (D-HUB, A-197) */}
       {/* Eingangsvorhang beim ersten Aufruf von außen (A-176); ohne die Klasse vom Startskript unsichtbar. */}
       <EingangVorhang />
 
-      <Schluesselbrett
+      {/* Erster Bildschirm: Frage, Satz, Hauptknopf und Textlink; die Aufgaben-Kacheln ragen ab 768 px in den Hero
+          (D-HUB, Dokument 08, Abschnitte 4 und 5), am Telefon füllt der Hero den Bildschirm (A-176; wieder oben seit A-201) */}
+      <StartHero
         titel={HUB_FRAGE}
-        aufgaben={AUFGABEN}
         lead={page?.subline}
+        weiter={{ href: '#anliegen', text: 'Alle Anliegen ansehen' }}
         aktionen={
           <>
             {/* Ziele des ersten Bildschirms spät vorladen (D-044) */}
             <SpaetVorladen ziele={heroZiele(codeProdukte)} />
             <MagneticSlot className="w-full sm:w-auto">
-              <ButtonLink href="/autoschluessel/anfrage" prefetch={false} size="lg" pfeil className="w-full sm:w-auto">
+              <ButtonLink href="/autoschluessel/anfrage" prefetch={false} size="lg" pfeil className="w-full px-4 sm:w-auto sm:px-6">
                 Autoschlüssel-Termin anfragen
               </ButtonLink>
             </MagneticSlot>
@@ -219,6 +222,11 @@ export default async function HomePage() {
           </>
         }
       />
+      <section id="anliegen" aria-label="Aufgaben" className="sm24-nach-vorhang relative pt-10 md:pt-0">
+        <div className="shell">
+          <AufgabenKacheln kacheln={AUFGABEN} verzoegerung={LADEBEWEGUNG.kacheln} />
+        </div>
+      </section>
 
       {/* Zwölf Wege als großes Verzeichnis, Bilder der Familie K (Dokument 08, Abschnitt 6; A-197); steht vor „Direkt bestellen“ (REQ-01) */}
       <Verzeichnis
@@ -244,6 +252,9 @@ export default async function HomePage() {
         artikel={sofortArtikel}
         gzAb={abPreisKatalog(zylinderKatalog)}
       />
+
+      {/* Die sechs Aufgaben noch einmal zum Anfassen, am Schlüsselbrett; bis A-200 der erste Bildschirm (A-197, A-201) */}
+      <Schluesselbrett titel="Sechs Haken, sechs Wege." text="Tippen Sie auf das, was Sie brauchen." aufgaben={AUFGABEN} />
 
       {/* Der Schlüssel im Schloss: aufgeschnittener Zylinder, der dem Blättern folgt (A-197) */}
       <SchlossFilm

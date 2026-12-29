@@ -14,7 +14,7 @@ import { SparksCanvas } from './sparks-canvas';
 /*
  * Registerkennungen der Bausteine aus dem Motion-Paket (KERN K-007, vergeben in A-194): B-43 HUD-Raster,
  * B-45 Oszilloskop, B-46 Metallspäne, B-47 Maskentext. Die Herkunftsnamen (DE-MOTION-xx, M-01) stehen
- * nicht mehr im Markup. B-44 prüft band-dunkel-buehne.test.tsx.
+ * nicht mehr im Markup. B-44 und B-78 prüfen band-dunkel-buehne.test.tsx und start-hero-motion.test.tsx.
  */
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

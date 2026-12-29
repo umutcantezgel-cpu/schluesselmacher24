@@ -83,6 +83,13 @@ describe('Schwebeknöpfe: Wartezustand im ersten Bildschirm (A-177)', () => {
     // Auch die Türen bleiben frei: Unter jeder steht, ob der Schlüssel sie öffnet.
     lege('tueren', 20, 300, 350, 900);
     expect(schwebeVerdecktKnopf()).toBe(true);
+    // Ebenso die Aufgaben-Kacheln und das Schlüsselbrett: Dort steht Text bis an den Rand (A-201).
+    for (const klasse of ['sm24-aufgaben', 'sm24-wand-reihe']) {
+      document.getElementById('tueren')!.className = klasse;
+      expect(schwebeVerdecktKnopf(), klasse).toBe(true);
+    }
+    document.getElementById('tueren')!.className = 'karten';
+    expect(schwebeVerdecktKnopf()).toBe(false);
     document.body.innerHTML = '';
     expect(schwebeVerdecktKnopf()).toBe(false);
   });

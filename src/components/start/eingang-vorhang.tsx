@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { EINGANGSKRIPT } from '@/lib/start/eingangsfilm';
 
 /*
- * Eingangsvorhang der Startseite (A-176, A-187, neu gefasst in A-198): Vor dem Schlüsselbrett steht der Schlüsselschrank.
+ * Eingangsvorhang der Startseite (A-176, A-187, neu gefasst in A-198): Vor dem ersten Bildschirm steht der Schlüsselschrank.
  * Bei jedem Einstieg von außen steht die Wortmarke da, und die Front zeichnet sich in Linien; dann wird die Zeichnung zu
  * Metall, der Schlüssel fährt ein und dreht, acht Riegel ziehen zurück, und beide Türen schwingen auf die echte Seite auf
  * (Film, `EINGANGSKRIPT` und `public/schau/eingang-1/film.js`). Kommt der Film nicht rechtzeitig oder kann das Gerät ihn
