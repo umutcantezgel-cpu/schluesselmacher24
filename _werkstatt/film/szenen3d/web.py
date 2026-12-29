@@ -134,8 +134,10 @@ def zylinderfahrt(M, hoch):
             f.scale.z = (zb - .52 + .16 - (TIEF + .13)) / 1.0
         b = anteil(q, .51, .57); weg = 1 - anteil(q, .62, .71); linie.scale = (max(.001, aus(b)), 1, max(.001, weich(weg))); linie.hide_render = b <= 0 or weg <= 0
         ls.default_value = 24 * (1 - .6 * aus(anteil(q, .57, .64))) * weg ** 3 if b > 0 else 0
-        # Die vordere Hälfte gleitet entlang der Achse von rechts auf: immer im Blick, nie an der Kamera vorbei
-        zu = misch(8.4, 0, einaus(anteil(q, .62, .80), 2))
+        # Die vordere Hälfte gleitet entlang der Achse von rechts auf, nie an der Kamera vorbei. Im breiten Bild wartet sie außerhalb:
+        # Halb angeschnitten am Rand sähe sie wie ein Fehler aus.
+        ab_ = .62 if hoch else .585; zu = misch(8.4 if hoch else 9.3, 0, einaus(anteil(q, ab_, .80), 2))
+        for o in (vg, vg2, vring, vsteg, vk, vk2): o.hide_render = not hoch and q < ab_
         for o in (deckel, vk, vk2): o.location = (zu, 0, 0)
         # Halbe Drehung: Beide Seiten des Kopfes sind gleich, und je Bild wandert das Licht nur wenige Grad
         w = math.pi * einaus(anteil(q, .80, 1), 2.0); glanz.energy = misch(1, 950, einaus(anteil(q, .62, .84), 2))
