@@ -36,9 +36,13 @@ export const SCHAU_QUER = '(min-width: 768px) and (orientation: landscape)';
 
 const basis = `/schau/${FASSUNG}`;
 
+/** Nach der Fassung neu gerechnete Folgen liegen in einem neuen Ordner; `packen.py` kennt dieselbe Liste. */
+const NEUER_ORDNER: Readonly<Record<string, string>> = { 'auto-quer': 'auto-quer-2' };
+
 /** Adresse eines Einzelbildes; `index` zählt die gerechneten Bilder ab 0. */
 export function bildAdresse(name: FolgenName, format: SchauFormat, index: number): string {
-  return `${basis}/${name}-${format}/${String(index).padStart(3, '0')}.avif`;
+  const folge = `${name}-${format}`;
+  return `${basis}/${NEUER_ORDNER[folge] ?? folge}/${String(index).padStart(3, '0')}.avif`;
 }
 
 /** Adresse eines einzelnen Studiobildes (Wand, Leiste, Haken, Dinge am Brett). */

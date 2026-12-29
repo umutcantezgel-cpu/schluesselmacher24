@@ -4008,5 +4008,7 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Folge Schloss hoch: 151 Bilder, AV1 1089 KB, H.264 1700 KB, weicher Lichtübergang (Bilder 77 bis 93), Kerben am Mittelring ruhig.
 - Folge Autoschlüssel quer: 157 Bilder, AV1 757 KB, H.264 1240 KB. Der Bart war beim Aufklappen oben angeschnitten; Szene geändert
   (waagerechter Anfang, ruhiger Schwenk, Kamera fährt heran), Bilder 0 bis 46 folgen neu.
+- Folge Autoschlüssel quer, neuer Anfang: Bilder 0 bis 46 neu gerechnet, AV1 745 KB, H.264 1222 KB; Bart immer ganz im Bild, schnellster
+  Schritt 4,7 statt 7,7 Prozent. Ersatzbilder in v1/auto-quer-2.
 - Folge-Regel: verdoppeln.py verwirft Zwischenbilder mit Doppelkanten (Inhalt, den im Umkreis von 4 Bildpunkten kein Nachbarbild zeigt,
   Schwelle 6 von 255) von selbst; Autoschlüssel und Schloss am Telefon werden danach noch einmal nachgebessert.

@@ -13,6 +13,8 @@ ZIEL = os.path.join(WURZEL, 'public', 'schau', FASSUNG)
 EINZEL = {'wand-quer': 62, 'wand-hoch': 62, 'leiste': 60, 'haken': 70, **{f'brett_{a}': 68 for a in ('auto', 'code', 'zylinder', 'anlage', 'zutritt', 'einschicken')}}
 FOLGEN = {'zylinder': 52, 'auto': 58, 'fraesen': 52, **{f'tuer_{a}': 54 for a in ('haustuer', 'buero', 'werkstatt', 'lager', 'keller')}}
 
+NEUER_ORDNER = {'auto-quer': 'auto-quer-2'}      # nach der Fassung neu gerechnet; dieselbe Liste steht in src/lib/schau/folgen.ts
+
 
 def auslaufend(bild, rand=.24):
     """Der Schatten an der Wand darf nicht an der Bildkante abreißen: Er läuft zu allen Rändern aus, das Ding selbst bleibt."""
@@ -34,7 +36,7 @@ if __name__ == '__main__':
     arbeit = sys.argv[1]; nur = sys.argv[3].split(',') if '--nur' in sys.argv else None
     liste = [(q, os.path.join(ZIEL, n.replace('_', '-') + '.avif'), g) for n, g in EINZEL.items() for q in glob.glob(f'{arbeit}/{n if n.startswith("wand") else n + "-quer"}/p0.500.png')]
     for n, g in FOLGEN.items():
-        for f in ('quer', 'hoch'): liste += [(q, os.path.join(ZIEL, f'{n.replace("_", "-")}-{f}', os.path.basename(q)[:-3] + 'avif'), g) for q in sorted(glob.glob(f'{arbeit}/{n}-{f}/[0-9][0-9][0-9].png'))]
+        for f in ('quer', 'hoch'): o = f'{n.replace("_", "-")}-{f}'; liste += [(q, os.path.join(ZIEL, NEUER_ORDNER.get(o, o), os.path.basename(q)[:-3] + 'avif'), g) for q in sorted(glob.glob(f'{arbeit}/{n}-{f}/[0-9][0-9][0-9].png'))]
     if nur: liste = [x for x in liste if any(t in x[1] for t in nur)]
     summe = {}
     with ProcessPoolExecutor(int(os.environ.get('KERNE', 3))) as p:
