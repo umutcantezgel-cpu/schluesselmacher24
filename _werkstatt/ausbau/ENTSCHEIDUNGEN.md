@@ -4013,6 +4013,8 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Folge Fräsen quer: 117 statt 30 Bilder, AV1 449 KB, H.264 726 KB; schnellster Schritt 0,7 Prozent, keine Ausreißer.
 - Folge Schloss quer: 189 statt 48 Bilder in 1920 px Breite, AV1 1057 KB, H.264 1711 KB; schnellster Schritt 3,9 Prozent. Die vordere
   Gehäusehälfte stand vorher angeschnitten am rechten Rand und wartet jetzt außerhalb. Alle elf Folgen sind erneuert.
+- Gesamtprüfung vor Livegang 97 (2026-12-29): Tor b mit Datenbanktests grün, Bühnen auf Telefon und Rechner 59 bis 60 Bilder je Sekunde
+  bei sechsfacher Bremse, auf vier Bildschirmgrößen nichts überdeckt.
 - Folge-Regel Ersatzbilder: Standbilder und Einzelbilder für Browser ohne Videotechnik kommen gleichmäßig verteilt aus den fertigen
   Filmbildern (packen.py) und liegen unter schau/v2; Studiobilder bleiben unter v1.
 - Folge-Regel: verdoppeln.py verwirft Zwischenbilder mit Doppelkanten (Inhalt, den im Umkreis von 4 Bildpunkten kein Nachbarbild zeigt,
