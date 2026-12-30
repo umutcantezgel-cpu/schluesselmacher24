@@ -14,7 +14,7 @@ import { MAGTEC_POSITION } from './kern';
 import { ladeAbusMagtec } from './laden';
 
 /*
- * ABUS Magtec.1500 in Druckansicht, Produktionsliste und PDF (Paket B28-MAGTEC-01): Eine festgeschriebene
+ * ABUS Magtec in Druckansicht, Produktionsliste und PDF (Paket B28-MAGTEC-01): Eine festgeschriebene
  * Position (nach der Freigabe) trägt ihren eigenen Namen und alle Angaben in einem eigenen Abschnitt; eine
  * Anfrage (vor der Freigabe) steht mit der Zusammenstellung des Servers im Vorgangsblatt. Erfundene Testdaten.
  */
@@ -22,7 +22,7 @@ import { ladeAbusMagtec } from './laden';
 const daten = { ...ladeAbusMagtec(roh), preiseBestaetigt: true };
 const JETZT = new Date('2026-11-28T10:00:00.000Z');
 
-/** Größte Zusammenstellung: 20 Zylinder in 20 Zeilen, dazu ein Vorhängeschloss am passenden Halbzylinder. */
+/** Größte Zusammenstellung: 20 Zylinder in 20 Zeilen, dazu ein Vorhängeschloss 86TI/45 fürs Hoftor. */
 const GROSS: SystemBestellung = {
   weg: 'sperr',
   gruppen: [
@@ -32,10 +32,11 @@ const GROSS: SystemBestellung = {
       schluessel: 120,
       zylinder: Array.from({ length: 20 }, (_, i) => ({
         uid: `z${i}`,
-        ...(i === 19 ? { ausfuehrung: 'halb', aussenMm: 30, vorhaengeschloss: true } : { ausfuehrung: 'doppel-ng', aussenMm: 70, innenMm: 65 }),
+        ...(i === 19 ? { ausfuehrung: 'halb', aussenMm: 30 } : { ausfuehrung: 'doppel-ng', aussenMm: 70, innenMm: 65 }),
         tuer: `Eingang ${i + 1}`,
         menge: 1,
       })),
+      schloesser: [{ uid: 's1', artikel: '86ti45', tuer: 'Hoftor', menge: 1 }],
     },
   ],
 };
@@ -60,7 +61,7 @@ function vorgang(teil: Partial<BusinessRecord>): BusinessRecord {
   };
 }
 
-describe('ABUS Magtec.1500 in Druckansicht und PDF', () => {
+describe('ABUS Magtec in Druckansicht und PDF', () => {
   const summe = preisAufstellung(daten, GROSS).summeCents;
   const zeile: OrderLine = {
     kind: 'zylinder-schliessung',
@@ -81,23 +82,23 @@ describe('ABUS Magtec.1500 in Druckansicht und PDF', () => {
   const zeilen = zeile.details.split('\n');
 
   it('eigene Art statt „Gleichschließende Zylinder“, jede Zeile der Angaben in der Druckansicht', () => {
-    expect(positionArt(zeile)).toBe('Schließzylinder ABUS Magtec.1500 nach Maß');
-    expect(positionArt({ kind: 'zylinder-schliessung', productId: 'abus-magtec-einzel' })).toBe('Schließzylinder ABUS Magtec.1500 nach Maß');
+    expect(positionArt(zeile)).toBe('Schließzylinder ABUS Magtec nach Maß');
+    expect(positionArt({ kind: 'zylinder-schliessung', productId: 'abus-magtec-einzel' })).toBe('Schließzylinder ABUS Magtec nach Maß');
     const html = vorgangsblattHtml({ vorgang: v, firma: echteEinstellungen().company, nonce: 'n', jetzt: JETZT });
     for (const z of zeilen) expect(html).toContain(escapeHtml(z));
     const [p] = produktionsPositionen([v]);
-    expect(p).toMatchObject({ artikel: 'ABUS Magtec.1500 Sperrschließung', angaben: zeile.details });
+    expect(p).toMatchObject({ artikel: 'ABUS Magtec Sperrschließung', angaben: zeile.details });
   });
 
   it('PDF: alle Angaben Zeile für Zeile in einem eigenen Abschnitt', () => {
     expect(zeilen.filter((z) => z.includes('· Schlüssel:'))).toHaveLength(1);
     expect(zeilen).toContain(
-      'Verwaltungsgebäude Nord · Eingang 20 · Vorhängeschloss: 1 × passend zum Halbzylinder mit 30 mm Schlüsselseite · unverbindlicher Wunsch, Preis auf Anfrage, nicht in der Summe',
+      'Verwaltungsgebäude Nord · Hoftor: 1 × Vorhängeschloss 86TI/45 als Set · Vorhängeschloss mit passendem Halbzylinder 30/10 mm. Der Halbzylinder gehört zum Set. · Preis auf Anfrage',
     );
     const blatt = vorgangsblattInhalt({ vorgang: v, firma: echteEinstellungen().company, jetzt: JETZT });
     const positionen = blatt.abschnitte.find((a) => a.titel === 'Positionen');
     expect(positionen?.tabelle?.zeilen[0][2]).toBe('Vollständig unter „Angaben zu Position 1“');
-    const angaben = blatt.abschnitte.find((a) => a.titel === 'Angaben zu Position 1: ABUS Magtec.1500 Sperrschließung');
+    const angaben = blatt.abschnitte.find((a) => a.titel === 'Angaben zu Position 1: ABUS Magtec Sperrschließung');
     expect(angaben?.zeilen?.map((z) => (z.name ? `${z.name}: ${z.wert}` : z.wert))).toEqual(zeilen);
   });
 
@@ -111,7 +112,7 @@ describe('ABUS Magtec.1500 in Druckansicht und PDF', () => {
     const html = vorgangsblattHtml({ vorgang: anfrage, firma: echteEinstellungen().company, nonce: 'n', jetzt: JETZT });
     expect(html).toContain('Verwaltungsgebäude Nord');
     expect(html).toContain('Eingang 19');
-    expect(html).toContain('Eingang 20 · Vorhängeschloss');
+    expect(html).toContain('1 × Vorhängeschloss 86TI/45 als Set');
     expect(html).toContain(escapeHtml('1 × Doppelzylinder, Mit Not- und Gefahrenfunktion · außen 70 mm / innen 65 mm'));
     expect(html).toContain('Preise in Abstimmung');
     expect(html).toContain('Bitte Angebot bis Freitag');

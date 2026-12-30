@@ -102,8 +102,8 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
     expect(ohneVerwaltung(original)).toEqual(JSON.parse(JSON.stringify(START)));
     expect(await adapter.read('bksPz88')).toEqual(defaults.bksPz88());
     expect(await adapter.read('abusMagtec')).toEqual(defaults.abusMagtec());
-    // Seit A-121 steht der Haken im Bestand (content/abus-magtec.json); der Seed übernimmt ihn unverändert.
-    expect((await getAbusMagtec()).preiseBestaetigt).toBe(true);
+    // Neue Preise vom 30.12.2026: Der Haken bleibt aus, bis der Inhaber sie bestätigt (A-202).
+    expect((await getAbusMagtec()).preiseBestaetigt).toBe(false);
   });
 
   it('ohne Anmeldung nicht lesbar, die Seite liest trotzdem; speichern darf nur die Inhaberin', async () => {
@@ -126,7 +126,7 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
     ]);
     const doppelt = original.abusMagtec.ausfuehrungen!.map((z) => (z.kennung === 'halb' ? { ...z, aussenMm: '30, 35, 35' } : z));
     expect(await meldungen(speichern({ abusMagtec: { ausfuehrungen: doppelt } }))).toEqual([
-      'abusMagtec.ausfuehrungen.3.aussenMm: 35 mm steht doppelt in der Liste. Bitte jedes Maß nur einmal eintragen.',
+      'abusMagtec.ausfuehrungen.4.aussenMm: 35 mm steht doppelt in der Liste. Bitte jedes Maß nur einmal eintragen.',
     ]);
     expect(ohneVerwaltung(await lesen())).toEqual(ohneVerwaltung(original));
   });
@@ -178,11 +178,11 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
   });
 
   it('ein erneuter Seed überschreibt die im Admin gepflegten Werte nicht', async () => {
-    // Gegen den Bestand gesetzt (dort seit A-121 true): Der Seed darf den Admin-Wert nicht zurückdrehen.
-    await speichern({ abusMagtec: { preiseBestaetigt: false, halbzylinder: 41.9 } });
+    // Gegen den Bestand gesetzt (dort seit A-202 false): Der Seed darf den Admin-Wert nicht zurückdrehen.
+    await speichern({ abusMagtec: { preiseBestaetigt: true, halbzylinder: 41.9 } });
     await inhalteUebernehmen(payload, { ortsstamm: 'aus' });
     const nachSeed = await lesen();
-    expect(nachSeed.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(nachSeed.abusMagtec.preiseBestaetigt).toBe(true);
     expect(nachSeed.abusMagtec.halbzylinder).toBe(41.9);
     expect(nachSeed.bksPz88.knaufzylinder).toBe(46.9);
     expect((await getAbusMagtec()).regeln.halbzylinderCents).toBe(4190);
@@ -194,10 +194,11 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
  * A-121 trägt bei ABUS Magtec noch den Startwert `false`. Der Seed zieht den neuen Bestand (`true`) nur nach, solange
  * niemand das Global seit dem letzten Schreiben des Seeds gespeichert hat und der Block sonst dem Bestand gleicht.
  * Jedes Speichern im Admin friert den Schalter ein; eine Sperre im Admin hält den Seed an.
+ * Seit A-202 steht der Bestand selbst auf `false`; die Quelle mit Haken stellt den Bestand nach, der freigibt.
  */
 describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121, A-122)', () => {
   const STAND = 'sm24:seed-stand:zylindersysteme';
-  const seed = (quelle?: InhaltsQuelle) => inhalteUebernehmen(payload, { ortsstamm: 'aus', ...(quelle ? { quelle } : {}) });
+  const seed = (quelle: InhaltsQuelle = quelleMitFreigabe(true)) => inhalteUebernehmen(payload, { ortsstamm: 'aus', quelle });
   let vermerkVorher: unknown;
 
   /** Inhalte wie `content/*.json`, nur mit einem anderen Startwert des Magtec-Schalters. */
@@ -243,7 +244,6 @@ describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121, A-122)', () 
   });
 
   it('unberührter, nie gespeicherter Block mit dem früheren Startwert: der Seed setzt den Haken wie im Bestand und merkt ihn sich', async () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
     await standVorA121();
     const vorher = await lesen();
     expect(vorher.updatedAt).toBe(vorher.createdAt);
@@ -253,7 +253,7 @@ describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121, A-122)', () 
     const nachher = await lesen();
     expect(nachher.abusMagtec.preiseBestaetigt).toBe(true);
     // Sonst ändert der Abgleich nichts: Block gleich dem Bestand (auch der Preisstand), BKS unverändert.
-    expect(ohneVerwaltung(nachher)).toEqual(JSON.parse(JSON.stringify(START)));
+    expect(ohneVerwaltung(nachher)).toEqual(JSON.parse(JSON.stringify({ ...START, abusMagtec: { ...START.abusMagtec, preiseBestaetigt: true } })));
     expect(nachher.abusMagtec.preisstand).toBe(vorher.abusMagtec.preisstand);
     expect((await getAbusMagtec()).preiseBestaetigt).toBe(true);
     expect(await payload.kv.get(STAND)).toEqual({ systeme: { abusMagtec: true }, geschrieben: nachher.updatedAt });
@@ -511,6 +511,81 @@ describe('Zylindersysteme: Abgleich BKS PZ 88 (REQ-23, REQ-26)', () => {
     expect((await lesen()).bksPz88.schluesselPreis).toBe(14.9);
     expect((await lesen()).updatedAt).toBe(gesetzt.updatedAt);
   }, 180_000);
+});
+
+/*
+ * ABUS Magtec nach dem Nachtrag vom 30.12.2026: Die Datenbank der Produktion trägt die Preise vom 28.11.2026, kein Modell
+ * 2500, keinen Freilauf und den Haken „Preise bestätigt“. Der Seed zieht die Startwerte einmal nach und nimmt den Haken
+ * heraus, bis der Inhaber die neuen Preise bestätigt.
+ */
+describe('Zylindersysteme: Abgleich ABUS Magtec 1500 und 2500 (A-202)', () => {
+  const STAND = 'sm24:seed-stand:zylindersysteme';
+  const VORGABE = 'sm24:seed-einmal:zylindersysteme.abusMagtec.vorgabe-2026-12-30';
+  const seed = () => inhalteUebernehmen(payload, { ortsstamm: 'aus' });
+  const vermerke = new Map<string, unknown>();
+
+  /** Block wie vor A-202; die leeren neuen Spalten und die fehlende Zeile gehen nur am Kern vorbei. */
+  async function standVorher(magtec: SystemPflege = {}) {
+    const alt = { preiseBestaetigt: true, preisstand: '2026-11-28', doppelzylinder: 49.9, knaufzylinder: 54.9, halbzylinder: 39.9, gefahrenfunktionAufpreis: 5, verlaengerungJeStufeUndSeite: 4, schluesselPreis: 9.9 };
+    await payload.updateGlobal({ slug: 'zylindersysteme', data: { ...ohneVerwaltung(original), abusMagtec: { ...START.abusMagtec, ...alt, ...magtec } } as never, depth: 0, context });
+    await payload.db.drizzle.execute(sql`DELETE FROM "zylindersysteme_abus_magtec_ausfuehrungen" WHERE "kennung" = 'doppel-freilauf';`);
+    await payload.db.drizzle.execute(sql`
+      UPDATE "zylindersysteme" SET "updated_at" = "created_at", "abus_magtec_freilauf_aufpreis" = NULL, "abus_magtec_magtec2500_doppelzylinder" = NULL,
+        "abus_magtec_magtec2500_knaufzylinder" = NULL, "abus_magtec_magtec2500_halbzylinder" = NULL;`);
+    await payload.kv.delete(STAND);
+    await payload.kv.delete(VORGABE);
+  }
+
+  beforeAll(async () => {
+    for (const vermerk of [STAND, VORGABE]) vermerke.set(vermerk, await payload.kv.get(vermerk));
+  });
+
+  afterAll(async () => {
+    await payload.updateGlobal({ slug: 'zylindersysteme', data: ohneVerwaltung(original) as never, depth: 0, context });
+    for (const [vermerk, wert] of vermerke) {
+      if (wert === null || wert === undefined) await payload.kv.delete(vermerk);
+      else await payload.kv.set(vermerk, wert);
+    }
+  });
+
+  it('die Migration ergänzt nur vier leere Spalten', async () => {
+    const { rows } = await payload.db.drizzle.execute(sql`
+      SELECT column_name, is_nullable FROM information_schema.columns
+      WHERE table_name = 'zylindersysteme' AND (column_name LIKE 'abus_magtec_magtec2500_%' OR column_name = 'abus_magtec_freilauf_aufpreis')
+      ORDER BY column_name;`);
+    expect(rows).toEqual([
+      { column_name: 'abus_magtec_freilauf_aufpreis', is_nullable: 'YES' },
+      { column_name: 'abus_magtec_magtec2500_doppelzylinder', is_nullable: 'YES' },
+      { column_name: 'abus_magtec_magtec2500_halbzylinder', is_nullable: 'YES' },
+      { column_name: 'abus_magtec_magtec2500_knaufzylinder', is_nullable: 'YES' },
+    ]);
+  });
+
+  it('alter Stand mit Haken: nach dem Seed gelten die neuen Preise, beide Modelle, der Freilauf und kein Haken', async () => {
+    await standVorher();
+    const vorher = await getAbusMagtec();
+    expect(vorher.preiseBestaetigt).toBe(true);
+    expect(vorher.regeln.doppelzylinderCents).toBe(4990);
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(false);
+    const erwartet = JSON.parse(JSON.stringify(START)) as typeof START;
+    expect(ohneVerwaltung(nachher).abusMagtec).toEqual({ ...erwartet.abusMagtec, preisstand: nachher.abusMagtec.preisstand });
+    expect((await getAbusMagtec()).modelle).toEqual(defaults.abusMagtec().modelle);
+    // Der Admin lässt sich speichern: Bestätigt der Inhaber die Preise, bleibt der Haken auch nach weiteren Läufen.
+    await speichern({ abusMagtec: { preiseBestaetigt: true } });
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+  }, 180_000);
+
+  it('ein im Admin gespeicherter eigener Preis bleibt, der Haken geht trotzdem einmal aus', async () => {
+    await standVorher({ halbzylinder: 41.9 });
+    await payload.db.drizzle.execute(sql`UPDATE "zylindersysteme" SET "updated_at" = "created_at" + interval '5 seconds';`);
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec).toMatchObject({ halbzylinder: 41.9, doppelzylinder: 44.9, magtec2500Halbzylinder: 39.9, freilaufAufpreis: 7.9, preiseBestaetigt: false });
+    expect(nachher.abusMagtec.ausfuehrungen?.map((z) => z.kennung)).toEqual(START.abusMagtec.ausfuehrungen!.map((z) => z.kennung));
+  }, 120_000);
 });
 
 describe('seitSeedUngespeichert (A-122)', () => {

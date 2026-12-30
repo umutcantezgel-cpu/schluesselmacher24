@@ -19,10 +19,10 @@ const ROUTE = 'abus-magtec/sperrschliessung';
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
   return {
-    title: page?.seo.title ?? 'ABUS Magtec.1500 Sperrschließung',
+    title: page?.seo.title ?? 'ABUS Magtec Sperrschließung',
     description:
       page?.seo.description
-      ?? 'ABUS Magtec.1500 als Sperrschließung mit Sicherungskarte: ein Schlüssel für mehrere Türen. Zylinder mit '
+      ?? 'ABUS Magtec als Sperrschließung mit Sicherungskarte: ein Schlüssel für mehrere Türen. Zylinder mit '
         + 'Maßen anlegen, Übersicht prüfen, bestellen.',
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
@@ -46,17 +46,17 @@ export default async function MagtecSperrSeite() {
   const bestaetigt = preiseBestaetigt(daten);
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
-    { href: '/abus-magtec', label: 'ABUS Magtec.1500' },
+    { href: '/abus-magtec', label: 'ABUS Magtec' },
     { href: `/${ROUTE}`, label: 'Sperrschließung' },
   ];
 
   return (
     <>
-      <SeitenDaten pfad={`/${ROUTE}`} name={page?.headline ?? 'ABUS Magtec.1500 Sperrschließung zusammenstellen'} crumbs={crumbs} />
+      <SeitenDaten pfad={`/${ROUTE}`} name={page?.headline ?? 'ABUS Magtec Sperrschließung zusammenstellen'} crumbs={crumbs} />
       <PageHeader
         art="arbeit"
         eyebrow={bestaetigt ? PROCESS_LABELS.direktkauf.label : PROCESS_LABELS['gefuehrte-anfrage'].label}
-        title={page?.headline ?? 'ABUS Magtec.1500 Sperrschließung zusammenstellen'}
+        title={page?.headline ?? 'ABUS Magtec Sperrschließung zusammenstellen'}
         lead={
           page?.subline
           ?? (bestaetigt

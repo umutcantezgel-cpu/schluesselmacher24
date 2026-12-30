@@ -27,6 +27,22 @@ import {
   type Lieferprofil,
   type ProjectData,
 } from './schliessanlage-daten';
+import {
+  KNAUFZYLINDER,
+  bauartText,
+  bauformLabel,
+  detailTexte,
+  fotoHilft,
+  istAnderesMass,
+  istKurzmass,
+  istProfilzylinder,
+  schlossVon,
+  systemName,
+  teileText,
+  zylinderSystem,
+  type SystemWahl,
+} from './schliessanlage-abus';
+import { abusModell } from '../abus/systeme';
 import { gefahrenfunktionEinseitig, gruppenTueren, isFilled, schluesselName, tuerName, type PlanDaten } from './schliessanlage-plan';
 import type { Recommendation } from './schliessanlage-regeln';
 
@@ -60,18 +76,62 @@ export function stueckText(anzahl: number): string {
   return anzahl === 0 ? 'vorgemerkt, noch nicht bestellt' : `${formatNumber(anzahl)} Stück`;
 }
 
-/** Maß einer Tür: beide Seiten, nur eine Seite (Halbzylinder oder halb gemessen) oder offen. */
+/** Maß einer Tür, immer erst außen, dann innen: beide Seiten, nur eine (halb gemessen) oder offen. */
 export function masseText(door: Pick<DoorEntry, 'type' | 'measureA' | 'measureB'>): string {
+  const schloss = schlossVon(door.type);
+  if (schloss) return schloss.bestellmass;
   if (door.type === VORHANGSCHLOSS.id) return 'Größe klären wir im Angebot';
-  if (door.measureA && door.measureB) return `${door.measureA} / ${door.measureB} mm`;
+  if (!istProfilzylinder(door.type)) return 'Einbaumaß prüfen wir';
+  if (door.measureA && door.measureB) return `außen ${door.measureA} / innen ${door.measureB} mm`;
   if (door.measureA) return `außen ${door.measureA} mm`;
   if (door.measureB) return `innen ${door.measureB} mm`;
   return 'Maß noch nicht gemessen';
 }
 
-/** Bauform, Maß, Funktion und Stückzahl einer Tür: feste Texte und Zahlen, daher auch für die Mails. */
-export function tuerAngaben(door: DoorEntry, marke: ProjectData['desiredSystem'], bauform = 'Bauform offen'): string {
-  return [bauform, masseText(door), ...(door.gefahrenfunktion ? [gefahrenfunktionText(door, marke)] : []), stueckText(door.qty)].join(' · ');
+/**
+ * Eine Position des Schließplans in festen Worten und Zahlen, ohne Freitext: eine Quelle für Vorschau, Überblick, Mails
+ * und PDF, damit alle dasselbe zeigen (A-202). Marke und Modell stehen an jedem Zylinder.
+ */
+export interface TuerPosition {
+  bauform: string;
+  /** „ABUS Bravus 2000“ oder „BKS“; leer, solange die Marke offen ist. */
+  system: string;
+  masse: string;
+  /** Funktion, Besonderheit am Maß und feste Antworten zum Schloss. */
+  merkmale: string[];
+  anzahl: string;
+}
+
+export function tuerPosition(door: DoorEntry, w: SystemWahl, bauformen: Bauform[]): TuerPosition {
+  return {
+    bauform: bauformLabel(door.type, bauformen),
+    system: zylinderSystem(w),
+    masse: masseText(door),
+    merkmale: [
+      ...(door.type === KNAUFZYLINDER ? ['Knauf innen'] : []),
+      ...(istKurzmass(door, w) ? ['verkürztes Maß'] : []),
+      ...(istAnderesMass(door, w) ? ['anderes Maß, Preis auf Anfrage'] : []),
+      ...(door.gefahrenfunktion ? [gefahrenfunktionText(door, w.desiredSystem)] : []),
+      ...detailTexte(door, true),
+    ],
+    anzahl: stueckText(door.qty),
+  };
+}
+
+/** Bauform, Marke und Modell, Maß, Merkmale und Stückzahl einer Tür in einer Zeile. */
+export function tuerAngaben(door: DoorEntry, w: SystemWahl, bauformen: Bauform[]): string {
+  const p = tuerPosition(door, w, bauformen);
+  return [p.bauform, p.system, p.masse, ...p.merkmale, p.anzahl].filter(Boolean).join(' · ');
+}
+
+/** Modell und Ausführung der Anlage bei ABUS (A-202); bei anderen Marken und in älteren Anfragen keine Zeile. */
+export function modellZeilen(d: SystemWahl & Pick<ProjectData, 'bauart'>): SummaryRow[] {
+  const modell = d.desiredSystem === 'abus' ? abusModell(d.abusModell) : undefined;
+  const bauart = bauartText(d);
+  return [
+    ...(modell ? [{ label: 'Modell', value: systemName(d) }] : []),
+    ...(bauart ? [{ label: 'Ausführung', value: bauart }] : []),
+  ];
 }
 
 /** Anzahl aller bestellten Schlüssel. */
@@ -121,6 +181,7 @@ export function buildSummary(
   lieferprofil: Lieferprofil = WERKSPROFIL,
 ): SummarySection[] {
   const plan = planTabelle(d);
+  const teile = teileText(d);
   return [
     {
       title: '1. Kundentyp',
@@ -131,6 +192,7 @@ export function buildSummary(
           ? [{ label: 'Übergreifende Schlüssel', value: beschriftung(CROSS_KEY_LABELS, d.crossPropertyKeys) }]
           : []),
         { label: 'Gewünschte Marke', value: beschriftung(DESIRED_SYSTEM_LABELS, d.desiredSystem) },
+        ...modellZeilen(d),
       ],
     },
     {
@@ -171,11 +233,15 @@ export function buildSummary(
         label: `Tür ${index + 1}`,
         value: [
           tuerName(door, index),
-          tuerAngaben(door, d.desiredSystem, bauformen.find((form) => form.id === door.type)?.label),
+          tuerAngaben(door, d, bauformen),
+          ...detailTexte(door).filter((text) => !detailTexte(door, true).includes(text)),
           ...(isFilled(door.note) ? [door.note.trim()] : []),
         ].join(' · '),
       })),
     },
+    ...(teile
+      ? [{ title: 'Zubehör und Ersatzteile', rows: [{ label: 'Teile auf Anfrage', value: teile }, { label: 'Angaben dazu', value: freitext(d.teileHinweis) }] }]
+      : []),
     {
       title: '6. Schlüssel',
       rows: [
@@ -198,7 +264,10 @@ export function buildSummary(
         value: plan.schluessel.filter((s) => s.tueren.includes(index + 1)).map((s) => s.name).join(', ') || 'kein Schlüssel',
       })),
     },
-    { title: '7. Unterlagen', rows: [dateien(unterlagen, 'dokument'), dateien(unterlagen, 'grundriss')] },
+    {
+      title: '7. Unterlagen',
+      rows: [dateien(unterlagen, 'dokument'), dateien(unterlagen, 'grundriss'), ...(fotoHilft(d.doors) ? [dateien(unterlagen, 'objektfoto')] : [])],
+    },
     {
       title: '8. Service',
       rows: [

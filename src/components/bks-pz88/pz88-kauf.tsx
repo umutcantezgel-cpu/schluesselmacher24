@@ -16,8 +16,11 @@ import { MengenHinweis, type Sonderanfrage } from '@/components/zylindersystem/m
 import {
   PZ88_SPEICHER,
   abPreisFuerWahl,
+  gefahrFuer,
+  gefahrenfunktionen,
   groessen,
   gueltigeWahl,
+  hat27er,
   istStartStand,
   schliessarten,
   standAlsText,
@@ -28,6 +31,7 @@ import {
   wahlAusParametern,
   type Pz88Artikel,
   type Pz88Stand,
+  type Pz88Wahl,
 } from '@/lib/bks-pz88/produkt';
 import { removeStoredValue, useStoredValue, writeStoredValue } from '@/lib/client-state';
 import { formatCents, formatNumber } from '@/lib/format';
@@ -36,12 +40,13 @@ import { varianteBezeichnung, zusatzschluesselAufpreis, zusatzschluesselText } f
 /*
  * Kaufbereich der BKS-PZ88-Produktseite (Shopvorgabe vom 10.12.2026, A-124): Auswahlfelder in der Reihenfolge der
  * Vorgabe, Preis bei jeder Auswahl neu, Stückzahl und ein klarer Knopf. Wie bei eBay-Variantenangeboten muss die
- * Größe bewusst gewählt werden, bevor etwas in den Warenkorb kommt; die Schließart startet mit „Verschiedenschließend“
- * (keine teurere Vorauswahl). Die Gefahrenfunktion ist keine Wahl mehr, sondern immer dabei (REQ-23). Die Wahl steht in
- * der Adresse, damit geteilte Links sie behalten. Warenkorb und Kasse sind dieselben wie bei jedem Artikel; der Server
- * prüft Variante und Preis beim Absenden aus den Daten.
+ * Größe bewusst gewählt werden, bevor etwas in den Warenkorb kommt; Schließart und Gefahrenfunktion starten mit
+ * „Verschiedenschließend“ und „Ohne“ (keine teurere Vorauswahl). Die Gefahrenfunktion ist seit der Vorgabe vom
+ * 30.12.2026 wieder wählbar; bei 27 mm steht nur „Ohne“ zur Wahl. Die Wahl steht in der Adresse, damit geteilte Links
+ * sie behalten. Warenkorb und Kasse sind dieselben wie bei jedem Artikel; der Server prüft Variante und Preis beim
+ * Absenden aus den Daten.
  *
- * Preisliste vom 11.12.2026 (A-129): Feld 3 wählt Zusatzschlüssel je Zylinder bei beiden Schließarten; ihr Aufpreis
+ * Preisliste vom 11.12.2026 (A-129): Feld 4 wählt Zusatzschlüssel je Zylinder bei beiden Schließarten; ihr Aufpreis
  * geht in den Stückpreis ein, jede Anzahl ist eine eigene Warenkorbposition.
  *
  * Zwischenspeicher (REQ-35): Die ganze Auswahl samt Zusatzschlüsseln und Stückzahl liegt im Browser (`PZ88_SPEICHER`)
@@ -65,12 +70,22 @@ const HILFE_SCHLIESSART: Record<string, string> = {
     'Mehrere gemeinsam bestellte Zylinder lassen sich mit demselben Schlüssel öffnen und schließen. Bei einer späteren Nachbestellung stimmen wir die passende Schließung vorab mit Ihnen ab.',
 };
 
-/** Hilfe zu Feld 3 je Schließart (Preisliste vom 11.12.2026). */
+const HILFE_GEFAHR: Record<string, string> = {
+  'Ohne Gefahrenfunktion': 'Ein innen steckender Schlüssel kann das Aufschließen von außen verhindern.',
+  'Mit beidseitiger Gefahrenfunktion':
+    'Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt.',
+};
+
+/** Hilfe zu Feld 4 je Schließart (Preisliste vom 11.12.2026). */
 function hilfeZusatz(schliessart: string, inklusive: number, preis: number): string {
   const grund = `${formatNumber(inklusive)} Schlüssel je Zylinder sind im Preis enthalten, jeder Zusatzschlüssel kostet ${formatCents(preis)}.`;
   return schliessart === 'Gleichschließend'
     ? `${grund} Alle Schlüssel schließen jeden gleichschließend bestellten Zylinder dieser Bestellung, auch in verschiedenen Größen.`
     : `${grund} Die Schlüsselanzahl gilt für jeden Zylinder dieser Position separat; für andere Anzahlen legen Sie den Zylinder einfach noch einmal mit anderer Wahl in den Warenkorb.`;
+}
+
+function gleicheWahl(a: Pz88Wahl, b: Pz88Wahl): boolean {
+  return a.groesse === b.groesse && a.schliessart === b.schliessart && a.gefahr === b.gefahr;
 }
 
 /** Die Adresse ändert sich nur durch diese Seite selbst; ein Abonnement braucht es nicht. */
@@ -90,12 +105,9 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit, sonderanf
     const parameter = new URLSearchParams(adresse);
     const ausSpeicher = standAusSpeicher(artikel, gemerkt);
     const ausAdresse =
-      parameter.has('groesse') || parameter.has('schliessart') ? wahlAusParametern(artikel, parameter) : null;
+      ['groesse', 'schliessart', 'gefahr'].some((name) => parameter.has(name)) ? wahlAusParametern(artikel, parameter) : null;
     // Eine Adresse mit anderer Wahl (geteilter Link) beginnt neu; Schlüssel und Stückzahl gehören zur gemerkten Wahl.
-    const passt =
-      ausSpeicher !== null
-      && (ausAdresse === null
-        || (ausAdresse.groesse === ausSpeicher.wahl.groesse && ausAdresse.schliessart === ausSpeicher.wahl.schliessart));
+    const passt = ausSpeicher !== null && (ausAdresse === null || gleicheWahl(ausAdresse, ausSpeicher.wahl));
     return {
       stand: passt ? ausSpeicher : { ...startStand(artikel), ...(ausAdresse ? { wahl: ausAdresse } : {}) },
       wiederhergestellt: passt && !istStartStand(artikel, ausSpeicher),
@@ -105,6 +117,7 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit, sonderanf
   const stand = geaendert ?? standBeimLaden;
   const { wahl, zusatz } = stand;
   const [fehlt, setFehlt] = useState(false);
+  const [umgestellt, setUmgestellt] = useState(false);
   const [hinzugefuegt, setHinzugefuegt] = useState<{ menge: number; bezeichnung: string } | null>(null);
   const groesseRef = useRef<HTMLSelectElement>(null);
   const boxId = useId();
@@ -114,8 +127,10 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit, sonderanf
   const sperrId = useId();
 
   function aendern(teil: Partial<Pz88Stand>) {
-    const neu = { ...stand, ...teil, wahl: gueltigeWahl(artikel, teil.wahl ?? wahl) };
+    const gewuenscht = teil.wahl ?? wahl;
+    const neu = { ...stand, ...teil, wahl: gueltigeWahl(artikel, gewuenscht) };
     setGeaendert(neu);
+    setUmgestellt(neu.wahl.gefahr !== gewuenscht.gefahr);
     setHinzugefuegt(null);
     setFehlt((vorher) => vorher && !neu.wahl.groesse);
     if (istStartStand(artikel, neu)) removeStoredValue(PZ88_SPEICHER);
@@ -132,6 +147,8 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit, sonderanf
   const menge = Math.min(Math.max(1, stand.menge), Math.max(1, frei));
   const amDeckel = vorhanden + menge >= artikel.maxQty;
   const ab = abPreisFuerWahl(artikel, wahl);
+  const moeglicheGefahr = gefahrFuer(artikel, wahl.groesse, wahl.schliessart);
+  const nurOhne = moeglicheGefahr.length < gefahrenfunktionen(artikel).length && hat27er(wahl.groesse);
   const zusatzDaten = artikel.zusatzschluessel;
   const aufpreis = zusatzschluesselAufpreis(artikel, zusatz) ?? 0;
   const stueckpreis = variante ? variante.priceCents + aufpreis : null;
@@ -186,7 +203,7 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit, sonderanf
             </button>
           </>
         ) : (
-          'Wählen Sie Größe und Schließart passend zu Ihrer Tür.'
+          'Wählen Sie Größe, Schließart und Gefahrenfunktion passend zu Ihrer Tür.'
         )}
       </p>
 
@@ -231,20 +248,39 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit, sonderanf
         )}
       </Field>
 
-      {/* Keine Wahl mehr, sondern Zusage: BKS PZ88 immer mit Not- und Gefahrenfunktion (REQ-23). */}
-      <div className="flex flex-col gap-2 text-small leading-snug text-foreground-muted">
-        <p className="font-semibold text-foreground">Gefahrenfunktion: beidseitig, immer dabei</p>
-        <p>Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt.</p>
-        <p>
-          Außenseite nur 27 mm?{' '}
-          <Link href="/bks-pz-88/einzelschliessung" className={VERWEIS}>
-            Servicezylinder mit einseitiger Gefahrenfunktion
-          </Link>
-        </p>
+      <div className="flex flex-col gap-2">
+        <Field label="3. Gefahrenfunktion" hint={HILFE_GEFAHR[wahl.gefahr]}>
+          {({ id, describedBy }) => (
+            <Select
+              id={id}
+              aria-describedby={describedBy}
+              value={wahl.gefahr}
+              onChange={(e) => aendern({ wahl: { ...wahl, gefahr: e.target.value } })}
+            >
+              {moeglicheGefahr.map((g) => (
+                <option key={g} value={g}>
+                  {g}
+                </option>
+              ))}
+            </Select>
+          )}
+        </Field>
+        <div aria-live="polite" className="empty:hidden">
+          {nurOhne && (
+            <p className="text-small leading-snug text-foreground-muted">
+              {umgestellt
+                ? 'Bei Größen mit 27 mm gibt es nur die Ausführung ohne Gefahrenfunktion. Wir haben das für Sie umgestellt.'
+                : 'Bei Größen mit 27 mm gibt es nur die Ausführung ohne Gefahrenfunktion.'}{' '}
+              <Link href="/bks-pz-88/einzelschliessung" className={VERWEIS}>
+                Servicezylinder mit einseitiger Gefahrenfunktion
+              </Link>
+            </p>
+          )}
+        </div>
       </div>
 
       {zusatzDaten && (
-        <Field label="3. Zusatzschlüssel" hint={hilfeZusatz(wahl.schliessart, zusatzDaten.inklusive, zusatzDaten.priceCents)}>
+        <Field label="4. Zusatzschlüssel" hint={hilfeZusatz(wahl.schliessart, zusatzDaten.inklusive, zusatzDaten.priceCents)}>
           {({ id, describedBy }) => (
             <Select
               id={id}

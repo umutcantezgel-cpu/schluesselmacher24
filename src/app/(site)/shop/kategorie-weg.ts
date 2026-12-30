@@ -211,8 +211,8 @@ export function abPreisJeSystem<A extends SystemAusfuehrung>(
 /**
  * Ab-Preis der Seite /bks-pz-88 (A-124): Dort stehen der Artikel „BKS PZ88 Profilzylinder“ nach Größe und, weiter
  * unten, die Servicezylinder-Wege. Eine Karte, die zur Seite führt, nennt den Ab-Preis des Artikels wie der Kopf der
- * Seite, damit „ab“ auf Karte und Seite derselbe Betrag ist (R9): Der Halbzylinder der Servicezylinder ist günstiger,
- * steht dort aber nicht im Kopf (REQ-23). Fehlt der Artikel, gilt die freigegebene Preisliste, sonst `null`.
+ * Seite, damit „ab“ auf Karte und Seite derselbe Betrag ist (R9): Die Servicezylinder haben eine eigene Preisliste
+ * und stehen dort nicht im Kopf. Fehlt der Artikel, gilt ihre freigegebene Preisliste, sonst `null`.
  */
 export function pz88SeitenAb(
   bks: Parameters<typeof abPreisJeSystem>[0],

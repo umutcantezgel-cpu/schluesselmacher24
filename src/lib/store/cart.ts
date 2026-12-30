@@ -28,7 +28,7 @@ interface CartState {
   addCylinderOrder: (draft: CylinderOrderDraft, unitPriceCents: number, note?: string) => void;
   /** BKS PZ 88: Einzel- oder Gleichschließung als eine Position (Paket B28-PZ88-01, REQ-22). */
   addPz88: (bestellung: Pz88Bestellung, unitPriceCents: number) => void;
-  /** ABUS Magtec.1500: Einzel- oder Sperrschließung als eine Position (Paket B28-MAGTEC-01, REQ-22). */
+  /** ABUS Magtec: Einzel- oder Sperrschließung als eine Position (Paket B28-MAGTEC-01, REQ-22). */
   addMagtec: (bestellung: SystemBestellung, unitPriceCents: number) => void;
   addStandard: (input: {
     productId: string;

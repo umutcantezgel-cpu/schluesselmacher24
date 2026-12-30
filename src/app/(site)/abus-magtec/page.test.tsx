@@ -4,11 +4,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 
 /*
- * Seiten ABUS Magtec.1500 (Paket B28-MAGTEC-01): Übersicht und beide Wege, gerendert wie auf dem Server. Preise
+ * Seiten ABUS Magtec (Paket B28-MAGTEC-01): Übersicht und beide Wege, gerendert wie auf dem Server. Preise
  * stehen nur so, wie die Formel sie aus den Daten rechnet; Abgrenzung zu elektronischen Systemen, Messhilfe,
  * Preistabellen und Beispiele. Solange `preiseBestaetigt` false ist, steht überall „Preise in Abstimmung,
- * Bestellung bald möglich“; mit true verschwindet der Hinweis (Freigabe als Datenwechsel). Seit A-121 stehen die
- * Daten auf true; der gesperrte Zustand wird in den Tests ausdrücklich erzeugt.
+ * Bestellung bald möglich“; mit true verschwindet der Hinweis (Freigabe als Datenwechsel). Seit A-202 stehen die
+ * Daten auf false, bis der Inhaber die neuen Preise bestätigt; der freigegebene Zustand wird ausdrücklich erzeugt.
  */
 
 vi.mock('next/navigation', () => ({
@@ -86,35 +86,33 @@ describe('Übersicht /abus-magtec', () => {
     expect(h).not.toContain('data-zeichnung="DE-06"');
   });
 
-  it('zeigt die verkürzten Maße mit „Preis auf Anfrage“ in Liste und Preistabelle, 27/30 nirgends (REQ-24)', async () => {
+  it('nimmt andere Maße als Anfrage auf und nennt 28er-Maße nur für Vitess und Bravus (A-202)', async () => {
     const t = await text(Uebersicht);
-    expect(t.split('Verkürzt 28/32, 28/37, 28/42 und 28/47 mm : Preis auf Anfrage').length - 1).toBe(1);
-    expect(t.split('Verkürzt 28/32, 28/37, 28/42 und 28/47 mm: Preis auf Anfrage').length - 1).toBe(1);
+    expect(t).toContain(defaults.abusMagtec().hinweise.sondermasse);
+    expect(t).toContain('Anderes Maß im Konfigurator eintragen');
     expect(t).not.toContain('27/30');
+    expect(t).not.toContain('Verkürzt 28/32');
   });
 
-  it('nennt für verkürzte Maße den Preis, sobald er in den Daten steht', async () => {
-    const daten = defaults.abusMagtec();
-    zustand.daten = {
-      ...daten,
-      ausfuehrungen: daten.ausfuehrungen.map((a) => ({
-        ...a,
-        ...(a.kurzmasse ? { kurzmasse: a.kurzmasse.map((k, i) => (i < 2 ? { ...k, preisCents: 12_345 } : k)) } : {}),
-      })),
-    };
+  it('stellt Magtec 1500 und 2500 mit Technik und Grundpreis nebeneinander (A-202)', async () => {
     const t = await text(Uebersicht);
-    expect(t).toContain(`Verkürzt 28/32 und 28/37 mm: ${euro(12_345)}`);
-    expect(t).toContain('Verkürzt 28/42 und 28/47 mm: Preis auf Anfrage');
+    for (const modell of defaults.abusMagtec().modelle) {
+      expect(t).toContain(modell.name);
+      expect(t).toContain(modell.technik);
+    }
+    expect(t).toContain('Magtec 1500 oder Magtec 2500?');
+    expect(t).toContain(`Doppelzylinder 30/30 mm ${euro(4490)} ${euro(4990)}`);
+    expect(t).toContain(`Knaufzylinder 30/30 mm ${euro(4990)} ${euro(5490)}`);
+    expect(t).toContain(`Halbzylinder 30/10 mm ${euro(3490)} ${euro(3990)}`);
   });
 
-  it('nennt ABUS Bravus sachlich, ohne Preis, mit Weg in die Anfrage (REQ-24, REQ-25)', async () => {
+  it('führt ABUS Vitess und Bravus ohne Preis in die Anfrage für Schließanlagen (A-202)', async () => {
     const h = await html(Uebersicht);
-    const start = h.indexOf('>ABUS Bravus</h3>');
+    const start = h.indexOf('>ABUS Vitess und ABUS Bravus</h3>');
     expect(start).toBeGreaterThan(-1);
     const abschnitt = h.slice(start, h.indexOf('</section>', start));
-    expect(abschnitt).toContain('Die Not- und Gefahrenfunktion gibt es auch bei diesen Maßen.');
-    expect(abschnitt).toContain('ABUS Bravus bieten wir auf Anfrage an.');
-    expect(abschnitt).toContain('/service-und-termin/anfrage?thema=gleichschliessende-zylinder&amp;artikel=ABUS%20Bravus');
+    expect(abschnitt).toContain('href="/schliessanlagen/konfigurator"');
+    expect(abschnitt).toContain('Jede Schließanlage bekommt ein eigenes Angebot.');
     expect(abschnitt).not.toMatch(/\d,\d{2}/);
   });
 
@@ -123,7 +121,7 @@ describe('Übersicht /abus-magtec', () => {
     zustand.daten = daten;
     for (const seite of [Uebersicht, Einzel, Sperr]) {
       const t = await text(seite);
-      expect(t).toContain(`Erstauslieferung: aktuell ${euro(990)} je Schlüssel, wenn Sie ihn gleich mitbestellen.`);
+      expect(t).toContain(`Erstauslieferung: aktuell ${euro(890)} je Schlüssel, wenn Sie ihn gleich mitbestellen.`);
       expect(t).toContain('Bei Nachbestellungen (ab dem 6. Monat) gelten höhere Preise.');
       expect(t).toContain(`Zurzeit kostet ein nachbestellter Einzelschlüssel ${euro(2990)}.`);
     }
@@ -139,33 +137,40 @@ describe('Übersicht /abus-magtec', () => {
     expect(h).not.toMatch(/gleichschließenden? Gruppe|Gruppen mit je/);
     // Unterschrift des Motivbilds und ImageObject.caption in den Strukturdaten.
     expect(h.split('In einer Sperrschließung schließen auch unterschiedlich lange Zylinder mit demselben Schlüssel').length - 1).toBe(2);
-    // Nur hier ist die Anfrage zur Karte mit „ABUS Magtec.1500“ vorbelegt.
-    expect(h.slice(erklaerung, h.indexOf('Sperrschließung zusammenstellen'))).toContain('artikel=ABUS%20Magtec.1500');
+    // Nur hier ist die Anfrage zur Karte mit „ABUS Magtec“ vorbelegt.
+    expect(h.slice(erklaerung, h.indexOf('Sperrschließung zusammenstellen'))).toContain('artikel=ABUS%20Magtec');
   });
 
   it('zeigt das Preisraster als lesbare Tabellen mit allen Werten des Briefings', async () => {
     const h = await html(Uebersicht);
     const t = await text(Uebersicht);
-    expect((h.match(/<table/g) ?? []).length).toBe(4);
+    // Grundpreise beider Modelle, dazu je Modell drei Doppelzylinder, Knauf und Halb.
+    expect((h.match(/<table/g) ?? []).length).toBe(1 + 2 * 5);
     expect(h).toContain('scope="row"');
     expect(h).toContain('scope="col"');
-    for (const cents of [4990, 11390, 5490, 11890, 3990, 7190, 6190]) expect(t).toContain(zelle(cents));
+    for (const cents of [4490, 10730, 4980, 11220, 5280, 11520, 4990, 11230, 3490, 6610, 5880, 5490, 11730, 3990, 7110]) expect(t).toContain(zelle(cents));
     expect(t).toContain('30/10');
     expect(t).toContain('70/10');
-    // Rechenbeispiel 30/45 Standard und Beispiel der gleichen Schließung.
-    expect(t).toContain(euro(6190));
-    expect(t).toContain(euro(9980));
-    expect(t).toContain(euro(1980));
+    // Rechenbeispiele 30/45 Standard und 30/35 mit Gefahrenfunktion, Beispiel der gleichen Schließung.
+    expect(t).toContain(euro(5660));
+    expect(t).toContain(euro(5370));
+    expect(t).toContain(euro(8980));
+    expect(t).toContain(euro(1780));
     expect(t).toContain('6 gleiche Schlüssel');
     expect(t).toContain(euro(2990));
   });
 
   it('rechnet mit den Daten, nicht mit festen Zahlen', async () => {
     const daten = defaults.abusMagtec();
-    zustand.daten = { ...daten, regeln: { ...daten.regeln, doppelzylinderCents: 98_765 } };
+    const [erstes, zweites] = daten.modelle;
+    zustand.daten = {
+      ...daten,
+      regeln: { ...daten.regeln, doppelzylinderCents: 98_765 },
+      modelle: [{ ...erstes, regeln: { ...erstes.regeln, doppelzylinderCents: 98_765 } }, zweites],
+    };
     const t = await text(Uebersicht);
     expect(t).toContain(euro(98_765));
-    expect(t).not.toContain(euro(4990));
+    expect(t).not.toContain(euro(4490));
   });
 
   it('Preise in Abstimmung: Hinweis sichtbar, Wege führen in die kostenlose Anfrage', async () => {
@@ -177,8 +182,8 @@ describe('Übersicht /abus-magtec', () => {
     expect(t).toContain('Geführte Anfrage');
   });
 
-  it('mit freigegebenen Preisen (Daten seit A-121) verschwindet der Hinweis', async () => {
-    expect(zustand.daten?.preiseBestaetigt).toBe(true);
+  it('mit freigegebenen Preisen verschwindet der Hinweis', async () => {
+    zustand.daten = { ...defaults.abusMagtec(), preiseBestaetigt: true };
     const t = await text(Uebersicht);
     expect(t).not.toContain(PREISE_IN_ABSTIMMUNG);
     expect(t).not.toContain('Warum kann ich noch nicht direkt bestellen?');
@@ -209,10 +214,10 @@ describe('Wege', () => {
     expect(t).toContain('Mit Not- und Gefahrenfunktion');
     expect(t).toContain('Möglich: 30 bis 70 mm');
     expect(t).toContain('bereits 3 Schlüssel inklusive');
-    expect(t).toContain(`0 ist möglich. Jeder weitere Schlüssel kostet ${euro(990)}`);
-    expect(t).toContain(euro(4990));
+    expect(t).toContain(`0 ist möglich. Jeder weitere Schlüssel kostet ${euro(890)}`);
+    expect(t).toContain(euro(4490));
     // Kein Maß ist vorbelegt, also gibt es noch keine Kennung und die Summe steht als „ab“ (REQ-62).
-    expect(t).toContain(`ab ${euro(4990)}`);
+    expect(t).toContain(`ab ${euro(4490)}`);
     expect(t).not.toContain('Kennung MAGTEC');
     expect(t).toContain(PREISE_IN_ABSTIMMUNG);
     expect(t).not.toMatch(/Servicetyp/);
@@ -227,13 +232,13 @@ describe('Wege', () => {
     expect(t).toContain('bereits 3 Schlüssel inklusive');
     expect(t).toContain('Weiteren Zylinder hinzufügen');
     expect(t).not.toContain('Schließgruppe');
-    expect(t).toContain(euro(4990));
+    expect(t).toContain(euro(4490));
     expect(t).toContain(PREISE_IN_ABSTIMMUNG);
     expect((await sperrMetadaten()).alternates?.canonical).toBe('/abus-magtec/sperrschliessung');
   });
 
-  it('mit freigegebenen Preisen (Daten seit A-121) wie BKS PZ 88: Versand im Warenkorb, kein Hinweis auf die Abstimmung', async () => {
-    expect(zustand.daten?.preiseBestaetigt).toBe(true);
+  it('mit freigegebenen Preisen wie BKS PZ 88: Versand im Warenkorb, kein Hinweis auf die Abstimmung', async () => {
+    zustand.daten = { ...defaults.abusMagtec(), preiseBestaetigt: true };
     for (const seite of [Einzel, Sperr]) {
       const t = await text(seite);
       expect(t).toContain('Die Versandart wählen Sie im Warenkorb.');

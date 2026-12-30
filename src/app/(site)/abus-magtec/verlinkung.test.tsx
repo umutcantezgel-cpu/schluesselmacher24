@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { WEICHER_TRENNSTRICH } from '@/lib/wortfugen';
 
 /*
- * Verlinkung ABUS Magtec.1500 (Paket B28-MAGTEC-01): auf der Rubrikseite der gleichschließenden Zylinder neben
+ * Verlinkung ABUS Magtec (Paket B28-MAGTEC-01): auf der Rubrikseite der gleichschließenden Zylinder neben
  * BKS PZ 88, in der Shop-Kategorie „Gleichschließende Zylinder“ als eigene Einstiege und
  * in der Sitemap. Die Abschnitte kommen ohne Daten und ohne Preise aus; Startseiten-Kacheln bleiben unberührt.
  * Seit dem Shop-Umbau (A-110) stehen die Einstiege als eigene Kacheln direkt nach der Kategorie; die Shop-Seite
@@ -49,7 +49,7 @@ const { default: Rubrikseite } = await import('../gleichschliessende-zylinder/pa
 const { default: Shop } = await import('../shop/page');
 const { default: sitemap } = await import('../../sitemap');
 
-describe('Verlinkung ABUS Magtec.1500', () => {
+describe('Verlinkung ABUS Magtec', () => {
   it('Rubrikseite: eigener Abschnitt mit beiden Wegen neben BKS PZ 88, vor dem Grundprinzip', async () => {
     const html = renderToStaticMarkup(await Rubrikseite());
     const pz88 = html.indexOf('id="bks-pz-88"');
@@ -76,7 +76,7 @@ describe('Verlinkung ABUS Magtec.1500', () => {
     for (const href of ['/bks-pz-88/einzelschliessung', '/bks-pz-88/gleichschliessend', '/abus-magtec/einzelschliessung', '/abus-magtec/sperrschliessung']) {
       expect(zeile).toContain(`href="${href}"`);
     }
-    expect(zeile).toContain('ABUS Magtec.1500 Sperrschließung');
+    expect(zeile).toContain('ABUS Magtec Sperrschließung');
   });
 
   it('Sitemap: Übersicht und beide Wege', async () => {

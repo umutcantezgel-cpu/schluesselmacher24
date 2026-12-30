@@ -38,7 +38,7 @@ vi.mock('@/lib/data', async () => {
     getBksPz88: async () => defaults.bksPz88(),
     // Gleichschließende Gruppe von ABUS Magtec (A-120); die Freigabe der Preise schaltet nur der Test um (G9).
     // Seit A-121 sind die Magtec-Preise in den Daten freigegeben; der gesperrte Zustand nur im Test.
-    getAbusMagtec: async () => ({ ...defaults.abusMagtec(), ...(zustand.magtecGesperrt ? { preiseBestaetigt: false } : {}) }),
+    getAbusMagtec: async () => ({ ...defaults.abusMagtec(), preiseBestaetigt: !zustand.magtecGesperrt }),
     getCollection: async (name: string) => (name === 'cylinderCatalog' ? defaults.cylinderCatalog() : []),
   };
 });
@@ -209,21 +209,20 @@ describe('/schliessanlagen: Direkt bestellen mit ABUS Magtec (A-120)', () => {
     const start = teil.indexOf('data-bald-bestellbar');
     expect(start).toBeGreaterThan(-1);
     const bald = teil.slice(start);
-    expect(bald).toContain('ABUS Magtec.1500 Sperrschließung');
+    expect(bald).toContain('ABUS Magtec Sperrschließung');
     expect(bald).toContain('href="/abus-magtec/sperrschliessung"');
     expect(bald).toContain('Preise in Abstimmung, Bestellung bald möglich.');
     expect(bald).not.toMatch(/\d,\d{2}/);
     // Die Einzelschließung passt nicht zur Anlage mit einem Schlüssel für mehrere Türen.
-    expect(teil).not.toContain('ABUS Magtec.1500 Einzelschließung');
+    expect(teil).not.toContain('ABUS Magtec Einzelschließung');
     // Die bestellbaren Wege stehen davor (Produkttitel halten „PZ 88“ mit geschütztem Leerzeichen zusammen, A-177).
     expect(teil.slice(0, start).replaceAll('\u00a0', ' ')).toContain('BKS PZ 88 gleichschließend');
   });
 
-  it('mit Freigabe (Daten seit A-121) wird daraus eine Kaufkarte mit Ab-Preis und Pflichtzusatz', async () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
+  it('mit Freigabe wird daraus eine Kaufkarte mit Ab-Preis und Pflichtzusatz', async () => {
     const teil = kaufen(renderToStaticMarkup(await Seite()));
     expect(teil).not.toContain('data-bald-bestellbar');
-    const karte = teil.slice(teil.indexOf('ABUS Magtec.1500 Sperrschließung'));
+    const karte = teil.slice(teil.indexOf('ABUS Magtec Sperrschließung'));
     expect(karte.slice(0, karte.indexOf('</article>'))).toMatch(/ab \d+,\d{2}/);
     expect(karte.slice(0, karte.indexOf('</article>'))).toContain('Alle Preise inkl.');
   });

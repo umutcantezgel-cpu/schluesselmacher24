@@ -18,7 +18,7 @@ import { WegBestaetigung } from '@/components/weg/bestaetigung';
 /*
  * Kostenlose Anfrage mit der vollständigen Zusammenstellung (Paket B28-MAGTEC-01): Hier endet der Konfigurator statt
  * im Warenkorb, solange die Preise eines Zylindersystems nicht freigegeben sind oder ein Zylinder keinen Preis hat
- * (verkürzt, Sondermaß; REQ-24, REQ-25). Kontakt, Nachricht und Einwilligung wie bei den übrigen Anfragen; der Server
+ * (Sondermaß, REQ-25). Kontakt, Nachricht und Einwilligung wie bei den übrigen Anfragen; der Server
  * prüft die Zusammenstellung selbst und baut den Vorgang neu (`systemAnfrageVorgang`).
  */
 

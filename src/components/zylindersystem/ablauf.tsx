@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
+import { SCHLOSS_ANGEBOT_SATZ } from '@/lib/abus/systeme';
 import {
   PREISE_IN_ABSTIMMUNG,
   anfrageNoetig,
@@ -45,7 +46,8 @@ import { SystemHinweis, SystemUebersicht, SystemZeichnungen } from './uebersicht
 /*
  * Ablauf der Konfiguratoren für Zylindersysteme (Pakete B28-PZ88-01, B28-MAGTEC-01), in beiden Wegen gleich: Zylinder
  * zusammenstellen, die vollständige Übersicht, erst danach „In den Warenkorb“. Die kostenlose Anfrage folgt statt des
- * Warenkorbs, solange die Preise nicht freigegeben sind oder ein Zylinder keinen Preis hat (REQ-24, REQ-25).
+ * Warenkorbs, solange die Preise nicht freigegeben sind, ein Zylinder keinen Preis hat (REQ-24, REQ-25) oder ein Vorhängeschloss
+ * dabei ist (A-202).
  *
  * Maße wählt der Kunde bewusst (Wettbewerbs-Check, Prinzip 1): Bis dahin zeigt die Summe „ab …“, und „Weiter“ führt zum
  * Feld mit der Lücke. Der Weg zum Aufmaß vor Ort (REQ-54) steht am Anfang, an den Maßen und vor dem letzten Knopf.
@@ -96,8 +98,8 @@ export function useSystemFlow<T extends MitAnfrage>({ daten, flowId, schritte, i
     id: flowId,
     steps: schritte,
     initial,
-    // Seit 21.12.2026: andere Ausführungen, genau eine Schließung, Zubehör. Ältere Stände verfallen einmal.
-    version: 2,
+    // Seit 21.12.2026: andere Ausführungen, genau eine Schließung, Zubehör; Systeme mit Modellen seit A-202. Ältere Stände verfallen einmal.
+    version: daten.modelle ? 3 : 2,
     // Alle Schritte verlangen eine vollständige Zusammenstellung: nur angebotene Ausführungen und Maße.
     validate: (stand, schritt) =>
       bestellungsProbleme(daten, zuBestellung(stand)).length === 0 && (schritt !== ANFRAGE_SCHRITT.id || anfrageVollstaendig(stand.anfrage)),
@@ -228,10 +230,11 @@ export function SystemAblauf<T extends MitAnfrage>({ daten, flow, bestellung, an
 
         {schritt === UEBERSICHT_SCHRITT.id && (
           <div className="space-y-6">
-            {aufstellung.preisOffen ? (
+            {aufstellung.preisOffen || aufstellung.schloesserOffen ? (
               <Alert tone="info" title="Preis auf Anfrage">
-                Für verkürzte Zylinder und Sondermaße nennen wir Ihnen den Preis im Angebot. Im nächsten Schritt schicken
-                Sie uns diese Zusammenstellung, kostenlos und unverbindlich.
+                {aufstellung.schloesserOffen ? `${SCHLOSS_ANGEBOT_SATZ} ` : ''}
+                {aufstellung.preisOffen ? 'Für Sondermaße nennen wir Ihnen den Preis im Angebot. ' : ''}
+                Im nächsten Schritt schicken Sie uns diese Zusammenstellung, kostenlos und unverbindlich.
               </Alert>
             ) : null}
             <SystemZeichnungen aufstellung={aufstellung} />

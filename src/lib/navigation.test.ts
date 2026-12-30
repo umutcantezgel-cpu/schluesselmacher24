@@ -289,7 +289,7 @@ describe('Shop im Menü (A-110)', () => {
   });
 });
 
-/* Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 in der Gruppe „Gleichschließende Zylinder“, nur wenn das
+/* Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec in der Gruppe „Gleichschließende Zylinder“, nur wenn das
  * Layout sie als bestellbar meldet; die Grenze von zwei Spalten mit je vier Verweisen bleibt. */
 describe('Kaufwege im Menü (A-119)', () => {
   const rubriken = defaults.rubriken();
@@ -299,9 +299,9 @@ describe('Kaufwege im Menü (A-119)', () => {
     expect(kaufSpalte(undefined)).toBeNull();
     expect(kaufSpalte({ bks: false })).toBeNull();
     expect(kaufSpalte({ bks: true })?.links.map((l) => l.label)).toEqual(['BKS PZ 88']);
-    // A-121: ABUS Magtec.1500 nach BKS PZ 88, nur wenn gemeldet.
+    // A-121: ABUS Magtec nach BKS PZ 88, nur wenn gemeldet.
     expect(kaufSpalte({ bks: true, magtec: true })?.links.map((l) => l.href)).toEqual([BKS_PZ88_HREF, ABUS_MAGTEC_HREF]);
-    expect(kaufSpalte({ bks: false, magtec: true })?.links.map((l) => l.label)).toEqual(['ABUS Magtec.1500']);
+    expect(kaufSpalte({ bks: false, magtec: true })?.links.map((l) => l.label)).toEqual(['ABUS Magtec']);
     expect(kaufSpalte({ bks: false, magtec: false })).toBeNull();
   });
 
@@ -316,7 +316,7 @@ describe('Kaufwege im Menü (A-119)', () => {
   it('mit beiden Kaufwegen steht die Spalte „Direkt bestellen“ als zweite Spalte der Gruppe „Gleichschließende Zylinder“', () => {
     const gruppe = sperr({ bks: true, magtec: true });
     expect(gruppe.spalten.map((s) => s.title)).toEqual(['Konfiguration', 'Direkt bestellen']);
-    expect(gruppe.spalten[1].links.map((l) => l.label)).toEqual(['BKS PZ 88', 'ABUS Magtec.1500']);
+    expect(gruppe.spalten[1].links.map((l) => l.label)).toEqual(['BKS PZ 88', 'ABUS Magtec']);
     // Andere Gruppen bekommen keine Kaufwege.
     const andere = navigationsGruppen(rubriken, { bks: true, magtec: true }).filter((g) => g.key !== 'sperrschliessung');
     expect(andere.flatMap((g) => g.spalten.map((s) => s.title))).not.toContain('Direkt bestellen');

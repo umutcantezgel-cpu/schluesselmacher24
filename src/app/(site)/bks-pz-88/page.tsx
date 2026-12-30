@@ -22,7 +22,7 @@ import { StiftzylinderAussen } from '@/components/zylindersystem/zylinder-zeichn
 import { artikelAnfragePfad, produktJsonLd, versandartenFuer } from '@/lib/artikel';
 import { BKS_PZ88_ARTIKEL_ID } from '@/lib/artikel-seiten';
 import { PZ88_NACHBESTELLUNG, PZ88_POSITION } from '@/lib/bks-pz88/kern';
-import { abPreisCents, kurzmass, preisTabelle, schliessarten } from '@/lib/bks-pz88/produkt';
+import { abPreisCents, gefahrenfunktionen, kurzmass, preisSchluessel, preisTabelle, schliessarten } from '@/lib/bks-pz88/produkt';
 import { getBildstellen, getBksPz88, getCollection, getPageContent, getSettings } from '@/lib/data';
 import { formatCents, formatNumber } from '@/lib/format';
 import { kontakt } from '@/lib/rechtliches/firma';
@@ -33,10 +33,10 @@ import { ausfuehrungVon, masseBereich } from '@/lib/zylindersystem/kern';
 
 /*
  * BKS PZ88 Produktseite (Shopvorgabe der Inhaberin vom 10.12.2026, A-124). Aufbau nach Seite 1 der Vorgabe: Bild
- * links, rechts Titel, Preis und Auswahlfelder (Größe, Schließart, Zusatzschlüssel), Stückzahl und Knopf;
+ * links, rechts Titel, Preis und Auswahlfelder (Größe, Schließart, Gefahrenfunktion, Zusatzschlüssel), Stückzahl und Knopf;
  * darunter „Beschreibung“, „Größen richtig messen“ und „Häufige Fragen“. Texte nach Seite 2 der Vorgabe und dem
  * Reiter „Produkttexte“ der Preisliste. Daten nur aus dem Artikel (`content/festartikel.json` oder Backend).
- * Seit dem Meeting vom 21.12.2026 ist die beidseitige Not- und Gefahrenfunktion immer dabei (REQ-23).
+ * Seit der Vorgabe vom 30.12.2026 (Seite 19) wieder alle 29 Größen, mit und ohne Not- und Gefahrenfunktion (löst REQ-23 ab).
  * Die Konfiguratoren für Servicezylinder (Einzelschließung und Gleichschließung, auch Knauf- und Halbzylinder) stehen
  * unten als weiterer Weg. „Sperrschließung“ heißt nur das System mit Sicherungskarte (REQ-22).
  */
@@ -57,13 +57,13 @@ const ANKER = [
 /** Texte aus dem Reiter „Produkttexte“ der Preisliste (Wortlaut der Inhaberin). */
 const TEXT = {
   kurz:
-    'Original BKS PZ88 Profilzylinder für passende Haus-, Wohnungs-, Keller- oder Bürotüren. Matt vernickelt, ohne Sicherungskarte. Wählen Sie Größe und Schließart passend zu Ihrer Tür; die Not- und Gefahrenfunktion ist immer dabei.',
+    'Original BKS PZ88 Profilzylinder für passende Haus-, Wohnungs-, Keller- oder Bürotüren. Matt vernickelt, ohne Sicherungskarte. Wählen Sie Größe, Schließart und Gefahrenfunktion passend zu Ihrer Tür.',
   verschieden:
     'Jeder Zylinder besitzt seine eigene Schließung. Die Schlüssel eines Zylinders passen normalerweise nicht zu einem anderen Zylinder.',
   gleich:
     'Mehrere gemeinsam bestellte Zylinder werden so ausgewählt oder angefertigt, dass ein Schlüssel alle diese Zylinder bedient. Bei einer späteren Nachbestellung muss die passende Schließung vorab abgestimmt werden.',
-  gefahrenfunktion:
-    'Bei beidseitiger Not- und Gefahrenfunktion lässt sich der Zylinder mit einem passenden Schlüssel auch dann betätigen, wenn auf der anderen Seite ein Schlüssel steckt. Sie gehört zu jedem BKS PZ88 auf dieser Seite, die Größen beginnen bei 31/31 mm.',
+  ohne: 'Steckt auf der gegenüberliegenden Seite ein Schlüssel, kann der Zylinder je nach Stellung blockiert sein.',
+  mit: 'Bei beidseitiger Not- und Gefahrenfunktion lässt sich der Zylinder mit einem passenden Schlüssel auch dann betätigen, wenn auf der anderen Seite ein Schlüssel steckt. Sie ist hier ab 31/31 mm wählbar.',
   messen:
     'Bei geöffneter Tür von der Mitte der Zylinderbefestigungsschraube bis zur Außenkante des Türbeschlags messen (Außenmaß A). Dann von derselben Mitte bis zur Innenkante des Türbeschlags messen (Innenmaß B). Beide Maße getrennt in mm notieren. Nicht nur die Gesamtlänge messen.',
   beispiel:
@@ -81,11 +81,14 @@ const MESS_SCHRITTE = [
   { titel: 'Getrennt notieren', text: 'Beide Maße einzeln in mm notieren, nicht nur die Gesamtlänge. Dann die Größe A/B wählen.' },
 ];
 
-/** Text einer 27-mm-Außenseite: Sie gibt es nur als Servicezylinder mit einseitiger Gefahrenfunktion (REQ-23). */
+/**
+ * Text zu den Größen mit 27 mm: hier nur ohne Gefahrenfunktion. Die einseitige Funktion bei kurzer Außenseite bleibt
+ * bis zur Klärung durch den Inhaber der Weg über den Servicezylinder (Vorgabe vom 30.12.2026, Seite 19).
+ */
 function mass27Text(innenMm: readonly number[] | undefined): string {
   return (
-    'Bei 27 mm Außenseite ist die beidseitige Gefahrenfunktion technisch nicht möglich. Dafür gibt es den '
-    + 'Servicezylinder mit einseitiger Gefahrenfunktion außen'
+    'Größen mit 27 mm gibt es hier nur ohne Gefahrenfunktion. Bei 27 mm Außenseite ist die beidseitige '
+    + 'Gefahrenfunktion technisch nicht möglich. Dafür gibt es den Servicezylinder mit einseitiger Gefahrenfunktion außen'
     + (innenMm?.length ? `, 27 mm außen und ${masseBereich([...innenMm])} innen.` : '.')
   );
 }
@@ -102,7 +105,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.seo.title ?? 'BKS PZ88 Profilzylinder nach Größe',
     description:
       page?.seo.description ??
-      'Original BKS PZ88 Doppelzylinder in 23 Größen von 31/31 bis 50/50 mm, einzeln oder gleichschließend, immer mit Not- und Gefahrenfunktion.',
+      'Original BKS PZ88 Doppelzylinder in 29 Größen von 27/27 bis 50/50 mm, verschieden- oder gleichschließend, mit oder ohne Gefahrenfunktion.',
     ...seoAdresse(page?.seo, { canonical: PFAD }),
   };
 }
@@ -118,7 +121,9 @@ export default async function BksPz88Seite() {
 
   const ab = abPreisCents(artikel);
   const tabelle = preisTabelle(artikel);
-  const spalten = schliessarten(artikel);
+  const spalten = schliessarten(artikel).flatMap((schliessart) =>
+    gefahrenfunktionen(artikel).map((gefahr) => ({ schliessart, gefahr, schluessel: preisSchluessel(schliessart, gefahr) })),
+  );
   const mass27 = mass27Text(ausfuehrungVon(servicezylinder, 'doppel-gf-einseitig')?.innenMm);
   const versand = versandartenFuer(artikel, settings.shipping);
   const produkt = produktJsonLd(artikel);
@@ -157,8 +162,8 @@ export default async function BksPz88Seite() {
       question: 'Was bedeutet gleichschließend, und wie bestelle ich mehrere Zylinder mit einem Schlüssel?',
       answer: `${TEXT.gleich} Wählen Sie bei jeder Größe „Gleichschließend“ und legen Sie alle Zylinder in eine Bestellung, auch wenn die Türen verschiedene Größen brauchen.`,
     },
-    { question: 'Wozu dient die Not- und Gefahrenfunktion?', answer: TEXT.gefahrenfunktion },
-    { question: 'Meine Tür braucht 27 mm Außenmaß. Was kann ich bestellen?', answer: mass27 },
+    { question: 'Wozu dient die Not- und Gefahrenfunktion?', answer: `${TEXT.mit} Ohne Gefahrenfunktion gilt: ${TEXT.ohne}` },
+    { question: 'Warum gibt es Größen mit 27 mm nur ohne Gefahrenfunktion?', answer: mass27 },
     { question: 'Wie messe ich die richtige Größe?', answer: `${TEXT.messen} ${TEXT.beispiel}` },
     {
       question: 'Was ist im Lieferumfang enthalten?',
@@ -168,7 +173,7 @@ export default async function BksPz88Seite() {
       ? [
           {
             question: 'Wie viele Schlüssel bekomme ich, und kann ich mehr bestellen?',
-            answer: `Zu jedem Zylinder gehören ${formatNumber(zusatz.inklusive)} Schlüssel. Weitere Schlüssel wählen Sie direkt bei der Bestellung unter „3. Zusatzschlüssel“, bis zu ${formatNumber(zusatz.max)} je Zylinder zu je ${formatCents(zusatz.priceCents)}. Bei verschiedenschließenden Zylindern gilt die Anzahl für jeden Zylinder separat. Bei gleichschließenden Zylindern schließen alle Schlüssel jeden gleichschließend bestellten Zylinder der Bestellung.`,
+            answer: `Zu jedem Zylinder gehören ${formatNumber(zusatz.inklusive)} Schlüssel. Weitere Schlüssel wählen Sie direkt bei der Bestellung unter „4. Zusatzschlüssel“, bis zu ${formatNumber(zusatz.max)} je Zylinder zu je ${formatCents(zusatz.priceCents)}. Bei verschiedenschließenden Zylindern gilt die Anzahl für jeden Zylinder separat. Bei gleichschließenden Zylindern schließen alle Schlüssel jeden gleichschließend bestellten Zylinder der Bestellung.`,
           },
         ]
       : []),
@@ -334,13 +339,17 @@ export default async function BksPz88Seite() {
         <EintragsMotiv seite="/bks-pz-88" anker="gleichschliessend" groesse="breit" className="mt-8" />
 
         <h3 className="mt-10 text-title-sm font-semibold text-foreground">Not- und Gefahrenfunktion</h3>
-        <ul className="mt-4 grid gap-6 md:grid-cols-2 md:gap-gutter">
+        <ul className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3 md:gap-gutter">
           <li className="rounded-karte bg-surface-muted p-6">
-            <h4 className="text-body font-semibold text-foreground">Beidseitig, immer dabei</h4>
-            <p className="mt-2 text-small leading-relaxed text-foreground-muted">{TEXT.gefahrenfunktion}</p>
+            <h4 className="text-body font-semibold text-foreground">Ohne</h4>
+            <p className="mt-2 text-small leading-relaxed text-foreground-muted">{TEXT.ohne}</p>
           </li>
           <li className="rounded-karte bg-surface-muted p-6">
-            <h4 className="text-body font-semibold text-foreground">Außenseite nur 27 mm?</h4>
+            <h4 className="text-body font-semibold text-foreground">Mit beidseitiger Funktion</h4>
+            <p className="mt-2 text-small leading-relaxed text-foreground-muted">{TEXT.mit}</p>
+          </li>
+          <li className="rounded-karte bg-surface-muted p-6 md:col-span-2 lg:col-span-1">
+            <h4 className="text-body font-semibold text-foreground">Eine Seite nur 27 mm?</h4>
             <p className="mt-2 text-small leading-relaxed text-foreground-muted">{mass27}</p>
             <Link
               href={PZ88_POSITION.einzel.konfigurator}
@@ -416,20 +425,22 @@ export default async function BksPz88Seite() {
         <SectionHeading
           id="preise-titel"
           title="Preise aller Größen"
-          lead="Preis je Stück, immer mit beidseitiger Not- und Gefahrenfunktion."
+          lead="Preis je Stück. Ein Strich heißt: in dieser Größe nicht angeboten."
         />
         {/* Am Telefon seitlich rollbar: mit Tabulator erreichbar, damit die Pfeiltasten rollen. */}
         <div className="table-scroll mt-6" tabIndex={0} role="region" aria-label="Preistabelle BKS PZ88, seitlich rollbar">
-          <table className="w-full min-w-[26rem] max-w-[797px] border-collapse text-small">
-            <caption className="sr-only">Preise des BKS PZ88 je Größe und Schließart, je Stück in Euro.</caption>
+          <table className="w-full min-w-[40rem] border-collapse text-small">
+            <caption className="sr-only">Preise des BKS PZ88 je Größe, Schließart und Gefahrenfunktion, je Stück in Euro.</caption>
             <thead>
               <tr className="border-b border-border-strong text-left align-bottom">
                 <th scope="col" className="py-2 pr-4 font-semibold text-foreground-muted">
                   Größe (mm)
                 </th>
-                {spalten.map((schliessart) => (
-                  <th key={schliessart} scope="col" className="py-2 pr-4 text-right font-semibold text-foreground-muted">
+                {spalten.map(({ schliessart, gefahr, schluessel }) => (
+                  <th key={schluessel} scope="col" className="py-2 pr-4 text-right font-semibold text-foreground-muted">
                     {schliessart}
+                    <br />
+                    <span className="font-normal">{gefahr}</span>
                   </th>
                 ))}
               </tr>
@@ -440,11 +451,21 @@ export default async function BksPz88Seite() {
                   <th scope="row" className="py-2 pr-4 text-left font-semibold tabular-nums text-foreground">
                     {kurzmass(zeile.groesse)}
                   </th>
-                  {spalten.map((schliessart) => (
-                    <td key={schliessart} className="py-2 pr-4 text-right tabular-nums text-foreground">
-                      {zeile.preise[schliessart] ? formatCents(zeile.preise[schliessart]) : 'nicht angeboten'}
-                    </td>
-                  ))}
+                  {spalten.map(({ schluessel }) => {
+                    const preis = zeile.preise[schluessel];
+                    return (
+                      <td key={schluessel} className="py-2 pr-4 text-right tabular-nums text-foreground">
+                        {preis === undefined ? (
+                          <>
+                            <span aria-hidden="true">–</span>
+                            <span className="sr-only">nicht angeboten</span>
+                          </>
+                        ) : (
+                          formatCents(preis)
+                        )}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>
@@ -461,8 +482,8 @@ export default async function BksPz88Seite() {
       <Section id="weitere" labelledBy="weitere-titel" tight>
         <SectionHeading
           id="weitere-titel"
-          title="Knauf- oder Halbzylinder, 27 mm oder andere Längen?"
-          lead="Für andere Bauformen, 27 mm Außenseite und Längen über 60 mm stellen Sie BKS-PZ-88-Servicezylinder nach Maß zusammen. Dort gilt die eigene Preisliste dieser Ausführungen."
+          title="Knauf- oder Halbzylinder oder andere Längen?"
+          lead="Für andere Bauformen, die einseitige Gefahrenfunktion bei 27 mm Außenseite und Längen über 60 mm stellen Sie BKS-PZ-88-Servicezylinder nach Maß zusammen. Dort gilt die eigene Preisliste dieser Ausführungen."
         />
         <div id="sicherungskarte" className="mt-8 scroll-mt-28">
           <SperrschliessungErklaerung zusatz="BKS PZ 88 liefern wir ohne Sicherungskarte." />

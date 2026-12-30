@@ -1,8 +1,20 @@
 /*
  * Projektanfrage Schließanlage: der Schließplan aus Türen, Schlüsseln und Matrix (M4-A, REQ-43): Zeilen anlegen und
- * entfernen, Türen für Wohnungen vorbelegen, Bauform und Maß. Reine Funktionen, nur relative Importe.
+ * entfernen, Türen für Wohnungen vorbelegen, Bauform, Maß und der Wechsel der Marke. Reine Funktionen, nur relative
+ * Importe.
  */
 
+import {
+  HALBZYLINDER,
+  abusMasse,
+  bauformErlaubt,
+  bauformLabel,
+  bauformenFuer,
+  istAnderesMass,
+  istProfilzylinder,
+  systemName,
+  type SystemWahl,
+} from './schliessanlage-abus';
 import {
   DOPPELZYLINDER,
   HAUPTSCHLUESSEL,
@@ -153,13 +165,22 @@ export function masseGueltig(door: Pick<DoorEntry, 'type' | 'measureA' | 'measur
   return erlaubt(door.measureA, masseA) && erlaubt(door.measureB, masseB);
 }
 
-/** Andere Bauform wählen: Maße, die es dort nicht gibt, und die Gefahrenfunktion fallen weg. */
-export function bauformWechsel(door: DoorEntry, type: string, bauformen: BauformMasse[]): Partial<DoorEntry> {
+/**
+ * Andere Bauform wählen: Maße, die es dort nicht gibt, die Gefahrenfunktion und die Zusatzangaben der alten Form fallen
+ * weg. Bei ABUS bleibt jedes Maß stehen, solange die neue Form ein Profilzylinder ist; die feste Seite des
+ * Halbzylinders gehört nur zu ihm.
+ */
+export function bauformWechsel(door: DoorEntry, type: string, bauformen: BauformMasse[], marke: ProjectData['desiredSystem'] = ''): Partial<DoorEntry> {
+  const rest = { type, gefahrenfunktion: type === DOPPELZYLINDER && door.gefahrenfunktion, details: undefined };
+  if (marke === 'abus') {
+    const bleibt = istProfilzylinder(type) && istProfilzylinder(door.type);
+    const mitInnen = bleibt && type !== HALBZYLINDER && door.type !== HALBZYLINDER;
+    return { ...rest, measureA: bleibt ? door.measureA : '', measureB: mitInnen ? door.measureB : '' };
+  }
   return {
-    type,
+    ...rest,
     measureA: masseGueltig({ type, measureA: door.measureA, measureB: '' }, bauformen) ? door.measureA : '',
     measureB: masseGueltig({ type, measureA: '', measureB: door.measureB }, bauformen) ? door.measureB : '',
-    gefahrenfunktion: type === DOPPELZYLINDER && door.gefahrenfunktion,
   };
 }
 
@@ -176,17 +197,55 @@ export function bksInnen27(marke: ProjectData['desiredSystem'], measureB: string
   return marke === 'bks' && measureB === '27';
 }
 
+/** Außenmaß bei ABUS aus der Liste wählen: Passt das Innenmaß nicht mehr dazu, bleibt es offen, statt zu springen. */
+export function aussenmassWechsel(door: DoorEntry, measureA: string, modell: ProjectData['abusModell']): Partial<DoorEntry> {
+  const { innen } = abusMasse({ type: door.type, measureA }, modell);
+  return { measureA, measureB: innen.some((mm) => String(mm) === door.measureB) ? door.measureB : '' };
+}
+
 /**
- * Marke wählen: Bei BKS fällt ein Maß 27 mm innen weg (E-05). Liefert die Änderung für die Angaben und, wie viele
- * Türen dabei ein Maß verloren haben, damit der Hinweis es erklären kann.
+ * Marke oder Modell wechseln (A-202): Türnamen, Stückzahl, Bemerkung und Rechte bleiben. Bei ABUS bleibt auch jedes Maß;
+ * steht es nicht im Raster des Modells, wird daraus ein Maß auf Anfrage, nie das nächstliegende. BKS und „noch offen“
+ * kennen nur die Maße ihrer Liste, BKS innen kein 27 mm (E-05): Was dort fehlt, wird geleert. Bauformen, die es bei der
+ * neuen Marke nicht gibt, sind wieder offen. Ein Schloss, das nicht zum neuen ABUS-Modell passt, bleibt stehen, bis der
+ * Kunde selbst entscheidet (`schlossKonflikt`). `hinweise` nennt jede Änderung mit dem Namen der Tür.
  */
-export function markeWechsel(
-  d: Pick<ProjectData, 'doors' | 'desiredSystem'>,
-  marke: ProjectData['desiredSystem'],
-): { patch: Pick<ProjectData, 'desiredSystem' | 'doors'>; geleert: number } {
-  const geleert = d.doors.filter((door) => bksInnen27(marke, door.measureB)).length;
-  const doors = geleert === 0 ? d.doors : d.doors.map((door) => (bksInnen27(marke, door.measureB) ? { ...door, measureB: '' } : door));
-  return { patch: { desiredSystem: marke, doors }, geleert };
+export function systemWechsel(
+  d: Pick<ProjectData, 'doors'> & SystemWahl,
+  neu: SystemWahl,
+  katalog: DoorTypeOption[],
+): { patch: Pick<ProjectData, 'desiredSystem' | 'abusModell' | 'bauart' | 'doors'>; hinweise: string[] } {
+  const hinweise: string[] = [];
+  const formen = bauformenFuer(neu, katalog);
+  const marke = systemName(neu);
+  const doors = d.doors.map((door, index) => {
+    const name = tuerName(door, index);
+    let zeile = door;
+    if (!bauformErlaubt(door.type, neu.desiredSystem)) {
+      hinweise.push(`${name}: Bitte wählen Sie die Bauform neu. „${bauformLabel(door.type, katalog)}“ gibt es in dieser Auswahl nicht.`);
+      zeile = { ...door, ...bauformWechsel(door, '', formen, neu.desiredSystem) };
+    }
+    if (neu.desiredSystem === 'abus') {
+      // Erst mit dem Modell steht das Raster fest; schon gemeldete Maße nennt der Hinweis nicht noch einmal.
+      if (neu.abusModell && istAnderesMass(zeile, neu) && !(d.abusModell && istAnderesMass(zeile, d))) {
+        const masse = [door.measureA && `außen ${door.measureA}`, door.measureB && `innen ${door.measureB}`].filter(Boolean).join(' / ');
+        hinweise.push(`${name}: ${masse} mm ist kein Regelmaß bei ${marke}. Das Maß bleibt als Anfrage stehen.`);
+      }
+      return zeile;
+    }
+    const listen = masseFuer(formen, zeile.type);
+    const geprueft = (['measureA', 'measureB'] as const).map((seite) => {
+      const liste = seite === 'measureA' ? listen.masseA : masseInnenFuer(neu.desiredSystem, listen.masseB);
+      const wert = zeile[seite];
+      if (wert === '' || liste.some((mm) => String(mm) === wert)) return wert;
+      const ort = seite === 'measureA' ? 'außen' : 'innen';
+      hinweise.push(`${name}: ${wert} mm ${ort} gibt es ${neu.desiredSystem === 'bks' ? 'bei BKS' : 'in dieser Auswahl'} nicht. Bitte wählen Sie das Maß neu.`);
+      return '';
+    });
+    if (geprueft[0] === zeile.measureA && geprueft[1] === zeile.measureB) return zeile;
+    return { ...zeile, measureA: geprueft[0], measureB: geprueft[1] };
+  });
+  return { patch: { desiredSystem: neu.desiredSystem, abusModell: neu.abusModell, bauart: '', doors }, hinweise };
 }
 
 /** BKS liefert die Gefahrenfunktion bei 27 mm außen nur einseitig von außen (content/bks-pz88.json): Hinweis, keine Sperre. */

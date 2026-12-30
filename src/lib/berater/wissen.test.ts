@@ -192,7 +192,7 @@ describe('Wissen aller Seiten im Gedächtnis (A-141)', () => {
 
   it('ABUS Magtec heißt im Gedächtnis wie auf der Seite und im Vorschaubild (REQ-22, R1)', async () => {
     expect(seiten.find((s) => s.route === 'abus-magtec')?.titel).toBe(MAGTEC_TITEL);
-    expect(MAGTEC_TITEL).toBe('ABUS Magtec.1500: Einzelschließung oder Sperrschließung');
+    expect(MAGTEC_TITEL).toBe('ABUS Magtec 1500 und 2500: Einzelschließung oder Sperrschließung');
     const { alt } = await import('@/app/(site)/abus-magtec/opengraph-image');
     expect(alt).toBe(`SCHLÜSSELMACHER24 · ${MAGTEC_TITEL}`);
   });

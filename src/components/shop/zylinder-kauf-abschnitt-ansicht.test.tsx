@@ -16,7 +16,7 @@ const basis: Kaufdaten = {
   zeigen: true,
   bks: defaults.bksPz88(),
   katalog: defaults.cylinderCatalog(),
-  // Gesperrter Zustand nur im Test (seit A-121 sind die Magtec-Preise in den Daten freigegeben).
+  // Stand der Daten seit A-202: Die neuen Magtec-Preise sind noch nicht bestätigt.
   magtec: { ...defaults.abusMagtec(), preiseBestaetigt: false },
   fotos: undefined,
 };
@@ -53,9 +53,8 @@ describe('ZylinderKaufAbschnitt', () => {
     expect(html.slice(0, html.indexOf('data-bald-bestellbar'))).toContain('bg-primary');
   });
 
-  it('mit Freigabe (Daten seit A-121) steht ABUS Magtec bei den Kaufkarten, ohne Abschnitt „Bald bestellbar“', () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
-    const html = render({ ...basis, magtec: defaults.abusMagtec() });
+  it('mit Freigabe steht ABUS Magtec bei den Kaufkarten, ohne Abschnitt „Bald bestellbar“', () => {
+    const html = render({ ...basis, magtec: { ...defaults.abusMagtec(), preiseBestaetigt: true } });
     expect(html).not.toContain('Bald bestellbar');
     expect(html).toContain(MAGTEC_POSITION.sperr.label);
     expect(html).not.toContain(PREISE_IN_ABSTIMMUNG);

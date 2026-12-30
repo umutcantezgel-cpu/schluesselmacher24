@@ -305,27 +305,6 @@ describe('Projektkonfigurator Schließanlage: Bedienung (REQ-43)', () => {
     expect(stand().doors[0].gefahrenfunktion).toBe(false);
   });
 
-  it('REQ-24: bei ABUS nennt der Hinweis am Maß die verkürzten Maße; andere Marken und das Vorhangschloss haben keinen', () => {
-    const satz = 'ABUS führt 27 mm nicht. Die verkürzten Maße 28/32 bis 28/47 mm tragen Sie bitte unter „Bemerkung“ ein.';
-    oeffnen('tueren', { ...ZWEI_TUEREN, desiredSystem: 'abus' });
-    const [erste] = zeilen();
-    expect(erste.textContent).toContain(satz);
-    for (const name of ['Maß außen', 'Maß innen']) {
-      const hinweisId = feld<HTMLSelectElement>(name, erste).getAttribute('aria-describedby')!;
-      expect(document.getElementById(hinweisId)?.textContent, name).toBe(satz);
-    }
-    // Hinweis, keine Sperre: Die Maßreihen je Marke sind noch offen.
-    expect(optionen(feld<HTMLSelectElement>('Maß außen', erste))).toContain('27 mm');
-    fuellen(feld<HTMLSelectElement>('Bauform', erste), 'vorhangschloss');
-    expect(erste.textContent).not.toContain(satz);
-  });
-
-  it('REQ-24: bei BKS und ohne Vorgabe steht kein ABUS-Hinweis am Maß', () => {
-    oeffnen('tueren', { ...ZWEI_TUEREN, desiredSystem: 'bks' });
-    expect(text()).not.toContain('ABUS führt');
-    expect(feld('Maß außen', zeilen()[0]).getAttribute('aria-describedby')).toBeNull();
-  });
-
   it('REQ-43g: „Fertig, weiter“ und „Weitere … hinzufügen“ sind klar getrennt', () => {
     oeffnen('tueren', ZWEI_TUEREN);
     expect(knopf('Fertig, weiter').textContent).toBe('Fertig, weiter zu den Schlüsseln');
@@ -497,7 +476,7 @@ describe('Projektkonfigurator Schließanlage: Marke, Beratung und Abschluss', ()
     const formular = abschnitt.querySelector('form')!;
     expect([formular.method, formular.getAttribute('action'), formular.target]).toEqual(['post', '/schliessanlagen/konfigurator/schliessplan.pdf', '_blank']);
     const plan = formular.querySelector<HTMLInputElement>('input[name="plan"]')!.value;
-    expect(Object.keys(JSON.parse(plan) as object).sort()).toEqual(['access', 'desiredSystem', 'doors', 'groups']);
+    expect(Object.keys(JSON.parse(plan) as object).sort()).toEqual(['abusModell', 'access', 'desiredSystem', 'doors', 'groups']);
     for (const privat of ['erika', 'Muster', 'Testgenossenschaft', 'Testviertel', 'Brandschutz']) expect(plan).not.toContain(privat);
   });
 

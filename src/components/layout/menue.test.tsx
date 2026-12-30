@@ -104,7 +104,7 @@ describe('Menübaum aus navigationsGruppen()', () => {
     expect(sperr.kategorien.map((k) => k.label)).toEqual(['Konfiguration', 'Direkt bestellen']);
     expect(sperr.kategorien[1].links).toEqual([
       { href: '/bks-pz-88', label: 'BKS PZ 88' },
-      { href: '/abus-magtec', label: 'ABUS Magtec.1500' },
+      { href: '/abus-magtec', label: 'ABUS Magtec' },
     ]);
     // Auf der Systemseite öffnet das Menü bei „Gleichschließende Zylinder“ in dieser Kategorie.
     expect(startAuswahl(mitKauf, '/bks-pz-88')).toMatchObject({ bereich: 'sperrschliessung', kategorie: sperr.kategorien[1].key });

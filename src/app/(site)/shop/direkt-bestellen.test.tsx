@@ -50,7 +50,7 @@ vi.mock('@/lib/data', async () => {
     getRubrik: async (id: string) => d.rubriken().find((r) => r.id === id) ?? null,
     getSettings: async () => d.settings(),
     getBksPz88: async () => d.bksPz88(),
-    getAbusMagtec: async () => ({ ...d.abusMagtec(), ...(daten.magtecGesperrt ? { preiseBestaetigt: false } : {}) }),
+    getAbusMagtec: async () => ({ ...d.abusMagtec(), preiseBestaetigt: !daten.magtecGesperrt }),
     // Fotos der Zylinderkarten (A-120): ohne Eintrag die Symbolbilder.
     getBildstellen: async () => ({}),
   };
@@ -160,11 +160,10 @@ describe('Shop „Direkt bestellen“ (A-110)', () => {
     expect(abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"')).toContain('grid grid-cols-2 gap-kachel lg:grid-cols-4 lg:gap-6');
   });
 
-  it('BKS PZ 88 und ABUS Magtec (A-121) zeigen den Ab-Preis mit Pflichtzusatz, ohne Satz zur Abstimmung', async () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
+  it('BKS PZ 88 und ABUS Magtec mit Freigabe zeigen den Ab-Preis mit Pflichtzusatz, ohne Satz zur Abstimmung', async () => {
     const html = renderToStaticMarkup(await Seite());
     const direkt = abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"');
-    for (const ab of [abPreisJeSystem(defaults.bksPz88()), abPreisJeSystem(defaults.abusMagtec())]) {
+    for (const ab of [abPreisJeSystem(defaults.bksPz88()), abPreisJeSystem({ ...defaults.abusMagtec(), preiseBestaetigt: true })]) {
       expect(ab).not.toBeNull();
       expect(direkt).toContain(formatCents(ab as number));
     }

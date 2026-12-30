@@ -83,7 +83,7 @@ export function HerstellerAngabeWahl({ systeme, wert, onWahl }: HerstellerAngabe
   );
 }
 
-/** ABUS ohne 27 mm (REQ-24): derselbe Satz wie in Warenkorb und Kasse, dazu der Weg zu den verkürzten Maßen. */
+/** ABUS ohne 27 mm (REQ-24): derselbe Satz wie in Warenkorb und Kasse, dazu der Weg zur Anfrage kürzerer Maße. */
 export function AbusKurzmass() {
   return (
     <>

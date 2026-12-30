@@ -14,6 +14,7 @@ import {
   bereinigteBestellung,
   bestellDetails,
   bestellungProblem,
+  fuerBestellung,
   preisAufstellung,
   preisSperre,
 } from '@/lib/zylindersystem/kern';
@@ -265,11 +266,11 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
   /**
    * Position eines Zylindersystems (BKS PZ 88, ABUS Magtec): Ausführung, Maße, Schlüssel und Grenzen aus den
    * Daten prüfen und den Preis neu berechnen; der Betrag aus dem Browser zählt nicht. Sind die Preise des
-   * Systems nicht freigegeben oder hat ein Zylinder nur einen „Preis auf Anfrage“ (verkürzt, Sondermaß), ist die
+   * Systems nicht freigegeben oder hat ein Zylinder nur einen „Preis auf Anfrage“ (Sondermaß), ist die
    * Position nicht bestellbar (Weg: kostenlose Anfrage im Konfigurator).
    */
   function systemPosition(daten: ZylinderSystemDaten, item: Extract<CartItem, { kind: 'bks-pz88' | 'abus-magtec' }>): string | null {
-    const weg = daten.profil.position[item.bestellung.weg];
+    const weg = fuerBestellung(daten, item.bestellung).profil.position[item.bestellung.weg];
     const sperre = preisSperre(daten);
     if (sperre) return `${weg.label}: ${sperre}`;
     const bestellung = bereinigteBestellung(item.bestellung);
@@ -393,7 +394,7 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       const problem = systemPosition(pz88, item);
       if (problem) return fail(problem);
     } else if (item.kind === 'abus-magtec') {
-      // ABUS Magtec.1500 (B28-MAGTEC-01): derselbe Weg, aber nur mit freigegebenen Preisen.
+      // ABUS Magtec (B28-MAGTEC-01): derselbe Weg, aber nur mit freigegebenen Preisen.
       magtec ??= await getAbusMagtec();
       const problem = systemPosition(magtec, item);
       if (problem) return fail(problem);

@@ -61,7 +61,7 @@ export interface Collections {
   tutorials: Tutorial[];
   /** BKS PZ 88: Preisregeln und Ausführungen der Preisliste (Paket B28-PZ88-01). */
   bksPz88: BksPz88Daten;
-  /** ABUS Magtec.1500: Preisraster, Ausführungen und Schalter „Preise bestätigt“ (Paket B28-MAGTEC-01). */
+  /** ABUS Magtec: Preisraster, Ausführungen und Schalter „Preise bestätigt“ (Paket B28-MAGTEC-01). */
   abusMagtec: AbusMagtecDaten;
   /** Erklärtexte der Schließsysteme und Zutrittsbausteine (FA-INHALT-06), auch unvollständig gepflegt. */
   systemerklaerungen: Erklaertexte;

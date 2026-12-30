@@ -4,14 +4,14 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /*
- * Konfiguratoren ABUS Magtec.1500 im DOM (Paket B28-MAGTEC-01), in beiden Zuständen des Schalters
+ * Konfiguratoren ABUS Magtec im DOM (Paket B28-MAGTEC-01), in beiden Zuständen des Schalters
  * `preiseBestaetigt`:
  * - false: gleiche Bedienung wie BKS PZ 88, Preise sichtbar mit „Preise in Abstimmung, Bestellung bald möglich“;
  *   am Ende statt „In den Warenkorb“ die kostenlose Anfrage mit der vollständigen Zusammenstellung.
  * - true: derselbe Weg wie BKS PZ 88 bis in den Warenkorb.
- * Die enthaltenen Schlüssel folgen der Zylinderzahl (drei je Zylinder). Seit dem Meeting vom 21.12.2026: verkürzte
- * Zylinder 28/32 bis 28/47 als Anfrage (REQ-24), Sondermaß (REQ-25), Schlüssel ohne Sprung (REQ-27), Hinweis zum Preis
- * einer Nachbestellung (REQ-28), Schraube liegt bei (REQ-31), Vorhängeschloss nur zum Halbzylinder 30 mm (REQ-32).
+ * Die enthaltenen Schlüssel folgen der Zylinderzahl (drei je Zylinder). Seit dem Meeting vom 21.12.2026: Schlüssel ohne
+ * Sprung (REQ-27), Hinweis zum Preis einer Nachbestellung (REQ-28), Schraube liegt bei (REQ-31). Seit dem Nachtrag vom
+ * 30.12.2026 (A-202): Modell 1500 oder 2500, jedes andere Maß ungerundet als Anfrage, Vorhängeschlösser als eigene Position.
  * Seit dem Wettbewerbs-Check (REQ-62): Maße ohne Vorbelegung, Aufpreis an jedem Maß, Sicherungskarte neben der
  * Schlüsselzahl.
  */
@@ -51,6 +51,8 @@ const { MagtecGleichKonfigurator } = await import('./gleich');
 const { MagtecEinzelKonfigurator } = await import('./einzel');
 
 const messhilfe = defaults.cylinderCatalog().measuringInfo;
+/** Preise freigegeben, wie nach der Bestätigung durch den Inhaber; in den Daten stehen sie bis dahin auf gesperrt. */
+const FREI = { ...defaults.abusMagtec(), preiseBestaetigt: true };
 
 let behaelter: HTMLDivElement;
 let wurzel: Root | null = null;
@@ -139,22 +141,22 @@ function tippen(auswahl: string | HTMLInputElement, wert: string) {
 }
 
 describe('Preise in Abstimmung: Sperrschließung bis zur kostenlosen Anfrage', () => {
-  it('zwei Zylinder bringen sechs Schlüssel mit, zwei weitere kosten je 9,90 €; am Ende die Anfrage statt des Warenkorbs', async () => {
-    // Gesperrter Zustand nur im Test: Seit A-121 sind die Preise in den Daten freigegeben.
-    rendern(<MagtecGleichKonfigurator daten={{ ...defaults.abusMagtec(), preiseBestaetigt: false }} messhilfe={messhilfe} />);
+  it('zwei Zylinder bringen sechs Schlüssel mit, zwei weitere kosten je 8,90 €; am Ende die Anfrage statt des Warenkorbs', async () => {
+    // Stand der Daten: neue Preise vom 30.12.2026, noch nicht bestätigt.
+    rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
     expect(text()).toContain(PREISE_IN_ABSTIMMUNG);
-    expect(text()).toContain(`ab ${euro(4990)}`);
+    expect(text()).toContain(`ab ${euro(4490)}`);
     masseWaehlen('30', '30');
-    expect(text()).not.toContain(`ab ${euro(4990)}Bruttopreis`);
+    expect(text()).not.toContain(`ab ${euro(4490)}Bruttopreis`);
 
     // Zweiter Zylinder: Die enthaltenen Schlüssel steigen von 3 auf 6.
     klicken(knopf('Stückzahl Zylinder 1 erhöhen'));
     expect(text()).toContain('Mit Ihren 2 Zylindern sind bereits 6 Schlüssel inklusive. Möchten Sie weitere bestellen?');
     expect(text()).toContain('6 Schlüssel inklusive, keine zusätzlichen');
-    expect(text()).toContain(euro(9980));
+    expect(text()).toContain(euro(8980));
     klicken(knopf('Zusätzliche Schlüssel erhöhen'), 2);
-    expect(text()).toContain(`6 Schlüssel inklusive + 2 zusätzliche = 8 Schlüssel, zusätzlich ${euro(1980)}`);
-    expect(text()).toContain(euro(9980 + 1980));
+    expect(text()).toContain(`6 Schlüssel inklusive + 2 zusätzliche = 8 Schlüssel, zusätzlich ${euro(1780)}`);
+    expect(text()).toContain(euro(8980 + 1780));
 
     // Erst die vollständige Übersicht, dann die Anfrage; einen Warenkorb gibt es nicht.
     klicken(knopf('Weiter'));
@@ -164,7 +166,7 @@ describe('Preise in Abstimmung: Sperrschließung bis zur kostenlosen Anfrage', (
     expect(() => knopf('In den Warenkorb')).toThrow();
     klicken(knopf('Weiter'));
     expect(text()).toContain('Kostenlos anfragen');
-    expect(text()).toContain(`laut Preisraster ${euro(11960)}`);
+    expect(text()).toContain(`laut Preisraster ${euro(10_760)}`);
 
     waehlen(feld<HTMLSelectElement>('Anrede'), 'Frau');
     tippen('input[autocomplete="given-name"]', 'Erika');
@@ -201,8 +203,7 @@ describe('Preise in Abstimmung: Sperrschließung bis zur kostenlosen Anfrage', (
 
 describe('Preise freigegeben: derselbe Weg wie BKS PZ 88', () => {
   it('Einzelschließung mit Halbzylinder 30/10 bis in den Warenkorb', () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
-    rendern(<MagtecEinzelKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
+    rendern(<MagtecEinzelKonfigurator daten={FREI} messhilfe={messhilfe} />);
     expect(text()).not.toContain(PREISE_IN_ABSTIMMUNG);
     expect(text()).toContain(`${VERSANDPARTNER_SATZ} Die Versandart wählen Sie im Warenkorb.`);
 
@@ -212,14 +213,14 @@ describe('Preise freigegeben: derselbe Weg wie BKS PZ 88', () => {
     expect(text()).toContain('Maß A (Schlüsselseite)');
     expect(text()).toContain('Die andere Seite hat fest 10 mm.');
     waehlen(feld<HTMLSelectElement>('Maß A (Schlüsselseite)'), '30');
-    expect(text()).toContain(euro(3990));
+    expect(text()).toContain(euro(3490));
 
     klicken(knopf('Weiter'));
     expect(text()).toContain('Halbzylinder, Standard · 30 mm (Schlüsselseite) / innen 10 mm fest');
     klicken(knopf('In den Warenkorb'));
     const [position] = useCartStore.getState().items;
     if (position?.kind !== 'abus-magtec' || position.bestellung.weg !== 'einzel') throw new Error('Position fehlt');
-    expect(position.unitPriceCents).toBe(3990);
+    expect(position.unitPriceCents).toBe(3490);
     expect(position.bestellung.zylinder[0]).toMatchObject({ ausfuehrung: 'halb', aussenMm: 30, schluessel: 3 });
     expect(position.bestellung.zylinder[0]).not.toHaveProperty('innenMm');
     expect(push).toHaveBeenCalledWith('/warenkorb');
@@ -227,67 +228,72 @@ describe('Preise freigegeben: derselbe Weg wie BKS PZ 88', () => {
   });
 });
 
-describe('Verkürzte Zylinder 28/32 bis 28/47 (REQ-24)', () => {
-  it('28 mm gibt es nur mit Not- und Gefahrenfunktion und nur mit 32, 37, 42 oder 47 mm innen', () => {
-    rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
-    expect(optionen(feld<HTMLSelectElement>('Außenmaß A'))).not.toContain(28);
-    expect(text()).toContain('Kürzer als 30 mm? Verkürzte Zylinder gibt es als Doppelzylinder „Mit Not- und Gefahrenfunktion“.');
+describe('Modell 1500 oder 2500 (A-202)', () => {
+  const preis = () => text();
 
+  it('fragt zuerst nach dem Modell; ein Wechsel ändert die Preise und lässt Tür, Maße und Schlüssel stehen', () => {
+    rendern(<MagtecEinzelKonfigurator daten={FREI} messhilfe={messhilfe} />);
+    expect(radio('magtec-1500').checked).toBe(true);
     klicken(radio('doppel-ng'));
-    const aussen = feld<HTMLSelectElement>('Außenmaß A');
-    const texte = (auswahl: HTMLSelectElement) => [...auswahl.options].map((o) => leer(o.textContent));
-    expect(texte(aussen).slice(0, 4)).toEqual(['Bitte wählen', '28 mm · Preis auf Anfrage', '30 mm', '35 mm · + 4,00 €']);
-    expect(optionen(aussen)).not.toContain(27);
-    expect(text()).toContain('Verkürzte Zylinder gibt es außen mit 28 mm und innen mit 32, 37, 42 oder 47 mm. Die Not- und Gefahrenfunktion ist auch bei diesen Maßen dabei. Den Preis nennen wir Ihnen auf Anfrage.');
-
-    masseWaehlen('28', '32');
-    expect(optionen(feld<HTMLSelectElement>('Innenmaß B'))).toEqual([32, 37, 42, 47]);
-    expect(texte(feld<HTMLSelectElement>('Innenmaß B'))[0]).toBe('32 mm · Preis auf Anfrage');
-    // Zurück auf ein Standardmaß: 32 mm innen gibt es dort nicht mehr.
-    waehlen(feld<HTMLSelectElement>('Außenmaß A'), '35');
-    expect(feld<HTMLSelectElement>('Innenmaß B').value).toBe('30');
-    waehlen(feld<HTMLSelectElement>('Außenmaß A'), '28');
-    // Ausführung ohne verkürzte Maße: 28 mm rückt auf 30 mm.
-    klicken(radio('doppel-standard'));
-    expect(feld<HTMLSelectElement>('Außenmaß A').value).toBe('30');
-  });
-
-  it('ändert kein Maß still: Der Hinweis nennt das alte und das neue, die nächste Maßeingabe räumt ihn weg', () => {
-    rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
-    const hinweis = () => [...behaelter.querySelectorAll('[role="status"]')].map((el) => leer(el.textContent)).find((t) => t.startsWith('Wir haben')) ?? null;
-    masseWaehlen('30', '30');
-    klicken(radio('doppel-ng'));
-    expect(hinweis()).toBeNull();
-    // Das Außenmaß zieht das Innenmaß mit: 28/30 gibt es nicht.
-    waehlen(feld<HTMLSelectElement>('Außenmaß A'), '28');
-    expect(hinweis()).toBe('Wir haben Ihre Maße auf 28/32 mm geändert, weil es 28/30 mm in dieser Ausführung nicht gibt.');
-    waehlen(feld<HTMLSelectElement>('Innenmaß B'), '47');
-    expect(hinweis()).toBeNull();
-    // Funktion wechseln.
-    klicken(radio('doppel-standard'));
-    expect(hinweis()).toBe('Wir haben Ihre Maße auf 30/45 mm geändert, weil es 28/47 mm in dieser Ausführung nicht gibt.');
-    // Andere Angaben lassen ihn stehen, erst ein neues Maß nicht.
     tippen(feld('Tür (freiwillig)'), 'Haustür');
-    expect(hinweis()).not.toBeNull();
-    waehlen(feld<HTMLSelectElement>('Innenmaß B'), '40');
-    expect(hinweis()).toBeNull();
-    // Bauform wechseln, ohne dass etwas rückt.
-    klicken(radio('knaufzylinder'));
-    expect(hinweis()).toBeNull();
+    masseWaehlen('30', '35');
+    // Abnahmepunkt 03: Magtec 1500, 30/35 mit Not- und Gefahrenfunktion.
+    expect(preis()).toContain(euro(5370));
+
+    klicken(radio('magtec-2500'));
+    expect(preis()).toContain('Sie haben auf ABUS Magtec 2500 gewechselt. Türen, Maße und Schlüssel bleiben. Bitte prüfen Sie Ihre Auswahl und die Preise.');
+    expect(feld('Tür (freiwillig)').value).toBe('Haustür');
+    expect([feld<HTMLSelectElement>('Außenmaß A').value, feld<HTMLSelectElement>('Innenmaß B').value]).toEqual(['30', '35']);
+    expect(preis()).toContain(euro(5870));
+    expect(preis()).not.toContain(euro(5370));
+
+    klicken(knopf('Weiter'));
+    expect(preis()).toContain('ABUS Magtec 2500');
+    klicken(knopf('In den Warenkorb'));
+    const [position] = useCartStore.getState().items;
+    expect(position).toMatchObject({ kind: 'abus-magtec', unitPriceCents: 5870, bestellung: { modell: 'magtec-2500' } });
   });
 
-  it('eine Zusammenstellung mit 28/37 endet in der kostenlosen Anfrage, ohne Betrag für diesen Zylinder', async () => {
-    rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
-    klicken(radio('doppel-ng'));
+  it('zusätzliche Schlüssel zurück auf 0: Der Aufpreis fällt wieder weg (Abnahmepunkt 10)', () => {
+    rendern(<MagtecGleichKonfigurator daten={FREI} messhilfe={messhilfe} />);
+    masseWaehlen('30', '30');
+    klicken(knopf('Zusätzliche Schlüssel erhöhen'), 2);
+    expect(text()).toContain(euro(4490 + 1780));
+    klicken(knopf('Zusätzliche Schlüssel verringern'), 2);
+    expect(text()).toContain('3 Schlüssel inklusive, keine zusätzlichen');
+    expect(text()).not.toContain(euro(4490 + 1780));
+    expect(text()).not.toContain(euro(1780));
+  });
+});
+
+describe('Anderes Maß anfragen (A-202)', () => {
+  it('30/55 und 55/30 sind zwei verschiedene Zylinder; die Auswahl beginnt bei 30 mm', () => {
+    rendern(<MagtecEinzelKonfigurator daten={FREI} messhilfe={messhilfe} />);
+    klicken(radio('knaufzylinder'));
+    expect(optionen(feld<HTMLSelectElement>('Außenmaß A')).slice(1)).toEqual([30, 35, 40, 45, 50, 55, 60, 65, 70]);
+    masseWaehlen('55', '30');
+    klicken(knopf('Weiter'));
+    expect(text()).toContain('außen 55 mm / innen 30 mm');
+    expect(text()).not.toContain('außen 30 mm / innen 55 mm');
+    klicken(knopf('In den Warenkorb'));
+    expect(useCartStore.getState().items[0]).toMatchObject({ bestellung: { zylinder: [{ aussenMm: 55, innenMm: 30 }] } });
+  });
+
+  it('28/37 bleibt 28/37, auch nach einem Wechsel der Funktion, und endet in der kostenlosen Anfrage ohne Betrag', async () => {
+    rendern(<MagtecGleichKonfigurator daten={FREI} messhilfe={messhilfe} />);
     expect(text()).toContain('Schritt 1 von 2');
-    waehlen(feld<HTMLSelectElement>('Außenmaß A'), '28');
-    waehlen(feld<HTMLSelectElement>('Innenmaß B'), '37');
+    klicken(knopf('Anderes Maß anfragen'));
+    expect(text()).toContain('Tragen Sie beide Maße so ein, wie Sie gemessen haben. Wir runden nichts');
+    tippen(feld('Außenmaß A'), '28');
+    tippen(feld('Innenmaß B'), '37');
+    klicken(radio('doppel-ng'));
+    expect([feld('Außenmaß A').value, feld('Innenmaß B').value]).toEqual(['28', '37']);
     expect(text()).toContain('Schritt 1 von 3');
     expect(text()).toContain('Preis auf Anfrage');
 
     klicken(knopf('Weiter'));
-    expect(text()).toContain('außen 28 mm / innen 37 mm · Preis auf Anfrage');
-    expect(text()).toContain('Für verkürzte Zylinder und Sondermaße nennen wir Ihnen den Preis im Angebot.');
+    expect(text()).toContain('außen 28 mm / innen 37 mm');
+    expect(text()).toContain('Preis auf Anfrage');
     expect(() => knopf('In den Warenkorb')).toThrow();
     klicken(knopf('Weiter'));
     tippen(feld('Vorname'), 'Erika');
@@ -315,7 +321,7 @@ describe('Hinweise und Zubehör', () => {
     tippen(feld('Stückzahl'), '10');
     expect(text()).toContain('Mit Ihren 10 Zylindern sind bereits 30 Schlüssel inklusive.');
     expect(feld('Zusätzliche Schlüssel').value).toBe('2');
-    expect(text()).toContain(euro(49900 + 1980));
+    expect(text()).toContain(euro(44_900 + 1780));
     tippen(feld('Stückzahl'), '110');
     expect(text()).toContain('Mit Ihren 20 Zylindern sind bereits 60 Schlüssel inklusive.');
     expect(text()).not.toContain('90 Schlüssel');
@@ -359,25 +365,35 @@ describe('Hinweise und Zubehör', () => {
     expect(text()).toContain('liegt bei · Länge der alten Schraube 60 mm');
   });
 
-  it('Vorhängeschloss nur zum Halbzylinder mit 30 mm; ein anderes Maß hebt die Wahl auf und sagt warum (REQ-32)', () => {
-    rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
-    expect(text()).not.toContain('Vorhängeschloss');
-    klicken(radio('halbzylinder'));
-    // Ohne Maß steht noch nicht fest, ob es passt.
-    waehlen(feld<HTMLSelectElement>('Maß A (Schlüsselseite)'), '30');
-    const kaestchen = () => [...behaelter.querySelectorAll('label')].find((l) => leer(l.textContent) === 'Vorhängeschloss für diesen Halbzylinder dazu')!.querySelector('input')!;
-    klicken(kaestchen());
-    expect(kaestchen().checked).toBe(true);
-    expect(text()).toContain('Es schließt dann mit demselben Schlüssel wie Ihre Tür.');
-    expect(text()).toContain(euro(3990));
+  it('480-TI45 passt nur zu Magtec 1500: Nach dem Wechsel auf 2500 bestätigt der Kunde das 86TI/45 (Abnahmepunkte 06 und 07)', () => {
+    rendern(<MagtecGleichKonfigurator daten={FREI} messhilfe={messhilfe} />);
+    masseWaehlen('30', '30');
+    klicken(knopf('Vorhängeschloss hinzufügen'));
+    tippen(feld('Wo kommt das Schloss hin? (freiwillig)'), 'Hoftor');
+    // Kein zweiter Zylinder, keine Schlüsselpauschale: Betrag und Schlüssel bleiben, das Schloss steht auf Anfrage.
+    expect(text()).toContain('3 Schlüssel inklusive, keine zusätzlichen');
+    expect(text()).toContain(euro(4490));
+    expect(radio('86ti45').checked).toBe(true);
+    klicken(radio('480ti45'));
 
-    waehlen(feld<HTMLSelectElement>('Maß A (Schlüsselseite)'), '40');
-    expect(kaestchen().checked).toBe(false);
-    expect(kaestchen().disabled).toBe(true);
-    expect(text()).toContain('Das Vorhängeschloss passt nur zum Halbzylinder mit 30 mm Schlüsselseite. Längere Halbzylinder stehen über und blockieren.');
-    // Zurück auf 30 mm kommt die Wahl nicht von selbst wieder.
-    waehlen(feld<HTMLSelectElement>('Maß A (Schlüsselseite)'), '30');
-    expect(kaestchen().checked).toBe(false);
-    expect(knopf('Weiter').disabled).toBe(false);
+    klicken(radio('magtec-2500'));
+    expect(text()).toContain('Vorhängeschloss TITALIUM 480-TI45 passt nicht zu ABUS Magtec 2500');
+    expect([...behaelter.querySelectorAll('input[type="radio"]')].map((r) => (r as HTMLInputElement).value)).not.toContain('480ti45');
+    expect(knopf('Weiter').disabled).toBe(true);
+    const [tausch] = [...behaelter.querySelectorAll('button')].filter((b) => leer(b.textContent).endsWith(' anfragen') && b.textContent!.includes('86TI/45'));
+    klicken(tausch);
+    expect(text()).not.toContain('passt nicht zu');
+    expect(feld('Wo kommt das Schloss hin? (freiwillig)').value).toBe('Hoftor');
+
+    klicken(knopf('Weiter'));
+    expect(text()).toContain('Hoftor');
+    expect(text()).toContain('1 × Vorhängeschloss 86TI/45 als Set');
+    expect(text()).toContain(euro(4990));
+    expect(() => knopf('In den Warenkorb')).toThrow();
+  });
+
+  it('die Einzelschließung bietet kein Vorhängeschloss an', () => {
+    rendern(<MagtecEinzelKonfigurator daten={FREI} messhilfe={messhilfe} />);
+    expect(() => knopf('Vorhängeschloss hinzufügen')).toThrow();
   });
 });

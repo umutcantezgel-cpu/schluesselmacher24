@@ -1,32 +1,46 @@
 {
-  "_quelle": "Briefing der Inhaberin vom 28.11.2026, Abschnitte 7 bis 9 (Seiten 8 bis 10): Preisraster Magtec.1500, Maße, Schlüsselregel, Lieferumfang. Preise sind Werte der Inhaberin (G9) und nicht ohne Rückfrage zu ändern. Vor dem Verkauf wollte sie Varianten, Machbarkeit und Schlüsselanzahl noch einmal abgleichen; am 09.12.2026 hat der Betreiber angewiesen, alle Artikel direkt kaufbar zu stellen (A-121), daher steht preiseBestaetigt auf true. Der Abgleich der Inhaberin bleibt offen (MA-75); bis zur Freigabe des Livebetriebs läuft der Shop als Schaufenster ohne echte Bestellung. schluesselMin 3 entspricht den drei vorgesehenen Schlüsseln je Zylinder; schluesselMax 50 je Zylinder ist eine Schutzgrenze wie bei BKS PZ 88, kein Preis (Rückfrage an die Inhaberin). Verkürzte Maße 28/32, 28/37, 28/42 und 28/47 mit Not- und Gefahrenfunktion, Stahlsteg und Umbau: Meeting vom 21.12.2026 (REQ-24, REQ-25); Kosten und Frist des Umbaus sind mit dem Inhaber noch zu klären. Ein Preis für die verkürzten Maße fehlt noch, darum nur auf Anfrage. Sobald er feststeht, genügt „preisCents“ am Eintrag in „kurzmasse“. Die Prüfwerte aller Tabellenzellen stehen in src/lib/abus-magtec/preisraster-2026-11-28.fixture.json.",
+  "_quelle": "Vorgabe des Inhabers vom 30.12.2026 („Schließanlagen und Sperrschließungen, Modelle, Maße und Verkaufspreise“, Seiten 5 bis 18, und Exceltabelle, Blatt Magtec): zwei Modelle, neue Preise, Freilaufkupplung, Maße 30 bis 70 mm je Seite, jedes andere Maß als Anfrage ohne Rundung. Sie ersetzt das Preisraster vom 28.11.2026. Preise sind Werte des Inhabers (G9) und nicht ohne Rückfrage zu ändern. preiseBestaetigt steht auf false: Der Inhaber bestätigt ABUS-Preise und Schlüsselzahl vor der Veröffentlichung; bis dahin endet der Konfigurator in der kostenlosen Anfrage. Danach genügt der Schalter „Preise bestätigt“ im Admin. nachbestellungSchluesselCents stammt aus dem Briefing vom 28.11.2026 und ist von der neuen Vorgabe nicht berührt. schluesselMin 3 entspricht den drei enthaltenen Schlüsseln je Zylinder; schluesselMax 50 je Zylinder ist eine Schutzgrenze wie bei BKS PZ 88, kein Preis. sondermassAbMm 20 ist ebenfalls nur ein Schutz vor Tippfehlern. Das erste Modell rechnet mit den Grundpreisen aus regeln. Vorhängeschlösser und ihre Modelle stehen in content/abus-systeme.json. Prüfwerte aller 342 Tabellenzeilen: src/lib/abus-magtec/preisraster-2026-12-30.fixture.json.",
   "id": "abus-magtec",
-  "name": "ABUS Magtec.1500",
+  "name": "ABUS Magtec",
   "angebot": "Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel und modular aufgebauten Profilzylindern",
   "lieferumfang": "Eine Sicherungskarte je eigenständiger Schließung oder Gruppe; passende Befestigungsschraube je Zylinder.",
   "abgrenzung": "Das ist keine elektronische Schließanlage. Dieser Bereich ist vollständig getrennt von BKS ixalo, RFID und den BKS-Hotelanwendungen.",
   "laenge": "Die Länge der modularen Zylinder kann unter den vorgesehenen Voraussetzungen angepasst werden.",
-  "preisstand": "2026-11-28",
-  "preiseBestaetigt": true,
+  "preisstand": "2026-12-30",
+  "preiseBestaetigt": false,
   "nachbestellungSchluesselCents": 2990,
   "zubehoer": {
-    "stulpschraube": { "imLieferumfang": true, "empfehlungMm": 40 },
-    "vorhaengeschloss": { "halbzylinderAussenMm": 30 }
+    "stulpschraube": { "imLieferumfang": true, "empfehlungMm": 40 }
   },
   "regeln": {
-    "doppelzylinderCents": 4990,
-    "gefahrenfunktionAufpreisCents": 500,
-    "knaufzylinderCents": 5490,
-    "halbzylinderCents": 3990,
-    "verlaengerungJeStufeUndSeiteCents": 400,
+    "doppelzylinderCents": 4490,
+    "gefahrenfunktionAufpreisCents": 490,
+    "freilaufAufpreisCents": 790,
+    "knaufzylinderCents": 4990,
+    "halbzylinderCents": 3490,
+    "verlaengerungJeStufeUndSeiteCents": 390,
     "grundMm": 30,
     "stufeMm": 5,
     "ersteStufeAbMm": 35,
     "schluesselInklusive": 3,
-    "schluesselCents": 990,
+    "schluesselCents": 890,
     "schluesselMin": 3,
     "schluesselMax": 50
   },
+  "modelle": [
+    {
+      "id": "magtec-1500",
+      "name": "ABUS Magtec 1500",
+      "technik": "Magnet, 1 Ebene"
+    },
+    {
+      "id": "magtec-2500",
+      "name": "ABUS Magtec 2500",
+      "technik": "Magnet, bis zu 4 Ebenen",
+      "kennungPraefix": "MAGTEC2500",
+      "regeln": { "doppelzylinderCents": 4990, "knaufzylinderCents": 5490, "halbzylinderCents": 3990 }
+    }
+  ],
   "ausfuehrungen": [
     {
       "id": "doppel-standard",
@@ -38,7 +52,8 @@
       "beschreibung": "Ohne Not- und Gefahrenfunktion: Steckt innen ein Schlüssel, lässt sich von außen nicht aufschließen.",
       "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
       "innenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
-      "gefahrenfunktionAufpreis": false
+      "gefahrenfunktionAufpreis": false,
+      "sondermassAbMm": 20
     },
     {
       "id": "doppel-ng",
@@ -47,16 +62,24 @@
       "funktion": "not-und-gefahrenfunktion",
       "label": "Doppelzylinder",
       "funktionLabel": "Mit Not- und Gefahrenfunktion",
-      "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Kostet beim Doppelzylinder einen Aufpreis.",
+      "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Der Aufpreis fällt einmal je Doppelzylinder an. Wir fertigen erst, wenn feststeht, dass die Funktion technisch zu Ihrem Zylinder passt.",
       "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
       "innenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
-      "kurzmasse": [
-        { "aussenMm": 28, "innenMm": 32 },
-        { "aussenMm": 28, "innenMm": 37 },
-        { "aussenMm": 28, "innenMm": 42 },
-        { "aussenMm": 28, "innenMm": 47 }
-      ],
-      "gefahrenfunktionAufpreis": true
+      "gefahrenfunktionAufpreis": true,
+      "sondermassAbMm": 20
+    },
+    {
+      "id": "doppel-freilauf",
+      "kuerzel": "DZFL",
+      "bauform": "doppelzylinder",
+      "funktion": "freilauf",
+      "label": "Doppelzylinder",
+      "funktionLabel": "Mit Freilaufkupplung",
+      "beschreibung": "Freilaufkupplung statt Not- und Gefahrenfunktion, beides zusammen gibt es nicht. Wir fertigen erst, wenn feststeht, dass die Funktion technisch zu Ihrem Zylinder passt.",
+      "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "innenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "freilaufAufpreis": true,
+      "sondermassAbMm": 20
     },
     {
       "id": "knauf",
@@ -65,9 +88,10 @@
       "funktion": "standard",
       "label": "Knaufzylinder",
       "funktionLabel": "Standard",
-      "beschreibung": "Das Innenmaß ist die Knaufseite. Einen Aufpreis für die Not- und Gefahrenfunktion berechnen wir beim Knaufzylinder nicht.",
+      "beschreibung": "Der Knauf sitzt innen. Das Innenmaß endet am Gehäuse, der Knauf zählt nicht mit.",
       "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
-      "innenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70]
+      "innenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "sondermassAbMm": 20
     },
     {
       "id": "halb",
@@ -78,20 +102,21 @@
       "funktionLabel": "Standard",
       "beschreibung": "Sie wählen die Länge der Schlüsselseite von 30 bis 70 mm. Die andere Seite hat fest 10 mm, zum Beispiel 30/10.",
       "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
-      "festesInnenMm": 10
+      "festesInnenMm": 10,
+      "sondermassAbMm": 20
     }
   ],
   "hinweise": {
-    "knauf": "Das Innenmaß ist die Knaufseite. Einen Aufpreis für die Not- und Gefahrenfunktion berechnen wir beim Knaufzylinder nicht.",
+    "knauf": "Der Knauf sitzt innen. Das Innenmaß B endet am Gehäuse des Zylinders; der Knauf wird nicht mitgemessen.",
     "halb": "Bestellmaß ist die Länge der Schlüsselseite. Die andere Seite hat fest 10 mm; verlängert wird nur die Schlüsselseite.",
     "verlaengerung": "Grundmaß ist 30 mm je Seite. Je 5 mm darüber kommt ein Zuschlag hinzu, je verlängerter Seite; beim Halbzylinder nur auf der Schlüsselseite.",
-    "schluessel": "Je bestelltem Zylinder sind drei Schlüssel vorgesehen und im Preis enthalten. In der Sperrschließung passen alle Schlüssel zu allen Zylindern.",
-    "freilauf": "Freilauf, Sonderoberflächen und abweichende Ausführungen gibt es nur nach Prüfung als Anfrage.",
-    "gefahrenfunktion": "Die Not- und Gefahrenfunktion gibt es beim Doppelzylinder gegen Aufpreis. Beim Knaufzylinder berechnen wir keinen zweiten Zuschlag dafür.",
-    "sondermasse": "Doppel- und Knaufzylinder gibt es je Seite von 30 bis 70 mm in 5-mm-Schritten, Halbzylinder von 30/10 bis 70/10. Verkürzte Doppelzylinder mit Not- und Gefahrenfunktion gibt es in 28/32, 28/37, 28/42 und 28/47 mm, den Preis nennen wir auf Anfrage. Maße über 70 mm fertigen wir als Sondermaß auf Anfrage.",
+    "schluessel": "Je Zylinder sind drei Schlüssel enthalten. In der Sperrschließung passen alle Schlüssel zu allen Zylindern. Zusätzliche Schlüssel kommen nur dazu, wenn Sie sie wählen.",
+    "freilauf": "Die Freilaufkupplung gibt es beim Doppelzylinder gegen Aufpreis, statt der Not- und Gefahrenfunktion. Ob sie technisch passt, prüfen wir vor der Fertigung. Sonderoberflächen und andere Bauformen gibt es auf Anfrage.",
+    "gefahrenfunktion": "Die Not- und Gefahrenfunktion gibt es beim Doppelzylinder gegen Aufpreis, einmal je Zylinder. Ob sie technisch passt, prüfen wir vor der Fertigung.",
+    "sondermasse": "Doppel- und Knaufzylinder gibt es je Seite von 30 bis 70 mm in 5-mm-Schritten, Halbzylinder von 30/10 bis 70/10. Jedes andere Maß nehmen wir genau so auf, wie Sie es eintragen, etwa 28 oder 75 mm. Den Preis nennen wir auf Anfrage.",
     "gruppe": "Für die Sperrschließung gibt es keinen pauschalen Aufschlag.",
     "nachbestellung": "Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung.",
-    "stahlsteg": "Die Zylinder bestehen aus Modulen auf einem Steg aus Stahl. Der Steg sitzt im Zylinder und schützt ihn davor, dass er aus der Tür gezogen wird. Das ist ein Ziehschutz im Zylinder selbst, nicht nur eine Rosette außen auf der Tür. Das gilt auch für die kurzen Zylinder ab 28/32 mm.",
+    "stahlsteg": "Die Zylinder bestehen aus Modulen auf einem Steg aus Stahl. Der Steg sitzt im Zylinder und schützt ihn davor, dass er aus der Tür gezogen wird. Das ist ein Ziehschutz im Zylinder selbst, nicht nur eine Rosette außen auf der Tür.",
     "umbau": "Die Zylinder sind modular: Falls falsch gemessen wurde, senden Sie den Zylinder zurück, wir passen ihn an und schicken ihn neu raus. Bitte melden Sie sich vorher kurz bei uns, dann klären wir den Ablauf."
   }
 }

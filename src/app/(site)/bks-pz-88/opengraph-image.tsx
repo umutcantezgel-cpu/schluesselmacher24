@@ -9,7 +9,7 @@ export default function Image() {
   return vorschaubild({
     augenbraue: 'SCHLÜSSELMACHER24',
     titel: 'BKS PZ88 Profilzylinder',
-    text: 'Doppelzylinder, Original BKS, immer mit Not- und Gefahrenfunktion: Größe und Schließart wählen.',
+    text: 'Doppelzylinder, Original BKS: Größe, Schließart und Gefahrenfunktion wählen.',
     bereich: 'gleichschliessende-zylinder',
   });
 }

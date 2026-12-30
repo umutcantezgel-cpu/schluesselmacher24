@@ -9,8 +9,8 @@ import { useCartStore } from '@/lib/store/cart';
 
 import { Pz88Kauf } from './pz88-kauf';
 
-/* Kaufbereich BKS PZ88 im Browser: Zwischenspeicher (REQ-35), Höchstmenge mit Kontaktweg (REQ-30), feste
- * Gefahrenfunktion (REQ-23). Erfundene Kontaktdaten (G4). */
+/* Kaufbereich BKS PZ88 im Browser: Zwischenspeicher (REQ-35), Höchstmenge mit Kontaktweg (REQ-30), Wahl der
+ * Gefahrenfunktion (Vorgabe vom 30.12.2026). Erfundene Kontaktdaten (G4). */
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -24,6 +24,8 @@ const artikel = FESTARTIKEL.find((a) => a.id === BKS_PZ88_ARTIKEL_ID)!;
 const KONTAKT = { email: 'test@example.org', whatsapp: '+49 170 0000000' };
 const WIEDERHERGESTELLT = 'Zuletzt gespeicherte Auswahl wiederhergestellt.';
 const GROESSE = '31/40 mm (71 mm gesamt)';
+const OHNE = 'Ohne Gefahrenfunktion';
+const MIT = 'Mit beidseitiger Gefahrenfunktion';
 
 let behaelter: HTMLDivElement;
 let wurzel: Root | null = null;
@@ -70,27 +72,30 @@ const knopf = (name: string) => [...behaelter.querySelectorAll('button')].find((
 const gewaehlt = () => ({
   groesse: auswahl('1. Zylindergröße').value,
   schliessart: auswahl('2. Schließart').value,
-  zusatz: auswahl('3. Zusatzschlüssel').value,
+  gefahr: auswahl('3. Gefahrenfunktion').value,
+  zusatz: auswahl('4. Zusatzschlüssel').value,
   menge: menge().value,
 });
 function allesWaehlen() {
   setzen(auswahl('1. Zylindergröße'), GROESSE);
   setzen(auswahl('2. Schließart'), 'Gleichschließend');
-  setzen(auswahl('3. Zusatzschlüssel'), '2');
+  setzen(auswahl('3. Gefahrenfunktion'), MIT);
+  setzen(auswahl('4. Zusatzschlüssel'), '2');
   setzen(menge(), '5');
 }
-const WAHL = { groesse: GROESSE, schliessart: 'Gleichschließend', zusatz: '2', menge: '5' };
+const WAHL = { groesse: GROESSE, schliessart: 'Gleichschließend', gefahr: MIT, zusatz: '2', menge: '5' };
+const START = { groesse: '', schliessart: 'Verschiedenschließend', gefahr: OHNE, zusatz: '0', menge: '1' };
 
 describe('Pz88Kauf: Zwischenspeicher (REQ-35)', () => {
   it('beginnt ohne Hinweis mit der Startwahl', () => {
-    expect(gewaehlt()).toEqual({ groesse: '', schliessart: 'Verschiedenschließend', zusatz: '0', menge: '1' });
+    expect(gewaehlt()).toEqual(START);
     expect(text()).not.toContain(WIEDERHERGESTELLT);
   });
 
-  it('behält Größe, Schließart, Zusatzschlüssel und Stückzahl beim Neuladen und bei der Rückkehr', () => {
+  it('behält Größe, Schließart, Gefahrenfunktion, Zusatzschlüssel und Stückzahl beim Neuladen und bei der Rückkehr', () => {
     allesWaehlen();
     const suche = window.location.search;
-    expect(suche).toBe('?groesse=31-40&schliessart=2');
+    expect(suche).toBe('?groesse=31-40&schliessart=2&gefahr=2');
     // Neuladen mit der Adresse, dann Rückkehr über einen Link ohne Parameter.
     for (const adresse of [suche, '']) {
       oeffnen(adresse);
@@ -103,7 +108,7 @@ describe('Pz88Kauf: Zwischenspeicher (REQ-35)', () => {
     allesWaehlen();
     oeffnen();
     act(() => knopf('Neu wählen').click());
-    expect(gewaehlt()).toEqual({ groesse: '', schliessart: 'Verschiedenschließend', zusatz: '0', menge: '1' });
+    expect(gewaehlt()).toEqual(START);
     expect(text()).not.toContain(WIEDERHERGESTELLT);
     expect(window.localStorage.getItem(PZ88_SPEICHER)).toBeNull();
     expect(window.location.search).toBe('');
@@ -112,7 +117,7 @@ describe('Pz88Kauf: Zwischenspeicher (REQ-35)', () => {
   it('die Adresse gewinnt: Ein Link auf eine andere Größe beginnt mit einem Stück ohne Zusatzschlüssel', () => {
     allesWaehlen();
     oeffnen('?groesse=50-50');
-    expect(gewaehlt()).toEqual({ groesse: '50/50 mm (100 mm gesamt)', schliessart: 'Verschiedenschließend', zusatz: '0', menge: '1' });
+    expect(gewaehlt()).toEqual({ ...START, groesse: '50/50 mm (100 mm gesamt)' });
     expect(text()).not.toContain(WIEDERHERGESTELLT);
   });
 
@@ -127,7 +132,10 @@ describe('Pz88Kauf: Zwischenspeicher (REQ-35)', () => {
     allesWaehlen();
     oeffnen();
     act(() => knopf('In den Warenkorb').click());
-    expect(useCartStore.getState().items).toMatchObject([{ kind: 'standard', variantId: 'pz88-31-40-gs-ngf', qty: 5, zusatzschluessel: 2 }]);
+    // 31,90 € gleichschließend mit Gefahrenfunktion plus zwei Zusatzschlüssel zu 7,90 €.
+    expect(useCartStore.getState().items).toMatchObject([
+      { kind: 'standard', variantId: 'pz88-31-40-gs-ngf', qty: 5, zusatzschluessel: 2, unitPriceCents: 4770 },
+    ]);
     expect(window.localStorage.getItem(PZ88_SPEICHER)).toBeNull();
     expect(gewaehlt()).toMatchObject({ groesse: GROESSE, schliessart: 'Gleichschließend' });
     oeffnen();
@@ -149,11 +157,28 @@ describe('Pz88Kauf: Höchstmenge (REQ-30)', () => {
   });
 });
 
-describe('Pz88Kauf: Gefahrenfunktion (REQ-23)', () => {
-  it('ist eine feste Zeile, keine Auswahl; der Warenkorb bekommt nur Ausführungen mit Gefahrenfunktion', () => {
-    expect(text()).toContain('Gefahrenfunktion: beidseitig, immer dabei');
-    expect(behaelter.querySelectorAll('select')).toHaveLength(3);
-    for (const option of auswahl('1. Zylindergröße').options) expect(option.value).not.toContain('27/');
+describe('Pz88Kauf: Gefahrenfunktion (Vorgabe vom 30.12.2026)', () => {
+  const optionen = () => [...auswahl('3. Gefahrenfunktion').options].map((o) => o.value);
+
+  it('ist ab 31/31 mm wählbar und ändert Preis und Ausführung im Warenkorb', () => {
+    setzen(auswahl('1. Zylindergröße'), '31/31 mm (62 mm gesamt)');
+    setzen(auswahl('2. Schließart'), 'Gleichschließend');
+    expect(optionen()).toEqual([OHNE, MIT]);
+    expect(text()).toContain('24,90 €');
+    setzen(auswahl('3. Gefahrenfunktion'), MIT);
+    expect(text()).toContain('26,90 €');
+    act(() => knopf('In den Warenkorb').click());
+    expect(useCartStore.getState().items).toMatchObject([{ variantId: 'pz88-31-31-gs-ngf', unitPriceCents: 2690 }]);
+  });
+
+  it('bietet bei 27 mm nur „Ohne“ an, sagt die Umstellung und nennt den Servicezylinder', () => {
+    setzen(auswahl('1. Zylindergröße'), GROESSE);
+    setzen(auswahl('3. Gefahrenfunktion'), MIT);
+    expect(behaelter.querySelector('a[href="/bks-pz-88/einzelschliessung"]')).toBeNull();
+    setzen(auswahl('1. Zylindergröße'), '27/40 mm (67 mm gesamt)');
+    expect(optionen()).toEqual([OHNE]);
+    expect(text()).toContain('Bei Größen mit 27 mm gibt es nur die Ausführung ohne Gefahrenfunktion. Wir haben das für Sie umgestellt.');
     expect(behaelter.querySelector('a[href="/bks-pz-88/einzelschliessung"]')).not.toBeNull();
+    expect(text()).toContain('22,90 €');
   });
 });

@@ -23,7 +23,7 @@ const SEITEN = [
   { route: 'service-und-termin', titel: 'Service und Termin', anker: 'fragen-titel', vorgabe: SERVICE_FAQ, fest: true },
 ] as const;
 
-const MAGTEC = { route: 'abus-magtec', titel: 'ABUS Magtec.1500', anker: 'fragen-titel' } as const;
+const MAGTEC = { route: 'abus-magtec', titel: 'ABUS Magtec', anker: 'fragen-titel' } as const;
 
 export async function seitenfragen(): Promise<SeitenFragen[]> {
   const [seiten, magtecSeite, magtec] = await Promise.all([

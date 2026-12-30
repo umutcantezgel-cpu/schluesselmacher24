@@ -1,12 +1,12 @@
 /* ==========================================================================
-   ABUS Magtec.1500 (Paket B28-MAGTEC-01): Typen der Daten.
+   ABUS Magtec 1500 und 2500 (Pakete B28-MAGTEC-01, A-202): Typen der Daten.
 
    Die Daten kommen aus `content/abus-magtec.json` über die Datenschicht (`getAbusMagtec`). Alle Preise
-   und Maße darin sind Werte der Inhaberin aus ihrem Briefing vom 28.11.2026 (G9); hier steht keine Zahl.
+   und Maße darin sind Werte des Inhabers aus der Vorgabe vom 30.12.2026 (G9); hier steht keine Zahl.
    Bestellung, Aufstellung und Prüfung teilt Magtec mit BKS PZ 88 (`src/lib/zylindersystem`).
    ========================================================================== */
 
-import type { SystemAusfuehrung, SystemHinweise, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import type { SystemAusfuehrung, SystemHinweise, SystemModell, SystemSchlossAngebot, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 
 /** Eine Ausführung des Preisrasters; ohne Herstellertyp, darum mit Kürzel für die Kennung. */
 export interface MagtecAusfuehrung extends SystemAusfuehrung {
@@ -26,7 +26,7 @@ export interface MagtecHinweise extends SystemHinweise {
   umbau: string;
 }
 
-/** Alles, was das Briefing zu ABUS Magtec.1500 festlegt, samt Profil. */
+/** Alles, was die Vorgabe zu ABUS Magtec festlegt, samt Profil. */
 export interface AbusMagtecDaten extends ZylinderSystemDaten {
   /** Abgrenzung zu elektronischen Systemen. */
   abgrenzung: string;
@@ -37,5 +37,7 @@ export interface AbusMagtecDaten extends ZylinderSystemDaten {
   /** Einzelschlüssel bei späterer berechtigter Nachbestellung (nur als Anfrage, nicht im Konfigurator). */
   nachbestellungSchluesselCents: number;
   ausfuehrungen: MagtecAusfuehrung[];
+  modelle: SystemModell[];
+  schloesser: SystemSchlossAngebot[];
   hinweise: MagtecHinweise;
 }

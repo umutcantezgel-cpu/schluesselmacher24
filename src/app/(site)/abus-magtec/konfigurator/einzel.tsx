@@ -10,7 +10,7 @@ import { SystemEinzelKonfigurator } from '@/components/zylindersystem/einzel-kon
 import type { Sonderanfrage } from '@/components/zylindersystem/mengen-dialog';
 
 /*
- * Konfigurator ABUS Magtec.1500 Einzelschließung (Paket B28-MAGTEC-01): gleiche Bedienung wie BKS PZ 88
+ * Konfigurator ABUS Magtec Einzelschließung (Paket B28-MAGTEC-01): gleiche Bedienung wie BKS PZ 88
  * (gemeinsamer Konfigurator der Zylindersysteme). Jeder Zylinder hat seine eigene Schließung mit drei
  * enthaltenen Schlüsseln. Am Ende der Warenkorb, bei verkürzten Zylindern, Sondermaßen oder Preisen in
  * Abstimmung die kostenlose Anfrage.
@@ -25,7 +25,7 @@ const ANSICHT: SystemAnsicht = {
     linkText: 'Zur Sperrschließung',
   },
   messhilfeHref: '/abus-magtec#messen',
-  zurueck: { href: '/abus-magtec', label: 'Zurück zu ABUS Magtec.1500' },
+  zurueck: { href: '/abus-magtec', label: 'Zurück zu ABUS Magtec' },
 };
 
 export interface MagtecEinzelKonfiguratorProps {

@@ -113,8 +113,8 @@ interface Erwartung {
   frei?: { name: string; wert: string };
 }
 
-const TUER1 = `${FORM.label} · 30 / 35 mm · mit Not- und Gefahrenfunktion · 2 Stück`;
-const TUER2 = 'Bauform offen · Maß noch nicht gemessen · vorgemerkt, noch nicht bestellt';
+const TUER1 = `${FORM.label} · BKS · außen 30 / innen 35 mm · mit Not- und Gefahrenfunktion · 2 Stück`;
+const TUER2 = 'Bauform offen · BKS · Maß noch nicht gemessen · vorgemerkt, noch nicht bestellt';
 
 const FELDER: Record<keyof ProjectData, Erwartung> = {
   customerType: { pdf: ['Art des Auftraggebers: Mehrere Liegenschaften'], mail: ['Art des Auftraggebers: Mehrere Liegenschaften'] },
@@ -138,6 +138,11 @@ const FELDER: Record<keyof ProjectData, Erwartung> = {
   existingSystem: { pdf: ['System oder Anlagennummer: Anlage T-4711'], frei: { name: 'System oder Anlagennummer', wert: 'T-4711' } },
   securityCard: { pdf: ['Vorhandene Sicherungskarte: Nicht bekannt'], mail: ['Vorhandene Sicherungskarte: Nicht bekannt'] },
   desiredSystem: { pdf: ['Gewünschte Marke: BKS'], mail: ['Gewünschte Marke: BKS'] },
+  // Nur bei ABUS, eigene Tests in schliessanlage-abus.test.ts (A-202).
+  abusModell: { pdf: [] },
+  bauart: { pdf: [] },
+  teile: { pdf: [] },
+  teileHinweis: { pdf: [] },
   // Nur beim Mehrfamilienhaus, eigener Test unten (REQ-43a).
   wohnungen: { pdf: [] },
   expandDoors: { pdf: ['Geplante Ergänzungen: weitere Türen'], mail: ['Geplante Ergänzungen: weitere Türen'] },
@@ -316,6 +321,8 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
       { objektart: 'anderes', objektartAnders: '' },
       { customerType: '' },
       { desiredSystem: '' },
+      // ABUS nur mit Modell (A-202).
+      { desiredSystem: 'abus' },
       { securityCard: '' },
       { expansionHorizon: '' },
       { installation: '' },
@@ -427,10 +434,11 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
     }
   });
 
-  it('E-05: BKS mit 27 mm innen lehnt der Server ab, ABUS und offen mit 27 mm innen bleiben erlaubt', async () => {
-    const mitTuer = (desiredSystem: ProjectData['desiredSystem']) => ({
+  it('E-05: BKS mit 27 mm innen lehnt der Server ab, ABUS auf Anfrage und offen mit 27 mm innen bleiben erlaubt', async () => {
+    const mitTuer = (desiredSystem: ProjectData['desiredSystem']): ProjectData => ({
       ...EINGABE,
       desiredSystem,
+      abusModell: desiredSystem === 'abus' ? 'magtec-1500' : '',
       doors: [{ ...EINGABE.doors[0], measureA: '30', measureB: '27' }, EINGABE.doors[1]],
     });
     resetRateLimits();
@@ -461,7 +469,7 @@ describe('Projektanfrage Schließanlage: Prüfung auf dem Server (B28-OBJEKT-01)
   it('REQ-23: BKS mit 27 mm steht in Vorgang, Vorgangsblatt und beiden Mails als „nur einseitig von außen“', async () => {
     const { antwort, vorgang } = await absenden({ ...EINGABE, doors: [{ ...EINGABE.doors[0], measureA: '27' }, EINGABE.doors[1]] });
     expect(antwort.ok).toBe(true);
-    const tuer1 = `${FORM.label} · 27 / 35 mm · mit Not- und Gefahrenfunktion, nur einseitig von außen · 2 Stück`;
+    const tuer1 = `${FORM.label} · BKS · außen 27 / innen 35 mm · mit Not- und Gefahrenfunktion, nur einseitig von außen · 2 Stück`;
     expect(vorgang.summary.flatMap((s) => s.rows).find((r) => r.label === 'Tür 1')?.value).toContain(tuer1);
     expect(blattText(vorgangsblattInhalt({ vorgang, firma: defaults.settings().company, jetzt: JETZT }))).toContain(tuer1);
     expect(kundeEingang({ vorgang, token: 'x'.repeat(43), onlineZahlung: false, kontext: { site: SITE } }).text).toContain(`Tür 1: ${tuer1}`);

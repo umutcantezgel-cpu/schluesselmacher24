@@ -6,6 +6,8 @@ import Link from 'next/link';
 import {
   SCHLIESSANLAGEN_ANFRAGE,
   SYSTEM_GRENZEN,
+  fuerModell,
+  modellVon,
   neuerZylinder,
   schluesselNachZylinderwechsel,
   startSchluessel,
@@ -18,6 +20,8 @@ import { TextInput } from '@/components/forms/controls';
 import { SystemAblauf, systemSchritte, useSystemFlow } from './ablauf';
 import type { SystemAnfrageDaten } from './anfrage-schritt';
 import type { SystemKonfiguratorProps } from './einzel-konfigurator';
+import { ModellWahl } from './modell-wahl';
+import { SchlossListe } from './schloss-liste';
 import { SchluesselFeld } from './schluessel-feld';
 import { postenBetrag } from './uebersicht';
 import { ZylinderListe } from './zylinder-liste';
@@ -38,28 +42,35 @@ const SCHRITTE = systemSchritte({
 });
 
 interface GruppenStand {
+  /** Kennung des Modells; fehlt bei Systemen ohne Modelle. */
+  modell?: string;
   gruppen: SystemGruppe[];
   anfrage?: SystemAnfrageDaten;
 }
 
-export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, sonderanfrage, ansicht, abschluss }: SystemKonfiguratorProps) {
-  const r = daten.regeln;
+export function SystemGruppenKonfigurator({ daten: system, messhilfe, hilfe, sonderanfrage, ansicht, abschluss }: SystemKonfiguratorProps) {
+  const r = system.regeln;
   const initial = useMemo<GruppenStand>(
-    () => ({ gruppen: [{ uid: 'gruppe-1', name: '', schluessel: startSchluessel(daten.regeln), zylinder: [neuerZylinder(daten, 'zylinder-1')] }] }),
-    [daten],
+    () => ({
+      modell: modellVon(system, undefined)?.id,
+      gruppen: [{ uid: 'gruppe-1', name: '', schluessel: startSchluessel(system.regeln), zylinder: [neuerZylinder(system, 'zylinder-1')] }],
+    }),
+    [system],
   );
   // Die enthaltenen Schlüssel sind immer dabei: Ein Zwischenstand von vor dem 22.12.2026 zählt bei BKS PZ 88 noch drei für
   // alle Zylinder zusammen (E-01) und ließe sich sonst nicht abschicken.
   const zuBestellung = useCallback(
     (stand: GruppenStand): SystemBestellung & { weg: 'sperr' } => ({
+      ...(stand.modell ? { modell: stand.modell } : {}),
       weg: 'sperr',
       gruppen: stand.gruppen.map((g) => ({ ...g, schluessel: Math.max(g.schluessel, startSchluessel(r, zylinderAnzahl(g.zylinder))) })),
     }),
     [r],
   );
-  const flow = useSystemFlow<GruppenStand>({ daten, flowId: ansicht.flowId, schritte: SCHRITTE, initial, zuBestellung });
-  const { gruppen } = flow.data;
-  const bestellung = useMemo(() => zuBestellung({ gruppen }), [gruppen, zuBestellung]);
+  const flow = useSystemFlow<GruppenStand>({ daten: system, flowId: ansicht.flowId, schritte: SCHRITTE, initial, zuBestellung });
+  const { modell, gruppen } = flow.data;
+  const daten = useMemo(() => fuerModell(system, modell), [system, modell]);
+  const bestellung = useMemo(() => zuBestellung({ modell, gruppen }), [modell, gruppen, zuBestellung]);
   const [gruppe] = bestellung.gruppen;
   const anzahl = zylinderAnzahl(gruppe.zylinder);
 
@@ -71,6 +82,7 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, sonderanfra
     <SystemAblauf daten={daten} flow={flow} bestellung={bestellung} ansicht={ansicht} abschluss={abschluss} hilfe={hilfe}>
       {({ bloecke }, luecke) => (
         <div className="space-y-6">
+          {modell && <ModellWahl daten={system} modell={modell} onChange={(wahl) => flow.set('modell', wahl)} />}
           <ZylinderListe
             daten={daten}
             weg="sperr"
@@ -84,6 +96,8 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, sonderanfra
             betrag={(index) => postenBetrag(bloecke[0].posten[index])}
             onChange={setzeZylinder}
           />
+
+          <SchlossListe daten={daten} modell={modell} schloesser={gruppe.schloesser ?? []} onChange={(schloesser) => setze({ schloesser })} />
 
           <div className="space-y-6 rounded-karte bg-surface-muted p-5 sm:p-6">
             <SchluesselFeld

@@ -121,20 +121,40 @@ describe('Rubrikseite Gleichschließende Zylinder: Kennzeichnung der Bauform-Bil
   });
 });
 
-/* Abgrenzung (REQ-36): Links die Gleichschließung mit ihrem Konfigurator, rechts die Schließanlage mit ihrer Seite.
- * Ein eigener Weg in einen Schließplan-Planer steht in keiner Spalte. */
-describe('Rubrikseite Gleichschließende Zylinder: Abgrenzung zur Schließanlage', () => {
+/* Wegweiser (Vorgabe vom 30.12.2026, Seite 3) an der Stelle der früheren Abgrenzung (REQ-36): Aus dem Wunsch folgt
+ * der Einstieg. Ein eigener Weg in einen Schließplan-Planer steht in keiner Spalte. */
+describe('Rubrikseite Gleichschließende Zylinder: Wegweiser', () => {
   beforeEach(() => {
     zustand.katalog = cylinderCatalog();
   });
 
-  it('nennt je Spalte genau einen Weg', async () => {
+  it('ordnet jedem Wunsch den Einstieg und seine Wege zu', async () => {
     const html = renderToStaticMarkup(await Seite());
     const start = html.indexOf('id="abgrenzung"');
     expect(start).toBeGreaterThan(-1);
-    const teil = html.slice(start, html.indexOf('</section>', start));
-    const ziele = [...teil.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    expect(ziele).toEqual(['/gleichschliessende-zylinder/konfigurator', '/schliessanlagen']);
+    const spalten = html.slice(start, html.indexOf('</section>', start)).split('<li class="flex').slice(1);
+    const wege = spalten.map((spalte) => ({
+      wunsch: /„[^“]+“/.exec(spalte)?.[0],
+      titel: /<h3[^>]*>([^<]+)</.exec(spalte)?.[1],
+      ziele: [...spalte.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
+    }));
+    expect(wege).toEqual([
+      {
+        wunsch: '„Ich brauche zwei Zylinder mit jeweils eigenen Schlüsseln.“',
+        titel: 'Einzelzylinder, verschiedenschließend',
+        ziele: ['/bks-pz-88'],
+      },
+      {
+        wunsch: '„Ich möchte Haus, Garage und Gartentor mit demselben Schlüssel öffnen.“',
+        titel: 'Gleichschließung',
+        ziele: ['/gleichschliessende-zylinder/konfigurator', '/abus-magtec/sperrschliessung'],
+      },
+      {
+        wunsch: '„Die Reinigung darf in den Flur, aber nicht ins Büro.“',
+        titel: 'Schließanlage',
+        ziele: ['/schliessanlagen'],
+      },
+    ]);
   });
 });
 

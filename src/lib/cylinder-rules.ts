@@ -79,7 +79,7 @@ export const KURZMASS_OHNE_GEFAHRENFUNKTION =
 
 /** Meldung und Hinweis zu 27 mm bei ABUS, gleich in Konfigurator, Warenkorb und Kasse (REQ-24: „nicht 27/30“). */
 export const ABUS_OHNE_KURZMASS =
-  `Bei ABUS gibt es ${KURZMASS_MM} mm nicht. Bitte wählen Sie ein längeres Maß. Die verkürzten Maße 28/32 bis 28/47 mm finden Sie bei ABUS Magtec.`;
+  `Bei ABUS gibt es ${KURZMASS_MM} mm nicht. Bitte wählen Sie ein längeres Maß. Kürzere Maße, etwa 28 mm, nehmen wir bei ABUS Magtec als Anfrage auf.`;
 
 const istAbus = (hersteller: string | undefined): boolean => /^abus\b/i.test(hersteller?.trim() ?? '');
 

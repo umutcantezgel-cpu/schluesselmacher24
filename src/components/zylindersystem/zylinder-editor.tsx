@@ -13,6 +13,7 @@ import {
   variantenKennung,
   zylinderProblem,
 } from '@/lib/zylindersystem/kern';
+import { MESS_ANLEITUNG } from '@/lib/abus/systeme';
 import { mitKleinstenMassen } from '@/lib/zylindersystem/ab-preis';
 import { masseGeaendertText } from '@/lib/zylindersystem/masse';
 import type { SystemAusfuehrung, SystemBauform, SystemWeg, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
@@ -217,6 +218,7 @@ export function ZylinderEditor<T extends SystemZylinder>({
             <h4 className="text-small font-semibold text-foreground">Maße dieses Zylinders</h4>
             <InfoTip hint={messhilfe} />
           </div>
+          <p className="mt-2 text-small leading-relaxed text-foreground">{a.innenMm ? MESS_ANLEITUNG : daten.hinweise.halb}</p>
           <div className="mt-3 grid gap-4 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <MasseFelder daten={daten} ausfuehrung={a} zylinder={zylinder} gemeldet={gemeldet} onChange={aendereMasse} />
@@ -229,8 +231,9 @@ export function ZylinderEditor<T extends SystemZylinder>({
               <MassZeichnung ausfuehrung={a} aussenMm={zylinder.aussenMm} innenMm={zylinder.innenMm} />
             </div>
             <p className="text-small leading-relaxed text-foreground-muted lg:col-span-5">
-              Gemessen wird ab der Mitte der Stulpschraube, der langen Schraube in der Türkante.{' '}
-              {a.innenMm ? 'Maß A messen Sie nach außen, Maß B nach innen.' : daten.hinweise.halb} {daten.hinweise.verlaengerung}
+              Die Befestigungsschraube, auch Stulpschraube genannt, ist die lange Schraube in der Türkante.{' '}
+              {a.bauform === 'knaufzylinder' ? `${daten.hinweise.knauf} ` : ''}
+              {daten.hinweise.verlaengerung}
             </p>
           </div>
           <div className="mt-6 space-y-2">

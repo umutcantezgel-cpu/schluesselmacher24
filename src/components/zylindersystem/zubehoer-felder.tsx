@@ -150,7 +150,28 @@ function Stulpschraube<T extends SystemZylinder>({ daten, zylinder, onChange }: 
 function Vorhaengeschloss<T extends SystemZylinder>({ daten, zylinder, weg, onChange }: ZubehoerFelderProps<T>) {
   const angebot = daten.zubehoer?.vorhaengeschloss;
   const a = ausfuehrungVon(daten, zylinder.ausfuehrung);
-  if (!angebot || a?.bauform !== 'halbzylinder') return null;
+  if (a?.bauform !== 'halbzylinder') return null;
+  // Systeme mit eigenen Schlosspositionen (A-202): Das Schloss kommt als Set, nie als zweiter bezahlter Halbzylinder.
+  if (daten.schloesser?.length) {
+    return (
+      <p className="text-small leading-relaxed text-foreground-muted">
+        <span className="block font-semibold text-foreground">Ist der Halbzylinder für ein Vorhängeschloss gedacht?</span>
+        Das 86TI/45 gibt es als Set, der passende Halbzylinder 30/10 mm gehört dazu.{' '}
+        {weg === 'sperr' ? (
+          'Entfernen Sie dann diesen Zylinder und wählen Sie unten „Vorhängeschloss hinzufügen“.'
+        ) : (
+          <>
+            Sie fragen es in der{' '}
+            <Link href={daten.profil.position.sperr.konfigurator} className="font-semibold text-accent underline">
+              {daten.profil.gruppenWeg}
+            </Link>{' '}
+            zusammen mit Ihren Zylindern an.
+          </>
+        )}
+      </p>
+    );
+  }
+  if (!angebot) return null;
   const mass = formatMillimeter(angebot.halbzylinderAussenMm);
 
   // Führt das System das eine passende Maß nicht (BKS PZ 88), bleibt nur der Hinweis mit dem Weg in die Anfrage.

@@ -6,7 +6,7 @@ import type { AreaKey, CartItem } from '@/lib/types';
 export const LIEFERLAND = 'Deutschland';
 
 /**
- * Bestellung nach Maß: gleichschließende Zylinder, BKS PZ 88 nach Maß und ABUS Magtec.1500. Nur dafür gibt es die
+ * Bestellung nach Maß: gleichschließende Zylinder, BKS PZ 88 nach Maß und ABUS Magtec. Nur dafür gibt es die
  * Bitte, die Maße nach der Bestellung noch einmal zu prüfen (REQ-34); nicht für Schlüssel nach Code und nicht für
  * Lagerware nach Größe.
  */

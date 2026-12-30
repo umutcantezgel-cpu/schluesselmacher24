@@ -3,6 +3,7 @@
  * Ohne zod und ohne Serverteile, damit der Konfigurator im Browser nur lädt, was er braucht. Nur relative Importe.
  */
 
+import type { AbusModellId } from '../abus/systeme';
 import { BERATUNGSWEGE, type Beratungsweg } from '../beratung/wege';
 import { enthaeltPlatzhalter, istPlatzhalter } from '../platzhalter';
 import type { ContactDetails, InfoHint, SchluesselprofilEinstellung, UploadRef } from '../types';
@@ -95,7 +96,10 @@ export interface DoorEntry {
   uid: string;
   label: string;
   type: string;
-  /** Maße in Millimetern als Text aus der Liste der Bauform, leer heißt „noch nicht gemessen“. */
+  /**
+   * Maße in Millimetern als Text, erst außen (A), dann innen (B); leer heißt „noch nicht gemessen“. Aus der Liste der
+   * Bauform, bei ABUS auch jedes andere Maß auf Anfrage (`schliessanlage-abus.ts`), dann so, wie der Kunde es misst.
+   */
   measureA: string;
   measureB: string;
   /** Not- und Gefahrenfunktion, nur beim Doppelzylinder (REQ-43f). */
@@ -103,6 +107,8 @@ export interface DoorEntry {
   /** Anzahl gleicher Türen; 0 heißt vorgemerkt. */
   qty: number;
   note: string;
+  /** Angaben, die nur ein Vorhängeschloss oder eine Sonderform von ABUS braucht (A-202), nach Kennung des Felds. */
+  details?: Record<string, string>;
 }
 
 /** Ein Schlüssel der Anlage: Alle Exemplare öffnen dieselben Türen. */
@@ -162,6 +168,10 @@ export interface ProjectData {
   organisation: string;
   /** Gewünschte Marke der neuen Anlage (REQ-42), ohne Preis. */
   desiredSystem: '' | 'bks' | 'abus' | 'offen';
+  /** Nur bei ABUS: eines der sieben Modelle (A-202). */
+  abusModell: '' | AbusModellId;
+  /** Nur bei ABUS Vitess: kompakte oder modulare Zylinder; Bravus planen wir immer modular. */
+  bauart: '' | 'kompakt' | 'modular';
 
   /* 2 Objekt */
   /** Art des Objekts (B28-OBJEKT-01). */
@@ -199,6 +209,9 @@ export interface ProjectData {
 
   /* 5 Türen */
   doors: DoorEntry[];
+  /** Nur bei ABUS: Teile, die der Kunde zusätzlich anfragt, und seine Angaben dazu (A-202). */
+  teile: string[];
+  teileHinweis: string;
 
   /* 6 Schlüssel */
   groups: GroupEntry[];
@@ -225,6 +238,8 @@ export const INITIAL: ProjectData = {
   customerType: '',
   organisation: '',
   desiredSystem: '',
+  abusModell: '',
+  bauart: '',
 
   objektart: '',
   objektartAnders: '',
@@ -250,6 +265,8 @@ export const INITIAL: ProjectData = {
   expansionNote: '',
 
   doors: [neueTuer('tuer-1')],
+  teile: [],
+  teileHinweis: '',
 
   groups: [{ uid: HAUPTSCHLUESSEL, name: 'Hauptschlüssel', schluessel: 1 }],
   access: { [HAUPTSCHLUESSEL]: ['tuer-1'] },
@@ -350,4 +367,5 @@ export const SYSTEM_NAMES = {
 export const UNTERLAGEN_ARTEN: Partial<Record<UploadRef['category'], string>> = {
   dokument: 'Schließplan oder Sicherungskarte',
   grundriss: 'Skizze, Grundriss oder Türliste',
+  objektfoto: 'Fotos zu Schlössern und Sonderformen',
 };

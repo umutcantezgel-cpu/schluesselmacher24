@@ -7,6 +7,8 @@ import {
   bereinigteBestellung,
   bestellDetails,
   bestellungProblem,
+  fuerModell,
+  offenText,
   postenText,
   preisAufstellung,
   preiseBestaetigt,
@@ -18,9 +20,8 @@ import type { SystemBestellung, ZylinderSystemDaten } from './typen';
 /* ==========================================================================
    Zylindersysteme: kostenlose Anfrage mit der vollständigen Zusammenstellung (Paket B28-MAGTEC-01).
 
-   Solange die Preise eines Systems nicht freigegeben sind (`preiseBestaetigt: false`) oder ein Zylinder nur
-   mit „Preis auf Anfrage“ zu haben ist (verkürzt wie 28/32, Sondermaß), endet der Konfigurator nicht im
-   Warenkorb, sondern in einer Anfrage, für BKS PZ 88 wie für ABUS Magtec. Wie beim Schließplan-Planer prüft der
+   Solange die Preise eines Systems nicht freigegeben sind (`preiseBestaetigt: false`), ein Zylinder ein Sondermaß
+   hat oder ein Vorhängeschloss dabei ist, endet der Konfigurator nicht im Warenkorb, sondern in einer Anfrage, für BKS PZ 88 wie für ABUS Magtec. Wie beim Schließplan-Planer prüft der
    Server die Zusammenstellung aus dem Browser selbst und baut Daten und Zusammenfassung des Vorgangs
    neu; die Zusammenfassung aus dem Browser fällt weg. Reine Funktionen, ohne Server-Abhängigkeit.
    ========================================================================== */
@@ -34,7 +35,8 @@ export type SystemAnfrageVorgang =
   | { ok: false; fehler?: string };
 
 /** Zusammenfassung des Vorgangs: je Zylinder bzw. für die Schließung ein Abschnitt, dann Preis, Lieferumfang und Nachricht. */
-export function anfrageZusammenfassung(daten: ZylinderSystemDaten, b: SystemBestellung, notiz = ''): SummarySection[] {
+export function anfrageZusammenfassung(alle: ZylinderSystemDaten, b: SystemBestellung, notiz = ''): SummarySection[] {
+  const daten = fuerModell(alle, b.modell);
   const a = preisAufstellung(daten, b);
   const position = daten.profil.position[b.weg];
   // Wie die Übersicht im Konfigurator: je Zylinder („Zylinder 2 · Bürotür“) bzw. für die Schließung ein Abschnitt.
@@ -45,8 +47,9 @@ export function anfrageZusammenfassung(daten: ZylinderSystemDaten, b: SystemBest
         const name = b.weg === 'einzel' ? 'Zylinder' : p.name;
         return [{ label: name, value: postenText(p, a.typBezeichnung) }, ...(p.zubehoer ?? []).map((z) => ({ label: `${name} · ${z.label}`, value: z.value }))];
       }),
+      ...(block.schloesser ?? []).map((s) => ({ label: s.name, value: s.text })),
       { label: 'Schlüssel', value: schluesselText(b.weg, block.schluessel) },
-      { label: b.weg === 'einzel' ? 'Summe dieses Zylinders' : 'Summe der Schließung', value: summeText(block) },
+      { label: b.weg === 'einzel' ? 'Summe dieses Zylinders' : 'Summe der Schließung', value: summeText({ ...block, ...(b.weg === 'sperr' ? { schloesserOffen: a.schloesserOffen } : {}) }) },
     ],
   }));
   return [
@@ -66,10 +69,10 @@ export function anfrageZusammenfassung(daten: ZylinderSystemDaten, b: SystemBest
     {
       title: 'Preis',
       rows: [
-        ...(a.preisOffen
+        ...(offenText(a)
           ? [
-              { label: 'Zylinder mit Preis auf Anfrage', value: `${a.preisOffen} Stück` },
-              { label: 'Summe der übrigen Zylinder und Schlüssel laut Preisraster', value: formatCents(a.summeCents) },
+              { label: 'Preis auf Anfrage', value: offenText(a) },
+              ...(a.summeCents > 0 ? [{ label: 'Zwischensumme der übrigen Zylinder und Schlüssel laut Preisraster', value: formatCents(a.summeCents) }] : []),
             ]
           : [{ label: 'Summe laut Preisraster', value: formatCents(a.summeCents) }]),
         {
@@ -90,10 +93,11 @@ export function anfrageZusammenfassung(daten: ZylinderSystemDaten, b: SystemBest
  * nach Schema und ohne Befund des Fachkerns, Texte bereinigt, Notiz gekürzt, Aufstellung und Angaben vom
  * Server. Felder aus dem Browser, die der Konfigurator nicht schickt, fallen weg.
  */
-export function systemAnfrageVorgang(payload: Record<string, unknown>, daten: ZylinderSystemDaten): SystemAnfrageVorgang {
+export function systemAnfrageVorgang(payload: Record<string, unknown>, alle: ZylinderSystemDaten): SystemAnfrageVorgang {
   const form = systemBestellungSchema.safeParse(payload.bestellung);
   if (!form.success) return { ok: false };
   const bestellung = bereinigteBestellung(form.data);
+  const daten = fuerModell(alle, bestellung.modell);
   const position = daten.profil.position[bestellung.weg];
   const problem = bestellungProblem(daten, bestellung);
   if (problem) return { ok: false, fehler: `${position.label}: ${problem}` };
@@ -116,6 +120,7 @@ export function systemAnfrageVorgang(payload: Record<string, unknown>, daten: Zy
       // sind darin nicht enthalten und stehen als Stückzahl daneben.
       richtwertCents: aufstellung.summeCents,
       ...(aufstellung.preisOffen ? { preisAufAnfrage: aufstellung.preisOffen } : {}),
+      ...(aufstellung.schloesserOffen ? { schloesserAufAnfrage: aufstellung.schloesserOffen } : {}),
       zeilen: aufstellungZeilen(aufstellung),
       details: bestellDetails(daten, bestellung),
     },

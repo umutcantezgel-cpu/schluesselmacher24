@@ -31,6 +31,9 @@ import snapshot from './__snapshots__/preis-schnappschuss.json';
  * Bewusst geändert nach dem Meeting vom 21.12.2026: BKS PZ 88 ohne „doppel-standard“ (REQ-23), Zusatzschlüssel 7,90
  * statt 14,90 € (REQ-26), Beschreibungen der beiden Gefahrenfunktionen; ABUS Magtec mit den verkürzten Paaren ohne
  * Preis an „doppel-ng“ (REQ-24). Kein anderer Betrag hat sich geändert.
+ *
+ * Bewusst geändert nach dem Nachtrag des Inhabers vom 30.12.2026 (A-202): ABUS Magtec 1500 mit neuen Preisen und der
+ * Freilaufkupplung, ohne die verkürzten Paare. Bei BKS PZ 88 kommt nur der Systemname der Aufstellung dazu, kein Betrag.
  */
 
 /** Schlüssel sortiert, damit die JSON-Datei stabil bleibt. */

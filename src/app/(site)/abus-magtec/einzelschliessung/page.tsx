@@ -19,10 +19,10 @@ const ROUTE = 'abus-magtec/einzelschliessung';
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
   return {
-    title: page?.seo.title ?? 'ABUS Magtec.1500 Einzelschließung',
+    title: page?.seo.title ?? 'ABUS Magtec Einzelschließung',
     description:
       page?.seo.description
-      ?? 'ABUS Magtec.1500 mit eigener Schließung je Zylinder: Bauform, Funktion, Maße, Stückzahl und Schlüssel '
+      ?? 'ABUS Magtec mit eigener Schließung je Zylinder: Bauform, Funktion, Maße, Stückzahl und Schlüssel '
         + 'wählen, dann die Übersicht prüfen und abschicken.',
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
@@ -46,17 +46,17 @@ export default async function MagtecEinzelSeite() {
   const bestaetigt = preiseBestaetigt(daten);
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
-    { href: '/abus-magtec', label: 'ABUS Magtec.1500' },
+    { href: '/abus-magtec', label: 'ABUS Magtec' },
     { href: `/${ROUTE}`, label: 'Einzelschließung' },
   ];
 
   return (
     <>
-      <SeitenDaten pfad={`/${ROUTE}`} name={page?.headline ?? 'ABUS Magtec.1500 Einzelschließung zusammenstellen'} crumbs={crumbs} />
+      <SeitenDaten pfad={`/${ROUTE}`} name={page?.headline ?? 'ABUS Magtec Einzelschließung zusammenstellen'} crumbs={crumbs} />
       <PageHeader
         art="arbeit"
         eyebrow={bestaetigt ? PROCESS_LABELS.direktkauf.label : PROCESS_LABELS['gefuehrte-anfrage'].label}
-        title={page?.headline ?? 'ABUS Magtec.1500 Einzelschließung zusammenstellen'}
+        title={page?.headline ?? 'ABUS Magtec Einzelschließung zusammenstellen'}
         lead={
           page?.subline
           ?? (bestaetigt

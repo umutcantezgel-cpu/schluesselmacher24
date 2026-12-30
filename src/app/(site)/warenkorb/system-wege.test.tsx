@@ -10,7 +10,7 @@ import type { SystemBestellung } from '@/lib/zylindersystem/typen';
 /*
  * Warenkorb (A-119): Positionen BKS PZ 88 und ABUS Magtec zeigen ohne Produktfoto ihr Formbild K19 bzw. K20 mit der
  * Zeile „Symbolbild“, wie die Position „Gleichschließende Zylinder“ (K07). Leerzustand und „Weiter einkaufen“ nennen
- * BKS PZ 88 und seit A-121 auch ABUS Magtec.1500, beide nur mit freigegebenen Preisen (V-02). Erfundene Testkörbe (G4).
+ * BKS PZ 88 und seit A-121 auch ABUS Magtec, beide nur mit freigegebenen Preisen (V-02). Erfundene Testkörbe (G4).
  */
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -53,6 +53,8 @@ afterEach(() => {
   useCartStore.getState().clear();
 });
 
+/** Magtec mit Freigabe, wie nach der Bestätigung durch den Inhaber (A-202). */
+const magtecFrei = (): AbusMagtecDaten => ({ ...defaults.abusMagtec(), preiseBestaetigt: true });
 /** Magtec ohne Freigabe: so prüfen die BKS-Fälle den Weg allein. */
 const magtecGesperrt = (): AbusMagtecDaten => ({ ...defaults.abusMagtec(), preiseBestaetigt: false });
 
@@ -94,8 +96,7 @@ describe('bksWeg', () => {
 
 describe('magtecWeg (A-121)', () => {
   it('führt mit freigegebenen Preisen zur Systemseite, ohne Freigabe oder ohne Daten gibt es keinen Weg', () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
-    expect(magtecWeg(defaults.abusMagtec())).toEqual({ href: '/abus-magtec', label: 'ABUS Magtec.1500' });
+    expect(magtecWeg(magtecFrei())).toEqual({ href: '/abus-magtec', label: 'ABUS Magtec' });
     expect(magtecWeg({ preiseBestaetigt: false })).toBeNull();
     expect(magtecWeg(undefined)).toBeNull();
   });
@@ -152,8 +153,8 @@ describe('Warenkorb: BKS PZ 88 als weiterer Weg (A-119, V-02)', () => {
   });
 
   it('Leerzustand mit freigegebenem ABUS Magtec (A-121): beide Systeme im Satz und als Knopf', () => {
-    rendern(defaults.bksPz88(), defaults.abusMagtec());
-    expect(text()).toContain('Gleichschließende Zylinder, BKS PZ 88 und ABUS Magtec.1500 stellen Sie selbst zusammen.');
+    rendern(defaults.bksPz88(), magtecFrei());
+    expect(text()).toContain('Gleichschließende Zylinder, BKS PZ 88 und ABUS Magtec stellen Sie selbst zusammen.');
     const links = [...behaelter.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(expect.arrayContaining(['/bks-pz-88', '/abus-magtec']));
   });
@@ -175,9 +176,9 @@ describe('Warenkorb: BKS PZ 88 als weiterer Weg (A-119, V-02)', () => {
     expect(text()).toContain('Weiter einkaufen: Schlüssel nach Code oder Zylinder-Konfigurator.');
   });
 
-  it('„Weiter einkaufen“ nennt mit beiden Freigaben BKS PZ 88 und ABUS Magtec.1500 (A-121)', () => {
+  it('„Weiter einkaufen“ nennt mit beiden Freigaben BKS PZ 88 und ABUS Magtec (A-121)', () => {
     useCartStore.getState().addMagtec(GRUPPE, 1);
-    rendern(defaults.bksPz88(), defaults.abusMagtec());
-    expect(text()).toContain('Weiter einkaufen: Schlüssel nach Code, Zylinder-Konfigurator, BKS PZ 88 oder ABUS Magtec.1500.');
+    rendern(defaults.bksPz88(), magtecFrei());
+    expect(text()).toContain('Weiter einkaufen: Schlüssel nach Code, Zylinder-Konfigurator, BKS PZ 88 oder ABUS Magtec.');
   });
 });

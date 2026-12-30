@@ -19,7 +19,7 @@ import { bksPz88 } from './defaults/bks-pz88';
 /** Systeme im Global: Name des Reiters, Titel, Startbestand und Prüfung. */
 export const ZYLINDERSYSTEME = {
   bksPz88: { titel: 'BKS PZ 88', start: bksPz88, laden: ladeBksPz88 },
-  abusMagtec: { titel: 'ABUS Magtec.1500', start: abusMagtec, laden: ladeAbusMagtec },
+  abusMagtec: { titel: 'ABUS Magtec', start: abusMagtec, laden: ladeAbusMagtec },
 } as const;
 
 export type ZylinderSystemName = keyof typeof ZYLINDERSYSTEME;
@@ -38,7 +38,7 @@ export function bksPz88AusGlobal(doc: ZylindersystemeDoc): BksPz88Daten {
   return blockGefuellt(block) ? ladeBksPz88(pflegeZuSystem(bksPz88(), block)) : bksPz88();
 }
 
-/** ABUS Magtec.1500 aus dem Global, geprüft; ohne gefüllten Block der Startbestand. */
+/** ABUS Magtec aus dem Global, geprüft; ohne gefüllten Block der Startbestand. */
 export function abusMagtecAusGlobal(doc: ZylindersystemeDoc): AbusMagtecDaten {
   const block = doc?.abusMagtec;
   return blockGefuellt(block) ? ladeAbusMagtec(pflegeZuSystem(abusMagtec(), block)) : abusMagtec();

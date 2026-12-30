@@ -1,5 +1,6 @@
 import {
   masseText,
+  offenText,
   postenText,
   schluesselText,
   summeText,
@@ -40,7 +41,10 @@ export function postenBetrag(p: SystemPosten): string {
  */
 export function SystemUebersicht({ aufstellung, preisHinweis }: { aufstellung: SystemAufstellung; preisHinweis?: string }) {
   const einzel = aufstellung.weg === 'einzel';
-  const abschnitte: SummarySection[] = aufstellung.bloecke.map((b) => ({
+  const offen = offenText(aufstellung);
+  // Hat noch nichts einen Preis, steht „Gesamt: Preis auf Anfrage“ und nie eine Zwischensumme von 0,00 €.
+  const summe = offen && aufstellung.summeCents > 0 ? 'Zwischensumme' : 'Gesamt';
+  const bloecke: SummarySection[] = aufstellung.bloecke.map((b) => ({
     title: b.titel,
     rows: [
       ...b.posten.flatMap((p) => [
@@ -51,10 +55,12 @@ export function SystemUebersicht({ aufstellung, preisHinweis }: { aufstellung: S
         },
         ...(p.zubehoer ?? []).map((z) => ({ label: einzel ? z.label : `${p.name} · ${z.label}`, value: z.value })),
       ]),
-      { label: 'Schlüssel', value: `${schluesselText(aufstellung.weg, b.schluessel)} · ${formatCents(b.schluessel.zusaetzlichCents)}` },
+      ...(b.schloesser ?? []).map((s) => ({ label: s.name, value: s.text })),
+      { label: 'Schlüssel', value: [schluesselText(aufstellung.weg, b.schluessel), ...(b.schluessel.zusaetzlichCents ? [formatCents(b.schluessel.zusaetzlichCents)] : [])].join(' · ') },
       ...(einzel ? [{ label: 'Summe dieses Zylinders', value: summeText(b) }] : []),
     ],
   }));
+  const abschnitte: SummarySection[] = [{ title: 'System', rows: [{ label: 'Marke und Modell', value: aufstellung.system }] }, ...bloecke];
   abschnitte.push({
     title: 'Preis',
     rows: [
@@ -63,13 +69,14 @@ export function SystemUebersicht({ aufstellung, preisHinweis }: { aufstellung: S
         label: 'Schlüssel gesamt',
         value: `${aufstellung.schluesselGesamt} Stück, davon ${aufstellung.schluesselEnthalten} enthalten und ${aufstellung.schluesselZusaetzlich} zusätzlich`,
       },
-      { label: 'Zusätzliche Schlüssel', value: formatCents(aufstellung.schluesselCents) },
-      { label: 'Gesamt', value: summeText(aufstellung) },
+      { label: 'Zusätzliche Schlüssel', value: aufstellung.schluesselCents ? formatCents(aufstellung.schluesselCents) : 'keine' },
+      ...(offen ? [{ label: 'Preis auf Anfrage', value: offen }] : []),
+      { label: summe, value: summe === 'Zwischensumme' ? formatCents(aufstellung.summeCents) : summeText(aufstellung) },
     ],
   });
   return (
     <div>
-      <SummaryList sections={abschnitte} variante="schriftfeld" hervorheben="Gesamt" />
+      <SummaryList sections={abschnitte} variante="schriftfeld" hervorheben={summe} />
       <p className="mt-2 text-small text-foreground-muted">Bruttopreis inkl. 19 % USt., zzgl. Versand.</p>
       {preisHinweis && <p className="mt-1 text-small font-semibold text-foreground">{preisHinweis}</p>}
       <PreisHinweis className="mt-1" />

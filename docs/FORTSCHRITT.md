@@ -87,6 +87,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-30 · A-202 ABUS und BKS nach dem Nachtrag des Inhabers: Schließanlagen mit sieben ABUS-Modellen (Vergleich, Auswahl, Marke und
+  Modell im Schließplan), Sperrschließung mit Magtec 1500 und 2500 nach neuer Preisliste, Maße 30 bis 70 mm plus „Anderes Maß anfragen“ ohne
+  Runden, Vorhängeschlösser als eigene Position, BKS PZ 88 als neuer Kaufartikel mit 104 Festpreisen. **Die Magtec-Preise sind bis zur
+  Bestätigung des Inhabers nur Vorschau** (Haken „Preise bestätigt“ aus, Bestellung als Anfrage). Offen: Logo, Originalbilder
+  (`docs/betrieb/bilderliste-schliesssysteme.md`), Aufpreis Bravus modular, BKS-Modellnamen. Nur Arbeitsbranch, noch nicht live.
 - 2026-12-29 · A-201 Startbereich: Der frühere erste Bildschirm (Haustür, Frage, zwei Knöpfe, schwebender Autoschlüssel, sechs Kacheln)
   steht wieder oben, weil das Schlüsselbrett dort dem Inhaber eine zu große Änderung war. Das Brett bleibt als eigener Abschnitt
   „Sechs Haken, sechs Wege.“ nach „Direkt bestellen“. Nur Arbeitsbranch, noch nicht live.

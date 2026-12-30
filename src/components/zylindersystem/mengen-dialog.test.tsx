@@ -5,7 +5,7 @@ import { MengenHinweis, mengenWege } from './mengen-dialog';
 
 /* Wege ins persönliche Angebot über 20 Stück (REQ-30). Der Dialog selbst steht in den Tests der Konfiguratoren. */
 
-const mengen = { name: 'ABUS Magtec.1500', hoechstens: 20 };
+const mengen = { name: 'ABUS Magtec', hoechstens: 20 };
 
 describe('Mehr als 20 Zylinder', () => {
   it('nennt nur Wege, die es gibt', () => {
@@ -19,16 +19,16 @@ describe('Mehr als 20 Zylinder', () => {
   });
 
   it('schreibt System und Grenze in Betreff und Nachricht, ohne Preis und ohne persönliche Angaben', () => {
-    const satz = 'Hallo SCHLÜSSELMACHER24, ich brauche mehr als 20 Zylinder ABUS Magtec.1500 und hätte gern ein Angebot.';
+    const satz = 'Hallo SCHLÜSSELMACHER24, ich brauche mehr als 20 Zylinder ABUS Magtec und hätte gern ein Angebot.';
     const { mail, whatsapp } = mengenWege({ ...mengen, kontakt: { email: 'werkstatt@example.org', whatsapp: '+49 151 2345 6789' } });
-    expect(decodeURIComponent(mail!)).toBe(`mailto:werkstatt@example.org?subject=Angebot für mehr als 20 Zylinder ABUS Magtec.1500&body=${satz}`);
+    expect(decodeURIComponent(mail!)).toBe(`mailto:werkstatt@example.org?subject=Angebot für mehr als 20 Zylinder ABUS Magtec&body=${satz}`);
     expect(new URL(whatsapp!).searchParams.get('text')).toBe(satz);
   });
 
   it('nimmt die Auswahl in beide Nachrichten mit, eine Zeile je Zylinder (Wettbewerbs-Check, Prinzip 5)', () => {
     const auswahl = ['12 × Doppelzylinder, Standard, außen 30 mm, innen 35 mm', '8 × Halbzylinder, Standard, Schlüsselseite 30 mm'];
     const { mail, whatsapp } = mengenWege({ ...mengen, auswahl, kontakt: { email: 'werkstatt@example.org', whatsapp: '+49 151 2345 6789' } });
-    const zeilen = ['Hallo SCHLÜSSELMACHER24, ich brauche mehr als 20 Zylinder ABUS Magtec.1500 und hätte gern ein Angebot.', 'Meine Auswahl bisher:', ...auswahl];
+    const zeilen = ['Hallo SCHLÜSSELMACHER24, ich brauche mehr als 20 Zylinder ABUS Magtec und hätte gern ein Angebot.', 'Meine Auswahl bisher:', ...auswahl];
     // Zeilenumbruch nach RFC 6068: im Mailtext %0D%0A.
     expect(new URL(mail!).searchParams.get('body')).toBe(zeilen.join('\r\n'));
     expect(new URL(whatsapp!).searchParams.get('text')).toBe(zeilen.join('\n'));

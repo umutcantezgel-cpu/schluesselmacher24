@@ -86,7 +86,7 @@ function systemEinstiege(bks: BksPz88Daten, magtec: AbusMagtecDaten, artikel: re
     },
     {
       id: 'abus-magtec',
-      titel: 'ABUS Magtec.1500',
+      titel: 'ABUS Magtec',
       href: MAGTEC_PFAD,
       bildId: SYSTEM_BILD['abus-magtec'],
       ab: abPreisJeSystem(magtec),

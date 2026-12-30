@@ -30,6 +30,7 @@
  * Textfeld, siehe `erklaertexteUebernehmen`; und der Schalter „Preise bestätigt
  * (bestellbar)“ der Zylindersysteme, der einem neuen Startwert nur bei nie
  * gespeichertem, unberührtem Block folgt (A-122), siehe `freigabeAbgleichen`,
+ * dazu bei ABUS Magtec die Preise und das Modell 2500 (A-202), siehe `magtecAbgleichen`,
  * dazu bei BKS PZ 88 der Zusatzschlüsselpreis und die entfallene Ausführung ohne
  * Gefahrenfunktion (REQ-23, REQ-26), siehe `pz88Abgleichen`; die Höchstzahl des
  * Zylinderkatalogs (E-02), siehe `hoechstzahlAbgleichen`; und die Beschreibungen
@@ -54,7 +55,7 @@ import {
 } from '../lib/data/systemerklaerungen';
 import { ladeAbusMagtec } from '../lib/abus-magtec/laden';
 import { ladeBksPz88 } from '../lib/bks-pz88/laden';
-import { pz88Abgleich, systemZuPflege, type SystemPflege } from '../lib/zylindersystem/pflege';
+import { magtecAbgleich, pz88Abgleich, systemZuPflege, type SystemPflege } from '../lib/zylindersystem/pflege';
 import { ortsstammUebernehmen, umfangAusUmgebung, type OrtsstammUmfang } from '../lib/orte/uebernahme';
 import { altAufpreis, istVariantenKennung } from '../lib/versand/varianten';
 import { hoechstzahlAbgleichen } from './hoechstzahl-abgleich';
@@ -711,6 +712,48 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     if (preisFolgt) await payload.kv.set(preisVermerk, { abgeglichen: true });
   }
 
+  /**
+   * ABUS Magtec nach der Vorgabe vom 30.12.2026 (A-202): neue Preise, Freilaufkupplung und das Modell 2500. Mit
+   * Datenbank gilt das Global, nicht die JSON-Datei. Preise folgen einmal und nur vom früheren Startwert aus; der
+   * Schalter „Preise bestätigt“ geht dabei einmal aus, bis der Inhaber die neuen Preise freigibt (`magtecAbgleich`).
+   *
+   * Läuft vor `freigabeAbgleichen` und `pz88Abgleichen`: Ohne die neuen Beträge lehnt das Global jedes Speichern ab.
+   * War es seit dem Seed ungespeichert, zieht der Stand mit, und der Schalter folgt später wieder dem Startbestand.
+   */
+  async function magtecAbgleichen() {
+    const slug = 'zylindersysteme';
+    const vermerk = einmalVermerk(slug, 'abusMagtec.vorgabe-2026-12-30');
+    const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Daten;
+    const block = doc.abusMagtec as SystemPflege | undefined;
+    if (!blockGefuellt(block)) return;
+    const start = systemZuPflege(ladeAbusMagtec(await quelle.read('abusMagtec')));
+    const einmal = !(await payload.kv.has(vermerk));
+    const aenderung = magtecAbgleich(block, start, einmal);
+    if (aenderung) {
+      const stand = (await payload.kv.get<FreigabeStand>(standVermerk(slug))) ?? { systeme: {} };
+      const ungespeichert = seitSeedUngespeichert(doc, stand.geschrieben);
+      try {
+        const ergebnis = (await payload.updateGlobal({
+          slug,
+          data: { abusMagtec: aenderung } as never,
+          depth: 0,
+          overrideLock: false,
+          context,
+        })) as unknown as Daten;
+        if (ungespeichert && typeof ergebnis.updatedAt === 'string') {
+          const systeme = aenderung.preiseBestaetigt === false ? { ...stand.systeme, abusMagtec: false } : stand.systeme;
+          await payload.kv.set(standVermerk(slug), { systeme, geschrieben: ergebnis.updatedAt });
+        }
+      } catch (fehler) {
+        // Kein Vermerk, damit der nächste Lauf es erneut versucht (etwa wenn das Global im Admin geöffnet war).
+        console.warn(`  ${slug}: ABUS Magtec nicht abgeglichen – ${fehler instanceof Error ? fehler.message : String(fehler)}`);
+        return;
+      }
+      console.log(`  ${slug}: ABUS Magtec abgeglichen (${Object.keys(aenderung).join(', ')})`);
+    }
+    if (einmal) await payload.kv.set(vermerk, { abgeglichen: true });
+  }
+
   /** Versandarten mit DHL in der Beschreibung (E-12): nur wo noch die frühere Startfassung steht, siehe versand-abgleich.ts. */
   async function versandAbgleichen() {
     const slug = 'einstellungen';
@@ -742,7 +785,7 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     );
     // Allgemeiner Konfigurator: Höchstzahl 20 statt 30 Zylinder (E-02).
     await hoechstzahlAbgleichen(payload, (await quelle.read('cylinderCatalog')).maxCylinders);
-    // Preisregeln BKS PZ 88 und ABUS Magtec.1500 (B28-PZ88-02): Startwert exakt aus content/*.json, einmal;
+    // Preisregeln BKS PZ 88 und ABUS Magtec (B28-PZ88-02): Startwert exakt aus content/*.json, einmal;
     // danach gilt, was im Admin steht.
     await globalUebernehmen(
       'zylindersysteme',
@@ -753,6 +796,8 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
           abusMagtec: ladeAbusMagtec(await quelle.read('abusMagtec')),
         }) as unknown as Record<string, unknown>,
     );
+    // ABUS Magtec: neue Preise, Freilaufkupplung, Modell 2500 (A-202); vor den anderen Abgleichen dieses Globals.
+    await magtecAbgleichen();
     // Schalter „Preise bestätigt (bestellbar)“: neuer Startwert nur bei unberührtem Block (A-121).
     await freigabeAbgleichen();
     // BKS PZ 88: Zusatzschlüssel 7,90 € und keine Ausführung ohne Gefahrenfunktion (REQ-23, REQ-26).
@@ -1119,7 +1164,7 @@ const GLOBAL_ABGLEICH: Partial<Record<keyof typeof GLOBAL_ERGAENZUNGEN, Record<s
 };
 
 /**
- * Frühere Startwerte des Schalters „Preise bestätigt (bestellbar)“ (A-121): ABUS Magtec.1500 stand vom ersten Bestand
+ * Frühere Startwerte des Schalters „Preise bestätigt (bestellbar)“ (A-121): ABUS Magtec stand vom ersten Bestand
  * (28.11.2026, B28-MAGTEC-01) bis A-121 auf `false`. Nur wer noch einen davon trägt, folgt beim ersten Abgleich.
  */
 const FRUEHERE_FREIGABEN: Partial<Record<ZylinderSystemName, boolean[]>> = { abusMagtec: [false] };

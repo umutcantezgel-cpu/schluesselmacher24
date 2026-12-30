@@ -2,109 +2,112 @@ import { describe, expect, it } from 'vitest';
 
 import roh from '../../../content/abus-magtec.json';
 import { formatCents } from '@/lib/format';
-import { istAngeboten, preisAufstellung, stueckpreisCents, variantenKennung } from '@/lib/zylindersystem/kern';
+import { fuerModell, istAngeboten, preisAufstellung, stueckpreisCents, summeText, variantenKennung } from '@/lib/zylindersystem/kern';
+import type { SystemBestellung, SystemSchloss, SystemZylinder } from '@/lib/zylindersystem/typen';
 
-import fixture from './preisraster-2026-11-28.fixture.json';
 import { ladeAbusMagtec } from './laden';
+import fixture from './preisraster-2026-12-30.fixture.json';
 
 /*
- * Preisraster ABUS Magtec.1500 aus dem Briefing der Inhaberin vom 28.11.2026 (Paket B28-MAGTEC-01): Der
- * gemeinsame Fachkern rechnet aus den Regeln in content/abus-magtec.json jede Zelle der drei 9×9-Tabellen
- * (Doppelzylinder Standard, mit Not- und Gefahrenfunktion, Knaufzylinder) und der Halbzylinder-Zeile exakt
- * nach. Umgekehrt bietet der Kern keine weitere Variante mit Preis an; dazu kommen nur die vier verkürzten Paare
- * 28/32 bis 28/47 ohne Preis (REQ-24).
+ * Preise ABUS Magtec 1500 und 2500 aus der Vorgabe vom 30.12.2026 (A-202): Der Fachkern rechnet aus den Regeln in
+ * content/abus-magtec.json alle 342 Zeilen der Exceltabelle auf den Cent nach, in jeder Funktion, die es zur Bauform
+ * gibt. Dazu die beiden Beispielbestellungen von Seite 21 und die Schlüsselzahlen von Seite 11.
  */
 
-interface Prueflinie {
-  tabelle: string;
-  ausfuehrung: string;
-  aussenMm: number;
-  innenMm: number;
-  preis: string;
-  preisCents: number;
-}
+type Zeile = [modell: string, bauform: string, aussenMm: number, innenMm: number, standard: number | null, gefahr: number | null, freilauf: number | null];
 
 const daten = ladeAbusMagtec(roh);
-const varianten = (fixture as { varianten: Prueflinie[] }).varianten;
+const zeilen = fixture.zeilen as Zeile[];
+const MODELLE = ['magtec-1500', 'magtec-2500'] as const;
 
-/** Beim Halbzylinder ist das zweite Maß fest (30/10): gewählt wird nur die Schlüsselseite. */
-function wahl(v: Prueflinie) {
-  const a = daten.ausfuehrungen.find((x) => x.id === v.ausfuehrung)!;
-  return { a, innenMm: a.innenMm ? v.innenMm : undefined };
+/** Ausführungen einer Zeile mit ihrem Preis; Spalten ohne Preis gibt es bei der Bauform nicht. */
+function varianten([, bauform, aussenMm, innenMm, standard, gefahr, freilauf]: Zeile) {
+  const ids = bauform === 'doppelzylinder' ? ['doppel-standard', 'doppel-ng', 'doppel-freilauf'] : [bauform === 'knaufzylinder' ? 'knauf' : 'halb'];
+  return ids.map((id, i) => ({
+    a: daten.ausfuehrungen.find((x) => x.id === id)!,
+    aussenMm,
+    innenMm: bauform === 'halbzylinder' ? undefined : innenMm,
+    preisCents: [standard, gefahr, freilauf][i],
+  }));
 }
 
-describe('Preisraster ABUS Magtec.1500: alle Zellen des Briefings', () => {
-  it('liest drei Tabellen mit je 81 Zellen und die Halbzylinder-Zeile mit 9 Werten', () => {
-    expect(varianten).toHaveLength(3 * 81 + 9);
-    const jeTabelle = new Map<string, number>();
-    for (const v of varianten) jeTabelle.set(v.tabelle, (jeTabelle.get(v.tabelle) ?? 0) + 1);
-    expect([...jeTabelle.values()]).toEqual([81, 81, 81, 9]);
+describe('Preisraster ABUS Magtec: alle Zeilen der Exceltabelle', () => {
+  it('liest je Modell 81 Doppelzylinder, 81 Knaufzylinder und 9 Halbzylinder', () => {
+    expect(zeilen).toHaveLength(342);
+    for (const modell of MODELLE) {
+      const anzahl = (bauform: string) => zeilen.filter((z) => z[0] === modell && z[1] === bauform).length;
+      expect([anzahl('doppelzylinder'), anzahl('knaufzylinder'), anzahl('halbzylinder')]).toEqual([81, 81, 9]);
+    }
+    expect(zeilen.filter((z) => z[1] !== 'doppelzylinder').every((z) => z[5] === null && z[6] === null)).toBe(true);
   });
 
-  it.each(varianten.map((v) => [`${v.tabelle} ${v.aussenMm}/${v.innenMm}`, v] as const))('%s', (_name, v) => {
-    const { a, innenMm } = wahl(v);
-    expect(istAngeboten(a, v.aussenMm, innenMm)).toBe(true);
-    expect(stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm: v.aussenMm, innenMm })).toBe(v.preisCents);
-    // Der Wert im Briefing und der angezeigte Betrag sind dieselbe Zahl.
-    expect(formatCents(v.preisCents).replace(/\s/g, ' ')).toBe(`${v.preis} €`);
+  it.each(zeilen.map((z) => [`${z[0]} ${z[1]} ${z[2]}/${z[3]}`, z] as const))('%s', (_name, zeile) => {
+    const modell = fuerModell(daten, zeile[0]);
+    for (const { a, aussenMm, innenMm, preisCents } of varianten(zeile)) {
+      expect(istAngeboten(a, aussenMm, innenMm)).toBe(true);
+      expect(stueckpreisCents(modell, { ausfuehrung: a.id, aussenMm, innenMm })).toBe(preisCents);
+    }
   });
 
-  it('bietet genau die Varianten des Rasters an, keine darüber hinaus', () => {
-    const angeboten = daten.ausfuehrungen.flatMap((a) =>
-      a.aussenMm.flatMap((aussen) => (a.innenMm ? a.innenMm.map((innen) => variantenKennung(daten, a, aussen, innen)) : [variantenKennung(daten, a, aussen)])),
-    );
-    const erwartet = varianten.map((v) => {
-      const { a, innenMm } = wahl(v);
-      return variantenKennung(daten, a, v.aussenMm, innenMm);
+  it('bietet genau diese Varianten mit Preis an und gibt jeder eine eigene Kennung', () => {
+    const angeboten = MODELLE.flatMap((id) => {
+      const modell = fuerModell(daten, id);
+      return modell.ausfuehrungen.flatMap((a) => a.aussenMm.flatMap((aussen) => (a.innenMm ?? [undefined]).map((innen) => variantenKennung(modell, a, aussen, innen))));
     });
-    expect(angeboten).toHaveLength(252);
-    expect(new Set(angeboten)).toEqual(new Set(erwartet));
+    expect(angeboten).toHaveLength(zeilen.flatMap(varianten).length);
+    expect(new Set(angeboten).size).toBe(2 * (4 * 81 + 9));
+    expect(angeboten).toContain('MAGTEC-KZ-55-30');
+    expect(angeboten).toContain('MAGTEC2500-DZFL-30-55');
+  });
+});
+
+/* ---------- Seite 21: zwei Bestellungen zum Nachrechnen --------------------- */
+
+const zylinder = (uid: string, ausfuehrung: string, aussenMm: number, innenMm?: number): SystemZylinder => ({ uid, ausfuehrung, aussenMm, ...(innenMm ? { innenMm } : {}), menge: 1 });
+const FALL_1 = [zylinder('z1', 'doppel-ng', 30, 35), zylinder('z2', 'doppel-ng', 40, 40), zylinder('z3', 'doppel-ng', 55, 30)];
+const FALL_2 = [zylinder('z1', 'doppel-standard', 30, 35), zylinder('z2', 'knauf', 40, 30), zylinder('z3', 'halb', 45)];
+const bestellung = (modell: string, liste: SystemZylinder[], schluessel = 9, schloesser?: SystemSchloss[]): SystemBestellung => ({
+  modell,
+  weg: 'sperr',
+  gruppen: [{ uid: 'g', name: '', schluessel, zylinder: liste, ...(schloesser ? { schloesser } : {}) }],
+});
+const preise = (b: SystemBestellung) => preisAufstellung(daten, b).bloecke[0].posten.map((p) => p.summeCents);
+
+describe('Beispielbestellungen der Vorgabe', () => {
+  it.each([
+    ['magtec-1500', [5370, 6540, 6930], 18_840, 19_730],
+    ['magtec-2500', [5870, 7040, 7430], 20_340, 21_230],
+  ] as const)('Fall 1, drei Doppelzylinder mit Gefahrenfunktion: %s', (modell, einzeln, summe, mitExtra) => {
+    expect(preise(bestellung(modell, FALL_1))).toEqual(einzeln);
+    expect(preisAufstellung(daten, bestellung(modell, FALL_1))).toMatchObject({ summeCents: summe, schluesselGesamt: 9, schluesselEnthalten: 9 });
+    expect(preisAufstellung(daten, bestellung(modell, FALL_1, 10))).toMatchObject({ summeCents: mitExtra, schluesselGesamt: 10, schluesselZusaetzlich: 1 });
   });
 
-  it('dazu genau vier verkürzte Paare, nur mit Not- und Gefahrenfunktion und ohne erfundenen Preis (REQ-24)', () => {
-    const paare = daten.ausfuehrungen.flatMap((a) => (a.kurzmasse ?? []).map((k) => ({ a, k })));
-    expect(paare.map(({ a, k }) => `${a.id} ${k.aussenMm}/${k.innenMm}`)).toEqual(['doppel-ng 28/32', 'doppel-ng 28/37', 'doppel-ng 28/42', 'doppel-ng 28/47']);
-    for (const { a, k } of paare) {
-      expect(istAngeboten(a, k.aussenMm, k.innenMm)).toBe(true);
-      expect(stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm: k.aussenMm, innenMm: k.innenMm })).toBeNull();
-    }
+  it.each([
+    ['magtec-1500', [4880, 5770, 4660], 15_310],
+    ['magtec-2500', [5380, 6270, 5160], 16_810],
+  ] as const)('Fall 2, Haus, Nebentür und Garage: %s', (modell, einzeln, summe) => {
+    expect(preise(bestellung(modell, FALL_2))).toEqual(einzeln);
+    expect(preisAufstellung(daten, bestellung(modell, FALL_2))).toMatchObject({ summeCents: summe, schluesselGesamt: 9 });
   });
 
-  it('Prüfwerte des Paketauftrags: 70/70 und 70/10', () => {
-    const preis = (ausfuehrung: string, aussenMm: number, innenMm?: number) => stueckpreisCents(daten, { ausfuehrung, aussenMm, innenMm });
-    expect(preis('doppel-standard', 30, 30)).toBe(4990);
-    expect(preis('doppel-standard', 70, 70)).toBe(11390);
-    expect(preis('doppel-ng', 30, 30)).toBe(5490);
-    expect(preis('doppel-ng', 70, 70)).toBe(11890);
-    expect(preis('knauf', 30, 30)).toBe(5490);
-    expect(preis('knauf', 70, 70)).toBe(11890);
-    expect(preis('halb', 30)).toBe(3990);
-    expect(preis('halb', 70)).toBe(7190);
+  it('Hoftor mit 86TI/45: Die drei Preise werden zur Zwischensumme, kein Schlüssel und kein Zylinderpreis kommt dazu', () => {
+    const mit = preisAufstellung(daten, bestellung('magtec-1500', FALL_2, 9, [{ uid: 's1', artikel: '86ti45', tuer: 'Hoftor', menge: 1 }]));
+    expect(mit).toMatchObject({ summeCents: 15_310, zylinderAnzahl: 3, schluesselGesamt: 9, schloesserOffen: 1 });
+    expect(mit.bloecke[0].schloesser).toEqual([
+      { uid: 's1', name: 'Hoftor', menge: 1, text: '1 × Vorhängeschloss 86TI/45 als Set · Vorhängeschloss mit passendem Halbzylinder 30/10 mm. Der Halbzylinder gehört zum Set. · Preis auf Anfrage' },
+    ]);
+    expect(summeText(mit)).toBe(`Zwischensumme ${formatCents(15_310)}, ohne 1 Vorhängeschloss mit Preis auf Anfrage`);
+    // Nimmt der Kunde das Schloss heraus, gilt wieder die Summe der drei Zylinder.
+    const ohne = preisAufstellung(daten, bestellung('magtec-1500', FALL_2, 9, []));
+    expect(ohne).not.toHaveProperty('schloesserOffen');
+    expect(summeText(ohne)).toBe(formatCents(15_310));
   });
 
-  it('Rechenbeispiel des Briefings: 30/45 Standard = 49,90 € + 3 × 4,00 € = 61,90 €', () => {
-    for (const b of fixture.beispiele) {
-      expect(stueckpreisCents(daten, { ausfuehrung: b.ausfuehrung, aussenMm: b.aussenMm, innenMm: b.innenMm })).toBe(b.preisCents);
-    }
-    expect(stueckpreisCents(daten, { ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 45 })).toBe(
-      daten.regeln.doppelzylinderCents + 3 * daten.regeln.verlaengerungJeStufeUndSeiteCents,
-    );
-  });
-
-  it('Beispiel gleiche Schließung: zwei Doppelzylinder 30/30 = 99,80 € mit 6 gleichen Schlüsseln, 2 weitere = 19,80 €', () => {
-    const g = fixture.gleicheSchliessung;
-    const gruppe = (schluessel: number) =>
-      preisAufstellung(daten, {
-        weg: 'sperr',
-        gruppen: [{ uid: 'g', name: '', schluessel, zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 30, menge: 2 }] }],
-      });
-    const ohne = gruppe(6);
-    expect(ohne.summeCents).toBe(g.zylinderCents);
-    expect(ohne.schluesselEnthalten).toBe(g.schluesselEnthalten);
-    expect(ohne.schluesselZusaetzlich).toBe(0);
-    const mit = gruppe(6 + g.zusaetzlicheSchluessel);
-    expect(mit.schluesselZusaetzlich).toBe(g.zusaetzlicheSchluessel);
-    expect(mit.schluesselCents).toBe(g.zusaetzlichCents);
-    expect(mit.summeCents).toBe(g.zylinderCents + g.zusaetzlichCents);
+  it('Schlüssel: 1 Zylinder 3, 3 Zylinder 9 und einer mehr, 10 Zylinder 30 und zwei mehr', () => {
+    const rechne = (menge: number, schluessel: number) => preisAufstellung(daten, bestellung('magtec-1500', [{ ...zylinder('z', 'doppel-standard', 30, 30), menge }], schluessel));
+    expect(rechne(1, 3)).toMatchObject({ schluesselEnthalten: 3, schluesselZusaetzlich: 0, schluesselCents: 0 });
+    expect(rechne(3, 10)).toMatchObject({ schluesselEnthalten: 9, schluesselZusaetzlich: 1, schluesselCents: 890 });
+    expect(rechne(10, 32)).toMatchObject({ schluesselEnthalten: 30, schluesselZusaetzlich: 2, schluesselCents: 1780 });
   });
 });

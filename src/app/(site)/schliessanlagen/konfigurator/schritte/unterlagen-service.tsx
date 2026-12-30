@@ -30,17 +30,22 @@ export interface Anfahrt {
   href: string;
 }
 
-/** Schritt 7: alter Schließplan und Skizze (REQ-43j). Beide Felder bleiben freiwillig. */
+/** Schritt 7: alter Schließplan und Skizze (REQ-43j), dazu Fotos zu Schlössern und Sonderformen (A-202). Alles freiwillig. */
 export function SchrittUnterlagen({
   planFiles,
   onPlanFiles,
   skizzen,
   onSkizzen,
+  fotos,
+  onFotos,
 }: {
   planFiles: PickedFile[];
   onPlanFiles: (files: PickedFile[]) => void;
   skizzen: PickedFile[];
   onSkizzen: (files: PickedFile[]) => void;
+  /** Nur, wenn im Plan ein Schloss oder eine Sonderform steht, bei der ein Foto hilft. */
+  fotos?: PickedFile[];
+  onFotos: (files: PickedFile[]) => void;
 }) {
   return (
     <div className="grid gap-6">
@@ -74,6 +79,20 @@ export function SchrittUnterlagen({
         maxFiles={8}
         allowDocuments
       />
+
+      {fotos && (
+        <PhotoUpload
+          category="objektfoto"
+          id="projekt-fotos"
+          label="Fotos zu Schloss, Hebel oder Zusatzschloss"
+          description="Am besten mit einem Lineal im Bild. So prüfen wir, ob alles passt."
+          example={{ motif: 'Beispielfoto: ausgebautes Teil neben einem Lineal, Zahlen gut lesbar', ratio: '4/3' }}
+          files={fotos}
+          onChange={onFotos}
+          multiple
+          maxFiles={6}
+        />
+      )}
 
       <Alert tone="legal" title="Zu Ihren Dateien">
         Wir verwenden hochgeladene Unterlagen ausschließlich zur Bearbeitung Ihres Vorgangs.

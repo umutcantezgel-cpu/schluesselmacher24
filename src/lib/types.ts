@@ -934,7 +934,7 @@ export type CartItem =
     }
   | {
       /**
-       * ABUS Magtec.1500 (Paket B28-MAGTEC-01): Einzel- oder Sperrschließung (REQ-22). Bestellbar erst,
+       * ABUS Magtec (Paket B28-MAGTEC-01): Einzel- oder Sperrschließung (REQ-22). Bestellbar erst,
        * wenn die Inhaberin die Preise freigibt (`preiseBestaetigt` in den Daten); der Server prüft und berechnet
        * alles neu und schreibt sie wie BKS PZ 88 als `zylinder-schliessung` fest.
        */

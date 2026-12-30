@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import roh from '../../../content/bks-pz88.json';
 import { formatCents } from '@/lib/format';
-import { aussenMasse, innenMasseZu, mitZusatz, schluesselNachZylinderwechsel, zusatzSchluessel } from '@/lib/zylindersystem/kern';
+import { mitZusatz, schluesselNachZylinderwechsel, zusatzSchluessel } from '@/lib/zylindersystem/kern';
 
 import {
   PZ88_GRENZEN,
@@ -82,11 +82,10 @@ describe('Ungültige Kombinationen sind nicht bestellbar', () => {
 
   it('Blocker REQ-23: Die Auswahl der Oberfläche bietet 27 mm beidseitig nie an, einseitig außen nur 27 mm', () => {
     const [beidseitig, einseitig] = ['doppel-gf-beidseitig', 'doppel-gf-einseitig'].map((id) => ausfuehrungVon(daten, id)!);
-    expect(aussenMasse(beidseitig)).not.toContain(27);
-    for (const aussenMm of aussenMasse(beidseitig)) expect(innenMasseZu(beidseitig, aussenMm)).not.toContain(27);
-    expect(aussenMasse(einseitig)).toEqual([27]);
+    expect([...beidseitig.aussenMm, ...beidseitig.innenMm!]).not.toContain(27);
+    expect(einseitig.aussenMm).toEqual([27]);
     // Auch ein Wechsel aus 27 mm heraus landet nie auf 27 mm beidseitig: Das Außenmaß ist neu zu wählen.
-    for (const innenMm of innenMasseZu(einseitig, 27)) {
+    for (const innenMm of einseitig.innenMm!) {
       expect(mitAusfuehrung(daten, doppel({ ausfuehrung: 'doppel-gf-einseitig', aussenMm: 27, innenMm }), 'doppel-gf-beidseitig').aussenMm).toBe(0);
     }
   });

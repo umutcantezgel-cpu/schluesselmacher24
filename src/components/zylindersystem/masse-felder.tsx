@@ -6,14 +6,12 @@ import { formatCents, formatMillimeter } from '@/lib/format';
 import { aussenAufpreisCents, innenAufpreisCents } from '@/lib/zylindersystem/ab-preis';
 import {
   SYSTEM_GRENZEN,
-  aussenMasse,
-  innenMasseZu,
   laengstesMass,
   massBezeichnung,
   masseBereich,
   mitAussenmass,
 } from '@/lib/zylindersystem/kern';
-import { hatUeberlaenge, massProblem, masseGeaendertText } from '@/lib/zylindersystem/masse';
+import { hatSonderSeite, massProblem, masseGeaendertText, seiteGeht, sondermassAb } from '@/lib/zylindersystem/masse';
 import type { SystemAusfuehrung, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { ohneUnpassendes } from '@/lib/zylindersystem/zubehoer';
 import { Field } from '@/components/forms/field';
@@ -23,10 +21,10 @@ import { Button } from '@/components/ui/button';
 import { MillimeterFeld } from './millimeter-feld';
 
 /*
- * Maßfelder eines Zylinders (REQ-23 bis REQ-25): Auswahllisten für Standard und verkürzte Maße, darüber hinaus das
- * Sondermaß zum Eintippen. Welche Maße es gibt, entscheidet der Fachkern (`masse.ts`): 27 mm mit beidseitiger
- * Gefahrenfunktion oder 30/32 lassen sich hier nicht wählen und auch nicht eintippen. Der erste Zylinder startet mit
- * „Bitte wählen“, und an jedem Maß steht sein Aufpreis (Wettbewerbs-Check, Prinzipien 1 und 2).
+ * Maßfelder eines Zylinders (REQ-23 bis REQ-25): Auswahllisten für die Standardmaße, darüber hinaus das
+ * Sondermaß zum Eintippen, bei ABUS Magtec jedes andere Maß (A-202). Welche Maße es gibt, entscheidet der Fachkern
+ * (`masse.ts`): 27 mm mit beidseitiger Gefahrenfunktion lassen sich bei BKS PZ 88 weder wählen noch eintippen. Der
+ * erste Zylinder startet mit „Bitte wählen“, und an jedem Maß steht sein Aufpreis (Wettbewerbs-Check, Prinzipien 1 und 2).
  */
 
 export interface MasseFelderProps<T extends SystemZylinder> {
@@ -40,28 +38,6 @@ export interface MasseFelderProps<T extends SystemZylinder> {
 }
 
 const oder = (teile: Array<string | number>) => (teile.length < 2 ? teile.join('') : `${teile.slice(0, -1).join(', ')} oder ${teile[teile.length - 1]}`);
-
-/** Verkürzte Zylinder dieser Ausführung in einem Satz; `null`, wenn es keine gibt. */
-function kurzmassText(a: SystemAusfuehrung): string | null {
-  const kurz = a.kurzmasse ?? [];
-  if (kurz.length === 0) return null;
-  const aussen = [...new Set(kurz.map((k) => k.aussenMm))];
-  const paare = aussen.map((mm) => `außen mit ${formatMillimeter(mm)} und innen mit ${oder(innenMasseZu(a, mm))} mm`);
-  return [
-    `Verkürzte Zylinder gibt es ${oder(paare)}.`,
-    ...(a.gefahrenfunktionAufpreis ? ['Die Not- und Gefahrenfunktion ist auch bei diesen Maßen dabei.'] : []),
-    ...(kurz.some((k) => k.preisCents === undefined) ? ['Den Preis nennen wir Ihnen auf Anfrage.'] : []),
-  ].join(' ');
-}
-
-/** Hinweis für Ausführungen ohne verkürzte Maße, wenn das System sie in einer anderen Ausführung führt. */
-function kurzmassAnderswo(daten: ZylinderSystemDaten, a: SystemAusfuehrung): string | null {
-  if (a.kurzmasse?.length || !a.innenMm) return null;
-  const andere = daten.ausfuehrungen.find((x) => x.kurzmasse?.length);
-  return andere
-    ? `Kürzer als ${formatMillimeter(Math.min(...a.aussenMm))}? Verkürzte Zylinder gibt es als ${andere.label} „${andere.funktionLabel}“.`
-    : null;
-}
 
 /** „ · + 6,00 €“ hinter dem Maß, nichts ohne Aufpreis; ohne Preis „Preis auf Anfrage“. */
 function aufpreisText(cents: number | null): string {
@@ -113,26 +89,25 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
   const [sonderGewaehlt, setSonderGewaehlt] = useState(false);
   const felder = useRef<HTMLDivElement>(null);
   const fokusFolgt = useRef(false);
-  const sonder = sonderGewaehlt || hatUeberlaenge(a, zylinder.aussenMm, zylinder.innenMm);
+  const sonder = sonderGewaehlt || hatSonderSeite(a, zylinder.aussenMm, zylinder.innenMm);
+  // Jedes andere Maß zum Anfragen oder nur längere als die Liste?
+  const jedesMass = a.sondermassAbMm !== undefined;
   const innenListe = a.innenMm;
   const laengstes = laengstesMass(a);
   const { sondermassMaxMm } = SYSTEM_GRENZEN;
-  const kurzAussen = [...new Set((a.kurzmasse ?? []).map((k) => k.aussenMm))];
   const aussenHinweis = a.aussenMm.length === 1
     ? `Bei dieser Ausführung immer ${masseBereich(a.aussenMm)}`
-    : `Möglich: ${masseBereich(a.aussenMm)}${kurzAussen.length ? `, verkürzt ${oder(kurzAussen)} mm` : ''}`;
+    : `Möglich: ${masseBereich(a.aussenMm)}`;
   const festHinweis = a.festesInnenMm === undefined ? '' : `. Die andere Seite hat fest ${formatMillimeter(a.festesInnenMm)}.`;
-  const kurz = kurzmassText(a) ?? kurzmassAnderswo(daten, a);
 
-  // Fehler am Feld nur, wenn der Zylinder so nicht geht: 28/32 ist gültig, obwohl 28 in keiner Liste steht.
+  // Fehler am Feld nur, wenn der Zylinder so nicht geht.
   const geht = massProblem(a, a.label, zylinder.aussenMm, zylinder.innenMm) === null;
   const fehlerVon = (liste: number[], mm: number): string | null => {
-    const passt = liste.includes(mm) || (Number.isInteger(mm) && mm > Math.max(...liste) && mm <= sondermassMaxMm);
-    if (geht || passt) return null;
-    return `Möglich sind ${oder(liste)} mm, als Sondermaß ganze Millimeter von ${Math.max(...liste) + 1} bis ${sondermassMaxMm}.`;
+    if (geht || seiteGeht(a, liste, mm)) return null;
+    return `Möglich sind ${jedesMass ? '' : `${oder(liste)} mm, als Sondermaß `}ganze Millimeter von ${sondermassAb(a, liste)} bis ${sondermassMaxMm}.`;
   };
 
-  // „Sondermaß eingeben“ und „Standardmaß wählen“ verschwinden mit dem Klick: Der Fokus geht ins erste neue Feld.
+  // „Sondermaß eingeben“ (oder „Anderes Maß anfragen“) und „Standardmaß wählen“ verschwinden mit dem Klick: Der Fokus geht ins erste neue Feld.
   useEffect(() => {
     if (!fokusFolgt.current) return;
     fokusFolgt.current = false;
@@ -166,8 +141,8 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
   function zurueckZurListe() {
     fokusFolgt.current = true;
     setSonderGewaehlt(false);
-    const aussenMm = aussenMasse(a).includes(zylinder.aussenMm) ? zylinder.aussenMm : 0;
-    const innenMm = zylinder.innenMm !== undefined && innenMasseZu(a, aussenMm).includes(zylinder.innenMm) ? zylinder.innenMm : 0;
+    const aussenMm = a.aussenMm.includes(zylinder.aussenMm) ? zylinder.aussenMm : 0;
+    const innenMm = zylinder.innenMm !== undefined && innenListe?.includes(zylinder.innenMm) ? zylinder.innenMm : 0;
     onChange(ohneUnpassendes(daten, { ...zylinder, aussenMm, ...(innenListe ? { innenMm } : {}) }));
   }
 
@@ -188,7 +163,7 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
           <MassAuswahl
             label={massBezeichnung(a, 'aussen')}
             hint={`${aussenHinweis}${festHinweis}`}
-            werte={aussenMasse(a)}
+            werte={a.aussenMm}
             wert={zylinder.aussenMm}
             aufpreis={(mm) => aussenAufpreisCents(daten, a, mm)}
             gemeldet={gemeldet > 0}
@@ -208,21 +183,21 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
         ) : (
           <MassAuswahl
             label={massBezeichnung(a, 'innen')}
-            hint={`Möglich: ${kurzInnen(a, zylinder.aussenMm)}`}
-            werte={innenMasseZu(a, zylinder.aussenMm)}
+            hint={`Möglich: ${masseBereich(innenListe)}`}
+            werte={innenListe}
             wert={zylinder.innenMm ?? 0}
-            aufpreis={(mm) => innenAufpreisCents(daten, a, zylinder.aussenMm, mm)}
+            aufpreis={(mm) => innenAufpreisCents(daten, a, mm)}
             gemeldet={gemeldet > 0}
             onChange={(innenMm) => onChange({ ...zylinder, innenMm })}
           />
         ))}
       </div>
-      {kurz && !sonder && <p className="text-small leading-relaxed text-foreground-muted">{kurz}</p>}
       {sonder ? (
         <div className="space-y-2">
           <p className="text-small leading-relaxed text-foreground-muted">
-            Standardlängen gibt es bis {formatMillimeter(laengstes)} je Seite. Darüber fertigen wir auf Anfrage. Tragen Sie
-            Ihre Maße ein, wir nennen Ihnen Preis und Machbarkeit.
+            {jedesMass
+              ? `Tragen Sie ${innenListe ? 'beide Maße' : 'das Maß'} so ein, wie Sie gemessen haben. Wir runden nichts und nennen Ihnen Preis und Machbarkeit im Angebot.`
+              : `Standardlängen gibt es bis ${formatMillimeter(laengstes)} je Seite. Darüber fertigen wir auf Anfrage. Tragen Sie Ihre Maße ein, wir nennen Ihnen Preis und Machbarkeit.`}
           </p>
           <Button variant="outline" size="md" onClick={zurueckZurListe}>
             Standardmaß wählen
@@ -230,15 +205,9 @@ export function MasseFelder<T extends SystemZylinder>({ daten, ausfuehrung: a, z
         </div>
       ) : (
         <Button variant="ghost" size="md" className="px-0 text-left text-small text-accent hover:bg-transparent hover:underline" onClick={sondermassEingeben}>
-          Länger als {formatMillimeter(laengstes)}? Sondermaß eingeben
+          {jedesMass ? 'Anderes Maß anfragen' : `Länger als ${formatMillimeter(laengstes)}? Sondermaß eingeben`}
         </Button>
       )}
     </div>
   );
-}
-
-/** „30 bis 70 mm“ oder bei einem verkürzten Außenmaß seine festen Partner: „32, 37, 42 oder 47 mm“. */
-function kurzInnen(a: SystemAusfuehrung, aussenMm: number): string {
-  const werte = innenMasseZu(a, aussenMm);
-  return a.kurzmasse?.some((k) => k.aussenMm === aussenMm) ? `${oder(werte)} mm` : masseBereich(werte);
 }

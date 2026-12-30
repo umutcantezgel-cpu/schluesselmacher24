@@ -166,7 +166,7 @@ export class PayloadAdapter implements DataAdapter {
         const { totalDocs } = await payload.count({ collection: 'tutorials', trash: true, overrideAccess: true });
         return totalDocs ? [] : defaults.tutorials();
       }
-      // BKS PZ 88 und ABUS Magtec.1500 (B28-PZ88-02): Preisregeln aus dem Global „Zylindersysteme“, Texte
+      // BKS PZ 88 und ABUS Magtec (B28-PZ88-02): Preisregeln aus dem Global „Zylindersysteme“, Texte
       // aus content/*.json. Solange ein System dort leer ist (frische Datenbank ohne Seed), gilt der Startbestand.
       case 'bksPz88':
         return bksPz88AusGlobal(await zylindersysteme(payload));

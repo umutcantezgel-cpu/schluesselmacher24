@@ -44,7 +44,7 @@ vi.mock('@/lib/data', () => ({
   getAbusMagtec: async () => {
     const magtec = (await import('@/lib/data/defaults')).defaults.abusMagtec();
     // Seit A-121 sind die Magtec-Preise in den Daten freigegeben; der gesperrte Zustand nur im Test.
-    return zustand.magtecGesperrt ? { ...magtec, preiseBestaetigt: false } : magtec;
+    return { ...magtec, preiseBestaetigt: !zustand.magtecGesperrt };
   },
   getBildstellen: async () => ({}),
   getKategorien: async () => (await import('@/lib/data/defaults')).defaults.kategorien(),
@@ -243,8 +243,8 @@ describe('Artikelübersicht', () => {
     }
     // Ab-Preise aus der Preisliste und dem Katalog; mit Gefahrenfunktion je ein eigener (R9).
     const preise = [...kauf.matchAll(/ab (\d+,\d{2}) €/g)].map((m) => m[1]);
-    // ABUS Magtec.1500: Ab-Preis aus den Regeln der Inhaberin (Halbzylinder 39,90 €), je Weg einmal.
-    expect(preise).toEqual(['19,90', '19,90', '34,90', '29,00', '51,00', '39,90', '39,90']);
+    // ABUS Magtec: Ab-Preis aus den Regeln der Inhaberin (Halbzylinder 1500, 34,90 €), je Weg einmal.
+    expect(preise).toEqual(['19,90', '19,90', '34,90', '29,00', '51,00', '34,90', '34,90']);
     expect(kauf.split('Alle Preise inkl.').length - 1).toBe(preise.length);
     // Keine Strukturdaten für die Karten (R8).
     expect(teil).not.toContain('application/ld+json');
@@ -270,12 +270,11 @@ describe('Artikelübersicht', () => {
     expect(bald).not.toContain('/warenkorb');
   });
 
-  it('ABUS Magtec mit Freigabe (Daten seit A-121): ohne Codeänderung eine Kaufkarte mit Ab-Preis aus den Regeln', async () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
+  it('ABUS Magtec mit Freigabe: ohne Codeänderung eine Kaufkarte mit Ab-Preis aus den Regeln', async () => {
     const teil = abschnitt(await seite(), 'sofort');
     expect(teil).not.toContain('data-bald-bestellbar');
     expect(teil).not.toContain(PREISE_IN_ABSTIMMUNG);
-    const ab = abPreisJeSystem(defaults.abusMagtec());
+    const ab = abPreisJeSystem({ ...defaults.abusMagtec(), preiseBestaetigt: true });
     expect(ab).not.toBeNull();
     const karte = teil.slice(teil.indexOf(`>${MAGTEC_POSITION.einzel.label}</a>`));
     expect(karte.slice(0, karte.indexOf('</article>'))).toContain(`ab ${formatCents(ab!)}`.replace(/\s+/g, ' '));

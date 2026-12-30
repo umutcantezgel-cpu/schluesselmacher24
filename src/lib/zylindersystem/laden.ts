@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { SystemKurzmass, SystemProfil } from './typen';
+import type { SystemModell, SystemProfil, SystemRegeln } from './typen';
 
 /* ==========================================================================
    Zylindersysteme: Bausteine zum Laden und Prüfen der Daten (Datenschicht, Server).
@@ -18,6 +18,7 @@ export const regelnSchema = z
   .object({
     doppelzylinderCents: centSchema,
     gefahrenfunktionAufpreisCents: centSchema,
+    freilaufAufpreisCents: centSchema.optional(),
     knaufzylinderCents: centSchema,
     halbzylinderCents: centSchema,
     verlaengerungJeStufeUndSeiteCents: centSchema,
@@ -37,6 +38,28 @@ export const zubehoerSchema = z.object({
   vorhaengeschloss: z.object({ halbzylinderAussenMm: mmSchema, preisCents: centSchema.optional() }).optional(),
 });
 
+/** Modelle eines Systems mit eigenen Grundpreisen (A-202). */
+export const modelleSchema = z
+  .array(
+    z.object({
+      id: z.string().min(1).max(40),
+      name: z.string().min(1),
+      technik: z.string().min(1),
+      kennungPraefix: z.string().min(1).optional(),
+      // Nur das erste Modell darf fehlen: Es rechnet mit den Grundpreisen des Systems.
+      regeln: z.object({ doppelzylinderCents: centSchema, knaufzylinderCents: centSchema, halbzylinderCents: centSchema }).optional(),
+    }),
+  )
+  .min(1)
+  .refine((liste) => new Set(liste.map((m) => m.id)).size === liste.length, { message: 'Modell doppelt.' })
+  .refine((liste) => liste.every((m, i) => i === 0 || m.regeln), { message: 'Ab dem zweiten Modell sind eigene Grundpreise Pflicht.' });
+
+/** Jedes Modell mit seinen Grundpreisen, das erste mit denen des Systems. */
+export function modelleMitPreisen(modelle: z.infer<typeof modelleSchema>, regeln: SystemRegeln): SystemModell[] {
+  const { doppelzylinderCents, knaufzylinderCents, halbzylinderCents } = regeln;
+  return modelle.map((m) => ({ ...m, regeln: m.regeln ?? { doppelzylinderCents, knaufzylinderCents, halbzylinderCents } }));
+}
+
 /** Felder jeder Ausführung; ein System ergänzt seine eigenen (Herstellertyp, Kürzel, Beschreibung). */
 export const ausfuehrungFelder = {
   id: z.string().min(1),
@@ -46,8 +69,9 @@ export const ausfuehrungFelder = {
   funktionLabel: z.string().min(1),
   aussenMm: z.array(mmSchema).min(1),
   innenMm: z.array(mmSchema).min(1).optional(),
-  kurzmasse: z.array(z.object({ aussenMm: mmSchema, innenMm: mmSchema, preisCents: centSchema.positive().optional() })).min(1).optional(),
   gefahrenfunktionAufpreis: z.boolean().optional(),
+  freilaufAufpreis: z.boolean().optional(),
+  sondermassAbMm: mmSchema.optional(),
 };
 
 /** Nur der Halbzylinder hat kein wählbares Innenmaß. */
@@ -57,8 +81,8 @@ export function nurHalbOhneInnen(a: { bauform: string; innenMm?: unknown }): boo
 export const NUR_HALB_OHNE_INNEN = { message: 'Nur der Halbzylinder hat kein Innenmaß.' };
 
 interface GeladeneDaten {
-  regeln: { grundMm: number; stufeMm: number; ersteStufeAbMm: number };
-  ausfuehrungen: Array<{ id: string; aussenMm: number[]; innenMm?: number[]; kurzmasse?: SystemKurzmass[] }>;
+  regeln: { grundMm: number; stufeMm: number; ersteStufeAbMm: number; freilaufAufpreisCents?: number };
+  ausfuehrungen: Array<{ id: string; aussenMm: number[]; innenMm?: number[]; freilaufAufpreis?: boolean }>;
 }
 
 /**
@@ -76,18 +100,13 @@ export function ladeSystem<T extends GeladeneDaten>(roh: unknown, schema: z.ZodT
   // Jedes wählbare Maß muss eine ganze Zahl von Stufen ergeben, sonst wäre der Preis nicht eindeutig.
   const { grundMm, stufeMm, ersteStufeAbMm } = daten.regeln;
   for (const a of daten.ausfuehrungen) {
+    // Ein vergessener Aufpreis darf nie zum Verkauf ohne ihn führen.
+    if (a.freilaufAufpreis && daten.regeln.freilaufAufpreisCents === undefined) throw new Error(`Daten zu ${titel}: Der Aufpreis für die Freilaufkupplung fehlt.`);
     for (const wert of [...a.aussenMm, ...(a.innenMm ?? [])]) {
       if (wert >= ersteStufeAbMm && (wert - grundMm) % stufeMm !== 0) {
         throw new Error(`Daten zu ${titel}: ${a.id} mit ${wert} mm passt nicht in die Stufen.`);
       }
     }
-    // Verkürzte Paare gibt es nur mit zweitem Maß, je Paar einmal und nie zugleich als freies Außenmaß der Liste.
-    const paare = (a.kurzmasse ?? []).map((k) => `${k.aussenMm}/${k.innenMm}`);
-    if (paare.length && !a.innenMm) throw new Error(`Daten zu ${titel}: ${a.id} hat nur ein Maß, also keine verkürzten Paare.`);
-    const doppelt = paare.find((paar, i) => paare.indexOf(paar) !== i);
-    if (doppelt) throw new Error(`Daten zu ${titel}: ${a.id} führt ${doppelt} mm doppelt.`);
-    const frei = a.kurzmasse?.find((k) => a.aussenMm.includes(k.aussenMm));
-    if (frei) throw new Error(`Daten zu ${titel}: ${frei.aussenMm} mm außen gibt es bei ${a.id} nur als festes Paar, bitte nicht in die Außenmaße eintragen.`);
   }
   return { ...daten, profil };
 }

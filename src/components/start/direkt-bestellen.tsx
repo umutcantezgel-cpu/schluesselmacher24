@@ -28,7 +28,7 @@ import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 
 const SYSTEM_MOTIV = {
   bks: 'Produktfoto BKS PZ 88 Doppelzylinder, Messing vernickelt, Seitenansicht',
-  abus: 'Produktfoto ABUS Magtec.1500 Schließzylinder',
+  abus: 'Produktfoto ABUS Magtec Schließzylinder',
 } as const;
 
 export interface DirektBestellenProps {
@@ -123,7 +123,7 @@ const BKS_WEGE = [
   { href: '/bks-pz-88#weitere', label: 'Einzeln oder gleichschließend' },
 ] as const;
 
-/** Die beiden Wege von ABUS Magtec.1500 (A-121): greifen nur mit freigegebenen Preisen, sonst „Zusammenstellen“ zur Systemseite. */
+/** Die beiden Wege von ABUS Magtec (A-121): greifen nur mit freigegebenen Preisen, sonst „Zusammenstellen“ zur Systemseite. */
 const MAGTEC_WEGE = [
   { href: MAGTEC_POSITION.einzel.konfigurator, label: 'Einzelschließung' },
   { href: MAGTEC_POSITION.sperr.konfigurator, label: 'Sperrschließung' },
@@ -138,7 +138,7 @@ export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, 
     ...(zylinder
       ? [
           <SystemKarte key="bks" titel="BKS PZ88 Profilzylinder" href="/bks-pz-88" daten={bks} ab={bksAb} foto={bksFoto} bildId={SYSTEM_BILD['bks-pz-88']} wege={BKS_WEGE} />,
-          <SystemKarte key="abus" titel="ABUS Magtec.1500" href="/abus-magtec" daten={abus} foto={abusFoto} bildId={SYSTEM_BILD['abus-magtec']} wege={MAGTEC_WEGE} />,
+          <SystemKarte key="abus" titel="ABUS Magtec" href="/abus-magtec" daten={abus} foto={abusFoto} bildId={SYSTEM_BILD['abus-magtec']} wege={MAGTEC_WEGE} />,
           // Die Karte steht für die Kategorie (Konfigurator), nicht für ein Produkt: daher ihr Kategoriebild K07.
           <ProduktKarte
             key="konfigurator"

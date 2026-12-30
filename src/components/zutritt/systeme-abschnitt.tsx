@@ -76,7 +76,7 @@ export function SystemeAbschnitt() {
         <p className="text-small leading-relaxed text-foreground-muted lg:col-span-5">
           Mechanische Zylinder gehören nicht dazu. Sie haben eigene Seiten:{' '}
           <Link href="/abus-magtec" className="font-semibold text-accent hover:underline">
-            ABUS Magtec.1500
+            ABUS Magtec
           </Link>{' '}
           und{' '}
           <Link href="/bks-pz-88" className="font-semibold text-accent hover:underline">

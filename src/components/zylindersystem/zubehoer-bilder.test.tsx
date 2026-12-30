@@ -12,7 +12,8 @@ import { ZubehoerFelder } from './zubehoer-felder';
 const bilder = vi.hoisted(() => ({}) as Record<string, { url: string; alt: string }>);
 vi.mock('@/bilder/formularbilder', () => ({ FORMULARBILDER: bilder }));
 
-const daten = defaults.abusMagtec();
+/** ABUS Magtec führt seine Schlösser seit A-202 als eigene Position; das Kästchen am Halbzylinder bleibt für andere Systeme. */
+const daten = { ...defaults.abusMagtec(), schloesser: [], zubehoer: { ...defaults.abusMagtec().zubehoer, vorhaengeschloss: { halbzylinderAussenMm: 30 } } };
 const halb: SystemZylinder = { uid: 'z', ausfuehrung: 'halb', aussenMm: 30, tuer: '', menge: 1 };
 const zubehoer = () => renderToStaticMarkup(<ZubehoerFelder daten={daten} zylinder={halb} weg="einzel" onChange={() => {}} />);
 const hinweis = () => renderToStaticMarkup(<AufmassHinweis position="mitte" />);

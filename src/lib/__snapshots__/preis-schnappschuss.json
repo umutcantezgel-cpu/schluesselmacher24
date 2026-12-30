@@ -1,6 +1,7 @@
 {
-  "abus-magtec/doppel-ng/aufstellung": {
+  "abus-magtec/doppel-freilauf/aufstellung": {
     "weg": "einzel",
+    "system": "ABUS Magtec 1500",
     "bloecke": [
       {
         "uid": "m1",
@@ -10,6 +11,11 @@
             "uid": "m1",
             "name": "Zylinder 1",
             "ausfuehrung": {
+              "id": "doppel-freilauf",
+              "bauform": "doppelzylinder",
+              "funktion": "freilauf",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Mit Freilaufkupplung",
               "aussenMm": [
                 30,
                 35,
@@ -21,12 +27,6 @@
                 65,
                 70
               ],
-              "bauform": "doppelzylinder",
-              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Kostet beim Doppelzylinder einen Aufpreis.",
-              "funktion": "not-und-gefahrenfunktion",
-              "funktionLabel": "Mit Not- und Gefahrenfunktion",
-              "gefahrenfunktionAufpreis": true,
-              "id": "doppel-ng",
               "innenMm": [
                 30,
                 35,
@@ -38,33 +38,17 @@
                 65,
                 70
               ],
-              "kuerzel": "DZNG",
-              "kurzmasse": [
-                {
-                  "aussenMm": 28,
-                  "innenMm": 32
-                },
-                {
-                  "aussenMm": 28,
-                  "innenMm": 37
-                },
-                {
-                  "aussenMm": 28,
-                  "innenMm": 42
-                },
-                {
-                  "aussenMm": 28,
-                  "innenMm": 47
-                }
-              ],
-              "label": "Doppelzylinder"
+              "freilaufAufpreis": true,
+              "sondermassAbMm": 20,
+              "kuerzel": "DZFL",
+              "beschreibung": "Freilaufkupplung statt Not- und Gefahrenfunktion, beides zusammen gibt es nicht. Wir fertigen erst, wenn feststeht, dass die Funktion technisch zu Ihrem Zylinder passt."
             },
-            "kennung": "MAGTEC-DZNG-70-70",
+            "kennung": "MAGTEC-DZFL-70-70",
             "aussenMm": 70,
             "innenMm": 70,
             "menge": 1,
-            "stueckCents": 11890,
-            "summeCents": 11890,
+            "stueckCents": 11520,
+            "summeCents": 11520,
             "angeboten": true
           }
         ],
@@ -74,26 +58,104 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 990,
+          "stueckCents": 890,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 1,
-        "zylinderCents": 11890,
-        "summeCents": 11890
+        "zylinderCents": 11520,
+        "summeCents": 11520
       }
     ],
     "zylinderAnzahl": 1,
     "schluesselGesamt": 3,
     "schluesselEnthalten": 3,
     "schluesselZusaetzlich": 0,
-    "zylinderCents": 11890,
+    "zylinderCents": 11520,
     "schluesselCents": 0,
-    "summeCents": 11890
+    "summeCents": 11520
+  },
+  "abus-magtec/doppel-freilauf/problem": null,
+  "abus-magtec/doppel-freilauf/stueckpreis": 11520,
+  "abus-magtec/doppel-ng/aufstellung": {
+    "weg": "einzel",
+    "system": "ABUS Magtec 1500",
+    "bloecke": [
+      {
+        "uid": "m1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "m1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-ng",
+              "bauform": "doppelzylinder",
+              "funktion": "not-und-gefahrenfunktion",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Mit Not- und Gefahrenfunktion",
+              "aussenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "innenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "gefahrenfunktionAufpreis": true,
+              "sondermassAbMm": 20,
+              "kuerzel": "DZNG",
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Der Aufpreis fällt einmal je Doppelzylinder an. Wir fertigen erst, wenn feststeht, dass die Funktion technisch zu Ihrem Zylinder passt."
+            },
+            "kennung": "MAGTEC-DZNG-70-70",
+            "aussenMm": 70,
+            "innenMm": 70,
+            "menge": 1,
+            "stueckCents": 11220,
+            "summeCents": 11220,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 890,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 11220,
+        "summeCents": 11220
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 11220,
+    "schluesselCents": 0,
+    "summeCents": 11220
   },
   "abus-magtec/doppel-ng/problem": null,
-  "abus-magtec/doppel-ng/stueckpreis": 11890,
+  "abus-magtec/doppel-ng/stueckpreis": 11220,
   "abus-magtec/doppel-standard/aufstellung": {
     "weg": "einzel",
+    "system": "ABUS Magtec 1500",
     "bloecke": [
       {
         "uid": "m1",
@@ -131,6 +193,7 @@
                 70
               ],
               "gefahrenfunktionAufpreis": false,
+              "sondermassAbMm": 20,
               "kuerzel": "DZ",
               "beschreibung": "Ohne Not- und Gefahrenfunktion: Steckt innen ein Schlüssel, lässt sich von außen nicht aufschließen."
             },
@@ -138,8 +201,8 @@
             "aussenMm": 70,
             "innenMm": 70,
             "menge": 1,
-            "stueckCents": 11390,
-            "summeCents": 11390,
+            "stueckCents": 10730,
+            "summeCents": 10730,
             "angeboten": true
           }
         ],
@@ -149,26 +212,27 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 990,
+          "stueckCents": 890,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 1,
-        "zylinderCents": 11390,
-        "summeCents": 11390
+        "zylinderCents": 10730,
+        "summeCents": 10730
       }
     ],
     "zylinderAnzahl": 1,
     "schluesselGesamt": 3,
     "schluesselEnthalten": 3,
     "schluesselZusaetzlich": 0,
-    "zylinderCents": 11390,
+    "zylinderCents": 10730,
     "schluesselCents": 0,
-    "summeCents": 11390
+    "summeCents": 10730
   },
   "abus-magtec/doppel-standard/problem": null,
-  "abus-magtec/doppel-standard/stueckpreis": 11390,
+  "abus-magtec/doppel-standard/stueckpreis": 10730,
   "abus-magtec/halb/aufstellung": {
     "weg": "einzel",
+    "system": "ABUS Magtec 1500",
     "bloecke": [
       {
         "uid": "m1",
@@ -194,6 +258,7 @@
                 65,
                 70
               ],
+              "sondermassAbMm": 20,
               "kuerzel": "HZ",
               "beschreibung": "Sie wählen die Länge der Schlüsselseite von 30 bis 70 mm. Die andere Seite hat fest 10 mm, zum Beispiel 30/10.",
               "festesInnenMm": 10
@@ -201,8 +266,8 @@
             "kennung": "MAGTEC-HZ-70-10",
             "aussenMm": 70,
             "menge": 1,
-            "stueckCents": 7190,
-            "summeCents": 7190,
+            "stueckCents": 6610,
+            "summeCents": 6610,
             "angeboten": true
           }
         ],
@@ -212,26 +277,27 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 990,
+          "stueckCents": 890,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 1,
-        "zylinderCents": 7190,
-        "summeCents": 7190
+        "zylinderCents": 6610,
+        "summeCents": 6610
       }
     ],
     "zylinderAnzahl": 1,
     "schluesselGesamt": 3,
     "schluesselEnthalten": 3,
     "schluesselZusaetzlich": 0,
-    "zylinderCents": 7190,
+    "zylinderCents": 6610,
     "schluesselCents": 0,
-    "summeCents": 7190
+    "summeCents": 6610
   },
   "abus-magtec/halb/problem": null,
-  "abus-magtec/halb/stueckpreis": 7190,
+  "abus-magtec/halb/stueckpreis": 6610,
   "abus-magtec/knauf/aufstellung": {
     "weg": "einzel",
+    "system": "ABUS Magtec 1500",
     "bloecke": [
       {
         "uid": "m1",
@@ -268,15 +334,16 @@
                 65,
                 70
               ],
+              "sondermassAbMm": 20,
               "kuerzel": "KZ",
-              "beschreibung": "Das Innenmaß ist die Knaufseite. Einen Aufpreis für die Not- und Gefahrenfunktion berechnen wir beim Knaufzylinder nicht."
+              "beschreibung": "Der Knauf sitzt innen. Das Innenmaß endet am Gehäuse, der Knauf zählt nicht mit."
             },
             "kennung": "MAGTEC-KZ-70-70",
             "aussenMm": 70,
             "innenMm": 70,
             "menge": 1,
-            "stueckCents": 11890,
-            "summeCents": 11890,
+            "stueckCents": 11230,
+            "summeCents": 11230,
             "angeboten": true
           }
         ],
@@ -286,26 +353,27 @@
           "gesamt": 3,
           "enthalten": 3,
           "zusaetzlich": 0,
-          "stueckCents": 990,
+          "stueckCents": 890,
           "zusaetzlichCents": 0
         },
         "zylinderAnzahl": 1,
-        "zylinderCents": 11890,
-        "summeCents": 11890
+        "zylinderCents": 11230,
+        "summeCents": 11230
       }
     ],
     "zylinderAnzahl": 1,
     "schluesselGesamt": 3,
     "schluesselEnthalten": 3,
     "schluesselZusaetzlich": 0,
-    "zylinderCents": 11890,
+    "zylinderCents": 11230,
     "schluesselCents": 0,
-    "summeCents": 11890
+    "summeCents": 11230
   },
   "abus-magtec/knauf/problem": null,
-  "abus-magtec/knauf/stueckpreis": 11890,
+  "abus-magtec/knauf/stueckpreis": 11230,
   "bks-pz88/doppel-gf-beidseitig/einzel/aufstellung": {
     "weg": "einzel",
+    "system": "BKS PZ 88",
     "bloecke": [
       {
         "uid": "e1",
@@ -315,6 +383,12 @@
             "uid": "e1",
             "name": "Zylinder 1",
             "ausfuehrung": {
+              "id": "doppel-gf-beidseitig",
+              "servicetyp": 8893,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-beidseitig",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
               "aussenMm": [
                 31,
                 35,
@@ -328,12 +402,6 @@
                 75,
                 80
               ],
-              "bauform": "doppelzylinder",
-              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite.",
-              "funktion": "gf-beidseitig",
-              "funktionLabel": "Beidseitige Gefahrenfunktion",
-              "gefahrenfunktionAufpreis": true,
-              "id": "doppel-gf-beidseitig",
               "innenMm": [
                 31,
                 35,
@@ -347,8 +415,8 @@
                 75,
                 80
               ],
-              "label": "Doppelzylinder",
-              "servicetyp": 8893
+              "gefahrenfunktionAufpreis": true,
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite."
             },
             "kennung": "PZ88-8893-31-31",
             "aussenMm": 31,
@@ -385,6 +453,7 @@
   "bks-pz88/doppel-gf-beidseitig/einzel/problem": null,
   "bks-pz88/doppel-gf-beidseitig/sperr/aufstellung": {
     "weg": "sperr",
+    "system": "BKS PZ 88",
     "bloecke": [
       {
         "uid": "g1",
@@ -394,6 +463,12 @@
             "uid": "z1",
             "name": "Zylinder 1",
             "ausfuehrung": {
+              "id": "doppel-gf-beidseitig",
+              "servicetyp": 8893,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-beidseitig",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
               "aussenMm": [
                 31,
                 35,
@@ -407,12 +482,6 @@
                 75,
                 80
               ],
-              "bauform": "doppelzylinder",
-              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite.",
-              "funktion": "gf-beidseitig",
-              "funktionLabel": "Beidseitige Gefahrenfunktion",
-              "gefahrenfunktionAufpreis": true,
-              "id": "doppel-gf-beidseitig",
               "innenMm": [
                 31,
                 35,
@@ -426,8 +495,8 @@
                 75,
                 80
               ],
-              "label": "Doppelzylinder",
-              "servicetyp": 8893
+              "gefahrenfunktionAufpreis": true,
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite."
             },
             "kennung": "PZ88-8893-31-31",
             "aussenMm": 31,
@@ -441,6 +510,12 @@
             "uid": "z2",
             "name": "Zylinder 2",
             "ausfuehrung": {
+              "id": "doppel-gf-beidseitig",
+              "servicetyp": 8893,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-beidseitig",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
               "aussenMm": [
                 31,
                 35,
@@ -454,12 +529,6 @@
                 75,
                 80
               ],
-              "bauform": "doppelzylinder",
-              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite.",
-              "funktion": "gf-beidseitig",
-              "funktionLabel": "Beidseitige Gefahrenfunktion",
-              "gefahrenfunktionAufpreis": true,
-              "id": "doppel-gf-beidseitig",
               "innenMm": [
                 31,
                 35,
@@ -473,8 +542,8 @@
                 75,
                 80
               ],
-              "label": "Doppelzylinder",
-              "servicetyp": 8893
+              "gefahrenfunktionAufpreis": true,
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Ab 31 mm je Seite."
             },
             "kennung": "PZ88-8893-31-31",
             "aussenMm": 31,
@@ -512,6 +581,7 @@
   "bks-pz88/doppel-gf-beidseitig/stueckpreis": 3490,
   "bks-pz88/doppel-gf-einseitig/einzel/aufstellung": {
     "weg": "einzel",
+    "system": "BKS PZ 88",
     "bloecke": [
       {
         "uid": "e1",
@@ -521,15 +591,15 @@
             "uid": "e1",
             "name": "Zylinder 1",
             "ausfuehrung": {
+              "id": "doppel-gf-einseitig",
+              "servicetyp": 8892,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-einseitig-aussen",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
               "aussenMm": [
                 27
               ],
-              "bauform": "doppelzylinder",
-              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich.",
-              "funktion": "gf-einseitig-aussen",
-              "funktionLabel": "Einseitige Gefahrenfunktion außen",
-              "gefahrenfunktionAufpreis": true,
-              "id": "doppel-gf-einseitig",
               "innenMm": [
                 31,
                 35,
@@ -543,8 +613,8 @@
                 75,
                 80
               ],
-              "label": "Doppelzylinder",
-              "servicetyp": 8892
+              "gefahrenfunktionAufpreis": true,
+              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich."
             },
             "kennung": "PZ88-8892-27-31",
             "aussenMm": 27,
@@ -581,6 +651,7 @@
   "bks-pz88/doppel-gf-einseitig/einzel/problem": null,
   "bks-pz88/doppel-gf-einseitig/sperr/aufstellung": {
     "weg": "sperr",
+    "system": "BKS PZ 88",
     "bloecke": [
       {
         "uid": "g1",
@@ -590,15 +661,15 @@
             "uid": "z1",
             "name": "Zylinder 1",
             "ausfuehrung": {
+              "id": "doppel-gf-einseitig",
+              "servicetyp": 8892,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-einseitig-aussen",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
               "aussenMm": [
                 27
               ],
-              "bauform": "doppelzylinder",
-              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich.",
-              "funktion": "gf-einseitig-aussen",
-              "funktionLabel": "Einseitige Gefahrenfunktion außen",
-              "gefahrenfunktionAufpreis": true,
-              "id": "doppel-gf-einseitig",
               "innenMm": [
                 31,
                 35,
@@ -612,8 +683,8 @@
                 75,
                 80
               ],
-              "label": "Doppelzylinder",
-              "servicetyp": 8892
+              "gefahrenfunktionAufpreis": true,
+              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich."
             },
             "kennung": "PZ88-8892-27-31",
             "aussenMm": 27,
@@ -627,15 +698,15 @@
             "uid": "z2",
             "name": "Zylinder 2",
             "ausfuehrung": {
+              "id": "doppel-gf-einseitig",
+              "servicetyp": 8892,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-einseitig-aussen",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
               "aussenMm": [
                 27
               ],
-              "bauform": "doppelzylinder",
-              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich.",
-              "funktion": "gf-einseitig-aussen",
-              "funktionLabel": "Einseitige Gefahrenfunktion außen",
-              "gefahrenfunktionAufpreis": true,
-              "id": "doppel-gf-einseitig",
               "innenMm": [
                 31,
                 35,
@@ -649,8 +720,8 @@
                 75,
                 80
               ],
-              "label": "Doppelzylinder",
-              "servicetyp": 8892
+              "gefahrenfunktionAufpreis": true,
+              "beschreibung": "Für Türen mit kurzer Außenseite: außen immer 27 mm. Von außen lässt sich aufschließen, auch wenn innen ein Schlüssel steckt. Von innen gilt das nicht. Beidseitig ist bei 27 mm technisch nicht möglich."
             },
             "kennung": "PZ88-8892-27-31",
             "aussenMm": 27,
@@ -688,6 +759,7 @@
   "bks-pz88/doppel-gf-einseitig/stueckpreis": 3490,
   "bks-pz88/halb/einzel/aufstellung": {
     "weg": "einzel",
+    "system": "BKS PZ 88",
     "bloecke": [
       {
         "uid": "e1",
@@ -752,6 +824,7 @@
   "bks-pz88/halb/einzel/problem": null,
   "bks-pz88/halb/sperr/aufstellung": {
     "weg": "sperr",
+    "system": "BKS PZ 88",
     "bloecke": [
       {
         "uid": "g1",
@@ -849,6 +922,7 @@
   "bks-pz88/halb/stueckpreis": 1990,
   "bks-pz88/knauf/einzel/aufstellung": {
     "weg": "einzel",
+    "system": "BKS PZ 88",
     "bloecke": [
       {
         "uid": "e1",
@@ -928,6 +1002,7 @@
   "bks-pz88/knauf/einzel/problem": null,
   "bks-pz88/knauf/sperr/aufstellung": {
     "weg": "sperr",
+    "system": "BKS PZ 88",
     "bloecke": [
       {
         "uid": "g1",

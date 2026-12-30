@@ -2,7 +2,7 @@ import { SystemWege, type SystemWeg } from '@/components/zylindersystem/wege';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 
 /*
- * Die zwei Bestellwege für ABUS Magtec.1500 (Paket B28-MAGTEC-01): Einzelschließung oder Sperrschließung mit
+ * Die zwei Bestellwege für ABUS Magtec (Paket B28-MAGTEC-01): Einzelschließung oder Sperrschließung mit
  * Sicherungskarte (REQ-22), mit den Beispielen des Briefings. Die Übersicht `/abus-magtec` baut ihre Karten aus
  * derselben Liste, die Seite der gleichschließenden Zylinder zeigt sie als große Schaltflächen. Ohne Preise und Daten.
  */

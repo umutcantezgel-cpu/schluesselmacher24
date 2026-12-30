@@ -20,7 +20,7 @@ vi.mock('@/lib/data', async () => {
     getBksPz88: async () => defaults.bksPz88(),
     getAbusMagtec: async () => {
       if (zustand.magtecFehler) throw new Error('Test: Magtec nicht lesbar');
-      return zustand.magtecGesperrt ? { ...defaults.abusMagtec(), preiseBestaetigt: false } : defaults.abusMagtec();
+      return { ...defaults.abusMagtec(), preiseBestaetigt: !zustand.magtecGesperrt };
     },
     getCollection: async () => defaults.cylinderCatalog(),
     getBildstellen: async () => ({}),

@@ -29,13 +29,16 @@ function artikel(i: number) {
   } as unknown as DirektBestellenProps['artikel'][number];
 }
 
+/** Preise freigegeben, wie nach der Bestätigung durch den Inhaber; in den Daten stehen sie seit A-202 auf gesperrt. */
+const MAGTEC_FREI = { ...defaults.abusMagtec(), preiseBestaetigt: true };
+
 function props(felder: Partial<DirektBestellenProps> = {}): DirektBestellenProps {
   return {
     anzahlKategorien: 12,
     zylinder: true,
     lead: 'Ohne Termin bestellen oder anfragen',
     bks: defaults.bksPz88(),
-    abus: defaults.abusMagtec(),
+    abus: MAGTEC_FREI,
     fotos: undefined,
     codeAb: undefined,
     artikel: [],
@@ -47,7 +50,7 @@ describe('DirektBestellen (A-110)', () => {
   it('zeigt BKS PZ 88 und ABUS Magtec (A-121) mit Ab-Preis; ohne Freigabe steht bei Magtec der Satz, ohne Betrag', () => {
     const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
     const bks = abPreisJeSystem(defaults.bksPz88());
-    const abus = abPreisJeSystem(defaults.abusMagtec());
+    const abus = abPreisJeSystem(MAGTEC_FREI);
     expect(abus).not.toBeNull();
     expect(html).toContain(`ab ${formatCents(bks as number)}`);
     expect(html).toContain(`ab ${formatCents(abus as number)}`);
@@ -110,7 +113,7 @@ describe('DirektBestellen (A-110)', () => {
   });
 
   it('der Pflichtzusatz zu den Preisen steht im Abschnitt nach den Artikelkarten, nur wenn es Artikel gibt (R9, G9)', () => {
-    // Ohne Artikel: nur die Zusätze der Systemkarten BKS PZ 88 und ABUS Magtec (freigegeben seit A-121).
+    // Ohne Artikel: nur die Zusätze der Systemkarten BKS PZ 88 und ABUS Magtec (freigegeben).
     const ohne = renderToStaticMarkup(<DirektBestellen {...props()} />);
     expect(ohne.split('Alle Preise inkl.').length - 1).toBe(2);
     // Gesperrtes Magtec (nur im Test) trägt keinen Betrag und damit keinen Zusatz.

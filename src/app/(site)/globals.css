@@ -644,8 +644,9 @@ header a[aria-label$='Startseite'] > span {
   }
 
   /* Tabellen auf schmalen Geräten horizontal scrollbar halten */
+  /* `relative`: Unsichtbarer Vorlesetext (`sr-only`) in einer Zelle ragt sonst aus dem Rollbereich und verbreitert am Telefon die ganze Seite. */
   .table-scroll {
-    @apply w-full overflow-x-auto -mx-rand px-rand sm:mx-0 sm:px-0;
+    @apply relative w-full overflow-x-auto -mx-rand px-rand sm:mx-0 sm:px-0;
   }
 }
 

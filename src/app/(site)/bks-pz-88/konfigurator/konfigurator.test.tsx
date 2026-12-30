@@ -251,10 +251,10 @@ describe('Gefahrenfunktion (REQ-23)', () => {
     expect(text()).toContain('Beidseitig ist bei 27 mm technisch nicht möglich.');
 
     // Zurück auf beidseitig: 27 mm hat niemand gewählt, darum ist A neu zu wählen, und das steht da.
-    expect(text()).toContain('Wir haben Ihre Maße auf 27/31 mm geändert, weil es 31/31 mm in dieser Ausführung nicht gibt.');
+    expect(text()).toContain('Außenmaß A ist bei dieser Ausführung immer 27 mm, nicht 31 mm.');
     klicken(radio('doppel-gf-beidseitig'));
     expect([feld<HTMLSelectElement>('Außenmaß A').value, feld<HTMLSelectElement>('Innenmaß B').value]).toEqual(['', '31']);
-    expect(text()).toContain('Bitte wählen Sie Maß A neu: 27 mm waren in der bisherigen Ausführung fest.');
+    expect(text()).toContain('Bitte wählen Sie Außenmaß A neu: 27 mm passt nicht zu dieser Auswahl.');
   });
 
   it('auch als Sondermaß eingetippt geht 27 mm beidseitig nicht weiter', () => {

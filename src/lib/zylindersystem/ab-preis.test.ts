@@ -6,7 +6,7 @@ import { ladeAbusMagtec } from '@/lib/abus-magtec/laden';
 import { ladeBksPz88 } from '@/lib/bks-pz88/laden';
 
 import { abBestellung, aussenAufpreisCents, innenAufpreisCents, mitKleinstenMassen } from './ab-preis';
-import { abPreisCents, aussenMasse, ausfuehrungVon, innenMasseZu, neuerZylinder, preisAufstellung, stueckpreisCents } from './kern';
+import { abPreisCents, ausfuehrungVon, neuerZylinder, preisAufstellung, stueckpreisCents } from './kern';
 import { NACHRICHT_ZEILEN, auswahlZeilen } from './mengen-nachricht';
 import type { SystemZylinder, ZylinderSystemDaten } from './typen';
 
@@ -34,7 +34,7 @@ describe('Summe „ab …“ vor der Maßwahl', () => {
 
   it('füllt nur die leeren Stellen und lässt vollständige Zylinder, wie sie sind', () => {
     expect(mitKleinstenMassen(pz88, zylinder('knauf', 0, 45))).toMatchObject({ aussenMm: 27, innenMm: 45 });
-    expect(mitKleinstenMassen(magtec, zylinder('doppel-ng', 28, 0))).toMatchObject({ aussenMm: 28, innenMm: 32 });
+    expect(mitKleinstenMassen(magtec, zylinder('doppel-ng', 45, 0))).toMatchObject({ aussenMm: 45, innenMm: 30 });
     expect(mitKleinstenMassen(magtec, zylinder('halb', 0))).toEqual({ ...zylinder('halb', 0), aussenMm: 30 });
     const fertig = zylinder('doppel-ng', 35, 40);
     expect(mitKleinstenMassen(magtec, fertig)).toBe(fertig);
@@ -48,7 +48,7 @@ describe('Aufpreis je Maß', () => {
     for (const a of daten.ausfuehrungen) {
       for (const aussenMm of a.aussenMm) {
         for (const innenMm of a.innenMm ?? [undefined]) {
-          const aufpreis = aussenAufpreisCents(daten, a, aussenMm)! + (innenMm === undefined ? 0 : innenAufpreisCents(daten, a, aussenMm, innenMm)!);
+          const aufpreis = aussenAufpreisCents(daten, a, aussenMm)! + (innenMm === undefined ? 0 : innenAufpreisCents(daten, a, innenMm)!);
           expect(abPreisCents(daten, a) + aufpreis, `${a.id} ${aussenMm}/${innenMm}`).toBe(stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm, innenMm }));
         }
       }
@@ -57,17 +57,11 @@ describe('Aufpreis je Maß', () => {
     }
   });
 
-  it('verkürzte Paare ohne Preis: außen und innen „Preis auf Anfrage“, mit Preis eine Zahl', () => {
+  it('ein Maß außerhalb der Liste hat keinen Aufpreis, sondern „Preis auf Anfrage“', () => {
     const ng = ausfuehrungVon(magtec, 'doppel-ng')!;
-    expect(aussenMasse(ng)[0]).toBe(28);
     expect(aussenAufpreisCents(magtec, ng, 28)).toBeNull();
-    for (const innenMm of innenMasseZu(ng, 28)) expect(innenAufpreisCents(magtec, ng, 28, innenMm)).toBeNull();
-    // Solange außen noch leer ist, rechnet innen mit dem kleinsten Listenmaß.
-    expect(innenAufpreisCents(magtec, ng, 0, 40)).toBe(800);
-
-    const mitPreis = { ...magtec, ausfuehrungen: magtec.ausfuehrungen.map((a) => (a.id === 'doppel-ng' ? { ...a, kurzmasse: [{ aussenMm: 28, innenMm: 32, preisCents: 7000 }, { aussenMm: 28, innenMm: 37, preisCents: 7500 }] } : a)) };
-    const a = ausfuehrungVon(mitPreis, 'doppel-ng')!;
-    expect(abPreisCents(mitPreis, a) + aussenAufpreisCents(mitPreis, a, 28)! + innenAufpreisCents(mitPreis, a, 28, 37)!).toBe(7500);
+    expect(innenAufpreisCents(magtec, ng, 75)).toBeNull();
+    expect(innenAufpreisCents(magtec, ng, 40)).toBe(780);
   });
 });
 

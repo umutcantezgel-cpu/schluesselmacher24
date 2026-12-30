@@ -62,8 +62,8 @@ export const BILDSTELLEN = [
   { schluessel: 'gleichschliessend-stifte', seite: 'Gleichschließende Zylinder', lage: 'Grundprinzip, unten', motiv: 'Schnitt durch den Zylinder, der Schlüssel richtet die Stifte aus', format: '16/9', art: 'zeichnung' },
   { schluessel: 'bks-pz-88-kopf', seite: 'BKS PZ 88', lage: 'Kopf', motiv: 'Profilzylinder mit Außenmaß A und Innenmaß B', format: '16/9', art: 'zeichnung' },
   { schluessel: 'bks-pz-88-produkt', seite: 'BKS PZ 88, Warenkorb', lage: 'Ausführung', motiv: 'BKS PZ 88 Doppelzylinder mit Schlüssel, Seitenansicht; nur ein eigenes Foto des gelieferten Zylinders', format: '4/3', art: 'foto' },
-  { schluessel: 'abus-magtec-kopf', seite: 'ABUS Magtec.1500', lage: 'Kopf', motiv: 'Profilzylinder mit Außenmaß A und Innenmaß B', format: '16/9', art: 'zeichnung' },
-  { schluessel: 'abus-magtec-produkt', seite: 'ABUS Magtec.1500, Warenkorb', lage: 'Ausführung', motiv: 'ABUS Magtec.1500 Doppelzylinder mit Schlüssel, Seitenansicht; nur ein eigenes Foto oder ein Herstellerfoto mit Nutzungsrecht', format: '4/3', art: 'foto' },
+  { schluessel: 'abus-magtec-kopf', seite: 'ABUS Magtec', lage: 'Kopf', motiv: 'Profilzylinder mit Außenmaß A und Innenmaß B', format: '16/9', art: 'zeichnung' },
+  { schluessel: 'abus-magtec-produkt', seite: 'ABUS Magtec, Warenkorb', lage: 'Ausführung', motiv: 'ABUS Magtec Doppelzylinder mit Schlüssel, Seitenansicht; nur ein eigenes Foto oder ein Herstellerfoto mit Nutzungsrecht', format: '4/3', art: 'foto' },
   { schluessel: 'warenkorb-gleichschliessend', seite: 'Warenkorb', lage: 'Position gleichschließende Zylinder', motiv: 'Satz gleichschließender Zylinder mit gemeinsamen Schlüsseln', format: '1/1', art: 'foto' },
 
   { schluessel: 'schliessanlagen-kopf', seite: 'Schließanlagen', lage: 'Kopf', motiv: 'Schließplan auf dem Tisch neben sortierten Profilzylindern', format: '16/9', art: 'foto' },

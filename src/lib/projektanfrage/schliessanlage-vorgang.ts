@@ -5,12 +5,13 @@
 
 import { z } from 'zod';
 
+import { ABUS_MODELLE, type AbusModellId } from '../abus/systeme';
 import { measureOptions } from '../cylinder-rules';
 import { EBENE_TEXT } from '../konfigurator/schliessplan';
 import type { SchliessplanSchnappschuss } from '../konfigurator/vorgang';
 import type { ContactDetails, CylinderCatalog, SummarySection, UploadRef } from '../types';
+import { DETAIL_HOECHSTENS, bauformenFuer, fotoHilft, istProfilzylinder, systemName, type SystemWahl } from './schliessanlage-abus';
 import {
-  DESIRED_SYSTEM_LABELS,
   INITIAL,
   KEIN_PAUSCHALPREIS,
   OBJEKTARTEN,
@@ -27,7 +28,7 @@ import {
 } from './schliessanlage-daten';
 import { bksInnen27, masseGueltig, type PlanDaten } from './schliessanlage-plan';
 import { PRUEFSCHRITTE, buildPayloadBase, recommend, validateStep } from './schliessanlage-regeln';
-import { beschriftung, buildSummary, gefahrenfunktionText, masseText, planTabelle, stueckText } from './schliessanlage-zusammenfassung';
+import { buildSummary, planTabelle, tuerPosition } from './schliessanlage-zusammenfassung';
 
 /** Bauformen der Schließanlage: aktive Formen des Zylinderkatalogs ohne Preise, dazu das Vorhangschloss (REQ-43e). */
 export function bauformenAusKatalog(katalog: Pick<CylinderCatalog, 'forms'>): DoorTypeOption[] {
@@ -57,18 +58,25 @@ const tuerSchema = z.object({
   uid: kennung,
   label: text(120),
   type: text(80),
-  measureA: text(3),
-  measureB: text(3),
+  measureA: text(5),
+  measureB: text(5),
   gefahrenfunktion: z.boolean(),
   qty: zahl(500),
   note: text(300),
+  // Fehlt bei Zylindern und in älteren Vorgängen (A-202).
+  details: z.record(z.string().max(40), text(DETAIL_HOECHSTENS)).optional(),
 });
+
+const MODELL_WERTE = ABUS_MODELLE.map((m) => m.id) as [AbusModellId, ...AbusModellId[]];
 
 /** Form der Angaben aus dem Browser; Grenzen wie in den Feldern des Konfigurators. Unbekannte Felder fallen weg. */
 export const projektSchema = z.object({
   customerType: z.enum(['', 'privat', 'unternehmen', 'hausverwaltung', 'oeffentlich', 'mehrere-liegenschaften', 'organisation']),
   organisation: text(200),
   desiredSystem: z.enum(['', 'bks', 'abus', 'offen']),
+  // Vorgaben, damit ältere Vorgänge ohne Modell und Teile lesbar bleiben (A-202).
+  abusModell: z.enum(['', ...MODELL_WERTE]).default(''),
+  bauart: z.enum(['', 'kompakt', 'modular']).default(''),
   objektart: z.enum(['', ...OBJEKTART_WERTE]),
   objektartAnders: text(200),
   standort: text(200),
@@ -90,6 +98,8 @@ export const projektSchema = z.object({
   expansionHorizon: z.enum(['', 'keine', 'absehbar', 'wahrscheinlich', 'offen']),
   expansionNote: text(2000),
   doors: z.array(tuerSchema).min(1).max(TUEREN_HOECHSTENS),
+  teile: z.array(z.string().max(40)).max(10).default([]),
+  teileHinweis: text(1000).default(''),
   groups: z.array(z.object({ uid: kennung, name: text(120), schluessel: zahl(2000) })).min(1).max(SCHLUESSEL_HOECHSTENS),
   access: z.record(z.string().max(80), z.array(z.string().max(80)).max(TUEREN_HOECHSTENS)).default({}),
   installation: z.enum(['', 'ja', 'nein', 'unklar']),
@@ -99,19 +109,28 @@ export const projektSchema = z.object({
   consent: z.literal(true),
 });
 
-/** Arten der Dateien, die dieser Konfigurator schickt; andere lehnt der Server ab (Fotos der Türen: REQ-43j). */
-const ERLAUBTE_ARTEN = new Set<UploadRef['category']>(['dokument', 'grundriss']);
+/**
+ * Arten der Dateien, die dieser Konfigurator schickt; andere lehnt der Server ab. Fotos fragt er nur zu Schlössern und
+ * Sonderformen ab, bei denen sie helfen (A-202), nie zu Türen und Zylindern (REQ-43j).
+ */
+const artErlaubt = (art: UploadRef['category'], d: Pick<ProjectData, 'doors'>) =>
+  art === 'dokument' || art === 'grundriss' || (art === 'objektfoto' && fotoHilft(d.doors));
 
 const eindeutig = (eintraege: Array<{ uid: string }>) => new Set(eintraege.map((x) => x.uid)).size === eintraege.length;
 
 /**
- * Bauformen aus der Liste, Maße aus der Liste der Bauform, bei BKS kein 27 mm innen (E-05), eindeutige Kennungen
- * (sonst ist die Matrix es nicht).
+ * Bauformen passend zu Marke und Modell, Maße aus der Liste der Bauform, bei BKS kein 27 mm innen (E-05), eindeutige
+ * Kennungen (sonst ist die Matrix es nicht). Bei ABUS sind auch andere Maße erlaubt, geprüft in `validateStep`.
  */
-function planGueltig(d: PlanDaten & Pick<ProjectData, 'desiredSystem'>, bauformen: DoorTypeOption[]): boolean {
+function planGueltig(d: PlanDaten & SystemWahl, katalog: DoorTypeOption[]): boolean {
+  const bauformen = bauformenFuer(d, katalog);
   const bekannt = new Set(['', ...bauformen.map((form) => form.id)]);
+  const massErlaubt = (door: PlanDaten['doors'][number]) =>
+    d.desiredSystem === 'abus' && istProfilzylinder(door.type)
+      ? true
+      : masseGueltig(door, bauformen) && !bksInnen27(d.desiredSystem, door.measureB);
   return (
-    d.doors.every((door) => bekannt.has(door.type) && masseGueltig(door, bauformen) && !bksInnen27(d.desiredSystem, door.measureB))
+    d.doors.every((door) => bekannt.has(door.type) && massErlaubt(door))
     && eindeutig(d.doors)
     && eindeutig(d.groups)
   );
@@ -147,7 +166,7 @@ export function schliessanlageVorgang(
 ): ProjektVorgang {
   const form = projektSchema.safeParse(payload);
   if (!form.success) return { ok: false };
-  if (uploads.some((u) => !ERLAUBTE_ARTEN.has(u.category))) return { ok: false };
+  if (uploads.some((u) => !artErlaubt(u.category, form.data))) return { ok: false };
   if (!planGueltig(form.data, doorTypes)) return { ok: false };
 
   const d = buildPayloadBase({ ...form.data, contact });
@@ -161,8 +180,8 @@ export function schliessanlageVorgang(
       quelle: SCHLIESSANLAGE_QUELLE,
       ...d,
       // Bezeichnungen der gewählten Bauformen zum Zeitpunkt der Anfrage (wie der Planer-Schnappschuss).
-      bauformen: Object.fromEntries(doorTypes.filter((t) => verwendet.has(t.id)).map((t) => [t.id, t.label])),
-      gewuenschtesSystem: beschriftung(DESIRED_SYSTEM_LABELS, d.desiredSystem),
+      bauformen: Object.fromEntries(bauformenFuer(d, doorTypes).filter((t) => verwendet.has(t.id)).map((t) => [t.id, t.label])),
+      gewuenschtesSystem: systemName(d),
       empfehlung: rec.system,
       empfehlungBegruendung: rec.reasons,
       lieferprofil,
@@ -176,13 +195,13 @@ export function schliessanlageVorgang(
    ========================================================================== */
 
 /** Nur die Angaben des Plans: keine Kontaktdaten, keine Freitexte zu Objekt und Service. */
-const planSchema = projektSchema.pick({ desiredSystem: true, groups: true, access: true }).extend({
+const planSchema = projektSchema.pick({ desiredSystem: true, abusModell: true, groups: true, access: true }).extend({
   doors: z.array(tuerSchema.omit({ note: true })).min(1).max(TUEREN_HOECHSTENS),
 });
 
 /** Schnappschuss des Schließplans für das PDF-Blatt: Türen und Schlüssel nummeriert, Matrix als Türnummern je Schlüssel. */
 export function projektSchnappschuss(
-  d: PlanDaten & Pick<ProjectData, 'desiredSystem'>,
+  d: PlanDaten & SystemWahl,
   bauformen: Pick<DoorTypeOption, 'id' | 'label'>[],
   jetzt = new Date(),
 ): SchliessplanSchnappschuss {
@@ -190,15 +209,18 @@ export function projektSchnappschuss(
   return {
     version: 1,
     erstellt: jetzt.toISOString(),
-    system: beschriftung(DESIRED_SYSTEM_LABELS, d.desiredSystem),
-    tueren: d.doors.map((door, index) => ({
-      nr: index + 1,
-      id: String(index + 1),
-      bezeichnung: door.qty === 1 ? plan.tueren[index] : `${plan.tueren[index]} (${stueckText(door.qty)})`,
-      bauform: bauformen.find((form) => form.id === door.type)?.label ?? 'Bauform offen',
-      masse: masseText(door),
-      ...(door.gefahrenfunktion ? { funktion: gefahrenfunktionText(door, d.desiredSystem) } : {}),
-    })),
+    system: systemName(d) || undefined,
+    tueren: d.doors.map((door, index) => {
+      const position = tuerPosition(door, d, bauformen);
+      return {
+        nr: index + 1,
+        id: String(index + 1),
+        bezeichnung: door.qty === 1 ? plan.tueren[index] : `${plan.tueren[index]} (${position.anzahl})`,
+        bauform: [position.bauform, position.system].filter(Boolean).join(', '),
+        masse: position.masse,
+        ...(position.merkmale.length ? { funktion: position.merkmale.join(', ') } : {}),
+      };
+    }),
     schluessel: plan.schluessel.map((schluessel, index) => ({
       nr: index + 1,
       id: String(index + 1),

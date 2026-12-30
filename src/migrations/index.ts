@@ -40,6 +40,7 @@ import * as migration_20261213_195951_firma_whatsapp from './20261213_195951_fir
 import * as migration_20261222_005511_schluesselprofil from './20261222_005511_schluesselprofil';
 import * as migration_20261222_054546_kundenkonto from './20261222_054546_kundenkonto';
 import * as migration_20261222_055942_vorgang_nachweis from './20261222_055942_vorgang_nachweis';
+import * as migration_20261230_144432_magtec_modelle from './20261230_144432_magtec_modelle';
 
 export const migrations = [
   {
@@ -251,5 +252,10 @@ export const migrations = [
     up: migration_20261222_055942_vorgang_nachweis.up,
     down: migration_20261222_055942_vorgang_nachweis.down,
     name: '20261222_055942_vorgang_nachweis',
+  },
+  {
+    up: migration_20261230_144432_magtec_modelle.up,
+    down: migration_20261230_144432_magtec_modelle.down,
+    name: '20261230_144432_magtec_modelle',
   },
 ];

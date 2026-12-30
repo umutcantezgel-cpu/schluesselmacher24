@@ -27,6 +27,7 @@ import {
   type Objektart,
   type ProjectData,
 } from '@/lib/projektanfrage/schliessanlage-daten';
+import { fotoHilft } from '@/lib/projektanfrage/schliessanlage-abus';
 import { buildPayloadBase, gesperrtHinweis, recommend, validateStep } from '@/lib/projektanfrage/schliessanlage-regeln';
 import { buildSummary } from '@/lib/projektanfrage/schliessanlage-zusammenfassung';
 
@@ -87,12 +88,16 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
   // dem Browser lassen sich nach einem Neuladen nicht wiederherstellen.
   const [planFiles, setPlanFiles] = useState<PickedFile[]>([]);
   const [skizzen, setSkizzen] = useState<PickedFile[]>([]);
+  const [fotos, setFotos] = useState<PickedFile[]>([]);
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ reference: string; notices: string[] } | null>(null);
 
   const d = flow.data;
+  // Fotos nur zu Schlössern und Sonderformen, bei denen sie helfen (A-202); fällt die Position weg, gehen sie nicht mit.
+  const mitFotos = fotoHilft(d.doors);
+  const gueltigeFotos = useMemo(() => (mitFotos ? fotos : []), [mitFotos, fotos]);
   const recommendation = useMemo(() => recommend(d), [d]);
   // Dieselbe Zusammenfassung baut der Server beim Absenden aus den geprüften Angaben (B28-OBJEKT-01).
   const summary = useMemo(
@@ -103,11 +108,12 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
         [
           ...planFiles.map((file) => ({ name: file.name, category: 'dokument' as const })),
           ...skizzen.map((file) => ({ name: file.name, category: 'grundriss' as const })),
+          ...gueltigeFotos.map((file) => ({ name: file.name, category: 'objektfoto' as const })),
         ],
         recommendation,
         lieferprofil,
       ),
-    [d, doorTypes, planFiles, skizzen, recommendation, lieferprofil],
+    [d, doorTypes, planFiles, skizzen, gueltigeFotos, recommendation, lieferprofil],
   );
 
   async function handleSubmit() {
@@ -119,6 +125,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
     const uploads: Array<Omit<UploadRef, 'id' | 'uploadedAt'>> = [
       ...planFiles.map((file) => alsUpload(file, 'dokument')),
       ...skizzen.map((file) => alsUpload(file, 'grundriss')),
+      ...gueltigeFotos.map((file) => alsUpload(file, 'objektfoto')),
     ];
 
     try {
@@ -179,7 +186,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
       onSubmit={handleSubmit}
       submitting={submitting}
       blockedHint={gesperrtHinweis(d, stepId)}
-      ungesichert={planFiles.length > 0 || skizzen.length > 0}
+      ungesichert={planFiles.length > 0 || skizzen.length > 0 || gueltigeFotos.length > 0}
       mitDateien
     >
       {error && <AbsendeFehler fehler={error} hilfe={hilfe} titel="Das Absenden hat nicht geklappt" />}
@@ -212,7 +219,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
       {stepId === 'kundentyp' && (
         <div className="space-y-6">
           <AufmassHinweis position="anfang" />
-          <SchrittKundentyp flow={flow} lieferprofil={lieferprofil} />
+          <SchrittKundentyp flow={flow} doorTypes={doorTypes} lieferprofil={lieferprofil} />
         </div>
       )}
       {stepId === 'objekt' && <SchrittObjekt flow={flow} bildstellen={bildstellen} />}
@@ -228,14 +235,21 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
       {stepId === 'berechtigungen' && <SchrittBerechtigungen flow={flow} bildstellen={bildstellen} />}
       {stepId === 'dokumente' && (
         <div className="grid gap-6">
-          <SchrittUnterlagen planFiles={planFiles} onPlanFiles={setPlanFiles} skizzen={skizzen} onSkizzen={setSkizzen} />
+          <SchrittUnterlagen
+            planFiles={planFiles}
+            onPlanFiles={setPlanFiles}
+            skizzen={skizzen}
+            onSkizzen={setSkizzen}
+            fotos={mitFotos ? fotos : undefined}
+            onFotos={setFotos}
+          />
           <HilfeBlock hilfe={hilfe} stelle="unterlagen" titel="Unsicher, was Sie hochladen sollen?" spaeter mitDateien />
         </div>
       )}
       {stepId === 'service' && <SchrittService flow={flow} anfahrt={anfahrt} />}
       {stepId === 'abschluss' && (
         <div className="space-y-6">
-          <SchrittAbschluss flow={flow} recommendation={recommendation} summary={summary} />
+          <SchrittAbschluss flow={flow} doorTypes={doorTypes} recommendation={recommendation} summary={summary} />
           <AufmassHinweis position="ende" />
         </div>
       )}

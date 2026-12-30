@@ -1,7 +1,7 @@
 /* ==========================================================================
    Zylindersysteme nach Maß (Pakete B28-PZ88-01, B28-MAGTEC-01): gemeinsame Typen.
 
-   BKS PZ 88 und ABUS Magtec.1500 teilen Prüfung, Preisaufstellung und Ausgabe. Was die Systeme
+   BKS PZ 88 und ABUS Magtec teilen Prüfung, Preisaufstellung und Ausgabe. Was die Systeme
    unterscheidet, steht in den Daten (Maßlisten, Grundpreise, Stufe, Schlüsselzahlen, Preis je
    weiterem Schlüssel, Sicherungskarte) und im Profil (Wortlaut, Kennungen, Bestellpositionen).
    Reine Typen, ohne Laufzeitcode: im Browser und auf dem Server nutzbar. Hier steht keine Zahl.
@@ -13,6 +13,8 @@ export type SystemBauform = 'doppelzylinder' | 'knaufzylinder' | 'halbzylinder';
 export interface SystemRegeln {
   doppelzylinderCents: number;
   gefahrenfunktionAufpreisCents: number;
+  /** Aufpreis der Freilaufkupplung am Doppelzylinder, statt der Gefahrenfunktion; fehlt, wo es sie nicht gibt. */
+  freilaufAufpreisCents?: number;
   knaufzylinderCents: number;
   halbzylinderCents: number;
   /** Zuschlag je Verlängerungsstufe und Seite. */
@@ -50,19 +52,36 @@ export interface SystemAusfuehrung {
   aussenMm: number[];
   /** Wählbare Innenmaße in mm; fehlt beim Halbzylinder (nur ein Maß). Beim Knaufzylinder die Knaufseite. */
   innenMm?: number[];
-  /** Verkürzte Zylinder als feste Paare, zusätzlich zu den Listen (REQ-24); nur so bestellbar wie eingetragen. */
-  kurzmasse?: SystemKurzmass[];
   /** Halbzylinder mit fester zweiter Seite (nicht wählbar, ohne Zuschlag), etwa 10 mm. */
   festesInnenMm?: number;
   /** Doppelzylinder mit Gefahrenfunktion: Aufpreis aus den Regeln. */
   gefahrenfunktionAufpreis?: boolean;
+  /** Doppelzylinder mit Freilaufkupplung: Aufpreis aus den Regeln. */
+  freilaufAufpreis?: boolean;
+  /** Jedes ganze Maß ab hier, das nicht in der Liste steht, geht als Sondermaß; sonst nur längere als die Liste (A-202). */
+  sondermassAbMm?: number;
 }
 
-/** Ein verkürzter Zylinder, etwa 28/32 mm. Ohne `preisCents` nur mit „Preis auf Anfrage“ (kein erfundener Preis, G9). */
-export interface SystemKurzmass {
-  aussenMm: number;
-  innenMm: number;
-  preisCents?: number;
+/** Ein Modell eines Systems (A-202), etwa „ABUS Magtec 2500“: eigener Name und eigene Grundpreise, sonst alles gleich. */
+export interface SystemModell {
+  id: string;
+  name: string;
+  /** Technischer Unterschied in Stichworten. */
+  technik: string;
+  /** Präfix der Variantenkennung; ohne Angabe gilt das des Systems. */
+  kennungPraefix?: string;
+  regeln: Pick<SystemRegeln, 'doppelzylinderCents' | 'knaufzylinderCents' | 'halbzylinderCents'>;
+}
+
+/** Vorhängeschloss, das mit derselben Schließung angefragt wird (A-202). Ohne Preis: Es geht nur als Anfrage. */
+export interface SystemSchlossAngebot {
+  id: string;
+  titel: string;
+  /** Lieferumfang in einem Satz. */
+  umfang: string;
+  masse: { label: string; wert: string }[];
+  /** Kennungen der Modelle, zu denen es passt. */
+  modelle: string[];
 }
 
 /**
@@ -153,6 +172,10 @@ export interface ZylinderSystemDaten {
   ausfuehrungen: SystemAusfuehrung[];
   hinweise: SystemHinweise;
   zubehoer?: SystemZubehoer;
+  /** Modelle des Systems, das erste gilt ohne Wahl; `fuerModell` (`modell.ts`) legt Name und Preise fest. */
+  modelle?: SystemModell[];
+  /** Vorhängeschlösser für die gemeinsame Schließung, für alle Modelle zusammen. */
+  schloesser?: SystemSchlossAngebot[];
   profil: SystemProfil;
 }
 
@@ -191,12 +214,28 @@ export interface SystemGruppe {
   /** Alle Schlüssel der Schließung: die enthaltenen aller Zylinder und die zusätzlichen. */
   schluessel: number;
   zylinder: SystemZylinder[];
+  /** Vorhängeschlösser zur selben Schließung; ohne Schlüssel und immer mit Preis auf Anfrage. */
+  schloesser?: SystemSchloss[];
+}
+
+/** Ein Vorhängeschloss in einer Schließung, eigene Position ohne Zylinderlänge (A-202). */
+export interface SystemSchloss {
+  uid: string;
+  /** Kennung aus `ZylinderSystemDaten.schloesser`. */
+  artikel: string;
+  /** Freiwilliger Einsatzort, etwa „Hoftor“. */
+  tuer?: string;
+  menge: number;
 }
 
 /** `sperr` trägt genau eine Gruppe (REQ-29); die Liste bleibt, damit gespeicherte Warenkörbe lesbar sind. */
-export type SystemBestellung =
+export type SystemBestellung = {
+  /** Kennung des Modells; fehlt in Bestellungen von vor A-202, dann gilt das erste Modell des Systems. */
+  modell?: string;
+} & (
   | { weg: 'einzel'; zylinder: SystemEinzelZylinder[] }
-  | { weg: 'sperr'; gruppen: SystemGruppe[] };
+  | { weg: 'sperr'; gruppen: SystemGruppe[] }
+);
 
 /** Eine Zeile der Aufstellung: Bezeichnung und Angabe. */
 export interface SystemZeile {

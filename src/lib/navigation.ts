@@ -415,7 +415,7 @@ const GRUPPEN_AUFBAU: ReadonlyArray<{
 ];
 
 /* ==========================================================================
-   Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 stehen in der Gruppe „Gleichschließende Zylinder“
+   Kaufwege im Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec stehen in der Gruppe „Gleichschließende Zylinder“
    nur, wenn sie gerade als Kaufkarte erscheinen. Die Bedingungen prüft `menueKaufwege()` im Kaufabschnitt
    (src/components/shop/zylinder-kauf-abschnitt.tsx); das Layout reicht das Ergebnis hierher. Ohne Angabe
    bleibt das Menü wie bisher (kein Versprechen ohne Kaufkarte, R4).
@@ -425,11 +425,11 @@ const GRUPPEN_AUFBAU: ReadonlyArray<{
 export interface MenueKaufwege {
   /** BKS PZ 88 mit freigegebenen Preisen bei sichtbarer Zylinder-Kategorie. */
   bks: boolean;
-  /** ABUS Magtec.1500 mit freigegebenen Preisen (A-121); fehlt die Angabe, steht es nicht im Menü. */
+  /** ABUS Magtec mit freigegebenen Preisen (A-121); fehlt die Angabe, steht es nicht im Menü. */
   magtec?: boolean;
 }
 
-/** Systemseite ABUS Magtec.1500 mit Einzelschließung und Sperrschließung (mit Sicherungskarte, REQ-22). */
+/** Systemseite ABUS Magtec mit Einzelschließung und Sperrschließung (mit Sicherungskarte, REQ-22). */
 export const ABUS_MAGTEC_HREF = '/abus-magtec';
 
 /** Systemseite BKS PZ 88 mit Einzel- und Gleichschließung (ohne Sicherungskarte, REQ-22). */
@@ -440,7 +440,7 @@ export function kaufSpalte(kauf: MenueKaufwege | undefined): NavColumn | null {
   if (!kauf) return null;
   const links: NavLink[] = [
     ...(kauf.bks ? [{ href: BKS_PZ88_HREF, label: 'BKS PZ 88', description: 'Einzeln oder gleichschließend' }] : []),
-    ...(kauf.magtec ? [{ href: ABUS_MAGTEC_HREF, label: 'ABUS Magtec.1500', description: 'Einzeln oder als Sperrschließung' }] : []),
+    ...(kauf.magtec ? [{ href: ABUS_MAGTEC_HREF, label: 'ABUS Magtec', description: 'Einzeln oder als Sperrschließung' }] : []),
   ];
   return links.length > 0 ? { title: 'Direkt bestellen', links } : null;
 }

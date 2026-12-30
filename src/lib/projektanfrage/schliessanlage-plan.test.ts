@@ -23,7 +23,6 @@ import {
   lieferZeilen,
   lieferprofilAus,
   listenLeer,
-  markeWechsel,
   masseFuer,
   masseInnenFuer,
   masseText,
@@ -37,6 +36,7 @@ import {
   profilHinweis,
   projektSchnappschuss,
   recommend,
+  systemWechsel,
   tuerenFuerWohnungen,
   validateStep,
   wohnungenHinweis,
@@ -149,13 +149,14 @@ describe('Bauform, Maß und Gefahrenfunktion (REQ-43e, REQ-43f)', () => {
     expect(masseFuer(BAUFORMEN, '')).toEqual(BAUFORMEN[0]);
     const tuer = { ...neueTuer('t', 'Haustür'), type: 'doppelzylinder', measureA: '70', measureB: '35', gefahrenfunktion: true };
     expect(bauformWechsel(tuer, 'knaufzylinder', BAUFORMEN)).toEqual({ type: 'knaufzylinder', measureA: '70', measureB: '35', gefahrenfunktion: false });
+    // Halbzylinder im Katalog nur bis 65 mm und ohne zweite Seite.
     expect(bauformWechsel(tuer, 'halbzylinder', BAUFORMEN)).toEqual({ type: 'halbzylinder', measureA: '', measureB: '', gefahrenfunktion: false });
   });
 
   it('nennt Maße in Worten, die auch halb gemessen stimmen', () => {
     const tuer = neueTuer('t');
     expect(masseText(tuer)).toBe('Maß noch nicht gemessen');
-    expect(masseText({ ...tuer, measureA: '30', measureB: '35' })).toBe('30 / 35 mm');
+    expect(masseText({ ...tuer, measureA: '30', measureB: '35' })).toBe('außen 30 / innen 35 mm');
     expect(masseText({ ...tuer, type: 'halbzylinder', measureA: '30' })).toBe('außen 30 mm');
     expect(masseText({ ...tuer, type: 'vorhangschloss' })).toBe('Größe klären wir im Angebot');
   });
@@ -176,22 +177,22 @@ describe('Bauform, Maß und Gefahrenfunktion (REQ-43e, REQ-43f)', () => {
     expect(masseInnenFuer('abus', [27, 30, 35])).toEqual([27, 30, 35]);
   });
 
-  it('leert beim Wechsel zu BKS nur das Maß 27 mm innen und zählt die Türen (E-05)', () => {
+  it('leert beim Wechsel zu BKS nur das Maß 27 mm innen und nennt die Türen (E-05)', () => {
     const doors = [
       { ...neueTuer('a', 'A'), measureA: '27', measureB: '27' },
       { ...neueTuer('b', 'B'), measureA: '30', measureB: '27' },
       { ...neueTuer('c', 'C'), measureA: '30', measureB: '35' },
     ];
-    const wechsel = markeWechsel({ doors, desiredSystem: 'abus' }, 'bks');
-    expect(wechsel.geleert).toBe(2);
+    const wechsel = systemWechsel({ doors, desiredSystem: 'offen', abusModell: '' }, { desiredSystem: 'bks', abusModell: '' }, BAUFORMEN);
+    expect(wechsel.hinweise).toEqual(['A', 'B'].map((name) => `${name}: 27 mm innen gibt es bei BKS nicht. Bitte wählen Sie das Maß neu.`));
     expect(wechsel.patch.desiredSystem).toBe('bks');
     expect(wechsel.patch.doors.map((door) => [door.measureA, door.measureB])).toEqual([
       ['27', ''],
       ['30', ''],
       ['30', '35'],
     ]);
-    // Ohne Treffer bleiben die Türen unverändert, auch bei anderen Marken.
-    expect(markeWechsel({ doors, desiredSystem: 'bks' }, 'abus').patch.doors).toBe(doors);
+    // Unveränderte Türen bleiben dieselben.
+    expect(wechsel.patch.doors[2]).toBe(doors[2]);
   });
 
   it('nennt die Einschränkung auch in Worten: im Überblick und auf dem PDF-Blatt, bei anderen Marken und Maßen nicht (REQ-23)', () => {
@@ -201,14 +202,14 @@ describe('Bauform, Maß und Gefahrenfunktion (REQ-43e, REQ-43f)', () => {
       ['bks', '27', '35', einseitig],
       ['bks', '30', '35', beidseitig],
       ['bks', '27', '35', einseitig],
-      ['abus', '27', '35', beidseitig],
+      ['abus', '30', '35', beidseitig],
       ['offen', '27', '35', beidseitig],
     ];
     for (const [desiredSystem, measureA, measureB, erwartet] of faelle) {
       const d = buildPayloadBase({ ...EINGABE, desiredSystem, doors: [{ ...EINGABE.doors[0], measureA, measureB }, EINGABE.doors[1]] });
       const fall = `${desiredSystem} ${measureA}/${measureB}`;
       const tuer1 = buildSummary(d, BAUFORMEN, [], recommend(d)).find((a) => a.title === '5. Türen')!.rows[0].value;
-      expect(tuer1, fall).toContain(`· ${measureA} / ${measureB} mm · ${erwartet} · 2 Stück`);
+      expect(tuer1, fall).toContain(`· außen ${measureA} / innen ${measureB} mm · ${erwartet} · 2 Stück`);
       const blatt = schliessplanBlatt(projektSchnappschuss(d, BAUFORMEN));
       expect(blatt.abschnitte.find((a) => a.titel === 'Schließplan: Türen')!.tabelle!.zeilen[0][4], fall).toBe(erwartet);
     }
@@ -266,8 +267,8 @@ describe('Schließplan für das PDF (REQ-37)', () => {
     expect(plan.system).toBe('BKS');
     expect(plan.preis.art).toBe('angebot');
     expect(plan.tueren).toMatchObject([
-      { nr: 1, bezeichnung: 'Haustür Test (2 Stück)', bauform: 'Doppelzylinder', masse: '30 / 35 mm', funktion: 'mit Not- und Gefahrenfunktion' },
-      { nr: 2, bezeichnung: 'Keller Test (vorgemerkt, noch nicht bestellt)', bauform: 'Bauform offen', masse: 'Maß noch nicht gemessen' },
+      { nr: 1, bezeichnung: 'Haustür Test (2 Stück)', bauform: 'Doppelzylinder, BKS', masse: 'außen 30 / innen 35 mm', funktion: 'mit Not- und Gefahrenfunktion' },
+      { nr: 2, bezeichnung: 'Keller Test (vorgemerkt, noch nicht bestellt)', bauform: 'Bauform offen, BKS', masse: 'Maß noch nicht gemessen' },
     ]);
     expect(plan.schluessel).toMatchObject([
       { nr: 1, bezeichnung: 'Generalschlüssel Test', anzahl: 5, tueren: [1, 2] },
@@ -294,7 +295,7 @@ describe('Schließplan für das PDF (REQ-37)', () => {
   });
 
   it('auch der größte erlaubte Plan ergibt ein PDF', async () => {
-    const plan = projektSchnappschuss({ ...tuerenFuerWohnungen(WOHNUNGEN_HOECHSTENS), desiredSystem: 'abus' }, BAUFORMEN, JETZT);
+    const plan = projektSchnappschuss({ ...tuerenFuerWohnungen(WOHNUNGEN_HOECHSTENS), desiredSystem: 'abus', abusModell: 'magtec-1500' }, BAUFORMEN, JETZT);
     const pdf = await erzeugePdf(schliessplanBlatt(plan, { jetzt: JETZT }));
     expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
   });

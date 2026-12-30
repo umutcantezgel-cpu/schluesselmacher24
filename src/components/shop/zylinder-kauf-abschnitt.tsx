@@ -24,7 +24,7 @@ import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
  *
  * - Nur bestellbare Wege: BKS PZ 88 nur mit freigegebenen Preisen, der Konfigurator nur mit bestätigtem Grundpreis
  *   einer aktiven Bauform.
- * - ABUS Magtec.1500 (A-120): Solange `preiseBestaetigt` in den Daten falsch ist, steht seine Karte ohne Betrag mit
+ * - ABUS Magtec (A-120): Solange `preiseBestaetigt` in den Daten falsch ist, steht seine Karte ohne Betrag mit
  *   dem Satz „Preise in Abstimmung, Bestellung bald möglich.“ getrennt unter „Bald bestellbar“ und führt in den
  *   Konfigurator, der dann in der kostenlosen Anfrage endet (kein Warenkorb). Stellt die Inhaberin den Schalter um,
  *   wird sie ohne Codeänderung eine Kaufkarte mit Ab-Preis aus den Regeln. Ein Abschnitt nur aus solchen Karten
@@ -231,14 +231,14 @@ export interface Kaufdaten {
 }
 
 /**
- * Kaufwege für das Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec.1500 stehen dort nur, wenn ihre Kaufkarten
+ * Kaufwege für das Menü (A-119, V-01): BKS PZ 88 und ABUS Magtec stehen dort nur, wenn ihre Kaufkarten
  * erscheinen würden, also bei sichtbarer Zylinder-Kategorie und unter den Regeln von `kaufkarten()`. Rein.
  */
 export function menueKaufwege(daten: Pick<Kaufdaten, 'zeigen' | 'bks' | 'katalog' | 'magtec'>): MenueKaufwege {
   if (!daten.zeigen) return { bks: false, magtec: false };
   return {
     bks: kaufkarten(['bks-einzel', 'bks-sperr'], daten).length > 0,
-    // A-121: ABUS Magtec.1500 nur bestellbar, nie als Karte „Bald bestellbar“ im Menü.
+    // A-121: ABUS Magtec nur bestellbar, nie als Karte „Bald bestellbar“ im Menü.
     magtec: kaufkarten(['magtec-einzel', 'magtec-gleich'], daten).some((karte) => karte.bestellbar),
   };
 }
@@ -275,7 +275,7 @@ async function ladeMagtec(): Promise<AbusMagtecDaten | undefined> {
   }
 }
 
-/** Lädt die Daten des Kaufabschnitts; mit `magtec` auch ABUS Magtec.1500 (A-120). */
+/** Lädt die Daten des Kaufabschnitts; mit `magtec` auch ABUS Magtec (A-120). */
 export async function ladeKaufdaten(optionen: { magtec?: boolean } = {}): Promise<Kaufdaten> {
   const [kategorien, bks, katalog, fotos, magtec] = await Promise.all([
     getShopKategorien(),

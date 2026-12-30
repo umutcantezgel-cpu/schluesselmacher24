@@ -1,0 +1,66 @@
+{
+  "_quelle": "Vorgabe des Inhabers vom 30.12.2026 („Schließanlagen und Sperrschließungen, Modelle, Maße und Verkaufspreise“, Seiten 3 bis 10, und Exceltabelle, Blätter Anlagen, Vorhängeschlösser, Kurzmaße). Richtwerte: Doppelzylinder 30/30 mm in einer neuen Schließanlage, brutto; jede Anlage bekommt ein eigenes Angebot, für die modulare Ausführung bei Bravus ist der Aufpreis offen. Der Inhaber bestätigt die ABUS-Preise vor der Veröffentlichung. Sperrschließung nur mit Magtec; dort gelten die Preise aus content/abus-magtec.json. Maße der Schlösser: Seite 9 der Vorgabe. Prüfung: src/lib/abus/systeme.test.ts.",
+  "stand": "2026-12-30",
+  "modelle": [
+    { "id": "vitess-1000", "name": "Vitess 1000", "serie": "Vitess", "kuerzel": "V1L", "technik": "Intop, 6 Zuhaltungen", "richtwertCents": 4290, "sperrschliessung": false },
+    { "id": "vitess-2000", "name": "Vitess 2000", "serie": "Vitess", "kuerzel": "V2L", "technik": "Intop, bis zu 10 Zuhaltungen", "richtwertCents": 4890, "sperrschliessung": false },
+    { "id": "vitess-4000", "name": "Vitess 4000", "serie": "Vitess", "kuerzel": "V4L", "technik": "6 plus bis zu 4 Codierstifte", "richtwertCents": 5790, "sperrschliessung": false },
+    { "id": "bravus-2000", "name": "Bravus 2000", "serie": "Bravus", "kuerzel": "B2L", "technik": "Wendeschlüssel, 2 Ebenen", "richtwertCents": 5990, "sperrschliessung": false },
+    { "id": "bravus-3000", "name": "Bravus 3000", "serie": "Bravus", "kuerzel": "B3L", "technik": "Wendeschlüssel, 3 Ebenen", "richtwertCents": 6490, "sperrschliessung": false },
+    { "id": "magtec-1500", "name": "Magtec 1500", "serie": "Magtec", "kuerzel": "MT15L", "technik": "Magnet, 1 Ebene", "richtwertCents": 4290, "sperrschliessung": true },
+    { "id": "magtec-2500", "name": "Magtec 2500", "serie": "Magtec", "kuerzel": "MT25L", "technik": "Magnet, bis zu 4 Ebenen", "richtwertCents": 4990, "sperrschliessung": true }
+  ],
+  "masseMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+  "halbzylinderInnenMm": 10,
+  "kurzmasse": {
+    "serien": ["Vitess", "Bravus"],
+    "paare": [[28, 32], [28, 37], [28, 42], [28, 47]]
+  },
+  "schloesser": [
+    {
+      "id": "86ti45",
+      "name": "ABUS 86TI/45",
+      "art": "set",
+      "titel": "Vorhängeschloss 86TI/45 als Set",
+      "umfang": "Vorhängeschloss mit passendem Halbzylinder 30/10 mm. Der Halbzylinder gehört zum Set.",
+      "bestellmass": "30/10 mm im Set",
+      "masse": [
+        { "label": "Breite", "wert": "46,5 mm" },
+        { "label": "Höhe", "wert": "96,5 mm" },
+        { "label": "Tiefe", "wert": "27 mm" },
+        { "label": "Bügel Ø", "wert": "8 mm" },
+        { "label": "Lichte Weite", "wert": "26,5 mm" },
+        { "label": "Lichte Höhe", "wert": "32,5 mm" }
+      ],
+      "modelle": ["vitess-1000", "vitess-2000", "vitess-4000", "bravus-2000", "bravus-3000", "magtec-1500", "magtec-2500"]
+    },
+    {
+      "id": "480ti45",
+      "name": "ABUS TITALIUM 480-TI45",
+      "art": "schloss",
+      "titel": "Vorhängeschloss TITALIUM 480-TI45",
+      "umfang": "Komplettes Vorhängeschloss in Baugröße 45, ohne zusätzlichen Halbzylinder.",
+      "bestellmass": "Baugröße 45",
+      "masse": [
+        { "label": "Maß a", "wert": "46,7 mm" },
+        { "label": "Maß b", "wert": "82,7 mm" },
+        { "label": "Maß c", "wert": "40,4 mm" },
+        { "label": "Maß d", "wert": "24,6 mm" },
+        { "label": "Maß e", "wert": "20,5 mm" },
+        { "label": "Maß x", "wert": "28,1 mm" },
+        { "label": "Bügel Ø", "wert": "7,9 mm" }
+      ],
+      "modelle": ["vitess-1000", "magtec-1500"]
+    },
+    {
+      "id": "v83",
+      "name": "ABUS V83",
+      "art": "einsatz",
+      "titel": "Schließeinsatz V83 für die Serie 83",
+      "umfang": "Nur der Schließeinsatz, ohne Schlosskörper. Die Passung prüfen wir.",
+      "bestellmass": "Passung prüfen",
+      "masse": [],
+      "modelle": ["vitess-1000", "vitess-2000", "vitess-4000", "bravus-2000", "bravus-3000"]
+    }
+  ]
+}

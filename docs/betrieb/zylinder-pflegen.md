@@ -6,7 +6,7 @@ Drei Stellen in der Gruppe **Shop**:
 
 - **Hersteller**: die Liste aller Hersteller, mit den Bereichen, in denen sie auf der Seite erscheinen.
 - **Zylinderkatalog**: Grundwerte, Bauformen, Funktionen, Extras und die Hersteller für den Konfigurator.
-- **Zylindersysteme (PZ 88, Magtec)**: Preise, Schlüsselregeln, Ausführungen und Maße von BKS PZ 88 und ABUS Magtec.1500 (Abschnitt 9).
+- **Zylindersysteme (PZ 88, Magtec)**: Preise, Schlüsselregeln, Ausführungen und Maße von BKS PZ 88 und ABUS Magtec (Abschnitt 9).
 
 Den Zylinderkatalog speichern darf nur der Inhaber. Preise ändert nur der Inhaber oder wer von ihm einen bestätigten Preis bekommen hat.
 
@@ -116,7 +116,7 @@ Die Herstellerwahl aus dem Stamm ändert den Preis nicht. Soll ein Hersteller ei
 
 Die Seiten `/bks-pz-88` und `/abus-magtec` mit ihren Konfiguratoren (BKS PZ 88: Einzelschließung und Gleichschließung ohne Sicherungskarte; ABUS Magtec: Einzelschließung und Sperrschließung mit Sicherungskarte) rechnen nicht mit dem Zylinderkatalog, sondern mit eigenen Preisregeln. Diese stehen im Admin:
 
-**Shop › Zylindersysteme (PZ 88, Magtec)**, Reiter **BKS PZ 88** oder **ABUS Magtec.1500**.
+**Shop › Zylindersysteme (PZ 88, Magtec)**, Reiter **BKS PZ 88** oder **ABUS Magtec**.
 
 Speichern darf nur der Inhaber; das Team kann die Werte ansehen.
 
@@ -133,13 +133,14 @@ Speichern darf nur der Inhaber; das Team kann die Werte ansehen.
 | Feld | Bedeutung |
 | --- | --- |
 | **Preisstand** | Datum der Preise (JJJJ-MM-TT). Steht auf der Seite und in Anfragen. Ändern Sie Preise und lassen das Datum stehen, setzt es sich beim Speichern auf heute. Ein selbst eingetragenes Datum bleibt. |
-| **Grundpreis Doppelzylinder**, **Knaufzylinder**, **Halbzylinder** | Preis je Zylinder bei Maßen ohne Zuschlag. |
+| **Grundpreis Doppelzylinder**, **Knaufzylinder**, **Halbzylinder** | Preis je Zylinder bei Maßen ohne Zuschlag. Bei Magtec stehen die Felder zweimal, für **1500** und **2500**. Alle Aufpreise und Schlüsselregeln gelten für beide Modelle. |
 | **Aufpreis Gefahrenfunktion** (bei Magtec: **Not- und Gefahrenfunktion**) | Kommt beim Doppelzylinder mit dieser Funktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es keinen Aufpreis dafür. |
+| **Aufpreis Freilaufkupplung** (nur Magtec) | Kommt beim Doppelzylinder mit Freilaufkupplung zum Grundpreis hinzu. Freilauf und Not- und Gefahrenfunktion gibt es nur einzeln, nie zusammen. |
 | **Zuschlag je Stufe und Seite** | Ab 35 mm kommt je 5 mm über 30 mm eine Stufe hinzu, je verlängerter Seite. Beim Halbzylinder zählt nur die Schlüsselseite. |
 | **Schlüssel enthalten** | Im Preis enthaltene Schlüssel je bestelltem Zylinder, bei beiden Systemen und auch, wenn alle Zylinder mit demselben Schlüssel schließen. Beispiel: 10 gleichschließende Zylinder mit je 3 Schlüsseln bringen 30 Schlüssel mit. |
 | **Preis je weiterem Schlüssel** | Für jeden Schlüssel über die enthaltenen hinaus. |
 | **Schlüssel mindestens**, **Schlüssel höchstens** | Wählbarer Bereich, mit demselben Bezug wie „Schlüssel enthalten“. |
-| **Preise bestätigt (bestellbar)** (nur Magtec) | Ohne Haken steht auf der Seite „Preise in Abstimmung, Bestellung bald möglich“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist Magtec über Warenkorb und Kasse bestellbar. Im Bestand (`content/abus-magtec.json`) ist der Haken seit dem 09.12.2026 gesetzt (A-121). Eine schon befüllte Datenbank zieht ihn beim nächsten Update einmal nach, aber nur, wenn dort noch der alte Startwert „aus“ steht, alle übrigen Magtec-Werte dem Bestand gleichen und diese Seite seit ihrer Anlage nie gespeichert wurde (A-122). Haben Sie hier schon einmal gespeichert, bleibt Ihr Wert, und Sie setzen den Haken selbst. Sobald Sie diese Seite speichern, ändert kein Update den Haken mehr. Wer ihn entfernt, stellt Magtec wieder auf Anfrage. |
+| **Preise bestätigt (bestellbar)** (nur Magtec) | Ohne Haken steht auf der Seite „Preise in Abstimmung, Bestellung bald möglich“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist Magtec über Warenkorb und Kasse bestellbar. **Seit dem 30.12.2026 ist der Haken im Bestand (`content/abus-magtec.json`) aus:** Die neuen Preise und die Zahl der enthaltenen Schlüssel sind noch nicht bestätigt (A-202). Das erste Update mit den neuen Preisen nimmt ihn deshalb auch in der Datenbank einmal heraus. Danach setzen Sie ihn selbst, und kein Update ändert ihn mehr. Wer ihn entfernt, stellt Magtec wieder auf Anfrage. |
 | **Einzelschlüssel bei Nachbestellung** (nur Magtec) | Steht auf der Seite. Nachbestellungen laufen immer als Anfrage, nach Prüfung der Berechtigung. |
 | **Ausführungen** | Je Ausführung **Angeboten** (ja oder nein), **Außenmaße** und **Innenmaße**. |
 
@@ -152,12 +153,14 @@ So rechnet die Seite einen Zylinder: Grundpreis, beim Doppelzylinder mit Gefahre
 - Beim Halbzylinder nur **Außenmaße** (die Schlüsselseite); **Innenmaße** bleiben leer. Beim ABUS-Magtec-Halbzylinder ist die zweite Seite fest 10 mm.
 - Beim Knaufzylinder sind die **Innenmaße** die Knaufseite.
 - BKS PZ 88: 27 mm gibt es beim Doppelzylinder nur mit einseitiger Gefahrenfunktion, immer außen. Beidseitige Gefahrenfunktion ist mit 27 mm technisch nicht möglich; das Speichern lehnt einen solchen Eintrag ab.
-- ABUS Magtec: Freie Maße beginnen bei 30 mm. Die verkürzten Zylinder 28/32, 28/37, 28/42 und 28/47 (nur mit Not- und Gefahrenfunktion) sind feste Paare und stehen nicht hier, sondern in `content/abus-magtec.json`. Solange dort kein Preis steht, zeigt der Konfigurator „Preis auf Anfrage“, und die Zusammenstellung geht als kostenlose Anfrage ein. Nennen Sie dem Entwickler den Preis je Paar, sind sie sofort bestellbar.
-- Längere Maße als in der Liste trägt der Kunde als Sondermaß ein (bis 200 mm je Seite); auch das geht nur als Anfrage.
+- ABUS Magtec: Die Liste reicht von 30 bis 70 mm in Schritten von 5 mm. Verkürzte Zylinder ab 28 mm gehören zu ABUS Vitess und Bravus; dort wählt sie der Kunde im Konfigurator für Schließanlagen.
+- Jedes andere Maß trägt der Kunde unter **Anderes Maß anfragen** ein, etwa 28 mm oder 75 mm (bis 200 mm je Seite). Es bleibt genau so stehen und geht nur als Anfrage. Die Seite rundet nicht und vertauscht außen und innen nie.
 
 ### Stückzahl und Zubehör
 
-Je Zusammenstellung sind höchstens 20 Zylinder möglich; darüber bittet der Konfigurator um eine Nachricht per E-Mail oder WhatsApp. **Stulpschraube** und **Vorhängeschloss** (nur zum Halbzylinder mit 30 mm Schlüsselseite) sind Wünsche ohne Preis: Sie stehen in den Angaben der Bestellung, nicht in der Summe. Nennen Sie dem Kunden den Preis, bevor Sie liefern.
+Je Zusammenstellung sind höchstens 20 Zylinder möglich; darüber bittet der Konfigurator um eine Nachricht per E-Mail oder WhatsApp. Die **Stulpschraube** ist ein Wunsch ohne Preis: Sie steht in den Angaben der Bestellung, nicht in der Summe. Nennen Sie dem Kunden den Preis, bevor Sie liefern.
+
+**Vorhängeschlösser bei ABUS Magtec** sind eigene Positionen in der Sperrschließung: das 86TI/45 als Set mit Halbzylinder 30/10 mm (1500 und 2500) und das TITALIUM 480-TI45 (nur 1500). Sie haben noch keinen Preis. Steht ein Schloss in der Zusammenstellung, zeigt die Seite für die Zylinder eine Zwischensumme, und alles zusammen geht als kostenlose Anfrage ein. Welche Schlösser zu welchem Modell passen, steht in `content/abus-systeme.json` und ändert der Entwickler.
 
 ### Eine Ausführung abschalten
 
@@ -183,7 +186,7 @@ Jede Meldung steht am betroffenen Feld. Gespeichert wird erst, wenn alles passt.
 
 ### ABUS Magtec freigeben
 
-Vor der Freigabe Varianten, Machbarkeit und Schlüsselanzahl prüfen. Dann Haken **Preise bestätigt (bestellbar)** setzen und speichern. Zurück zur reinen Anfrage: Haken entfernen und speichern; die Preise bleiben stehen.
+Vor der Freigabe die Preise beider Modelle und die Zahl der enthaltenen Schlüssel prüfen; auf den Preistabellen von `/abus-magtec` stehen alle Beträge nebeneinander. Dann Haken **Preise bestätigt (bestellbar)** setzen und speichern. Zurück zur reinen Anfrage: Haken entfernen und speichern; die Preise bleiben stehen.
 
 ### Nach dem Speichern prüfen
 
@@ -197,4 +200,4 @@ Einige Hinweise und Fragen der Seiten nennen Zahlen im Wortlaut, etwa „drei Sc
 
 ### Was nicht hier steht
 
-Texte und Hinweise der Seiten, Lieferumfang, Servicetypen und Kürzel, Grundmaß und Stufen (30 mm, 5 mm, ab 35 mm), verkürzte Maße, Zubehör sowie neue Ausführungen stehen in `content/bks-pz88.json` und `content/abus-magtec.json` und ändert der Entwickler. Diese Dateien waren der Startwert der Preise: Beim ersten Start mit Datenbank übernimmt der Seed sie einmal. Danach gilt für Preise, Schlüsselregeln, Ausführungen und Maße das Admin; ein späteres Update überschreibt Ihre Werte nicht. Ausnahmen: der Haken „Preise bestätigt (bestellbar)“, solange diese Seite nie gespeichert wurde (siehe oben, A-122), und einmalig BKS PZ 88 nach dem Meeting vom 21.12.2026: Steht der **Preis je weiterem Schlüssel** noch auf dem alten Startwert 14,90 €, setzt ihn das nächste Update auf 7,90 €; die Ausführung ohne Gefahrenfunktion (Servicetyp 8890) entfällt. Ein Preis, den Sie danach selbst eintragen, bleibt. Läuft die Seite im Notbetrieb ohne Datenbank (JSON-Modus), gelten die Dateien.
+Texte und Hinweise der Seiten, Lieferumfang, Servicetypen und Kürzel, Grundmaß und Stufen (30 mm, 5 mm, ab 35 mm), Zubehör sowie neue Ausführungen stehen in `content/bks-pz88.json` und `content/abus-magtec.json` und ändert der Entwickler. Diese Dateien waren der Startwert der Preise: Beim ersten Start mit Datenbank übernimmt der Seed sie einmal. Danach gilt für Preise, Schlüsselregeln, Ausführungen und Maße das Admin; ein späteres Update überschreibt Ihre Werte nicht. Ausnahmen: der Haken „Preise bestätigt (bestellbar)“, solange diese Seite nie gespeichert wurde (siehe oben, A-122), und einmalig BKS PZ 88 nach dem Meeting vom 21.12.2026: Steht der **Preis je weiterem Schlüssel** noch auf dem alten Startwert 14,90 €, setzt ihn das nächste Update auf 7,90 €; die Ausführung ohne Gefahrenfunktion (Servicetyp 8890) entfällt. Ein Preis, den Sie danach selbst eintragen, bleibt. Ebenso einmalig ABUS Magtec nach dem Nachtrag vom 30.12.2026 (A-202): Beträge, die noch auf dem alten Startwert stehen, wechseln auf die neue Preisliste, dazu kommen Magtec 2500 und die Freilaufkupplung. Beträge, die Sie vorher selbst geändert haben, bleiben. Läuft die Seite im Notbetrieb ohne Datenbank (JSON-Modus), gelten die Dateien.

@@ -5,6 +5,7 @@ import {
   betragFehler,
   masseAusText,
   masseFehler,
+  magtecAbgleich,
   masseZuText,
   preisstandFehler,
   preisstandNachAenderung,
@@ -128,5 +129,57 @@ describe('Startwert-Abgleich BKS PZ 88 im Seed (REQ-23, REQ-26)', () => {
   it('entfernt nur die entfallene Ausführung ohne Gefahrenfunktion, alles andere bleibt wie gepflegt', () => {
     expect(pz88Abgleich({ schluesselPreis: 15.9, ausfuehrungen: zeilen }, start, true)).toEqual({ ausfuehrungen: [zeilen[1]] });
     expect(pz88Abgleich({ schluesselPreis: 14.9, ausfuehrungen: zeilen }, start, true)).toEqual({ schluesselPreis: 7.9, ausfuehrungen: [zeilen[1]] });
+  });
+});
+
+describe('Startwert-Abgleich ABUS Magtec (A-202)', () => {
+  const zeile = (kennung: string) => ({ kennung, angeboten: true, aussenMm: '30, 35', innenMm: '30, 35' });
+  /** Block, wie ihn der Seed vor A-202 angelegt hat, und der neue Startwert. Die Freigabe stand im Bestand an. */
+  const alt: SystemPflege = {
+    preiseBestaetigt: true,
+    preisstand: '2026-11-28',
+    doppelzylinder: 49.9,
+    knaufzylinder: 54.9,
+    halbzylinder: 39.9,
+    gefahrenfunktionAufpreis: 5,
+    verlaengerungJeStufeUndSeite: 4,
+    schluesselPreis: 9.9,
+    schluesselMin: 3,
+    freilaufAufpreis: null,
+    ausfuehrungen: [zeile('doppel-standard'), zeile('doppel-ng'), zeile('knauf')],
+  };
+  const neu: SystemPflege = {
+    preiseBestaetigt: false,
+    preisstand: '2026-12-30',
+    doppelzylinder: 44.9,
+    knaufzylinder: 49.9,
+    halbzylinder: 34.9,
+    gefahrenfunktionAufpreis: 4.9,
+    verlaengerungJeStufeUndSeite: 3.9,
+    schluesselPreis: 8.9,
+    schluesselMin: 3,
+    freilaufAufpreis: 7.9,
+    magtec2500Doppelzylinder: 49.9,
+    magtec2500Knaufzylinder: 54.9,
+    magtec2500Halbzylinder: 39.9,
+    ausfuehrungen: [zeile('doppel-standard'), zeile('doppel-ng'), zeile('doppel-freilauf'), zeile('knauf')],
+  };
+
+  it('zieht unberührte Startwerte, die neuen Felder und die neue Ausführung nach und nimmt die Freigabe heraus', () => {
+    expect({ ...alt, ...magtecAbgleich(alt, neu, true) }).toEqual(neu);
+  });
+
+  it('lässt eigene Preise, eigene Maße und den Preisstand des Inhabers stehen; die Freigabe geht trotzdem aus', () => {
+    const eigen = { ...alt, preisstand: '2026-12-10', doppelzylinder: 47, ausfuehrungen: [{ ...zeile('doppel-standard'), aussenMm: '30' }, zeile('doppel-ng'), zeile('knauf')] };
+    const ergebnis = { ...eigen, ...magtecAbgleich(eigen, neu, true) };
+    expect(ergebnis).toMatchObject({ preisstand: '2026-12-10', doppelzylinder: 47, knaufzylinder: 49.9, preiseBestaetigt: false });
+    expect(ergebnis.ausfuehrungen!.map((z) => [z.kennung, z.aussenMm])).toEqual([['doppel-standard', '30'], ['doppel-ng', '30, 35'], ['doppel-freilauf', '30, 35'], ['knauf', '30, 35']]);
+  });
+
+  it('danach gilt der Admin: weder alte Preise noch der Haken werden noch einmal angefasst', () => {
+    expect(magtecAbgleich({ ...neu, preiseBestaetigt: true, doppelzylinder: 49.9 }, neu, false)).toBeNull();
+    expect(magtecAbgleich(neu, neu, true)).toBeNull();
+    // Ist der Startbestand selbst freigegeben, bleibt der Haken.
+    expect(magtecAbgleich({ ...neu, preiseBestaetigt: true }, { ...neu, preiseBestaetigt: true }, true)).toBeNull();
   });
 });

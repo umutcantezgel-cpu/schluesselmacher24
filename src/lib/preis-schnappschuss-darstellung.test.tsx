@@ -129,7 +129,9 @@ describe('Preis-Schnappschuss der gerenderten Darstellung (8.2)', () => {
     // Zylinder (29,00 €) und mit Not- und Gefahrenfunktion (51,00 €, wie im Tutorial seit A-118). Kein neuer Preis.
     // A-121: ABUS Magtec ist freigegeben (Betreiber-Anweisung 09.12.2026); die Kachel trägt den Ab-Preis aus dem
     // Preisraster der Inhaberin vom 28.11.2026 (Halbzylinder 39,90 €), wie ihn /abus-magtec schon in der Tabelle nennt.
-    expect(soll['/shop']).toEqual(['19,90 €', '19,90 €', '19,90 €', '29,00 €', '29,00 €', '34,90 €', '39,90 €', '51,00 €']);
+    // A-202: Neue Magtec-Preise vom 30.12.2026 sind bis zur Bestätigung durch den Inhaber gesperrt; die Kachel steht
+    // wieder ohne Betrag mit „Preise in Abstimmung“.
+    expect(soll['/shop']).toEqual(['19,90 €', '19,90 €', '19,90 €', '29,00 €', '29,00 €', '34,90 €', '51,00 €']);
     expect(sortiert(liste)).toEqual(soll['/shop']);
   });
 

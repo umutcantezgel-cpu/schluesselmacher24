@@ -15,7 +15,8 @@ import type { SystemBestellung, SystemZylinder } from './typen';
  * Aufstellung und ohne Preis ein unverbindlicher Wunsch, der die Summe nicht ändert.
  */
 
-const magtec = ladeAbusMagtec(magtecRoh);
+/** Zubehör am Halbzylinder aus den Daten; ABUS Magtec führt seine Schlösser seit A-202 als eigene Positionen (schloesser.ts). */
+const magtec = ladeAbusMagtec({ ...magtecRoh, zubehoer: { ...magtecRoh.zubehoer, vorhaengeschloss: { halbzylinderAussenMm: 30 } } });
 const pz88 = ladeBksPz88(pz88Roh);
 
 const bks = (teil: Partial<SystemZylinder> = {}): SystemZylinder => ({ uid: 'z1', ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 31, innenMm: 31, menge: 2, tuer: 'Haustür', ...teil });
@@ -64,7 +65,7 @@ describe('Vorhängeschloss (REQ-32)', () => {
     const b = sperr(halb(30, { vorhaengeschloss: true }));
     expect(bestellungProblem(magtec, b)).toBeNull();
     expect(bestellDetails(magtec, b)).toContain('Vorhängeschloss: 1 × passend zum Halbzylinder mit 30 mm Schlüsselseite · unverbindlicher Wunsch, Preis auf Anfrage, nicht in der Summe');
-    expect(preisAufstellung(magtec, b).summeCents).toBe(3990);
+    expect(preisAufstellung(magtec, b).summeCents).toBe(3490);
     for (const mm of [35, 40, 70, 75]) expect(zylinderProblem(magtec, halb(mm, { vorhaengeschloss: true })), `${mm} mm`).toBe(MELDUNG);
     for (const id of ['doppel-standard', 'doppel-ng', 'knauf']) {
       expect(zylinderProblem(magtec, { uid: 'z', ausfuehrung: id, aussenMm: 30, innenMm: 30, menge: 1, vorhaengeschloss: true }), id).toBe(MELDUNG);
@@ -82,6 +83,10 @@ describe('Vorhängeschloss (REQ-32)', () => {
     const doppel = mitAusfuehrung(magtec, z, 'doppel-ng');
     expect(doppel).not.toHaveProperty('vorhaengeschloss');
     expect(doppel).toHaveProperty('stulpschraube', { laengeMm: 60 });
+  });
+
+  it('ABUS Magtec bietet es in den Daten nicht mehr an der Zylinderzeile an (A-202)', () => {
+    expect(zylinderProblem(ladeAbusMagtec(magtecRoh), halb(30, { vorhaengeschloss: true }))).toBe('Ein Vorhängeschloss bieten wir bei ABUS Magtec nicht an.');
   });
 
   it('nennt keinen Hersteller', () => {

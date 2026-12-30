@@ -11,7 +11,9 @@ import {
   kennungFehler,
   masseFehler,
   mitFreigabe,
+  mitFreilauf,
   mitNachbestellung,
+  modellBetraege,
   pflegeBezeichnung,
   preisstandFehler,
   preisstandNachAenderung,
@@ -26,7 +28,7 @@ import { nachGlobalAenderung } from '../hooks/revalidate';
 
 /* ==========================================================================
    Global „Zylindersysteme (PZ 88, Magtec)“ (Paket B28-PZ88-02): Preisregeln von BKS PZ 88 und
-   ABUS Magtec.1500 im Admin, ein Reiter je System. Startwert ist der Inhalt von `content/bks-pz88.json`
+   ABUS Magtec 1500 und 2500 im Admin, ein Reiter je System. Startwert ist der Inhalt von `content/bks-pz88.json`
    und `content/abus-magtec.json` (Seed); Texte, Kennungen und die Stufenrechnung bleiben dort.
    Jede Prüfung meldet sich im Klartext am Feld; vor dem Speichern prüft das Global zusätzlich das ganze
    System, damit Seite, Warenkorb und Kasse nie an gespeicherten Werten scheitern.
@@ -55,6 +57,11 @@ function anzahl(name: keyof SystemPflege, label: string, min: number, max: numbe
     admin: { width: '25%', step: 1, description: beschreibung },
     validate: (wert: unknown, { siblingData }: Geschwister) => ok(anzahlFehler(wert, min, max) ?? zusatz?.(wert, siblingData ?? {})),
   };
+}
+
+/** Betrag, den das Global erst seit A-202 führt: Die Spalte bleibt leer, bis der Seed den Startwert einträgt. */
+function neuerBetrag(name: keyof SystemPflege, label: string, breite: string, beschreibung: string): NumberField {
+  return { ...betrag(name, label, breite, beschreibung), required: false } as NumberField;
 }
 
 /** Bezug der Schlüsselzahlen, bei beiden Systemen gleich (E-01). */
@@ -133,6 +140,8 @@ function systemReiter(name: ZylinderSystemName): Tab {
   const basis: PflegeDaten = start();
   const r = basis.regeln;
   const gefahr = basis.ausfuehrungen.some((a) => a.funktion === 'not-und-gefahrenfunktion') ? 'Not- und Gefahrenfunktion' : 'Gefahrenfunktion';
+  const [erstes, ...weitere] = basis.modelle ?? [];
+  const zuModell = erstes ? ` ${erstes.name.replace(basis.name, '').trim()}` : '';
   const halbFest = basis.ausfuehrungen.some((a) => a.festesInnenMm !== undefined);
 
   const kopf: Field[] = [
@@ -170,11 +179,24 @@ function systemReiter(name: ZylinderSystemName): Tab {
     {
       type: 'row',
       fields: [
-        betrag('doppelzylinder', 'Grundpreis Doppelzylinder', '33%', `Je Zylinder bei Maßen ohne Zuschlag, ohne ${gefahr}.`),
-        betrag('knaufzylinder', 'Grundpreis Knaufzylinder', '33%', 'Je Zylinder bei Maßen ohne Zuschlag.'),
-        betrag('halbzylinder', 'Grundpreis Halbzylinder', '34%', 'Je Zylinder bei Maßen ohne Zuschlag.'),
+        betrag('doppelzylinder', `Grundpreis Doppelzylinder${zuModell}`, '33%', `Je Zylinder bei Maßen ohne Zuschlag, ohne ${gefahr}.`),
+        betrag('knaufzylinder', `Grundpreis Knaufzylinder${zuModell}`, '33%', 'Je Zylinder bei Maßen ohne Zuschlag.'),
+        betrag('halbzylinder', `Grundpreis Halbzylinder${zuModell}`, '34%', 'Je Zylinder bei Maßen ohne Zuschlag.'),
       ],
     },
+    ...weitere.map((modell): Field => ({
+      type: 'row',
+      fields: modellBetraege(basis)
+        .filter(([, id]) => id === modell.id)
+        .map(([feld, , regel]) =>
+          neuerBetrag(
+            feld,
+            `Grundpreis ${{ doppelzylinderCents: 'Doppelzylinder', knaufzylinderCents: 'Knaufzylinder', halbzylinderCents: 'Halbzylinder' }[regel]} ${modell.name.replace(basis.name, '').trim()}`,
+            '33%',
+            'Je Zylinder bei Maßen ohne Zuschlag. Alle Aufpreise und Schlüsselregeln gelten für beide Modelle.',
+          ),
+        ),
+    })),
     {
       type: 'row',
       fields: [
@@ -217,6 +239,19 @@ function systemReiter(name: ZylinderSystemName): Tab {
       ],
     },
   ];
+  if (mitFreilauf(basis)) {
+    fields.push({
+      type: 'row',
+      fields: [
+        neuerBetrag(
+          'freilaufAufpreis',
+          'Aufpreis Freilaufkupplung',
+          '50%',
+          'Kommt beim Doppelzylinder mit Freilaufkupplung zum Grundpreis hinzu. Freilauf und Not- und Gefahrenfunktion gibt es nur einzeln, nie zusammen.',
+        ),
+      ],
+    });
+  }
   if (mitNachbestellung(basis)) {
     fields.push({
       type: 'row',
@@ -273,14 +308,14 @@ export const zylindersystemePflegen: GlobalBeforeChangeHook = ({ data, originalD
   return data;
 };
 
-/** Preisregeln von BKS PZ 88 und ABUS Magtec.1500. */
+/** Preisregeln von BKS PZ 88 und ABUS Magtec. */
 export const Zylindersysteme: GlobalConfig = {
   slug: 'zylindersysteme',
   label: 'Zylindersysteme (PZ 88, Magtec)',
   admin: {
     group: 'Shop',
     description:
-      'Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec.1500. '
+      'Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec. '
       + 'Schritt für Schritt: Anleitung „Zylinder pflegen“, Abschnitt 9.',
   },
   access: { read: istTeam, update: istInhaber },

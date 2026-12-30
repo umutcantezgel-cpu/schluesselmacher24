@@ -28,7 +28,7 @@ vi.mock('@/lib/data', async () => {
     getHersteller: async () => defaults.hersteller(),
     // Ab-Preis an den BKS-Wegen (A-118) aus der Preisliste der Vorgaben.
     getBksPz88: async () => defaults.bksPz88(),
-    getAbusMagtec: async () => ({ ...defaults.abusMagtec(), ...(zustand.magtecGesperrt ? { preiseBestaetigt: false } : {}) }),
+    getAbusMagtec: async () => ({ ...defaults.abusMagtec(), preiseBestaetigt: !zustand.magtecGesperrt }),
     getTutorialsFuer: async () => [],
     // Abschlussband am Seitenende (Fusionslauf, Dokument 09): Erreichbarkeit aus den Einstellungen.
     getSettings: async () => defaults.settings(),
@@ -92,7 +92,7 @@ describe('Rubrikseite Gleichschließende Zylinder: Abschnitt BKS PZ 88', () => {
     }
   });
 
-  it('mit freigegebenen Magtec-Preisen (A-121) entfällt der Hinweis, die Wege bleiben', async () => {
+  it('mit freigegebenen Magtec-Preisen entfällt der Hinweis, die Wege bleiben', async () => {
     const html = renderToStaticMarkup(await Seite());
     const magtec = html.indexOf('id="abus-magtec"');
     expect(magtec).toBeGreaterThan(-1);

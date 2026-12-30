@@ -70,7 +70,7 @@ Diese Seiten sind der größte Brocken. Jede der 52 Codeserien hat zwei Bildstel
 
 ### Zylinder und Schließanlagen
 
-- Produktfoto ABUS Magtec.1500 Doppelzylinder mit Schlüssel, Seitenansicht. Querformat (4/3). Nur ein eigenes Foto des gelieferten Zylinders oder ein Foto mit Nutzungsrecht. (/abus-magtec)
+- Produktfoto ABUS Magtec Doppelzylinder mit Schlüssel, Seitenansicht. Querformat (4/3). Nur ein eigenes Foto des gelieferten Zylinders oder ein Foto mit Nutzungsrecht. (/abus-magtec)
 - Produktfoto BKS PZ 88 Doppelzylinder, Messing vernickelt, Seitenansicht. Querformat (4/3). Nur ein eigenes Foto des gelieferten Zylinders. (/bks-pz-88)
 - Werkstattfoto: Schließplan auf dem Tisch neben sortierten Profilzylindern. Querformat (16/9). (/schliessanlagen)
 - Produktfotos Doppelzylinder, Knaufzylinder und Halbzylinder, je Seitenansicht. Querformat (4/3). (Zylinderkatalog)
@@ -150,7 +150,7 @@ Seit FA-INHALT-04 (Teil A) hat jede sichtbare Stelle dieser Tabelle einen Weg au
 | Nr | Datei:Zeile | Seite(n) | Motiv | Verhältnis | füllbar |
 |---|---|---|---|---|---|
 | 1 | src/app/(site)/abus-magtec/page.tsx:207 | /abus-magtec | Messzeichnung Profilzylinder, Maß A außen und B innen (Zeichnung) | 16/9 | ja, Bildstellen › `abus-magtec-kopf` |
-| 2 | src/app/(site)/abus-magtec/page.tsx:303 | /abus-magtec | Produktfoto ABUS Magtec.1500 Doppelzylinder | 4/3 | ja, Bildstellen › `abus-magtec-produkt` |
+| 2 | src/app/(site)/abus-magtec/page.tsx:303 | /abus-magtec | Produktfoto ABUS Magtec Doppelzylinder | 4/3 | ja, Bildstellen › `abus-magtec-produkt` |
 | 3 | src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx:55 | /autoschluessel/fahrzeugoeffnung | Werkstattfoto Öffnungswerkzeug an der Fahrertür | 4/3 | ja, Bildstellen › `autoschluessel-fahrzeugoeffnung` |
 | 4 | src/app/(site)/autoschluessel/funkschluessel/page.tsx:31 | /autoschluessel/funkschluessel (Infokasten Aufbau) | Foto: Gehäuse, Platine, Batterie und Bart eines Funkschlüssels nebeneinander (Notiz am Bildplatz: eigene Aufnahme; bisher als Zeichnung geführt) | 3/2 | ja, Bildstellen › `autoschluessel-funkschluessel-aufbau` |
 | 5 | src/app/(site)/autoschluessel/funkschluessel/page.tsx:60 | /autoschluessel/funkschluessel | Werkstattfoto Funkschlüssel auf Reparaturmatte | 4/3 | ja, Bildstellen › `autoschluessel-funkschluessel` |
@@ -195,7 +195,7 @@ Seit FA-INHALT-04 (Teil A) hat jede sichtbare Stelle dieser Tabelle einen Weg au
 | 44 | src/app/(site)/service-und-termin/vor-ort/page.tsx:168 | /service-und-termin/vor-ort | Montagesituation Zylindertausch an Wohnungstür | 4/3 | ja, Bildstellen › `vor-ort-montage` |
 | 45 | src/app/(site)/schluessel-nach-vorlage/page.tsx:426 | /schluessel-nach-vorlage | Werkstattfoto Fahrzeugschlüssel neben aufgeklapptem Kopf mit Transponder | 4/3 | ja, Bildstellen › `vorlage-transponder` |
 | 46 | src/app/(site)/warenkorb/warenkorb-ansicht.tsx:440 | /warenkorb | Produktfoto Satz gleichschließender Zylinder mit Schlüsseln | 1/1 | ja, Bildstellen › `warenkorb-gleichschliessend` |
-| 47 | src/app/(site)/warenkorb/warenkorb-ansicht.tsx:719 | /warenkorb (Position BKS PZ 88 oder ABUS Magtec.1500) | Produktfoto des Zylindersystems mit Schlüsseln (BKS PZ 88 oder ABUS Magtec.1500) | 1/1 | ja, Bildstellen › `bks-pz-88-produkt` bzw. `abus-magtec-produkt` (dasselbe Foto wie Nr. 22 und Nr. 2) |
+| 47 | src/app/(site)/warenkorb/warenkorb-ansicht.tsx:719 | /warenkorb (Position BKS PZ 88 oder ABUS Magtec) | Produktfoto des Zylindersystems mit Schlüsseln (BKS PZ 88 oder ABUS Magtec) | 1/1 | ja, Bildstellen › `bks-pz-88-produkt` bzw. `abus-magtec-produkt` (dasselbe Foto wie Nr. 22 und Nr. 2) |
 | 48 | src/components/schliessanlagen/system-erklaerung.tsx:56 | /schliessanlagen (Infokasten im Reiter Gleichschließung) | Schemazeichnung Gleichschließung, ein Schlüssel, Linien zu allen Türen | 4/3 | ja, Bildstellen › `schliessanlagen-info-gleichschliessung` |
 | 49 | src/components/schliessanlagen/system-erklaerung.tsx:61 | keine (nicht sichtbar) | Schemazeichnung Gleichschließung, Schlüsselsymbol, Pfeile zu vier Türen | 4/3 | entfällt: Die Seite zeigt diese Zeichnung nicht, die vier Systeme stehen im interaktiven Plan |
 | 50 | src/components/schliessanlagen/system-erklaerung.tsx:70 | /schliessanlagen (Infokasten im Reiter Zentralschlossanlage) | Schemazeichnung Zentralschlossanlage, drei Wohnungsschlüssel | 4/3 | ja, Bildstellen › `schliessanlagen-info-z` |

@@ -21,7 +21,7 @@ import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { GLEICHSCHLIESSEND_BILD, SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
-import { aufstellungZeilen, preisAufstellung, preiseBestaetigt, type SystemAufstellung } from '@/lib/zylindersystem/kern';
+import { aufstellungZeilen, fuerBestellung, preisAufstellung, preiseBestaetigt, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { ABHOLUNG } from '@/lib/versand/versandpartner';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
@@ -73,7 +73,7 @@ export interface WarenkorbAnsichtProps {
   catalog: CylinderCatalog;
   /** Preisliste BKS PZ 88: Positionen der Einzel- und Gleichschließung rechnen damit wie die Kasse. */
   pz88: BksPz88Daten;
-  /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01); ohne Daten ist eine solche Position nicht bestellbar. */
+  /** Preisraster ABUS Magtec (B28-MAGTEC-01); ohne Daten ist eine solche Position nicht bestellbar. */
   magtec?: AbusMagtecDaten;
   /** Abholort bei der Versandart „Abholung“ — ohne gepflegten Standort entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
@@ -132,11 +132,11 @@ export function bksWeg(pz88: Pick<BksPz88Daten, 'preiseBestaetigt'>): { href: st
 }
 
 /**
- * Weiterer Weg ABUS Magtec.1500 (A-121): wie BKS PZ 88 nur mit freigegebenen Preisen; ohne Daten keiner. Ziel ist die
+ * Weiterer Weg ABUS Magtec (A-121): wie BKS PZ 88 nur mit freigegebenen Preisen; ohne Daten keiner. Ziel ist die
  * Systemseite mit Einzelschließung und Sperrschließung.
  */
 export function magtecWeg(magtec?: Pick<AbusMagtecDaten, 'preiseBestaetigt'>): { href: string; label: string } | null {
-  return magtec && preiseBestaetigt(magtec) ? { href: MAGTEC_PFAD, label: 'ABUS Magtec.1500' } : null;
+  return magtec && preiseBestaetigt(magtec) ? { href: MAGTEC_PFAD, label: 'ABUS Magtec' } : null;
 }
 
 /** Aufzählung im Satz: „a, b und c“ bzw. „a, b oder c“. */
@@ -239,7 +239,7 @@ function WarenkorbInhalt({
   // Der Warenkorb liegt im Browser. Vor dem Hydrieren wird bewusst nichts
   // angezeigt, damit Server- und Browserausgabe übereinstimmen.
   const geladen = useHydrated();
-  // Weitere Wege mit freigegebenen Preisen (A-119, A-121): BKS PZ 88 und ABUS Magtec.1500.
+  // Weitere Wege mit freigegebenen Preisen (A-119, A-121): BKS PZ 88 und ABUS Magtec.
   const systemWege = [bksWeg(pz88), magtecWeg(magtec)].filter((weg): weg is { href: string; label: string } => weg !== null);
 
   const positionen = useMemo<Position[]>(
@@ -273,12 +273,13 @@ function WarenkorbInhalt({
           if (!daten) {
             return { art: 'system', item, profil, name: profil.position[item.bestellung.weg].label, aufstellung: null, problem };
           }
+          const system = fuerBestellung(daten, item.bestellung);
           const aufstellung = preisAufstellung(daten, item.bestellung);
           return {
             art: 'system',
             item: { ...item, unitPriceCents: aufstellung.summeCents },
-            profil: daten.profil,
-            name: daten.name,
+            profil: system.profil,
+            name: system.name,
             aufstellung,
             problem,
           };

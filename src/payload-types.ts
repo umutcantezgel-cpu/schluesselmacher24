@@ -4811,7 +4811,7 @@ export interface Zylinderkatalog {
   createdAt?: string | null;
 }
 /**
- * Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec.1500. Schritt für Schritt: Anleitung „Zylinder pflegen“, Abschnitt 9.
+ * Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec. Schritt für Schritt: Anleitung „Zylinder pflegen“, Abschnitt 9.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "zylindersysteme".
@@ -4893,7 +4893,7 @@ export interface Zylindersysteme {
    */
   abusMagtec: {
     /**
-     * Ohne Haken steht auf der Seite „Preise in Abstimmung“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist ABUS Magtec.1500 über Warenkorb und Kasse bestellbar.
+     * Ohne Haken steht auf der Seite „Preise in Abstimmung“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist ABUS Magtec über Warenkorb und Kasse bestellbar.
      */
     preiseBestaetigt?: boolean | null;
     /**
@@ -4912,6 +4912,18 @@ export interface Zylindersysteme {
      * Je Zylinder bei Maßen ohne Zuschlag.
      */
     halbzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag. Alle Aufpreise und Schlüsselregeln gelten für beide Modelle.
+     */
+    magtec2500Doppelzylinder?: number | null;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag. Alle Aufpreise und Schlüsselregeln gelten für beide Modelle.
+     */
+    magtec2500Knaufzylinder?: number | null;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag. Alle Aufpreise und Schlüsselregeln gelten für beide Modelle.
+     */
+    magtec2500Halbzylinder?: number | null;
     /**
      * Kommt beim Doppelzylinder mit Not- und Gefahrenfunktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es dafür keinen Aufpreis.
      */
@@ -4936,6 +4948,10 @@ export interface Zylindersysteme {
      * Größte wählbare Zahl je bestelltem Zylinder, auch wenn alle Zylinder mit demselben Schlüssel schließen.
      */
     schluesselMax: number;
+    /**
+     * Kommt beim Doppelzylinder mit Freilaufkupplung zum Grundpreis hinzu. Freilauf und Not- und Gefahrenfunktion gibt es nur einzeln, nie zusammen.
+     */
+    freilaufAufpreis?: number | null;
     /**
      * Steht auf der Seite. Nachbestellungen laufen immer als Anfrage, nach Prüfung der Berechtigung.
      */
@@ -5695,12 +5711,16 @@ export interface ZylindersystemeSelect<T extends boolean = true> {
         doppelzylinder?: T;
         knaufzylinder?: T;
         halbzylinder?: T;
+        magtec2500Doppelzylinder?: T;
+        magtec2500Knaufzylinder?: T;
+        magtec2500Halbzylinder?: T;
         gefahrenfunktionAufpreis?: T;
         verlaengerungJeStufeUndSeite?: T;
         schluesselInklusive?: T;
         schluesselPreis?: T;
         schluesselMin?: T;
         schluesselMax?: T;
+        freilaufAufpreis?: T;
         nachbestellungSchluessel?: T;
         ausfuehrungen?:
           | T

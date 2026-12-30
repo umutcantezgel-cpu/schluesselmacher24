@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest';
 import pz88Roh from '../../../content/bks-pz88.json';
 import magtecRoh from '../../../content/abus-magtec.json';
 import { ladeAbusMagtec } from '@/lib/abus-magtec/laden';
-import magtecRaster from '@/lib/abus-magtec/preisraster-2026-11-28.fixture.json';
+import magtecRaster from '@/lib/abus-magtec/preisraster-2026-12-30.fixture.json';
 import { variantenKennung as pz88Kennung } from '@/lib/bks-pz88/kern';
 import { ladeBksPz88 } from '@/lib/bks-pz88/laden';
 import pz88Liste from '@/lib/bks-pz88/preisliste-2026-11-28.fixture.json';
-import { istAngeboten, preisAufstellung, stueckpreisCents } from '@/lib/zylindersystem/kern';
+import { fuerModell, istAngeboten, preisAufstellung, stueckpreisCents } from '@/lib/zylindersystem/kern';
 import { pflegeZuSystem, systemZuPflege, type SystemPflege } from '@/lib/zylindersystem/pflege';
 
 import { abusMagtecAusGlobal, bksPz88AusGlobal, zylindersystemPruefen, zylindersystemeZuPayload } from './zylindersysteme';
@@ -15,7 +15,7 @@ import { abusMagtecAusGlobal, bksPz88AusGlobal, zylindersystemPruefen, zylinders
 /*
  * Global „Zylindersysteme (PZ 88, Magtec)“ ↔ Daten (Paket B28-PZ88-02): Der Startwert des Globals ist exakt der
  * Inhalt von content/bks-pz88.json und content/abus-magtec.json; über das Global gelesen rechnet der Fachkern
- * alle angebotenen PZ-88-Prüfwerte und jede Zelle des Magtec-Rasters unverändert. Änderungen im Global ändern genau die
+ * alle angebotenen PZ-88-Prüfwerte und jede Zeile der Magtec-Tabelle unverändert. Änderungen im Global ändern genau die
  * gepflegten Werte; die Speicherprüfung meldet Fehler im Klartext am Feld.
  */
 
@@ -62,17 +62,21 @@ describe('Startwert des Globals = Inhalt der JSON-Dateien', () => {
     expect(start.bksPz88).not.toHaveProperty('nachbestellungSchluessel');
   });
 
-  it('ABUS Magtec.1500: mit Schalter „Preise bestätigt“ (an, A-121) und Einzelschlüssel bei Nachbestellung', () => {
+  it('ABUS Magtec: mit Schalter „Preise bestätigt“ (aus bis zur Bestätigung, A-202), Freilauf, Modell 2500 und Einzelschlüssel bei Nachbestellung', () => {
     expect(start.abusMagtec).toMatchObject({
-      preiseBestaetigt: true,
-      preisstand: '2026-11-28',
-      doppelzylinder: 49.9,
-      knaufzylinder: 54.9,
-      halbzylinder: 39.9,
-      gefahrenfunktionAufpreis: 5,
-      verlaengerungJeStufeUndSeite: 4,
+      preiseBestaetigt: false,
+      preisstand: '2026-12-30',
+      doppelzylinder: 44.9,
+      knaufzylinder: 49.9,
+      halbzylinder: 34.9,
+      gefahrenfunktionAufpreis: 4.9,
+      freilaufAufpreis: 7.9,
+      magtec2500Doppelzylinder: 49.9,
+      magtec2500Knaufzylinder: 54.9,
+      magtec2500Halbzylinder: 39.9,
+      verlaengerungJeStufeUndSeite: 3.9,
       schluesselInklusive: 3,
-      schluesselPreis: 9.9,
+      schluesselPreis: 8.9,
       schluesselMin: 3,
       schluesselMax: 50,
       nachbestellungSchluessel: 29.9,
@@ -80,6 +84,7 @@ describe('Startwert des Globals = Inhalt der JSON-Dateien', () => {
     expect(start.abusMagtec.ausfuehrungen).toEqual([
       { kennung: 'doppel-standard', bezeichnung: 'Doppelzylinder, Standard (DZ)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70', innenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
       { kennung: 'doppel-ng', bezeichnung: 'Doppelzylinder, Mit Not- und Gefahrenfunktion (DZNG)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70', innenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
+      { kennung: 'doppel-freilauf', bezeichnung: 'Doppelzylinder, Mit Freilaufkupplung (DZFL)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70', innenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
       { kennung: 'knauf', bezeichnung: 'Knaufzylinder, Standard (KZ)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70', innenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
       { kennung: 'halb', bezeichnung: 'Halbzylinder, Standard (HZ)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
     ]);
@@ -125,14 +130,14 @@ describe('Preise über das Global: dieselben Prüfwerte wie aus der Datei', () =
     expect(new Set(angeboten)).toEqual(new Set(angebotene.map((v) => v.id)));
   });
 
-  it('ABUS Magtec.1500: jede Zelle des Preisrasters mit dem Startwert', () => {
+  it('ABUS Magtec: jede Zeile der Preistabelle für beide Modelle mit dem Startwert', () => {
     const m = abusMagtecAusGlobal(gespeichert(start));
-    const zellen = (magtecRaster as { varianten: Array<{ ausfuehrung: string; aussenMm: number; innenMm: number; preisCents: number }> }).varianten;
-    expect(zellen).toHaveLength(3 * 81 + 9);
-    for (const z of zellen) {
-      const a = m.ausfuehrungen.find((x) => x.id === z.ausfuehrung)!;
-      const innenMm = a.innenMm ? z.innenMm : undefined;
-      expect(stueckpreisCents(m, { ausfuehrung: a.id, aussenMm: z.aussenMm, innenMm })).toBe(z.preisCents);
+    const ids = { doppelzylinder: ['doppel-standard', 'doppel-ng', 'doppel-freilauf'], knaufzylinder: ['knauf'], halbzylinder: ['halb'] };
+    for (const [modell, bauform, aussenMm, innen, ...preise] of magtecRaster.zeilen as Array<[string, keyof typeof ids, number, number, ...Array<number | null>]>) {
+      const innenMm = bauform === 'halbzylinder' ? undefined : innen;
+      ids[bauform].forEach((ausfuehrung, i) => {
+        expect(stueckpreisCents(fuerModell(m, modell), { ausfuehrung, aussenMm, innenMm }), `${modell} ${ausfuehrung} ${aussenMm}/${innen}`).toBe(preise[i]);
+      });
     }
   });
 });
@@ -150,11 +155,33 @@ describe('Änderungen im Global', () => {
     expect(preisAufstellung(neu, bestellung).summeCents).toBe(2 * 3690 + 2 * 1550);
   });
 
-  it('Magtec: der Schalter „Preise bestätigt“ und der Nachbestellpreis kommen aus dem Global', () => {
-    const neu = abusMagtecAusGlobal({ abusMagtec: geaendert(start.abusMagtec, { preiseBestaetigt: false, nachbestellungSchluessel: 31.5 }) });
-    expect(neu.preiseBestaetigt).toBe(false);
+  it('Magtec: Schalter, Nachbestellpreis, Freilauf und die Grundpreise des Modells 2500 kommen aus dem Global', () => {
+    const neu = abusMagtecAusGlobal({
+      abusMagtec: geaendert(start.abusMagtec, { preiseBestaetigt: true, nachbestellungSchluessel: 31.5, freilaufAufpreis: 8.5, magtec2500Knaufzylinder: 56 }),
+    });
+    expect(neu.preiseBestaetigt).toBe(true);
     expect(neu.nachbestellungSchluesselCents).toBe(3150);
-    expect(neu.regeln).toEqual(magtec.regeln);
+    expect(neu.regeln).toEqual({ ...magtec.regeln, freilaufAufpreisCents: 850 });
+    expect(neu.modelle.map((m) => m.regeln)).toEqual([magtec.modelle[0].regeln, { ...magtec.modelle[1].regeln, knaufzylinderCents: 5600 }]);
+  });
+
+  it('Magtec: Die Grundpreise des Modells 1500 folgen den Grundpreisen im Global, das Modell 2500 bleibt', () => {
+    const neu = abusMagtecAusGlobal({ abusMagtec: geaendert(start.abusMagtec, { doppelzylinder: 46 }) });
+    const preis = (modell: string) => stueckpreisCents(fuerModell(neu, modell), { ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 30 });
+    expect([preis('magtec-1500'), preis('magtec-2500')]).toEqual([4600, 4990]);
+  });
+
+  it('Magtec: Ein Global von vor A-202 (ohne Freilauf, ohne Modell 2500) rechnet bis zum Abgleich mit den Startwerten dafür', () => {
+    const alt = geaendert(start.abusMagtec, {
+      doppelzylinder: 49.9,
+      freilaufAufpreis: null,
+      magtec2500Doppelzylinder: null,
+      ausfuehrungen: start.abusMagtec.ausfuehrungen!.filter((z) => z.kennung !== 'doppel-freilauf'),
+    });
+    const neu = abusMagtecAusGlobal({ abusMagtec: alt });
+    expect(neu.regeln).toMatchObject({ doppelzylinderCents: 4990, freilaufAufpreisCents: 790 });
+    expect(neu.modelle[1].regeln.doppelzylinderCents).toBe(4990);
+    expect(neu.ausfuehrungen.map((a) => a.id)).not.toContain('doppel-freilauf');
   });
 
   it('eine Ausführung ohne Haken „angeboten“ fällt weg; geänderte Maße gelten', () => {
@@ -170,10 +197,10 @@ describe('Änderungen im Global', () => {
     expect(neu.regeln.grundMm).toBe(pz88.regeln.grundMm);
   });
 
-  it('verkürzte Paare und Zubehör kommen auch mit Datenbank aus der Datei (REQ-24, REQ-31, REQ-32)', () => {
+  it('Zubehör und Vorhängeschlösser kommen auch mit Datenbank aus der Datei (REQ-31, A-202)', () => {
     const neu = abusMagtecAusGlobal({ abusMagtec: mitZeile(start.abusMagtec, 'doppel-ng', { aussenMm: '30, 35, 40' }) });
-    expect(neu.ausfuehrungen.find((a) => a.id === 'doppel-ng')?.kurzmasse).toEqual(magtecRoh.ausfuehrungen.find((a) => a.id === 'doppel-ng')!.kurzmasse);
     expect(neu.zubehoer).toEqual(magtecRoh.zubehoer);
+    expect(neu.schloesser.map((s) => s.id)).toEqual(['86ti45', '480ti45']);
     expect(bksPz88AusGlobal({ bksPz88: gespeichert(start.bksPz88) })).toMatchObject({ kurzmassMm: 27, zubehoer: pz88Roh.zubehoer });
   });
 
@@ -252,13 +279,11 @@ describe('Speicherprüfung im Klartext', () => {
     });
   });
 
-  it('Blocker REQ-23 und REQ-24: verbotene kurze Maße lassen sich nicht speichern', () => {
+  it('Blocker REQ-23: verbotene kurze Maße lassen sich nicht speichern', () => {
     const [beidseitig] = meldungen('bksPz88', mitZeile(start.bksPz88, 'doppel-gf-beidseitig', { aussenMm: '27, 31, 35' }));
     expect(beidseitig.meldung).toContain('Beidseitige Gefahrenfunktion ist mit 27 mm technisch nicht möglich.');
     const [einseitig] = meldungen('bksPz88', mitZeile(start.bksPz88, 'doppel-gf-einseitig', { aussenMm: '27, 31' }));
     expect(einseitig.meldung).toContain('dort außen als einziges Maß');
-    const [magtec27] = meldungen('abusMagtec', mitZeile(start.abusMagtec, 'doppel-ng', { aussenMm: '27, 30, 35' }));
-    expect(magtec27.meldung).toContain('27 mm gibt es bei ABUS Magtec.1500 nicht als freies Maß');
   });
 
   it('fehlende Werte werden nie still zu 0', () => {

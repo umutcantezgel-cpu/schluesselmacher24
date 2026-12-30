@@ -122,7 +122,7 @@ describe('27 mm und Herstellerangabe ABUS (REQ-24: „nicht 27/30“)', () => {
       expect(masseZurFunktion(form, undefined, 'ABUS'), form.id).toEqual(measureOptions(form).filter((mm) => mm !== 27));
       expect(masseZurFunktion(form, undefined, 'BKS'), form.id).toEqual(measureOptions(form));
     }
-    expect(ABUS_OHNE_KURZMASS).toContain('28/32 bis 28/47 mm finden Sie bei ABUS Magtec');
+    expect(ABUS_OHNE_KURZMASS).toContain('28 mm, nehmen wir bei ABUS Magtec als Anfrage auf');
   });
 });
 

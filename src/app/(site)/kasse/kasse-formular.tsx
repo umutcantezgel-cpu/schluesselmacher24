@@ -14,7 +14,7 @@ import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
-import { aufstellungZeilen, preisAufstellung } from '@/lib/zylindersystem/kern';
+import { aufstellungZeilen, fuerBestellung, preisAufstellung } from '@/lib/zylindersystem/kern';
 import { LIEFERLAND, istMassbestellung, istSonderanfertigung } from '@/lib/kasse';
 import { korbSperre } from '@/lib/korb-sperre';
 import { standardPreisdaten, varianteBezeichnung, varianteNachId, zusatzschluesselText } from '@/lib/varianten';
@@ -52,7 +52,7 @@ export interface KasseFormularProps {
   catalog: CylinderCatalog;
   /** Preisliste BKS PZ 88: Einzelschließung und Gleichschließung rechnen damit wie der Server. */
   pz88: BksPz88Daten;
-  /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01): rechnet wie der Server; ohne Daten gilt der Betrag der Position. */
+  /** Preisraster ABUS Magtec (B28-MAGTEC-01): rechnet wie der Server; ohne Daten gilt der Betrag der Position. */
   magtec?: AbusMagtecDaten;
   /** Ist ein Zahlungsdienstleister angebunden? */
   paymentConfigured: boolean;
@@ -249,7 +249,7 @@ export function KasseFormular({
         }
         const aufstellung = preisAufstellung(daten, item.bestellung);
         artikel.push({
-          label: daten.profil.position[item.bestellung.weg].label,
+          label: fuerBestellung(daten, item.bestellung).profil.position[item.bestellung.weg].label,
           value: `${aufstellung.zylinderAnzahl} Zylinder · ${formatCents(aufstellung.summeCents)}`,
         });
         // Alle Maße, Herstellertypen und Schlüssel, wie sie festgeschrieben werden.

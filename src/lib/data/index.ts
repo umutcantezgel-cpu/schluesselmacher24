@@ -101,7 +101,7 @@ export async function getBksPz88(): Promise<BksPz88Daten> {
 }
 
 /**
- * ABUS Magtec.1500 (Paket B28-MAGTEC-01): Preisraster, Ausführungen, Hinweise und der Schalter
+ * ABUS Magtec (Paket B28-MAGTEC-01): Preisraster, Ausführungen, Hinweise und der Schalter
  * „Preise bestätigt“ aus dem Briefing, geprüft und typisiert. Seiten, Warenkorb, Kasse, Anfrage und
  * Bestellprüfung lesen nur hierüber; die Freigabe der Preise ist so nur ein Datenwechsel.
  */

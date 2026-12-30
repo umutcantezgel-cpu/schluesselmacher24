@@ -48,7 +48,7 @@ describe('Shopübersicht /shop (B28-SHOP-01)', () => {
     expect(html).toContain('BKS PZ 88 gleichschließend');
     // „Sperrschließung“ heißt nur das System mit Sicherungskarte (REQ-22).
     expect(html).not.toContain('BKS PZ 88 Sperrschließung');
-    expect(html).toContain('ABUS Magtec.1500 Sperrschließung');
+    expect(html).toContain('ABUS Magtec Sperrschließung');
   });
 
   it('die neue Hauptkategorie ohne Artikel: kein leeres Regal, sondern Hinweis und Anfrage; Unterkategorien erscheinen nicht', async () => {

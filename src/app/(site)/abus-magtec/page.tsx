@@ -25,7 +25,7 @@ import type { SystemZylinder } from '@/lib/zylindersystem/typen';
 import { formatCents, formatMillimeter } from '@/lib/format';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
-import { MagtecPreistabellen, kurzmassPreise } from '@/components/abus-magtec/preistabellen';
+import { MagtecGrundpreise, MagtecPreistabellen } from '@/components/abus-magtec/preistabellen';
 import { MAGTEC_WEGE } from '@/components/abus-magtec/wege';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -48,40 +48,39 @@ import { SperrschliessungErklaerung } from '@/components/zylindersystem/wege';
 import { ModulzylinderAussen, ModulzylinderSchnitt } from '@/components/zylindersystem/zylinder-zeichnungen';
 
 /*
- * Übersicht ABUS Magtec.1500 (Paket B28-MAGTEC-01, Umsetzung P5 nach T2): was Magtec ist (nur Angaben des Briefings
+ * Übersicht ABUS Magtec (Paket B28-MAGTEC-01, Umsetzung P5 nach T2): was Magtec ist (nur Angaben des Briefings
  * und des Meetings vom 21.12.2026), die Abgrenzung zu elektronischen Systemen, die zwei Wege als gleich große Karten,
- * Messhilfe, das Preisraster als
- * lesbare Tabellen und Beispiele. Jede Zahl kommt aus den Daten (`getAbusMagtec`), die Messhilfe aus dem
+ * die Modelle 1500 und 2500 (A-202), Messhilfe, das Preisraster als lesbare Tabellen und Beispiele. Jede Zahl kommt aus den Daten (`getAbusMagtec`), die Messhilfe aus dem
  * Zylinderkatalog. Solange die Inhaberin die Preise nicht freigegeben hat, steht überall „Preise in Abstimmung,
  * Bestellung bald möglich“, und die Wege enden in einer kostenlosen Anfrage.
  */
 
 const ROUTE = 'abus-magtec';
-const NAME = 'ABUS Magtec.1500';
+const NAME = 'ABUS Magtec';
 
 /** Breite der Schnittansicht für die Bilder des Medien-Pakets. */
 const SCHNITT_SIZES = '(min-width: 1024px) 700px, calc(100vw - 56px)';
 
-/** ABUS Bravus (REQ-25): nur sachlich genannt, ohne eigenes Angebot; der Weg ist die Anfrage. */
-const BRAVUS_ANFRAGE = '/service-und-termin/anfrage?thema=gleichschliessende-zylinder&artikel=ABUS%20Bravus';
+/** ABUS Vitess und Bravus gibt es nur als Schließanlage mit eigenem Angebot (A-202). */
+const ANLAGE_ANFRAGE = '/schliessanlagen/konfigurator';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
   return {
-    title: page?.seo.title ?? 'ABUS Magtec.1500: Zylinder nach Maß',
+    title: page?.seo.title ?? 'ABUS Magtec 1500 und 2500 nach Maß',
     description:
       page?.seo.description
-      ?? 'ABUS Magtec.1500: mechanische Profilzylinder mit Magnettechnologie im Schlüssel, als Einzelschließung '
+      ?? 'ABUS Magtec 1500 und 2500: mechanische Profilzylinder mit Magnettechnologie, als Einzelschließung '
         + 'oder Sperrschließung nach Ihren Maßen.',
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 
-/** Rechenbeispiel des Briefings und je Bauform das Grundmaß; die Preise rechnet die Formel aus den Daten. */
+/** Rechenbeispiele je Bauform, gerechnet für das erste Modell; die Preise rechnet die Formel aus den Daten. */
 const BEISPIELE: Array<Pick<SystemZylinder, 'ausfuehrung' | 'aussenMm' | 'innenMm'>> = [
   { ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 30 },
   { ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 45 },
-  { ausfuehrung: 'doppel-ng', aussenMm: 30, innenMm: 30 },
+  { ausfuehrung: 'doppel-ng', aussenMm: 30, innenMm: 35 },
   { ausfuehrung: 'knauf', aussenMm: 30, innenMm: 30 },
   { ausfuehrung: 'halb', aussenMm: 30 },
 ];
@@ -135,6 +134,7 @@ export default async function AbusMagtecSeite() {
     const preis = stueckpreisCents(daten, b);
     return a && preis !== null ? [{ name: ausfuehrungsName(a), masse: masseText(a, b.aussenMm, b.innenMm), preis }] : [];
   });
+  const [beispielModell] = daten.modelle;
   const gruppe = gruppenBeispiel(daten);
   const kurztext =
     page?.subline
@@ -144,7 +144,7 @@ export default async function AbusMagtecSeite() {
   const produktFoto = mitFoto(
     {
       stelle: 'abus-magtec-produkt',
-      motif: 'Produktfoto ABUS Magtec.1500 Doppelzylinder mit Schlüssel, Seitenansicht',
+      motif: 'Produktfoto ABUS Magtec Doppelzylinder mit Schlüssel, Seitenansicht',
       ratio: '4/3',
       note: 'Nur ein echtes ABUS-Foto mit Nutzungsrechten oder ein eigenes Foto des gelieferten Zylinders.',
     },
@@ -284,6 +284,24 @@ export default async function AbusMagtecSeite() {
           </div>
         </div>
 
+        <h3 className="mt-12 text-title-sm font-semibold text-foreground">Magtec 1500 oder Magtec 2500?</h3>
+        <ul className="mt-4 grid gap-6 md:grid-cols-2 md:gap-gutter">
+          {daten.modelle.map((m) => (
+            <li key={m.id} className="rounded-karte border border-border bg-surface p-6">
+              <p className="text-body font-semibold text-foreground">{m.name}</p>
+              <p className="mt-1 text-small text-foreground-muted">{m.technik}</p>
+              <p className="mt-3 text-small text-foreground-muted">
+                Doppelzylinder 30/30&nbsp;mm{' '}
+                <span className="whitespace-nowrap font-semibold tabular-nums text-foreground">{formatCents(m.regeln.doppelzylinderCents)}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 max-w-[797px] text-small text-foreground-muted">
+          Maße, Aufpreise und enthaltene Schlüssel sind bei beiden gleich. Das Modell wählen Sie zu Beginn der Zusammenstellung
+          und können es bis zur Übersicht ändern, ohne Türen und Maße neu einzugeben.
+        </p>
+
         {/* Modularer Aufbau (REQ-25): Zeichnung ohne Stifte, denn Magtec arbeitet mit Magnettechnologie im Schlüssel. */}
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
           <SchnittAnsicht
@@ -330,11 +348,6 @@ export default async function AbusMagtecSeite() {
                     {a.festesInnenMm !== undefined && <>, andere Seite fest {formatMillimeter(a.festesInnenMm)}</>}
                   </>
                 )}
-                {kurzmassPreise(daten, a).map(({ masse, preis }) => (
-                  <span key={preis} className="mt-1 block">
-                    Verkürzt <span className="text-foreground">{masse}</span>: {preis}
-                  </span>
-                ))}
               </p>
               <p className="text-small text-foreground-muted md:col-span-3 md:text-right">
                 ab <span className="font-semibold tabular-nums text-foreground">{formatCents(abPreisCents(daten, a))}</span>
@@ -345,7 +358,7 @@ export default async function AbusMagtecSeite() {
         <p className="mt-3 text-small text-foreground-muted">
           {daten.hinweise.sondermasse}{' '}
           <Link href={MAGTEC_POSITION.einzel.konfigurator} className="font-semibold text-accent hover:underline">
-            Sondermaß im Konfigurator eintragen
+            Anderes Maß im Konfigurator eintragen
           </Link>{' '}
           oder{' '}
           <Link href={MAGTEC_SONDERANFRAGE} className="font-semibold text-accent hover:underline">
@@ -354,14 +367,14 @@ export default async function AbusMagtecSeite() {
         </p>
         <PreisHinweis alle className="mt-3" />
 
-        <h3 className="mt-12 text-title-sm font-semibold text-foreground">ABUS Bravus</h3>
+        <h3 className="mt-12 text-title-sm font-semibold text-foreground">ABUS Vitess und ABUS Bravus</h3>
         <p className="mt-2 max-w-[797px] text-body leading-relaxed text-foreground">
-          Auch das System ABUS Bravus ist modular aufgebaut, mit einem Steg aus Stahl im Zylinder. Verkürzte Zylinder gibt es
-          mit 28/32, 28/37, 28/42 und 28/47&nbsp;mm, danach ab 30/30&nbsp;mm in Schritten von 5&nbsp;mm. Die Not- und
-          Gefahrenfunktion gibt es auch bei diesen Maßen. ABUS Bravus bieten wir auf Anfrage an.
+          Sollen Schlüssel nur einige Türen öffnen, planen wir eine Schließanlage: mit Magtec oder mit ABUS Vitess 1000, 2000
+          und 4000 oder ABUS Bravus 2000 und 3000. Vitess und Bravus gibt es auch verkürzt mit 28/32, 28/37, 28/42 und
+          28/47&nbsp;mm. Jede Schließanlage bekommt ein eigenes Angebot.
         </p>
-        <PfeilLink href={BRAVUS_ANFRAGE} className="mt-1">
-          ABUS Bravus anfragen
+        <PfeilLink href={ANLAGE_ANFRAGE} className="mt-1">
+          Schließanlage planen und anfragen
         </PfeilLink>
       </Section>
 
@@ -417,12 +430,13 @@ export default async function AbusMagtecSeite() {
         )}
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-gutter">
           <div>
-            <dl className="border-t border-border text-small">
+            <MagtecGrundpreise daten={daten} />
+            <dl className="text-small">
               {[
-                { label: 'Doppelzylinder Standard 30/30 mm', value: formatCents(r.doppelzylinderCents) },
                 { label: 'Aufpreis Not- und Gefahrenfunktion (Doppelzylinder)', value: `+ ${formatCents(r.gefahrenfunktionAufpreisCents)}` },
-                { label: 'Knaufzylinder 30/30 mm', value: formatCents(r.knaufzylinderCents) },
-                { label: 'Halbzylinder 30/10 mm', value: formatCents(r.halbzylinderCents) },
+                ...(r.freilaufAufpreisCents === undefined
+                  ? []
+                  : [{ label: 'Aufpreis Freilaufkupplung (Doppelzylinder, statt Not- und Gefahrenfunktion)', value: `+ ${formatCents(r.freilaufAufpreisCents)}` }]),
                 { label: 'Je 5 mm Verlängerung und verlängerter Seite', value: `+ ${formatCents(r.verlaengerungJeStufeUndSeiteCents)}` },
                 { label: 'Schlüssel je Zylinder', value: `${r.schluesselInklusive} enthalten` },
                 { label: 'Zusätzlicher Schlüssel bei gemeinsamer Bestellung', value: formatCents(r.schluesselCents) },
@@ -439,7 +453,7 @@ export default async function AbusMagtecSeite() {
           </div>
 
           <div>
-            <h3 className="text-caption font-semibold text-foreground-muted">Preisbeispiele je Zylinder</h3>
+            <h3 className="text-caption font-semibold text-foreground-muted">Preisbeispiele je Zylinder, {beispielModell.name.replace('ABUS ', '')}</h3>
             <ul className="mt-2 border-t border-border">
               {beispiele.map((b) => (
                 <li key={`${b.name}-${b.masse}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border py-3">
@@ -468,7 +482,8 @@ export default async function AbusMagtecSeite() {
         <div className="mt-12">
           <h3 className="text-title font-semibold text-foreground">Preistabellen</h3>
           <p className="mt-2 max-w-[797px] text-small leading-relaxed text-foreground-muted">
-            Je Zylinder ohne zusätzlich bestellte Schlüssel. Bei Doppel- und Knaufzylindern zeigen die Zeilen das Außenmaß und
+            Je Zylinder ohne zusätzlich bestellte Schlüssel. Not- und Gefahrenfunktion und Freilaufkupplung fertigen wir erst,
+            wenn feststeht, dass sie technisch zu Ihrem Zylinder passen. Bei Doppel- und Knaufzylindern zeigen die Zeilen das Außenmaß und
             die Spalten das Innenmaß, jeweils in Millimetern. Preise in Euro brutto.
           </p>
           <div className="mt-6">

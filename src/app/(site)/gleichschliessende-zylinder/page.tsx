@@ -31,6 +31,7 @@ import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Pz88Wege } from '@/components/bks-pz88/wege';
 import { MagtecWege } from '@/components/abus-magtec/wege';
+import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import { SperrschliessungErklaerung } from '@/components/zylindersystem/wege';
 import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -68,6 +69,39 @@ const ORDER_EXAMPLE = [
   { position: 'Haustür', form: 'Doppelzylinder', measure: '30 / 35' },
   { position: 'Wohnungstür', form: 'Doppelzylinder', measure: '40 / 40' },
   { position: 'Kellertür', form: 'Doppelzylinder', measure: '55 / 30' },
+];
+
+/** Wegweiser (Vorgabe vom 30.12.2026, Seite 3): Wunsch des Kunden, passender Einstieg und der Weg dorthin. */
+const WEGWEISER = [
+  {
+    wunsch: '„Ich brauche zwei Zylinder mit jeweils eigenen Schlüsseln.“',
+    titel: 'Einzelzylinder, verschiedenschließend',
+    text: 'Jeder Zylinder hat seine eigene Schließung und seinen eigenen Schlüsselsatz.',
+    punkte: ['Der Schlüssel einer Tür öffnet die andere nicht', 'Direkt nach Größe bestellbar'],
+    ziele: [{ href: '/bks-pz-88', label: 'Einzelne Zylinder wählen' }],
+  },
+  {
+    wunsch: '„Ich möchte Haus, Garage und Gartentor mit demselben Schlüssel öffnen.“',
+    titel: 'Gleichschließung',
+    text:
+      'Alle Zylinder haben dieselbe Schließung, jeder Schlüssel öffnet alles. Ein passendes Vorhängeschloss fürs Gartentor '
+      + 'ordnen Sie bei ABUS Magtec derselben Schließung zu.',
+    punkte: ['Alle Schlüssel haben dieselben Rechte', 'Erweiterbar nur, wenn die Schließung hinterlegt wird'],
+    ziele: [
+      { href: `/${ROUTE}/konfigurator`, label: 'Zylinder zusammenstellen' },
+      { href: MAGTEC_POSITION.sperr.konfigurator, label: 'Mit Vorhängeschloss: ABUS Magtec' },
+    ],
+  },
+  {
+    wunsch: '„Die Reinigung darf in den Flur, aber nicht ins Büro.“',
+    titel: 'Schließanlage',
+    text: 'Sie legen im Schließplan je Tür und Schlüsselgruppe fest, wer was öffnen darf.',
+    punkte: [
+      'Verschiedene Rechte, zum Beispiel ein Hauptschlüssel für alle Türen',
+      'Wir planen mit Schließplan und schicken Ihnen ein Angebot',
+    ],
+    ziele: [{ href: '/schliessanlagen', label: 'Zu den Schließanlagen' }],
+  },
 ];
 
 export default async function CylinderOverviewPage() {
@@ -226,11 +260,11 @@ export default async function CylinderOverviewPage() {
           <GlyphPfeilRechts size={16} className="transition-transform duration-quick zeiger:group-hover:translate-x-1" />
         </Link>
 
-        {/* ABUS Magtec.1500 (Paket B28-MAGTEC-01): eigener mechanischer Bereich neben PZ 88, ohne Daten und ohne Preise. */}
+        {/* ABUS Magtec (Paket B28-MAGTEC-01): eigener mechanischer Bereich neben PZ 88, ohne Daten und ohne Preise. */}
         <div id="abus-magtec" className="mt-14 scroll-mt-28 border-t border-border pt-10">
           <SectionHeading
             id="abus-magtec-titel"
-            title="ABUS Magtec.1500: eigener mechanischer Bereich"
+            title="ABUS Magtec: eigener mechanischer Bereich"
             lead="Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel, nach Ihren Maßen: als Einzelschließung oder als Sperrschließung mit Sicherungskarte. Keine elektronische Schließanlage."
           />
           {/* Wie auf /abus-magtec und im Shop: Solange der Inhaber die Preise nicht bestätigt hat, steht es hier (A-120, R9). */}
@@ -244,7 +278,7 @@ export default async function CylinderOverviewPage() {
             href="/abus-magtec"
             className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
           >
-            Alles zu ABUS Magtec.1500: Abgrenzung, Messhilfe und Preistabellen
+            Alles zu ABUS Magtec: Abgrenzung, Messhilfe und Preistabellen
             <GlyphPfeilRechts size={16} className="transition-transform duration-quick zeiger:group-hover:translate-x-1" />
           </Link>
         </div>
@@ -705,62 +739,46 @@ export default async function CylinderOverviewPage() {
         <PreisHinweis alle className="mt-4" />
       </Section>
 
-      {/* Abgrenzung: zwei Spalten durch eine Haarlinie */}
+      {/* Wegweiser vom Wunsch zum Einstieg (Vorgabe vom 30.12.2026, Seite 3): drei Spalten durch Haarlinien */}
       <Section id="abgrenzung" labelledBy="abgrenzung-titel">
         <SectionHeading
           id="abgrenzung-titel"
-          title="Gleichschließung oder Schließanlage?"
-          lead="Mit beiden haben Sie weniger Schlüssel. Der Unterschied ist, ob verschiedene Personen verschiedene Türen öffnen sollen."
+          title="Welcher Weg passt zu Ihnen?"
+          lead="Entscheidend ist, wer welche Tür öffnen soll. Suchen Sie den Satz, der am besten zu Ihnen passt."
         />
 
-        <div className="mt-10 grid border-t border-border md:grid-cols-2">
-          <div className="border-b border-border py-8 md:border-b-0 md:pr-gutter">
-            <h3 className="text-title-sm font-semibold text-foreground">Gleichschließung</h3>
-            <p className="mt-2 max-w-measure text-small text-foreground-muted">
-              Alle Zylinder haben dieselbe Schließung. Jeder Schlüssel öffnet alles. Das passt für
-              Einfamilienhäuser, Wohnungen mit Nebenräumen, Garagen und kleine Betriebe, in denen
-              jede Person überall hinein darf.
-            </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-small text-foreground-muted">
-              <li>Alle Schlüssel haben dieselben Rechte</li>
-              <li>Direkt im Konfigurator bestellbar</li>
-              <li>Erweiterbar nur, wenn die Schließung hinterlegt wird</li>
-            </ul>
-            <Link
-              href={`/${ROUTE}/konfigurator`}
-              className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
+        <ul className="mt-10 grid border-t border-border lg:grid-cols-3">
+          {WEGWEISER.map((weg) => (
+            <li
+              key={weg.titel}
+              className="flex flex-col border-b border-border py-8 lg:border-b-0 lg:border-l lg:px-gutter lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
             >
-              Zum Konfigurator
-              <GlyphPfeilRechts
-                size={16}
-                className="transition-transform duration-quick zeiger:group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
-
-          <div className="py-8 md:border-l md:border-border md:pl-gutter">
-            <h3 className="text-title-sm font-semibold text-foreground">Schließanlage</h3>
-            <p className="mt-2 max-w-measure text-small text-foreground-muted">
-              Hier legen Sie fest, wer welche Tür öffnen darf. Das passt für Mehrfamilienhäuser,
-              Verwaltungen, Praxen und Betriebe mit mehreren Bereichen.
-            </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-small text-foreground-muted">
-              <li>Verschiedene Rechte, zum Beispiel ein Hauptschlüssel für alle Türen</li>
-              <li>Sie erfassen Ihr Vorhaben im Projektkonfigurator, statt direkt zu kaufen</li>
-              <li>Wir planen mit Schließplan und schicken Ihnen ein Angebot</li>
-            </ul>
-            <Link
-              href="/schliessanlagen"
-              className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
-            >
-              Zu den Schließanlagen
-              <GlyphPfeilRechts
-                size={16}
-                className="transition-transform duration-quick zeiger:group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
-        </div>
+              <p className="max-w-measure text-body leading-relaxed text-foreground">{weg.wunsch}</p>
+              <h3 className="mt-5 text-title-sm font-semibold text-foreground">{weg.titel}</h3>
+              <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">{weg.text}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-small text-foreground-muted">
+                {weg.punkte.map((punkt) => (
+                  <li key={punkt}>{punkt}</li>
+                ))}
+              </ul>
+              <div className="mt-auto flex flex-col items-start pt-5">
+                {weg.ziele.map((ziel) => (
+                  <Link
+                    key={ziel.href}
+                    href={ziel.href}
+                    className="group inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
+                  >
+                    {ziel.label}
+                    <GlyphPfeilRechts
+                      size={16}
+                      className="shrink-0 transition-transform duration-quick zeiger:group-hover:translate-x-1"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
         <SeitenMotiv seite="/gleichschliessende-zylinder" index={1} className="mt-10" />
       </Section>
 

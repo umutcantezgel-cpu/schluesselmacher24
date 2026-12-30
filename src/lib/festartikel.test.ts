@@ -7,9 +7,42 @@ import { artikelVerfuegbarkeit } from './varianten';
 /*
  * Festartikel (A-124): Daten aus content/festartikel.json, geprüft beim Laden.
  * BKS PZ88 nach der Shopvorgabe vom 10.12.2026 (Aufbau) und der Preisliste vom 11.12.2026 (Preise,
- * Zusatzschlüssel, Lieferzeit; A-129). Seit dem Meeting vom 21.12.2026 (REQ-23) nur noch mit beidseitiger
- * Gefahrenfunktion und ohne 27-mm-Maße: 23 Größen, VS/GS → 46 Varianten, Preise unverändert.
+ * Zusatzschlüssel, Lieferzeit; A-129). Seit der Vorgabe vom 30.12.2026 (Seite 19) wieder alle 29 Größen mit
+ * 104 Preisen, ohne und mit beidseitiger Gefahrenfunktion, 27 mm nur ohne; das löst REQ-23 vom 21.12.2026 ab.
  */
+
+/** Tabelle „BKS PZ 88“ der Vorgabe vom 30.12.2026 in Cent: Größe, VS ohne GF, VS mit GF, GS ohne GF, GS mit GF. */
+const PREISLISTE: readonly [string, number, number | null, number, number | null][] = [
+  ['27/27', 1690, null, 2090, null],
+  ['27/31', 1890, null, 2290, null],
+  ['27/35', 2090, null, 2490, null],
+  ['27/40', 2290, null, 2690, null],
+  ['27/45', 2490, null, 2890, null],
+  ['27/50', 2690, null, 3090, null],
+  ['31/31', 2090, 2290, 2490, 2690],
+  ['31/35', 2290, 2490, 2690, 2890],
+  ['31/40', 2590, 2790, 2990, 3190],
+  ['31/45', 2990, 3190, 3390, 3590],
+  ['31/50', 3290, 3490, 3690, 3890],
+  ['31/55', 3690, 3890, 4090, 4290],
+  ['31/60', 3990, 4190, 4390, 4590],
+  ['35/35', 2590, 2790, 2990, 3190],
+  ['35/40', 2990, 3190, 3390, 3590],
+  ['35/45', 3290, 3490, 3690, 3890],
+  ['35/50', 3690, 3890, 4090, 4290],
+  ['35/55', 3990, 4190, 4390, 4590],
+  ['35/60', 4390, 4590, 4790, 4990],
+  ['40/40', 3290, 3490, 3690, 3890],
+  ['40/45', 3690, 3890, 4090, 4290],
+  ['40/50', 3990, 4190, 4390, 4590],
+  ['40/55', 4390, 4590, 4790, 4990],
+  ['40/60', 4690, 4890, 5090, 5290],
+  ['45/45', 3990, 4190, 4390, 4590],
+  ['45/50', 4390, 4590, 4790, 4990],
+  ['45/55', 4690, 4890, 5090, 5290],
+  ['45/60', 5090, 5290, 5490, 5690],
+  ['50/50', 4690, 4890, 5090, 5290],
+];
 
 const pz88 = () => FESTARTIKEL.find((a) => a.id === BKS_PZ88_ARTIKEL_ID)!;
 const kopie = () => JSON.parse(JSON.stringify(roh)) as { artikel: Record<string, unknown>[] };
@@ -18,13 +51,13 @@ describe('BKS PZ88 als Festartikel', () => {
   it('hat die drei Auswahlfelder in der Reihenfolge der Vorgabe', () => {
     expect(pz88().merkmale!.map((m) => m.name)).toEqual(['Zylindergröße', 'Schließart', 'Gefahrenfunktion']);
     expect(pz88().merkmale![1].werte).toEqual(['Verschiedenschließend', 'Gleichschließend']);
-    expect(pz88().merkmale![2].werte).toEqual(['Mit beidseitiger Gefahrenfunktion']);
+    expect(pz88().merkmale![2].werte).toEqual(['Ohne Gefahrenfunktion', 'Mit beidseitiger Gefahrenfunktion']);
   });
 
-  it('führt 23 Größen von 31/31 bis 50/50 mit richtiger Gesamtlänge', () => {
+  it('führt 29 Größen von 27/27 bis 50/50 mit richtiger Gesamtlänge', () => {
     const groessen = pz88().merkmale![0].werte;
-    expect(groessen).toHaveLength(23);
-    expect(groessen[0]).toBe('31/31 mm (62 mm gesamt)');
+    expect(groessen).toHaveLength(29);
+    expect(groessen[0]).toBe('27/27 mm (54 mm gesamt)');
     expect(groessen.at(-1)).toBe('50/50 mm (100 mm gesamt)');
     for (const g of groessen) {
       const [, a, i, gesamt] = /^(\d+)\/(\d+) mm \((\d+) mm gesamt\)$/.exec(g)!;
@@ -33,47 +66,40 @@ describe('BKS PZ88 als Festartikel', () => {
     }
   });
 
-  it('hat 46 Varianten: jede Größe in zwei Schließarten, keine ohne Gefahrenfunktion, keine mit 27 mm (REQ-23)', () => {
-    const v = pz88().varianten!;
-    expect(v).toHaveLength(46);
-    for (const g of pz88().merkmale![0].werte) expect(v.filter((x) => x.werte[0] === g).map((x) => x.werte[1])).toEqual(['Verschiedenschließend', 'Gleichschließend']);
-    expect(v.every((x) => x.werte[2] === 'Mit beidseitiger Gefahrenfunktion')).toBe(true);
-    expect(v.filter((x) => x.id.endsWith('-ohne') || x.id.includes('-27-'))).toEqual([]);
+  it('stimmt in allen 104 Preisen mit der Tabelle der Vorgabe überein, 27 mm ohne Preis mit Gefahrenfunktion', () => {
+    const soll = PREISLISTE.flatMap(([mass, vsOhne, vsMit, gsOhne, gsMit]) => {
+      const kennung = `pz88-${mass.replace('/', '-')}`;
+      return [
+        [`${kennung}-vs-ohne`, vsOhne],
+        [`${kennung}-vs-ngf`, vsMit],
+        [`${kennung}-gs-ohne`, gsOhne],
+        [`${kennung}-gs-ngf`, gsMit],
+      ].filter(([, preis]) => preis !== null);
+    });
+    expect(soll).toHaveLength(104);
+    expect(Object.fromEntries(pz88().varianten!.map((v) => [v.id, v.priceCents]))).toEqual(Object.fromEntries(soll));
+    expect(pz88().varianten).toHaveLength(104);
+    expect(pz88().merkmale![0].werte.map((g) => g.split(' ')[0])).toEqual(PREISLISTE.map(([mass]) => mass));
+    // „Ab“-Preis des Artikels: die günstigste Ausführung.
+    expect(pz88().priceCents).toBe(1690);
   });
 
-  it('nennt Modellnummer, Preis und Kennung je Variante passend zur Ausführung', () => {
+  it('berechnet das Beispiel der Vorgabe: 31/31 gleichschließend mit Gefahrenfunktion kostet 26,90 €', () => {
+    expect(pz88().varianten!.find((v) => v.id === 'pz88-31-31-gs-ngf')?.priceCents).toBe(2690);
+  });
+
+  it('nennt Modellnummer und Kennung je Variante passend zur Ausführung', () => {
     for (const v of pz88().varianten!) {
-      expect(v.priceCents).toBeGreaterThan(0);
-      expect(v.artikelnummer).toBe('BKS 8812');
+      const mit = v.werte[2] === 'Mit beidseitiger Gefahrenfunktion';
+      expect(v.artikelnummer).toBe(mit ? 'BKS 8812' : 'BKS 8800');
       const [a, i] = v.werte[0].split(' ')[0].split('/');
       const s = v.werte[1] === 'Gleichschließend' ? 'gs' : 'vs';
-      expect(v.id).toBe(`pz88-${a}-${i}-${s}-ngf`);
+      expect(v.id).toBe(`pz88-${a}-${i}-${s}-${mit ? 'ngf' : 'ohne'}`);
     }
   });
 
-  it('übernimmt Stichproben der Preisliste vom 11.12.2026 genau (Cent)', () => {
-    const preis = (id: string) => pz88().varianten!.find((v) => v.id === id)?.priceCents;
-    expect(preis('pz88-31-31-vs-ngf')).toBe(2290);
-    expect(preis('pz88-31-31-gs-ngf')).toBe(2690);
-    expect(preis('pz88-31-40-vs-ngf')).toBe(2790);
-    expect(preis('pz88-35-35-gs-ngf')).toBe(3190);
-    expect(preis('pz88-45-60-gs-ngf')).toBe(5690);
-    expect(preis('pz88-50-50-vs-ngf')).toBe(4890);
-    expect(preis('pz88-27-27-vs-ngf')).toBeUndefined();
-    expect(preis('pz88-31-31-vs-ohne')).toBeUndefined();
-  });
-
-  it('folgt dem Aufbau der Liste: GS 4,00 € über VS', () => {
-    const v = pz88().varianten!;
-    const preis = (g: string, s: string) => v.find((x) => x.werte[0] === g && x.werte[1] === s)?.priceCents;
-    for (const g of pz88().merkmale![0].werte) expect(preis(g, 'Gleichschließend')).toBe(preis(g, 'Verschiedenschließend')! + 400);
-    expect(Math.min(...v.map((x) => x.priceCents))).toBe(2290);
-    expect(Math.max(...v.map((x) => x.priceCents))).toBe(5690);
-    expect(pz88().priceCents).toBe(2290);
-  });
-
   it('nennt in der Suchbeschreibung die Zahl der Größen aus den Daten', () => {
-    expect(pz88().seo.description).toContain(`in ${pz88().merkmale![0].werte.length} Größen von 31/31 bis 50/50 mm`);
+    expect(pz88().seo.description).toContain(`in ${pz88().merkmale![0].werte.length} Größen von 27/27 bis 50/50 mm`);
     expect(pz88().seo.description.length).toBeLessThanOrEqual(160);
   });
 

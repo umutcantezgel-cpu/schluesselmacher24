@@ -4038,3 +4038,26 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   hielten die Türen sonst bis zur Höchstzeit auf.
 - Folge-Regel JavaScript-Budget: Die Bühne des Startbereichs hat eine eigene Datei (`start/start-hero-buehne.tsx`), sonst lädt jede Seite mit
   dunklem Band ihren Code mit. Der Schwung des Bretts (`lib/schau/brett.ts`) lädt erst kurz vor dem Brett. Grundlinie unverändert.
+
+## A-202 ABUS- und BKS-Modelle, Maße und Preise nach dem Nachtrag vom 30.12.2026 (2026-12-30)
+
+- Anlass: Nachtrag des Inhabers samt Tabelle „Maße und Preise“ (liegt nicht im Repo, G13). Beträge und Texte sind Vorgabe des Inhabers (G9).
+- Eine Modellliste für alles: `content/abus-systeme.json` führt die sieben ABUS-Modelle mit Einsatz (Schließanlage, Sperrschließung),
+  Kurzmaßen, passenden Schlössern und Richtwert. Schließanlagen-Konfigurator, Magtec-Konfigurator und Seiten lesen dieselbe Datei.
+- Schließanlage ist immer Anfrage, ohne Beträge im Ablauf. Der Modellname steht je Zylinder im Schließplan, in der Zusammenfassung, im PDF und
+  im Vorgang. Beim Wechsel der Marke fällt das Modell weg, Türen und Maße bleiben.
+- Maße: Raster 30 bis 70 mm in Schritten von 5 mm. Jedes andere Maß bleibt genau so stehen und wird Anfrage. Die frühere Anpassung auf das
+  nächste Listenmaß ist entfernt, 30/55 und 55/30 sind zwei verschiedene Zylinder.
+- Preise Magtec bis zur Bestätigung nur Vorschau: `preiseBestaetigt` steht im Bestand auf `false`, und der Seed nimmt den Haken in einer
+  befüllten Datenbank genau einmal heraus. Sonst wären die neuen Beträge mit dem nächsten Livegang sofort bestellbar, bevor der Inhaber sie
+  gesehen hat. Folge: Ab diesem Livegang läuft Magtec als kostenlose Anfrage, bis der Haken im Admin wieder gesetzt ist.
+- Kennungen `abus-magtec-einzel` und `abus-magtec-gleich` bleiben. Das Modell steht in Name und Angaben. Ein älterer Warenkorb ohne Modell
+  zählt als Magtec 1500.
+- Vorhängeschlösser sind eigene Positionen ohne Schlüssel und ohne Preis („Preis auf Anfrage“, nie 0,00 €). Das 86TI/45 ist ein Set, der
+  Halbzylinder 30/10 mm wird nicht zusätzlich berechnet. Beim Wechsel von 1500 auf 2500 bietet die Seite statt des 480-TI45 das 86TI/45 an,
+  der Kunde bestätigt.
+- BKS PZ 88 gibt es zweimal: als Konfigurator der Servicezylinder (unverändert, eigene Preisliste vom 11.12.2026) und neu als Kaufartikel
+  mit 29 Maßen und 104 Festpreisen. Der Konfigurator bleibt bis zur Klärung stehen, wie vom Inhaber verlangt.
+- Migration `20261230_144432_magtec_modelle`: vier leere Spalten, sonst nichts. Der Seed gleicht Magtec vor allen anderen Schritten ab, weil
+  das Global ohne die neuen Beträge jedes Speichern ablehnt.
+- Folge-Regel: Tests, die Magtec als bestellbar brauchen, setzen `preiseBestaetigt: true` selbst und verlassen sich nicht auf den Bestand.

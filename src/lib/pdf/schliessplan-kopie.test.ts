@@ -25,8 +25,8 @@ describe('Schließplan-Kopie', () => {
     expect(blatt.kopf.map((z) => z.name)).toEqual(['Türen', 'Schlüssel', 'Preis', 'Marke', 'Schlüsselprofil', 'Sicherungskarte', 'Lieferzeit']);
     expect(blatt.kopf[3].wert).toBe('BKS');
     expect(tabelle(blatt, 'Schließplan: Türen').map((z) => z.slice(1, 4))).toEqual([
-      ['Haustür Test (2 Stück)', FORM.label, '30 / 35 mm'],
-      ['Keller Test (vorgemerkt, noch nicht bestellt)', 'Bauform offen', 'Maß noch nicht gemessen'],
+      ['Haustür Test (2 Stück)', `${FORM.label}, BKS`, 'außen 30 / innen 35 mm'],
+      ['Keller Test (vorgemerkt, noch nicht bestellt)', 'Bauform offen, BKS', 'Maß noch nicht gemessen'],
     ]);
     expect(tabelle(blatt, 'Schließmatrix').map((z) => z.slice(0, 3))).toEqual([
       ['Generalschlüssel Test', 'X', 'X'],

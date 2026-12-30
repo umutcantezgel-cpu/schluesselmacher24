@@ -1,4 +1,4 @@
-import type { SystemAufstellung } from '@/lib/zylindersystem/kern';
+import { offenText, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import { formatCents } from '@/lib/format';
 
 /* Laufende Summe im Ablauf der Zylindersysteme. Solange Maße fehlen (`ab`), steht der kleinste mögliche Betrag als „ab …“. */
@@ -9,13 +9,14 @@ const summeFehlt = (a: SystemAufstellung): boolean => a.bloecke.some((b) => b.po
 /** Kurze Summe für die schmale Leiste am Telefon; der ganze Satz steht in der laufenden Summe darüber. */
 export function summeKurz(a: SystemAufstellung, ab: boolean): string {
   if (summeFehlt(a)) return '–';
-  if (a.preisOffen && a.summeCents === 0) return 'auf Anfrage';
-  return `${ab || a.preisOffen ? 'ab ' : ''}${formatCents(a.summeCents)}`;
+  if (offenText(a) && a.summeCents === 0) return 'auf Anfrage';
+  return `${ab || offenText(a) ? 'ab ' : ''}${formatCents(a.summeCents)}`;
 }
 
 /** Laufende Summe als Schriftfeld; Änderungen werden höflich angesagt. `ab`: Es fehlen noch Maße. */
 export function LaufendeSumme({ aufstellung: a, ab, zusatz }: { aufstellung: SystemAufstellung; ab: boolean; zusatz: string }) {
-  const betrag = a.preisOffen && a.summeCents === 0 ? 'Preis auf Anfrage' : `${ab ? 'ab ' : ''}${formatCents(a.summeCents)}`;
+  const offen = offenText(a);
+  const betrag = offen && a.summeCents === 0 ? 'Preis auf Anfrage' : `${ab ? 'ab ' : ''}${formatCents(a.summeCents)}`;
   return (
     <div aria-live="polite">
       <dl className="grid grid-cols-3 border-y border-border">
@@ -31,11 +32,11 @@ export function LaufendeSumme({ aufstellung: a, ab, zusatz }: { aufstellung: Sys
           </dd>
         </div>
         <div className="border-l border-border py-4 pl-3">
-          <dt className="text-caption font-semibold text-foreground-muted">Summe</dt>
-          <dd key={`${betrag}-${a.preisOffen ?? 0}`} className="mt-1 text-title font-bold tabular-nums text-foreground animate-schleier-ein">
+          <dt className="text-caption font-semibold text-foreground-muted">{offen ? 'Zwischensumme' : 'Summe'}</dt>
+          <dd key={`${betrag}-${offen}`} className="mt-1 text-title font-bold tabular-nums text-foreground animate-schleier-ein">
             {summeFehlt(a) ? '–' : betrag}
-            {a.preisOffen && a.summeCents > 0 && !summeFehlt(a) ? (
-              <span className="block text-small font-normal text-foreground-muted">ohne {a.preisOffen} Zylinder mit Preis auf Anfrage</span>
+            {offen && a.summeCents > 0 && !summeFehlt(a) ? (
+              <span className="block text-small font-normal text-foreground-muted">ohne {offen} mit Preis auf Anfrage</span>
             ) : null}
           </dd>
         </div>

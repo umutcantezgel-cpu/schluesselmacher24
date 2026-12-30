@@ -1,18 +1,31 @@
 import { z } from 'zod';
 
-import { NUR_HALB_OHNE_INNEN, ausfuehrungFelder, centSchema, ladeSystem, mmSchema, nurHalbOhneInnen, regelnSchema, zubehoerSchema } from '@/lib/zylindersystem/laden';
+import { ABUS_SCHLOESSER } from '@/lib/abus/systeme';
+import {
+  NUR_HALB_OHNE_INNEN,
+  ausfuehrungFelder,
+  centSchema,
+  ladeSystem,
+  mmSchema,
+  modelleMitPreisen,
+  modelleSchema,
+  nurHalbOhneInnen,
+  regelnSchema,
+  zubehoerSchema,
+} from '@/lib/zylindersystem/laden';
 
 import { nachbestellHinweis } from './fragen';
 import { MAGTEC_PROFIL } from './profil';
 import type { AbusMagtecDaten } from './typen';
 
 /* ==========================================================================
-   ABUS Magtec.1500: Daten laden und typisieren (Datenschicht, Server).
+   ABUS Magtec: Daten laden und typisieren (Datenschicht, Server).
 
    Wie bei BKS PZ 88: Jede Zahl muss da sein und zusammenpassen, sonst bricht das Laden mit klarer
    Meldung ab. Der Schalter `preiseBestaetigt` ist Pflicht, damit eine fehlende Angabe nie zum Verkauf
-   führt. Eine feste zweite Seite hat nur der Halbzylinder (30/10 bis 70/10). Unter dem Grundmaß gibt es nur
-   die festen Paare 28/32 bis 28/47 (`kurzmasse`), nie ein freies Maß wie 27/30 (REQ-24).
+   führt. Eine feste zweite Seite hat nur der Halbzylinder (30/10 bis 70/10). Maße mit Preis beginnen beim Grundmaß;
+   jedes andere Maß geht als Anfrage (`sondermassAbMm`, A-202). Die Vorhängeschlösser kommen aus der gemeinsamen
+   Zuordnung der ABUS-Modelle, damit Sperrschließung und Schließanlage dieselbe nutzen.
    ========================================================================== */
 
 const ausfuehrungSchema = z
@@ -39,6 +52,7 @@ const datenSchema = z.object({
   nachbestellungSchluesselCents: centSchema,
   zubehoer: zubehoerSchema.optional(),
   regeln: regelnSchema,
+  modelle: modelleSchema,
   ausfuehrungen: z.array(ausfuehrungSchema).min(1),
   hinweise: z.object({
     knauf: z.string().min(1),
@@ -55,26 +69,38 @@ const datenSchema = z.object({
   }),
 });
 
-/** Freie Maße beginnen beim Grundmaß, auch bei einem Eintrag im Admin: 27/30 und 28/30 gibt es nicht (REQ-24). */
-function freieMassePruefen({ regeln, ausfuehrungen }: Pick<AbusMagtecDaten, 'regeln' | 'ausfuehrungen'>): void {
+/** Maße mit Preis beginnen beim Grundmaß, auch bei einem Eintrag im Admin: 27 und 28 mm gehen nur als Anfrage. */
+function massePruefen({ regeln, ausfuehrungen }: Pick<AbusMagtecDaten, 'regeln' | 'ausfuehrungen'>): void {
   for (const a of ausfuehrungen) {
     const zuKurz = [...a.aussenMm, ...(a.innenMm ?? [])].find((mm) => mm < regeln.grundMm);
     if (zuKurz !== undefined) {
       throw new Error(
-        `${zuKurz} mm gibt es bei ABUS Magtec.1500 nicht als freies Maß. Verkürzte Zylinder wie 28/32 trägt der Entwickler `
-          + `als feste Paare ein; alle übrigen Maße beginnen bei ${regeln.grundMm} mm je Seite.`,
+        `${zuKurz} mm hat bei ABUS Magtec keinen Preis. Die Maße beginnen bei ${regeln.grundMm} mm je Seite; kürzere trägt `
+          + 'der Kunde als anderes Maß ein und bekommt ein Angebot.',
       );
     }
   }
 }
 
 /**
- * Prüft und typisiert die Daten zu ABUS Magtec.1500. Wirft bei unvollständigen oder widersprüchlichen
+ * Prüft und typisiert die Daten zu ABUS Magtec. Wirft bei unvollständigen oder widersprüchlichen
  * Daten; unbekannte Zusatzfelder (etwa `_quelle`) fallen weg. Hinweise, die Preise oder Texte der Daten nennen,
  * hängen hier am Profil, damit Konfigurator und Seite dieselbe Fassung zeigen.
  */
 export function ladeAbusMagtec(roh: unknown): AbusMagtecDaten {
-  const daten = ladeSystem(roh, datenSchema, 'ABUS Magtec.1500', MAGTEC_PROFIL);
-  freieMassePruefen(daten);
-  return { ...daten, profil: { ...daten.profil, umbauHinweis: daten.hinweise.umbau, schluesselHinweis: nachbestellHinweis(daten) } };
+  const daten = ladeSystem(roh, datenSchema, 'ABUS Magtec', MAGTEC_PROFIL);
+  massePruefen(daten);
+  const modelle = modelleMitPreisen(daten.modelle, daten.regeln);
+  return {
+    ...daten,
+    modelle,
+    schloesser: ABUS_SCHLOESSER.filter((s) => s.modelle.some((id) => modelle.some((m) => m.id === id))).map(({ id, titel, umfang, masse, modelle: passend }) => ({
+      id,
+      titel,
+      umfang,
+      masse,
+      modelle: passend,
+    })),
+    profil: { ...daten.profil, umbauHinweis: daten.hinweise.umbau, schluesselHinweis: nachbestellHinweis(daten) },
+  };
 }

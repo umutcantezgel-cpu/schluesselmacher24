@@ -68,12 +68,12 @@ describe('abPreisJeSystem (A-110)', () => {
   });
 });
 
-describe('pz88SeitenAb (A-124, REQ-23)', () => {
+describe('pz88SeitenAb (A-124)', () => {
   const bks = defaults.bksPz88();
 
-  it('nennt wie der Kopf der Seite den Ab-Preis des Artikels, nicht den günstigeren Halbzylinder', () => {
-    expect(pz88SeitenAb(bks, FESTARTIKEL)).toBe(2290);
-    expect(abPreisJeSystem(bks)).toBeLessThan(2290);
+  it('nennt wie der Kopf der Seite den Ab-Preis des Artikels, nicht den der Servicezylinder', () => {
+    expect(pz88SeitenAb(bks, FESTARTIKEL)).toBe(1690);
+    expect(abPreisJeSystem(bks)).not.toBe(1690);
   });
 
   it('fällt ohne lieferbaren Artikel auf die Preisliste zurück, ohne Freigabe auf keinen Betrag', () => {

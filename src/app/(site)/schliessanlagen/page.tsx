@@ -162,7 +162,7 @@ const AUDIENCES: { title: string; body: string; href: string; linkLabel: string 
 
 /**
  * Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026). Dazu die gleichschließende Gruppe von ABUS
- * Magtec.1500 (A-120): ohne Freigabe der Preise nur unter „Bald bestellbar“ und ohne Betrag, mit Freigabe von selbst
+ * Magtec (A-120): ohne Freigabe der Preise nur unter „Bald bestellbar“ und ohne Betrag, mit Freigabe von selbst
  * eine Kaufkarte. Die Einzelschließung passt nicht zu einer Anlage mit einem Schlüssel für mehrere Türen.
  */
 const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-sperr', 'gz', 'magtec-gleich'];

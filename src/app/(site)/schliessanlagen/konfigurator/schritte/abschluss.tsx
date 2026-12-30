@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 
-import { LIEFERZEIT_LANG, SICHERUNGSKARTE_HINWEIS, SYSTEM_NAMES } from '@/lib/projektanfrage/schliessanlage-daten';
+import { gueltigeDetails } from '@/lib/projektanfrage/schliessanlage-abus';
+import { LIEFERZEIT_LANG, SICHERUNGSKARTE_HINWEIS, SYSTEM_NAMES, type DoorTypeOption } from '@/lib/projektanfrage/schliessanlage-daten';
 import { buildPayloadBase, type Recommendation } from '@/lib/projektanfrage/schliessanlage-regeln';
-import { planTabelle } from '@/lib/projektanfrage/schliessanlage-zusammenfassung';
+import { formatNumber } from '@/lib/format';
+import { planTabelle, schluesselGesamt, tuerAngaben } from '@/lib/projektanfrage/schliessanlage-zusammenfassung';
 import type { ContactDetails, SummarySection } from '@/lib/types';
 import { AnredeFeld } from '@/components/forms/anrede';
 import { Field } from '@/components/forms/field';
@@ -23,11 +25,21 @@ import type { Ablauf } from './bausteine';
 export const SCHLIESSPLAN_PDF = '/schliessanlagen/konfigurator/schliessplan.pdf';
 
 /** Schritt 9: eigener Schließplan als Grafik und PDF, Vorschlag, Kontakt, Überblick und Einwilligung. */
-export function SchrittAbschluss({ flow, recommendation, summary }: { flow: Ablauf; recommendation: Recommendation; summary: SummarySection[] }) {
+export function SchrittAbschluss({
+  flow,
+  doorTypes,
+  recommendation,
+  summary,
+}: {
+  flow: Ablauf;
+  doorTypes: DoorTypeOption[];
+  recommendation: Recommendation;
+  summary: SummarySection[];
+}) {
   const d = flow.data;
   return (
     <div className="grid gap-8">
-      <EigenerPlan flow={flow} />
+      <EigenerPlan flow={flow} doorTypes={doorTypes} />
       <Vorschlag recommendation={recommendation} />
 
       <div className="grid gap-3">
@@ -77,11 +89,18 @@ export function SchrittAbschluss({ flow, recommendation, summary }: { flow: Abla
  * Der eigene Schließplan vor dem Absenden (REQ-37): dieselbe Tabelle wie im Muster, dazu das PDF. Ein echtes Formular
  * statt eines Skripts: Der Plan geht im Körper an die Route, das PDF lädt auch am Telefon, und der Ablauf bleibt offen.
  */
-function EigenerPlan({ flow }: { flow: Ablauf }) {
-  const { desiredSystem, doors, groups, access } = buildPayloadBase(flow.data);
+function EigenerPlan({ flow, doorTypes }: { flow: Ablauf; doorTypes: DoorTypeOption[] }) {
+  const { desiredSystem, abusModell, doors, groups, access } = buildPayloadBase(flow.data);
   const plan = planTabelle({ doors, groups, access });
-  // Nur, was auf dem Blatt steht: Die Bemerkungen zu Türen bleiben in der Anfrage.
-  const daten = JSON.stringify({ desiredSystem, doors: doors.map((door) => ({ ...door, note: undefined })), groups, access });
+  // Nur, was auf dem Blatt steht: Bemerkungen und freie Angaben zu Schlössern bleiben in der Anfrage.
+  const daten = JSON.stringify({
+    desiredSystem,
+    abusModell,
+    doors: doors.map((door) => ({ ...door, note: undefined, details: gueltigeDetails(door, true) })),
+    groups,
+    access,
+  });
+  const schluessel = schluesselGesamt({ groups });
   return (
     // `min-w-0`: Viele Schlüssel rollen im Rahmen der Tabelle, statt die Spalte und mit ihr die Seite zu dehnen.
     <section aria-labelledby="eigener-plan" className="min-w-0">
@@ -92,6 +111,20 @@ function EigenerPlan({ flow }: { flow: Ablauf }) {
         Links stehen Ihre Türen, oben Ihre Schlüssel. Ein Punkt heißt: Dieser Schlüssel öffnet diese Tür.
       </p>
       <SchliessplanTabelle {...plan} beschriftung="Ihr Schließplan: welcher Schlüssel welche Tür öffnet" className="mt-4" />
+      <p className="mt-3 text-small font-semibold text-foreground">
+        {formatNumber(doors.length)} {doors.length === 1 ? 'Schließposition' : 'Schließpositionen'}, {formatNumber(schluessel)} Schlüssel,
+        Sicherungskarte inklusive
+      </p>
+      <ol className="mt-2 divide-y divide-border border-y border-border">
+        {doors.map((door, index) => (
+          <li key={door.uid} className="grid gap-0.5 py-2.5 text-small sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-4">
+            <span className="min-w-0 break-words font-semibold text-foreground">
+              {index + 1}. {plan.tueren[index]}
+            </span>
+            <span className="min-w-0 text-foreground-muted">{tuerAngaben(door, { desiredSystem, abusModell }, doorTypes)}</span>
+          </li>
+        ))}
+      </ol>
       <form method="post" action={SCHLIESSPLAN_PDF} target="_blank" className="mt-4">
         <input type="hidden" name="plan" value={daten} />
         <Button type="submit" variant="outline" size="lg" className="w-full sm:w-auto">

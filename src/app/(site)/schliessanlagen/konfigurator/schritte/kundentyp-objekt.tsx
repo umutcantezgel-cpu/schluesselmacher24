@@ -10,17 +10,19 @@ import {
   WERKSPROFIL,
   WOHNUNGEN_HOECHSTENS,
   profilHinweis,
+  type DoorTypeOption,
   type Lieferprofil,
   type ProjectData,
 } from '@/lib/projektanfrage/schliessanlage-daten';
 import {
   istVorbelegung,
   listenLeer,
-  markeWechsel,
   tuerenFuerWohnungen,
   wohnungenHinweis,
+  systemWechsel,
   wohnungenInListe,
 } from '@/lib/projektanfrage/schliessanlage-plan';
+import type { SystemWahl } from '@/lib/projektanfrage/schliessanlage-abus';
 import type { InfoHint } from '@/lib/types';
 import { Field } from '@/components/forms/field';
 import { QuantityInput, TextArea, TextInput } from '@/components/forms/controls';
@@ -30,6 +32,8 @@ import { hinweisMitFoto, type Bildstellenfotos } from '@/components/ui/bildstell
 import { Button } from '@/components/ui/button';
 
 import { Question, type Ablauf } from './bausteine';
+import { ModellWahl } from './modell-wahl';
+import { SchlossErsatz } from './schloss-ersatz';
 
 const HINT_MARKE: InfoHint = {
   title: 'Marke der neuen Anlage',
@@ -68,17 +72,31 @@ const HINT_PROPERTIES: InfoHint = {
 
 type ZaehlerFeld = 'buildings' | 'properties' | 'areas' | 'doorCount' | 'lockPoints' | 'userCount';
 
-/** Schritt 1: Auftraggeber und Marke (REQ-42), dazu offen, in welchem Profil wir liefern. */
-export function SchrittKundentyp({ flow, lieferprofil = WERKSPROFIL }: { flow: Ablauf; lieferprofil?: Lieferprofil }) {
+/** So viele Änderungen nennt der Hinweis nach einem Wechsel einzeln; der Schritt Türen zeigt sie alle. */
+const HINWEISE_HOECHSTENS = 6;
+
+/** Schritt 1: Auftraggeber, Marke (REQ-42) und bei ABUS das Modell (A-202), dazu offen, in welchem Profil wir liefern. */
+export function SchrittKundentyp({
+  flow,
+  doorTypes,
+  lieferprofil = WERKSPROFIL,
+}: {
+  flow: Ablauf;
+  doorTypes: DoorTypeOption[];
+  lieferprofil?: Lieferprofil;
+}) {
   const d = flow.data;
   const profil = profilHinweis(lieferprofil);
-  // Wie viele Türen beim Wechsel zu BKS das Maß 27 mm innen verloren haben; der Hinweis erklärt es (E-05).
-  const [geleert, setGeleert] = useState(0);
+  // Was der letzte Wechsel von Marke oder Modell an den Türen geändert hat; der Kunde prüft es dort.
+  const [hinweise, setHinweise] = useState<string[]>([]);
 
-  function waehleMarke(marke: ProjectData['desiredSystem']) {
-    const { patch, geleert: anzahl } = markeWechsel(d, marke);
+  function waehleSystem(wahl: SystemWahl) {
+    if (wahl.desiredSystem === d.desiredSystem && wahl.abusModell === d.abusModell) return;
+    const { patch, hinweise: neu } = systemWechsel(d, wahl, doorTypes);
     flow.update(patch);
-    setGeleert(anzahl);
+    // Marke und Modell sind bei ABUS zwei Griffe: Der zweite ergänzt die Hinweise des ersten.
+    const zweiterGriff = d.desiredSystem === 'abus' && d.abusModell === '';
+    setHinweise((bisher) => (zweiterGriff ? [...bisher, ...neu] : neu));
   }
 
   function waehleKundentyp(value: string) {
@@ -118,24 +136,40 @@ export function SchrittKundentyp({ flow, lieferprofil = WERKSPROFIL }: { flow: A
         )}
       </Field>
 
-      <Question title="Welche Marke wünschen Sie?" required info={HINT_MARKE} hint="Ohne Preis: Den nennt Ihnen das Angebot zu Ihrem Schließplan.">
+      <Question title="Welche Marke wünschen Sie?" required info={HINT_MARKE} hint="Den Preis nennt Ihnen das Angebot zu Ihrem Schließplan.">
         {(Object.keys(DESIRED_SYSTEM_LABELS) as Array<keyof typeof DESIRED_SYSTEM_LABELS>).map((value) => (
           <OptionCard
             key={value}
             name="marke"
             value={value}
             checked={d.desiredSystem === value}
-            onSelect={() => waehleMarke(value)}
+            onSelect={() => waehleSystem({ desiredSystem: value, abusModell: value === d.desiredSystem ? d.abusModell : '' })}
             title={DESIRED_SYSTEM_LABELS[value]}
             description={value === 'offen' ? 'Welche Marke zu Ihrem Objekt passt, klären wir mit Ihnen.' : undefined}
           />
         ))}
       </Question>
 
-      {geleert > 0 && (
-        <Alert tone="info" title="Maß 27 mm innen geleert">
-          Bei BKS liegt 27 mm nur außen. Deshalb haben wir das Maß innen bei {geleert === 1 ? 'einer Tür' : `${geleert} Türen`} geleert.
-          Bitte wählen Sie es im Schritt Türen neu.
+      {d.desiredSystem === 'abus' && (
+        <ModellWahl
+          modell={d.abusModell}
+          bauart={d.bauart}
+          onModell={(abusModell) => waehleSystem({ desiredSystem: 'abus', abusModell })}
+          onBauart={(bauart) => flow.set('bauart', bauart)}
+        />
+      )}
+
+      <SchlossErsatz flow={flow} />
+
+      {hinweise.length > 0 && (
+        <Alert tone="info" title="Bitte prüfen Sie Ihre Türen" role="status">
+          <p>Türnamen und Rechte sind geblieben. Diese Angaben passen nicht zur neuen Auswahl:</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {hinweise.slice(0, HINWEISE_HOECHSTENS).map((hinweis) => (
+              <li key={hinweis}>{hinweis}</li>
+            ))}
+            {hinweise.length > HINWEISE_HOECHSTENS && <li>und {hinweise.length - HINWEISE_HOECHSTENS} weitere im Schritt Türen</li>}
+          </ul>
         </Alert>
       )}
 

@@ -1,5 +1,5 @@
 import { abPreisCents, stueckpreisCents } from './kern';
-import { ausfuehrungVon, innenMasseZu, kurzmassVon, massFehlt } from './masse';
+import { ausfuehrungVon, massFehlt } from './masse';
 import type { SystemAusfuehrung, SystemBestellung, SystemZylinder, ZylinderSystemDaten } from './typen';
 
 /* ==========================================================================
@@ -16,8 +16,7 @@ type PreisDaten = Pick<ZylinderSystemDaten, 'ausfuehrungen' | 'regeln'>;
 export function mitKleinstenMassen<T extends SystemZylinder>(daten: Pick<PreisDaten, 'ausfuehrungen'>, z: T): T {
   const a = ausfuehrungVon(daten, z.ausfuehrung);
   if (!a || !massFehlt(z)) return z;
-  const aussenMm = z.aussenMm || Math.min(...a.aussenMm);
-  return { ...z, aussenMm, ...(z.innenMm === 0 ? { innenMm: Math.min(...innenMasseZu(a, aussenMm)) } : {}) };
+  return { ...z, aussenMm: z.aussenMm || Math.min(...a.aussenMm), ...(z.innenMm === 0 && a.innenMm ? { innenMm: Math.min(...a.innenMm) } : {}) };
 }
 
 /** Bestellung für die Anzeige „ab …“: jeder Zylinder mit `mitKleinstenMassen`. */
@@ -27,20 +26,15 @@ export function abBestellung(daten: Pick<PreisDaten, 'ausfuehrungen'>, b: System
     : { ...b, gruppen: b.gruppen.map((g) => ({ ...g, zylinder: g.zylinder.map((z) => mitKleinstenMassen(daten, z)) })) };
 }
 
-/** Aufpreis eines Außenmaßes gegenüber dem kleinsten Maß der Ausführung; `null` = Preis auf Anfrage. */
+/** Aufpreis eines Außenmaßes gegenüber dem kleinsten der Ausführung; `null` = Preis auf Anfrage. Jede Seite rechnet für sich. */
 export function aussenAufpreisCents(daten: PreisDaten, a: SystemAusfuehrung, aussenMm: number): number | null {
-  const innenMm = a.innenMm ? Math.min(...innenMasseZu(a, aussenMm)) : undefined;
+  const innenMm = a.innenMm ? Math.min(...a.innenMm) : undefined;
   const preis = stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm, innenMm });
   return preis === null ? null : preis - abPreisCents(daten, a);
 }
 
-/**
- * Aufpreis eines Innenmaßes gegenüber dem kleinsten, das es zum gewählten Außenmaß gibt; `null` = Preis auf Anfrage.
- * Nur bei einem verkürzten Außenmaß hängt er davon ab, sonst rechnet jede Seite für sich.
- */
-export function innenAufpreisCents(daten: PreisDaten, a: SystemAusfuehrung, aussenMm: number, innenMm: number): number | null {
-  const aussen = kurzmassVon(a, aussenMm, innenMm) ? aussenMm : Math.min(...a.aussenMm);
-  const preis = (mm: number) => stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm: aussen, innenMm: mm });
-  const [gewaehlt, kleinstes] = [preis(innenMm), preis(Math.min(...innenMasseZu(a, aussen)))];
-  return gewaehlt === null || kleinstes === null ? null : gewaehlt - kleinstes;
+/** Aufpreis eines Innenmaßes gegenüber dem kleinsten der Ausführung; `null` = Preis auf Anfrage. */
+export function innenAufpreisCents(daten: PreisDaten, a: SystemAusfuehrung, innenMm: number): number | null {
+  const preis = stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm: Math.min(...a.aussenMm), innenMm });
+  return preis === null ? null : preis - abPreisCents(daten, a);
 }

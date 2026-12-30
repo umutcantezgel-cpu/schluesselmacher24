@@ -46,7 +46,7 @@ describe('Global Zylindersysteme: Aufbau', () => {
   it('ein Reiter je System mit genau dessen Regelwerten', () => {
     expect(reiter.map((t) => [t.name, t.label])).toEqual([
       ['bksPz88', 'BKS PZ 88'],
-      ['abusMagtec', 'ABUS Magtec.1500'],
+      ['abusMagtec', 'ABUS Magtec'],
     ]);
     const regelwerte = [
       'preisstand',
@@ -61,7 +61,16 @@ describe('Global Zylindersysteme: Aufbau', () => {
       'schluesselMax',
     ];
     expect(feldnamen(reiter[0])).toEqual([...regelwerte, 'ausfuehrungen']);
-    expect(feldnamen(reiter[1])).toEqual(['preiseBestaetigt', ...regelwerte, 'nachbestellungSchluessel', 'ausfuehrungen']);
+    // ABUS Magtec führt zwei Modelle: Grundpreise 2500 nach denen des 1500, dazu der Freilauf (A-202).
+    const magtec = ['magtec2500Doppelzylinder', 'magtec2500Knaufzylinder', 'magtec2500Halbzylinder', 'freilaufAufpreis'];
+    expect(feldnamen(reiter[1]).filter((name) => !magtec.includes(name))).toEqual(['preiseBestaetigt', ...regelwerte, 'nachbestellungSchluessel', 'ausfuehrungen']);
+    for (const name of magtec) {
+      // Nicht als Pflichtfeld in der Datenbank, damit die Migration nur Spalten ergänzt; leer lehnt die eigene Prüfung ab.
+      expect(feld(reiter[1], name), name).toMatchObject({ type: 'number', min: 0, admin: { step: 0.01 } });
+      expect(feld(reiter[1], name), name).not.toMatchObject({ required: true });
+      expect(feld(reiter[1], name).validate(null), name).not.toBe(true);
+      expect(feld(reiter[1], name).validate(49.9), name).toBe(true);
+    }
     // Schalter „Preise bestätigt“ steht im Bestand auf aus.
     expect(feld(reiter[1], 'preiseBestaetigt')).toMatchObject({ type: 'checkbox', defaultValue: false });
   });
@@ -79,7 +88,7 @@ describe('Global Zylindersysteme: Aufbau', () => {
     expect(pz.admin.isSortable).toBe(false);
     expect(felder(pz.fields).map((f) => ('name' in f ? f.name : f.type))).toEqual(['kennung', 'bezeichnung', 'angeboten', 'aussenMm', 'innenMm']);
     expect(felder(pz.fields)[0]).toMatchObject({ admin: { readOnly: true } });
-    expect((feld(reiter[1], 'ausfuehrungen') as unknown as { maxRows: number }).maxRows).toBe(4);
+    expect((feld(reiter[1], 'ausfuehrungen') as unknown as { maxRows: number }).maxRows).toBe(5);
   });
 });
 

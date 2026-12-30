@@ -24,9 +24,10 @@ import {
   type Lieferprofil,
   type ProjectData,
 } from './schliessanlage-daten';
+import { detailTexte, teileText } from './schliessanlage-abus';
 import { isFilled } from './schliessanlage-plan';
 import { projektSchema } from './schliessanlage-vorgang';
-import { beschriftung, erweiterungText, lieferZeilen, planTabelle, schluesselGesamt, stueckText, tuerAngaben } from './schliessanlage-zusammenfassung';
+import { beschriftung, erweiterungText, lieferZeilen, modellZeilen, planTabelle, schluesselGesamt, stueckText, tuerAngaben } from './schliessanlage-zusammenfassung';
 
 /** Freie Angaben, die die Mail nur als „übermittelt“ nennt (Schutz vor Missbrauch der Mail, kunde-eingang.ts). */
 function freieAngaben(d: ProjectData): string[] {
@@ -40,6 +41,8 @@ function freieAngaben(d: ProjectData): string[] {
     isFilled(d.expansionNote) ? 'Hinweise zur Erweiterung' : '',
     d.doors.some((door) => isFilled(door.label)) ? 'Bezeichnungen der Türen' : '',
     d.doors.some((door) => isFilled(door.note)) ? 'Bemerkungen zu Türen' : '',
+    d.doors.some((door) => detailTexte(door).length > detailTexte(door, true).length) ? 'Angaben zu Schlössern und Sonderformen' : '',
+    isFilled(d.teileHinweis) ? 'Angaben zu Zubehör und Ersatzteilen' : '',
     d.groups.some((group) => isFilled(group.name)) ? 'Namen der Schlüssel' : '',
     isFilled(d.serviceNote) ? 'Hinweise zum Service' : '',
   ].filter(Boolean);
@@ -81,12 +84,15 @@ export function schliessanlageMailZeilen(
   if (!gelesen) return null;
   const { d, bauformen, lieferprofil } = gelesen;
   const frei = freieAngaben(d);
+  const teile = teileText(d);
+  const formen = Object.entries(bauformen).map(([id, label]) => ({ id, label }));
   return [
     ['Art des Auftraggebers', beschriftung(CUSTOMER_LABELS, d.customerType)],
     ...(d.customerType === 'mehrere-liegenschaften'
       ? [['Übergreifende Schlüssel', beschriftung(CROSS_KEY_LABELS, d.crossPropertyKeys)] as [string, string]]
       : []),
     ['Gewünschte Marke', beschriftung(DESIRED_SYSTEM_LABELS, d.desiredSystem)],
+    ...modellZeilen(d).map((zeile): [string, string] => [zeile.label, zeile.value]),
     ['Objektart', beschriftung(OBJEKTART_LABELS, d.objektart)],
     ...(d.objektart === 'mehrfamilienhaus' ? [['Wohnungen', formatNumber(d.wohnungen)] as [string, string]] : []),
     ['Gebäude', formatNumber(d.buildings)],
@@ -99,7 +105,8 @@ export function schliessanlageMailZeilen(
     ...(d.hasExisting === 'ja' ? [['Vorhandene Sicherungskarte', beschriftung(CARD_LABELS, d.securityCard)] as [string, string]] : []),
     ['Geplante Ergänzungen', erweiterungText(d)],
     ['Zeitliche Einschätzung', beschriftung(HORIZON_LABELS, d.expansionHorizon)],
-    ...d.doors.map((door, index): [string, string] => [`Tür ${index + 1}`, tuerAngaben(door, d.desiredSystem, bauformen[door.type])]),
+    ...d.doors.map((door, index): [string, string] => [`Tür ${index + 1}`, tuerAngaben(door, d, formen)]),
+    ...(teile ? [['Teile auf Anfrage', teile] as [string, string]] : []),
     ...planTabelle(d).schluessel.map((schluessel, index): [string, string] => [
       `Schlüssel ${index + 1}`,
       `öffnet ${schluessel.tueren.length ? `Tür ${schluessel.tueren.join(', ')}` : 'noch keine Tür'} · ${stueckText(d.groups[index].schluessel)}`,
@@ -116,7 +123,7 @@ export function schliessanlageMailZeilen(
 
 /** Anhänge nach Art und Anzahl, ohne Dateinamen. */
 function unterlagenText(uploads: Array<Pick<UploadRef, 'category'>>): string {
-  const teile = (['dokument', 'grundriss'] as const).flatMap((art) => {
+  const teile = (['dokument', 'grundriss', 'objektfoto'] as const).flatMap((art) => {
     const n = uploads.filter((u) => u.category === art).length;
     return n ? [`${UNTERLAGEN_ARTEN[art]} (${n})`] : [];
   });

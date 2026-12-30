@@ -1,9 +1,10 @@
 import type { SystemProfil } from '@/lib/zylindersystem/typen';
 
 /* ==========================================================================
-   ABUS Magtec.1500: Wortlaut und Kennungen (Paket B28-MAGTEC-01).
+   ABUS Magtec: Wortlaut und Kennungen (Paket B28-MAGTEC-01).
 
-   Was Magtec vom gemeinsamen Fachkern unterscheidet und keine Zahl des Briefings ist. ABUS wird nur
+   Was Magtec vom gemeinsamen Fachkern unterscheidet und keine Zahl der Vorgabe ist. Das Modell (1500, 2500) setzt
+   `fuerModell` in die Bezeichnungen ein. ABUS wird nur
    sachlich genannt (R12). Der Wortlaut nennt nur, was im Briefing steht: Sicherungskarte je Schließung
    oder Gruppe, Befestigungsschraube je Zylinder, Nachbestellung nur nach Prüfung der Berechtigung (R13).
    Hinweise mit Zahlen und zum Umbau hängt das Laden an (`laden.ts`). Die Kennung `abus-magtec-gleich` bleibt,
@@ -21,17 +22,17 @@ export const MAGTEC_PROFIL: SystemProfil = {
     'Zum Lieferumfang gehört eine Sicherungskarte. Sie gilt für die ganze Schließung, nicht für jeden Zylinder einzeln.',
   gefahrenfunktionSatz:
     'Not- und Gefahrenfunktion heißt: Der Zylinder lässt sich mit dem Schlüssel bedienen, auch wenn auf der anderen Seite ein Schlüssel steckt.',
-  positionArt: 'Schließzylinder ABUS Magtec.1500 nach Maß',
+  positionArt: 'Schließzylinder ABUS Magtec nach Maß',
   position: {
     einzel: {
       productId: 'abus-magtec-einzel',
-      label: 'ABUS Magtec.1500 Einzelschließung',
+      label: 'ABUS Magtec Einzelschließung',
       konfigurator: '/abus-magtec/einzelschliessung',
       kurz: 'Jeder Zylinder hat seine eigene Schließung.',
     },
     sperr: {
       productId: 'abus-magtec-gleich',
-      label: 'ABUS Magtec.1500 Sperrschließung',
+      label: 'ABUS Magtec Sperrschließung',
       konfigurator: '/abus-magtec/sperrschliessung',
       kurz: 'Alle Zylinder schließen mit demselben Schlüssel, mit Sicherungskarte.',
     },

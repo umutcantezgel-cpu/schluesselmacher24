@@ -57,7 +57,8 @@ describe('Projektkonfigurator Schließanlage: Objekt und Matrix (B28-OBJEKT-01)'
     const felder = lies('schritte/unterlagen-service.tsx');
     expect(felder).toMatch(/<PhotoUpload\s+category="dokument"\s+id="projekt-schliessplan"/);
     expect(felder).toMatch(/<PhotoUpload\s+category="grundriss"\s+id="projekt-skizzen"/);
-    expect(felder).not.toContain('category="objektfoto"');
+    // Fotos nur zu Schlössern und Sonderformen, bei denen sie helfen (A-202).
+    expect(felder).toMatch(/\{fotos && \(\s+<PhotoUpload\s+category="objektfoto"/);
     const rahmen = lies('projekt-konfigurator.tsx');
     expect(rahmen).toMatch(/planFiles\.map\(\(file\) => alsUpload\(file, 'dokument'\)\)/);
     expect(rahmen).toMatch(/skizzen\.map\(\(file\) => alsUpload\(file, 'grundriss'\)\)/);

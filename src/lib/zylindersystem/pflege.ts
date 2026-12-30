@@ -1,5 +1,5 @@
 import { ausfuehrungsName } from './kern';
-import type { SystemAusfuehrung, SystemRegeln, ZylinderSystemDaten } from './typen';
+import type { SystemAusfuehrung, SystemModell, SystemRegeln, ZylinderSystemDaten } from './typen';
 
 /* ==========================================================================
    Zylindersysteme im Admin pflegen (Paket B28-PZ88-02): Übersetzung zwischen dem Payload-Global
@@ -7,8 +7,9 @@ import type { SystemAusfuehrung, SystemRegeln, ZylinderSystemDaten } from './typ
 
    Das Global trägt je System genau die Regelwerte, die die Inhaberin pflegt: Grundpreise je Bauform,
    Aufpreis Gefahrenfunktion, Zuschlag je Stufe und Seite, Schlüssel enthalten, Preis je weiterem Schlüssel,
-   Schlüssel mindestens und höchstens, den Preisstand, bei Magtec den Schalter „Preise bestätigt“ und den
-   Einzelschlüssel bei Nachbestellung, dazu je Ausführung „angeboten“ und die wählbaren Maße. Beträge stehen
+   Schlüssel mindestens und höchstens, den Preisstand, bei Magtec den Schalter „Preise bestätigt“, den
+   Aufpreis Freilaufkupplung, die Grundpreise des Modells 2500 und den Einzelschlüssel bei Nachbestellung,
+   dazu je Ausführung „angeboten“ und die wählbaren Maße. Beträge stehen
    dort in Euro wie im übrigen Admin, Maße als Text („27, 31, 35“).
 
    Texte, Kennungen, Herstellertypen, Kürzel, die Stufenrechnung (Grundmaß, Stufe, erste Stufe) und der
@@ -36,6 +37,10 @@ export interface SystemPflege {
   knaufzylinder?: number | null;
   halbzylinder?: number | null;
   gefahrenfunktionAufpreis?: number | null;
+  freilaufAufpreis?: number | null;
+  magtec2500Doppelzylinder?: number | null;
+  magtec2500Knaufzylinder?: number | null;
+  magtec2500Halbzylinder?: number | null;
   verlaengerungJeStufeUndSeite?: number | null;
   schluesselInklusive?: number | null;
   schluesselPreis?: number | null;
@@ -73,6 +78,13 @@ const BETRAEGE = [
   ['schluesselPreis', 'schluesselCents'],
 ] as const satisfies ReadonlyArray<readonly [keyof SystemPflege, keyof SystemRegeln]>;
 
+/** Grundpreise weiterer Modelle im Global (A-202); das erste Modell rechnet mit den Grundpreisen des Systems. */
+export const MODELL_BETRAEGE = [
+  ['magtec2500Doppelzylinder', 'magtec-2500', 'doppelzylinderCents'],
+  ['magtec2500Knaufzylinder', 'magtec-2500', 'knaufzylinderCents'],
+  ['magtec2500Halbzylinder', 'magtec-2500', 'halbzylinderCents'],
+] as const satisfies ReadonlyArray<readonly [keyof SystemPflege, string, keyof SystemModell['regeln']]>;
+
 /** Schlüsselzahlen im Global, gleichnamig in den Regeln. */
 const ANZAHLEN = ['schluesselInklusive', 'schluesselMin', 'schluesselMax'] as const satisfies ReadonlyArray<keyof SystemPflege & keyof SystemRegeln>;
 
@@ -84,6 +96,19 @@ export function mitFreigabe(basis: PflegeDaten): boolean {
 /** Führt das System einen Preis für den nachbestellten Einzelschlüssel (Magtec)? */
 export function mitNachbestellung(basis: PflegeDaten): boolean {
   return typeof basis.nachbestellungSchluesselCents === 'number';
+}
+
+/** Führt das System eine Freilaufkupplung gegen Aufpreis (Magtec)? */
+export function mitFreilauf(basis: PflegeDaten): boolean {
+  return basis.regeln.freilaufAufpreisCents !== undefined;
+}
+
+/** Führt das System das Modell? */
+const mitModell = (basis: PflegeDaten, id: string): boolean => Boolean(basis.modelle?.some((m) => m.id === id));
+
+/** Grundpreise weiterer Modelle, die das System führt. */
+export function modellBetraege(basis: PflegeDaten) {
+  return MODELL_BETRAEGE.filter(([, id]) => mitModell(basis, id));
 }
 
 /* ---------- Beträge, Zahlen, Maße ----------------------------------------- */
@@ -204,6 +229,8 @@ export function systemZuPflege(daten: PflegeDaten): SystemPflege {
   if (mitFreigabe(daten)) block.preiseBestaetigt = daten.preiseBestaetigt === true;
   block.preisstand = daten.preisstand;
   for (const [feld, regel] of BETRAEGE) block[feld] = zuEuro(r[regel] as number);
+  if (mitFreilauf(daten)) block.freilaufAufpreis = zuEuro(r.freilaufAufpreisCents!);
+  for (const [feld, id, regel] of modellBetraege(daten)) block[feld] = zuEuro(daten.modelle!.find((m) => m.id === id)!.regeln[regel]);
   for (const feld of ANZAHLEN) block[feld] = r[feld];
   if (mitNachbestellung(daten)) block.nachbestellungSchluessel = zuEuro(daten.nachbestellungSchluesselCents!);
   block.ausfuehrungen = daten.ausfuehrungen.map((a) => {
@@ -224,8 +251,9 @@ export function systemZuPflege(daten: PflegeDaten): SystemPflege {
 /**
  * Rohdaten eines Systems aus Startbestand und Block des Globals, zum Prüfen mit dem Laden des Systems
  * (`ladeBksPz88`, `ladeAbusMagtec`). Was das Global nicht führt, kommt aus dem Startbestand. Fehlende Werte
- * bleiben leer, damit die Prüfung abbricht, statt mit 0 weiterzurechnen. Eine Ausführung ohne Haken
- * „angeboten“ oder ohne Zeile im Global fällt weg.
+ * bleiben leer, damit die Prüfung abbricht, statt mit 0 weiterzurechnen; nur die mit A-202 dazugekommenen Beträge
+ * nehmen bis zum Abgleich durch den Seed den Startwert. Eine Ausführung ohne Haken „angeboten“ oder ohne Zeile im
+ * Global fällt weg.
  */
 export function pflegeZuSystem(basis: PflegeDaten, block: SystemPflege): Record<string, unknown> {
   // Das Profil hängt das Laden wieder an; es gehört nicht zu den Rohdaten.
@@ -234,6 +262,7 @@ export function pflegeZuSystem(basis: PflegeDaten, block: SystemPflege): Record<
   const regeln: Record<string, unknown> = { ...basis.regeln };
   for (const [feld, regel] of BETRAEGE) regeln[regel] = zuCent(block[feld]);
   for (const feld of ANZAHLEN) regeln[feld] = zahl(block[feld]);
+  if (mitFreilauf(basis)) regeln.freilaufAufpreisCents = zuCent(block.freilaufAufpreis) ?? basis.regeln.freilaufAufpreisCents;
 
   const zeilen = new Map((block.ausfuehrungen ?? []).map((z) => [z.kennung ?? '', z]));
   const ausfuehrungen = basis.ausfuehrungen.flatMap((a) => {
@@ -252,6 +281,14 @@ export function pflegeZuSystem(basis: PflegeDaten, block: SystemPflege): Record<
     regeln,
     ausfuehrungen,
   };
+  if (basis.modelle) {
+    roh.modelle = basis.modelle.map((modell, i) => {
+      // Das erste Modell folgt den Grundpreisen des Systems, siehe `modelleMitPreisen`.
+      if (i === 0) return { ...modell, regeln: undefined };
+      const eigene = MODELL_BETRAEGE.filter(([, id]) => id === modell.id).map(([feld, , regel]) => [regel, zuCent(block[feld]) ?? modell.regeln[regel]]);
+      return { ...modell, regeln: { ...modell.regeln, ...Object.fromEntries(eigene) } };
+    });
+  }
   if (mitFreigabe(basis)) roh.preiseBestaetigt = block.preiseBestaetigt === true;
   if (mitNachbestellung(basis)) roh.nachbestellungSchluesselCents = zuCent(block.nachbestellungSchluessel);
   return roh;
@@ -281,6 +318,45 @@ export function pz88Abgleich(block: SystemPflege, start: Pick<SystemPflege, 'sch
   return Object.keys(aenderung).length ? aenderung : null;
 }
 
+/* ---------- Startwert-Abgleich ABUS Magtec (Seed, A-202) ------------------- */
+
+/** Frühere Startwerte (Preisraster vom 28.11.2026) in Euro; nur wer noch genau darauf steht, folgt dem neuen. */
+const MAGTEC_FRUEHER = {
+  preisstand: '2026-11-28',
+  doppelzylinder: 49.9,
+  knaufzylinder: 54.9,
+  halbzylinder: 39.9,
+  gefahrenfunktionAufpreis: 5,
+  verlaengerungJeStufeUndSeite: 4,
+  schluesselPreis: 9.9,
+} as const satisfies Partial<SystemPflege>;
+
+/**
+ * Was der Seed am gespeicherten Block von ABUS Magtec nachzieht, oder `null`. Immer: die neuen Beträge (Freilauf,
+ * Modell 2500) und fehlende Ausführungen, denn ohne sie ließe sich das Global nicht mehr speichern. Nur mit `einmal`:
+ * die neuen Preise, wo noch der frühere Startwert steht, und der Schalter „Preise bestätigt“. Er geht aus, solange der
+ * Startbestand ihn aus hat: Der Inhaber bestätigt die neuen Preise vor der Veröffentlichung, auch bei eigenen Werten.
+ */
+export function magtecAbgleich(block: SystemPflege, start: SystemPflege, einmal: boolean): Partial<SystemPflege> | null {
+  const aenderung: Record<string, unknown> = {};
+  for (const feld of ['freilaufAufpreis', ...MODELL_BETRAEGE.map(([f]) => f)] as const) {
+    if (typeof block[feld] !== 'number') aenderung[feld] = start[feld];
+  }
+  const zeilen = block.ausfuehrungen ?? [];
+  const fehlt = (start.ausfuehrungen ?? []).filter((s) => !zeilen.some((z) => z.kennung === s.kennung));
+  if (fehlt.length) {
+    const bekannt = (start.ausfuehrungen ?? []).map((s) => zeilen.find((z) => z.kennung === s.kennung) ?? s);
+    aenderung.ausfuehrungen = [...bekannt, ...zeilen.filter((z) => !bekannt.includes(z))];
+  }
+  if (einmal) {
+    for (const [feld, frueher] of Object.entries(MAGTEC_FRUEHER) as Array<[keyof typeof MAGTEC_FRUEHER, unknown]>) {
+      if (block[feld] === frueher && start[feld] !== frueher) aenderung[feld] = start[feld];
+    }
+    if (block.preiseBestaetigt && start.preiseBestaetigt === false) aenderung.preiseBestaetigt = false;
+  }
+  return Object.keys(aenderung).length ? (aenderung as Partial<SystemPflege>) : null;
+}
+
 /* ---------- Speicherprüfung ------------------------------------------------ */
 
 /**
@@ -298,6 +374,8 @@ export function pflegePruefen<T extends PflegeDaten>(basis: T, block: SystemPfle
 
   melde('preisstand', preisstandFehler(block.preisstand));
   for (const [feld] of BETRAEGE) melde(feld, betragFehler(block[feld]));
+  if (mitFreilauf(basis)) melde('freilaufAufpreis', betragFehler(block.freilaufAufpreis));
+  for (const [feld] of modellBetraege(basis)) melde(feld, betragFehler(block[feld]));
   if (mitNachbestellung(basis)) melde('nachbestellungSchluessel', betragFehler(block.nachbestellungSchluessel));
   melde('schluesselInklusive', anzahlFehler(block.schluesselInklusive, 0, PFLEGE_GRENZEN.inklusiveMax));
   melde('schluesselMin', anzahlFehler(block.schluesselMin, 1, PFLEGE_GRENZEN.schluesselMax));
@@ -365,9 +443,8 @@ export function innenFehler(basis: PflegeDaten, a: SystemAusfuehrung, text: unkn
 
 /** Werte, die den Preis ändern; bei Änderung zieht der Preisstand nach. */
 function preiswerte(block: SystemPflege | null | undefined): unknown[] {
-  return [...BETRAEGE.map(([feld]) => block?.[feld] ?? null), ...ANZAHLEN.map((feld) => block?.[feld] ?? null), block?.nachbestellungSchluessel ?? null].map(
-    (wert) => (wert === null ? null : Number(wert)),
-  );
+  const felder = [...BETRAEGE.map(([feld]) => feld), ...ANZAHLEN, 'freilaufAufpreis', ...MODELL_BETRAEGE.map(([feld]) => feld), 'nachbestellungSchluessel'] as const;
+  return felder.map((feld) => block?.[feld] ?? null).map((wert) => (wert === null ? null : Number(wert)));
 }
 
 /**
