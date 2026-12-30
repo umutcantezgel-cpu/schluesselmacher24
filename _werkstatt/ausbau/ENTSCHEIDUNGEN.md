@@ -4065,3 +4065,18 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
   Zwei kurze Texte und eine Mailbeschriftung zogen den ABUS-Katalog und die ganze Schließanlagen-Logik mit in den Browser. Sie
   stehen jetzt in eigenen Dateien (`src/lib/abus/texte.ts`, `src/lib/projektanfrage/mailtexte.ts`). Der Schließanlagen-Konfigurator
   wächst durch die neuen Funktionen um 4,8 KB auf 296,5 KB; der Anstieg steht begründet in der Grundlinie.
+
+## A-203 Startseite wieder kurz, 3D-Bühnen auf eigener Unterseite (2026-12-30, Orchestrator)
+
+- Anlass: Rückmeldung des Nutzers im Chat. Die Startseite wurde in den letzten Tagen zu stark verändert; die frühere Struktur soll
+  zurück, die 3D-Elemente sollen vorübergehend auf eine eigene Unterseite, damit niemand unnötig lange blättert.
+- Startseite: Aufbau aus dem Stand vor A-197 (c70268ee), also Kategorieraster statt Verzeichnis, Autoschlüssel und Konfiguratoren mit
+  großer Bildkarte, alles linksbündig. Geblieben sind die Verbesserungen aus A-201 (Startbereich am Telefon) und A-202 (ABUS, BKS).
+- Neue Seite `/informationsportal/technik-zum-anfassen`: Schlüsselbrett, Schloss, Autoschlüssel, Türen und Fräse, oben Sprungziele.
+  Vorübergehend, deshalb „noindex“ und nicht in der Sitemap (`ohneIndex` in `lib/portal/seiten.ts`); verlinkt im Informationsportal.
+- Eingang: Auch der gerechnete Film (A-198) ist ein 3D-Element vor der Startseite. Er läuft jetzt auf Knopfdruck auf der neuen Seite
+  (`lib/schau/schrank.ts`); auf der Startseite öffnet nur noch die kurze Zeichnung (gut 2 s), die es vorher schon gab.
+- Unverändert: die eine Bühne je Rubrikseite (Schlüssel nach Code, Autoschlüssel, Schließanlagen, Schlüssel nach Vorlage).
+- Gemessen gegen die Live-Seite: Telefon (390 × 844) 18.347 statt 26.433 px, Rechner (1440 × 900) 10.950 statt 19.965 px. Die
+  Startseite lädt keine Datei der Schau mehr.
+- Entfernt: Verzeichnis (`schau/verzeichnis.tsx`) und `mittig` am Abschnitt, beide nur von der Startseite genutzt.

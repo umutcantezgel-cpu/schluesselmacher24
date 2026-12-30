@@ -118,7 +118,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   { path: BRANCHEN_PFAD, priority: 0.6 },
   ...branchen().map((branche) => ({ path: branchePfad(branche.slug), priority: 0.6 })),
   { path: '/informationsportal', priority: 0.6 },
-  ...PORTAL_BEREICHE.filter((bereich) => bereich.eigen).map((bereich) => ({ path: bereich.href, priority: 0.5 })),
+  ...PORTAL_BEREICHE.filter((bereich) => bereich.eigen && !bereich.ohneIndex).map((bereich) => ({ path: bereich.href, priority: 0.5 })),
   { path: '/kundenservice', priority: 0.5 },
   ...KUNDENSERVICE_SEITEN.map((seite) => ({ path: kundenservicePfad(seite.slug), priority: 0.4 })),
   { path: '/rechtliches/versand-und-zahlung', priority: 0.3 },

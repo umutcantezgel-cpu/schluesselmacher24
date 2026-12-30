@@ -26,16 +26,10 @@ import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { WerkstattZeile, werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { BandDunkel } from '@/components/layout/band-dunkel';
-import { AutoFilm } from '@/components/schau/auto-film';
-import { FraesWerkbank } from '@/components/schau/fraes-werkbank';
-import { SchlossFilm } from '@/components/schau/schloss-film';
-import { Schluesselbrett } from '@/components/schau/schluesselbrett';
-import { TuerenWahl } from '@/components/schau/tueren-wahl';
-import { Verzeichnis } from '@/components/schau/verzeichnis';
-import { EingangVorhang } from '@/components/start/eingang-vorhang';
-import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
-import { DirektBestellen } from '@/components/start/direkt-bestellen';
 import { LADEBEWEGUNG, StartHero } from '@/components/start/start-hero';
+import { EingangVorhang } from '@/components/start/eingang-vorhang';
+import { DirektBestellen } from '@/components/start/direkt-bestellen';
+import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { Bildkarte } from '@/components/ui/bildkarte';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
@@ -193,11 +187,10 @@ export default async function HomePage() {
       {/* Der Betrieb (Organisation, Website, Locksmith) steht im Root-Layout auf jeder Seite (FA-SEO-01C). */}
       <JsonLd data={pageGraphSchema({ path: '/', name: settings.company.brandName })} />
 
+      {/* Erster Bildschirm: Frage, Satz, Hauptknopf und Textlink; die Aufgaben-Kacheln ragen ab 768 px in den Hero (D-HUB, Dokument 08, 4 und 5), am Telefon füllt der Hero den Bildschirm (A-176) */}
       {/* Eingangsvorhang beim ersten Aufruf von außen (A-176); ohne die Klasse vom Startskript unsichtbar. */}
       <EingangVorhang />
 
-      {/* Erster Bildschirm: Frage, Satz, Hauptknopf und Textlink; die Aufgaben-Kacheln ragen ab 768 px in den Hero
-          (D-HUB, Dokument 08, Abschnitte 4 und 5), am Telefon füllt der Hero den Bildschirm (A-176; wieder oben seit A-201) */}
       <StartHero
         titel={HUB_FRAGE}
         lead={page?.subline}
@@ -222,21 +215,29 @@ export default async function HomePage() {
           </>
         }
       />
-      <section id="anliegen" aria-label="Aufgaben" className="sm24-nach-vorhang relative pt-10 md:pt-0">
+
+      <section id="anliegen" aria-label="Aufgaben" className="sm24-nach-vorhang relative pb-12 pt-10 md:pt-0 lg:pb-14">
         <div className="shell">
           <AufgabenKacheln kacheln={AUFGABEN} verzoegerung={LADEBEWEGUNG.kacheln} />
         </div>
       </section>
 
-      {/* Zwölf Wege als großes Verzeichnis, Bilder der Familie K (Dokument 08, Abschnitt 6; A-197); steht vor „Direkt bestellen“ (REQ-01) */}
-      <Verzeichnis
-        id="kategorien-titel"
-        titel="Leistungen und Produkte"
-        lead="Auf jeder Seite sehen Sie, was Sie direkt bestellen und was Sie bei uns anfragen."
-        eintraege={START_KATEGORIEN}
-        hinweis={startHinweis}
-        link={shopLink}
-      />
+      {/* Kategorieraster: zwölf Wege, Bilder der Familie K (Dokument 08, Abschnitt 6); steht vor „Direkt bestellen“ (REQ-01) */}
+      <Section labelledBy="kategorien-titel" link={shopLink}>
+        <SectionHeading
+          id="kategorien-titel"
+          title="Leistungen und Produkte"
+          lead="Auf jeder Seite sehen Sie, was Sie direkt bestellen und was Sie bei uns anfragen."
+          link={shopLink}
+        />
+        <ul className="kachel-raster grid grid-cols-2 gap-kachel md:grid-cols-4 lg:grid-cols-6 lg:gap-6">
+          {START_KATEGORIEN.map((k, index) => (
+            <li key={k.id}>
+              <KategorieKachel titel={k.titel} href={k.href} bildId={k.bildId} hinweis={startHinweis(k)} ueberschrift="h3" index={index} />
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       {/* Direkt bestellen nach „Leistungen und Produkte“ (A-110, Plan E1-12; REQ-01): Kaufwege und Standardartikel aus den Daten. Getönt, damit die Flächen wechseln. */}
       <DirektBestellen
@@ -253,32 +254,14 @@ export default async function HomePage() {
         gzAb={abPreisKatalog(zylinderKatalog)}
       />
 
-      {/* Die sechs Aufgaben noch einmal zum Anfassen, am Schlüsselbrett; bis A-200 der erste Bildschirm (A-197, A-201) */}
-      <Schluesselbrett titel="Sechs Haken, sechs Wege." text="Tippen Sie auf das, was Sie brauchen." aufgaben={AUFGABEN} />
-
-      {/* Der Schlüssel im Schloss: aufgeschnittener Zylinder, der dem Blättern folgt (A-197) */}
-      <SchlossFilm
-        aktionen={
-          <>
-            <ButtonLink href={codeZiel} size="lg" pfeil>
-              {codeProdukte ? 'Schlüssel nach Code bestellen' : 'Schlüssel nach Code anfragen'}
-            </ButtonLink>
-            <PfeilLink href="/gleichschliessende-zylinder" variante="sektion">
-              Zylinder nach Maß
-            </PfeilLink>
-          </>
-        }
-      />
-
       {/* Autoschlüssel und Fahrzeugklassen mit Ablauf, Eckdaten und Nachweis (Dokument 08, Abschnitt 7) */}
-      <div className="bg-surface">
-        <AutoFilm
-          titelId="autoschluessel-titel"
-          titel={page?.headline ?? 'Autoschlüssel nachmachen und programmieren'}
+      <Section labelledBy="autoschluessel-titel" link={{ href: '/autoschluessel', label: 'Alle Leistungen' }}>
+        <SectionHeading
+          id="autoschluessel-titel"
+          title={page?.headline ?? 'Autoschlüssel nachmachen und programmieren'}
           lead="Sie bekommen einen festen Termin in unserer Werkstatt in Wetzlar, auch wenn Sie von weiter her anreisen."
+          link={{ href: '/autoschluessel', label: 'Alle Leistungen' }}
         />
-      </div>
-      <Section tight labelledBy="autoschluessel-titel" link={{ href: '/autoschluessel', label: 'Alle Leistungen' }} mittig>
         <ul className="kachel-raster grid grid-cols-2 gap-kachel md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
           {fahrzeuge.map((f, index) => (
             <li key={f.id}>
@@ -287,7 +270,7 @@ export default async function HomePage() {
           ))}
         </ul>
 
-        <div className="mt-8 grid gap-8 rounded-karte bg-surface-muted p-5 sm:p-8 lg:mt-[2.618rem] lg:grid-cols-[minmax(0,1.618fr)_minmax(0,1fr)] lg:gap-[4.236rem] lg:p-[2.618rem]">
+        <div className="mt-8 grid gap-8 rounded-karte bg-surface-muted p-5 sm:p-8 lg:grid-cols-[minmax(0,609px)_minmax(0,1fr)] lg:gap-12 lg:px-12 lg:py-11">
           <div>
             <h3 className="text-title font-bold text-foreground">So läuft Ihr Autoschlüssel-Auftrag ab</h3>
             <SchrittPillen schritte={autoAblauf} className="mt-5" />
@@ -322,35 +305,34 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* Schließanlage: Schlüssel wählen, Türen öffnen sich (A-197) */}
-      <section aria-labelledby="anlage-titel" className="flaeche-dunkel section">
-        <div className="shell">
-          <div className="sm24-mitte">
-            <h2 id="anlage-titel" className="sm24-plakat">
-              Ein Schlüssel. Die richtigen Türen.
-            </h2>
-            <p>In einer Schließanlage legen Sie fest, welcher Schlüssel welche Tür öffnet. Probieren Sie es aus.</p>
-          </div>
-          <TuerenWahl />
-          <div className="mt-[4.236rem] flex flex-col items-center gap-[2.618rem]">
-            <SchrittPillen schritte={anlageAblauf} className="justify-center" />
-            <ButtonLink href="/schliessanlagen/konfigurator" size="lg" pfeil className="w-full sm:w-auto">
-              Schließanlage planen
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      {/* Weitere Konfiguratoren, darunter die Messhilfe (Dokument 08, Abschnitte 8 und 9) */}
+      {/* Konfiguratoren: eine große Bildkarte, drei kleine, darunter die Messhilfe (Dokument 08, Abschnitte 8 und 9) */}
       <Section tone="muted" labelledBy="konfiguratoren-titel">
         <SectionHeading
           id="konfiguratoren-titel"
           title="Selbst zusammenstellen und anfragen"
-          align="center"
           lead="Zylinder bestellen Sie direkt. Für Schließanlage und Zutritt erhalten Sie nach der Prüfung ein Angebot."
         />
+        <Bildkarte
+          variante="gross"
+          bildId="C01"
+          kicker="Schließanlagen"
+          titel="Schließanlage planen"
+          ueberschrift="h3"
+          href="/schliessanlagen/konfigurator"
+          text="Sie erfassen Ihr Projekt, wir erstellen daraus ein Angebot."
+          knopf={
+            <ButtonLink href="/schliessanlagen/konfigurator" size="lg" pfeil className="w-full sm:w-auto">
+              Schließanlage planen
+            </ButtonLink>
+          }
+        >
+          <SchrittPillen schritte={anlageAblauf} />
+        </Bildkarte>
+        <h3 id="konfiguratoren-weitere" className="sr-only">
+          Weitere Konfiguratoren
+        </h3>
         {/* Vier kleine Karten à 284 px, seit C05 geliefert ist (Dokument 08, Abschnitt 8; Dokument 11, Abschnitt 13) */}
-        <Wischleiste labelledBy="konfiguratoren-titel" spalten={4}>
+        <Wischleiste labelledBy="konfiguratoren-weitere" spalten={4} className="mt-6">
           <Bildkarte
             bildId="C02"
             sizes={KLEINE_KARTE_VIER}
@@ -402,25 +384,6 @@ export default async function HomePage() {
           aktion={{ href: '/tutorials/profilzylinder-messen', label: 'Zur Messanleitung' }}
         />
       </Section>
-
-      {/* Werkbank: Der Regler führt den Fräser über den Rohling (A-197) */}
-      <section aria-labelledby="werkbank-titel">
-        <FraesWerkbank
-          titelId="werkbank-titel"
-          titel="Fräsen Sie selbst."
-          text="Ein Rohling hat schon Kopf und Profil, aber noch keine Einschnitte. Die Tiefe jedes Einschnitts entscheidet, ob der Schlüssel passt."
-          aktionen={
-            <>
-              <ButtonLink href={codeZiel} size="lg" pfeil className="w-full sm:w-auto">
-                {codeProdukte ? 'Schlüssel nach Code bestellen' : 'Schlüssel nach Code anfragen'}
-              </ButtonLink>
-              <PfeilLink href="/schluessel-nach-vorlage" variante="sektion">
-                Schlüssel nach Vorlage
-              </PfeilLink>
-            </>
-          }
-        />
-      </section>
 
       {/* Hersteller früh sichtbar (FA-19): Namen als Schriftzug, Logos erst nach Freigabe (R12) */}
       <HerstellerBereich hersteller={hersteller} />
@@ -515,12 +478,12 @@ export default async function HomePage() {
       </Section>
 
       {/* Ratgeber: vier Karten, mobil als Wischleiste (Dokument 08, Abschnitt 14) */}
-      <Section tone="muted" labelledBy="ratgeber-titel" link={{ href: '/ratgeber', label: 'Alle Ratgeber' }} mittig>
+      <Section tone="muted" labelledBy="ratgeber-titel" link={{ href: '/ratgeber', label: 'Alle Ratgeber' }}>
         <SectionHeading
           id="ratgeber-titel"
           title="Ratgeber"
           lead="Kurze Anleitungen für die häufigsten Fälle."
-          align="center"
+          link={{ href: '/ratgeber', label: 'Alle Ratgeber' }}
         />
         <Wischleiste labelledBy="ratgeber-titel" spalten={4}>
           {guides.slice(0, 4).map((guide) => (
@@ -541,7 +504,7 @@ export default async function HomePage() {
       {/* Häufige Fragen: wörtlich von den Leistungsseiten, ohne FAQPage hier (Dokument 08, Abschnitt 15) */}
       {fragen.length > 0 ? (
         <Section labelledBy="fragen-titel">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] lg:gap-[4.236rem]">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,457px)_minmax(0,1fr)] lg:gap-12">
             <div>
               <SectionHeading
                 id="fragen-titel"

@@ -28,6 +28,7 @@ describe('Bereiche des Informationsportals', () => {
       const datei = path.join(SEITEN, 'informationsportal', bereich.id, 'page.tsx');
       expect(existsSync(datei), datei).toBe(true);
       expect(readFileSync(datei, 'utf8')).toContain(`canonical: '${bereich.href}'`);
+      expect(/robots: \{ index: false, follow: true \}/.test(readFileSync(datei, 'utf8')), bereich.id).toBe(Boolean(bereich.ohneIndex));
       expect(bereich.beschreibung?.length ?? 0, bereich.id).toBeGreaterThanOrEqual(70);
       expect(bereich.beschreibung?.length ?? 999, bereich.id).toBeLessThanOrEqual(160);
     }

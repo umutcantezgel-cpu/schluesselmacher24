@@ -151,21 +151,20 @@ describe('Kopfzeilen aus next.config.ts', () => {
   /*
    * Turbopack startet jeden Worker über denselben Einstieg; die Regel oben gilt damit für jeden Worker aus dem Build.
    * Kommt einer hinzu, muss diese Entscheidung neu getroffen werden (eigene Richtlinie statt der des Beraters).
-   * Neu getroffen für den Eingangsfilm (A-198): Er läuft nicht über Turbopack, sondern aus einer eigenen Datei, und
+   * Neu getroffen für den Film des Schlüsselschranks (A-198): Er läuft nicht über Turbopack, sondern aus einer eigenen Datei, und
    * bekommt deshalb die strenge allgemeine Richtlinie: kein WebAssembly, keine fremden Hosts. Ebenso für die Filme an
    * der Hand (A-200): eigene Datei, dieselbe strenge Richtlinie.
    */
-  it('kennt genau drei Worker in der Website: KI-Berater aus dem Build, Eingangsfilm und Filme an der Hand mit der strengen Richtlinie', async () => {
+  it('kennt genau drei Worker in der Website: KI-Berater aus dem Build, Schlüsselschrank und Filme an der Hand mit der strengen Richtlinie', async () => {
     const quellen = readdirSync(path.join(process.cwd(), 'src'), { recursive: true, encoding: 'utf8' })
       .filter((datei) => /\.(ts|tsx)$/.test(datei) && !/\.test\.tsx?$/.test(datei))
       .filter((datei) => /new (Shared)?Worker\(/.test(readFileSync(path.join(process.cwd(), 'src', datei), 'utf8')));
-    expect(quellen.map((datei) => datei.split(path.sep).join('/')).sort()).toEqual(['components/berater/berater.tsx', 'lib/schau/spule.ts', 'lib/start/eingangsfilm.ts']);
+    expect(quellen.map((datei) => datei.split(path.sep).join('/')).sort()).toEqual(['components/berater/berater.tsx', 'lib/schau/schrank.ts', 'lib/schau/spule.ts']);
 
-    const { EINGANGSKRIPT } = await import('@/lib/start/eingangsfilm');
-    const spule = readFileSync(path.join(process.cwd(), 'src/lib/schau/spule.ts'), 'utf8');
-    const adressen = [EINGANGSKRIPT, spule].flatMap((text) => [...text.matchAll(/new Worker\(["']([^"']*)["']\)/g)].map((m) => m[1]));
+    const [schrank, spule] = ['schrank', 'spule'].map((name) => readFileSync(path.join(process.cwd(), `src/lib/schau/${name}.ts`), 'utf8'));
+    const adressen = [schrank, spule].flatMap((text) => [...text.matchAll(/new Worker\(["']([^"']*)["']\)/g)].map((m) => m[1]));
     expect(adressen).toEqual(['/schau/eingang-1/film.js', '/schau/spule-2/spule.js']);
-    expect((EINGANGSKRIPT + spule).match(/new Worker\(/g)).toHaveLength(2);
+    expect((schrank + spule).match(/new Worker\(/g)).toHaveLength(2);
 
     const liste = await regeln();
     for (const film of adressen) {

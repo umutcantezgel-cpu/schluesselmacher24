@@ -183,8 +183,8 @@ export function DirektBestellen({ tone = 'default', anzahlKategorien, zylinder, 
   if (karten.length === 0) return null;
 
   return (
-    <Section labelledBy="direkt-titel" tone={tone} link={link} mittig>
-      <SectionHeading id="direkt-titel" title="Direkt bestellen" lead={lead} align="center" />
+    <Section labelledBy="direkt-titel" tone={tone} link={link}>
+      <SectionHeading id="direkt-titel" title="Direkt bestellen" lead={lead} link={link} />
       <Wischleiste labelledBy="direkt-titel" spalten={karten.length === 3 ? 3 : 4}>
         {karten}
       </Wischleiste>

@@ -521,6 +521,12 @@ describe('Canonical und „Nicht in Suchmaschinen aufnehmen“ aus dem Admin (FA
     }
   });
 
+  it('lässt Bereiche des Informationsportals mit „noindex“ weg (A-203)', async () => {
+    const urls = await pfade();
+    expect(urls).toContain('/informationsportal/schluesselarten-erkennen');
+    expect(urls).not.toContain('/informationsportal/technik-zum-anfassen');
+  });
+
   it('nennt je Seite genau die dort sichtbaren Motivbilder als Bild-Sitemap, mit der Adresse des Masters (A-186)', async () => {
     const eintraege = await sitemap();
     const pfad = (url: string) => url.slice(getSiteUrl().length) || '/';

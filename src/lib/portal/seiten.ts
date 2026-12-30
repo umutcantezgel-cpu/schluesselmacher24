@@ -23,6 +23,8 @@ export interface PortalBereich {
   eigen: boolean;
   /** Beschreibung für Suchmaschinen, nur bei eigenen Unterseiten, höchstens 160 Zeichen. */
   beschreibung?: string;
+  /** Vorübergehende Seite: „noindex“ und nicht in der Sitemap, im Portal aber verlinkt. */
+  ohneIndex?: boolean;
 }
 
 export const PORTAL_BEREICHE: readonly PortalBereich[] = [
@@ -81,6 +83,17 @@ export const PORTAL_BEREICHE: readonly PortalBereich[] = [
     eigen: true,
     beschreibung:
       'Buntbart, Profilzylinder oder Wendeschlüssel: Erkennen Sie im Spiel am Schlüsselbrett fünf Gegenstände und lesen Sie, woran man jeden erkennt.',
+  },
+  {
+    id: 'technik-zum-anfassen',
+    titel: 'Technik zum Anfassen',
+    kurz: 'Bewegte Modelle: ein Schloss von innen, ein zerlegter Autoschlüssel, Türen und eine Fräse',
+    href: '/informationsportal/technik-zum-anfassen',
+    icon: 'werkstatt',
+    eigen: true,
+    beschreibung:
+      'Bewegte Modelle zum Ausprobieren: ein Schloss von innen, ein zerlegter Autoschlüssel, die Türen einer Schließanlage und eine Schlüsselfräse.',
+    ohneIndex: true,
   },
   {
     id: 'dokumente',

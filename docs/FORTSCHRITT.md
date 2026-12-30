@@ -87,6 +87,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-30 · A-203 Startseite: Aufbau wie vor dem 27.12., ohne 3D-Bühnen; am Telefon ein Drittel, am Rechner fast die Hälfte kürzer. Alle Bühnen
+  und der Film des Schlüsselschranks stehen vorübergehend unter `/informationsportal/technik-zum-anfassen` (nicht für Suchmaschinen).
+  Auf `main`, wartet auf das Deployment.
 - 2026-12-30 · A-202 ABUS und BKS nach dem Nachtrag des Inhabers: Schließanlagen mit sieben ABUS-Modellen (Vergleich, Auswahl, Marke und
   Modell im Schließplan), Sperrschließung mit Magtec 1500 und 2500 nach neuer Preisliste, Maße 30 bis 70 mm plus „Anderes Maß anfragen“ ohne
   Runden, Vorhängeschlösser als eigene Position, BKS PZ 88 als neuer Kaufartikel mit 104 Festpreisen. **Die Magtec-Preise sind bis zur

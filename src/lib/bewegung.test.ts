@@ -207,7 +207,7 @@ describe('INTROSKRIPT (A-176)', () => {
   });
 
   it('Antippen des Vorhangs löst keinen Verweis darunter aus; das nächste Antippen wirkt (A-198)', () => {
-    const vorhang = { closest: (s: string) => (s.includes('.sm24-vorhang') && s.includes('.sm24-film-leinwand') ? {} : null) };
+    const vorhang = { closest: (s: string) => (s === '.sm24-vorhang' ? {} : null) };
     const klick = () => {
       const e = { type: 'click', verhindert: 0, preventDefault: () => (e.verhindert += 1), stopPropagation: () => (e.verhindert += 1) };
       return e;

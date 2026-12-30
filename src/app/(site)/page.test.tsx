@@ -80,6 +80,20 @@ describe('Startseite: Reihenfolge „Leistungen und Produkte“ vor „Direkt be
   });
 });
 
+describe('Startseite: kurz, ohne die 3D-Bühnen (A-203)', () => {
+  it('zeigt keine Bühne und keinen Film; sie stehen unter „Technik zum Anfassen“', async () => {
+    const html = renderToStaticMarkup(await Startseite());
+    expect(html).not.toMatch(/sm24-(weg|halt|wand|tueren|werkbank|marken|plakat|symbolbild)|\/schau\//);
+    expect(html).toContain('id="konfiguratoren-weitere"');
+  });
+
+  it('die Schließanlage führt die Konfiguratoren mit der großen Bildkarte an', async () => {
+    const teil = await abschnitt('konfiguratoren-titel');
+    expect(teil.indexOf('href="/schliessanlagen/konfigurator"')).toBeGreaterThan(-1);
+    expect(teil.indexOf('href="/schliessanlagen/konfigurator"')).toBeLessThan(teil.indexOf('id="konfiguratoren-weitere"'));
+  });
+});
+
 describe('Startseite: Bilder', () => {
   it('kein leerer Bildrahmen, auch solange F01 fehlt (REQ-64)', async () => {
     expect(renderToStaticMarkup(await Startseite())).not.toContain('data-bild-id');

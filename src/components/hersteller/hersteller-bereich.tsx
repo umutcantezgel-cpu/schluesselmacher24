@@ -75,7 +75,7 @@ export function HerstellerBereich({ hersteller, bereich, tone = 'default', id = 
 
   return (
     <Section tone={tone} tight id={id} labelledBy={titelId} className={className}>
-      <SectionHeading title={TITEL} lead={einleitung(eintraege, bereich)} id={titelId} align="center" />
+      <SectionHeading title={TITEL} lead={einleitung(eintraege, bereich)} id={titelId} />
 
       <ul className={cn('grid gap-4 md:grid-cols-2 lg:gap-6', eintraege.length >= 3 && 'lg:grid-cols-3')}>
         {eintraege.map((eintrag) => (
@@ -114,7 +114,7 @@ export function HerstellerBereich({ hersteller, bereich, tone = 'default', id = 
         ))}
       </ul>
 
-      <p className="mx-auto mt-6 max-w-measure text-balance text-center text-caption text-foreground-muted">
+      <p className="mt-6 max-w-measure text-caption text-foreground-muted">
         Die Namen sind Marken der jeweiligen Hersteller. Wir nennen sie, weil wir mit ihren Systemen arbeiten.
       </p>
     </Section>

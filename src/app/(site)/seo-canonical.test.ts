@@ -244,6 +244,8 @@ const OHNE_SAMMLUNGS_SEO = [
   'informationsportal/selbst-gemacht/page.tsx',
   // Spiel am Schlüsselbrett (A-187): feste Texte aus Lexikon und Ratgeber, keine Sammlung.
   'informationsportal/schluesselarten-erkennen/page.tsx',
+  // Bühnen der früheren Startseite (A-203): feste Texte, „noindex“, keine Sammlung.
+  'informationsportal/technik-zum-anfassen/page.tsx',
   'ratgeber/page.tsx',
   'rechtliches/versand-und-zahlung/page.tsx',
   'schluessel-nach-code/hersteller/[hersteller]/page.tsx',

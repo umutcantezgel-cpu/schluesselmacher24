@@ -1,15 +1,14 @@
 import type { CSSProperties } from 'react';
 
-import { EINGANGSKRIPT } from '@/lib/start/eingangsfilm';
+import { EINGANGSKRIPT } from '@/lib/start/eingang';
 
 /*
  * Eingangsvorhang der Startseite (A-176, A-187, neu gefasst in A-198): Vor dem ersten Bildschirm steht der Schlüsselschrank.
- * Bei jedem Einstieg von außen steht die Wortmarke da, und die Front zeichnet sich in Linien; dann wird die Zeichnung zu
- * Metall, der Schlüssel fährt ein und dreht, acht Riegel ziehen zurück, und beide Türen schwingen auf die echte Seite auf
- * (Film, `EINGANGSKRIPT` und `public/schau/eingang-1/film.js`). Kommt der Film nicht rechtzeitig oder kann das Gerät ihn
- * nicht zeigen, öffnet die Zeichnung selbst, sobald der erste Bildschirm darunter fertig ist.
- * Die Zeichnung hat dieselben Maße wie das 3D-Modell (`_werkstatt/film/szenen3d/eingang.py`): das Bildfeld in Millimetern,
- * die Teile darin wie im Modell in Zentimetern (`scale(10)`). eingang.css wählt den Maßstab so, dass sie genau auf dem ersten Filmbild liegt.
+ * Bei jedem Einstieg von außen steht die Wortmarke da, und die Front zeichnet sich in Linien; dann dreht der Kern, acht
+ * Riegel ziehen zurück, und beide Türen schwingen auf die echte Seite auf, sobald der erste Bildschirm darunter fertig
+ * ist (`EINGANGSKRIPT`, gut 2 s). Der gerechnete Film dazu läuft seit A-203 unter „Technik zum Anfassen“.
+ * Die Zeichnung hat die Maße des 3D-Modells (`_werkstatt/film/szenen3d/eingang.py`): das Bildfeld in Millimetern,
+ * die Teile darin wie im Modell in Zentimetern (`scale(10)`).
  * Gesteuert über CSS und die Klasse `sm24-intro`, die `INTROSKRIPT` vor dem ersten Rendern setzt: ohne Klasse (Neu
  * laden, Zurück, Sprung von einer eigenen Seite, „ruhig“, ohne JavaScript) bleibt er unsichtbar und lädt nichts. Eine
  * Berührung, eine Taste oder Scrollen blendet ihn aus. Rein dekorativ: `aria-hidden`, keine Links, kein Fokus; der

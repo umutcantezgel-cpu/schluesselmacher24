@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { INTRO_ABBRUCH_MS } from '@/lib/bewegung';
-import { EINGANGSKRIPT } from '@/lib/start/eingangsfilm';
+import { EINGANGSKRIPT } from '@/lib/start/eingang';
 
 import { EingangVorhang } from './eingang-vorhang';
 
@@ -110,20 +110,15 @@ describe('EingangVorhang (A-176, A-187, A-198)', () => {
     }
   });
 
-  it('der Film liegt über der Zeichnung (A-198)', () => {
-    const leinwand = css.match(/\n {2}\.sm24-film-leinwand \{[^}]*\}/)?.[0];
-    for (const regel of ['position: fixed;', 'inset: 0;', 'z-index: 81;', 'object-fit: cover;']) expect(leinwand).toContain(regel);
-  });
-
   it('die Wortmarke steht ab dem ersten Bild, sie blendet nicht ein (A-198)', () => {
     for (const text of vorhang.match(/<text [^>]*>/g) ?? []) expect(text).not.toMatch(/sm24-auftakt-ein|style=/);
   });
 
-  it('eine Berührung blendet Vorhang, Film und Deckung zusammen aus (A-198)', () => {
+  it('eine Berührung blendet Vorhang und Deckung zusammen aus (A-198)', () => {
     const blende = css.match(/\n {2}:root\.sm24-auf[^{]*\{\n {4}opacity: 0;/)?.[0];
-    for (const teil of ['.sm24-vorhang', '.sm24-film-leinwand', 'body::before', 'body::after']) expect(blende).toContain(teil);
+    for (const teil of ['.sm24-vorhang', 'body::before', 'body::after']) expect(blende).toContain(teil);
     const dauern = [...css.matchAll(/transition: opacity (\d+)ms/g)].map((m) => Number(m[1]));
-    expect(dauern).toEqual([320, 320, 320]);
+    expect(dauern).toEqual([320, 320]);
     // Er geht erst weg, wenn nichts mehr von ihm zu sehen ist
     expect(INTRO_ABBRUCH_MS).toBeGreaterThan(320);
   });

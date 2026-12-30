@@ -209,16 +209,17 @@ des Schlüsselbretts bleiben in `public/schau/v1`.
   schwebende Autoschlüssel, darunter die sechs Aufgaben-Kacheln. Am Telefon liegen beide Knöpfe und „Alle Anliegen ansehen“ über der
   Aktionsleiste. Geprüft wird bei echten Browserhöhen (402 × 730, 390 × 664, 375 × 553), nicht bei der Gerätehöhe. Auf dem kleinsten
   davon reicht der Platz bis zum Hauptknopf, dafür bleibt die Schrift groß.
-- **Schlüsselbrett als eigener Abschnitt (A-201):** „Sechs Haken, sechs Wege.“ steht nach „Direkt bestellen“ und führt in das dunkle
-  Kapitel mit den Bühnen. Seine Wand läuft unten in dessen Fläche aus. Am Telefon passen beide Reihen samt Schildern zwischen Kopf und
+- **Startseite ohne Bühnen (A-203):** Die Startseite bleibt kurz und führt zu den Wegen. Auf ihr stehen weder Bühnen noch Filme. Alle
+  Bühnen der früheren Startseite stehen vorübergehend unter `/informationsportal/technik-zum-anfassen` („noindex“), oben mit
+  Sprungzielen und dem Knopf zum Film des Schlüsselschranks. Der Eingang der Startseite ist nur noch die kurze Zeichnung.
+- **Schlüsselbrett (A-201, A-203):** „Sechs Haken, sechs Wege.“ steht vor dem Schloss, seine Wand läuft unten in dessen Fläche aus. Am Telefon passen beide Reihen samt Schildern zwischen Kopf und
   Aktionsleiste (`--stueck`), jeder Name ist ein helles Schild von mindestens 44 px. Die Dinge schwingen einmal an, wenn man ankommt.
 - **Flüssig auf schwachen Geräten (A-200):** Dekodiert und gemalt wird im eigenen Rechenfaden (`spule.ts`); der Hauptfaden schickt nur
   die Stelle. Beim Blättern rechnet nichts in jedem Bild, was auch seltener geht: keine Maske über bewegten Flächen (Verlauf in der
   Flächenfarbe), kein `elementsFromPoint`, React nur bei einem Stationswechsel. Neue Filme heißen neuer Ordner (`spule-2`). Jede neue Folge wird
   gemessen (größter Schritt je Bild, Doppelkanten) und angesehen: Nichts springt, nichts blitzt auf, kein bewegtes Teil verlässt das Bild.
-- **Je Seite eine Bühne, nie zweimal dieselbe:** Startseite Schlüsselbrett, Schloss, Autoschlüssel, Türen und Werkbank;
-  Schlüssel nach Code das Schloss; Autoschlüssel der Aufbau; Schließanlagen die Türen; Schlüssel nach Vorlage die
-  Werkbank. Jede bewegt sich anders: pendeln, blättern, wählen, ziehen.
+- **Je Seite höchstens eine Bühne:** Schlüssel nach Code das Schloss; Autoschlüssel der Aufbau; Schließanlagen die Türen; Schlüssel nach Vorlage die
+  Werkbank. Nur „Technik zum Anfassen“ sammelt sie alle. Jede bewegt sich anders: pendeln, blättern, wählen, ziehen.
 - **Aufnahme:** Studiolicht mit großer Verlaufsleuchte und warmer Kante von rechts, Werkstoffe aus Materialscans mit
   Fertigungsspuren, dunkler Grund in Markenblau oder freigestellt auf Weiß. Keine Leuchtkugeln, kein Glas, kein Text im Bild
   außer Prägungen. Neutral, ohne Herstellerzeichen (R12).

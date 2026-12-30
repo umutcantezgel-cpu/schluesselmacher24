@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Schau (A-197): Schlüsselbrett, Filme an der Hand, Türen und Werkbank. DESIGN.md, Abschnitt „Schau“.
+   Schau (A-197): Schlüsselbrett, Filme an der Hand, Türen, Werkbank und Schlüsselschrank. DESIGN.md, Abschnitt „Schau“.
    Maß ist der Goldene Schnitt: Abstände in der Reihe 1 · 1,618 · 2,618 · 4,236 · 6,854 rem, Bühnen teilen sich
    61,8 zu 38,2. Alles steht auf der Mittelachse, kein Text liegt auf einem Bild.
    Bewegt werden nur transform und opacity; ohne html[data-bewegung="an"] steht das Endbild.
@@ -720,106 +720,12 @@
   border-radius: var(--radius-feld);
 }
 
-/* Verzeichnis: zwölf Zeilen (61,8 %), das Bild der gewählten Zeile steht groß daneben (38,2 %) */
-.sm24-verzeichnis {
-  position: relative;
-  margin-top: var(--g2);
-  border-top: 1px solid oklch(var(--border));
-}
-
-.sm24-verzeichnis li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4.236rem minmax(0, 1fr) 1.5rem;
-  align-items: center;
-  column-gap: var(--g0);
-  min-height: 5.25rem;
-  padding-block: 0.5rem;
-  border-bottom: 1px solid oklch(var(--border));
-}
-
-.sm24-verzeichnis-bild {
-  display: block;
-  grid-row: 1 / span 2;
-}
-
-.sm24-verzeichnis-name {
-  grid-column: 2;
-  align-self: end;
-  font-size: 1.1875rem;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-}
-
-.sm24-verzeichnis li:not(:has(.sm24-verzeichnis-hinweis)) .sm24-verzeichnis-name {
-  grid-row: 1 / span 2;
-  align-self: center;
-}
-
-.sm24-verzeichnis-hinweis {
-  grid-column: 2;
-  align-self: start;
-}
-
-/* Alle Pfeile stehen untereinander am rechten Rand, mittig in ihrer Zeile */
-.sm24-verzeichnis-pfeil {
-  grid-area: 1 / 3 / span 2;
-}
-
-@media (min-width: 1024px) {
-  .sm24-verzeichnis {
-    padding-right: calc(38.2% + var(--g2));
-  }
-  .sm24-verzeichnis li {
-    position: static;
-    display: flex;
-    gap: var(--g0);
-    min-height: 0;
-    padding-block: 0.5rem;
-  }
-  .sm24-verzeichnis-name {
-    position: relative;
-    flex: 1;
-    align-self: center;
-    font-size: 1.618rem;
-    line-height: 1.35;
-    transition: transform var(--dauer-base) var(--kurve-enter);
-  }
-  .sm24-verzeichnis-hinweis {
-    align-self: center;
-  }
-  .sm24-verzeichnis-pfeil {
-    opacity: 0;
-    transition: opacity var(--dauer-quick) var(--kurve-enter);
-  }
-  .sm24-verzeichnis-bild {
-    position: absolute;
-    inset: var(--g1) 0 auto auto;
-    display: grid;
-    place-items: center;
-    width: 38.2%;
-    height: calc(100% - var(--g1));
-    padding: var(--g2);
-    border-radius: var(--radius-karte);
-    background: oklch(var(--surface-muted));
-    opacity: 0;
-    transform: scale(0.96);
-    transition:
-      opacity var(--dauer-base) var(--kurve-enter),
-      transform var(--dauer-slow) var(--kurve-enter);
-    pointer-events: none;
-  }
-  .sm24-verzeichnis:not(:has(li:hover, li:focus-within)) li:first-child .sm24-verzeichnis-bild,
-  .sm24-verzeichnis li:hover .sm24-verzeichnis-bild,
-  .sm24-verzeichnis:not(:has(li:hover)) li:focus-within .sm24-verzeichnis-bild {
-    opacity: 1;
-    transform: none;
-  }
-  .sm24-verzeichnis li:hover .sm24-verzeichnis-pfeil,
-  .sm24-verzeichnis li:focus-within .sm24-verzeichnis-pfeil {
-    opacity: 1;
-  }
-  :where(:root[data-bewegung='an']) .sm24-verzeichnis li:hover .sm24-verzeichnis-name {
-    transform: translate3d(0.618rem, 0, 0);
-  }
+/* Schlüsselschrank: Der Film liegt über der Seite, seine Türen geben sie wieder frei (`lib/schau/schrank.ts`, A-203) */
+.sm24-film-leinwand {
+  position: fixed;
+  inset: 0;
+  z-index: 81;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
