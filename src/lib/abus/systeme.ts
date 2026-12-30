@@ -70,15 +70,6 @@ export const ABUS_MASSE_MM: readonly number[] = DATEN.masseMm;
 export const ABUS_HALB_INNEN_MM = DATEN.halbzylinderInnenMm;
 export const ABUS_SCHLOESSER: readonly AbusSchloss[] = DATEN.schloesser;
 
-/** Text an jeder Maßauswahl, Wortlaut des Inhabers (Seite 5 der Vorgabe). */
-export const MESS_ANLEITUNG =
-  'Messen Sie von der Mitte der Befestigungsschraube an der Türkante bis zur Außenfläche des Beschlags. '
-  + 'Messen Sie beide Seiten getrennt. Tragen Sie zuerst das Außenmaß ein.';
-
-/** Satz, sobald ein Vorhängeschloss oder Einsatz dabei ist, Wortlaut des Inhabers (Seite 21 der Vorgabe). */
-export const SCHLOSS_ANGEBOT_SATZ =
-  'Das Vorhängeschloss prüfen wir passend zu Ihrer Schließung. Sie erhalten von uns ein Angebot mit dem Gesamtpreis.';
-
 export function abusModell(id: string | undefined): AbusModell | undefined {
   return ABUS_MODELLE.find((m) => m.id === id);
 }

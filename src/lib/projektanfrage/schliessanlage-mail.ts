@@ -6,6 +6,7 @@ import { z } from 'zod';
 
 import { formatNumber } from '../format';
 import type { UploadRef } from '../types';
+import { FREIE_ANGABEN_HINWEIS } from './mailtexte';
 import {
   CARD_LABELS,
   CONSULTATION_LABELS,
@@ -47,9 +48,6 @@ function freieAngaben(d: ProjectData): string[] {
     isFilled(d.serviceNote) ? 'Hinweise zum Service' : '',
   ].filter(Boolean);
 }
-
-/** Zeile der Mails, die die ausgefüllten Freitextfelder nennt (ohne ihren Inhalt). */
-export const FREIE_ANGABEN_HINWEIS = 'Außerdem übermittelt';
 
 const gespeichertSchema = projektSchema.extend({
   quelle: z.literal(SCHLIESSANLAGE_QUELLE),

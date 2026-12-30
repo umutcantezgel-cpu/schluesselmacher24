@@ -13,7 +13,7 @@ import {
   variantenKennung,
   zylinderProblem,
 } from '@/lib/zylindersystem/kern';
-import { MESS_ANLEITUNG } from '@/lib/abus/systeme';
+import { MESS_ANLEITUNG } from '@/lib/abus/texte';
 import { mitKleinstenMassen } from '@/lib/zylindersystem/ab-preis';
 import { masseGeaendertText } from '@/lib/zylindersystem/masse';
 import type { SystemAusfuehrung, SystemBauform, SystemWeg, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';

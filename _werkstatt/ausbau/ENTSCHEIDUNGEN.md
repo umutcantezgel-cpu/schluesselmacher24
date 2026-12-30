@@ -4061,3 +4061,7 @@ und 1440 px (Start, Autoschlüssel, Schließanlagen, Impressum) ohne Mängel.
 - Migration `20261230_144432_magtec_modelle`: vier leere Spalten, sonst nichts. Der Seed gleicht Magtec vor allen anderen Schritten ab, weil
   das Global ohne die neuen Beträge jedes Speichern ablehnt.
 - Folge-Regel: Tests, die Magtec als bestellbar brauchen, setzen `preiseBestaetigt: true` selbst und verlassen sich nicht auf den Bestand.
+- JS-Budget (30.12.2026): Der erste CI-Lauf von A-202 war rot, sechs Konfiguratoren lagen über der Grundlinie. Ursache bei fünf:
+  Zwei kurze Texte und eine Mailbeschriftung zogen den ABUS-Katalog und die ganze Schließanlagen-Logik mit in den Browser. Sie
+  stehen jetzt in eigenen Dateien (`src/lib/abus/texte.ts`, `src/lib/projektanfrage/mailtexte.ts`). Der Schließanlagen-Konfigurator
+  wächst durch die neuen Funktionen um 4,8 KB auf 296,5 KB; der Anstieg steht begründet in der Grundlinie.

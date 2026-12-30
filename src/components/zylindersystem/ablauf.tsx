@@ -3,7 +3,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
-import { SCHLOSS_ANGEBOT_SATZ } from '@/lib/abus/systeme';
+import { SCHLOSS_ANGEBOT_SATZ } from '@/lib/abus/texte';
 import {
   PREISE_IN_ABSTIMMUNG,
   anfrageNoetig,

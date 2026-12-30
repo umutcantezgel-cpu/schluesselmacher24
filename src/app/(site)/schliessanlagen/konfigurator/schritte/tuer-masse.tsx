@@ -2,7 +2,8 @@
 
 import { useId, useState } from 'react';
 
-import { MESS_ANLEITUNG, abusModell } from '@/lib/abus/systeme';
+import { abusModell } from '@/lib/abus/systeme';
+import { MESS_ANLEITUNG } from '@/lib/abus/texte';
 import { HALBZYLINDER, abusMasse, istAnderesMass, massEingabe, massFehler, type SystemWahl } from '@/lib/projektanfrage/schliessanlage-abus';
 import type { DoorEntry, DoorTypeOption } from '@/lib/projektanfrage/schliessanlage-daten';
 import { aussenmassWechsel, bksInnen27, masseFuer, masseInnenFuer } from '@/lib/projektanfrage/schliessanlage-plan';

@@ -11,7 +11,7 @@ import { z } from 'zod';
 import { nameMitAnrede } from '../anrede';
 import { formatNumber } from '../format';
 import type { ContactDetails, InfoHint, SummarySection, UploadRef } from '../types';
-import { FREIE_ANGABEN_HINWEIS } from './schliessanlage';
+import { FREIE_ANGABEN_HINWEIS } from './mailtexte';
 
 export { FREIE_ANGABEN_HINWEIS };
 

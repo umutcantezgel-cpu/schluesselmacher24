@@ -1,6 +1,6 @@
 'use client';
 
-import { SCHLOSS_ANGEBOT_SATZ } from '@/lib/abus/systeme';
+import { SCHLOSS_ANGEBOT_SATZ } from '@/lib/abus/texte';
 import { SYSTEM_GRENZEN, neueUid, schloesserZumModell } from '@/lib/zylindersystem/kern';
 import { schlossName } from '@/lib/zylindersystem/schloesser';
 import type { SystemSchloss, SystemSchlossAngebot, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';

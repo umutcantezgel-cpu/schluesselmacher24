@@ -1,6 +1,6 @@
 {
   "stand": "Build vom 21.12.2026, .next zu Commit 2db8b5a4 (Code bis HEAD unverändert in src und next.config.ts). Lokal gemessen; der CI-Build kann abweichen (siehe ci.yml-Kommentar und Akte A-194 Ü3).",
-  "zlib": "1.3.1-e00f703",
+  "zlib": "1.4-02826db",
   "routen": {
     "/": 251996,
     "/[...unbekannt]": 226436,
@@ -91,7 +91,7 @@
     "/roller-und-kleinstfahrzeuge": 230266,
     "/roller-und-kleinstfahrzeuge/anfrage": 308078,
     "/schliessanlagen": 238042,
-    "/schliessanlagen/konfigurator": 298675,
+    "/schliessanlagen/konfigurator": 303628,
     "/schluessel-einschicken": 229923,
     "/schluessel-einschicken/anmelden": 294824,
     "/schluessel-nach-code": 249130,
@@ -809,6 +809,17 @@
           "route": "/autoschluessel",
           "von": 230266,
           "auf": 231619
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-30",
+      "begruendung": "A-202: Schließanlagen-Konfigurator mit sieben ABUS-Modellen und technischem Vergleich, Bauform, Maßen und Funktion je Tür sowie Vorhängeschlössern als eigener Position. Katalog und Texte getrennt, damit alle anderen Konfiguratoren unter ihrer Grundlinie bleiben",
+      "anstiege": [
+        {
+          "route": "/schliessanlagen/konfigurator",
+          "von": 298675,
+          "auf": 303628
         }
       ]
     }

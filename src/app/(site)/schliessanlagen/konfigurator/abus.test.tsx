@@ -3,7 +3,8 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ABUS_MODELLE, MESS_ANLEITUNG } from '@/lib/abus/systeme';
+import { ABUS_MODELLE } from '@/lib/abus/systeme';
+import { MESS_ANLEITUNG } from '@/lib/abus/texte';
 import { defaults } from '@/lib/data/defaults';
 import { HAUPTSCHLUESSEL, INITIAL, bauformenAusKatalog, neueTuer, type ProjectData } from '@/lib/projektanfrage/schliessanlage';
 import { SCHLIESSANLAGE_EINGABE as EINGABE } from '@/test/projektanfrage-eingaben';

@@ -13,7 +13,6 @@ import type { BusinessRecord, SchluesselprofilEinstellung } from '@/lib/types';
 import { formatCents } from '@/lib/format';
 
 import {
-  FREIE_ANGABEN_HINWEIS,
   HAUPTSCHLUESSEL,
   INITIAL,
   LIEFERZEIT_LANG,
@@ -29,6 +28,7 @@ import {
   type DoorEntry,
   type ProjectData,
 } from './schliessanlage';
+import { FREIE_ANGABEN_HINWEIS } from './mailtexte';
 import { FORM, SCHLIESSANLAGE_EINGABE as EINGABE, SCHLIESSANLAGE_KONTAKT as contact, SCHLIESSANLAGE_UPLOADS as UPLOADS } from '@/test/projektanfrage-eingaben';
 
 /*
